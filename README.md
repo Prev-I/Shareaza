@@ -94,3 +94,11 @@ Older instructions asked for more, and none of it is needed now:
 - **The DirectX SDK (August 2007):** the one header still used from it, a trimmed `qedit.h`, is in
   the repository (`plugins/MediaImageServices` and `plugins/MediaLibraryBuilder`).
 - **The "Unicode Inno Setup QuickStart Pack":** Inno Setup 6 is Unicode-only.
+
+## Licence
+
+Shareaza's own code is free software under the GNU General Public License, version 2 or, at your
+option, any later version. The full text is in [COPYING](COPYING), and the installer shows the same
+licence. Bundled third-party code keeps its own licence, in a file beside that code: for example
+`bzlib/LICENSE`, `MiniUPnPc/miniupnpc/LICENSE` and `GeoIP/License.txt`. The country data's licence
+and attribution are in `setup/misc/LICENSE-GeoIP.txt`.
