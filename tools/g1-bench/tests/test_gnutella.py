@@ -16,6 +16,25 @@ def hit_payload(results, trailer=b"", guid=b"\xaa" * 16, ip=(192, 0, 2, 7), port
             + struct.pack("<I", 100) + body + trailer + guid)
 
 
+def cobs_encode(data):
+    out = bytearray()
+    block = bytearray()
+    for b in data:
+        if b == 0:
+            out.append(len(block) + 1)
+            out += block
+            block = bytearray()
+        else:
+            block.append(b)
+            if len(block) == 254:
+                out.append(255)
+                out += block
+                block = bytearray()
+    out.append(len(block) + 1)
+    out += block
+    return bytes(out)
+
+
 class GnutellaTest(unittest.TestCase):
     def test_header(self):
         h = g.parse_header(header(g.QUERY, b"abc"))
@@ -62,11 +81,20 @@ class GnutellaTest(unittest.TestCase):
         def ggep(value):
             return b"\xc3" + bytes([0x80 | 1]) + b"H" + bytes([0x40 | len(value)]) + value
 
+        def cobs_ggep(value):
+            enc = cobs_encode(value)
+            self.assertNotIn(0, enc)
+            return b"\xc3" + bytes([0x80 | 0x40 | 1]) + b"H" + bytes([0x40 | len(enc)]) + enc
+
         def sha_of(ext):
             return g.parse_hit(hit_payload([(b"a", 1, ext)])).results[0].sha1
 
         self.assertEqual(sha_of(ggep(b"\x01" + sha)), want)
-        self.assertEqual(sha_of(ggep(b"\x02" + sha + bytes(24))), want)
+        self.assertEqual(sha_of(ggep(b"\x02" + sha + b"\x07" * 24)), want)
+        nul = b"\x01\x00\x03" + bytes(range(4, 21))
+        self.assertEqual(sha_of(cobs_ggep(b"\x01" + nul)), base64.b32encode(nul).decode())
+        self.assertEqual(sha_of(cobs_ggep(b"\x02" + nul + bytes(24))),
+                         base64.b32encode(nul).decode())
         self.assertEqual(sha_of(ggep(b"\x01" + sha[:5])), None)
         comp = b"\xc3" + bytes([0x80 | 0x20 | 1]) + b"H" + bytes([0x40 | 21]) + b"\x01" + sha
         self.assertIsNone(sha_of(comp))
@@ -97,6 +125,11 @@ class GnutellaTest(unittest.TestCase):
         q = g.parse_query(b"\x00\x00" + b"\0" + b"urn:sha1:ABCD\x1c\xc3\x80\x01Xs\x00")
         self.assertEqual(q.text, "")
         self.assertEqual(q.urns, ["urn:sha1:ABCD"])
+
+    def test_cobs_decode(self):
+        for data in (b"", b"\x00", b"a\x00b", b"\x00\x00", bytes(range(1, 255)) * 2, b"x" * 254 + b"\x00"):
+            self.assertEqual(g.cobs_decode(cobs_encode(data)), data)
+        self.assertIsNone(g.cobs_decode(b"\x05ab"))
 
     def test_pong_vc(self):
         ggep = b"\xc3" + bytes([0x80 | 0x02]) + b"VC" + bytes([0x40 | 5]) + b"GTKG" + b"\x31"

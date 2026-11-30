@@ -1,6 +1,6 @@
 """Decoder for the Gnutella 1 messages the bench report needs.
 
-GGEP decoding returns raw item values: COBS and deflate are not undone.
+GGEP items are COBS-decoded; deflate-compressed items are returned raw.
 """
 
 import base64
@@ -42,9 +42,33 @@ def parse_header(raw):
     return Header(bytes(raw[:16]), raw[16], raw[17], raw[18], length)
 
 
+def cobs_decode(data):
+    """Standard COBS: a code byte n stands for n-1 data bytes, then a 0x00
+    unless n is 0xFF or the input ends. Returns None on damage."""
+    out = bytearray()
+    pos = 0
+    while pos < len(data):
+        n = data[pos]
+        if n == 0 or pos + n > len(data):
+            return None
+        out += data[pos + 1:pos + n]
+        pos += n
+        if n != 0xFF and pos < len(data):
+            out.append(0)
+    return bytes(out)
+
+
 def ggep_items(data):
-    """Returns [(id, raw value)] of a GGEP block; stops quietly at damage."""
-    return [(i, v) for i, _flags, v in _ggep_entries(data)]
+    """Returns [(id, value)] of a GGEP block; stops quietly at damage.
+    COBS-encoded items are decoded; deflate-compressed ones stay raw."""
+    out = []
+    for ident, flags, value in _ggep_entries(data):
+        if flags & 0x40 and not flags & 0x20:
+            value = cobs_decode(value)
+            if value is None:
+                continue
+        out.append((ident, value))
+    return out
 
 
 def _ggep_entries(data):
@@ -110,10 +134,14 @@ def _sha1(ext):
     for urn in _urns(ext):
         if urn.lower().startswith("urn:sha1:"):
             return urn[9:]
-    # GGEP "H": type byte 1 (SHA1) or 2 (bitprint, SHA1 first). Compressed or
-    # COBS-encoded items are not decoded.
+    # GGEP "H": type byte 1 (SHA1) or 2 (bitprint, SHA1 first). COBS is decoded, deflate
+    # is not.
     for ident, flags, value in _ggep_entries(_split_ext(ext)[1]):
-        if ident != "H" or flags & 0x60 or not value:
+        if ident != "H" or flags & 0x20:
+            continue
+        if flags & 0x40:
+            value = cobs_decode(value)
+        if not value:
             continue
         if (value[0] == 1 and len(value) == 21) or (value[0] == 2 and len(value) == 45):
             return base64.b32encode(value[1:21]).decode("ascii")
