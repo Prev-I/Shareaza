@@ -40,7 +40,8 @@ sessions)*.
 
 **Goals.**
 
-1. A Shareaza setting, off by default, that writes every G1 message the client sends or receives
+1. A Shareaza setting, off by default and present only in builds made with a trace flag, that
+   writes every G1 message the client sends or receives
    to a file. That covers TCP and UDP, with the peer's address, the direction and the time.
 2. For every G1 query hit that arrives for one of the user's searches, one record in the same
    trace that says what the client did with it: shown, marked bogus, filtered, or dropped, and
@@ -181,6 +182,17 @@ report. Shareaza records no local address.
 Both settings appear in *Advanced settings* automatically (`PageSettingsAdvanced.cpp:80`). No
 dialog change is planned. Turning the setting on or off takes effect without a restart.
 
+**Build flag** *(owner, 2026-11-30)*:
+- The trace, the annotations and both settings are compiled only when the build defines
+  `SHAREAZA_G1_TRACE`. The name is the designer's call.
+- The builder chooses how the flag is passed: an MSBuild property such as `/p:G1Trace=true` that
+  adds the define is one way.
+- `release.yml` and `msbuild.yml` do not set it, so released installers contain none of this
+  code. The trace ships later, in a release together with the search work it serves.
+- CI still compiles both ways, so the flagged code cannot rot. The unit test in § 3 builds with
+  the flag.
+- The procedure in § 4 builds Shareaza with the flag on the measurement host.
+
 ### 2. Shareaza: hit disposition
 
 For each G1 query hit for one of the user's searches, one **annotation record** in the trace
@@ -316,7 +328,7 @@ to the next design.
 - How the work splits into pull requests. A suggested split: the trace and dispositions (C++) in
   one; the tool, procedure and baseline in another.
 
-## Open for the owner
+## Settled with the owner
 
-- Whether the trace ships in the next release, or stays a build-it-yourself setting until the
-  search work needs it on users' machines. It is off by default either way.
+- The trace does not ship in the next release. It stays behind a build flag until it ships
+  together with the rest of the G1 work *(owner, 2026-11-30)*.
