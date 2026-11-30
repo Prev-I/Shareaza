@@ -436,7 +436,11 @@ void CG1Trace::OnHit(const CQueryHit* pHit, LPCSTR pszDisposition, LPCSTR pszRea
 		sMuid.MakeLower();
 
 		CString sHost;
-		sHost.Format( _T("%s:%u"), (LPCTSTR)pHit->GetIPForURL(), (unsigned)pHit->m_nPort );
+		// From public members only (CQueryHit::GetIPForURL is protected); IPv6 as [addr].
+		const CString sAddress = pHit->IsIPv6Hit()
+			? IPv6ToString( &pHit->m_pAddressIPv6, true )
+			: CString( inet_ntoa( pHit->m_pAddress ) );
+		sHost.Format( _T("%s:%u"), (LPCTSTR)sAddress, (unsigned)pHit->m_nPort );
 
 		CString sSHA1 = pHit->m_oSHA1.toString();
 		if ( sSHA1.IsEmpty() )
