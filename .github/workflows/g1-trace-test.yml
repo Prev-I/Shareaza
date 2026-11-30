@@ -10,7 +10,7 @@ on:
     push:
       branches:
         - main
-        - 'prev-i/previ9-*'
+        - 'prev-i/g1-trace*'
       paths:
         - shareaza/G1BenchFormat.h
         - shareaza/G1BenchQueue.h

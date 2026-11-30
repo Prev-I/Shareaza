@@ -31,6 +31,10 @@
 #include "Buffer.h"
 #include "WndMain.h"
 #include "WndPacket.h"
+#ifdef SHAREAZA_G1_TRACE
+#include "G1Packet.h"
+#include "G1Trace.h"
+#endif
 
 #ifdef _DEBUG
 #undef THIS_FILE
@@ -462,6 +466,11 @@ void CPacket::SmartDump(const SOCKADDR_IN* pAddress, BOOL bUDP, BOOL bOutgoing, 
 	m_bOutgoing = bOutgoing;
 	m_nNeighbourUnique = nNeighbourUnique;
 
+#ifdef SHAREAZA_G1_TRACE
+	if ( m_nProtocol == PROTOCOL_G1 )
+		G1Trace.OnPacket( static_cast< CG1Packet* >( this ), pAddress, bUDP, bOutgoing );
+#endif
+
 	if ( theApp.m_pPacketWnd )
 	{
 		theApp.m_pPacketWnd->SmartDump( this, pAddress, bUDP, bOutgoing, nNeighbourUnique );
@@ -473,6 +482,11 @@ void CPacket::SmartDump(const SOCKADDR_IN6* pAddress, BOOL bUDP, BOOL bOutgoing,
 	m_bUDP = bUDP;
 	m_bOutgoing = bOutgoing;
 	m_nNeighbourUnique = nNeighbourUnique;
+
+#ifdef SHAREAZA_G1_TRACE
+	if ( m_nProtocol == PROTOCOL_G1 )
+		G1Trace.OnPacket( static_cast< CG1Packet* >( this ), pAddress, bUDP, bOutgoing );
+#endif
 
 	if ( theApp.m_pPacketWnd )
 	{

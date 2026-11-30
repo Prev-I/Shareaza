@@ -25,6 +25,12 @@ jobs:
       matrix:
         platform: [ Win32, x64 ]
         type: [ Release, Debug ]
+        g1trace: [ false ]
+        # One more leg builds the G1 trace (SHAREAZA_G1_TRACE). The release workflow never does.
+        include:
+          - platform: x64
+            type: Release
+            g1trace: true
     steps:
     - name: Checkout GIT sources
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -90,7 +96,7 @@ jobs:
           CL: /D_SILENCE_STDEXT_ARR_ITERS_DEPRECATION_WARNING /DRELEASE_BUILD=1
       # Add additional options to the MSBuild command line here (like platform or verbosity level).
       # See https://docs.microsoft.com/visualstudio/msbuild/msbuild-command-line-reference
-      run: msbuild ${{env.SOLUTION_FILE_PATH}} /nologo /v:m /t:Rebuild /p:Configuration=${{ matrix.type }} /p:Platform=${{ matrix.platform }} /p:DefineConstants=BUILDFROMMSBUILD /p:RevisionSHA=${{ steps.gitversion.outputs.shortSha }} /p:RevisionDate=${{ steps.gitversion.outputs.commitDate }} /fl /flp:Summary
+      run: msbuild ${{env.SOLUTION_FILE_PATH}} /nologo /v:m /t:Rebuild /p:Configuration=${{ matrix.type }} /p:Platform=${{ matrix.platform }} /p:DefineConstants=BUILDFROMMSBUILD /p:G1Trace=${{ matrix.g1trace }} /p:RevisionSHA=${{ steps.gitversion.outputs.shortSha }} /p:RevisionDate=${{ steps.gitversion.outputs.commitDate }} /fl /flp:Summary
 
     - name: Check the GeoIP DLL's exports
       # The client resolves these by name (Shareaza.cpp, LoadCountry). libGeoIP 1.6.12 exports
@@ -200,5 +206,5 @@ jobs:
     - name: Archive Shareaza Release
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        name: Shareaza Windows ${{ matrix.platform }} ${{ matrix.type }}
+        name: Shareaza Windows ${{ matrix.platform }} ${{ matrix.type }}${{ matrix.g1trace && ' G1Trace' || '' }}
         path: setup/builds/*.exe

@@ -74,7 +74,7 @@ inline void AppendMessage(std::vector<uint8_t>& out, uint64_t nTimeMs, bool bUDP
 	out.push_back( 0 );
 	out.push_back( nFlags );
 	for ( size_t i = 0; i < 16; ++i )
-		out.push_back( i < nAddrLen ? pAddr[i] : 0 );
+		out.push_back( static_cast<uint8_t>( i < nAddrLen ? pAddr[i] : 0 ) );
 	out.push_back( static_cast<uint8_t>( nPort >> 8 ) );
 	out.push_back( static_cast<uint8_t>( nPort ) );
 	out.insert( out.end(), pMessage, pMessage + nMessageLen );

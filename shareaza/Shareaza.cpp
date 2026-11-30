@@ -79,6 +79,9 @@
 #include "WndMedia.h"
 #include "WndPacket.h"
 #include "WndSystem.h"
+#ifdef SHAREAZA_G1_TRACE
+#include "G1Trace.h"
+#endif
 
 #include "revision.h"		// to update build time
 
@@ -633,6 +636,9 @@ int CShareazaApp::ExitInstance()
 		// Late, so the crash filter and watchdog cover the whole shutdown. Nothing above tears down
 		// what they touch (m_oMessages, m_csMessage, Settings.General, the Network counters).
 		Diagnostics::Stop();	// Safe unconditionally: a no-op unless Start succeeded
+#ifdef SHAREAZA_G1_TRACE
+		G1Trace.Shutdown();		// Writes the stop line; before Network.Clear, after the last packet
+#endif
 		Network.Clear();
 
 		SplashStep();

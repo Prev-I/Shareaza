@@ -395,6 +395,10 @@ void CSettings::Load()
 	Add( _T("Gnutella1"), _T("SearchTTL"), &Gnutella1.SearchTTL, 3, 1, 1, 3 );
 	Add( _T("Gnutella1"), _T("TranslateTTL"), &Gnutella1.TranslateTTL, 2, 1, 1, 2 );
 	Add( _T("Gnutella1"), _T("VendorMsg"), &Gnutella1.VendorMsg, true );
+#ifdef SHAREAZA_G1_TRACE
+	Add( _T("Gnutella1"), _T("Trace"), &Gnutella1.Trace, false );
+	Add( _T("Gnutella1"), _T("TraceMaxSize"), &Gnutella1.TraceMaxSize, 100*Mega, Mega, 1, 100, _T(" MB") );
+#endif
 
 	Add( _T("Gnutella2"), _T("ClientMode"), &Gnutella2.ClientMode, MODE_AUTO );
 	Add( _T("Gnutella2"), _T("EnableAlways"), &Gnutella2.EnableAlways, true );
