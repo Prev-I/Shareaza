@@ -129,10 +129,36 @@ public:
 		CRecordList oRecords;
 		m_oQueue.TakeAll( oRecords );
 
+		// Records [0, nWritten) are in the file. An exception (out of memory)
+		// fails the trace like a write error, so the handle is closed and the
+		// records taken but not written are counted.
+		size_t nWritten = 0;
+		try
+		{
+			Write( oRecords, bOn, bFinal, nWritten );
+		}
+		catch ( CException* pException )
+		{
+			pException->Delete();
+			Fail( oRecords, nWritten, ERROR_NOT_ENOUGH_MEMORY );
+		}
+		catch ( const std::exception& )
+		{
+			Fail( oRecords, nWritten, ERROR_NOT_ENOUGH_MEMORY );
+		}
+	}
+
+private:
+	CTraceWriter(const CTraceWriter&) = delete;
+	CTraceWriter& operator=(const CTraceWriter&) = delete;
+
+	void Write(const CRecordList& oRecords, bool bOn, bool bFinal, size_t& nWritten)
+	{
 		if ( m_bFailed )
 		{
 			// Stopped after an error: discard, until the setting is turned off.
 			Lose( oRecords, 0 );
+			nWritten = oRecords.size();	// Counted: not to be counted again
 			if ( ! bOn )
 				m_bFailed = false;
 			return;
@@ -145,16 +171,13 @@ public:
 
 		if ( ! m_bSession )
 		{
-			// A new trace: drops are counted from here.
 			m_sPath = Settings.General.UserPath + _T("\\Data\\G1Trace.bin");
 			m_sOldPath = Settings.General.UserPath + _T("\\Data\\G1Trace.old.bin");
-			m_nBaseRecords = m_oQueue.DroppedRecords() + m_nLostRecords;
-			m_nBaseBytes = m_oQueue.DroppedBytes() + m_nLostBytes;
 		}
 
 		if ( ! OpenFile() )
 		{
-			Fail( oRecords, 0 );
+			Fail( oRecords, 0, GetLastError() );
 			return;
 		}
 
@@ -170,7 +193,6 @@ public:
 		// between the two files, and only once the file holds a record, so a
 		// record larger than the limit cannot rotate an empty trace away.
 		bool bHasRecord = ( m_nSize > 0 );
-		size_t nWritten = 0;	// Records of oRecords already written
 		for ( size_t i = 0; i < oRecords.size(); ++i )
 		{
 			const std::vector< uint8_t >& oRecord = oRecords[ i ];
@@ -179,13 +201,13 @@ public:
 			{
 				if ( ! Flush( oOut ) )
 				{
-					Fail( oRecords, nWritten );
+					Fail( oRecords, nWritten, GetLastError() );
 					return;
 				}
 				nWritten = i;
 				if ( ! Rotate() )
 				{
-					Fail( oRecords, nWritten );
+					Fail( oRecords, nWritten, GetLastError() );
 					return;
 				}
 				AppendStart( oOut, (std::min)( nNow, RecordTime( oRecord ) ) );
@@ -194,28 +216,35 @@ public:
 			bHasRecord = true;
 		}
 
+		// The stop line reports every drop and discard since the last stop line
+		// that reached the file, so what a failed trace lost is reported by the
+		// next one.
+		const uint64_t nDroppedRecords = m_oQueue.DroppedRecords() + m_nLostRecords;
+		const uint64_t nDroppedBytes = m_oQueue.DroppedBytes() + m_nLostBytes;
 		if ( bClose )
 		{
-			const uint64_t nRecords = m_oQueue.DroppedRecords() + m_nLostRecords - m_nBaseRecords;
-			const uint64_t nBytes = m_oQueue.DroppedBytes() + m_nLostBytes - m_nBaseBytes;
 			G1Bench::AppendAnnotation( oOut, nNow,
-				"stop\t" + std::to_string( nRecords ) + "\t" + std::to_string( nBytes ) );
+				"stop\t" + std::to_string( nDroppedRecords - m_nBaseRecords )
+				+ "\t" + std::to_string( nDroppedBytes - m_nBaseBytes ) );
 		}
 
 		if ( ! Flush( oOut ) )
 		{
-			Fail( oRecords, nWritten );
+			Fail( oRecords, nWritten, GetLastError() );
 			return;
+		}
+		nWritten = oRecords.size();
+
+		if ( bClose )
+		{
+			m_nBaseRecords = nDroppedRecords;
+			m_nBaseBytes = nDroppedBytes;
 		}
 
 		CloseFile();
 		if ( bClose )
 			m_bSession = false;
 	}
-
-private:
-	CTraceWriter(const CTraceWriter&) = delete;
-	CTraceWriter& operator=(const CTraceWriter&) = delete;
 
 	// The magic if the file is empty, then the start line.
 	void AppendStart(std::vector< uint8_t >& oOut, uint64_t nTimeMs) const
@@ -305,15 +334,14 @@ private:
 	}
 
 	// One error message, then nothing more until the setting is turned off and on.
-	void Fail(const CRecordList& oRecords, size_t nFrom)
+	void Fail(const CRecordList& oRecords, size_t nFrom, DWORD nError)
 	{
-		const DWORD nError = GetLastError();
 		CloseFile();
 		Lose( oRecords, nFrom );
 		m_bFailed = true;
 		m_bSession = false;
 		theApp.Message( MSG_ERROR,
-			_T("G1 trace: cannot write %s (error %lu). Tracing has stopped; turn Gnutella1.Trace off and on to resume."),
+			_T("G1 trace: cannot write %s (error %lu). Tracing has stopped; to resume, turn Gnutella1.Trace off, wait a second, and turn it on again."),
 			(LPCTSTR)m_sPath, nError );
 	}
 
@@ -324,7 +352,7 @@ private:
 	uint64_t		m_nSize;		// Size of the open file
 	CString			m_sPath;
 	CString			m_sOldPath;
-	uint64_t		m_nBaseRecords;	// Drops before this trace started
+	uint64_t		m_nBaseRecords;	// Drops and discards reported by the last stop line written
 	uint64_t		m_nBaseBytes;
 	uint64_t		m_nLostRecords;	// Records discarded after an error
 	uint64_t		m_nLostBytes;
