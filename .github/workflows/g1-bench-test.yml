@@ -1,0 +1,29 @@
+name: G1 bench test
+
+on:
+    pull_request:
+      paths:
+        - tools/g1-bench/**
+        - .github/workflows/g1-bench-test.yml
+    push:
+      branches:
+        - main
+        - 'prev-i/previ9-*'
+      paths:
+        - tools/g1-bench/**
+        - .github/workflows/g1-bench-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    g1_bench:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Run the g1-bench tests
+            run: python3 -m unittest discover -s tools/g1-bench/tests -t tools/g1-bench
