@@ -1,6 +1,6 @@
 # Gnutella 1 traffic trace and gtk-gnutella comparison: design
 
-Date: 2026-11-30. Status: **draft, not yet approved by the owner.** Decisions marked *(owner)*
+Date: 2026-11-30. Status: **approved by the owner on 2026-11-30.** Decisions marked *(owner)*
 were settled with the owner on 2026-11-30. Items marked *(designer's call)* were settled while
 writing and are open to correction.
 
