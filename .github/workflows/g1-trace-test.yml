@@ -1,0 +1,33 @@
+name: G1 trace test
+
+on:
+    pull_request:
+      paths:
+        - shareaza/G1BenchFormat.h
+        - shareaza/G1BenchQueue.h
+        - tests/g1-trace/**
+        - .github/workflows/g1-trace-test.yml
+    push:
+      branches:
+        - main
+        - 'prev-i/previ9-*'
+      paths:
+        - shareaza/G1BenchFormat.h
+        - shareaza/G1BenchQueue.h
+        - tests/g1-trace/**
+        - .github/workflows/g1-trace-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    g1_trace:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Build and run the g1-trace test
+            run: g++ -std=c++14 -Wall -Wextra -Werror -I shareaza -o /tmp/g1t tests/g1-trace/test_g1_trace.cpp && /tmp/g1t
