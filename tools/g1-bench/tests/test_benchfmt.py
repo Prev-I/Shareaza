@@ -75,7 +75,21 @@ class BenchFormatTest(unittest.TestCase):
         with self.assertRaises(TraceFormatError):
             read_trace([self.write("a.bin", b"NOTABENCH" + b"\0" * 20)])
         with self.assertRaises(TraceFormatError):
-            read_trace([self.write("b.bin", b"")])
+            read_trace([self.write("b.bin", b"XXXXX")])
+
+    def test_empty_file_between_good_files(self):
+        rec = encode_message(1, False, False, "192.0.2.1", 1, RAW)
+        a = self.write("a.bin", MAGIC + rec)
+        e = self.write("e.bin", b"")
+        c = self.write("c.bin", MAGIC + rec)
+        t = read_trace([a, e, c])
+        self.assertEqual(len(t.records), 2)
+        self.assertEqual(t.truncated_bytes, 0)
+
+    def test_magic_prefix_is_truncated(self):
+        t = read_trace([self.write("a.bin", MAGIC[:5])])
+        self.assertEqual(t.records, [])
+        self.assertEqual(t.truncated_bytes, 5)
 
 
 if __name__ == "__main__":

@@ -41,6 +41,37 @@ class GnutellaTest(unittest.TestCase):
         t = b"RAZA" + bytes([2, 0x00, 0x01])
         self.assertIs(g.parse_hit(hit_payload([(b"a", 1, b"")], t)).push, False)
 
+    def test_hit_vendor_only_trailer(self):
+        h = g.parse_hit(hit_payload([(b"a", 1, b"")], b"RAZA"))
+        self.assertEqual(h.vendor, "RAZA")
+        self.assertIsNone(h.push)
+        h = g.parse_hit(hit_payload([(b"a", 1, b"")], b"RA"))
+        self.assertIsNone(h.vendor)
+
+    def test_hit_zero_count(self):
+        p = hit_payload([])
+        with self.assertRaises(g.MalformedMessage):
+            g.parse_hit(p)
+
+    def test_hit_ggep_h(self):
+        sha = bytes(range(1, 21))
+        import base64
+        want = base64.b32encode(sha).decode()
+        self.assertEqual(len(want), 32)
+
+        def ggep(value):
+            return b"\xc3" + bytes([0x80 | 1]) + b"H" + bytes([0x40 | len(value)]) + value
+
+        def sha_of(ext):
+            return g.parse_hit(hit_payload([(b"a", 1, ext)])).results[0].sha1
+
+        self.assertEqual(sha_of(ggep(b"\x01" + sha)), want)
+        self.assertEqual(sha_of(ggep(b"\x02" + sha + bytes(24))), want)
+        self.assertEqual(sha_of(ggep(b"\x01" + sha[:5])), None)
+        comp = b"\xc3" + bytes([0x80 | 0x20 | 1]) + b"H" + bytes([0x40 | 21]) + b"\x01" + sha
+        self.assertIsNone(sha_of(comp))
+        self.assertEqual(sha_of(b"urn:sha1:TEXTFORM\x1c" + ggep(b"\x01" + sha)), "TEXTFORM")
+
     def test_hit_bad_utf8_name(self):
         h = g.parse_hit(hit_payload([(b"bad\xff.bin", 1, b"")]))
         self.assertIn("bad", h.results[0].name)

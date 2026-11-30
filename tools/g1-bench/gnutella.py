@@ -3,6 +3,7 @@
 GGEP decoding returns raw item values: COBS and deflate are not undone.
 """
 
+import base64
 import struct
 from collections import namedtuple
 
@@ -43,6 +44,10 @@ def parse_header(raw):
 
 def ggep_items(data):
     """Returns [(id, raw value)] of a GGEP block; stops quietly at damage."""
+    return [(i, v) for i, _flags, v in _ggep_entries(data)]
+
+
+def _ggep_entries(data):
     items = []
     if not data or data[0] != 0xC3:
         return items
@@ -68,18 +73,26 @@ def ggep_items(data):
                 break
         if not done or pos + length > len(data):
             break
-        items.append((ident, bytes(data[pos:pos + length])))
+        items.append((ident, flags, bytes(data[pos:pos + length])))
         pos += length
         if flags & 0x80:
             break
     return items
 
 
+def _split_ext(ext):
+    """Splits an extension block into its text part and its GGEP block."""
+    cut = ext.find(b"\xc3")
+    if cut < 0:
+        return ext, b""
+    return ext[:cut], ext[cut:]
+
+
 def _urns(ext):
     out = []
-    for part in ext.split(b"\x1c"):
+    for part in _split_ext(ext)[0].split(b"\x1c"):
         if part[:4].lower() == b"urn:":
-            out.append(_text(part.split(b"\xc3", 1)[0]))
+            out.append(_text(part))
     return out
 
 
@@ -97,6 +110,13 @@ def _sha1(ext):
     for urn in _urns(ext):
         if urn.lower().startswith("urn:sha1:"):
             return urn[9:]
+    # GGEP "H": type byte 1 (SHA1) or 2 (bitprint, SHA1 first). Compressed or
+    # COBS-encoded items are not decoded.
+    for ident, flags, value in _ggep_entries(_split_ext(ext)[1]):
+        if ident != "H" or flags & 0x60 or not value:
+            continue
+        if (value[0] == 1 and len(value) == 21) or (value[0] == 2 and len(value) == 45):
+            return base64.b32encode(value[1:21]).decode("ascii")
     return None
 
 
@@ -104,6 +124,8 @@ def parse_hit(payload):
     if len(payload) < 11 + 16:
         raise MalformedMessage("short hit")
     count = payload[0]
+    if count == 0:
+        raise MalformedMessage("zero result count")
     port = struct.unpack_from("<H", payload, 1)[0]
     ip = ".".join(str(b) for b in payload[3:7])
     guid = bytes(payload[-16:])
@@ -127,10 +149,11 @@ def parse_hit(payload):
     vendor = None
     push = None
     trailer = body[pos:]
-    if trailer:
-        if len(trailer) < 5:
-            raise MalformedMessage("truncated trailer")
+    # As Shareaza: the vendor only when 4 bytes remain, the open-data size only
+    # when one more does.
+    if len(trailer) >= 4:
         vendor = _text(trailer[:4])
+    if len(trailer) >= 5:
         opensize = trailer[4]
         if len(trailer) < 5 + opensize:
             raise MalformedMessage("truncated open data")

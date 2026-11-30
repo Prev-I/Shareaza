@@ -86,6 +86,10 @@ def _read_file(path, records):
     """Appends the file's records; returns the number of truncated tail bytes."""
     with open(path, "rb") as f:
         data = f.read()
+    if len(data) < len(MAGIC):
+        if MAGIC.startswith(data):
+            return len(data)    # empty, or cut inside the magic
+        raise TraceFormatError("%s: not a G1 bench trace (bad magic)" % path)
     if data[:len(MAGIC)] != MAGIC:
         raise TraceFormatError("%s: not a G1 bench trace (bad magic)" % path)
     pos = len(MAGIC)
