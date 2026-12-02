@@ -126,6 +126,34 @@ class GnutellaTest(unittest.TestCase):
         self.assertEqual(q.text, "")
         self.assertEqual(q.urns, ["urn:sha1:ABCD"])
 
+    def test_urn_after_non_ascii_xml(self):
+        sha = "A" * 32
+        ext = "<a b='é'/>".encode("utf-8") + b"\x1c" + b"urn:sha1:" + sha.encode()
+        self.assertIn(b"\xc3", ext)
+        self.assertEqual(g.parse_hit(hit_payload([(b"a", 1, ext)])).results[0].sha1, sha)
+
+    def test_urn_after_ggep(self):
+        sha = "B" * 32
+        ggep = b"\xc3" + bytes([0x80 | 1]) + b"X" + bytes([0x40 | 4]) + b"\xc3\x1c\x41\x42"
+        ext = ggep + b"\x1c" + b"urn:sha1:" + sha.encode()
+        self.assertEqual(g.parse_hit(hit_payload([(b"a", 1, ext)])).results[0].sha1, sha)
+        q = g.parse_query(b"\x00\x00" + b"\0" + ext)
+        self.assertEqual(q.urns, ["urn:sha1:" + sha])
+
+    def test_ggep_h_after_xml_with_c3(self):
+        import base64
+        sha = bytes(range(1, 21))
+        ggep = b"\xc3" + bytes([0x80 | 1]) + b"H" + bytes([0x40 | 21]) + b"\x01" + sha
+        ext = "<a b='é'/>".encode("utf-8") + b"\x1c" + ggep
+        want = base64.b32encode(sha).decode()
+        self.assertEqual(g.parse_hit(hit_payload([(b"a", 1, ext)])).results[0].sha1, want)
+
+    def test_malformed_ggep_ends_the_walk(self):
+        bad = b"\xc3" + bytes([0x80 | 1]) + b"X" + bytes([0x40 | 60]) + b"ab"
+        ext = b"urn:sha1:CCCC\x1c" + bad + b"\x1curn:sha1:DDDD"
+        q = g.parse_query(b"\x00\x00" + b"\0" + ext)
+        self.assertEqual(q.urns, ["urn:sha1:CCCC"])
+
     def test_cobs_decode(self):
         for data in (b"", b"\x00", b"a\x00b", b"\x00\x00", bytes(range(1, 255)) * 2, b"x" * 254 + b"\x00"):
             self.assertEqual(g.cobs_decode(cobs_encode(data)), data)
