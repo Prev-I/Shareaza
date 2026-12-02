@@ -24,6 +24,11 @@ Reports contain no addresses and may be committed.
   equivalent forward if a client runs under WSL.
 - Shareaza: *Help -> Connection test*. gtk-gnutella: its firewall status. Both must say not
   firewalled for TCP and UDP. If either is firewalled, say so with `--note` in the report.
+- Clock check: the driver's clock (WSL) defines the slots and Shareaza stamps with the Windows
+  clock, so they must agree within 1 s. Compare `date +%s%3N` in WSL with
+  `powershell.exe -NoProfile -Command "[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()"`; if
+  they differ by more, fix the clock (for example `wsl --shutdown`, or a time sync) before the
+  session.
 
 ## 2. Setup
 

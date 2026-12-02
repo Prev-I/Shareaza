@@ -69,7 +69,7 @@ class ReportTest(unittest.TestCase):
         gt = trace(query(T0 + 100, "linux iso", 3), hit(T0 + 600, 3, [("a.iso", 5, SHA_A)]))
         text = report.build_report(sh, gt, SLOT, [])
         self.assertEqual(cell_row(text, "sends"), ["2", "1"])
-        self.assertEqual(cell_row(text, "hits"), ["2", "1"])
+        self.assertEqual(cell_row(text, "hit messages"), ["2", "1"])
         self.assertEqual(cell_row(text, "hits by transport (TCP / UDP)"), ["1 / 1", "1 / 0"])
         self.assertEqual(cell_row(text, "time to first hit (s)"), ["1.0", "0.5"])
         self.assertEqual(cell_row(text, "hits per 10 s window"), ["2", "1"])
@@ -84,10 +84,13 @@ class ReportTest(unittest.TestCase):
         self.assertEqual(cell_row(text, "sends"), ["1", "0"])
 
     def test_query_outside_slot_ignored(self):
-        sh = trace(query(T0 - 1, "linux iso", 1), query(T0 + 60_000, "linux iso", 2))
-        text = report.build_report(sh, trace(), SLOT, [])
+        two = SLOT + [{"query": "other words", "start_ms": T0 + 60_000, "end_ms": T0 + 120_000}]
+        sh = trace(query(T0 - 10_001, "linux iso", 1), query(T0 + 60_000, "linux iso", 2),
+                   query(T0 + 60_000, "linux iso", 3))
+        text = report.build_report(sh, trace(), two, [])
         self.assertEqual(cell_row(text, "sends"), ["0", "0"])
         self.assertEqual(cell_row(text, "unmatched queries"), ["0", "0"])
+        self.assertEqual(text.count("| unmatched queries | 2 | 0 |"), 1)
 
     def test_distinct_files(self):
         sh = trace(query(T0, "linux iso", 1),
@@ -123,7 +126,7 @@ class ReportTest(unittest.TestCase):
         bad = hit(T0 + 5, 1, None, payload=hit_payload([("a", 5, None)], (192, 0, 2, 1))[:20])
         sh = trace(query(T0, "linux iso", 1), bad, hit(T0 + 10, 1, [("b", 6, SHA_A)]))
         text = report.build_report(sh, trace(), SLOT, [])
-        self.assertEqual(cell_row(text, "hits"), ["1", "0"])
+        self.assertEqual(cell_row(text, "hit messages"), ["1", "0"])
         self.assertEqual(cell_row(text, "malformed messages"), ["1", "0"])
 
     def test_session_integrity_fields(self):
@@ -277,6 +280,62 @@ class FixRoundTest(unittest.TestCase):
         sh = trace(query(T0, "linux iso", 1), hit(T0 + 10_000, 1, [("a", 5, None)]))
         self.assertEqual(cell_row(report.build_report(sh, trace(), SLOT, []),
                                   "hits per 10 s window")[0], "0, 1")
+
+
+class AttributionTest(unittest.TestCase):
+    def test_send_before_start_counts(self):
+        sh = trace(query(T0 - 3_000, "linux iso", 1))
+        self.assertEqual(cell_row(report.build_report(sh, trace(), SLOT, []), "sends")[0], "1")
+
+    def test_send_after_end_counts_until_next_slot(self):
+        two = SLOT + [{"query": "other", "start_ms": T0 + 120_000, "end_ms": T0 + 180_000}]
+        sh = trace(query(T0 + 90_000, "linux iso", 1), query(T0 + 119_999, "linux iso", 2),
+                   query(T0 + 120_000, "linux iso", 3))
+        text = report.build_report(sh, trace(), two, [])
+        self.assertEqual(cell_row(text, "sends")[0], "2")
+
+    def test_zero_sends_is_a_condition_and_ratios_are_na(self):
+        sh = trace(query(T0, "linux iso", 1), hit(T0 + 10, 1, [("a", 5, SHA_A)]))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertIn("- no sends from gtk-gnutella for query 1", text)
+        self.assertNotIn("no sends from Shareaza", text)
+        self.assertEqual(cell_row(text, "ratio files (Shareaza / gtk-gnutella)")[0], "n/a")
+        text = report.build_report(trace(), trace(query(T0, "linux iso", 1)), SLOT, [])
+        self.assertIn("- no sends from Shareaza for query 1", text)
+        self.assertEqual(cell_row(text, "ratio hosts (Shareaza / gtk-gnutella)")[0], "n/a")
+
+    def test_reprobe_of_earlier_search_is_not_unmatched(self):
+        two = SLOT + [{"query": "other", "start_ms": T0 + 60_000, "end_ms": T0 + 120_000}]
+        sh = trace(query(T0, "linux iso", 1), query(T0 + 60_000, "other", 2),
+                   query(T0 + 70_000, "linux iso", 1), query(T0 + 80_000, "stray", 9))
+        text = report.build_report(sh, trace(), two, [])
+        self.assertEqual(cell_row(text, "unmatched queries"), ["0", "0"])
+        self.assertEqual(text.count("| unmatched queries | 1 | 0 |"), 1)
+
+
+class HitWindowTest(unittest.TestCase):
+    def test_hit_after_the_window_is_counted_apart(self):
+        sh = trace(query(T0 + 1_000, "linux iso", 1),
+                   hit(T0 + 2_000, 1, [("a", 5, SHA_A), ("b", 6, None)], host=1),
+                   hit(T0 + 61_001, 1, [("c", 7, None)], host=2))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertEqual(cell_row(text, "hit messages"), ["1", "0"])
+        self.assertEqual(cell_row(text, "hits after the slot"), ["1", "0"])
+        self.assertEqual(cell_row(text, "results"), ["2", "0"])
+        self.assertEqual(cell_row(text, "distinct files"), ["2", "0"])
+        self.assertEqual(cell_row(text, "distinct hosts"), ["1", "0"])
+        self.assertEqual(cell_row(text, "hits per 10 s window"), ["1", "none"])
+
+    def test_window_is_relative_to_the_clients_first_send(self):
+        sh = trace(query(T0 + 1_000, "linux iso", 1), hit(T0 + 60_999, 1, [("a", 5, None)]),
+                   hit(T0 + 61_000, 1, [("b", 5, None)]))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertEqual(cell_row(text, "hit messages")[0], "1")
+        self.assertEqual(cell_row(text, "hits after the slot")[0], "1")
+
+    def test_dispositions_are_labelled_results(self):
+        text = report.build_report(trace(), trace(), SLOT, [])
+        self.assertIn("| disposition | results |", text)
 
 
 class CliTest(unittest.TestCase):

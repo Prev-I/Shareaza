@@ -18,6 +18,7 @@ CLIENTS = ("Shareaza", "gtk-gnutella")
 WINDOW_MS = 10_000
 MINUTE_MS = 60_000
 REPLY_MS = 5_000
+SKEW_MS = 10_000    # a send this much before a slot's start still belongs to it
 DISPOSITIONS = ("shown", "bogus", "filtered", "dropped")
 
 
@@ -68,22 +69,52 @@ def decode_session(trace, origin):
     return s
 
 
-def group_slot(session, slot):
-    """Per-slot metrics of one client. Returns a dict."""
+def attribute_sends(session, slots):
+    """Assigns each outgoing query to a slot by its word set. A query belongs to
+    the slot whose words it carries when its time is in [start_ms - SKEW_MS, next
+    slot's start_ms); the last slot runs to the end of the session. Returns the
+    per-slot send lists and the MUIDs attributed to any slot."""
+    per_slot = []
+    attributed = set()
+    for i, slot in enumerate(slots):
+        want = _words(slot["query"])
+        lo = slot["start_ms"] - SKEW_MS
+        hi = slots[i + 1]["start_ms"] if i + 1 < len(slots) else None
+        sends = [q for q in session["queries"]
+                 if lo <= q[0] and (hi is None or q[0] < hi) and _words(q[2]) == want]
+        attributed.update(q[1] for q in sends)
+        per_slot.append(sends)
+    return per_slot, attributed
+
+
+def group_slot(session, slot, sends, attributed, next_start=None):
+    """Per-slot metrics of one client. Returns a dict.
+
+    `sends` are the slot's attributed sends. Hits count only inside the slot's
+    length from the client's own first send; later hits for the slot's MUIDs go
+    in `late`."""
     want = _words(slot["query"])
-    in_slot = [q for q in session["queries"] if slot["start_ms"] <= q[0] < slot["end_ms"]]
-    sends = [q for q in in_slot if _words(q[2]) == want]
+    lo = slot["start_ms"] - SKEW_MS
+    in_range = [q for q in session["queries"]
+                if lo <= q[0] and (next_start is None or q[0] < next_start)]
+    unmatched = [q for q in in_range if _words(q[2]) != want and q[1] not in attributed]
     muids = {q[1] for q in sends}
-    first_send = min((q[0] for q in session["queries"] if q[1] in muids), default=None)
-    hits = [h for h in session["hits"] if h[1] in muids]
+    first_send = min((q[0] for q in sends), default=None)
+    every = [h for h in session["hits"] if h[1] in muids]
+    if first_send is None:
+        every = []
+    limit = None if first_send is None else first_send + (slot["end_ms"] - slot["start_ms"])
+    hits = [h for h in every if h[0] < limit]
     files = set()
     hosts = set()
     firewalled = set()
+    results = 0
     for _t, _guid, _udp, hit in hits:
         host = (hit.ip, hit.port, hit.servent_guid)
         hosts.add(host)
         if hit.push is True:
             firewalled.add(host)
+        results += len(hit.results)
         for res in hit.results:
             files.add(res.sha1.upper() if res.sha1 else (res.name.casefold(), res.size))
     times = sorted(h[0] for h in hits)
@@ -94,15 +125,16 @@ def group_slot(session, slot):
             i = max(0, (t - base) // WINDOW_MS)
             windows.extend([0] * (i + 1 - len(windows)))
             windows[i] += 1
-    return {"sends": len(sends), "unmatched": len(in_slot) - len(sends), "hits": len(hits),
+    return {"sends": len(sends), "unmatched": len(unmatched), "hits": len(hits),
+            "late": len(every) - len(hits), "results": results,
             "files": len(files), "hosts": len(hosts), "firewalled": len(firewalled),
             "tcp": sum(1 for h in hits if not h[2]), "udp": sum(1 for h in hits if h[2]),
             "first_hit_s": max(0, times[0] - first_send) / 1000 if hits else None,
             "windows": windows}
 
 
-def ratio(a, b):
-    return "n/a" if b == 0 else "%.2f" % (a / b)
+def ratio(a, b, valid=True):
+    return "n/a" if b == 0 or not valid else "%.2f" % (a / b)
 
 
 def _table(header, rows):
@@ -113,11 +145,14 @@ def _table(header, rows):
 
 def render_slot(slot, sh, gt):
     seconds = lambda m: "n/a" if m["first_hit_s"] is None else "%.1f" % m["first_hit_s"]
+    both = sh["sends"] > 0 and gt["sends"] > 0
     windows = lambda m: ", ".join(map(str, m["windows"])) or "none"
     rows = [
         ("sends", sh["sends"], gt["sends"]),
         ("unmatched queries", sh["unmatched"], gt["unmatched"]),
-        ("hits", sh["hits"], gt["hits"]),
+        ("hit messages", sh["hits"], gt["hits"]),
+        ("hits after the slot", sh["late"], gt["late"]),
+        ("results", sh["results"], gt["results"]),
         ("distinct files", sh["files"], gt["files"]),
         ("distinct hosts", sh["hosts"], gt["hosts"]),
         ("firewalled hosts", sh["firewalled"], gt["firewalled"]),
@@ -125,8 +160,8 @@ def render_slot(slot, sh, gt):
          "%d / %d" % (gt["tcp"], gt["udp"])),
         ("time to first hit (s)", seconds(sh), seconds(gt)),
         ("hits per 10 s window", windows(sh), windows(gt)),
-        ("ratio files (Shareaza / gtk-gnutella)", ratio(sh["files"], gt["files"]), ""),
-        ("ratio hosts (Shareaza / gtk-gnutella)", ratio(sh["hosts"], gt["hosts"]), ""),
+        ("ratio files (Shareaza / gtk-gnutella)", ratio(sh["files"], gt["files"], both), ""),
+        ("ratio hosts (Shareaza / gtk-gnutella)", ratio(sh["hosts"], gt["hosts"], both), ""),
     ]
     return ["### %s" % _cell(slot["query"]), ""] + _table(("", *CLIENTS), rows) + [""]
 
@@ -226,8 +261,8 @@ def render_session(traces, sessions, facts):
 
     counts = dispositions(sessions[0])
     names = list(DISPOSITIONS) + sorted(set(counts) - set(DISPOSITIONS))
-    out += ["### Hit dispositions (Shareaza)", ""]
-    out += _table(("disposition", "hits"), [(n, counts[n]) for n in names]) + [""]
+    out += ["### Result dispositions (Shareaza)", ""]
+    out += _table(("disposition", "results"), [(n, counts[n]) for n in names]) + [""]
     return out
 
 
@@ -239,13 +274,20 @@ def build_report(shareaza, gtkg, slots, notes):
     sessions = tuple(decode_session(t, origin) for t in traces)
     facts = tuple(session_facts(s) for s in sessions)
     conditions = list(notes)
+    attribution = [attribute_sends(s, slots) for s in sessions]
+    for i, slot in enumerate(slots):
+        for name, (per_slot, _) in zip(CLIENTS, attribution):
+            if not per_slot[i]:
+                conditions.append("no sends from %s for query %d" % (name, i + 1))
     for name, t, f in zip(CLIENTS, traces, facts):
         conditions += incomplete_reasons(name, t, f)
     out = ["# G1 search comparison", "", "## Conditions", ""]
     out += ["- %s" % _cell(n) for n in conditions] or ["none"]
     out += ["", "## Per query", ""]
-    for slot in slots:
-        out += render_slot(slot, *(group_slot(s, slot) for s in sessions))
+    for i, slot in enumerate(slots):
+        next_start = slots[i + 1]["start_ms"] if i + 1 < len(slots) else None
+        out += render_slot(slot, *(group_slot(s, slot, a[0][i], a[1], next_start)
+                                   for s, a in zip(sessions, attribution)))
     out += render_session(traces, sessions, facts)
     return "\n".join(out) + "\n"
 

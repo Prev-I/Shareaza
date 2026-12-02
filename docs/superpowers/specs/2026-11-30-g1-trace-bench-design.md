@@ -162,7 +162,8 @@ report. Shareaza records no local address.
 
 **Times** *(designer's call)*:
 - Each client's times come from its own clock. Every metric is relative to that client's own
-  sending of the query, so the two clocks never need to agree.
+  sending of the query, but the driver's clock defines the slots, so the host clocks must agree
+  within about a second.
 - Shareaza stamps an outgoing TCP message when it is queued, because `SmartDump` runs right after
   `m_pOutbound->Add` (`G1Neighbour.cpp:235`), and an incoming one when it is parsed.
 - gtk-gnutella's records are stamped when the helper reads them from the pipe.
