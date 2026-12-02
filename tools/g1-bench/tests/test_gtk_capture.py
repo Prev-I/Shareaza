@@ -140,5 +140,11 @@ class CaptureTest(unittest.TestCase):
         self.assertEqual([n.split("\t")[0] for n in notes], ["start", "stop"])
 
 
+class SigtermTest(unittest.TestCase):
+    def test_handler_raises_keyboard_interrupt(self):
+        with self.assertRaises(KeyboardInterrupt):
+            gtk_capture._on_sigterm(15, None)
+
+
 if __name__ == "__main__":
     unittest.main()

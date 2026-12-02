@@ -25,13 +25,20 @@ def shareaza_magnet(query):
     return "magnet:?kt=" + urllib.parse.quote(query, safe="")
 
 
-def run_slots(queries, spacing, start_gtkg, start_shareaza, now_ms, sleep):
+def shell_quote(text):
+    """Quotes text as one gtk-gnutella shell token (double quotes; \\ and " escaped)."""
+    return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def run_slots(queries, spacing, start_gtkg, start_shareaza, now_ms, sleep, slots=None):
     """Runs the queries in order and returns the slots.
 
     Each query is started in both clients, then the slot lasts `spacing`
     seconds. All collaborators are passed in, so tests need no clock or process.
+    Completed slots are appended to `slots` (when given) as they finish, so the
+    caller keeps them if a later query fails or the run is interrupted.
     """
-    slots = []
+    slots = [] if slots is None else slots
     for query in queries:
         start = now_ms()
         start_gtkg(query)
@@ -43,13 +50,13 @@ def run_slots(queries, spacing, start_gtkg, start_shareaza, now_ms, sleep):
 
 def _gtkg_starter(gtkg, config_dir):
     def start(query):
-        run_shell(gtkg, config_dir, "search add " + query)
+        run_shell(gtkg, config_dir, "search add " + shell_quote(query))
     return start
 
 
-def _exe_starter(exe):
+def _exe_starter(exe, run=subprocess.run):
     def start(query):
-        subprocess.run([exe, shareaza_magnet(query)], check=True, timeout=30)
+        run([exe, shareaza_magnet(query)], check=True, timeout=30)
     return start
 
 
@@ -71,18 +78,25 @@ def main(argv):
     if args.spacing < 60:
         sys.stderr.write("drive.py: --spacing must be at least 60 seconds\n")
         return 2
+    slots = []
+    status = 0
     try:
         queries = load_queries(args.queries)
         start_shareaza = _manual_starter if args.manual else _exe_starter(args.shareaza_exe)
-        slots = run_slots(queries, args.spacing,
-                          _gtkg_starter(args.gtkg, args.config_dir), start_shareaza,
-                          lambda: int(time.time() * 1000), time.sleep)
+        run_slots(queries, args.spacing,
+                  _gtkg_starter(args.gtkg, args.config_dir), start_shareaza,
+                  lambda: int(time.time() * 1000), time.sleep, slots)
     except (ShellError, OSError, subprocess.SubprocessError) as e:
         sys.stderr.write("drive.py: %s\n" % e)
-        return 1
-    with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(slots, f, indent=1)
-    return 0
+        status = 1
+    except KeyboardInterrupt:
+        sys.stderr.write("drive.py: interrupted\n")
+        status = 130
+    finally:
+        # Keep the completed slots whatever happened.
+        with open(args.out, "w", encoding="utf-8") as f:
+            json.dump(slots, f, indent=1)
+    return status
 
 
 if __name__ == "__main__":

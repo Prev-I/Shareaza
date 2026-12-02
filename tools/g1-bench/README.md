@@ -30,6 +30,16 @@ Reports contain no addresses and may be committed.
 - Shareaza: G1 only (G2, eD2k, BitTorrent and DC++ off), leaf, `Gnutella1.Trace` on.
   `General.DebugLog` may be on, the report does not read it.
 - gtk-gnutella: leaf, sharing nothing.
+  - Build it from its checkout with `./build.sh` (the GTK2 interface). Prerequisites: the GTK2,
+    GLib and GnuTLS development packages, and bison. `./build.sh --unofficial` lets it run from
+    the checkout without installing. A topless build does not work: it cannot start searches.
+  - Run it under WSLg (its window shows on Windows) with `GTK_GNUTELLA_DIR=<config-dir>`
+    exported, so the tool's `--shell` calls reach the same instance and configuration.
+  - Leaf mode: `GTK_GNUTELLA_DIR=<config-dir> <gtkg> --shell`, then `set configured_peermode 0`
+    (0 is leaf); `print current_peermode` shows what it is running as.
+  - Shares nothing: `print shared_dirs_paths` must be empty.
+  - Firewall status for the host check: `print is_firewalled` (TCP) and
+    `print is_udp_firewalled` (UDP) must both be FALSE.
 - Same number of ultrapeers in both:
   - Shareaza `Gnutella1.NumHubs`: default 3, range 1 to 5.
   - gtk-gnutella `max_ultrapeers` ("Maximum amount of Ultrapeers we should connect to as a
@@ -40,6 +50,9 @@ Reports contain no addresses and may be committed.
   no existing capture file. The reader can lose a session that was appended after a torn record.
 
 ## 3. Warm-up
+
+Start `gtk_capture.py` (section 6) before the warm-up, so the per-minute table's minute 0 holds
+warm-up traffic for both clients.
 
 Wait until both clients hold their full number of ultrapeer connections, or a fixed time limit
 is reached, and record the limit. If the counts cannot be matched, or the warm-up ends at the
@@ -68,7 +81,8 @@ refuses less than 60. The README commands use 120.
 ## 5. Driving Shareaza
 
 The intended method is the magnet invocation: `drive.py --shareaza-exe <Shareaza.exe>` runs
-`<Shareaza.exe> "magnet:?kt=<url-encoded query>"` against the running client, which should start
+`<Shareaza.exe> "magnet:?kt=<url-encoded query>"` against the running client (Shareaza must
+already be running: a first instance started by `drive.py` would block until the timeout), which should start
 a G1 search with no click. This is to be confirmed at the first live check.
 
 Fallbacks, in order:
@@ -77,6 +91,9 @@ Fallbacks, in order:
    long random password, and off again afterwards. (Not implemented in `drive.py`.)
 2. `--manual`: `drive.py` prints `TYPE NOW: <query>` and waits for Enter. Type the query into a
    new search in Shareaza, then press Enter. gtk-gnutella is still driven automatically.
+
+With `--manual`, `start_ms` is taken before the prompt, so Shareaza starts later by the time you
+take to type: press Enter promptly.
 
 Each slot is a fresh search: never reuse a search window across slots.
 
@@ -88,15 +105,17 @@ Data folder. Start gtk-gnutella (leaf, sharing nothing) and Shareaza, wait for t
 then:
 
 ```bash
-python3 gtk_capture.py --gtkg <gtkg> --config-dir <config-dir> --out <runs>/gtkg.g1b &
-# (it keeps running; gtk-gnutella must already be up)
+# In its own terminal, with gtk-gnutella already up; leave it running:
+python3 gtk_capture.py --gtkg <gtkg> --config-dir <config-dir> --out <runs>/gtkg.g1b
+
+# In another terminal, after the warm-up:
 
 python3 drive.py --queries queries.txt --spacing 120 --gtkg <gtkg> \
     --config-dir <config-dir> --shareaza-exe <Shareaza.exe> --out <runs>/slots.json
 #   or, with --manual in place of --shareaza-exe <Shareaza.exe>
 
-# Stop the capture with Ctrl-C (or `kill -INT`) while gtk-gnutella is still running,
-# then stop both clients (see the session rules).
+# Stop the capture with Ctrl-C in its terminal (SIGTERM does the same) while gtk-gnutella is
+# still running, then stop both clients (see the session rules).
 python3 report.py --shareaza <Shareaza Data>/G1Trace.old.bin <Shareaza Data>/G1Trace.bin \
     --gtkg <runs>/gtkg.g1b --slots <runs>/slots.json --out <runs>/report.md \
     --note "warm-up ended at the time limit"
@@ -104,6 +123,9 @@ python3 dump.py <runs>/gtkg.g1b     # any trace, for inspection
 ```
 
 (Pass only the Shareaza files that exist; `G1Trace.old.bin` exists only after a rotation.)
+
+`drive.py` writes the slots it completed even if it fails or is interrupted with Ctrl-C (it
+then exits non-zero); the unfinished query has no slot.
 
 Session rules:
 

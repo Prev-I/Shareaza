@@ -90,7 +90,9 @@ sessions)*.
     own port forwarded. WSL2's default NAT would leave gtk-gnutella firewalled, so the host uses
     WSL's mirrored networking or an equivalent forward.
 - **gtk-gnutella** *(owner: the comparison reference)*:
-  - It is built from source in topless (headless) mode with `./build.sh --topless`.
+  - It is built from source with its GTK2 interface (`./build.sh`, which needs the GTK2
+    development package) and run on WSLg, because a topless build cannot start searches
+    (`gcu_search_gui_new_search` in `src/if/bridge/c2ui.c` returns FALSE when running topless).
   - It runs as a leaf that shares nothing.
   - It is driven through its shell. `search add <text>` starts a search (`src/shell/search.c`).
   - Its checkout's location is a parameter of the tool, never a path written into the fork.

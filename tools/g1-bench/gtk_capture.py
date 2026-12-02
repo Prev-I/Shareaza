@@ -10,6 +10,7 @@ destination is kept. The Gnutella message follows.
 import argparse
 import os
 import re
+import signal
 import stat
 import subprocess
 import struct
@@ -226,12 +227,18 @@ def capture(gtkg, config_dir, out_path, shell=None, now_ms=None):
     return 0
 
 
+def _on_sigterm(signum, frame):
+    # Take the same clean stop path as Ctrl-C: dump properties off, `stop` written.
+    raise KeyboardInterrupt
+
+
 def main(argv):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--gtkg", required=True, help="gtk-gnutella binary")
     p.add_argument("--config-dir", required=True, help="its configuration directory")
     p.add_argument("--out", required=True, help="bench file to write")
     args = p.parse_args(argv)
+    signal.signal(signal.SIGTERM, _on_sigterm)
     try:
         return capture(args.gtkg, args.config_dir, args.out)
     except (ShellError, OSError) as e:
