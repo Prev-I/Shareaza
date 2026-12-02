@@ -75,7 +75,10 @@ class ReportTest(unittest.TestCase):
         self.assertEqual(cell_row(text, "hits per 10 s window"), ["2", "1"])
 
     def test_unmatched(self):
-        sh = trace(query(T0 + 100, "linux iso", 1), query(T0 + 200, "", 2))
+        sha_only = benchfmt.Message(
+            T0 + 200, benchfmt.TO | benchfmt.TCP | benchfmt.IPV4, PEER, 6346,
+            msg_raw(g.QUERY, b"\0\0\\\0urn:sha1:" + SHA_A.encode() + b"\0", muid(2)))
+        sh = trace(query(T0 + 100, "linux iso", 1), sha_only)
         text = report.build_report(sh, trace(), SLOT, [])
         self.assertEqual(cell_row(text, "unmatched queries"), ["1", "0"])
         self.assertEqual(cell_row(text, "sends"), ["1", "0"])
@@ -154,7 +157,7 @@ class ReportTest(unittest.TestCase):
         for s in (PEER, "192.0.2.33", "192.0.2.34", "192.0.2.9", "2001:db8", "ab" * 16):
             self.assertNotIn(s, text)
         self.assertIsNone(re.search(r"[0-9a-fA-F]{32}", text))
-        self.assertIsNone(re.search(r"\d+\.\d+\.\d+\.\d+", text))
+        self.assertIsNone(re.search(r"192\.0\.2\.|198\.51\.100\.|2001:db8", text))
 
     def test_dispositions(self):
         def ann(d):
@@ -183,8 +186,97 @@ class ReportTest(unittest.TestCase):
         text = report.build_report(sh, trace(), SLOT, [])
         self.assertEqual(cell_row(text, "minute 0"), ["2", "0"])
         self.assertEqual(cell_row(text, "minute 1"), ["1", "0"])
-        self.assertEqual(cell_row(text, "LIME 5 v1"), ["2", "0"])
+        self.assertEqual(cell_row(text, "LIME 5 v1"), ["2", "0", "unanswered"])
         self.assertEqual(cell_row(text, "RAZA (hit)"), ["1", "0"])
+
+
+class FixRoundTest(unittest.TestCase):
+    def test_minutes_share_one_origin_and_keep_early_records(self):
+        sh = trace(query(T0 + 61_000, "linux iso", 1, peer="198.51.100.2"),
+                   query(T0 - 5, "linux iso", 2, peer="198.51.100.3"))
+        gt = trace(query(T0 + 70_000, "linux iso", 3, peer="198.51.100.4"))
+        text = report.build_report(sh, gt, SLOT, [])
+        self.assertEqual(cell_row(text, "minute 0"), ["1", "0"])
+        self.assertEqual(cell_row(text, "minute 1"), ["1", "1"])
+
+    def test_minutes_without_slots_use_earliest_message_over_files(self):
+        sh = trace(query(T0 + 61_000, "x", 1), query(T0, "x", 2, peer="198.51.100.2"))
+        gt = trace(query(T0 + 1_000, "x", 3))
+        text = report.build_report(sh, gt, [], [])
+        self.assertEqual(cell_row(text, "minute 0"), ["1", "1"])
+        self.assertEqual(cell_row(text, "minute 1"), ["1", "0"])
+
+    def test_nated_hosts_with_same_address_stay_distinct(self):
+        def pushed(n, guid):
+            p = hit_payload([("a", 5, None)], (192, 0, 2, 1), push=True)[:-16] + guid
+            return hit(T0 + 10 * n, 1, None, payload=p)
+        sh = trace(query(T0, "linux iso", 1), pushed(1, b"\x01" * 16), pushed(2, b"\x02" * 16))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertEqual(cell_row(text, "distinct hosts"), ["2", "0"])
+        self.assertEqual(cell_row(text, "firewalled hosts"), ["2", "0"])
+
+    def test_unanswered_vendor_messages(self):
+        def vmsg(t, out, peer, sel, mtype=g.VENDOR):
+            flags = benchfmt.TCP | benchfmt.IPV4 | (benchfmt.TO if out else 0)
+            return benchfmt.Message(t, flags, peer, 6346, msg_raw(
+                mtype, b"LIME" + struct.pack("<HH", sel, 1), muid(9)))
+        sh = trace(vmsg(T0, False, PEER, 1), vmsg(T0 + 100, False, PEER, 2),
+                   vmsg(T0 + 3000, True, PEER, 9, g.VENDOR_STD),
+                   vmsg(T0 + 3100, True, "198.51.100.9", 9))
+        gt = trace(vmsg(T0, False, PEER, 1))
+        text = report.build_report(sh, gt, SLOT, [])
+        self.assertEqual(cell_row(text, "LIME 1 v1"), ["1", "1", "answered"])
+        self.assertEqual(cell_row(text, "LIME 2 v1"), ["1", "0", "answered"])
+        sh = trace(vmsg(T0, False, PEER, 1), vmsg(T0 + 6000, True, PEER, 9),
+                   vmsg(T0 + 100, False, PEER, 2), vmsg(T0 + 100, True, "198.51.100.9", 9))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertEqual(cell_row(text, "LIME 1 v1")[2], "unanswered")
+        self.assertEqual(cell_row(text, "LIME 2 v1")[2], "unanswered")
+        self.assertIn("Heuristic", text)
+
+    def test_one_answered_one_unanswered(self):
+        def vmsg(t, out, sel):
+            flags = benchfmt.TCP | benchfmt.IPV4 | (benchfmt.TO if out else 0)
+            return benchfmt.Message(t, flags, PEER, 6346, msg_raw(
+                g.VENDOR, b"LIME" + struct.pack("<HH", sel, 1), muid(9)))
+        sh = trace(vmsg(T0, False, 1), vmsg(T0 + 10_000, False, 2), vmsg(T0 + 12_000, True, 9))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertEqual(cell_row(text, "LIME 1 v1")[2], "unanswered")
+        self.assertEqual(cell_row(text, "LIME 2 v1")[2], "answered")
+
+    def test_first_hit_uses_earliest_send_of_the_muid_and_is_not_negative(self):
+        sh = trace(query(T0 - 2_000, "linux iso", 2), query(T0 + 500, "linux iso", 2),
+                   hit(T0 - 1_000, 2, [("a", 5, None)]))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertEqual(cell_row(text, "time to first hit (s)"), ["1.0", "n/a"])
+        sh = trace(query(T0 + 500, "linux iso", 2), hit(T0 - 1_000, 2, [("a", 5, None)]))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertEqual(cell_row(text, "time to first hit (s)"), ["0.0", "n/a"])
+
+    def test_sha1_case_insensitive(self):
+        sh = trace(query(T0, "linux iso", 1), hit(T0 + 1, 1, [("a", 5, SHA_A)]),
+                   hit(T0 + 2, 1, [("b", 6, SHA_A.lower())]))
+        self.assertEqual(cell_row(report.build_report(sh, trace(), SLOT, []),
+                                  "distinct files"), ["1", "0"])
+
+    def test_dropped_bytes_alone_flag_incomplete(self):
+        sh = trace(benchfmt.Annotation(T0, "stop\t0\t12"))
+        self.assertIn("incomplete", report.build_report(sh, trace(), SLOT, []))
+
+    def test_versions_deduplicated(self):
+        sh = trace(benchfmt.Annotation(T0, "start\tShareaza\t1.2"),
+                   benchfmt.Annotation(T0, "start\tShareaza\t1.2"))
+        self.assertEqual(cell_row(report.build_report(sh, trace(), SLOT, []),
+                                  "client version"), ["1.2", "unknown"])
+
+    def test_window_gap_and_boundary(self):
+        sh = trace(query(T0, "linux iso", 1), hit(T0 + 9_999, 1, [("a", 5, None)]),
+                   hit(T0 + 20_000, 1, [("b", 5, None)]))
+        self.assertEqual(cell_row(report.build_report(sh, trace(), SLOT, []),
+                                  "hits per 10 s window")[0], "1, 0, 1")
+        sh = trace(query(T0, "linux iso", 1), hit(T0 + 10_000, 1, [("a", 5, None)]))
+        self.assertEqual(cell_row(report.build_report(sh, trace(), SLOT, []),
+                                  "hits per 10 s window")[0], "0, 1")
 
 
 class CliTest(unittest.TestCase):

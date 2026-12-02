@@ -17,6 +17,7 @@ import gnutella
 CLIENTS = ("Shareaza", "gtk-gnutella")
 WINDOW_MS = 10_000
 MINUTE_MS = 60_000
+REPLY_MS = 5_000
 DISPOSITIONS = ("shown", "bogus", "filtered", "dropped")
 
 
@@ -29,25 +30,27 @@ def _words(text):
     return frozenset(text.casefold().split())
 
 
-def decode_session(trace):
+def decode_session(trace, origin):
     """Parses a trace once. Returns a dict of the messages the report needs:
     queries (outgoing), hits (incoming), pongs and vendor messages, plus the
-    malformed count."""
+    malformed count. Peers are bucketed by minute from `origin`, which both
+    clients share; a message before it counts in minute 0."""
     s = {"queries": [], "hits": [], "pong_vendors": Counter(), "vendor_msgs": Counter(),
-         "malformed": 0, "peers": {}, "annotations": []}
-    first = None
+         "vendor_in": [], "vendor_out": {}, "malformed": 0, "peers": {}, "annotations": []}
     for r in trace.records:
         if isinstance(r, benchfmt.Annotation):
             s["annotations"].append(r.text)
             continue
-        if first is None:
-            first = r.time_ms
+        peer = (r.addr, r.port, r.udp)
         if not r.udp:
-            s["peers"].setdefault((r.time_ms - first) // MINUTE_MS, set()).add((r.addr, r.port))
+            minute = max(0, (r.time_ms - origin) // MINUTE_MS)
+            s["peers"].setdefault(minute, set()).add(peer[:2])
         try:
             h = gnutella.parse_header(r.raw)
             payload = r.raw[gnutella.HEADER_SIZE:gnutella.HEADER_SIZE + h.length]
             if r.outgoing:
+                if h.type in (gnutella.VENDOR, gnutella.VENDOR_STD):
+                    s["vendor_out"].setdefault(peer, []).append(r.time_ms)
                 if h.type == gnutella.QUERY:
                     s["queries"].append((r.time_ms, h.guid, gnutella.parse_query(payload).text))
             elif h.type == gnutella.HIT:
@@ -57,7 +60,9 @@ def decode_session(trace):
                 if vendor:
                     s["pong_vendors"][vendor] += 1
             elif h.type in (gnutella.VENDOR, gnutella.VENDOR_STD):
-                s["vendor_msgs"][gnutella.parse_vendor(payload)] += 1
+                vtype = gnutella.parse_vendor(payload)
+                s["vendor_msgs"][vtype] += 1
+                s["vendor_in"].append((vtype, r.time_ms, peer))
         except gnutella.MalformedMessage:
             s["malformed"] += 1
     return s
@@ -69,18 +74,18 @@ def group_slot(session, slot):
     in_slot = [q for q in session["queries"] if slot["start_ms"] <= q[0] < slot["end_ms"]]
     sends = [q for q in in_slot if _words(q[2]) == want]
     muids = {q[1] for q in sends}
+    first_send = min((q[0] for q in session["queries"] if q[1] in muids), default=None)
     hits = [h for h in session["hits"] if h[1] in muids]
     files = set()
     hosts = set()
     firewalled = set()
     for _t, _guid, _udp, hit in hits:
-        host = (hit.ip, hit.port)
+        host = (hit.ip, hit.port, hit.servent_guid)
         hosts.add(host)
         if hit.push is True:
             firewalled.add(host)
         for res in hit.results:
-            files.add(res.sha1 or (res.name.casefold(), res.size))
-    first_send = min((q[0] for q in sends), default=None)
+            files.add(res.sha1.upper() if res.sha1 else (res.name.casefold(), res.size))
     times = sorted(h[0] for h in hits)
     windows = []
     if hits:
@@ -92,7 +97,7 @@ def group_slot(session, slot):
     return {"sends": len(sends), "unmatched": len(in_slot) - len(sends), "hits": len(hits),
             "files": len(files), "hosts": len(hosts), "firewalled": len(firewalled),
             "tcp": sum(1 for h in hits if not h[2]), "udp": sum(1 for h in hits if h[2]),
-            "first_hit_s": (times[0] - first_send) / 1000 if hits else None,
+            "first_hit_s": max(0, times[0] - first_send) / 1000 if hits else None,
             "windows": windows}
 
 
@@ -139,7 +144,8 @@ def session_facts(session):
                 dropped[1] += int(fields[2])
             elif fields[0] == "dump-disabled":
                 disabled.append(fields[1] if len(fields) > 1 and fields[1] else "unknown")
-            elif fields[0] == "start" and len(fields) > 2:
+            elif (fields[0] == "start" and len(fields) > 2
+                  and fields[2] not in versions):
                 versions.append(fields[2])
         except (ValueError, IndexError):
             pass
@@ -150,8 +156,8 @@ def incomplete_reasons(name, trace, facts):
     reasons = []
     if facts["disabled"]:
         reasons.append("dump disabled (%s)" % ", ".join(facts["disabled"]))
-    if facts["dropped"][0]:
-        reasons.append("%d records dropped" % facts["dropped"][0])
+    if any(facts["dropped"]):
+        reasons.append("%d records / %d bytes dropped" % tuple(facts["dropped"]))
     if trace.damaged_bytes:
         reasons.append("%d damaged bytes" % trace.damaged_bytes)
     if trace.truncated_bytes:
@@ -166,6 +172,16 @@ def dispositions(session):
         if fields[0] == "hit" and len(fields) > 4:
             counts[fields[4]] += 1
     return counts
+
+
+def answered_types(session):
+    """Labels of the received vendor-message types with at least one instance
+    followed by an outgoing vendor message to the same peer within REPLY_MS."""
+    out = set()
+    for vtype, t, peer in session["vendor_in"]:
+        if any(t <= o <= t + REPLY_MS for o in session["vendor_out"].get(peer, ())):
+            out.add("%s %d v%d" % vtype)
+    return out
 
 
 def render_session(traces, sessions, facts):
@@ -199,9 +215,14 @@ def render_session(traces, sessions, facts):
 
     msgs = [Counter({"%s %d v%d" % k: v for k, v in s["vendor_msgs"].items()})
             for s in sessions]
+    answered = answered_types(sessions[0])
     out += ["### Vendor messages received", ""]
-    out += _table(("", *CLIENTS), [(k, msgs[0][k], msgs[1][k])
-                                   for k in sorted(set(msgs[0]) | set(msgs[1]))]) + [""]
+    out += _table(("", *CLIENTS, "Shareaza reply"), [
+        (k, msgs[0][k], msgs[1][k],
+         ("answered" if k in answered else "unanswered") if msgs[0][k] else "")
+        for k in sorted(set(msgs[0]) | set(msgs[1]))])
+    out += ["", "Heuristic: a type is answered when a received message of it was followed by "
+            "an outgoing vendor message to the same peer within %d s." % (REPLY_MS // 1000), ""]
 
     counts = dispositions(sessions[0])
     names = list(DISPOSITIONS) + sorted(set(counts) - set(DISPOSITIONS))
@@ -212,7 +233,10 @@ def render_session(traces, sessions, facts):
 
 def build_report(shareaza, gtkg, slots, notes):
     traces = (shareaza, gtkg)
-    sessions = tuple(decode_session(t) for t in traces)
+    # One minute origin for both clients, so a "minute N" row is the same wall-clock minute.
+    times = [r.time_ms for t in traces for r in t.records if isinstance(r, benchfmt.Message)]
+    origin = slots[0]["start_ms"] if slots else min(times, default=0)
+    sessions = tuple(decode_session(t, origin) for t in traces)
     facts = tuple(session_facts(s) for s in sessions)
     conditions = list(notes)
     for name, t, f in zip(CLIENTS, traces, facts):
