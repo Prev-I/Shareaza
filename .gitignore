@@ -339,3 +339,8 @@ pip-log.txt
 #Local work: git worktrees (one per session or task) and agent scratch
 /.worktrees/
 .superpowers/
+
+# G1 trace bench: raw traces and captures are never committed
+*.g1b
+G1Trace*.bin
+/tools/g1-bench/runs/

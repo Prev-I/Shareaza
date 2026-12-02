@@ -37,6 +37,9 @@ public:
 	BOOL			OnQueryAck(CG2Packet* pPacket, const SOCKADDR* pAddress, Hashes::Guid& oGUID);
 	BOOL			OnQueryHits(const CQueryHit* pHits);
 	WORD			OnQueryStatusRequest(const Hashes::Guid& oGUID);
+#ifdef SHAREAZA_G1_TRACE
+	bool			IsLocalSearch(const Hashes::Guid& oGUID);
+#endif
 
 protected:
 	typedef CList< CManagedSearch* > CSearchList;

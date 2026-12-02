@@ -42,6 +42,9 @@
 #include "ResultFilters.h"
 #include "WndSearch.h"
 #include "CtrlSearchDetailPanel.h"
+#ifdef SHAREAZA_G1_TRACE
+#include "G1Trace.h"
+#endif
 
 #ifdef _DEBUG
 #undef THIS_FILE
@@ -220,6 +223,15 @@ void CMatchList::AddHits(const CQueryHit* pHits, const CQuerySearch* pFilter)
 											// added to filesize maps without check) these hit has to be rejected.
 		{
 			// Skip bad hit
+#ifdef SHAREAZA_G1_TRACE
+			if ( Settings.Gnutella1.Trace && pFilter && pNext->m_nProtocol == PROTOCOL_G1 )
+			{
+				// Security.IsDenied counts rule hits, so it is not asked again here.
+				// A hit that is both banned and invalid is labelled invalid.
+				const bool bInvalid = pNext->m_sName.IsEmpty() || pNext->m_nSize == 0 || pNext->m_nSize == SIZE_UNKNOWN;
+				G1Trace.OnHit( pNext, "dropped", bInvalid ? "invalid" : "security" );
+			}
+#endif
 			continue;
 		}
 
@@ -229,6 +241,10 @@ void CMatchList::AddHits(const CQueryHit* pHits, const CQuerySearch* pFilter)
 			break;
 
 		pHit->m_bNew = m_bNew;
+
+#ifdef SHAREAZA_G1_TRACE
+		const BOOL bBogusOnArrival = pHit->m_bBogus;
+#endif
 
 		if ( pFilter )
 		{
@@ -275,6 +291,27 @@ void CMatchList::AddHits(const CQueryHit* pHits, const CQuerySearch* pFilter)
 		}
 
 		FilterHit( pHit );
+
+#ifdef SHAREAZA_G1_TRACE
+		// Every hit that gets here is added to the list below. The fate is worked out now,
+		// from the copy; it is recorded at the end of the loop body, once the file is known.
+		// pHit may be freed by then (a repeat hit is merged into the old one), so pNext is recorded.
+		LPCSTR pszTraceDisposition = "shown";
+		LPCSTR pszTraceReason = "-";
+		bool bTraceShown = true;
+		if ( pHit->m_bBogus )
+		{
+			pszTraceDisposition = "bogus";
+			bTraceShown = false;
+			pszTraceReason = bBogusOnArrival ? "invalid" : "schema";
+		}
+		else if ( ! pHit->m_bFiltered )
+		{
+			pszTraceDisposition = "filtered";
+			bTraceShown = false;
+			pszTraceReason = "window-filter";
+		}
+#endif
 
 		CMatchFile* pFile	= NULL;
 		FILESTATS Stats = {};
@@ -408,6 +445,19 @@ void CMatchList::AddHits(const CQueryHit* pHits, const CQuerySearch* pFilter)
 			pFile->m_pNextMD5 = *pMap;
 			*pMap = pFile;
 		}
+
+#ifdef SHAREAZA_G1_TRACE
+		if ( Settings.Gnutella1.Trace && pFilter && pNext->m_nProtocol == PROTOCOL_G1 )
+		{
+			// The window also hides whole files (DRM, suspicious, too few sources, not in library).
+			if ( bTraceShown && pFile->GetFilteredCount() == 0 )
+			{
+				pszTraceDisposition = "filtered";
+				pszTraceReason = "file-filter";
+			}
+			G1Trace.OnHit( pNext, pszTraceDisposition, pszTraceReason );
+		}
+#endif
 	}
 
 	UpdateStats();

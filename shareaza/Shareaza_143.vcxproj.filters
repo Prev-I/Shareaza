@@ -246,6 +246,9 @@
     <ClCompile Include="G1Packet.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="G1Trace.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="G2Neighbour.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -1366,6 +1369,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="G1Packet.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="G1Trace.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="G2Neighbour.h">

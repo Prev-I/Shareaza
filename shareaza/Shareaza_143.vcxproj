@@ -335,6 +335,11 @@
       <AdditionalOptions>/DRevisionDate=$(RevisionDate) %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
   </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(G1Trace)' == 'true'">
+    <ClCompile>
+      <PreprocessorDefinitions>SHAREAZA_G1_TRACE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="AlbumFolder.cpp" />
     <ClCompile Include="AntiVirus.cpp" />
@@ -407,6 +412,7 @@
     <ClCompile Include="FragmentedFile.cpp" />
     <ClCompile Include="G1Neighbour.cpp" />
     <ClCompile Include="G1Packet.cpp" />
+    <ClCompile Include="G1Trace.cpp" />
     <ClCompile Include="G2Neighbour.cpp" />
     <ClCompile Include="G2Packet.cpp" />
     <ClCompile Include="GGEP.cpp" />
@@ -820,6 +826,7 @@
     <ClInclude Include="FragmentedFile.h" />
     <ClInclude Include="G1Neighbour.h" />
     <ClInclude Include="G1Packet.h" />
+    <ClInclude Include="G1Trace.h" />
     <ClInclude Include="G2Neighbour.h" />
     <ClInclude Include="G2Packet.h" />
     <ClInclude Include="GGEP.h" />

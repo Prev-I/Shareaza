@@ -391,6 +391,10 @@ public:
 		DWORD		MaxHostsInPongs;			// The number of hosts included in the response of pings having SCP GGEP block
 		DWORD		MCastPingRate;				// Multicast ping rate (ticks)
 		DWORD		QueryGlobalThrottle;		// Multicast query rate (ticks)
+#ifdef SHAREAZA_G1_TRACE
+		bool		Trace;						// Write every G1 message to Data\G1Trace.bin
+		DWORD		TraceMaxSize;				// Size at which the trace rotates to G1Trace.old.bin
+#endif
 	} Gnutella1;
 
 	struct sGnutella2
