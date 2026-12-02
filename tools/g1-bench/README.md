@@ -1,0 +1,124 @@
+# G1 bench
+
+Measures how many files and distinct hosts Shareaza finds on Gnutella (G1) compared with
+gtk-gnutella, running the same queries at the same time from the same host. Python 3.10+,
+standard library only. Tests: `python3 -m unittest discover -s tests -t .`.
+
+| Tool | Purpose |
+|---|---|
+| `gtk_capture.py` | captures gtk-gnutella's traffic into a bench file |
+| `drive.py` | runs the query list in both clients and writes the time slots |
+| `report.py` | compares a Shareaza trace with a capture and writes a Markdown report |
+| `dump.py` | prints a trace, one line per record |
+
+Shareaza writes its own trace (`Data\G1Trace.bin` in its user profile, rotated to
+`G1Trace.old.bin`) when it is built with `/p:G1Trace=true` and `Gnutella1.Trace` is on.
+`Gnutella1.TraceMaxSize` (MB) sets the rotation size.
+
+Raw traces and captures are never committed (`*.g1b`, `G1Trace*.bin` and `runs/` are ignored).
+Reports contain no addresses and may be committed.
+
+## 1. Host check
+
+- Two forwarded ports, TCP and UDP, one pair per client, and WSL mirrored networking or an
+  equivalent forward if a client runs under WSL.
+- Shareaza: *Help -> Connection test*. gtk-gnutella: its firewall status. Both must say not
+  firewalled for TCP and UDP. If either is firewalled, say so with `--note` in the report.
+
+## 2. Setup
+
+- Shareaza: G1 only (G2, eD2k, BitTorrent and DC++ off), leaf, `Gnutella1.Trace` on.
+  `General.DebugLog` may be on, the report does not read it.
+- gtk-gnutella: leaf, sharing nothing.
+- Same number of ultrapeers in both:
+  - Shareaza `Gnutella1.NumHubs`: default 3, range 1 to 5.
+  - gtk-gnutella `max_ultrapeers` ("Maximum amount of Ultrapeers we should connect to as a
+    leaf"): default 4, range 0 to 5.
+  - Set both to the same value, for example 3. (gtk-gnutella's `up_connections`, default 42,
+    is for peer connections of ultrapeers and does not apply to a leaf.)
+- Start each session with no `G1Trace.bin` or `G1Trace.old.bin` in Shareaza's Data folder and
+  no existing capture file. The reader can lose a session that was appended after a torn record.
+
+## 3. Warm-up
+
+Wait until both clients hold their full number of ultrapeer connections, or a fixed time limit
+is reached, and record the limit. If the counts cannot be matched, or the warm-up ends at the
+limit, go on and say so with `--note`. The report's per-minute table counts everything before
+the first query in minute 0 (warm-up traffic included).
+
+## 4. Queries and spacing
+
+`queries.txt` holds about 20 queries (common media keywords, Linux distributions and freely
+licensed files, a few rare terms), one per line, `#` for comments. The owner may change it.
+
+Limits found in the sources:
+
+- gtk-gnutella `search_queue_spacing`: minimum seconds between two locally generated queries
+  to one connection; default 10, range 10 to 60. `search_reissue_timeout` (default 3600 s,
+  internal minimum 1800 s) only re-issues the same search, which does not happen within a slot.
+- Shareaza `Gnutella1.QueryThrottle`: seconds before the same neighbour is queried again;
+  default 120, range 30 to 3600. It is per neighbour and across searches, so a query started
+  sooner than this after the previous one may not be sent to that neighbour.
+
+Chosen spacing: **120 s**, the larger of the two defaults and above the 60 s floor. Lowering
+`Gnutella1.QueryThrottle` would allow less, but keep the default so the measurement does not
+change Shareaza's behaviour. `--spacing` is required (no hidden default) and `drive.py`
+refuses less than 60. The README commands use 120.
+
+## 5. Driving Shareaza
+
+The intended method is the magnet invocation: `drive.py --shareaza-exe <Shareaza.exe>` runs
+`<Shareaza.exe> "magnet:?kt=<url-encoded query>"` against the running client, which should start
+a G1 search with no click. This is to be confirmed at the first live check.
+
+Fallbacks, in order:
+
+1. `/remote/search` through the remote interface, with `Remote.Enable` on only for the test, a
+   long random password, and off again afterwards. (Not implemented in `drive.py`.)
+2. `--manual`: `drive.py` prints `TYPE NOW: <query>` and waits for Enter. Type the query into a
+   new search in Shareaza, then press Enter. gtk-gnutella is still driven automatically.
+
+Each slot is a fresh search: never reuse a search window across slots.
+
+## 6. The run
+
+Placeholders: `<gtkg>` is the gtk-gnutella binary, `<config-dir>` its configuration
+directory, `<runs>` a directory under `tools/g1-bench/runs/`, `<Shareaza Data>` Shareaza's
+Data folder. Start gtk-gnutella (leaf, sharing nothing) and Shareaza, wait for the warm-up,
+then:
+
+```bash
+python3 gtk_capture.py --gtkg <gtkg> --config-dir <config-dir> --out <runs>/gtkg.g1b &
+# (it keeps running; gtk-gnutella must already be up)
+
+python3 drive.py --queries queries.txt --spacing 120 --gtkg <gtkg> \
+    --config-dir <config-dir> --shareaza-exe <Shareaza.exe> --out <runs>/slots.json
+#   or, with --manual in place of --shareaza-exe <Shareaza.exe>
+
+# Stop the capture with Ctrl-C (or `kill -INT`) while gtk-gnutella is still running,
+# then stop both clients (see the session rules).
+python3 report.py --shareaza <Shareaza Data>/G1Trace.old.bin <Shareaza Data>/G1Trace.bin \
+    --gtkg <runs>/gtkg.g1b --slots <runs>/slots.json --out <runs>/report.md \
+    --note "warm-up ended at the time limit"
+python3 dump.py <runs>/gtkg.g1b     # any trace, for inspection
+```
+
+(Pass only the Shareaza files that exist; `G1Trace.old.bin` exists only after a rotation.)
+
+Session rules:
+
+- Neither client is ever left running on the network unattended. Shut gtk-gnutella down with
+  its shell's `shutdown` (`GTK_GNUTELLA_DIR=<config-dir> <gtkg> --shell`, then `shutdown`), and
+  close Shareaza.
+- Run `dump.py` and `report.py` after closing the client, or on a copy: rotation fails while a
+  reader holds the file.
+- `--note` text goes into the report verbatim. Never put addresses, host names or paths in it.
+- A session where the two clients were not equally reachable, or either capture has drops or is
+  marked invalid, is still reported but does not count toward the baseline.
+
+## 7. Baseline
+
+Three sessions that count, at different times of day, with the current `main`, saved as
+`docs/g1-bench/<date>-baseline.md`: for each query the ratio of Shareaza's to gtk-gnutella's
+distinct files and distinct responding hosts, with the median and quartiles over all queries
+and sessions, the absolute numbers, and a short reading of where Shareaza falls behind.
