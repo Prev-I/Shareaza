@@ -379,7 +379,7 @@ bool CSearchManager::IsLocalSearch(const Hashes::Guid& oGUID)
 	if ( ! oLock.Lock( 100 ) )
 		return false;
 
-	return Find( oGUID ) != NULL;
+	return ! ! Find( oGUID );
 }
 #endif // SHAREAZA_G1_TRACE
 
