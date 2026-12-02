@@ -6,7 +6,9 @@ import tempfile
 import unittest
 
 from benchfmt import CTRL, MAGIC, TO, read_trace
-from gtk_capture import (convert_stream, parse_property_value,
+import gtk_capture
+from benchfmt import Annotation
+from gtk_capture import (check_reply, convert_stream, parse_property_value,
                          refuse_if_filtered, ShellError)
 
 TCP, IPV4 = 0x02, 0x04
@@ -91,6 +93,51 @@ class ShellTest(unittest.TestCase):
         with self.assertRaises(ShellError) as e:
             refuse_if_filtered(lambda cmd: "Value: \"%s\"\n" % values[cmd.split()[1]])
         self.assertIn("dump_tx_to_addrs", str(e.exception))
+
+    def test_check_reply(self):
+        self.assertEqual(check_reply("Value: TRUE\n"), "Value: TRUE\n")
+        for bad in ("500-Error for: \"set x\"\n500 Unknown\n", "400 Bad\n"):
+            with self.assertRaises(ShellError):
+                check_reply(bad)
+
+
+class CaptureTest(unittest.TestCase):
+    def run_capture(self, tx_goes_off):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        out = os.path.join(d.name, "o.g1b")
+        state = {"prints": 0}
+
+        def shell(cmd):
+            if cmd == "version":
+                return "100 gtk-gnutella/1.2\n"
+            if cmd.startswith("print dump_") and "packets" not in cmd:
+                return 'Value: ""\n'
+            if cmd.startswith("print"):
+                state["prints"] += 1
+                if state["prints"] > 6:
+                    raise KeyboardInterrupt
+                off = tx_goes_off and "transmitted" in cmd and state["prints"] > 2
+                return "Value: %s\n" % ("FALSE" if off else "TRUE")
+            return ""
+
+        old_check, old_sleep = gtk_capture.CHECK_SECONDS, gtk_capture.time.sleep
+        gtk_capture.CHECK_SECONDS = 0
+        gtk_capture.time.sleep = lambda s: None
+        try:
+            gtk_capture.capture("unused", d.name, out, shell=shell, now_ms=lambda: 1)
+        finally:
+            gtk_capture.CHECK_SECONDS, gtk_capture.time.sleep = old_check, old_sleep
+        return [r.text for r in read_trace([out]).records if isinstance(r, Annotation)]
+
+    def test_one_direction_lost_is_reported_once(self):
+        notes = self.run_capture(True)
+        self.assertEqual(notes, ["start\tgtk-gnutella\tgtk-gnutella/1.2",
+                                 "dump-disabled\ttx", "stop\t0\t0"])
+
+    def test_no_loss_no_report(self):
+        notes = self.run_capture(False)
+        self.assertEqual([n.split("\t")[0] for n in notes], ["start", "stop"])
 
 
 if __name__ == "__main__":

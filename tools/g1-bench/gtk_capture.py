@@ -9,7 +9,9 @@ destination is kept. The Gnutella message follows.
 
 import argparse
 import os
+import re
 import stat
+import subprocess
 import struct
 import sys
 import threading
@@ -75,15 +77,29 @@ def parse_property_value(output):
     raise ShellError("unexpected shell reply: %r" % output.strip())
 
 
+_ERROR_LINE = re.compile(r"^[45]\d\d[ -]")
+_REPLY_CODE = re.compile(r"^\d{3}[ -]")
+
+
+def check_reply(output):
+    """Raises ShellError when the shell reports a rejected command."""
+    for line in output.splitlines():
+        if _ERROR_LINE.match(line):
+            raise ShellError("shell: " + line.strip())
+    return output
+
+
 def run_shell(gtkg, config_dir, command):
     """Sends one command to a running gtk-gnutella and returns its output."""
-    import subprocess
     env = dict(os.environ, GTK_GNUTELLA_DIR=os.path.abspath(config_dir))
-    done = subprocess.run([gtkg, "--shell"], input=command + "\n", env=env,
-                          capture_output=True, text=True, timeout=30)
+    try:
+        done = subprocess.run([gtkg, "--shell"], input=command + "\n", env=env,
+                              capture_output=True, text=True, timeout=30)
+    except subprocess.TimeoutExpired:
+        raise ShellError("%s --shell timed out on %r" % (gtkg, command))
     if done.returncode != 0:
         raise ShellError("%s --shell failed: %s" % (gtkg, done.stderr.strip()))
-    return done.stdout
+    return check_reply(done.stdout)
 
 
 def refuse_if_filtered(shell):
@@ -115,28 +131,39 @@ def _make_fifo(path):
     os.mkfifo(path, 0o600)
 
 
-def _pump(path, out, lock, now_ms, results, key):
+def _open_fifo(path):
     # gtk-gnutella opens the pipe without waiting, so a reader must exist first.
     # Holding a write end too keeps reads blocking instead of reporting end of
-    # file whenever gtk-gnutella closes its side.
+    # file whenever gtk-gnutella closes its side. Returns the read descriptor;
+    # the write end stays open until the process exits.
     fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK)
-    keep = os.open(path, os.O_WRONLY)
+    os.open(path, os.O_WRONLY)
     os.set_blocking(fd, True)
+    return fd
 
+
+def _pump(fd, out, lock, now_ms, results, key):
     def write(data):
         with lock:
-            out.write(data)
-            out.flush()
+            if not out.closed:
+                out.write(data)
+                out.flush()
 
     results[key] = convert_stream(_read_exact(fd), write, now_ms)
-    os.close(keep)
-    os.close(fd)
 
 
 def _annotate(out, lock, now_ms, text):
     with lock:
-        out.write(encode_annotation(now_ms(), text))
-        out.flush()
+        if not out.closed:
+            out.write(encode_annotation(now_ms(), text))
+            out.flush()
+
+
+def _guarded(shell, command):
+    try:
+        shell(command)
+    except (ShellError, OSError) as e:
+        sys.stderr.write("gtk_capture.py: %s failed: %s\n" % (command, e))
 
 
 def capture(gtkg, config_dir, out_path, shell=None, now_ms=None):
@@ -144,36 +171,58 @@ def capture(gtkg, config_dir, out_path, shell=None, now_ms=None):
     now_ms = now_ms or (lambda: int(time.time() * 1000))
     refuse_if_filtered(shell)
     version = (shell("version").strip().splitlines() or ["unknown"])[0]
+    version = _REPLY_CODE.sub("", version).replace("\t", " ")
     rx = os.path.join(config_dir, "packets_rx.dump")
     tx = os.path.join(config_dir, "packets_tx.dump")
     _make_fifo(rx)
     _make_fifo(tx)
     lock = threading.Lock()
     results = {}
+    reported = set()
+    props = {"rx": PROP_RX, "tx": PROP_TX}
+
+    def lost(key):
+        if key not in reported:
+            reported.add(key)
+            _annotate(out, lock, now_ms, "dump-disabled\t" + key)
+
+    def check():
+        for key, prop in props.items():
+            if parse_property_value(shell("print " + prop)) != "TRUE":
+                lost(key)
+        check_steps()
+
+    def check_steps():
+        for key, stats in list(results.items()):
+            if stats.out_of_step and ("step", key) not in reported:
+                reported.add(("step", key))
+                sys.stderr.write("gtk_capture.py: %s dump out of step after %d records\n"
+                                 % (key, stats.records))
+                lost(key)
+
     with open(out_path, "wb") as out:
         out.write(MAGIC)
-        _annotate(out, lock, now_ms, "start\tgtk-gnutella\t" + version.replace("\t", " "))
-        for key, path in (("rx", rx), ("tx", tx)):
-            threading.Thread(target=_pump, args=(path, out, lock, now_ms, results, key),
-                             daemon=True).start()
-        shell("set %s TRUE" % PROP_RX)
-        shell("set %s TRUE" % PROP_TX)
-        warned = False
+        _annotate(out, lock, now_ms, "start\tgtk-gnutella\t" + version)
         try:
+            for key, path in (("rx", rx), ("tx", tx)):
+                threading.Thread(target=_pump,
+                                 args=(_open_fifo(path), out, lock, now_ms, results, key),
+                                 daemon=True).start()
+            shell("set %s TRUE" % PROP_RX)
+            shell("set %s TRUE" % PROP_TX)
             while True:
                 time.sleep(CHECK_SECONDS)
-                if not warned and "TRUE" not in (
-                        parse_property_value(shell("print " + PROP_RX)),
-                        parse_property_value(shell("print " + PROP_TX))):
-                    _annotate(out, lock, now_ms, "dump-disabled")
-                    warned = True
+                check()
         except KeyboardInterrupt:
             pass
         finally:
-            shell("set %s FALSE" % PROP_RX)
-            shell("set %s FALSE" % PROP_TX)
+            _guarded(shell, "set %s FALSE" % PROP_RX)
+            _guarded(shell, "set %s FALSE" % PROP_TX)
             time.sleep(0.5)
-            _annotate(out, lock, now_ms, "stop\t0\t0")
+            try:
+                check_steps()
+            finally:
+                _annotate(out, lock, now_ms, "stop\t0\t0")
     return 0
 
 
