@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -64,6 +65,15 @@ def _manual_starter(query):
     input("TYPE NOW: %s  (press Enter once typed) " % query)
 
 
+def _prepare_out(path):
+    """Checks the slots file before the first query: creates its parent
+    directory and refuses to overwrite an existing file."""
+    if os.path.lexists(path):
+        raise FileExistsError("%s already exists; refusing to overwrite it" % path)
+    parent = os.path.dirname(os.path.abspath(path))
+    os.makedirs(parent, exist_ok=True)
+
+
 def main(argv):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--queries", required=True)
@@ -77,6 +87,11 @@ def main(argv):
     args = p.parse_args(argv)
     if args.spacing < 60:
         sys.stderr.write("drive.py: --spacing must be at least 60 seconds\n")
+        return 2
+    try:
+        _prepare_out(args.out)
+    except OSError as e:
+        sys.stderr.write("drive.py: %s\n" % e)
         return 2
     slots = []
     status = 0
@@ -92,10 +107,18 @@ def main(argv):
     except KeyboardInterrupt:
         sys.stderr.write("drive.py: interrupted\n")
         status = 130
+    except EOFError:
+        sys.stderr.write("drive.py: end of input, stopping\n")
+        status = 130
     finally:
-        # Keep the completed slots whatever happened.
-        with open(args.out, "w", encoding="utf-8") as f:
-            json.dump(slots, f, indent=1)
+        # Keep the completed slots whatever happened; no slot, no file.
+        if slots:
+            try:
+                with open(args.out, "x", encoding="utf-8") as f:
+                    json.dump(slots, f, indent=1)
+            except OSError as e:
+                sys.stderr.write("drive.py: cannot write the slots file: %s\n" % e)
+                status = status or 1
     return status
 
 

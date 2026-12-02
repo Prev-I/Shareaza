@@ -1,3 +1,8 @@
+import contextlib
+import io
+import json
+import os
+import tempfile
 import unittest
 
 import drive
@@ -92,6 +97,72 @@ class HelpersTest(unittest.TestCase):
 
     def test_magnet_url_encodes(self):
         self.assertEqual(shareaza_magnet("linux iso"), "magnet:?kt=linux%20iso")
+
+
+class MainTest(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.queries = os.path.join(self.dir.name, "q.txt")
+        with open(self.queries, "w") as f:
+            f.write("a\nb\n")
+        self.out = os.path.join(self.dir.name, "sub", "slots.json")
+        self.real = drive.run_slots
+        self.addCleanup(setattr, drive, "run_slots", self.real)
+
+    def main(self, run, *extra):
+        drive.run_slots = run
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            rc = drive.main(["--queries", self.queries, "--spacing", "60", "--gtkg", "g",
+                             "--config-dir", "c", "--manual", "--out", self.out, *extra])
+        return rc, err.getvalue()
+
+    @staticmethod
+    def completing(count, then=None):
+        def run(queries, spacing, g, s, now, sleep, slots):
+            slots.extend({"query": q, "start_ms": 1, "end_ms": 2} for q in queries[:count])
+            if then:
+                raise then
+        return run
+
+    def test_existing_out_is_refused_before_any_query(self):
+        os.makedirs(os.path.dirname(self.out))
+        with open(self.out, "w") as f:
+            f.write("keep")
+        ran = []
+        rc, err = self.main(lambda *a: ran.append(1))
+        self.assertEqual((rc, ran), (2, []))
+        self.assertIn("already exists", err)
+        with open(self.out) as f:
+            self.assertEqual(f.read(), "keep")
+
+    def test_parent_directory_is_created(self):
+        rc, _ = self.main(self.completing(2))
+        self.assertEqual(rc, 0)
+        with open(self.out) as f:
+            self.assertEqual(len(json.load(f)), 2)
+
+    def test_no_completed_slot_writes_nothing(self):
+        rc, _ = self.main(self.completing(0, KeyboardInterrupt()))
+        self.assertEqual(rc, 130)
+        self.assertFalse(os.path.exists(self.out))
+
+    def test_end_of_input_stops_like_ctrl_c(self):
+        rc, err = self.main(self.completing(1, EOFError()))
+        self.assertNotEqual(rc, 0)
+        self.assertNotIn("Traceback", err)
+        with open(self.out) as f:
+            self.assertEqual(len(json.load(f)), 1)
+
+    def test_write_error_is_reported_and_nonzero(self):
+        def run(queries, spacing, g, s, now, sleep, slots):
+            slots.append({"query": "a", "start_ms": 1, "end_ms": 2})
+            os.makedirs(self.out)    # the slots file can no longer be created
+        rc, err = self.main(run)
+        self.assertNotEqual(rc, 0)
+        self.assertIn("slots.json", err)
+        self.assertNotIn("Traceback", err)
 
 
 if __name__ == "__main__":
