@@ -37,7 +37,8 @@ def decode_session(trace, origin):
     malformed count. Peers are bucketed by minute from `origin`, which both
     clients share; a message before it counts in minute 0."""
     s = {"queries": [], "hits": [], "pong_vendors": Counter(), "vendor_msgs": Counter(),
-         "vendor_in": [], "vendor_out": {}, "malformed": 0, "peers": {}, "annotations": []}
+         "vendor_in": [], "vendor_out": {}, "malformed": 0, "peers": {}, "annotations": [],
+         "last_ms": max((r.time_ms for r in trace.records), default=None)}
     for r in trace.records:
         if isinstance(r, benchfmt.Annotation):
             s["annotations"].append(r.text)
@@ -171,24 +172,34 @@ def session_facts(session):
     dropped = [0, 0]
     disabled = []
     versions = []
+    open_session = False
     for text in session["annotations"]:
         fields = text.split("\t")
+        open_session = {"start": True, "stop": False}.get(fields[0], open_session)
         try:
             if fields[0] == "stop":
                 dropped[0] += int(fields[1])
                 dropped[1] += int(fields[2])
             elif fields[0] == "dump-disabled":
-                disabled.append(fields[1] if len(fields) > 1 and fields[1] else "unknown")
+                name = fields[1] if len(fields) > 1 and fields[1] else "unknown"
+                if len(fields) > 2 and fields[2]:
+                    name += " (%s)" % fields[2]
+                disabled.append(name)
             elif (fields[0] == "start" and len(fields) > 2
                   and fields[2] not in versions):
                 versions.append(fields[2])
         except (ValueError, IndexError):
             pass
-    return {"dropped": dropped, "disabled": sorted(set(disabled)), "versions": versions}
+    return {"dropped": dropped, "disabled": sorted(set(disabled)), "versions": versions,
+            "no_stop": open_session}
 
 
-def incomplete_reasons(name, trace, facts):
+def incomplete_reasons(name, trace, facts, last_ms=None, slots_end=None):
     reasons = []
+    if facts["no_stop"]:
+        reasons.append("ended without stop: client killed or capture aborted")
+    if last_ms is not None and slots_end is not None and last_ms < slots_end:
+        reasons.append("trace ends before the last query's slot")
     if facts["disabled"]:
         reasons.append("dump disabled (%s)" % ", ".join(facts["disabled"]))
     if any(facts["dropped"]):
@@ -274,13 +285,14 @@ def build_report(shareaza, gtkg, slots, notes):
     sessions = tuple(decode_session(t, origin) for t in traces)
     facts = tuple(session_facts(s) for s in sessions)
     conditions = list(notes)
+    slots_end = slots[-1]["end_ms"] if slots else None
     attribution = [attribute_sends(s, slots) for s in sessions]
     for i, slot in enumerate(slots):
         for name, (per_slot, _) in zip(CLIENTS, attribution):
             if not per_slot[i]:
                 conditions.append("no sends from %s for query %d" % (name, i + 1))
-    for name, t, f in zip(CLIENTS, traces, facts):
-        conditions += incomplete_reasons(name, t, f)
+    for name, t, f, s in zip(CLIENTS, traces, facts, sessions):
+        conditions += incomplete_reasons(name, t, f, s["last_ms"], slots_end)
     out = ["# G1 search comparison", "", "## Conditions", ""]
     out += ["- %s" % _cell(n) for n in conditions] or ["none"]
     out += ["", "## Per query", ""]

@@ -146,7 +146,7 @@ class ReportTest(unittest.TestCase):
 
     def test_complete_capture_not_flagged(self):
         sh = trace(benchfmt.Annotation(T0, "start\tShareaza\t1"),
-                   benchfmt.Annotation(T0 + 1, "stop\t0\t0"))
+                   benchfmt.Annotation(T0 + 60_000, "stop\t0\t0"))
         self.assertNotIn("incomplete", report.build_report(sh, trace(), SLOT, []).lower())
 
     def test_no_addresses(self):
@@ -336,6 +336,34 @@ class HitWindowTest(unittest.TestCase):
     def test_dispositions_are_labelled_results(self):
         text = report.build_report(trace(), trace(), SLOT, [])
         self.assertIn("| disposition | results |", text)
+
+
+class EarlyEndTest(unittest.TestCase):
+    def test_last_start_without_stop_is_flagged(self):
+        sh = trace(benchfmt.Annotation(T0, "start\tShareaza\t1"),
+                   benchfmt.Annotation(T0 + 1, "stop\t0\t0"),
+                   benchfmt.Annotation(T0 + 2, "start\tShareaza\t1"),
+                   benchfmt.Annotation(T0 + 70_000, "x"))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertIn("Shareaza capture is incomplete: ended without stop: "
+                      "client killed or capture aborted", text)
+
+    def test_stop_after_last_start_is_clean(self):
+        sh = trace(benchfmt.Annotation(T0, "start\tShareaza\t1"),
+                   benchfmt.Annotation(T0 + 70_000, "stop\t0\t0"))
+        self.assertNotIn("without stop", report.build_report(sh, trace(), SLOT, []))
+
+    def test_trace_ending_before_the_last_slot_is_flagged(self):
+        sh = trace(benchfmt.Annotation(T0, "start\tShareaza\t1"),
+                   benchfmt.Annotation(T0 + 59_999, "stop\t0\t0"))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertIn("trace ends before the last query's slot", text)
+
+    def test_disabled_cause_is_shown(self):
+        gt = trace(benchfmt.Annotation(T0, "dump-disabled\trx\tout-of-step"),
+                   benchfmt.Annotation(T0, "dump-disabled\tcapture-error"))
+        text = report.build_report(trace(), gt, SLOT, [])
+        self.assertEqual(cell_row(text, "dump disabled")[1], "capture-error, rx (out-of-step)")
 
 
 class CliTest(unittest.TestCase):

@@ -136,14 +136,17 @@ def _next_start(data, pos, end):
     return end
 
 
+def valid_flags(flags):
+    """True when a message's flags have only bits in 0x3F, exactly one of
+    UDP/TCP and exactly one of IPV4/IPV6."""
+    return (not flags & ~0x3F
+            and bin(flags & (UDP | TCP)).count("1") == 1
+            and bin(flags & (IPV4 | IPV6)).count("1") == 1)
+
+
 def _bad_message(data, body, end):
     """True when a message's flags or payload length are invalid."""
-    flags = data[body]
-    if flags & ~0x3F:
-        return True
-    if bin(flags & (UDP | TCP)).count("1") != 1:
-        return True
-    if bin(flags & (IPV4 | IPV6)).count("1") != 1:
+    if not valid_flags(data[body]):
         return True
     if end - body >= 19 + _GNUTELLA_HEADER:
         return struct.unpack_from("<I", data, body + 19 + 19)[0] > MAX_PAYLOAD

@@ -1,3 +1,4 @@
+import contextlib
 import io
 import os
 import socket
@@ -63,6 +64,13 @@ class ConvertStreamTest(unittest.TestCase):
         stats, out, _ = self.convert(dump_header(TCP | IPV4, "192.0.2.10", 6346) + big)
         self.assertTrue(stats.out_of_step)
         self.assertEqual((stats.records, out), (0, b""))
+
+    def test_invalid_header_flags_out_of_step(self):
+        good = dump_header(TCP | IPV4, "192.0.2.10", 6346) + MESSAGE
+        for flags in (0x42 | IPV4, TCP | 0x01 | IPV4, IPV4, TCP, TCP | IPV4 | 0x08):
+            stats, out, _ = self.convert(good + dump_header(flags, "192.0.2.11", 6346) + MESSAGE)
+            self.assertEqual((stats.records, stats.out_of_step), (1, True), hex(flags))
+            self.assertEqual(len(out), 9 + len(good) , hex(flags))
 
     def test_eof_mid_record(self):
         good = dump_header(TCP | IPV4, "192.0.2.10", 6346) + MESSAGE
@@ -134,6 +142,72 @@ class CaptureTest(unittest.TestCase):
         notes = self.run_capture(True)
         self.assertEqual(notes, ["start\tgtk-gnutella\tgtk-gnutella/1.2",
                                  "dump-disabled\ttx", "stop\t0\t0"])
+
+    def test_error_ends_capture_with_a_cause_before_stop(self):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        out = os.path.join(d.name, "o.g1b")
+        state = {"prints": 0}
+
+        def shell(cmd):
+            if cmd == "version":
+                return "100 gtk-gnutella/1.2\n"
+            if cmd.startswith("print"):
+                state["prints"] += 1
+                if state["prints"] > 5:
+                    raise ShellError("gone")
+                return 'Value: ""\n' if "packets" not in cmd else "Value: TRUE\n"
+            return ""
+
+        old = gtk_capture.CHECK_SECONDS
+        gtk_capture.CHECK_SECONDS = 0
+        try:
+            with self.assertRaises(ShellError):
+                gtk_capture.capture("unused", d.name, out, shell=shell, now_ms=lambda: 1)
+        finally:
+            gtk_capture.CHECK_SECONDS = old
+        notes = [r.text for r in read_trace([out]).records if isinstance(r, Annotation)]
+        self.assertEqual(notes, ["start\tgtk-gnutella\tgtk-gnutella/1.2",
+                                 "dump-disabled\tcapture-error", "stop\t0\t0"])
+
+    def test_out_of_step_is_reported_with_its_cause(self):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        out = os.path.join(d.name, "o.g1b")
+        state = {"prints": 0}
+
+        def feed():
+            fd = os.open(os.path.join(d.name, "packets_rx.dump"), os.O_WRONLY)
+            try:
+                os.write(fd, dump_header(TCP | IPV4, "192.0.2.10", 6346)
+                         + RAW_HEADER[:19] + struct.pack("<I", 0x00200000))
+            finally:
+                os.close(fd)
+
+        def shell(cmd):
+            if cmd == "version":
+                return "100 gtk-gnutella/1.2\n"
+            if cmd == "set %s TRUE" % gtk_capture.PROP_RX:
+                feed()
+            if cmd.startswith("print"):
+                state["prints"] += 1
+                if state["prints"] > 8:
+                    raise KeyboardInterrupt
+                return 'Value: ""\n' if "packets" not in cmd else "Value: TRUE\n"
+            return ""
+
+        old = gtk_capture.CHECK_SECONDS
+        gtk_capture.CHECK_SECONDS = 0
+        err = io.StringIO()
+        try:
+            with contextlib.redirect_stderr(err):
+                gtk_capture.capture("unused", d.name, out, shell=shell, now_ms=lambda: 1)
+        finally:
+            gtk_capture.CHECK_SECONDS = old
+        notes = [r.text for r in read_trace([out]).records if isinstance(r, Annotation)]
+        self.assertEqual(notes, ["start\tgtk-gnutella\tgtk-gnutella/1.2",
+                                 "dump-disabled\trx\tout-of-step", "stop\t0\t0"])
+        self.assertIn("rx dump out of step after 0 records", err.getvalue())
 
     def test_no_loss_no_report(self):
         notes = self.run_capture(False)

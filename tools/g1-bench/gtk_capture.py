@@ -19,7 +19,7 @@ import threading
 import time
 from collections import namedtuple
 
-from benchfmt import MAGIC, TO, encode_annotation
+from benchfmt import MAGIC, TO, encode_annotation, valid_flags
 
 DUMP_HEADER = 19
 GNUTELLA_HEADER = 23
@@ -42,7 +42,8 @@ def convert_stream(read, write, now_ms):
 
     read(n) returns n bytes, or fewer only at end of file. Stops at a clean
     end of file, or flags the stream out of step on a payload above 1 MiB or an
-    end of file inside a record.
+    end of file inside a record, or on a kept header whose flags the bench
+    reader would reject.
     """
     records = 0
     while True:
@@ -50,6 +51,8 @@ def convert_stream(read, write, now_ms):
         if not header:
             return CaptureStats(records, False)
         if len(header) < DUMP_HEADER:
+            return CaptureStats(records, True)
+        if not valid_flags(header[0]):
             return CaptureStats(records, True)
         if header[0] & TO:
             if len(read(DUMP_HEADER)) < DUMP_HEADER:
@@ -182,10 +185,11 @@ def capture(gtkg, config_dir, out_path, shell=None, now_ms=None):
     reported = set()
     props = {"rx": PROP_RX, "tx": PROP_TX}
 
-    def lost(key):
+    def lost(key, cause=None):
         if key not in reported:
             reported.add(key)
-            _annotate(out, lock, now_ms, "dump-disabled\t" + key)
+            _annotate(out, lock, now_ms,
+                      "dump-disabled\t" + key + ("\t" + cause if cause else ""))
 
     def check():
         for key, prop in props.items():
@@ -199,7 +203,7 @@ def capture(gtkg, config_dir, out_path, shell=None, now_ms=None):
                 reported.add(("step", key))
                 sys.stderr.write("gtk_capture.py: %s dump out of step after %d records\n"
                                  % (key, stats.records))
-                lost(key)
+                lost(key, "out-of-step")
 
     with open(out_path, "wb") as out:
         out.write(MAGIC)
@@ -216,6 +220,10 @@ def capture(gtkg, config_dir, out_path, shell=None, now_ms=None):
                 check()
         except KeyboardInterrupt:
             pass
+        except BaseException:
+            # Any other exit ends the capture early: say so before `stop`.
+            _annotate(out, lock, now_ms, "dump-disabled\tcapture-error")
+            raise
         finally:
             _guarded(shell, "set %s FALSE" % PROP_RX)
             _guarded(shell, "set %s FALSE" % PROP_TX)
