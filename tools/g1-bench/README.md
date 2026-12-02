@@ -39,7 +39,10 @@ Reports contain no addresses and may be committed.
     GLib and GnuTLS development packages, and bison. `./build.sh --unofficial` lets it run from
     the checkout without installing. A topless build does not work: it cannot start searches.
   - Run it under WSLg (its window shows on Windows) with `GTK_GNUTELLA_DIR=<config-dir>`
-    exported, so the tool's `--shell` calls reach the same instance and configuration.
+    exported, so the tool's `--shell` calls reach the same instance and configuration, and with
+    `LANGUAGE=C LC_MESSAGES=C` (or `LC_ALL=C`): the running instance translates the shell's
+    `Value: ` prefix (Italian: `Valore: `), and the tools read that prefix. Setting the
+    variables for the tools does not help, the instance's environment is what counts.
   - Leaf mode: `GTK_GNUTELLA_DIR=<config-dir> <gtkg> --shell`, then `set configured_peermode 0`
     (0 is leaf); `print current_peermode` shows what it is running as.
   - Shares nothing: `print shared_dirs_paths` must be empty.
@@ -68,6 +71,11 @@ the first query in minute 0 (warm-up traffic included).
 
 `queries.txt` holds about 20 queries (common media keywords, Linux distributions and freely
 licensed files, a few rare terms), one per line, `#` for comments. The owner may change it.
+
+Query texts must be plain ASCII words, with no all-digit word of 3 digits or fewer:
+gtk-gnutella canonizes and compacts the text before sending (`search.c`), and Shareaza drops
+short numeric words (`Strings.cpp`), so the two clients would send different words and the
+report could not match the sends.
 
 Limits found in the sources:
 
@@ -106,15 +114,15 @@ Each slot is a fresh search: never reuse a search window across slots.
 
 Placeholders: `<gtkg>` is the gtk-gnutella binary, `<config-dir>` its configuration
 directory, `<runs>` a directory under `tools/g1-bench/runs/`, `<Shareaza Data>` Shareaza's
-Data folder. Start gtk-gnutella (leaf, sharing nothing) and Shareaza, wait for the warm-up,
-then:
+Data folder. Start gtk-gnutella (leaf, sharing nothing) and Shareaza, then start the capture, then do the
+warm-up, then drive. The commands assume the current directory is `tools/g1-bench`:
 
 ```bash
-# In its own terminal, with gtk-gnutella already up; leave it running:
+# 1. In its own terminal, with gtk-gnutella already up, before the warm-up; leave it running:
+mkdir -p <runs>
 python3 gtk_capture.py --gtkg <gtkg> --config-dir <config-dir> --out <runs>/gtkg.g1b
 
-# In another terminal, after the warm-up:
-
+# 2. In another terminal, after the warm-up (--out must not exist yet):
 python3 drive.py --queries queries.txt --spacing 120 --gtkg <gtkg> \
     --config-dir <config-dir> --shareaza-exe <Shareaza.exe> --out <runs>/slots.json
 #   or, with --manual in place of --shareaza-exe <Shareaza.exe>
@@ -126,6 +134,12 @@ python3 report.py --shareaza <Shareaza Data>/G1Trace.old.bin <Shareaza Data>/G1T
     --note "warm-up ended at the time limit"
 python3 dump.py <runs>/gtkg.g1b     # any trace, for inspection
 ```
+
+The report attributes a client's query to a slot by its words when it was sent from 10 s
+before the slot starts until the next slot starts, counts hits only within the slot's length
+after that client's first send (later ones are listed as "hits after the slot"), and lists
+under Conditions a slot where a client sent nothing, a capture that has no `stop` or ends
+before the last slot, and a capture marked invalid.
 
 (Pass only the Shareaza files that exist; `G1Trace.old.bin` exists only after a rotation.)
 

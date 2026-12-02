@@ -165,5 +165,15 @@ class MainTest(unittest.TestCase):
         self.assertNotIn("Traceback", err)
 
 
+class QueriesFileTest(unittest.TestCase):
+    def test_queries_are_plain_ascii_without_short_numbers(self):
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        for q in load_queries(os.path.join(here, "queries.txt")):
+            self.assertTrue(q.isascii(), q)
+            for word in q.split():
+                self.assertTrue(word.isalnum(), q)
+                self.assertFalse(word.isdigit() and len(word) <= 3, q)
+
+
 if __name__ == "__main__":
     unittest.main()
