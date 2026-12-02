@@ -4,6 +4,21 @@ File: the 8-byte magic, then records. Record: u64 LE Unix time in ms, u8 kind
 (0 message, 1 annotation). Message: u8 flags, 16 address bytes, u16 BE port,
 then a Gnutella message (23-byte header, payload). Annotation: u16 LE length,
 then that many bytes of UTF-8.
+
+Damage. A record is invalid when its kind is neither 0 nor 1, when a message's
+flags have bits outside 0x3F or are not exactly one of UDP/TCP and exactly one
+of IPV4/IPV6, or when a message's payload length is above 1 MiB. On an invalid
+record the reader resynchronises: it scans forward byte by byte for the next
+offset where a `start` annotation begins (kind 1, a length that fits in the
+file, UTF-8 text beginning with "start<TAB>") and carries on from there. The
+skipped bytes are `damaged_bytes`, each skipped run counts once in
+`damaged_spans`; with no `start` ahead, the rest of the file is damage. Each
+file resynchronises on its own. Bad magic is an error, and a short tail is
+`truncated_bytes`.
+
+Known limit: when a torn record's own length field is intact, the reader may
+take the next session's first bytes as that record's payload and notice only
+later, or not at all. Start each session without an existing trace file.
 """
 
 import ipaddress
@@ -20,6 +35,7 @@ TO = 0x10
 CTRL = 0x20
 
 _GNUTELLA_HEADER = 23
+MAX_PAYLOAD = 1 << 20    # the capture helper's sanity cap
 
 
 class TraceFormatError(Exception):
@@ -57,6 +73,8 @@ class Annotation:
 class TraceRead:
     records: list
     truncated_bytes: int
+    damaged_bytes: int = 0
+    damaged_spans: int = 0
 
 
 def encode_message(time_ms, outgoing, udp, addr, port, raw):
@@ -82,33 +100,72 @@ def encode_annotation(time_ms, text):
     return struct.pack("<QBH", time_ms, 1, len(data)) + data
 
 
+def _valid_start(data, pos, end):
+    """True when a `start` annotation begins at pos and fits in the file."""
+    if end - pos < 11 or data[pos + 8] != 1:
+        return False
+    n = struct.unpack_from("<H", data, pos + 9)[0]
+    if end - pos - 11 < n:
+        return False
+    try:
+        text = data[pos + 11:pos + 11 + n].decode("utf-8")
+    except UnicodeDecodeError:
+        return False
+    return text.startswith("start\t")
+
+
+def _bad_message(data, body, end):
+    """True when a message's flags or payload length are invalid."""
+    flags = data[body]
+    if flags & ~0x3F:
+        return True
+    if bin(flags & (UDP | TCP)).count("1") != 1:
+        return True
+    if bin(flags & (IPV4 | IPV6)).count("1") != 1:
+        return True
+    if end - body >= 19 + _GNUTELLA_HEADER:
+        return struct.unpack_from("<I", data, body + 19 + 19)[0] > MAX_PAYLOAD
+    return False
+
+
 def _read_file(path, records):
-    """Appends the file's records; returns the number of truncated tail bytes."""
+    """Appends the file's records; returns (truncated bytes, damaged bytes,
+    damaged spans)."""
     with open(path, "rb") as f:
         data = f.read()
     if len(data) < len(MAGIC):
         if MAGIC.startswith(data):
-            return len(data)    # empty, or cut inside the magic
+            return len(data), 0, 0    # empty, or cut inside the magic
         raise TraceFormatError("%s: not a G1 bench trace (bad magic)" % path)
     if data[:len(MAGIC)] != MAGIC:
         raise TraceFormatError("%s: not a G1 bench trace (bad magic)" % path)
     pos = len(MAGIC)
     end = len(data)
+    damaged = 0
+    spans = 0
     while pos < end:
         if end - pos < 9:
-            return end - pos
+            return end - pos, damaged, spans
         time_ms, kind = struct.unpack_from("<QB", data, pos)
         body = pos + 9
+        if kind > 1 or (kind == 0 and end - body >= 1 and _bad_message(data, body, end)):
+            nxt = pos + 1
+            while nxt < end and not _valid_start(data, nxt, end):
+                nxt += 1
+            damaged += nxt - pos
+            spans += 1
+            pos = nxt
+            continue
         if kind == 0:
             if end - body < 19 + _GNUTELLA_HEADER:
-                return end - pos
+                return end - pos, damaged, spans
             flags = data[body]
             addr = data[body + 1:body + 17]
             port = struct.unpack_from(">H", data, body + 17)[0]
             plen = struct.unpack_from("<I", data, body + 19 + 19)[0]
             total = 19 + _GNUTELLA_HEADER + plen
             if end - body < total:
-                return end - pos
+                return end - pos, damaged, spans
             if flags & IPV6:
                 text = str(ipaddress.IPv6Address(addr))
             else:
@@ -116,23 +173,24 @@ def _read_file(path, records):
             records.append(Message(time_ms, flags, text, port,
                                    data[body + 19:body + total]))
             pos = body + total
-        elif kind == 1:
+        else:
             if end - body < 2:
-                return end - pos
+                return end - pos, damaged, spans
             n = struct.unpack_from("<H", data, body)[0]
             if end - body - 2 < n:
-                return end - pos
+                return end - pos, damaged, spans
             records.append(Annotation(
                 time_ms, data[body + 2:body + 2 + n].decode("utf-8", errors="replace")))
             pos = body + 2 + n
-        else:
-            raise TraceFormatError("%s: unknown record kind %d at offset %d" % (path, kind, pos))
-    return 0
+    return 0, damaged, spans
 
 
 def read_trace(paths):
     records = []
-    truncated = 0
+    truncated = damaged = spans = 0
     for path in paths:
-        truncated += _read_file(path, records)
-    return TraceRead(records, truncated)
+        t, d, s = _read_file(path, records)
+        truncated += t
+        damaged += d
+        spans += s
+    return TraceRead(records, truncated, damaged, spans)

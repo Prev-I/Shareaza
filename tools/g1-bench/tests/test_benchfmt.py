@@ -1,4 +1,5 @@
 import os
+import struct
 import tempfile
 import unittest
 
@@ -90,6 +91,90 @@ class BenchFormatTest(unittest.TestCase):
         t = read_trace([self.write("a.bin", MAGIC[:5])])
         self.assertEqual(t.records, [])
         self.assertEqual(t.truncated_bytes, 5)
+
+    def msg(self, t, flags=0x06):
+        rec = bytearray(encode_message(t, False, False, "192.0.2.1", 1, RAW))
+        rec[9] = flags
+        return bytes(rec)
+
+    def test_unknown_kind_resyncs(self):
+        a = encode_message(1, False, False, "192.0.2.1", 1, RAW)
+        b = encode_message(2, False, False, "192.0.2.2", 2, RAW)
+        garbage = bytes([7, 1, 2, 3, 4])
+        start = encode_annotation(3, "start\tX\t1")
+        c = encode_message(4, False, False, "192.0.2.3", 3, RAW)
+        t = read_trace([self.write("a.bin", MAGIC + a + b + garbage + start + c)])
+        self.assertEqual([r.time_ms for r in t.records], [1, 2, 3, 4])
+        self.assertEqual(t.damaged_bytes, 5)
+        self.assertEqual(t.damaged_spans, 1)
+        self.assertEqual(t.truncated_bytes, 0)
+
+    def test_bad_flags_resyncs(self):
+        bad = self.msg(1, 0x03 | 0x04)
+        data = (MAGIC + bad + encode_annotation(2, "start\tX\t1")
+                + encode_message(3, False, False, "192.0.2.1", 1, RAW))
+        t = read_trace([self.write("a.bin", data)])
+        self.assertEqual([r.time_ms for r in t.records], [2, 3])
+        self.assertEqual(t.damaged_bytes, len(bad))
+        self.assertEqual(t.damaged_spans, 1)
+        for flags in (0x06 | 0x40, 0x02, 0x06 | 0x08):
+            data = (MAGIC + self.msg(1, flags) + encode_annotation(2, "start\tX\t1"))
+            t = read_trace([self.write("b.bin", data)])
+            self.assertEqual(t.damaged_spans, 1)
+            self.assertEqual(len(t.records), 1)
+
+    def test_oversize_payload_resyncs(self):
+        bad = bytearray(encode_message(1, False, False, "192.0.2.1", 1, RAW))
+        bad[9 + 19 + 19:9 + 19 + 23] = struct.pack("<I", 0x00200000)
+        data = (MAGIC + bytes(bad) + encode_annotation(2, "start\tX\t1")
+                + encode_message(3, False, False, "192.0.2.1", 1, RAW))
+        t = read_trace([self.write("a.bin", data)])
+        self.assertEqual([r.time_ms for r in t.records], [2, 3])
+        self.assertEqual(t.damaged_bytes, len(bad))
+        self.assertEqual(t.damaged_spans, 1)
+
+    def test_damage_without_start(self):
+        good = encode_message(1, False, False, "192.0.2.1", 1, RAW)
+        data = MAGIC + good + bytes([9]) * 40
+        t = read_trace([self.write("a.bin", data)])
+        self.assertEqual(len(t.records), 1)
+        self.assertEqual(t.damaged_bytes, 40)
+        self.assertEqual(t.damaged_spans, 1)
+        self.assertEqual(t.truncated_bytes, 0)
+
+    def test_torn_tail_then_restart(self):
+        one = (encode_annotation(1, "start\tX\t1")
+               + encode_message(2, False, False, "192.0.2.1", 1, RAW))
+        torn = encode_message(3, False, False, "192.0.2.1", 1, RAW)[:9]
+        two = (encode_annotation(0x100, "start\tX\t1")
+               + encode_message(0x101, False, False, "192.0.2.1", 1, RAW)
+               + encode_annotation(0x102, "stop\t0\t0"))
+        t = read_trace([self.write("a.bin", MAGIC + one + torn + two)])
+        self.assertEqual([r.time_ms for r in t.records], [1, 2, 0x100, 0x101, 0x102])
+        self.assertEqual(t.damaged_bytes, len(torn))
+        self.assertEqual(t.damaged_spans, 1)
+
+    def test_candidate_must_fit_and_decode(self):
+        good = encode_message(1, False, False, "192.0.2.1", 1, RAW)
+        overrun = struct.pack("<QBH", 2, 1, 500) + b"start\tX\t1"
+        notutf8 = struct.pack("<QBH", 3, 1, 8) + b"start\t\xff\xfe"
+        real = encode_annotation(4, "start\tX\t1")
+        data = MAGIC + good + bytes([7]) + overrun + notutf8 + real
+        t = read_trace([self.write("a.bin", data)])
+        self.assertEqual([r.time_ms for r in t.records], [1, 4])
+        self.assertEqual(t.damaged_bytes, 1 + len(overrun) + len(notutf8))
+
+    def test_damage_does_not_spill_into_next_file(self):
+        rec = encode_message(1, False, False, "192.0.2.1", 1, RAW)
+        a = self.write("a.bin", MAGIC + rec + bytes([9]) * 40)
+        b = self.write("b.bin", MAGIC + rec)
+        t = read_trace([a, b])
+        self.assertEqual(len(t.records), 2)
+        self.assertEqual((t.damaged_bytes, t.damaged_spans), (40, 1))
+
+    def test_clean_file_has_no_damage(self):
+        t = read_trace([self.write("a.bin", MAGIC)])
+        self.assertEqual((t.damaged_bytes, t.damaged_spans), (0, 0))
 
 
 if __name__ == "__main__":
