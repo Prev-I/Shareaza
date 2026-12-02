@@ -154,6 +154,13 @@ class GnutellaTest(unittest.TestCase):
         q = g.parse_query(b"\x00\x00" + b"\0" + ext)
         self.assertEqual(q.urns, ["urn:sha1:CCCC"])
 
+    def test_malformed_ggep_block_is_dropped_whole(self):
+        sha = bytes(range(1, 21))
+        h = bytes([1]) + b"H" + bytes([0x40 | 21]) + b"\x01" + sha
+        corrupt = bytes([0x80 | 1]) + b"X" + bytes([0x40 | 60]) + b"ab"
+        ext = b"\xc3" + h + corrupt
+        self.assertIsNone(g.parse_hit(hit_payload([(b"a", 1, ext)])).results[0].sha1)
+
     def test_cobs_decode(self):
         for data in (b"", b"\x00", b"a\x00b", b"\x00\x00", bytes(range(1, 255)) * 2, b"x" * 254 + b"\x00"):
             self.assertEqual(g.cobs_decode(cobs_encode(data)), data)

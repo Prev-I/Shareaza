@@ -164,6 +164,42 @@ class BenchFormatTest(unittest.TestCase):
         self.assertEqual([r.time_ms for r in t.records], [1, 4])
         self.assertEqual(t.damaged_bytes, 1 + len(overrun) + len(notutf8))
 
+    def test_candidate_overrunning_the_file_is_not_a_candidate(self):
+        good = encode_message(1, False, False, "192.0.2.1", 1, RAW)
+        overrun = struct.pack("<QBH", 2, 1, 500) + b"start\tX\t1"
+        t = read_trace([self.write("a.bin", MAGIC + good + bytes([7]) + overrun)])
+        self.assertEqual(len(t.records), 1)
+        self.assertEqual(t.damaged_bytes, 1 + len(overrun))
+        self.assertEqual(t.damaged_spans, 1)
+        self.assertEqual(t.truncated_bytes, 0)
+
+    def test_torn_real_time_then_restart(self):
+        t1, t2 = 1_796_000_000_000, 1_796_000_005_000
+        one = (encode_annotation(t1, "start\tX\t1")
+               + encode_message(t1 + 1, False, False, "192.0.2.1", 1, RAW))
+        two = (encode_annotation(t2, "start\tX\t1")
+               + encode_message(t2 + 1, False, False, "192.0.2.1", 1, RAW)
+               + encode_annotation(t2 + 2, "stop\t0\t0"))
+        torn = encode_message(t1 + 2, False, False, "192.0.2.1", 1, RAW)
+        for cut in (3, 9, 17, 28):    # 10-16 and 22-24 hit the documented limit
+            t = read_trace([self.write("a.bin", MAGIC + one + torn[:cut] + two)])
+            self.assertEqual([r.time_ms for r in t.records],
+                             [t1, t1 + 1, t2, t2 + 1, t2 + 2], cut)
+            self.assertEqual((t.damaged_bytes, t.damaged_spans), (cut, 1), cut)
+            self.assertEqual(t.truncated_bytes, 0)
+
+    def test_payload_length_boundary(self):
+        def msg(plen):
+            raw = bytearray(RAW)
+            raw[19:23] = struct.pack("<I", plen)
+            return encode_message(1, False, False, "192.0.2.1", 1, bytes(raw) + bytes(plen))
+        ok = self.write("a.bin", MAGIC + msg(1 << 20))
+        t = read_trace([ok])
+        self.assertEqual((len(t.records), t.damaged_spans), (1, 0))
+        bad = MAGIC + msg((1 << 20) + 1) + encode_annotation(2, "start\tX\t1")
+        t = read_trace([self.write("b.bin", bad)])
+        self.assertEqual((len(t.records), t.damaged_spans), (1, 1))
+
     def test_damage_does_not_spill_into_next_file(self):
         rec = encode_message(1, False, False, "192.0.2.1", 1, RAW)
         a = self.write("a.bin", MAGIC + rec + bytes([9]) * 40)

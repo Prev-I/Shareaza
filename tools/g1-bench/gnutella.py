@@ -73,7 +73,8 @@ def ggep_items(data):
 
 def _ggep_block(data, start):
     """Parses the GGEP block at data[start] (its 0xC3 byte).
-    Returns (entries, end, ok); a malformed block keeps the entries before the damage."""
+    Returns (entries, end, ok). A malformed block yields no entries at all, as
+    Shareaza's CGGEPBlock::ReadFromPacket fails the whole block."""
     items = []
     pos = start + 1
     while pos < len(data):
@@ -81,14 +82,14 @@ def _ggep_block(data, start):
         pos += 1
         idlen = flags & 0x0F
         if idlen == 0 or pos + idlen > len(data):
-            return items, len(data), False
+            return [], len(data), False
         ident = _text(data[pos:pos + idlen])
         pos += idlen
         length = 0
         done = False
         for _ in range(3):
             if pos >= len(data):
-                return items, len(data), False
+                return [], len(data), False
             b = data[pos]
             pos += 1
             length = (length << 6) | (b & 0x3F)
@@ -96,7 +97,7 @@ def _ggep_block(data, start):
                 done = True
                 break
         if not done or pos + length > len(data):
-            return items, len(data), False
+            return [], len(data), False
         items.append((ident, flags, bytes(data[pos:pos + length])))
         pos += length
         if flags & 0x80:

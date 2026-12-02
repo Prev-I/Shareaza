@@ -5,7 +5,9 @@ File: the 8-byte magic, then records. Record: u64 LE Unix time in ms, u8 kind
 then a Gnutella message (23-byte header, payload). Annotation: u16 LE length,
 then that many bytes of UTF-8.
 
-Damage. A record is invalid when its kind is neither 0 nor 1, when a message's
+Damage. A record is invalid when its time is 2**42 ms or more (a real time is
+below 2**41, so a torn record's bytes mixed with the next session's are caught),
+when its kind is neither 0 nor 1, when a message's
 flags have bits outside 0x3F or are not exactly one of UDP/TCP and exactly one
 of IPV4/IPV6, or when a message's payload length is above 1 MiB. On an invalid
 record the reader resynchronises: it scans forward byte by byte for the next
@@ -16,9 +18,15 @@ skipped bytes are `damaged_bytes`, each skipped run counts once in
 file resynchronises on its own. Bad magic is an error, and a short tail is
 `truncated_bytes`.
 
-Known limit: when a torn record's own length field is intact, the reader may
-take the next session's first bytes as that record's payload and notice only
-later, or not at all. Start each session without an existing trace file.
+The format has no sync marker: a damaged span that holds a payload containing
+`start<TAB>...` bytes can resynchronise there, yielding a spurious annotation
+and usually a second damaged span.
+
+Known limit: a tear that leaves the reader taking the next session's first
+bytes as a payload length (for example a record cut 43 or 44 bytes in, inside
+its Gnutella header) makes the reader swallow that session's start, and
+possibly more, as the torn record's payload; it may notice only later, or not
+at all. Start each session without an existing trace file.
 """
 
 import ipaddress
@@ -35,6 +43,7 @@ TO = 0x10
 CTRL = 0x20
 
 _GNUTELLA_HEADER = 23
+MAX_TIME_MS = 1 << 42    # about year 2109; real times are below 2**41
 MAX_PAYLOAD = 1 << 20    # the capture helper's sanity cap
 
 
@@ -104,14 +113,26 @@ def _valid_start(data, pos, end):
     """True when a `start` annotation begins at pos and fits in the file."""
     if end - pos < 11 or data[pos + 8] != 1:
         return False
+    if struct.unpack_from("<Q", data, pos)[0] >= MAX_TIME_MS:
+        return False
     n = struct.unpack_from("<H", data, pos + 9)[0]
-    if end - pos - 11 < n:
+    if n < 6 or end - pos - 11 < n or not data.startswith(b"start\t", pos + 11):
         return False
     try:
-        text = data[pos + 11:pos + 11 + n].decode("utf-8")
+        data[pos + 11:pos + 11 + n].decode("utf-8")
     except UnicodeDecodeError:
         return False
-    return text.startswith("start\t")
+    return True
+
+
+def _next_start(data, pos, end):
+    """The offset of the first valid `start` annotation at or after pos, or end."""
+    i = data.find(b"start\t", pos + 11)
+    while i >= 0:
+        if _valid_start(data, i - 11, end):
+            return i - 11
+        i = data.find(b"start\t", i + 1)
+    return end
 
 
 def _bad_message(data, body, end):
@@ -148,10 +169,9 @@ def _read_file(path, records):
             return end - pos, damaged, spans
         time_ms, kind = struct.unpack_from("<QB", data, pos)
         body = pos + 9
-        if kind > 1 or (kind == 0 and end - body >= 1 and _bad_message(data, body, end)):
-            nxt = pos + 1
-            while nxt < end and not _valid_start(data, nxt, end):
-                nxt += 1
+        if (kind > 1 or time_ms >= MAX_TIME_MS
+                or kind == 0 and end - body >= 1 and _bad_message(data, body, end)):
+            nxt = _next_start(data, pos + 1, end)
             damaged += nxt - pos
             spans += 1
             pos = nxt
