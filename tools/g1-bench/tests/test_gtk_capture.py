@@ -1,0 +1,97 @@
+import io
+import os
+import socket
+import struct
+import tempfile
+import unittest
+
+from benchfmt import CTRL, MAGIC, TO, read_trace
+from gtk_capture import (convert_stream, parse_property_value,
+                         refuse_if_filtered, ShellError)
+
+TCP, IPV4 = 0x02, 0x04
+RAW_HEADER = bytes(range(16)) + bytes([0x00, 7, 1]) + struct.pack("<I", 5)
+MESSAGE = RAW_HEADER + b"hello"
+
+
+def dump_header(flags, ip, port):
+    return bytes([flags]) + socket.inet_aton(ip) + bytes(12) + struct.pack(">H", port)
+
+
+class ConvertStreamTest(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+
+    def convert(self, data):
+        out = bytearray()
+        stats = convert_stream(io.BytesIO(data).read, out.extend, lambda: 1700000000000)
+        path = os.path.join(self.dir.name, "t.g1b")
+        with open(path, "wb") as f:
+            f.write(MAGIC + bytes(out))
+        return stats, bytes(out), read_trace([path])
+
+    def test_rx_record(self):
+        data = dump_header(TCP | IPV4, "192.0.2.10", 6346) + MESSAGE
+        stats, _, trace = self.convert(data)
+        self.assertEqual(stats.records, 1)
+        self.assertFalse(stats.out_of_step)
+        m = trace.records[0]
+        self.assertFalse(m.outgoing)
+        self.assertEqual((m.time_ms, m.addr, m.port, m.raw),
+                         (1700000000000, "192.0.2.10", 6346, MESSAGE))
+
+    def test_tx_record_drops_from(self):
+        data = (dump_header(TCP | IPV4 | TO, "192.0.2.20", 6347)
+                + dump_header(TCP | IPV4, "198.51.100.7", 6346) + MESSAGE)
+        stats, _, trace = self.convert(data)
+        self.assertEqual(stats.records, 1)
+        m = trace.records[0]
+        self.assertTrue(m.outgoing)
+        self.assertEqual((m.addr, m.port, m.raw), ("192.0.2.20", 6347, MESSAGE))
+
+    def test_ctrl_kept(self):
+        data = (dump_header(TCP | IPV4 | TO | CTRL, "192.0.2.20", 6347)
+                + dump_header(TCP | IPV4, "198.51.100.7", 6346) + MESSAGE)
+        _, _, trace = self.convert(data)
+        self.assertEqual(trace.records[0].flags, TCP | IPV4 | TO | CTRL)
+
+    def test_oversize_out_of_step(self):
+        big = RAW_HEADER[:19] + struct.pack("<I", 0x00200000)
+        stats, out, _ = self.convert(dump_header(TCP | IPV4, "192.0.2.10", 6346) + big)
+        self.assertTrue(stats.out_of_step)
+        self.assertEqual((stats.records, out), (0, b""))
+
+    def test_eof_mid_record(self):
+        good = dump_header(TCP | IPV4, "192.0.2.10", 6346) + MESSAGE
+        data = good + dump_header(TCP | IPV4, "192.0.2.11", 6346) + MESSAGE[:-2]
+        stats, _, trace = self.convert(data)
+        self.assertTrue(stats.out_of_step)
+        self.assertEqual((stats.records, len(trace.records)), (1, 1))
+
+    def test_clean_eof(self):
+        stats, out, _ = self.convert(b"")
+        self.assertEqual((stats.records, stats.out_of_step, out), (0, False, b""))
+
+
+class ShellTest(unittest.TestCase):
+    def test_parse_property_value(self):
+        self.assertEqual(parse_property_value("Value: \"\"\n"), "")
+        self.assertEqual(parse_property_value("Value: \"192.0.2.1\"\n"), "192.0.2.1")
+        self.assertEqual(parse_property_value("Value: TRUE\n"), "TRUE")
+
+    def test_parse_property_value_rejects_error(self):
+        with self.assertRaises(ShellError):
+            parse_property_value("500-Error for: \"print x\"\n500 Unknown property\n")
+
+    def test_refuse_if_filtered(self):
+        values = {"dump_rx_addrs": "", "dump_tx_from_addrs": "", "dump_tx_to_addrs": ""}
+        refuse_if_filtered(lambda cmd: "Value: \"%s\"\n" % values[cmd.split()[1]])
+        values["dump_tx_to_addrs"] = "198.51.100.1"
+        with self.assertRaises(ShellError) as e:
+            refuse_if_filtered(lambda cmd: "Value: \"%s\"\n" % values[cmd.split()[1]])
+        self.assertIn("dump_tx_to_addrs", str(e.exception))
+
+
+if __name__ == "__main__":
+    unittest.main()
