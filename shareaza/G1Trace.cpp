@@ -465,14 +465,15 @@ void CG1Trace::OnHit(const CQueryHit* pHit, LPCSTR pszDisposition, LPCSTR pszRea
 
 void CG1Trace::OnHitsDropped(const CQueryHit* pHits, LPCSTR pszReason)
 {
-	if ( ! Settings.Gnutella1.Trace || m_bShutdown.load() )
+	if ( ! Settings.Gnutella1.Trace || m_bShutdown.load() || ! pHits )
+		return;
+
+	// All hits of a chain answer the same query, so the search manager is asked once.
+	if ( pHits->m_nProtocol != PROTOCOL_G1 || ! SearchManager.IsLocalSearch( pHits->m_oSearchID ) )
 		return;
 
 	for ( const CQueryHit* pHit = pHits ; pHit ; pHit = pHit->m_pNext )
-	{
-		if ( pHit->m_nProtocol == PROTOCOL_G1 && SearchManager.IsLocalSearch( pHit->m_oSearchID ) )
-			OnHit( pHit, "dropped", pszReason );
-	}
+		OnHit( pHit, "dropped", pszReason );
 }
 
 void CG1Trace::Push(std::vector< uint8_t >&& oRecord)
