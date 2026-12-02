@@ -147,6 +147,12 @@ public:
 		{
 			Fail( oRecords, nWritten, ERROR_NOT_ENOUGH_MEMORY );
 		}
+
+		// At shutdown no stop line follows a failed trace, so what it lost, and
+		// anything else not yet reported, goes to the log here.
+		if ( bFinal )
+			LogUnwritten( m_oQueue.DroppedRecords() + m_nLostRecords - m_nBaseRecords,
+				m_oQueue.DroppedBytes() + m_nLostBytes - m_nBaseBytes );
 	}
 
 private:
@@ -238,6 +244,8 @@ private:
 
 		if ( bClose )
 		{
+			// The stop line is in the file; the log says the same.
+			LogUnwritten( nDroppedRecords - m_nBaseRecords, nDroppedBytes - m_nBaseBytes );
 			m_nBaseRecords = nDroppedRecords;
 			m_nBaseBytes = nDroppedBytes;
 		}
@@ -322,6 +330,16 @@ private:
 		if ( ! MoveFileEx( m_sPath, m_sOldPath, MOVEFILE_REPLACE_EXISTING ) )
 			return false;
 		return OpenFile();
+	}
+
+	// Tells the log that a measurement is incomplete. Nothing if nothing is lost.
+	void LogUnwritten(uint64_t nRecords, uint64_t nBytes) const
+	{
+		if ( nRecords == 0 && nBytes == 0 )
+			return;
+		theApp.Message( MSG_ERROR,
+			_T("G1 trace: %I64u records (%I64u bytes) were not written"),
+			(unsigned __int64)nRecords, (unsigned __int64)nBytes );
 	}
 
 	// Counts records [nFrom, end) as lost.

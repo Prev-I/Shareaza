@@ -298,14 +298,17 @@ void CMatchList::AddHits(const CQueryHit* pHits, const CQuerySearch* pFilter)
 		// pHit may be freed by then (a repeat hit is merged into the old one), so pNext is recorded.
 		LPCSTR pszTraceDisposition = "shown";
 		LPCSTR pszTraceReason = "-";
+		bool bTraceShown = true;
 		if ( pHit->m_bBogus )
 		{
 			pszTraceDisposition = "bogus";
+			bTraceShown = false;
 			pszTraceReason = bBogusOnArrival ? "invalid" : "schema";
 		}
 		else if ( ! pHit->m_bFiltered )
 		{
 			pszTraceDisposition = "filtered";
+			bTraceShown = false;
 			pszTraceReason = "window-filter";
 		}
 #endif
@@ -447,7 +450,7 @@ void CMatchList::AddHits(const CQueryHit* pHits, const CQuerySearch* pFilter)
 		if ( Settings.Gnutella1.Trace && pFilter && pNext->m_nProtocol == PROTOCOL_G1 )
 		{
 			// The window also hides whole files (DRM, suspicious, too few sources, not in library).
-			if ( pszTraceDisposition[ 0 ] == 's' && pFile->GetFilteredCount() == 0 )
+			if ( bTraceShown && pFile->GetFilteredCount() == 0 )
 			{
 				pszTraceDisposition = "filtered";
 				pszTraceReason = "file-filter";
