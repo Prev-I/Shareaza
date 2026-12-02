@@ -181,12 +181,19 @@ class BenchFormatTest(unittest.TestCase):
                + encode_message(t2 + 1, False, False, "192.0.2.1", 1, RAW)
                + encode_annotation(t2 + 2, "stop\t0\t0"))
         torn = encode_message(t1 + 2, False, False, "192.0.2.1", 1, RAW)
-        for cut in (3, 9, 17, 28):    # 10-16 and 22-24 hit the documented limit
-            t = read_trace([self.write("a.bin", MAGIC + one + torn[:cut] + two)])
-            self.assertEqual([r.time_ms for r in t.records],
-                             [t1, t1 + 1, t2, t2 + 1, t2 + 2], cut)
-            self.assertEqual((t.damaged_bytes, t.damaged_spans), (cut, 1), cut)
-            self.assertEqual(t.truncated_bytes, 0)
+        # Cuts after the flags byte may take session 2's bytes as a length (see the
+        # module docstring); these are the cuts this fixture recovers from.
+        caught = (set(range(1, 10)) | set(range(17, 22)) | set(range(25, 40))
+                  | {41, 42} | set(range(45, len(torn))))
+        for cut in range(1, len(torn)):
+            with self.subTest(cut=cut):
+                t = read_trace([self.write("a.bin", MAGIC + one + torn[:cut] + two)])
+                self.assertEqual([r.time_ms for r in t.records[:2]], [t1, t1 + 1])
+                if cut in caught:
+                    self.assertEqual([r.time_ms for r in t.records],
+                                     [t1, t1 + 1, t2, t2 + 1, t2 + 2])
+                    self.assertEqual((t.damaged_bytes, t.damaged_spans), (cut, 1))
+                    self.assertEqual(t.truncated_bytes, 0)
 
     def test_payload_length_boundary(self):
         def msg(plen):

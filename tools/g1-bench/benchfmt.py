@@ -6,8 +6,7 @@ then a Gnutella message (23-byte header, payload). Annotation: u16 LE length,
 then that many bytes of UTF-8.
 
 Damage. A record is invalid when its time is 2**42 ms or more (a real time is
-below 2**41, so a torn record's bytes mixed with the next session's are caught),
-when its kind is neither 0 nor 1, when a message's
+below 2**41, so a record torn inside its time field reads as invalid), when its kind is neither 0 nor 1, when a message's
 flags have bits outside 0x3F or are not exactly one of UDP/TCP and exactly one
 of IPV4/IPV6, or when a message's payload length is above 1 MiB. On an invalid
 record the reader resynchronises: it scans forward byte by byte for the next
@@ -22,11 +21,13 @@ The format has no sync marker: a damaged span that holds a payload containing
 `start<TAB>...` bytes can resynchronise there, yielding a spurious annotation
 and usually a second damaged span.
 
-Known limit: a tear that leaves the reader taking the next session's first
-bytes as a payload length (for example a record cut 43 or 44 bytes in, inside
-its Gnutella header) makes the reader swallow that session's start, and
-possibly more, as the torn record's payload; it may notice only later, or not
-at all. Start each session without an existing trace file.
+Known limit: the reader notices a tear only when the bytes after it form an
+invalid record. A message torn after its flags byte, or an annotation torn after
+its kind byte, takes its length (or, if the length was written, its payload)
+from the next session's bytes. Unless that length is above 1 MiB, the next
+session's `start` is consumed as part of the torn record. That session is then
+lost as damage or as a truncated tail. Whether a given tear is caught depends
+on the bytes that follow. Start each session without an existing trace file.
 """
 
 import ipaddress
