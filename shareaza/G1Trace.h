@@ -55,6 +55,10 @@ public:
 	// pszDisposition is shown, bogus, filtered or dropped.
 	void OnHit(const CQueryHit* pHit, LPCSTR pszDisposition, LPCSTR pszReason);
 
+	// Records "dropped" for each G1 hit in the chain that belongs to a local search.
+	// For hits discarded before they reach a search window.
+	void OnHitsDropped(const CQueryHit* pHits, LPCSTR pszReason);
+
 	// Writes what is queued, closes the trace and joins the writer. Called once, at exit.
 	void Shutdown();
 

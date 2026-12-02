@@ -45,6 +45,9 @@
 #include "Statistics.h"
 #include "VendorCache.h"
 #include "XML.h"
+#ifdef SHAREAZA_G1_TRACE
+#include "G1Trace.h"
+#endif
 
 #ifdef _DEBUG
 #undef THIS_FILE
@@ -863,6 +866,9 @@ BOOL CG1Packet::OnCommonHit(const SOCKADDR_IN* pHost)
 
 	if ( Security.IsDenied( &pHits->m_pAddress ) )
 	{
+#ifdef SHAREAZA_G1_TRACE
+		G1Trace.OnHitsDropped( pHits, "security" );
+#endif
 		Statistics.Current.Gnutella1.Dropped++;
 		pHits->Delete();
 		return TRUE;

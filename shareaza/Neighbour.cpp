@@ -39,6 +39,9 @@
 #include "QueryHit.h"
 #include "GProfile.h"
 #include "Statistics.h"
+#ifdef SHAREAZA_G1_TRACE
+#include "G1Trace.h"
+#endif
 
 #ifdef _DEBUG
 #undef THIS_FILE
@@ -509,6 +512,9 @@ BOOL CNeighbour::OnCommonHit(CPacket* pPacket)
 			Statistics.Current.Gnutella1.Dropped++;
 		else if ( m_nProtocol == PROTOCOL_G2 )
 			Statistics.Current.Gnutella2.Dropped++;
+#ifdef SHAREAZA_G1_TRACE
+		G1Trace.OnHitsDropped( pHits, "security" );
+#endif
 		pHits->Delete();
 		return TRUE; // Stay connected
 	}

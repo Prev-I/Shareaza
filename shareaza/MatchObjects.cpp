@@ -42,6 +42,9 @@
 #include "ResultFilters.h"
 #include "WndSearch.h"
 #include "CtrlSearchDetailPanel.h"
+#ifdef SHAREAZA_G1_TRACE
+#include "G1Trace.h"
+#endif
 
 #ifdef _DEBUG
 #undef THIS_FILE
@@ -220,6 +223,11 @@ void CMatchList::AddHits(const CQueryHit* pHits, const CQuerySearch* pFilter)
 											// added to filesize maps without check) these hit has to be rejected.
 		{
 			// Skip bad hit
+#ifdef SHAREAZA_G1_TRACE
+			if ( pFilter && pNext->m_nProtocol == PROTOCOL_G1 )
+				G1Trace.OnHit( pNext, "dropped",
+					( Security.IsDenied( &pNext->m_pAddress ) || Security.IsDenied( pNext ) ) ? "security" : "invalid" );
+#endif
 			continue;
 		}
 
@@ -229,6 +237,10 @@ void CMatchList::AddHits(const CQueryHit* pHits, const CQuerySearch* pFilter)
 			break;
 
 		pHit->m_bNew = m_bNew;
+
+#ifdef SHAREAZA_G1_TRACE
+		const BOOL bBogusOnArrival = pHit->m_bBogus;
+#endif
 
 		if ( pFilter )
 		{
@@ -275,6 +287,19 @@ void CMatchList::AddHits(const CQueryHit* pHits, const CQuerySearch* pFilter)
 		}
 
 		FilterHit( pHit );
+
+#ifdef SHAREAZA_G1_TRACE
+		// Every hit that gets here is added to the list below, so this is its last decision point.
+		if ( pFilter && pHit->m_nProtocol == PROTOCOL_G1 )
+		{
+			if ( pHit->m_bBogus )
+				G1Trace.OnHit( pHit, "bogus", bBogusOnArrival ? "invalid" : "schema" );
+			else if ( ! pHit->m_bFiltered )
+				G1Trace.OnHit( pHit, "filtered", "window-filter" );
+			else
+				G1Trace.OnHit( pHit, "shown", "-" );
+		}
+#endif
 
 		CMatchFile* pFile	= NULL;
 		FILESTATS Stats = {};

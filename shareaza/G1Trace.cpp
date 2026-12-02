@@ -29,6 +29,7 @@
 #include "Buffer.h"
 #include "G1Packet.h"
 #include "QueryHit.h"
+#include "SearchManager.h"
 #include "G1Trace.h"
 #include "G1BenchFormat.h"
 
@@ -459,6 +460,18 @@ void CG1Trace::OnHit(const CQueryHit* pHit, LPCSTR pszDisposition, LPCSTR pszRea
 	}
 	catch ( const std::exception& )
 	{
+	}
+}
+
+void CG1Trace::OnHitsDropped(const CQueryHit* pHits, LPCSTR pszReason)
+{
+	if ( ! Settings.Gnutella1.Trace || m_bShutdown.load() )
+		return;
+
+	for ( const CQueryHit* pHit = pHits ; pHit ; pHit = pHit->m_pNext )
+	{
+		if ( pHit->m_nProtocol == PROTOCOL_G1 && SearchManager.IsLocalSearch( pHit->m_oSearchID ) )
+			OnHit( pHit, "dropped", pszReason );
 	}
 }
 
