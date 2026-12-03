@@ -55,7 +55,9 @@ Reports contain no addresses and may be committed.
   - Set both to the same value, for example 3. (gtk-gnutella's `up_connections`, default 42,
     is for peer connections of ultrapeers and does not apply to a leaf.)
 - Start each session with no `G1Trace.bin` or `G1Trace.old.bin` in Shareaza's Data folder and
-  no existing capture file. The reader can lose a session that was appended after a torn record.
+  no existing capture file (`gtk_capture.py` refuses to start when `--out` exists, so a rerun
+  cannot truncate an earlier capture). The reader can lose a session that was appended after a
+  torn record.
 
 ## 3. Warm-up
 

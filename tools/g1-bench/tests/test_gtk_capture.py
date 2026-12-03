@@ -110,6 +110,16 @@ class ShellTest(unittest.TestCase):
 
 
 class CaptureTest(unittest.TestCase):
+    def test_refuses_to_overwrite_an_existing_capture(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "o.g1b")
+            with open(out, "wb") as f:
+                f.write(b"earlier")
+            with self.assertRaises(FileExistsError):
+                gtk_capture.capture("unused", d, out, shell=lambda c: "", now_ms=lambda: 1)
+            with open(out, "rb") as f:
+                self.assertEqual(f.read(), b"earlier")
+
     def run_capture(self, tx_goes_off):
         d = tempfile.TemporaryDirectory()
         self.addCleanup(d.cleanup)

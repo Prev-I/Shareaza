@@ -173,6 +173,8 @@ def _guarded(shell, command):
 def capture(gtkg, config_dir, out_path, shell=None, now_ms=None):
     shell = shell or (lambda cmd: run_shell(gtkg, config_dir, cmd))
     now_ms = now_ms or (lambda: int(time.time() * 1000))
+    if os.path.lexists(out_path):    # checked first: nothing is touched in gtk-gnutella
+        raise FileExistsError("%s already exists; refusing to overwrite it" % out_path)
     refuse_if_filtered(shell)
     version = (shell("version").strip().splitlines() or ["unknown"])[0]
     version = _REPLY_CODE.sub("", version).replace("\t", " ")
@@ -205,7 +207,7 @@ def capture(gtkg, config_dir, out_path, shell=None, now_ms=None):
                                  % (key, stats.records))
                 lost(key, "out-of-step")
 
-    with open(out_path, "wb") as out:
+    with open(out_path, "xb") as out:    # never truncates an earlier capture
         out.write(MAGIC)
         _annotate(out, lock, now_ms, "start\tgtk-gnutella\t" + version)
         try:
