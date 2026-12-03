@@ -389,6 +389,10 @@ class LoadSlotsTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "sorted"):
             self.load([self.slot("a", 300, 400), self.slot("b", 100, 200)])
 
+    def test_rejects_equal_start_times(self):
+        with self.assertRaisesRegex(ValueError, "sorted"):
+            self.load([self.slot("a", 100, 200), self.slot("b", 100, 300)])
+
     def test_rejects_end_before_start(self):
         with self.assertRaisesRegex(ValueError, "before its start"):
             self.load([self.slot("a", 300, 200)])

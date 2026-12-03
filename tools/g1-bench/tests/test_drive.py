@@ -147,6 +147,15 @@ class MainTest(unittest.TestCase):
         with open(self.out) as f:
             self.assertEqual(f.read(), "keep")
 
+    def test_duplicate_queries_fail_cleanly(self):
+        with open(self.queries, "w") as f:
+            f.write("linux iso\niso linux\n")
+        ran = []
+        rc, err = self.main(lambda *a: ran.append(1))
+        self.assertEqual((rc, ran), (1, []))
+        self.assertIn("same words", err)
+        self.assertNotIn("Traceback", err)
+
     def test_parent_directory_is_created(self):
         rc, _ = self.main(self.completing(2))
         self.assertEqual(rc, 0)

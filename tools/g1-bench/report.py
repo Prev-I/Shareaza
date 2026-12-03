@@ -316,8 +316,8 @@ def _load_slots(path):
     for i, s in enumerate(slots):
         if s["end_ms"] < s["start_ms"]:
             raise ValueError("%s: slot %d ends before its start" % (path, i + 1))
-        if i and s["start_ms"] < slots[i - 1]["start_ms"]:
-            raise ValueError("%s: slots must be sorted by start_ms (slot %d is out of order)"
+        if i and s["start_ms"] <= slots[i - 1]["start_ms"]:
+            raise ValueError("%s: slots must be sorted by increasing start_ms (slot %d is out of order)"
                              % (path, i + 1))
         key = words(s["query"])
         if key in seen:

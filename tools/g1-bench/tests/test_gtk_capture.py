@@ -115,8 +115,11 @@ class CaptureTest(unittest.TestCase):
             out = os.path.join(d, "o.g1b")
             with open(out, "wb") as f:
                 f.write(b"earlier")
+            calls = []
             with self.assertRaises(FileExistsError):
-                gtk_capture.capture("unused", d, out, shell=lambda c: "", now_ms=lambda: 1)
+                gtk_capture.capture("unused", d, out, shell=calls.append, now_ms=lambda: 1)
+            self.assertEqual(calls, [])
+            self.assertEqual(os.listdir(d), ["o.g1b"])    # no FIFO was created
             with open(out, "rb") as f:
                 self.assertEqual(f.read(), b"earlier")
 
