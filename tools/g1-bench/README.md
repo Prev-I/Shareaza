@@ -32,34 +32,36 @@ Reports contain no addresses and may be committed.
   comparison becomes unequal: firewalled responders do not answer a firewalled query. Then make
   both firewalled the same way: set `HKCU\Software\Shareaza\Shareaza\Connection\EnableUPnP`
   (REG_DWORD) to 0 while Shareaza is closed, forward no port to either client, and say "both
-  firewalled" with `--note`. Take the registry backup of section 2 before this change. Check that gtk-gnutella's `is_firewalled` and `is_udp_firewalled` are
-  TRUE and that Shareaza's connection test says firewalled.
+  firewalled" with `--note`. Take the registry backup of section 2 before this change. Check
+  that gtk-gnutella's `is_firewalled` and `is_udp_firewalled` are TRUE and that Shareaza's
+  connection test says firewalled.
 - Clock check: the driver's clock (WSL) defines the slots and Shareaza stamps with the Windows
   clock, so they must agree within 1 s. `powershell.exe` takes a while to start, so one
   comparison fails falsely: bracket the Windows reading with two WSL readings, a then w then b:
   `a=$(date +%s%3N); w=$(powershell.exe -NoProfile -Command "[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()" | tr -d '\r'); b=$(date +%s%3N); [ $((a-1000)) -le "$w" ] && [ "$w" -le $((b+1000)) ] && echo agree || echo "differ: $a $w $b"`.
-  The clocks agree when `a - 1000 <= w <= b + 1000` (the snippet prints `agree` or `differ`); if not, fix the clock (for example
-  `wsl --shutdown`, or a time sync) before the session.
+  The clocks agree when `a - 1000 <= w <= b + 1000` (the snippet prints `agree` or `differ`);
+  if not, fix the clock (for example `wsl --shutdown`, or a time sync) before the session.
 
 ## 2. Setup
 
 - Shareaza: G1 only (G2, eD2k, BitTorrent and DC++ off), leaf, `Gnutella1.Trace` on.
   `General.DebugLog` may be on, the report does not read it. The hit annotations need a build
   that includes them: `main` from merge 75e6c6eb8 on, built with `G1Trace=true`.
+  - Back up Shareaza's registry key before the first registry change of the session, with
+    Shareaza closed, from `tools/g1-bench` (`runs/` is git-ignored; the dump holds Shareaza's
+    private settings). Skip this if the backup was already taken in section 1, before the
+    `EnableUPnP` change. `reg.exe` asks before it overwrites an earlier backup:
+    ```bash
+    mkdir -p runs
+    reg.exe export "HKCU\Software\Shareaza\Shareaza" "$(wslpath -w runs)\\shareaza-before.reg"
+    ```
   - For `drive.py --shareaza-exe` (section 5) set `General.AlwaysOpenURLs` to 1, with Shareaza
     closed, because it reads its settings at start and writes them all back at exit, so a value
     set while it runs is lost:
     `reg.exe add "HKCU\Software\Shareaza\Shareaza\Settings" /v AlwaysOpenURLs /t REG_DWORD /d 1 /f`.
-    It applies to every link Shareaza opens, downloads included, so put the old value back after
-    the session. Take the backup before the first registry change of the session (before section
-    1's `EnableUPnP` step, if that is used), with Shareaza closed, from `tools/g1-bench`
-    (`runs/` is git-ignored; the dump holds Shareaza's private settings):
-    ```bash
-    mkdir -p runs
-    reg.exe export "HKCU\Software\Shareaza\Shareaza" "$(wslpath -w runs)\\shareaza-before.reg" /y
-    ```
-    After the session, with Shareaza closed again (it writes all its settings back at exit),
-    restore it; this one backup also restores section 1's `EnableUPnP`:
+    It applies to every link Shareaza opens, downloads included.
+  - After the session, with Shareaza closed again (it writes all its settings back at exit),
+    put the old values back; this one backup also restores section 1's `EnableUPnP`:
     ```bash
     reg.exe import "$(wslpath -w runs)\\shareaza-before.reg"
     ```
