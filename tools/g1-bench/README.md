@@ -77,6 +77,11 @@ Reports contain no addresses and may be committed.
   - Leaf mode: `GTK_GNUTELLA_DIR=<config-dir> <gtkg> --shell`, then `set configured_peermode 0`
     (0 is leaf); `print current_peermode` shows what it is running as.
   - Shares nothing: `print shared_dirs` must be empty.
+  - G1 only, as Shareaza: `set enable_g2 FALSE` (default TRUE). With G2 on it would also
+    search G2, and its G2 packets in the dump would break the capture, so `gtk_capture.py`
+    refuses to start unless `print enable_g2` says FALSE. `enable_dht` and GUESS stay on: they
+    are part of gtk-gnutella's G1 behaviour (the DHT is not used for search, and its messages
+    are not dumped).
   - Firewall status for the host check: `print is_firewalled` (TCP) and
     `print is_udp_firewalled` (UDP) must both be FALSE.
 - Same number of ultrapeers in both:
@@ -147,7 +152,13 @@ Fallbacks, in order:
 With `--manual`, `start_ms` is taken before the prompt, so Shareaza starts later by the time you
 take to type: press Enter promptly.
 
-Each slot is a fresh search: never reuse a search window across slots.
+Each slot is a fresh search: never reuse a search window across slots. Run one search at a
+time: when the window for the next slot opens, close the previous search's window (closing it
+stops that search), and close the last one when the run ends. Shareaza keeps re-sending every
+open search (TCP about every 2 minutes, UDP about every minute) and its per-neighbour
+`Gnutella1.QueryThrottle` (120 s) is shared across searches, so an older open search would
+take the turn of the new query. gtk-gnutella's old searches need no action: it does not
+re-send a search within its re-issue timeout.
 
 ## 6. The run
 
@@ -174,6 +185,10 @@ python3 report.py --shareaza <Shareaza Data>/G1Trace.old.bin <Shareaza Data>/G1T
     --note "warm-up ended at the time limit"
 python3 dump.py <runs>/gtkg.g1b     # any trace, for inspection
 ```
+
+Shareaza: close each search's window as the next slot's opens, and the last one when the run
+ends (section 5: the throttle is shared across open searches). Because of this, the report's
+"hits after the slot" row for Shareaza is then mostly empty, as expected.
 
 The report attributes a client's query to a slot by its words when it was sent from 10 s
 before the slot starts until the next slot starts, counts hits only within the slot's length
