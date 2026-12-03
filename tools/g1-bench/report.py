@@ -27,7 +27,8 @@ def _cell(value):
     return re.sub(r"[\x00-\x1f\x7f|]", " ", str(value))
 
 
-def _words(text):
+def words(text):
+    """A query's word set, the key a send is matched to a slot by."""
     return frozenset(text.casefold().split())
 
 
@@ -78,11 +79,11 @@ def attribute_sends(session, slots):
     per_slot = []
     attributed = set()
     for i, slot in enumerate(slots):
-        want = _words(slot["query"])
+        want = words(slot["query"])
         lo = slot["start_ms"] - SKEW_MS
         hi = slots[i + 1]["start_ms"] if i + 1 < len(slots) else None
         sends = [q for q in session["queries"]
-                 if lo <= q[0] and (hi is None or q[0] < hi) and _words(q[2]) == want]
+                 if lo <= q[0] and (hi is None or q[0] < hi) and words(q[2]) == want]
         attributed.update(q[1] for q in sends)
         per_slot.append(sends)
     return per_slot, attributed
@@ -94,11 +95,11 @@ def group_slot(session, slot, sends, attributed, next_start=None):
     `sends` are the slot's attributed sends. Hits count only inside the slot's
     length from the client's own first send; later hits for the slot's MUIDs go
     in `late`."""
-    want = _words(slot["query"])
+    want = words(slot["query"])
     lo = slot["start_ms"] - SKEW_MS
     in_range = [q for q in session["queries"]
                 if lo <= q[0] and (next_start is None or q[0] < next_start)]
-    unmatched = [q for q in in_range if _words(q[2]) != want and q[1] not in attributed]
+    unmatched = [q for q in in_range if words(q[2]) != want and q[1] not in attributed]
     muids = {q[1] for q in sends}
     first_send = min((q[0] for q in sends), default=None)
     every = [h for h in session["hits"] if h[1] in muids]
@@ -311,6 +312,18 @@ def _load_slots(path):
         if not (isinstance(s, dict) and isinstance(s.get("query"), str)
                 and isinstance(s.get("start_ms"), int) and isinstance(s.get("end_ms"), int)):
             raise ValueError("%s: each slot needs query, start_ms and end_ms" % path)
+    seen = {}
+    for i, s in enumerate(slots):
+        if s["end_ms"] < s["start_ms"]:
+            raise ValueError("%s: slot %d ends before its start" % (path, i + 1))
+        if i and s["start_ms"] < slots[i - 1]["start_ms"]:
+            raise ValueError("%s: slots must be sorted by start_ms (slot %d is out of order)"
+                             % (path, i + 1))
+        key = words(s["query"])
+        if key in seen:
+            raise ValueError("%s: slots %d and %d have the same words; a send could not be "
+                             "told apart" % (path, seen[key], i + 1))
+        seen[key] = i + 1
     return slots
 
 

@@ -366,6 +366,34 @@ class EarlyEndTest(unittest.TestCase):
         self.assertEqual(cell_row(text, "dump disabled")[1], "capture-error, rx (out-of-step)")
 
 
+class LoadSlotsTest(unittest.TestCase):
+    def load(self, slots):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "slots.json")
+            with open(path, "w") as f:
+                json.dump(slots, f)
+            return report._load_slots(path)
+
+    def slot(self, query, start, end):
+        return {"query": query, "start_ms": start, "end_ms": end}
+
+    def test_accepts_ordered_slots(self):
+        slots = [self.slot("a b", 100, 200), self.slot("c", 200, 300)]
+        self.assertEqual(self.load(slots), slots)
+
+    def test_rejects_duplicate_word_set(self):
+        with self.assertRaisesRegex(ValueError, "same words"):
+            self.load([self.slot("Linux iso", 100, 200), self.slot("iso LINUX", 300, 400)])
+
+    def test_rejects_unsorted_slots(self):
+        with self.assertRaisesRegex(ValueError, "sorted"):
+            self.load([self.slot("a", 300, 400), self.slot("b", 100, 200)])
+
+    def test_rejects_end_before_start(self):
+        with self.assertRaisesRegex(ValueError, "before its start"):
+            self.load([self.slot("a", 300, 200)])
+
+
 class CliTest(unittest.TestCase):
     def test_cli_writes_report(self):
         with tempfile.TemporaryDirectory() as d:

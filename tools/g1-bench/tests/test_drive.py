@@ -91,6 +91,16 @@ class HelpersTest(unittest.TestCase):
                 f.write("# c\n\nlinux iso\n  debian  \n")
             self.assertEqual(load_queries(path), ["linux iso", "debian"])
 
+    def test_load_queries_rejects_duplicate_word_set(self):
+        import os
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "q.txt")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("linux iso\ndebian\nISO  Linux\n")
+            with self.assertRaisesRegex(ValueError, "same words"):
+                load_queries(path)
+
     def test_magnet_encodes_reserved_and_non_ascii(self):
         self.assertEqual(shareaza_magnet("a&b#c+d"), "magnet:?kt=a%26b%23c%2Bd")
         self.assertEqual(shareaza_magnet("caf\u00e9"), "magnet:?kt=caf%C3%A9")

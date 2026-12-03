@@ -9,15 +9,24 @@ import time
 import urllib.parse
 
 from gtk_capture import ShellError, run_shell
+from report import words
 
 
 def load_queries(path):
-    """One query per line; blank lines and lines starting with # are skipped."""
+    """One query per line; blank lines and lines starting with # are skipped.
+    Two queries with the same word set are an error: the report could not tell
+    their sends apart."""
     queries = []
+    seen = {}
     with open(path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
             if line and not line.startswith("#"):
+                key = words(line)
+                if key in seen:
+                    raise ValueError("%s: %r and %r have the same words; a send could not "
+                                     "be told apart" % (path, seen[key], line))
+                seen[key] = line
                 queries.append(line)
     return queries
 
@@ -101,7 +110,7 @@ def main(argv):
         run_slots(queries, args.spacing,
                   _gtkg_starter(args.gtkg, args.config_dir), start_shareaza,
                   lambda: int(time.time() * 1000), time.sleep, slots)
-    except (ShellError, OSError, subprocess.SubprocessError) as e:
+    except (ShellError, OSError, ValueError, subprocess.SubprocessError) as e:
         sys.stderr.write("drive.py: %s\n" % e)
         status = 1
     except KeyboardInterrupt:
