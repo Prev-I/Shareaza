@@ -90,7 +90,9 @@ sessions)*.
     own port forwarded. WSL2's default NAT would leave gtk-gnutella firewalled, so the host uses
     WSL's mirrored networking or an equivalent forward.
 - **gtk-gnutella** *(owner: the comparison reference)*:
-  - It is built from source in topless (headless) mode with `./build.sh --topless`.
+  - It is built from source with its GTK2 interface (`./build.sh`, which needs the GTK2
+    development package) and run on WSLg, because a topless build cannot start searches
+    (`gcu_search_gui_new_search` in `src/if/bridge/c2ui.c` returns FALSE when running topless).
   - It runs as a leaf that shares nothing.
   - It is driven through its shell. `search add <text>` starts a search (`src/shell/search.c`).
   - Its checkout's location is a parameter of the tool, never a path written into the fork.
@@ -160,7 +162,8 @@ report. Shareaza records no local address.
 
 **Times** *(designer's call)*:
 - Each client's times come from its own clock. Every metric is relative to that client's own
-  sending of the query, so the two clocks never need to agree.
+  sending of the query, but the driver's clock defines the slots, so the host clocks must agree
+  within about a second.
 - Shareaza stamps an outgoing TCP message when it is queued, because `SmartDump` runs right after
   `m_pOutbound->Add` (`G1Neighbour.cpp:235`), and an incoming one when it is parsed.
 - gtk-gnutella's records are stamped when the helper reads them from the pipe.
@@ -256,8 +259,9 @@ parts:
      one.
 3. **Report:**
    - Groups the traffic by **logical query** *(designer's call)*. A logical query is one entry of
-     the query list. It covers every outgoing G1 query whose search text equals that entry and
-     that was sent during its slot, whatever the MUID and however many times it was sent: one
+     the query list. It covers every outgoing G1 query whose word set equals that entry's and
+     that falls between the slot's start minus 10 s and the next slot's start (the last slot:
+     the end of the session), whatever the MUID and however many times it was sent: one
      client may send it to several ultrapeers or send it again. Hits, TCP or UDP, are matched to
      it through any of those MUIDs, and the number of sends is reported.
    - Per query and per client, it reports:

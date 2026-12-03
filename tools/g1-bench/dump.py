@@ -56,6 +56,7 @@ def main(argv):
     for r in trace.records:
         print(format_record(r))
     print("truncated tail: %d bytes" % trace.truncated_bytes)
+    print("damaged: %d bytes in %d spans" % (trace.damaged_bytes, trace.damaged_spans))
     return 0
 
 

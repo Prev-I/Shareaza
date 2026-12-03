@@ -71,24 +71,25 @@ def ggep_items(data):
     return out
 
 
-def _ggep_entries(data):
+def _ggep_block(data, start):
+    """Parses the GGEP block at data[start] (its 0xC3 byte).
+    Returns (entries, end, ok). A malformed block yields no entries at all, as
+    Shareaza's CGGEPBlock::ReadFromPacket fails the whole block."""
     items = []
-    if not data or data[0] != 0xC3:
-        return items
-    pos = 1
+    pos = start + 1
     while pos < len(data):
         flags = data[pos]
         pos += 1
         idlen = flags & 0x0F
         if idlen == 0 or pos + idlen > len(data):
-            break
+            return [], len(data), False
         ident = _text(data[pos:pos + idlen])
         pos += idlen
         length = 0
         done = False
         for _ in range(3):
             if pos >= len(data):
-                return items
+                return [], len(data), False
             b = data[pos]
             pos += 1
             length = (length << 6) | (b & 0x3F)
@@ -96,28 +97,50 @@ def _ggep_entries(data):
                 done = True
                 break
         if not done or pos + length > len(data):
-            break
+            return [], len(data), False
         items.append((ident, flags, bytes(data[pos:pos + length])))
         pos += length
         if flags & 0x80:
+            return items, pos, True
+    return items, pos, True
+
+
+def _ggep_entries(data):
+    if not data or data[0] != 0xC3:
+        return []
+    return _ggep_block(data, 0)[0]
+
+
+def _walk_ext(ext):
+    """Walks an extension block item by item, as Shareaza does. Returns
+    (text items, GGEP entries). At an item boundary 0xC3 starts a GGEP block, 0x1C
+    is a separator and 0x00 ends the block; any other item runs to the next 0x1C
+    or 0x00. A malformed GGEP block ends the walk."""
+    texts = []
+    entries = []
+    pos = 0
+    while pos < len(ext):
+        b = ext[pos]
+        if b == 0x00:
             break
-    return items
-
-
-def _split_ext(ext):
-    """Splits an extension block into its text part and its GGEP block."""
-    cut = ext.find(b"\xc3")
-    if cut < 0:
-        return ext, b""
-    return ext[:cut], ext[cut:]
+        if b == 0x1C:
+            pos += 1
+        elif b == 0xC3:
+            items, pos, ok = _ggep_block(ext, pos)
+            entries.extend(items)
+            if not ok:
+                break
+        else:
+            stop = pos
+            while stop < len(ext) and ext[stop] not in (0x00, 0x1C):
+                stop += 1
+            texts.append(ext[pos:stop])
+            pos = stop
+    return texts, entries
 
 
 def _urns(ext):
-    out = []
-    for part in _split_ext(ext)[0].split(b"\x1c"):
-        if part[:4].lower() == b"urn:":
-            out.append(_text(part))
-    return out
+    return [_text(part) for part in _walk_ext(ext)[0] if part[:4].lower() == b"urn:"]
 
 
 def parse_query(payload):
@@ -136,7 +159,7 @@ def _sha1(ext):
             return urn[9:]
     # GGEP "H": type byte 1 (SHA1) or 2 (bitprint, SHA1 first). COBS is decoded, deflate
     # is not.
-    for ident, flags, value in _ggep_entries(_split_ext(ext)[1]):
+    for ident, flags, value in _walk_ext(ext)[1]:
         if ident != "H" or flags & 0x20:
             continue
         if flags & 0x40:

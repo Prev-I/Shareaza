@@ -8,7 +8,7 @@ on:
     push:
       branches:
         - main
-        - 'prev-i/g1-trace*'
+        - 'prev-i/g1-*'
       paths:
         - tools/g1-bench/**
         - .github/workflows/g1-bench-test.yml

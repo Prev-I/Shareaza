@@ -1,0 +1,430 @@
+import contextlib
+import io
+import json
+import os
+import re
+import struct
+import tempfile
+import unittest
+
+import benchfmt
+import gnutella as g
+import report
+
+PEER = "198.51.100.1"
+T0 = 1_000_000
+
+
+def muid(n):
+    return bytes([n]) * 16
+
+
+def msg_raw(mtype, payload, guid):
+    return guid + bytes([mtype, 1, 0]) + struct.pack("<I", len(payload)) + payload
+
+
+def query(t, text, n, peer=PEER):
+    payload = b"\0\0" + text.encode() + b"\0"
+    return benchfmt.Message(t, benchfmt.TO | benchfmt.TCP | benchfmt.IPV4, peer, 6346,
+                            msg_raw(g.QUERY, payload, muid(n)))
+
+
+def hit_payload(results, host, port=6346, push=False, vendor=b"RAZA"):
+    body = b""
+    for idx, (name, size, sha) in enumerate(results):
+        ext = b"urn:sha1:" + sha.encode() if sha else b""
+        body += struct.pack("<II", idx, size) + name.encode() + b"\0" + ext + b"\0"
+    trailer = vendor + bytes([2, 1 if push else 0, 1])
+    return (bytes([len(results)]) + struct.pack("<H", port) + bytes(host)
+            + struct.pack("<I", 100) + body + trailer + b"\xaa" * 16)
+
+
+def hit(t, n, results, host=1, udp=False, push=False, payload=None):
+    if payload is None:
+        payload = hit_payload(results, (192, 0, 2, host), push=push)
+    flags = (benchfmt.UDP if udp else benchfmt.TCP) | benchfmt.IPV4
+    return benchfmt.Message(t, flags, PEER, 6346, msg_raw(g.HIT, payload, muid(n)))
+
+
+def trace(*records, truncated=0, damaged=0, spans=0):
+    return benchfmt.TraceRead(list(records), truncated, damaged, spans)
+
+
+SLOT = [{"query": "Linux ISO", "start_ms": T0, "end_ms": T0 + 60_000}]
+SHA_A = "A" * 32
+
+
+def cell_row(text, label):
+    for line in text.splitlines():
+        if line.startswith("| %s |" % label):
+            return [c.strip() for c in line.strip("|").split("|")][1:]
+    raise AssertionError("no row %r in report" % label)
+
+
+class ReportTest(unittest.TestCase):
+    def test_grouping(self):
+        sh = trace(query(T0 + 100, "linux iso", 1), query(T0 + 200, "LINUX  ISO", 2),
+                   hit(T0 + 1100, 1, [("a.iso", 5, SHA_A)]),
+                   hit(T0 + 2100, 2, [("b.iso", 6, None)], host=2, udp=True))
+        gt = trace(query(T0 + 100, "linux iso", 3), hit(T0 + 600, 3, [("a.iso", 5, SHA_A)]))
+        text = report.build_report(sh, gt, SLOT, [])
+        self.assertEqual(cell_row(text, "sends"), ["2", "1"])
+        self.assertEqual(cell_row(text, "hit messages"), ["2", "1"])
+        self.assertEqual(cell_row(text, "hits by transport (TCP / UDP)"), ["1 / 1", "1 / 0"])
+        self.assertEqual(cell_row(text, "time to first hit (s)"), ["1.0", "0.5"])
+        self.assertEqual(cell_row(text, "hits per 10 s window"), ["2", "1"])
+
+    def test_unmatched(self):
+        sha_only = benchfmt.Message(
+            T0 + 200, benchfmt.TO | benchfmt.TCP | benchfmt.IPV4, PEER, 6346,
+            msg_raw(g.QUERY, b"\0\0\\\0urn:sha1:" + SHA_A.encode() + b"\0", muid(2)))
+        sh = trace(query(T0 + 100, "linux iso", 1), sha_only)
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertEqual(cell_row(text, "unmatched queries"), ["1", "0"])
+        self.assertEqual(cell_row(text, "sends"), ["1", "0"])
+
+    def test_query_outside_slot_ignored(self):
+        two = SLOT + [{"query": "other words", "start_ms": T0 + 60_000, "end_ms": T0 + 120_000}]
+        sh = trace(query(T0 - 10_001, "linux iso", 1), query(T0 + 60_000, "linux iso", 2),
+                   query(T0 + 60_000, "linux iso", 3))
+        text = report.build_report(sh, trace(), two, [])
+        self.assertEqual(cell_row(text, "sends"), ["0", "0"])
+        self.assertEqual(cell_row(text, "unmatched queries"), ["0", "0"])
+        self.assertEqual(text.count("| unmatched queries | 2 | 0 |"), 1)
+
+    def test_distinct_files(self):
+        sh = trace(query(T0, "linux iso", 1),
+                   hit(T0 + 10, 1, [("a.iso", 5, SHA_A)], host=1),
+                   hit(T0 + 20, 1, [("A.ISO", 5, SHA_A)], host=2, push=True))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertEqual(cell_row(text, "distinct files"), ["1", "0"])
+        self.assertEqual(cell_row(text, "distinct hosts"), ["2", "0"])
+        self.assertEqual(cell_row(text, "firewalled hosts"), ["1", "0"])
+
+    def test_files_without_sha1_by_name_and_size(self):
+        sh = trace(query(T0, "linux iso", 1),
+                   hit(T0 + 10, 1, [("A.iso", 5, None), ("a.ISO", 5, None), ("a.iso", 6, None)]))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertEqual(cell_row(text, "distinct files"), ["2", "0"])
+
+    def test_ratio_na(self):
+        sh = trace(query(T0, "linux iso", 1), hit(T0 + 10, 1, [("a", 5, SHA_A)]))
+        gt = trace(query(T0, "linux iso", 2))
+        text = report.build_report(sh, gt, SLOT, [])
+        self.assertEqual(cell_row(text, "ratio files (Shareaza / gtk-gnutella)")[0], "n/a")
+        self.assertEqual(cell_row(text, "ratio hosts (Shareaza / gtk-gnutella)")[0], "n/a")
+        self.assertEqual(cell_row(text, "time to first hit (s)"), ["0.0", "n/a"])
+
+    def test_ratio_value(self):
+        sh = trace(query(T0, "linux iso", 1),
+                   hit(T0 + 10, 1, [("a", 5, SHA_A), ("b", 6, None)]))
+        gt = trace(query(T0, "linux iso", 2), hit(T0 + 10, 2, [("a", 5, SHA_A)]))
+        text = report.build_report(sh, gt, SLOT, [])
+        self.assertEqual(cell_row(text, "ratio files (Shareaza / gtk-gnutella)")[0], "2.00")
+
+    def test_malformed_counted(self):
+        bad = hit(T0 + 5, 1, None, payload=hit_payload([("a", 5, None)], (192, 0, 2, 1))[:20])
+        sh = trace(query(T0, "linux iso", 1), bad, hit(T0 + 10, 1, [("b", 6, SHA_A)]))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertEqual(cell_row(text, "hit messages"), ["1", "0"])
+        self.assertEqual(cell_row(text, "malformed messages"), ["1", "0"])
+
+    def test_session_integrity_fields(self):
+        sh = trace(benchfmt.Annotation(T0, "start\tShareaza\t2.7.11.7"),
+                   benchfmt.Annotation(T0 + 1, "stop\t3\t300"),
+                   benchfmt.Annotation(T0 + 2, "start\tShareaza\t2.7.11.7"),
+                   benchfmt.Annotation(T0 + 3, "stop\t4\t50"),
+                   truncated=7, damaged=40, spans=2)
+        gt = trace(benchfmt.Annotation(T0, "dump-disabled\trx"),
+                   benchfmt.Annotation(T0, "dump-disabled"))
+        text = report.build_report(sh, gt, SLOT, [])
+        self.assertEqual(cell_row(text, "truncated bytes"), ["7", "0"])
+        self.assertEqual(cell_row(text, "damaged bytes (spans)"), ["40 (2)", "0 (0)"])
+        self.assertEqual(cell_row(text, "dropped records / bytes"), ["7 / 350", "0 / 0"])
+        self.assertEqual(cell_row(text, "dump disabled"), ["none", "rx, unknown"])
+        self.assertIn("incomplete", text.lower())
+
+    def test_complete_capture_not_flagged(self):
+        sh = trace(benchfmt.Annotation(T0, "start\tShareaza\t1"),
+                   benchfmt.Annotation(T0 + 60_000, "stop\t0\t0"))
+        self.assertNotIn("incomplete", report.build_report(sh, trace(), SLOT, []).lower())
+
+    def test_no_addresses(self):
+        ann = "hit\t%s\t192.0.2.9:6346\t-\tshown\t-\tx" % ("ab" * 16)
+        sh = trace(query(T0, "linux iso", 1), hit(T0 + 10, 1, [("a", 5, SHA_A)], host=33),
+                   benchfmt.Annotation(T0 + 11, ann),
+                   benchfmt.Annotation(T0 + 12, "dump-disabled\ttx"))
+        gt = trace(query(T0, "linux iso", 2, peer="2001:db8::5"),
+                   hit(T0 + 10, 2, [("a", 5, SHA_A)], host=34))
+        text = report.build_report(sh, gt, SLOT, ["note"])
+        for s in (PEER, "192.0.2.33", "192.0.2.34", "192.0.2.9", "2001:db8", "ab" * 16):
+            self.assertNotIn(s, text)
+        self.assertIsNone(re.search(r"[0-9a-fA-F]{32}", text))
+        self.assertIsNone(re.search(r"192\.0\.2\.|198\.51\.100\.|2001:db8", text))
+
+    def test_dispositions(self):
+        def ann(d):
+            return benchfmt.Annotation(T0, "hit\t%s\t192.0.2.9:1\t-\t%s\t-\tn" % ("00" * 16, d))
+        sh = trace(ann("shown"), ann("shown"), ann("shown"), ann("bogus"))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertEqual(cell_row(text, "shown"), ["3"])
+        self.assertEqual(cell_row(text, "bogus"), ["1"])
+        self.assertEqual(cell_row(text, "filtered"), ["0"])
+
+    def test_notes_first_under_conditions(self):
+        text = report.build_report(trace(), trace(), SLOT, ["first", "second"])
+        lines = text.splitlines()
+        i = lines.index("## Conditions")
+        self.assertEqual(lines[i + 2:i + 4], ["- first", "- second"])
+
+    def test_ultrapeers_and_vendors(self):
+        vendor_msg = benchfmt.Message(
+            T0 + 1, benchfmt.TCP | benchfmt.IPV4, PEER, 6346,
+            msg_raw(g.VENDOR, b"LIME" + struct.pack("<HH", 5, 1), muid(7)))
+        sh = trace(query(T0, "linux iso", 1, peer="198.51.100.1"),
+                   query(T0 + 10, "linux iso", 2, peer="198.51.100.2"),
+                   query(T0 + 61_000, "linux iso", 3, peer="198.51.100.1"),
+                   vendor_msg, vendor_msg,
+                   hit(T0 + 20, 1, [("a", 5, None)]))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertEqual(cell_row(text, "minute 0"), ["2", "0"])
+        self.assertEqual(cell_row(text, "minute 1"), ["1", "0"])
+        self.assertEqual(cell_row(text, "LIME 5 v1"), ["2", "0", "unanswered"])
+        self.assertEqual(cell_row(text, "RAZA (hit)"), ["1", "0"])
+
+
+class FixRoundTest(unittest.TestCase):
+    def test_minutes_share_one_origin_and_keep_early_records(self):
+        sh = trace(query(T0 + 61_000, "linux iso", 1, peer="198.51.100.2"),
+                   query(T0 - 5, "linux iso", 2, peer="198.51.100.3"))
+        gt = trace(query(T0 + 70_000, "linux iso", 3, peer="198.51.100.4"))
+        text = report.build_report(sh, gt, SLOT, [])
+        self.assertEqual(cell_row(text, "minute 0"), ["1", "0"])
+        self.assertEqual(cell_row(text, "minute 1"), ["1", "1"])
+
+    def test_minutes_without_slots_use_earliest_message_over_files(self):
+        sh = trace(query(T0 + 61_000, "x", 1), query(T0, "x", 2, peer="198.51.100.2"))
+        gt = trace(query(T0 + 1_000, "x", 3))
+        text = report.build_report(sh, gt, [], [])
+        self.assertEqual(cell_row(text, "minute 0"), ["1", "1"])
+        self.assertEqual(cell_row(text, "minute 1"), ["1", "0"])
+
+    def test_nated_hosts_with_same_address_stay_distinct(self):
+        def pushed(n, guid):
+            p = hit_payload([("a", 5, None)], (192, 0, 2, 1), push=True)[:-16] + guid
+            return hit(T0 + 10 * n, 1, None, payload=p)
+        sh = trace(query(T0, "linux iso", 1), pushed(1, b"\x01" * 16), pushed(2, b"\x02" * 16))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertEqual(cell_row(text, "distinct hosts"), ["2", "0"])
+        self.assertEqual(cell_row(text, "firewalled hosts"), ["2", "0"])
+
+    def test_unanswered_vendor_messages(self):
+        def vmsg(t, out, peer, sel, mtype=g.VENDOR):
+            flags = benchfmt.TCP | benchfmt.IPV4 | (benchfmt.TO if out else 0)
+            return benchfmt.Message(t, flags, peer, 6346, msg_raw(
+                mtype, b"LIME" + struct.pack("<HH", sel, 1), muid(9)))
+        sh = trace(vmsg(T0, False, PEER, 1), vmsg(T0 + 100, False, PEER, 2),
+                   vmsg(T0 + 3000, True, PEER, 9, g.VENDOR_STD),
+                   vmsg(T0 + 3100, True, "198.51.100.9", 9))
+        gt = trace(vmsg(T0, False, PEER, 1))
+        text = report.build_report(sh, gt, SLOT, [])
+        self.assertEqual(cell_row(text, "LIME 1 v1"), ["1", "1", "answered"])
+        self.assertEqual(cell_row(text, "LIME 2 v1"), ["1", "0", "answered"])
+        sh = trace(vmsg(T0, False, PEER, 1), vmsg(T0 + 6000, True, PEER, 9),
+                   vmsg(T0 + 100, False, PEER, 2), vmsg(T0 + 100, True, "198.51.100.9", 9))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertEqual(cell_row(text, "LIME 1 v1")[2], "unanswered")
+        self.assertEqual(cell_row(text, "LIME 2 v1")[2], "unanswered")
+        self.assertIn("Heuristic", text)
+
+    def test_one_answered_one_unanswered(self):
+        def vmsg(t, out, sel):
+            flags = benchfmt.TCP | benchfmt.IPV4 | (benchfmt.TO if out else 0)
+            return benchfmt.Message(t, flags, PEER, 6346, msg_raw(
+                g.VENDOR, b"LIME" + struct.pack("<HH", sel, 1), muid(9)))
+        sh = trace(vmsg(T0, False, 1), vmsg(T0 + 10_000, False, 2), vmsg(T0 + 12_000, True, 9))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertEqual(cell_row(text, "LIME 1 v1")[2], "unanswered")
+        self.assertEqual(cell_row(text, "LIME 2 v1")[2], "answered")
+
+    def test_first_hit_uses_earliest_send_of_the_muid_and_is_not_negative(self):
+        sh = trace(query(T0 - 2_000, "linux iso", 2), query(T0 + 500, "linux iso", 2),
+                   hit(T0 - 1_000, 2, [("a", 5, None)]))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertEqual(cell_row(text, "time to first hit (s)"), ["1.0", "n/a"])
+        sh = trace(query(T0 + 500, "linux iso", 2), hit(T0 - 1_000, 2, [("a", 5, None)]))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertEqual(cell_row(text, "time to first hit (s)"), ["0.0", "n/a"])
+
+    def test_sha1_case_insensitive(self):
+        sh = trace(query(T0, "linux iso", 1), hit(T0 + 1, 1, [("a", 5, SHA_A)]),
+                   hit(T0 + 2, 1, [("b", 6, SHA_A.lower())]))
+        self.assertEqual(cell_row(report.build_report(sh, trace(), SLOT, []),
+                                  "distinct files"), ["1", "0"])
+
+    def test_dropped_bytes_alone_flag_incomplete(self):
+        sh = trace(benchfmt.Annotation(T0, "stop\t0\t12"))
+        self.assertIn("incomplete", report.build_report(sh, trace(), SLOT, []))
+
+    def test_versions_deduplicated(self):
+        sh = trace(benchfmt.Annotation(T0, "start\tShareaza\t1.2"),
+                   benchfmt.Annotation(T0, "start\tShareaza\t1.2"))
+        self.assertEqual(cell_row(report.build_report(sh, trace(), SLOT, []),
+                                  "client version"), ["1.2", "unknown"])
+
+    def test_window_gap_and_boundary(self):
+        sh = trace(query(T0, "linux iso", 1), hit(T0 + 9_999, 1, [("a", 5, None)]),
+                   hit(T0 + 20_000, 1, [("b", 5, None)]))
+        self.assertEqual(cell_row(report.build_report(sh, trace(), SLOT, []),
+                                  "hits per 10 s window")[0], "1, 0, 1")
+        sh = trace(query(T0, "linux iso", 1), hit(T0 + 10_000, 1, [("a", 5, None)]))
+        self.assertEqual(cell_row(report.build_report(sh, trace(), SLOT, []),
+                                  "hits per 10 s window")[0], "0, 1")
+
+
+class AttributionTest(unittest.TestCase):
+    def test_send_before_start_counts(self):
+        sh = trace(query(T0 - 3_000, "linux iso", 1))
+        self.assertEqual(cell_row(report.build_report(sh, trace(), SLOT, []), "sends")[0], "1")
+
+    def test_send_after_end_counts_until_next_slot(self):
+        two = SLOT + [{"query": "other", "start_ms": T0 + 120_000, "end_ms": T0 + 180_000}]
+        sh = trace(query(T0 + 90_000, "linux iso", 1), query(T0 + 119_999, "linux iso", 2),
+                   query(T0 + 120_000, "linux iso", 3))
+        text = report.build_report(sh, trace(), two, [])
+        self.assertEqual(cell_row(text, "sends")[0], "2")
+
+    def test_zero_sends_is_a_condition_and_ratios_are_na(self):
+        sh = trace(query(T0, "linux iso", 1), hit(T0 + 10, 1, [("a", 5, SHA_A)]))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertIn("- no sends from gtk-gnutella for query 1", text)
+        self.assertNotIn("no sends from Shareaza", text)
+        self.assertEqual(cell_row(text, "ratio files (Shareaza / gtk-gnutella)")[0], "n/a")
+        text = report.build_report(trace(), trace(query(T0, "linux iso", 1)), SLOT, [])
+        self.assertIn("- no sends from Shareaza for query 1", text)
+        self.assertEqual(cell_row(text, "ratio hosts (Shareaza / gtk-gnutella)")[0], "n/a")
+
+    def test_reprobe_of_earlier_search_is_not_unmatched(self):
+        two = SLOT + [{"query": "other", "start_ms": T0 + 60_000, "end_ms": T0 + 120_000}]
+        sh = trace(query(T0, "linux iso", 1), query(T0 + 60_000, "other", 2),
+                   query(T0 + 70_000, "linux iso", 1), query(T0 + 80_000, "stray", 9))
+        text = report.build_report(sh, trace(), two, [])
+        self.assertEqual(cell_row(text, "unmatched queries"), ["0", "0"])
+        self.assertEqual(text.count("| unmatched queries | 1 | 0 |"), 1)
+
+
+class HitWindowTest(unittest.TestCase):
+    def test_hit_after_the_window_is_counted_apart(self):
+        sh = trace(query(T0 + 1_000, "linux iso", 1),
+                   hit(T0 + 2_000, 1, [("a", 5, SHA_A), ("b", 6, None)], host=1),
+                   hit(T0 + 61_001, 1, [("c", 7, None)], host=2))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertEqual(cell_row(text, "hit messages"), ["1", "0"])
+        self.assertEqual(cell_row(text, "hits after the slot"), ["1", "0"])
+        self.assertEqual(cell_row(text, "results"), ["2", "0"])
+        self.assertEqual(cell_row(text, "distinct files"), ["2", "0"])
+        self.assertEqual(cell_row(text, "distinct hosts"), ["1", "0"])
+        self.assertEqual(cell_row(text, "hits per 10 s window"), ["1", "none"])
+
+    def test_window_is_relative_to_the_clients_first_send(self):
+        sh = trace(query(T0 + 1_000, "linux iso", 1), hit(T0 + 60_999, 1, [("a", 5, None)]),
+                   hit(T0 + 61_000, 1, [("b", 5, None)]))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertEqual(cell_row(text, "hit messages")[0], "1")
+        self.assertEqual(cell_row(text, "hits after the slot")[0], "1")
+
+    def test_dispositions_are_labelled_results(self):
+        text = report.build_report(trace(), trace(), SLOT, [])
+        self.assertIn("| disposition | results |", text)
+
+
+class EarlyEndTest(unittest.TestCase):
+    def test_last_start_without_stop_is_flagged(self):
+        sh = trace(benchfmt.Annotation(T0, "start\tShareaza\t1"),
+                   benchfmt.Annotation(T0 + 1, "stop\t0\t0"),
+                   benchfmt.Annotation(T0 + 2, "start\tShareaza\t1"),
+                   benchfmt.Annotation(T0 + 70_000, "x"))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertIn("Shareaza capture is incomplete: ended without stop: "
+                      "client killed or capture aborted", text)
+
+    def test_stop_after_last_start_is_clean(self):
+        sh = trace(benchfmt.Annotation(T0, "start\tShareaza\t1"),
+                   benchfmt.Annotation(T0 + 70_000, "stop\t0\t0"))
+        self.assertNotIn("without stop", report.build_report(sh, trace(), SLOT, []))
+
+    def test_trace_ending_before_the_last_slot_is_flagged(self):
+        sh = trace(benchfmt.Annotation(T0, "start\tShareaza\t1"),
+                   benchfmt.Annotation(T0 + 59_999, "stop\t0\t0"))
+        text = report.build_report(sh, trace(), SLOT, [])
+        self.assertIn("trace ends before the last query's slot", text)
+
+    def test_disabled_cause_is_shown(self):
+        gt = trace(benchfmt.Annotation(T0, "dump-disabled\trx\tout-of-step"),
+                   benchfmt.Annotation(T0, "dump-disabled\tcapture-error"))
+        text = report.build_report(trace(), gt, SLOT, [])
+        self.assertEqual(cell_row(text, "dump disabled")[1], "capture-error, rx (out-of-step)")
+
+
+class LoadSlotsTest(unittest.TestCase):
+    def load(self, slots):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "slots.json")
+            with open(path, "w") as f:
+                json.dump(slots, f)
+            return report._load_slots(path)
+
+    def slot(self, query, start, end):
+        return {"query": query, "start_ms": start, "end_ms": end}
+
+    def test_accepts_ordered_slots(self):
+        slots = [self.slot("a b", 100, 200), self.slot("c", 200, 300)]
+        self.assertEqual(self.load(slots), slots)
+
+    def test_rejects_duplicate_word_set(self):
+        with self.assertRaisesRegex(ValueError, "same words"):
+            self.load([self.slot("Linux iso", 100, 200), self.slot("iso LINUX", 300, 400)])
+
+    def test_rejects_unsorted_slots(self):
+        with self.assertRaisesRegex(ValueError, "sorted"):
+            self.load([self.slot("a", 300, 400), self.slot("b", 100, 200)])
+
+    def test_rejects_equal_start_times(self):
+        with self.assertRaisesRegex(ValueError, "sorted"):
+            self.load([self.slot("a", 100, 200), self.slot("b", 100, 300)])
+
+    def test_rejects_end_before_start(self):
+        with self.assertRaisesRegex(ValueError, "before its start"):
+            self.load([self.slot("a", 300, 200)])
+
+
+class CliTest(unittest.TestCase):
+    def test_cli_writes_report(self):
+        with tempfile.TemporaryDirectory() as d:
+            def write(name, *recs):
+                p = os.path.join(d, name)
+                with open(p, "wb") as f:
+                    f.write(benchfmt.MAGIC + b"".join(recs))
+                return p
+            sh = write("s.bin", benchfmt.encode_annotation(T0, "start\tShareaza\t1"))
+            gt = write("g.bin", benchfmt.encode_annotation(T0, "start\tgtk-gnutella\t1"))
+            slots = os.path.join(d, "slots.json")
+            with open(slots, "w") as f:
+                json.dump(SLOT, f)
+            out = os.path.join(d, "r.md")
+            rc = report.main(["--shareaza", sh, "--gtkg", gt, "--slots", slots,
+                              "--out", out, "--note", "hello"])
+            self.assertEqual(rc, 0)
+            with open(out, encoding="utf-8") as f:
+                self.assertIn("- hello", f.read())
+
+    def test_cli_bad_trace_fails(self):
+        err = io.StringIO()
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stderr(err):
+            rc = report.main(["--shareaza", os.path.join(d, "none"), "--gtkg", "x",
+                              "--slots", "x", "--out", os.path.join(d, "o")])
+        self.assertEqual(rc, 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

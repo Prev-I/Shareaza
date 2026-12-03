@@ -1,0 +1,350 @@
+"""Compares a Shareaza trace with a gtk-gnutella capture, both in bench format v1.
+
+Writes Markdown with no IP addresses and no GUIDs: it counts hosts and files,
+it never names them, and the `hit` annotations are read only for their
+disposition.
+"""
+
+import argparse
+import json
+import re
+import sys
+from collections import Counter
+
+import benchfmt
+import gnutella
+
+CLIENTS = ("Shareaza", "gtk-gnutella")
+WINDOW_MS = 10_000
+MINUTE_MS = 60_000
+REPLY_MS = 5_000
+SKEW_MS = 10_000    # a send this much before a slot's start still belongs to it
+DISPOSITIONS = ("shown", "bogus", "filtered", "dropped")
+
+
+def _cell(value):
+    """Text safe inside a table cell: no pipes, no control characters."""
+    return re.sub(r"[\x00-\x1f\x7f|]", " ", str(value))
+
+
+def words(text):
+    """A query's word set, the key a send is matched to a slot by."""
+    return frozenset(text.casefold().split())
+
+
+def decode_session(trace, origin):
+    """Parses a trace once. Returns a dict of the messages the report needs:
+    queries (outgoing), hits (incoming), pongs and vendor messages, plus the
+    malformed count. Peers are bucketed by minute from `origin`, which both
+    clients share; a message before it counts in minute 0."""
+    s = {"queries": [], "hits": [], "pong_vendors": Counter(), "vendor_msgs": Counter(),
+         "vendor_in": [], "vendor_out": {}, "malformed": 0, "peers": {}, "annotations": [],
+         "last_ms": max((r.time_ms for r in trace.records), default=None)}
+    for r in trace.records:
+        if isinstance(r, benchfmt.Annotation):
+            s["annotations"].append(r.text)
+            continue
+        peer = (r.addr, r.port, r.udp)
+        if not r.udp:
+            minute = max(0, (r.time_ms - origin) // MINUTE_MS)
+            s["peers"].setdefault(minute, set()).add(peer[:2])
+        try:
+            h = gnutella.parse_header(r.raw)
+            payload = r.raw[gnutella.HEADER_SIZE:gnutella.HEADER_SIZE + h.length]
+            if r.outgoing:
+                if h.type in (gnutella.VENDOR, gnutella.VENDOR_STD):
+                    s["vendor_out"].setdefault(peer, []).append(r.time_ms)
+                if h.type == gnutella.QUERY:
+                    s["queries"].append((r.time_ms, h.guid, gnutella.parse_query(payload).text))
+            elif h.type == gnutella.HIT:
+                s["hits"].append((r.time_ms, h.guid, r.udp, gnutella.parse_hit(payload)))
+            elif h.type == gnutella.PONG:
+                vendor = gnutella.pong_vendor(payload)
+                if vendor:
+                    s["pong_vendors"][vendor] += 1
+            elif h.type in (gnutella.VENDOR, gnutella.VENDOR_STD):
+                vtype = gnutella.parse_vendor(payload)
+                s["vendor_msgs"][vtype] += 1
+                s["vendor_in"].append((vtype, r.time_ms, peer))
+        except gnutella.MalformedMessage:
+            s["malformed"] += 1
+    return s
+
+
+def attribute_sends(session, slots):
+    """Assigns each outgoing query to a slot by its word set. A query belongs to
+    the slot whose words it carries when its time is in [start_ms - SKEW_MS, next
+    slot's start_ms); the last slot runs to the end of the session. Returns the
+    per-slot send lists and the MUIDs attributed to any slot."""
+    per_slot = []
+    attributed = set()
+    for i, slot in enumerate(slots):
+        want = words(slot["query"])
+        lo = slot["start_ms"] - SKEW_MS
+        hi = slots[i + 1]["start_ms"] if i + 1 < len(slots) else None
+        sends = [q for q in session["queries"]
+                 if lo <= q[0] and (hi is None or q[0] < hi) and words(q[2]) == want]
+        attributed.update(q[1] for q in sends)
+        per_slot.append(sends)
+    return per_slot, attributed
+
+
+def group_slot(session, slot, sends, attributed, next_start=None):
+    """Per-slot metrics of one client. Returns a dict.
+
+    `sends` are the slot's attributed sends. Hits count only inside the slot's
+    length from the client's own first send; later hits for the slot's MUIDs go
+    in `late`."""
+    want = words(slot["query"])
+    lo = slot["start_ms"] - SKEW_MS
+    in_range = [q for q in session["queries"]
+                if lo <= q[0] and (next_start is None or q[0] < next_start)]
+    unmatched = [q for q in in_range if words(q[2]) != want and q[1] not in attributed]
+    muids = {q[1] for q in sends}
+    first_send = min((q[0] for q in sends), default=None)
+    every = [h for h in session["hits"] if h[1] in muids]
+    if first_send is None:
+        every = []
+    limit = None if first_send is None else first_send + (slot["end_ms"] - slot["start_ms"])
+    hits = [h for h in every if h[0] < limit]
+    files = set()
+    hosts = set()
+    firewalled = set()
+    results = 0
+    for _t, _guid, _udp, hit in hits:
+        host = (hit.ip, hit.port, hit.servent_guid)
+        hosts.add(host)
+        if hit.push is True:
+            firewalled.add(host)
+        results += len(hit.results)
+        for res in hit.results:
+            files.add(res.sha1.upper() if res.sha1 else (res.name.casefold(), res.size))
+    times = sorted(h[0] for h in hits)
+    windows = []
+    if hits:
+        base = first_send
+        for t in times:
+            i = max(0, (t - base) // WINDOW_MS)
+            windows.extend([0] * (i + 1 - len(windows)))
+            windows[i] += 1
+    return {"sends": len(sends), "unmatched": len(unmatched), "hits": len(hits),
+            "late": len(every) - len(hits), "results": results,
+            "files": len(files), "hosts": len(hosts), "firewalled": len(firewalled),
+            "tcp": sum(1 for h in hits if not h[2]), "udp": sum(1 for h in hits if h[2]),
+            "first_hit_s": max(0, times[0] - first_send) / 1000 if hits else None,
+            "windows": windows}
+
+
+def ratio(a, b, valid=True):
+    return "n/a" if b == 0 or not valid else "%.2f" % (a / b)
+
+
+def _table(header, rows):
+    out = ["| %s |" % " | ".join(header), "|%s|" % "|".join(["---"] * len(header))]
+    out += ["| %s |" % " | ".join(_cell(c) for c in row) for row in rows]
+    return out
+
+
+def render_slot(slot, sh, gt):
+    seconds = lambda m: "n/a" if m["first_hit_s"] is None else "%.1f" % m["first_hit_s"]
+    both = sh["sends"] > 0 and gt["sends"] > 0
+    windows = lambda m: ", ".join(map(str, m["windows"])) or "none"
+    rows = [
+        ("sends", sh["sends"], gt["sends"]),
+        ("unmatched queries", sh["unmatched"], gt["unmatched"]),
+        ("hit messages", sh["hits"], gt["hits"]),
+        ("hits after the slot", sh["late"], gt["late"]),
+        ("results", sh["results"], gt["results"]),
+        ("distinct files", sh["files"], gt["files"]),
+        ("distinct hosts", sh["hosts"], gt["hosts"]),
+        ("firewalled hosts", sh["firewalled"], gt["firewalled"]),
+        ("hits by transport (TCP / UDP)", "%d / %d" % (sh["tcp"], sh["udp"]),
+         "%d / %d" % (gt["tcp"], gt["udp"])),
+        ("time to first hit (s)", seconds(sh), seconds(gt)),
+        ("hits per 10 s window", windows(sh), windows(gt)),
+        ("ratio files (Shareaza / gtk-gnutella)", ratio(sh["files"], gt["files"], both), ""),
+        ("ratio hosts (Shareaza / gtk-gnutella)", ratio(sh["hosts"], gt["hosts"], both), ""),
+    ]
+    return ["### %s" % _cell(slot["query"]), ""] + _table(("", *CLIENTS), rows) + [""]
+
+
+def session_facts(session):
+    """Integrity figures of one client's trace."""
+    dropped = [0, 0]
+    disabled = []
+    versions = []
+    open_session = False
+    for text in session["annotations"]:
+        fields = text.split("\t")
+        open_session = {"start": True, "stop": False}.get(fields[0], open_session)
+        try:
+            if fields[0] == "stop":
+                dropped[0] += int(fields[1])
+                dropped[1] += int(fields[2])
+            elif fields[0] == "dump-disabled":
+                name = fields[1] if len(fields) > 1 and fields[1] else "unknown"
+                if len(fields) > 2 and fields[2]:
+                    name += " (%s)" % fields[2]
+                disabled.append(name)
+            elif (fields[0] == "start" and len(fields) > 2
+                  and fields[2] not in versions):
+                versions.append(fields[2])
+        except (ValueError, IndexError):
+            pass
+    return {"dropped": dropped, "disabled": sorted(set(disabled)), "versions": versions,
+            "no_stop": open_session}
+
+
+def incomplete_reasons(name, trace, facts, last_ms=None, slots_end=None):
+    reasons = []
+    if facts["no_stop"]:
+        reasons.append("ended without stop: client killed or capture aborted")
+    if last_ms is not None and slots_end is not None and last_ms < slots_end:
+        reasons.append("trace ends before the last query's slot")
+    if facts["disabled"]:
+        reasons.append("dump disabled (%s)" % ", ".join(facts["disabled"]))
+    if any(facts["dropped"]):
+        reasons.append("%d records / %d bytes dropped" % tuple(facts["dropped"]))
+    if trace.damaged_bytes:
+        reasons.append("%d damaged bytes" % trace.damaged_bytes)
+    if trace.truncated_bytes:
+        reasons.append("%d truncated bytes" % trace.truncated_bytes)
+    return ["%s capture is incomplete: %s" % (name, "; ".join(reasons))] if reasons else []
+
+
+def dispositions(session):
+    counts = Counter()
+    for text in session["annotations"]:
+        fields = text.split("\t")
+        if fields[0] == "hit" and len(fields) > 4:
+            counts[fields[4]] += 1
+    return counts
+
+
+def answered_types(session):
+    """Labels of the received vendor-message types with at least one instance
+    followed by an outgoing vendor message to the same peer within REPLY_MS."""
+    out = set()
+    for vtype, t, peer in session["vendor_in"]:
+        if any(t <= o <= t + REPLY_MS for o in session["vendor_out"].get(peer, ())):
+            out.add("%s %d v%d" % vtype)
+    return out
+
+
+def render_session(traces, sessions, facts):
+    out = ["## Per session", ""]
+    per = lambda f: tuple(f(i) for i in range(2))
+    rows = [
+        ("client version", *per(lambda i: ", ".join(facts[i]["versions"]) or "unknown")),
+        ("truncated bytes", *per(lambda i: traces[i].truncated_bytes)),
+        ("damaged bytes (spans)", *per(
+            lambda i: "%d (%d)" % (traces[i].damaged_bytes, traces[i].damaged_spans))),
+        ("malformed messages", *per(lambda i: sessions[i]["malformed"])),
+        ("dropped records / bytes", *per(lambda i: "%d / %d" % tuple(facts[i]["dropped"]))),
+        ("dump disabled", *per(lambda i: ", ".join(facts[i]["disabled"]) or "none")),
+    ]
+    out += _table(("", *CLIENTS), rows) + [""]
+
+    minutes = max([k + 1 for s in sessions for k in s["peers"]], default=0)
+    rows = [("minute %d" % m, *per(lambda i: len(sessions[i]["peers"].get(m, ()))))
+            for m in range(minutes)]
+    out += ["### Ultrapeers with traffic, per minute", ""]
+    out += _table(("", *CLIENTS), rows) + [""]
+
+    vendors = [Counter({"%s (pong)" % k: v for k, v in s["pong_vendors"].items()})
+               + Counter({"%s (hit)" % k: v
+                          for k, v in Counter(h[3].vendor for h in s["hits"]
+                                              if h[3].vendor).items()})
+               for s in sessions]
+    out += ["### Vendor codes", ""]
+    out += _table(("", *CLIENTS), [(k, vendors[0][k], vendors[1][k])
+                                   for k in sorted(set(vendors[0]) | set(vendors[1]))]) + [""]
+
+    msgs = [Counter({"%s %d v%d" % k: v for k, v in s["vendor_msgs"].items()})
+            for s in sessions]
+    answered = answered_types(sessions[0])
+    out += ["### Vendor messages received", ""]
+    out += _table(("", *CLIENTS, "Shareaza reply"), [
+        (k, msgs[0][k], msgs[1][k],
+         ("answered" if k in answered else "unanswered") if msgs[0][k] else "")
+        for k in sorted(set(msgs[0]) | set(msgs[1]))])
+    out += ["", "Heuristic: a type is answered when a received message of it was followed by "
+            "an outgoing vendor message to the same peer within %d s." % (REPLY_MS // 1000), ""]
+
+    counts = dispositions(sessions[0])
+    names = list(DISPOSITIONS) + sorted(set(counts) - set(DISPOSITIONS))
+    out += ["### Result dispositions (Shareaza)", ""]
+    out += _table(("disposition", "results"), [(n, counts[n]) for n in names]) + [""]
+    return out
+
+
+def build_report(shareaza, gtkg, slots, notes):
+    traces = (shareaza, gtkg)
+    # One minute origin for both clients, so a "minute N" row is the same wall-clock minute.
+    times = [r.time_ms for t in traces for r in t.records if isinstance(r, benchfmt.Message)]
+    origin = slots[0]["start_ms"] if slots else min(times, default=0)
+    sessions = tuple(decode_session(t, origin) for t in traces)
+    facts = tuple(session_facts(s) for s in sessions)
+    conditions = list(notes)
+    slots_end = slots[-1]["end_ms"] if slots else None
+    attribution = [attribute_sends(s, slots) for s in sessions]
+    for i, slot in enumerate(slots):
+        for name, (per_slot, _) in zip(CLIENTS, attribution):
+            if not per_slot[i]:
+                conditions.append("no sends from %s for query %d" % (name, i + 1))
+    for name, t, f, s in zip(CLIENTS, traces, facts, sessions):
+        conditions += incomplete_reasons(name, t, f, s["last_ms"], slots_end)
+    out = ["# G1 search comparison", "", "## Conditions", ""]
+    out += ["- %s" % _cell(n) for n in conditions] or ["none"]
+    out += ["", "## Per query", ""]
+    for i, slot in enumerate(slots):
+        next_start = slots[i + 1]["start_ms"] if i + 1 < len(slots) else None
+        out += render_slot(slot, *(group_slot(s, slot, a[0][i], a[1], next_start)
+                                   for s, a in zip(sessions, attribution)))
+    out += render_session(traces, sessions, facts)
+    return "\n".join(out) + "\n"
+
+
+def _load_slots(path):
+    with open(path, encoding="utf-8") as f:
+        slots = json.load(f)
+    for s in slots:
+        if not (isinstance(s, dict) and isinstance(s.get("query"), str)
+                and isinstance(s.get("start_ms"), int) and isinstance(s.get("end_ms"), int)):
+            raise ValueError("%s: each slot needs query, start_ms and end_ms" % path)
+    seen = {}
+    for i, s in enumerate(slots):
+        if s["end_ms"] < s["start_ms"]:
+            raise ValueError("%s: slot %d ends before its start" % (path, i + 1))
+        if i and s["start_ms"] <= slots[i - 1]["start_ms"]:
+            raise ValueError("%s: slots must be sorted by increasing start_ms (slot %d is out of order)"
+                             % (path, i + 1))
+        key = words(s["query"])
+        if key in seen:
+            raise ValueError("%s: slots %d and %d have the same words; a send could not be "
+                             "told apart" % (path, seen[key], i + 1))
+        seen[key] = i + 1
+    return slots
+
+
+def main(argv):
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--shareaza", nargs="+", required=True, metavar="FILE")
+    p.add_argument("--gtkg", nargs="+", required=True, metavar="FILE")
+    p.add_argument("--slots", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--note", action="append", default=[], metavar="TEXT")
+    args = p.parse_args(argv)
+    try:
+        text = build_report(benchfmt.read_trace(args.shareaza), benchfmt.read_trace(args.gtkg),
+                            _load_slots(args.slots), args.note)
+        with open(args.out, "w", encoding="utf-8") as f:
+            f.write(text)
+    except (benchfmt.TraceFormatError, OSError, ValueError) as e:
+        sys.stderr.write("report.py: %s\n" % e)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

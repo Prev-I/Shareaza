@@ -1,0 +1,205 @@
+# G1 bench
+
+Measures how many files and distinct hosts Shareaza finds on Gnutella (G1) compared with
+gtk-gnutella, running the same queries at the same time from the same host. Python 3.10+,
+standard library only. Tests: `python3 -m unittest discover -s tests -t .`.
+
+| Tool | Purpose |
+|---|---|
+| `gtk_capture.py` | captures gtk-gnutella's traffic into a bench file |
+| `drive.py` | runs the query list in both clients and writes the time slots |
+| `report.py` | compares a Shareaza trace with a capture and writes a Markdown report |
+| `dump.py` | prints a trace, one line per record |
+
+Shareaza writes its own trace (`Data\G1Trace.bin` in its user profile, rotated to
+`G1Trace.old.bin`) when it is built with `/p:G1Trace=true` and `Gnutella1.Trace` is on.
+`Gnutella1.TraceMaxSize` (MB) sets the rotation size.
+
+Raw traces and captures are never committed (`*.g1b`, `G1Trace*.bin` and `runs/` are ignored).
+Reports contain no addresses and may be committed.
+
+## 1. Host check
+
+- Two forwarded ports, TCP and UDP, one pair per client, and WSL mirrored networking or an
+  equivalent forward if a client runs under WSL.
+- Shareaza: *Help -> Connection test*. gtk-gnutella: its firewall status. Both must say not
+  firewalled for TCP and UDP. If either is firewalled, say so with `--note` in the report.
+- When both cannot be made reachable: `wslinfo --networking-mode` tells which mode WSL is in.
+  Under WSL2's default `nat` mode gtk-gnutella cannot map a port by itself: its UPnP and NAT-PMP
+  cannot reach the router (`print upnp_possible` and `print natpmp_possible` are FALSE) and would
+  map WSL's internal address anyway, so it is firewalled. Shareaza has UPnP on by default
+  (`Connection.EnableUPnP`) and runs on Windows, so it may make itself reachable, and the
+  comparison becomes unequal: firewalled responders do not answer a firewalled query. Then make
+  both firewalled the same way: set `HKCU\Software\Shareaza\Shareaza\Connection\EnableUPnP`
+  (REG_DWORD) to 0 while Shareaza is closed, forward no port to either client, and say "both
+  firewalled" with `--note`. Take the registry backup of section 2 before this change. Check
+  that gtk-gnutella's `is_firewalled` and `is_udp_firewalled` are TRUE and that Shareaza's
+  connection test says firewalled.
+- Clock check: the driver's clock (WSL) defines the slots and Shareaza stamps with the Windows
+  clock, so they must agree within 1 s. `powershell.exe` takes a while to start, so one
+  comparison fails falsely: bracket the Windows reading with two WSL readings, a then w then b:
+  `a=$(date +%s%3N); w=$(powershell.exe -NoProfile -Command "[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()" | tr -d '\r'); b=$(date +%s%3N); [ $((a-1000)) -le "$w" ] && [ "$w" -le $((b+1000)) ] && echo agree || echo "differ: $a $w $b"`.
+  The clocks agree when `a - 1000 <= w <= b + 1000` (the snippet prints `agree` or `differ`);
+  if not, fix the clock (for example `wsl --shutdown`, or a time sync) before the session.
+
+## 2. Setup
+
+- Shareaza: G1 only (G2, eD2k, BitTorrent and DC++ off), leaf, `Gnutella1.Trace` on.
+  `General.DebugLog` may be on, the report does not read it. The hit annotations need a build
+  that includes them: `main` from merge 75e6c6eb8 on, built with `G1Trace=true`.
+  - Back up Shareaza's registry key before the first registry change of the session, with
+    Shareaza closed, from `tools/g1-bench` (`runs/` is git-ignored; the dump holds Shareaza's
+    private settings). Skip this if the backup was already taken in section 1, before the
+    `EnableUPnP` change. `reg.exe` asks before it overwrites an earlier backup:
+    ```bash
+    mkdir -p runs
+    reg.exe export "HKCU\Software\Shareaza\Shareaza" "$(wslpath -w runs)\\shareaza-before.reg"
+    ```
+  - For `drive.py --shareaza-exe` (section 5) set `General.AlwaysOpenURLs` to 1, with Shareaza
+    closed, because it reads its settings at start and writes them all back at exit, so a value
+    set while it runs is lost:
+    `reg.exe add "HKCU\Software\Shareaza\Shareaza\Settings" /v AlwaysOpenURLs /t REG_DWORD /d 1 /f`.
+    It applies to every link Shareaza opens, downloads included.
+  - After the session, with Shareaza closed again (it writes all its settings back at exit),
+    put the old values back; this one backup also restores section 1's `EnableUPnP`:
+    ```bash
+    reg.exe import "$(wslpath -w runs)\\shareaza-before.reg"
+    ```
+- gtk-gnutella: leaf, sharing nothing.
+  - Build it from its checkout with `./build.sh` (the GTK2 interface). Prerequisites: the GTK2,
+    GLib and GnuTLS development packages, and bison. `./build.sh --unofficial` lets it run from
+    the checkout without installing. A topless build does not work: it cannot start searches.
+  - Run it under WSLg (its window shows on Windows) with `GTK_GNUTELLA_DIR=<config-dir>`
+    exported, so the tool's `--shell` calls reach the same instance and configuration, and with
+    `LANGUAGE=C LC_MESSAGES=C` (or `LC_ALL=C`): the running instance translates the shell's
+    `Value: ` prefix (Italian: `Valore: `), and the tools read that prefix. Setting the
+    variables for the tools does not help, the instance's environment is what counts.
+  - Leaf mode: `GTK_GNUTELLA_DIR=<config-dir> <gtkg> --shell`, then `set configured_peermode 0`
+    (0 is leaf); `print current_peermode` shows what it is running as.
+  - Shares nothing: `print shared_dirs` must be empty.
+  - Firewall status for the host check: `print is_firewalled` (TCP) and
+    `print is_udp_firewalled` (UDP) must both be FALSE.
+- Same number of ultrapeers in both:
+  - Shareaza `Gnutella1.NumHubs`: default 3, range 1 to 5.
+  - gtk-gnutella `max_ultrapeers` ("Maximum amount of Ultrapeers we should connect to as a
+    leaf"): default 4, range 0 to 5.
+  - Set both to the same value, for example 3. (gtk-gnutella's `up_connections`, default 42,
+    is for peer connections of ultrapeers and does not apply to a leaf.)
+- Start each session with no `G1Trace.bin` or `G1Trace.old.bin` in Shareaza's Data folder and
+  no existing capture file (`gtk_capture.py` refuses to start when `--out` exists, so a rerun
+  cannot truncate an earlier capture). The reader can lose a session that was appended after a
+  torn record.
+
+## 3. Warm-up
+
+Start `gtk_capture.py` (section 6) before the warm-up, so the per-minute table's minute 0 holds
+warm-up traffic for both clients.
+
+Wait until both clients hold their full number of ultrapeer connections, or a fixed time limit
+is reached, and record the limit. If the counts cannot be matched, or the warm-up ends at the
+limit, go on and say so with `--note`. The report's per-minute table counts everything before
+the first query in minute 0 (warm-up traffic included).
+
+## 4. Queries and spacing
+
+`queries.txt` holds about 20 queries (common media keywords, Linux distributions and freely
+licensed files, a few rare terms), one per line, `#` for comments. The owner may change it.
+
+Query texts must be plain ASCII words, with no all-digit word of 3 digits or fewer:
+gtk-gnutella canonizes and compacts the text before sending (`search.c`), and Shareaza drops
+short numeric words (`Strings.cpp`), so the two clients would send different words and the
+report could not match the sends.
+
+Limits found in the sources:
+
+- gtk-gnutella `search_queue_spacing`: minimum seconds between two locally generated queries
+  to one connection; default 10, range 10 to 60. `search_reissue_timeout` (default 3600 s,
+  internal minimum 1800 s) only re-issues the same search, which does not happen within a slot.
+- Shareaza `Gnutella1.QueryThrottle`: seconds before the same neighbour is queried again;
+  default 120, range 30 to 3600. It is per neighbour and across searches, so a query started
+  sooner than this after the previous one may not be sent to that neighbour.
+
+Chosen spacing: **120 s**, the larger of the two defaults and above the 60 s floor. Lowering
+`Gnutella1.QueryThrottle` would allow less, but keep the default so the measurement does not
+change Shareaza's behaviour. `--spacing` is required (no hidden default) and `drive.py`
+refuses less than 60. The README commands use 120.
+
+## 5. Driving Shareaza
+
+The method is the magnet invocation: `drive.py --shareaza-exe <Shareaza.exe>` runs
+`<Shareaza.exe> "magnet:?kt=<url-encoded query>"` against the running client (Shareaza must
+already be running: a first instance started by `drive.py` would block until the timeout). It
+hands the link to that instance and exits 0 at once. Shareaza then shows a confirmation dialog
+for each link, unless `General.AlwaysOpenURLs` is on (section 2): then the dialog presses Search
+by itself and the search opens with no click. The dialog's own "always open" box does not work
+for this: pressing Search in it does not save the box.
+
+Shareaza may reorder the words of a query (`linux iso` went out as `iso linux`); the report
+matches sends by word set, so this is expected.
+
+Fallbacks, in order:
+
+1. `/remote/search` through the remote interface, with `Remote.Enable` on only for the test, a
+   long random password, and off again afterwards. (Not implemented in `drive.py`.)
+2. `--manual`: `drive.py` prints `TYPE NOW: <query>` and waits for Enter. Type the query into a
+   new search in Shareaza, then press Enter. gtk-gnutella is still driven automatically.
+
+With `--manual`, `start_ms` is taken before the prompt, so Shareaza starts later by the time you
+take to type: press Enter promptly.
+
+Each slot is a fresh search: never reuse a search window across slots.
+
+## 6. The run
+
+Placeholders: `<gtkg>` is the gtk-gnutella binary, `<config-dir>` its configuration
+directory, `<runs>` a directory under `tools/g1-bench/runs/`, `<Shareaza Data>` Shareaza's
+Data folder. Start gtk-gnutella (leaf, sharing nothing) and Shareaza, then start the capture, then do the
+warm-up, then drive. The commands assume the current directory is `tools/g1-bench`:
+
+```bash
+# 1. In its own terminal, with gtk-gnutella already up, before the warm-up; leave it running:
+mkdir -p <runs>
+python3 gtk_capture.py --gtkg <gtkg> --config-dir <config-dir> --out <runs>/gtkg.g1b
+
+# 2. In another terminal, after the warm-up (--out must not exist yet; drive.py creates
+#    its parent directory):
+python3 drive.py --queries queries.txt --spacing 120 --gtkg <gtkg> \
+    --config-dir <config-dir> --shareaza-exe <Shareaza.exe> --out <runs>/slots.json
+#   or, with --manual in place of --shareaza-exe <Shareaza.exe>
+
+# Stop the capture with Ctrl-C in its terminal (SIGTERM does the same) while gtk-gnutella is
+# still running, then stop both clients (see the session rules).
+python3 report.py --shareaza <Shareaza Data>/G1Trace.old.bin <Shareaza Data>/G1Trace.bin \
+    --gtkg <runs>/gtkg.g1b --slots <runs>/slots.json --out <runs>/report.md \
+    --note "warm-up ended at the time limit"
+python3 dump.py <runs>/gtkg.g1b     # any trace, for inspection
+```
+
+The report attributes a client's query to a slot by its words when it was sent from 10 s
+before the slot starts until the next slot starts, counts hits only within the slot's length
+after that client's first send (later ones are listed as "hits after the slot"), and lists
+under Conditions a slot where a client sent nothing, a capture that has no `stop` or ends
+before the last slot, and a capture marked invalid.
+
+(Pass only the Shareaza files that exist; `G1Trace.old.bin` exists only after a rotation.)
+
+`drive.py` writes the slots it completed even if it fails or is interrupted with Ctrl-C (it
+then exits non-zero); the unfinished query has no slot.
+
+Session rules:
+
+- Neither client is ever left running on the network unattended. Shut gtk-gnutella down with
+  its shell's `shutdown` (`GTK_GNUTELLA_DIR=<config-dir> <gtkg> --shell`, then `shutdown`), and
+  close Shareaza.
+- Run `dump.py` and `report.py` after closing the client, or on a copy: rotation fails while a
+  reader holds the file.
+- `--note` text goes into the report verbatim. Never put addresses, host names or paths in it.
+- A session where the two clients were not equally reachable, or either capture has drops or is
+  marked invalid, is still reported but does not count toward the baseline.
+
+## 7. Baseline
+
+Three sessions that count, at different times of day, with the current `main`, saved as
+`docs/g1-bench/<date>-baseline.md`: for each query the ratio of Shareaza's to gtk-gnutella's
+distinct files and distinct responding hosts, with the median and quartiles over all queries
+and sessions, the absolute numbers, and a short reading of where Shareaza falls behind.
