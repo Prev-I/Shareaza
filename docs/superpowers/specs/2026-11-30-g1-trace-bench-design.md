@@ -259,8 +259,9 @@ parts:
      one.
 3. **Report:**
    - Groups the traffic by **logical query** *(designer's call)*. A logical query is one entry of
-     the query list. It covers every outgoing G1 query whose search text equals that entry and
-     that was sent during its slot, whatever the MUID and however many times it was sent: one
+     the query list. It covers every outgoing G1 query whose word set equals that entry's and
+     that falls between the slot's start minus 10 s and the next slot's start (the last slot:
+     the end of the session), whatever the MUID and however many times it was sent: one
      client may send it to several ultrapeers or send it again. Hits, TCP or UDP, are matched to
      it through any of those MUIDs, and the number of sends is reported.
    - Per query and per client, it reports:

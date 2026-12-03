@@ -24,16 +24,35 @@ Reports contain no addresses and may be committed.
   equivalent forward if a client runs under WSL.
 - Shareaza: *Help -> Connection test*. gtk-gnutella: its firewall status. Both must say not
   firewalled for TCP and UDP. If either is firewalled, say so with `--note` in the report.
+- When both cannot be made reachable: `wslinfo --networking-mode` tells which mode WSL is in.
+  Under WSL2's default `nat` mode gtk-gnutella cannot map a port by itself: its UPnP and NAT-PMP
+  cannot reach the router (`print upnp_possible` and `print natpmp_possible` are FALSE) and would
+  map WSL's internal address anyway, so it is firewalled. Shareaza has UPnP on by default
+  (`Connection.EnableUPnP`) and runs on Windows, so it may make itself reachable, and the
+  comparison becomes unequal: firewalled responders do not answer a firewalled query. Then make
+  both firewalled the same way: set `HKCU\Software\Shareaza\Shareaza\Connection\EnableUPnP`
+  (REG_DWORD) to 0 while Shareaza is closed, forward no port to either client, and say "both
+  firewalled" with `--note`. Check that gtk-gnutella's `is_firewalled` and `is_udp_firewalled` are
+  TRUE and that Shareaza's connection test says firewalled.
 - Clock check: the driver's clock (WSL) defines the slots and Shareaza stamps with the Windows
-  clock, so they must agree within 1 s. Compare `date +%s%3N` in WSL with
-  `powershell.exe -NoProfile -Command "[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()"`; if
-  they differ by more, fix the clock (for example `wsl --shutdown`, or a time sync) before the
-  session.
+  clock, so they must agree within 1 s. `powershell.exe` takes a while to start, so one
+  comparison fails falsely: bracket the Windows reading with two WSL readings, a then w then b:
+  `a=$(date +%s%3N); w=$(powershell.exe -NoProfile -Command "[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()" | tr -d '\r'); b=$(date +%s%3N)`.
+  The clocks agree when `a - 1000 <= w <= b + 1000`; if not, fix the clock (for example
+  `wsl --shutdown`, or a time sync) before the session.
 
 ## 2. Setup
 
 - Shareaza: G1 only (G2, eD2k, BitTorrent and DC++ off), leaf, `Gnutella1.Trace` on.
-  `General.DebugLog` may be on, the report does not read it.
+  `General.DebugLog` may be on, the report does not read it. The hit annotations need a build
+  that includes them: `main` from merge 75e6c6eb8 on, built with `G1Trace=true`.
+  - For `drive.py --shareaza-exe` (section 5) set `General.AlwaysOpenURLs` to 1, with Shareaza
+    closed, because it reads its settings at start and writes them all back at exit, so a value
+    set while it runs is lost:
+    `reg.exe add "HKCU\Software\Shareaza\Shareaza\Settings" /v AlwaysOpenURLs /t REG_DWORD /d 1 /f`.
+    It applies to every link Shareaza opens, downloads included: export the key before
+    (`reg.exe export HKCU\Software\Shareaza\Shareaza before.reg`) and import it after the
+    session (`reg.exe import before.reg`) to put the old value back.
 - gtk-gnutella: leaf, sharing nothing.
   - Build it from its checkout with `./build.sh` (the GTK2 interface). Prerequisites: the GTK2,
     GLib and GnuTLS development packages, and bison. `./build.sh --unofficial` lets it run from
@@ -45,7 +64,7 @@ Reports contain no addresses and may be committed.
     variables for the tools does not help, the instance's environment is what counts.
   - Leaf mode: `GTK_GNUTELLA_DIR=<config-dir> <gtkg> --shell`, then `set configured_peermode 0`
     (0 is leaf); `print current_peermode` shows what it is running as.
-  - Shares nothing: `print shared_dirs_paths` must be empty.
+  - Shares nothing: `print shared_dirs` must be empty.
   - Firewall status for the host check: `print is_firewalled` (TCP) and
     `print is_udp_firewalled` (UDP) must both be FALSE.
 - Same number of ultrapeers in both:
@@ -95,10 +114,16 @@ refuses less than 60. The README commands use 120.
 
 ## 5. Driving Shareaza
 
-The intended method is the magnet invocation: `drive.py --shareaza-exe <Shareaza.exe>` runs
+The method is the magnet invocation: `drive.py --shareaza-exe <Shareaza.exe>` runs
 `<Shareaza.exe> "magnet:?kt=<url-encoded query>"` against the running client (Shareaza must
-already be running: a first instance started by `drive.py` would block until the timeout), which should start
-a G1 search with no click. This is to be confirmed at the first live check.
+already be running: a first instance started by `drive.py` would block until the timeout). It
+hands the link to that instance and exits 0 at once. Shareaza then shows a confirmation dialog
+for each link, unless `General.AlwaysOpenURLs` is on (section 2): then the dialog presses Search
+by itself and the search opens with no click. The dialog's own "always open" box does not work
+for this: pressing Search in it does not save the box.
+
+Shareaza may reorder the words of a query (`linux iso` went out as `iso linux`); the report
+matches sends by word set, so this is expected.
 
 Fallbacks, in order:
 
@@ -124,7 +149,8 @@ warm-up, then drive. The commands assume the current directory is `tools/g1-benc
 mkdir -p <runs>
 python3 gtk_capture.py --gtkg <gtkg> --config-dir <config-dir> --out <runs>/gtkg.g1b
 
-# 2. In another terminal, after the warm-up (--out must not exist yet):
+# 2. In another terminal, after the warm-up (--out must not exist yet; drive.py creates
+#    its parent directory):
 python3 drive.py --queries queries.txt --spacing 120 --gtkg <gtkg> \
     --config-dir <config-dir> --shareaza-exe <Shareaza.exe> --out <runs>/slots.json
 #   or, with --manual in place of --shareaza-exe <Shareaza.exe>
