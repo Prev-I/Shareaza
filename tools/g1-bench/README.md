@@ -138,9 +138,9 @@ by a second or two, which the margin absorbs.
 
 An open Shareaza search repeats its TCP query every 120 s. With slots 125 s apart, the
 previous slot's search repeats its query just before the next slot starts, and the new
-search's query then waits for the next round. Closing the slot's search at about 110 s keeps the ultrapeers free
-for the next slot's query. `--close-cue 110` prints `CLOSE NOW: <query>` and plays a
-sound on Windows (through `powershell.exe`; without it, only the line appears).
+search's query then waits for the next round. Closing the slot's search at about 110 s keeps
+the ultrapeers free for the next slot's query. `--close-cue 110` prints `CLOSE NOW: <query>`
+and plays a sound on Windows (through `powershell.exe`; without it, only the line appears).
 
 ## 5. Driving Shareaza
 
@@ -202,15 +202,16 @@ python3 dump.py <runs>/gtkg.g1b     # any trace, for inspection
 Check the pacing after the run: in `dump.py` output for the Shareaza trace, each slot's
 outgoing `QUERY` over `tcp` should leave within a few seconds of the slot's start (the first
 send of a slot's query, over UDP, marks the start). A delay that grows from slot to slot means
-the slots were shorter than `Gnutella1.QueryThrottle`. A delay of about two minutes that
-shrinks by 5 s per slot means a search was left open past the cue. Either way the session does
-not count.
+the slots were shorter than `Gnutella1.QueryThrottle`; the session does not count. A delay of
+about two minutes that shrinks by 5 s per slot means a search was left open past the cue: the
+delay lasts for the rest of the run, so report it under Conditions with the slots it affects.
 
 Shareaza: close the slot's search window at the cue (the sound and the `CLOSE NOW` line),
-before the next slot opens, and the last one too (section 4: the throttle is shared across open
-searches, and an open search repeats its query every 120 s). Hits that arrive after the window
-is closed still reach the trace, so the report's "hits after the slot" row for Shareaza is
-about hits past the slot's length, not about the window.
+before the next slot opens, and the last one too (section 4: the throttle counts from the last
+query sent to an ultrapeer by any search, open or closed, and an open search repeats its query
+every 120 s). Hits that arrive after the window is closed still reach the trace, so the
+report's "hits after the slot" row for Shareaza is about hits past the slot's length, not
+about the window.
 
 The report attributes a client's query to a slot by its words when it was sent from 10 s
 before the slot starts until the next slot starts, counts hits only within the slot's length
@@ -236,7 +237,11 @@ Session rules:
 
 ## 7. Baseline
 
-Three sessions that count, at different times of day, with the current `main`, saved as
-`docs/g1-bench/<date>-baseline.md`: for each query the ratio of Shareaza's to gtk-gnutella's
-distinct files and distinct responding hosts, with the median and quartiles over all queries
-and sessions, the absolute numbers, and a short reading of where Shareaza falls behind.
+Sessions that count, with the current `main`, saved as `docs/g1-bench/<date>-baseline.md`:
+for each query the ratio of Shareaza's to gtk-gnutella's distinct files and distinct
+responding hosts, with the median and quartiles over all queries and sessions, the absolute
+numbers, and a short reading of where Shareaza falls behind. Three sessions at different times
+of day give an estimate of the spread between runs. The 2026-12-05 baseline has one, by the
+owner's decision. A later change is best judged by back-to-back sessions of the old and the new
+Shareaza on the same day, each beside gtk-gnutella, so that the ratio to gtk-gnutella absorbs
+most of the network's variation.
