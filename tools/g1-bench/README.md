@@ -124,10 +124,17 @@ Limits found in the sources:
   default 120, range 30 to 3600. It is per neighbour and across searches, so a query started
   sooner than this after the previous one may not be sent to that neighbour.
 
-Chosen spacing: **120 s**, the larger of the two defaults and above the 60 s floor. Lowering
-`Gnutella1.QueryThrottle` would allow less, but keep the default so the measurement does not
-change Shareaza's behaviour. `--spacing` is required (no hidden default) and `drive.py`
-refuses less than 60. The README commands use 120.
+Chosen spacing: **125 s**, above the larger of the two defaults (Shareaza's 120 s) and the
+60 s floor. Lowering `Gnutella1.QueryThrottle` would allow less, but keep the default so the
+measurement does not change Shareaza's behaviour. `--spacing` is required (no hidden default)
+and `drive.py` refuses less than 60. The README commands use 125.
+
+The 5 s margin matters. A slot shorter than the throttle, in the time Shareaza runs on, makes
+each slot's TCP query wait for the previous slot's throttle to expire, and the wait grows by
+the shortfall at every slot. `drive.py` therefore paces slot starts on the wall clock, not on a
+sleep timer: under WSL2 a sleep timer ran 3 to 6 % fast against Windows, so 120 s sleeps gave
+slots of 113 to 116 s. The wall clock is kept in step with Windows, but corrections can move it
+by a second or two, which the margin absorbs.
 
 ## 5. Driving Shareaza
 
@@ -174,7 +181,7 @@ python3 gtk_capture.py --gtkg <gtkg> --config-dir <config-dir> --out <runs>/gtkg
 
 # 2. In another terminal, after the warm-up (--out must not exist yet; drive.py creates
 #    its parent directory):
-python3 drive.py --queries queries.txt --spacing 120 --gtkg <gtkg> \
+python3 drive.py --queries queries.txt --spacing 125 --gtkg <gtkg> \
     --config-dir <config-dir> --shareaza-exe <Shareaza.exe> --out <runs>/slots.json
 #   or, with --manual in place of --shareaza-exe <Shareaza.exe>
 
@@ -185,6 +192,11 @@ python3 report.py --shareaza <Shareaza Data>/G1Trace.old.bin <Shareaza Data>/G1T
     --note "warm-up ended at the time limit"
 python3 dump.py <runs>/gtkg.g1b     # any trace, for inspection
 ```
+
+Check the pacing after the run: in `dump.py` output for the Shareaza trace, each slot's
+outgoing `QUERY` over `tcp` should leave within a few seconds of the slot's start (the first
+send of a slot's query, over UDP, marks the start). A delay that grows from slot to slot means
+the slots were shorter than `Gnutella1.QueryThrottle`; the session does not count.
 
 Shareaza: close each search's window as the next slot's opens, and the last one when the run
 ends (section 5: the throttle is shared across open searches). Because of this, the report's
