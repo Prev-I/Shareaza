@@ -129,17 +129,18 @@ Chosen spacing: **125 s**, above the larger of the two defaults (Shareaza's 120 
 measurement does not change Shareaza's behaviour. `--spacing` is required (no hidden default)
 and `drive.py` refuses less than 60. The README commands use 125.
 
-An open Shareaza search repeats its TCP query every 120 s. With slots 125 s apart, the
-previous slot's search repeats 5 s before the next slot starts, and the new search's query then
-waits for the next round. Closing the slot's search at about 110 s keeps the ultrapeers free
-for the next slot's query. `--close-cue 110` prints `CLOSE NOW: <query>` and sounds the moment.
-
 The 5 s margin matters. A slot shorter than the throttle, in the time Shareaza runs on, makes
 each slot's TCP query wait for the previous slot's throttle to expire, and the wait grows by
 the shortfall at every slot. `drive.py` therefore paces slot starts on the wall clock, not on a
 sleep timer: under WSL2 a sleep timer ran 3 to 6 % fast against Windows, so 120 s sleeps gave
 slots of 113 to 116 s. The wall clock is kept in step with Windows, but corrections can move it
 by a second or two, which the margin absorbs.
+
+An open Shareaza search repeats its TCP query every 120 s. With slots 125 s apart, the
+previous slot's search repeats its query just before the next slot starts, and the new
+search's query then waits for the next round. Closing the slot's search at about 110 s keeps the ultrapeers free
+for the next slot's query. `--close-cue 110` prints `CLOSE NOW: <query>` and plays a
+sound on Windows (through `powershell.exe`; without it, only the line appears).
 
 ## 5. Driving Shareaza
 
@@ -165,8 +166,8 @@ With `--manual`, `start_ms` is taken before the prompt, so Shareaza starts later
 take to type: press Enter promptly.
 
 Each slot is a fresh search: never reuse a search window across slots. Run one search at a
-time: when the window for the next slot opens, close the previous search's window (closing it
-stops that search), and close the last one when the run ends. Shareaza keeps re-sending every
+time: close each search's window at the `--close-cue` cue, before the next slot opens (closing
+it stops that search; section 6), the last one included. Shareaza keeps re-sending every
 open search (TCP about every 2 minutes, UDP about every minute) and its per-neighbour
 `Gnutella1.QueryThrottle` (120 s) is shared across searches, so an older open search would
 take the turn of the new query. gtk-gnutella's old searches need no action: it does not
@@ -201,7 +202,9 @@ python3 dump.py <runs>/gtkg.g1b     # any trace, for inspection
 Check the pacing after the run: in `dump.py` output for the Shareaza trace, each slot's
 outgoing `QUERY` over `tcp` should leave within a few seconds of the slot's start (the first
 send of a slot's query, over UDP, marks the start). A delay that grows from slot to slot means
-the slots were shorter than `Gnutella1.QueryThrottle`; the session does not count.
+the slots were shorter than `Gnutella1.QueryThrottle`. A delay of about two minutes that
+shrinks by 5 s per slot means a search was left open past the cue. Either way the session does
+not count.
 
 Shareaza: close the slot's search window at the cue (the sound and the `CLOSE NOW` line),
 before the next slot opens, and the last one too (section 4: the throttle is shared across open
