@@ -77,6 +77,11 @@ Reports contain no addresses and may be committed.
   - Leaf mode: `GTK_GNUTELLA_DIR=<config-dir> <gtkg> --shell`, then `set configured_peermode 0`
     (0 is leaf); `print current_peermode` shows what it is running as.
   - Shares nothing: `print shared_dirs` must be empty.
+  - G1 only, as Shareaza: `set enable_g2 FALSE` (default TRUE). With G2 on it would also
+    search G2, and its G2 packets in the dump would break the capture, so `gtk_capture.py`
+    refuses to start unless `print enable_g2` says FALSE. `enable_dht` and GUESS stay on: they
+    are part of gtk-gnutella's G1 behaviour (the DHT is not used for search, and its messages
+    are not dumped).
   - Firewall status for the host check: `print is_firewalled` (TCP) and
     `print is_udp_firewalled` (UDP) must both be FALSE.
 - Same number of ultrapeers in both:
@@ -119,10 +124,23 @@ Limits found in the sources:
   default 120, range 30 to 3600. It is per neighbour and across searches, so a query started
   sooner than this after the previous one may not be sent to that neighbour.
 
-Chosen spacing: **120 s**, the larger of the two defaults and above the 60 s floor. Lowering
-`Gnutella1.QueryThrottle` would allow less, but keep the default so the measurement does not
-change Shareaza's behaviour. `--spacing` is required (no hidden default) and `drive.py`
-refuses less than 60. The README commands use 120.
+Chosen spacing: **125 s**, above the larger of the two defaults (Shareaza's 120 s) and the
+60 s floor. Lowering `Gnutella1.QueryThrottle` would allow less, but keep the default so the
+measurement does not change Shareaza's behaviour. `--spacing` is required (no hidden default)
+and `drive.py` refuses less than 60. The README commands use 125.
+
+The 5 s margin matters. A slot shorter than the throttle, in the time Shareaza runs on, makes
+each slot's TCP query wait for the previous slot's throttle to expire, and the wait grows by
+the shortfall at every slot. `drive.py` therefore paces slot starts on the wall clock, not on a
+sleep timer: under WSL2 a sleep timer ran 3 to 6 % fast against Windows, so 120 s sleeps gave
+slots of 113 to 116 s. The wall clock is kept in step with Windows, but corrections can move it
+by a second or two, which the margin absorbs.
+
+An open Shareaza search repeats its TCP query every 120 s. With slots 125 s apart, the
+previous slot's search repeats its query just before the next slot starts, and the new
+search's query then waits for the next round. Closing the slot's search at about 110 s keeps
+the ultrapeers free for the next slot's query. `--close-cue 110` prints `CLOSE NOW: <query>`
+and plays a sound on Windows (through `powershell.exe`; without it, only the line appears).
 
 ## 5. Driving Shareaza
 
@@ -147,7 +165,13 @@ Fallbacks, in order:
 With `--manual`, `start_ms` is taken before the prompt, so Shareaza starts later by the time you
 take to type: press Enter promptly.
 
-Each slot is a fresh search: never reuse a search window across slots.
+Each slot is a fresh search: never reuse a search window across slots. Run one search at a
+time: close each search's window at the `--close-cue` cue, before the next slot opens (closing
+it stops that search; section 6), the last one included. Shareaza keeps re-sending every
+open search (TCP about every 2 minutes, UDP about every minute) and its per-neighbour
+`Gnutella1.QueryThrottle` (120 s) is shared across searches, so an older open search would
+take the turn of the new query. gtk-gnutella's old searches need no action: it does not
+re-send a search within its re-issue timeout.
 
 ## 6. The run
 
@@ -163,7 +187,7 @@ python3 gtk_capture.py --gtkg <gtkg> --config-dir <config-dir> --out <runs>/gtkg
 
 # 2. In another terminal, after the warm-up (--out must not exist yet; drive.py creates
 #    its parent directory):
-python3 drive.py --queries queries.txt --spacing 120 --gtkg <gtkg> \
+python3 drive.py --queries queries.txt --spacing 125 --close-cue 110 --gtkg <gtkg> \
     --config-dir <config-dir> --shareaza-exe <Shareaza.exe> --out <runs>/slots.json
 #   or, with --manual in place of --shareaza-exe <Shareaza.exe>
 
@@ -174,6 +198,20 @@ python3 report.py --shareaza <Shareaza Data>/G1Trace.old.bin <Shareaza Data>/G1T
     --note "warm-up ended at the time limit"
 python3 dump.py <runs>/gtkg.g1b     # any trace, for inspection
 ```
+
+Check the pacing after the run: in `dump.py` output for the Shareaza trace, each slot's
+outgoing `QUERY` over `tcp` should leave within a few seconds of the slot's start (the first
+send of a slot's query, over UDP, marks the start). A delay that grows from slot to slot means
+the slots were shorter than `Gnutella1.QueryThrottle`; the session does not count. A delay of
+about two minutes that shrinks by 5 s per slot means a search was left open past the cue: the
+delay lasts for the rest of the run, so report it under Conditions with the slots it affects.
+
+Shareaza: close the slot's search window at the cue (the sound and the `CLOSE NOW` line),
+before the next slot opens, and the last one too (section 4: the throttle counts from the last
+query sent to an ultrapeer by any search, open or closed, and an open search repeats its query
+every 120 s). Hits that arrive after the window is closed still reach the trace, so the
+report's "hits after the slot" row for Shareaza is about hits past the slot's length, not
+about the window.
 
 The report attributes a client's query to a slot by its words when it was sent from 10 s
 before the slot starts until the next slot starts, counts hits only within the slot's length
@@ -199,7 +237,11 @@ Session rules:
 
 ## 7. Baseline
 
-Three sessions that count, at different times of day, with the current `main`, saved as
-`docs/g1-bench/<date>-baseline.md`: for each query the ratio of Shareaza's to gtk-gnutella's
-distinct files and distinct responding hosts, with the median and quartiles over all queries
-and sessions, the absolute numbers, and a short reading of where Shareaza falls behind.
+Sessions that count, with the current `main`, saved as `docs/g1-bench/<date>-baseline.md`:
+for each query the ratio of Shareaza's to gtk-gnutella's distinct files and distinct
+responding hosts, with the median and quartiles over all queries and sessions, the absolute
+numbers, and a short reading of where Shareaza falls behind. Three sessions at different times
+of day give an estimate of the spread between runs. The 2026-12-05 baseline has one, by the
+owner's decision. A later change is best judged by back-to-back sessions of the old and the new
+Shareaza on the same day, each beside gtk-gnutella, so that the ratio to gtk-gnutella absorbs
+most of the network's variation.

@@ -10,7 +10,7 @@ from benchfmt import CTRL, MAGIC, TO, read_trace
 import gtk_capture
 from benchfmt import Annotation
 from gtk_capture import (check_reply, convert_stream, parse_property_value,
-                         refuse_if_filtered, ShellError)
+                         refuse_if_filtered, refuse_if_g2, ShellError)
 
 TCP, IPV4 = 0x02, 0x04
 RAW_HEADER = bytes(range(16)) + bytes([0x00, 7, 1]) + struct.pack("<I", 5)
@@ -102,6 +102,14 @@ class ShellTest(unittest.TestCase):
             refuse_if_filtered(lambda cmd: "Value: \"%s\"\n" % values[cmd.split()[1]])
         self.assertIn("dump_tx_to_addrs", str(e.exception))
 
+    def test_refuse_if_g2(self):
+        refuse_if_g2(lambda cmd: "Value: FALSE\n")
+        for on in ("TRUE", "", "1"):
+            with self.assertRaises(ShellError) as e:
+                refuse_if_g2(lambda cmd: "Value: %s\n" % on)
+            self.assertIn("enable_g2", str(e.exception))
+            self.assertIn("set enable_g2 FALSE", str(e.exception))
+
     def test_check_reply(self):
         self.assertEqual(check_reply("Value: TRUE\n"), "Value: TRUE\n")
         for bad in ("500-Error for: \"set x\"\n500 Unknown\n", "400 Bad\n"):
@@ -123,6 +131,32 @@ class CaptureTest(unittest.TestCase):
             with open(out, "rb") as f:
                 self.assertEqual(f.read(), b"earlier")
 
+    def test_refuses_while_g2_is_on(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "o.g1b")
+            calls = []
+
+            def shell(cmd):
+                calls.append(cmd)
+                if cmd == "print enable_g2":
+                    return "Value: TRUE\n"
+                return 'Value: ""\n'
+
+            with self.assertRaises(ShellError) as e:
+                gtk_capture.capture("unused", d, out, shell=shell, now_ms=lambda: 1)
+            self.assertIn("enable_g2", str(e.exception))
+            self.assertFalse(any(c.startswith("set") for c in calls))
+            self.assertEqual(os.listdir(d), [])    # no FIFO, no capture file
+
+    def test_g2_check_does_not_precede_the_existing_file_check(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "o.g1b")
+            open(out, "wb").close()
+            calls = []
+            with self.assertRaises(FileExistsError):
+                gtk_capture.capture("unused", d, out, shell=calls.append, now_ms=lambda: 1)
+            self.assertEqual(calls, [])
+
     def run_capture(self, tx_goes_off):
         d = tempfile.TemporaryDirectory()
         self.addCleanup(d.cleanup)
@@ -130,6 +164,8 @@ class CaptureTest(unittest.TestCase):
         state = {"prints": 0}
 
         def shell(cmd):
+            if cmd == "print enable_g2":
+                return "Value: FALSE\n"
             if cmd == "version":
                 return "100 gtk-gnutella/1.2\n"
             if cmd.startswith("print dump_") and "packets" not in cmd:
@@ -163,6 +199,8 @@ class CaptureTest(unittest.TestCase):
         state = {"prints": 0}
 
         def shell(cmd):
+            if cmd == "print enable_g2":
+                return "Value: FALSE\n"
             if cmd == "version":
                 return "100 gtk-gnutella/1.2\n"
             if cmd.startswith("print"):
@@ -198,6 +236,8 @@ class CaptureTest(unittest.TestCase):
                 os.close(fd)
 
         def shell(cmd):
+            if cmd == "print enable_g2":
+                return "Value: FALSE\n"
             if cmd == "version":
                 return "100 gtk-gnutella/1.2\n"
             if cmd == "set %s TRUE" % gtk_capture.PROP_RX:

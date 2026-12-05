@@ -114,6 +114,14 @@ def refuse_if_filtered(shell):
                              % (name, value))
 
 
+def refuse_if_g2(shell):
+    value = parse_property_value(shell("print enable_g2"))
+    if value != "FALSE":
+        raise ShellError("enable_g2 is on (%s): gtk-gnutella must run G1 only, as Shareaza "
+                         "does, and its G2 packets in the dump would break the capture; "
+                         "run `set enable_g2 FALSE` in its shell" % (value or "empty"))
+
+
 def _read_exact(fd):
     def read(n):
         chunks = []
@@ -176,6 +184,7 @@ def capture(gtkg, config_dir, out_path, shell=None, now_ms=None):
     if os.path.lexists(out_path):    # checked first: nothing is touched in gtk-gnutella
         raise FileExistsError("%s already exists; refusing to overwrite it" % out_path)
     refuse_if_filtered(shell)
+    refuse_if_g2(shell)
     version = (shell("version").strip().splitlines() or ["unknown"])[0]
     version = _REPLY_CODE.sub("", version).replace("\t", " ")
     rx = os.path.join(config_dir, "packets_rx.dump")

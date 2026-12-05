@@ -6,18 +6,31 @@ import tempfile
 import unittest
 
 import drive
-from drive import load_queries, run_slots, shareaza_magnet, shell_quote
+from drive import load_queries, run_slots, shareaza_magnet, shell_quote, windows_cue
 
 
 class FakeClock:
-    def __init__(self):
+    """A wall clock that only moves when `sleep` is called.
+
+    `factor` scales how far a sleep advances it (0.95 is a sleep that runs
+    fast against the wall clock); `on_sleep` may step it, e.g. back.
+    """
+
+    def __init__(self, factor=1.0, on_sleep=None):
         self.ms = 1_000_000
+        self.factor = factor
+        self.on_sleep = on_sleep
+        self.sleeps = []
 
     def now_ms(self):
         return self.ms
 
     def sleep(self, seconds):
-        self.ms += int(seconds * 1000)
+        self.sleeps.append(seconds)
+        # Always moves by at least 1 ms, so a pacing loop cannot spin forever.
+        self.ms += max(1, round(seconds * 1000 * self.factor))
+        if self.on_sleep:
+            self.on_sleep(self)
 
 
 class SlotsTest(unittest.TestCase):
@@ -35,6 +48,119 @@ class SlotsTest(unittest.TestCase):
                          [1_000_000, 1_010_000, 1_020_000])
 
 
+class PacingTest(unittest.TestCase):
+    def run_it(self, clock, count=4, spacing=100, starter=None):
+        return run_slots(["q%d" % i for i in range(count)], spacing,
+                         starter or (lambda q: None), lambda q: None,
+                         clock.now_ms, clock.sleep)
+
+    def test_fast_sleep_still_gives_full_spacing(self):
+        slots = self.run_it(FakeClock(factor=0.95))
+        starts = [s["start_ms"] for s in slots]
+        self.assertEqual([b - a for a, b in zip(starts, starts[1:])], [100_000] * 3)
+        for s in slots:
+            self.assertGreaterEqual(s["end_ms"] - s["start_ms"], 100_000)
+
+    def test_clock_stepping_back_still_gives_full_spacing(self):
+        def step_back(clock):
+            if len(clock.sleeps) == 3:
+                clock.ms -= 2000
+        slots = self.run_it(FakeClock(on_sleep=step_back), count=2)
+        self.assertGreaterEqual(slots[0]["end_ms"] - slots[0]["start_ms"], 100_000)
+        self.assertGreaterEqual(slots[1]["start_ms"] - slots[0]["start_ms"], 100_000)
+
+    def test_clock_stepping_forward_ends_the_wait_sooner(self):
+        def step_forward(clock):
+            if len(clock.sleeps) == 3:
+                clock.ms += 2000
+        clock = FakeClock(on_sleep=step_forward)
+        slots = self.run_it(clock, count=1)
+        self.assertEqual(slots[0]["end_ms"] - slots[0]["start_ms"], 100_000)
+        self.assertAlmostEqual(sum(clock.sleeps), 98)
+
+    def test_slow_starter_makes_next_slot_start_at_once(self):
+        clock = FakeClock()
+        def starter(q):
+            if q == "q0":
+                clock.ms += 130_000  # simulated --manual typing
+        slots = self.run_it(clock, count=3, starter=starter)
+        self.assertEqual(slots[1]["start_ms"], slots[0]["start_ms"] + 130_000)
+        self.assertEqual(slots[2]["start_ms"], slots[1]["start_ms"] + 100_000)
+
+    def test_sleep_is_positive_and_bounded(self):
+        clock = FakeClock(factor=0.95)
+        self.run_it(clock, spacing=62)
+        self.assertTrue(clock.sleeps)
+        for n in clock.sleeps:
+            self.assertGreater(n, 0)
+            self.assertLessEqual(n, drive.STEP)
+
+
+class CueTest(unittest.TestCase):
+    def run_it(self, clock, cue, count=3, spacing=100, cue_at=80, starter=None):
+        return run_slots(["q%d" % i for i in range(count)], spacing,
+                         starter or (lambda q: None), lambda q: None,
+                         clock.now_ms, clock.sleep, cue=cue, cue_at=cue_at)
+
+    def test_cue_fires_once_per_slot_at_cue_time(self):
+        clock = FakeClock(factor=0.95)
+        fired = []
+        slots = self.run_it(clock, lambda q: fired.append((q, clock.now_ms())))
+        self.assertEqual([q for q, _ in fired], ["q0", "q1", "q2"])
+        for (_, at), slot in zip(fired, slots):
+            self.assertGreaterEqual(at - slot["start_ms"], 80_000)
+            self.assertLess(at - slot["start_ms"], 85_000)
+
+    def test_cue_time_is_exact_on_a_true_clock(self):
+        clock = FakeClock()
+        fired = []
+        slots = self.run_it(clock, lambda q: fired.append(clock.now_ms()))
+        self.assertEqual(fired, [s["start_ms"] + 80_000 for s in slots])
+
+    def test_spacing_and_sleeps_are_kept_with_a_cue(self):
+        clock = FakeClock(factor=0.95)
+        slots = self.run_it(clock, lambda q: None)
+        starts = [s["start_ms"] for s in slots]
+        self.assertEqual([b - a for a, b in zip(starts, starts[1:])], [100_000] * 2)
+        self.assertTrue(clock.sleeps)
+        for s in clock.sleeps:
+            self.assertGreater(s, 0)
+            self.assertLessEqual(s, drive.STEP)
+
+    def test_slow_starter_makes_the_cue_fire_at_once(self):
+        clock = FakeClock()
+        fired = []
+        def starter(q):
+            if q == "q0":
+                clock.ms += 90_000
+        slots = self.run_it(clock, lambda q: fired.append(clock.now_ms()), count=1,
+                            starter=starter)
+        self.assertEqual(fired, [slots[0]["start_ms"] + 90_000])
+
+
+class WindowsCueTest(unittest.TestCase):
+    def test_prints_and_launches_without_stdio(self):
+        calls = []
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            windows_cue(lambda *a, **kw: calls.append((a, kw)))("find me")
+        self.assertEqual(out.getvalue(), "CLOSE NOW: find me\n")
+        self.assertEqual(len(calls), 1)
+        argv, kw = calls[0]
+        self.assertEqual(argv[0][0], "powershell.exe")
+        for name in ("stdin", "stdout", "stderr"):
+            self.assertEqual(kw[name], drive.subprocess.DEVNULL)
+
+    def test_launch_failure_warns_and_goes_on(self):
+        def launch(*a, **kw):
+            raise FileNotFoundError("no powershell")
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            windows_cue(launch)("q")
+        self.assertIn("CLOSE NOW: q", out.getvalue())
+        self.assertIn("no powershell", err.getvalue())
+
+
 class OrderTest(unittest.TestCase):
     def test_both_starters_run_before_the_sleep(self):
         clock = FakeClock()
@@ -42,8 +168,10 @@ class OrderTest(unittest.TestCase):
         run_slots(["a", "b"], 10, lambda q: events.append(("g", q)),
                   lambda q: events.append(("s", q)), clock.now_ms,
                   lambda n: (events.append(("sleep", n)), clock.sleep(n)))
-        self.assertEqual(events, [("g", "a"), ("s", "a"), ("sleep", 10),
-                                  ("g", "b"), ("s", "b"), ("sleep", 10)])
+        self.assertEqual(events, [("g", "a"), ("s", "a"), ("sleep", drive.STEP),
+                                  ("sleep", drive.STEP),
+                                  ("g", "b"), ("s", "b"), ("sleep", drive.STEP),
+                                  ("sleep", drive.STEP)])
 
     def test_completed_slots_survive_a_failure(self):
         clock = FakeClock()
@@ -130,7 +258,7 @@ class MainTest(unittest.TestCase):
 
     @staticmethod
     def completing(count, then=None):
-        def run(queries, spacing, g, s, now, sleep, slots):
+        def run(queries, spacing, g, s, now, sleep, slots, cue, cue_at):
             slots.extend({"query": q, "start_ms": 1, "end_ms": 2} for q in queries[:count])
             if then:
                 raise then
@@ -146,6 +274,31 @@ class MainTest(unittest.TestCase):
         self.assertIn("already exists", err)
         with open(self.out) as f:
             self.assertEqual(f.read(), "keep")
+
+    def test_bad_close_cue_is_refused_before_anything_starts(self):
+        for value in ("0", "60", "90", "-5"):
+            ran = []
+            rc, err = self.main(lambda *a: ran.append(1), "--close-cue", value)
+            self.assertEqual(rc, 2, value)
+            self.assertEqual(ran, [])
+            self.assertIn("--close-cue", err)
+            self.assertFalse(os.path.exists(self.out))
+
+    def test_close_cue_reaches_the_run(self):
+        seen = {}
+        def run(queries, spacing, g, s, now, sleep, slots, cue, cue_at):
+            seen.update(cue=cue, cue_at=cue_at)
+        rc, _ = self.main(run, "--close-cue", "30")
+        self.assertEqual(rc, 0)
+        self.assertTrue(callable(seen["cue"]))
+        self.assertEqual(seen["cue_at"], 30)
+
+    def test_no_close_cue_means_no_cue(self):
+        seen = {}
+        def run(queries, spacing, g, s, now, sleep, slots, cue, cue_at):
+            seen.update(cue=cue, cue_at=cue_at)
+        rc, _ = self.main(run)
+        self.assertEqual((rc, seen), (0, {"cue": None, "cue_at": None}))
 
     def test_duplicate_queries_fail_cleanly(self):
         with open(self.queries, "w") as f:
@@ -175,7 +328,7 @@ class MainTest(unittest.TestCase):
             self.assertEqual(len(json.load(f)), 1)
 
     def test_write_error_is_reported_and_nonzero(self):
-        def run(queries, spacing, g, s, now, sleep, slots):
+        def run(queries, spacing, g, s, now, sleep, slots, cue, cue_at):
             slots.append({"query": "a", "start_ms": 1, "end_ms": 2})
             os.makedirs(self.out)    # the slots file can no longer be created
         rc, err = self.main(run)
