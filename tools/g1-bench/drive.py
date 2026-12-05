@@ -40,20 +40,33 @@ def shell_quote(text):
     return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+# Longest single sleep, in seconds; the wall clock is re-read after each one.
+STEP = 5
+
+
 def run_slots(queries, spacing, start_gtkg, start_shareaza, now_ms, sleep, slots=None):
     """Runs the queries in order and returns the slots.
 
-    Each query is started in both clients, then the slot lasts `spacing`
-    seconds. All collaborators are passed in, so tests need no clock or process.
-    Completed slots are appended to `slots` (when given) as they finish, so the
-    caller keeps them if a later query fails or the run is interrupted.
+    Each query is started in both clients, then the slot lasts until `spacing`
+    seconds after its start on the clock `now_ms` reads. The wait is paced on
+    that clock in steps of at most STEP seconds, not on a chain of sleeps: a
+    sleep timer can run fast or slow against the wall clock, and the clients
+    are throttled in wall-clock time. All collaborators are passed in, so
+    tests need no clock or process. Completed slots are appended to `slots`
+    (when given) as they finish, so the caller keeps them if a later query
+    fails or the run is interrupted.
     """
     slots = [] if slots is None else slots
     for query in queries:
         start = now_ms()
         start_gtkg(query)
         start_shareaza(query)
-        sleep(spacing)
+        deadline = start + spacing * 1000
+        while True:
+            remaining = (deadline - now_ms()) / 1000
+            if remaining <= 0:
+                break
+            sleep(min(remaining, STEP))
         slots.append({"query": query, "start_ms": start, "end_ms": now_ms()})
     return slots
 
