@@ -129,6 +129,11 @@ Chosen spacing: **125 s**, above the larger of the two defaults (Shareaza's 120 
 measurement does not change Shareaza's behaviour. `--spacing` is required (no hidden default)
 and `drive.py` refuses less than 60. The README commands use 125.
 
+An open Shareaza search repeats its TCP query every 120 s. With slots 125 s apart, the
+previous slot's search repeats 5 s before the next slot starts, and the new search's query then
+waits for the next round. Closing the slot's search at about 110 s keeps the ultrapeers free
+for the next slot's query. `--close-cue 110` prints `CLOSE NOW: <query>` and sounds the moment.
+
 The 5 s margin matters. A slot shorter than the throttle, in the time Shareaza runs on, makes
 each slot's TCP query wait for the previous slot's throttle to expire, and the wait grows by
 the shortfall at every slot. `drive.py` therefore paces slot starts on the wall clock, not on a
@@ -181,7 +186,7 @@ python3 gtk_capture.py --gtkg <gtkg> --config-dir <config-dir> --out <runs>/gtkg
 
 # 2. In another terminal, after the warm-up (--out must not exist yet; drive.py creates
 #    its parent directory):
-python3 drive.py --queries queries.txt --spacing 125 --gtkg <gtkg> \
+python3 drive.py --queries queries.txt --spacing 125 --close-cue 110 --gtkg <gtkg> \
     --config-dir <config-dir> --shareaza-exe <Shareaza.exe> --out <runs>/slots.json
 #   or, with --manual in place of --shareaza-exe <Shareaza.exe>
 
@@ -198,9 +203,11 @@ outgoing `QUERY` over `tcp` should leave within a few seconds of the slot's star
 send of a slot's query, over UDP, marks the start). A delay that grows from slot to slot means
 the slots were shorter than `Gnutella1.QueryThrottle`; the session does not count.
 
-Shareaza: close each search's window as the next slot's opens, and the last one when the run
-ends (section 5: the throttle is shared across open searches). Because of this, the report's
-"hits after the slot" row for Shareaza is then mostly empty, as expected.
+Shareaza: close the slot's search window at the cue (the sound and the `CLOSE NOW` line),
+before the next slot opens, and the last one too (section 4: the throttle is shared across open
+searches, and an open search repeats its query every 120 s). Hits that arrive after the window
+is closed still reach the trace, so the report's "hits after the slot" row for Shareaza is
+about hits past the slot's length, not about the window.
 
 The report attributes a client's query to a slot by its words when it was sent from 10 s
 before the slot starts until the next slot starts, counts hits only within the slot's length
