@@ -137,12 +137,6 @@ class CueTest(unittest.TestCase):
                             starter=starter)
         self.assertEqual(fired, [slots[0]["start_ms"] + 90_000])
 
-    def test_no_cue_means_no_cue_calls(self):
-        clock = FakeClock()
-        slots = run_slots(["a", "b"], 100, lambda q: None, lambda q: None,
-                          clock.now_ms, clock.sleep)
-        self.assertEqual([s["end_ms"] - s["start_ms"] for s in slots], [100_000] * 2)
-
 
 class WindowsCueTest(unittest.TestCase):
     def test_prints_and_launches_without_stdio(self):
@@ -298,6 +292,13 @@ class MainTest(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertTrue(callable(seen["cue"]))
         self.assertEqual(seen["cue_at"], 30)
+
+    def test_no_close_cue_means_no_cue(self):
+        seen = {}
+        def run(queries, spacing, g, s, now, sleep, slots, cue, cue_at):
+            seen.update(cue=cue, cue_at=cue_at)
+        rc, _ = self.main(run)
+        self.assertEqual((rc, seen), (0, {"cue": None, "cue_at": None}))
 
     def test_duplicate_queries_fail_cleanly(self):
         with open(self.queries, "w") as f:
