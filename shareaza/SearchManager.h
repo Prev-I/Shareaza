@@ -52,6 +52,8 @@ protected:
 	int				m_nPriorityCount;
 	Hashes::Guid	m_oLastSearch;
 	G1Guess::HostTable	m_oGuessHosts;
+	G1Guess::HitBinding	m_oGuessHits;
+	CCriticalSection	m_pGuessHitSection;		// Leaf lock: one HitBinding call per holder, nothing else
 	ULONGLONG		m_tGuessLogged;
 	size_t			m_nGuessLoggedProven;
 	size_t			m_nGuessLoggedHints;
@@ -62,7 +64,7 @@ protected:
 	bool			Remove(CManagedSearch* pSearch);
 	CSearchPtr		Find(const Hashes::Guid& oGUID) const;
 
-	friend class CManagedSearch;	// m_pSection, m_oLastSearch, Add(), Remove()
+	friend class CManagedSearch;	// m_pSection, m_oLastSearch, m_oGuessHosts, Add(), Remove()
 };
 
 extern CSearchManager SearchManager;

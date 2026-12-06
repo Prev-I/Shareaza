@@ -60,6 +60,7 @@ CManagedSearch::CManagedSearch(CQuerySearch* pSearch, int nPriority) :
 	m_bAllowG1		( TRUE ),
 	m_bAllowED2K	( TRUE ),
 	m_bAllowDC		( TRUE ),
+	m_bAllowGuess	( TRUE ),
 	m_bActive		( FALSE ),
 	m_bReceive		( TRUE ),
 	m_nHits			( 0 ),
@@ -73,6 +74,8 @@ CManagedSearch::CManagedSearch(CQuerySearch* pSearch, int nPriority) :
 	m_tExecute		( 0 )
 {
 	m_dwRef = 0;
+
+	Network.CreateID( m_oGuessGUID );
 }
 
 CManagedSearch::~CManagedSearch()
@@ -150,6 +153,8 @@ void CManagedSearch::Start()
 		m_tMoreResults	= 0;
 		m_nQueryCount	= 0;
 		m_pNodes.RemoveAll();
+
+		m_oGuess.Start( Settings.Gnutella1.GuessStartDelay, GuessCorrelator( m_oGuessGUID ), GetTickCount64() );
 	}
 }
 
@@ -167,6 +172,14 @@ void CManagedSearch::CreateGUID()
 {
 	if ( m_pSearch )
 		Network.CreateID( m_pSearch->m_oGUID );
+}
+
+// The lock waits without a timeout, so the phase always ends.
+void CManagedSearch::EndGuess()
+{
+	CQuickLock oLock( SearchManager.m_pSection );
+
+	m_oGuess.End( SearchManager.m_oGuessHosts );
 }
 
 //////////////////////////////////////////////////////////////////////

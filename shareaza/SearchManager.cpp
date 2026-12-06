@@ -108,6 +108,12 @@ bool CSearchManager::Remove(CManagedSearch* pSearch)
 		// Already stopped
 		return false;
 
+	pSearch->m_oGuess.End( m_oGuessHosts );
+	{
+		CSingleLock oHitLock( &m_pGuessHitSection, TRUE );
+		m_oGuessHits.Forget( GuessCorrelator( pSearch->m_oGuessGUID ) );
+	}
+
 	m_pList.RemoveAt( pos );
 	pSearch->ComRelease( NULL );
 
