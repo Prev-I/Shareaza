@@ -13,6 +13,7 @@ from collections import Counter
 
 import benchfmt
 import gnutella
+import guess
 
 CLIENTS = ("Shareaza", "gtk-gnutella")
 WINDOW_MS = 10_000
@@ -34,12 +35,13 @@ def words(text):
 
 def decode_session(trace, origin):
     """Parses a trace once. Returns a dict of the messages the report needs:
-    queries (outgoing), hits (incoming), pongs and vendor messages, plus the
-    malformed count. Peers are bucketed by minute from `origin`, which both
-    clients share; a message before it counts in minute 0."""
-    s = {"queries": [], "hits": [], "pong_vendors": Counter(), "vendor_msgs": Counter(),
-         "vendor_in": [], "vendor_out": {}, "malformed": 0, "peers": {}, "annotations": [],
-         "last_ms": max((r.time_ms for r in trace.records), default=None)}
+    queries (outgoing, each flagged when it is a keyed UDP query), key pings (the times of
+    outgoing UDP key pings), hits (incoming), pongs and vendor messages, plus the malformed
+    count. Peers are bucketed by minute from `origin`, which both clients share; a message
+    before it counts in minute 0."""
+    s = {"queries": [], "key_pings": [], "hits": [], "pong_vendors": Counter(),
+         "vendor_msgs": Counter(), "vendor_in": [], "vendor_out": {}, "malformed": 0, "peers": {},
+         "annotations": [], "last_ms": max((r.time_ms for r in trace.records), default=None)}
     for r in trace.records:
         if isinstance(r, benchfmt.Annotation):
             s["annotations"].append(r.text)
@@ -55,7 +57,12 @@ def decode_session(trace, origin):
                 if h.type in (gnutella.VENDOR, gnutella.VENDOR_STD):
                     s["vendor_out"].setdefault(peer, []).append(r.time_ms)
                 if h.type == gnutella.QUERY:
-                    s["queries"].append((r.time_ms, h.guid, gnutella.parse_query(payload).text))
+                    keyed = r.udp and guess.kind(h, payload) == guess.KEYED_QUERY
+                    s["queries"].append(
+                        (r.time_ms, h.guid, gnutella.parse_query(payload).text, keyed))
+                elif h.type == gnutella.PING and r.udp:
+                    if guess.kind(h, payload) == guess.KEY_PING:
+                        s["key_pings"].append(r.time_ms)
             elif h.type == gnutella.HIT:
                 s["hits"].append((r.time_ms, h.guid, r.udp, gnutella.parse_hit(payload)))
             elif h.type == gnutella.PONG:
@@ -89,12 +96,34 @@ def attribute_sends(session, slots):
     return per_slot, attributed
 
 
-def group_slot(session, slot, sends, attributed, next_start=None):
+def attribute_key_pings(session, slots):
+    """Assigns each key ping to a slot by time alone, since a key ping carries no words. A
+    slot takes [start_ms, next slot's start_ms), the first one from start_ms - SKEW_MS, and the
+    last one runs to the end of the session. The slots' SKEW_MS ranges overlap for queries, which
+    their words tell apart; a key ping goes to the earlier slot there, as the GUESS phase of a
+    search starts after its slot does. Returns the per-slot lists of ping times."""
+    per_slot = []
+    for i, slot in enumerate(slots):
+        lo = slot["start_ms"] - (SKEW_MS if i == 0 else 0)
+        hi = slots[i + 1]["start_ms"] if i + 1 < len(slots) else None
+        per_slot.append([t for t in session["key_pings"] if lo <= t and (hi is None or t < hi)])
+    return per_slot
+
+
+def guess_counts(key_pings, queries, hits):
+    """GUESS traffic as (key pings, keyed UDP queries, UDP hits whose GUID is one of those
+    queries'). `queries` are session query tuples, `hits` session hit tuples."""
+    keyed = [q for q in queries if q[3]]
+    guids = {q[1] for q in keyed}
+    return (len(key_pings), len(keyed), sum(1 for h in hits if h[2] and h[1] in guids))
+
+
+def group_slot(session, slot, sends, attributed, next_start=None, pings=()):
     """Per-slot metrics of one client. Returns a dict.
 
-    `sends` are the slot's attributed sends. Hits count only inside the slot's
-    length from the client's own first send; later hits for the slot's MUIDs go
-    in `late`."""
+    `sends` are the slot's attributed sends and `pings` its key ping times. Hits count only
+    inside the slot's length from the client's own first send; later hits for the slot's MUIDs
+    go in `late`."""
     want = words(slot["query"])
     lo = slot["start_ms"] - SKEW_MS
     in_range = [q for q in session["queries"]
@@ -128,6 +157,7 @@ def group_slot(session, slot, sends, attributed, next_start=None):
             windows.extend([0] * (i + 1 - len(windows)))
             windows[i] += 1
     return {"sends": len(sends), "unmatched": len(unmatched), "hits": len(hits),
+            "guess": guess_counts(pings, sends, hits),
             "late": len(every) - len(hits), "results": results,
             "files": len(files), "hosts": len(hosts), "firewalled": len(firewalled),
             "tcp": sum(1 for h in hits if not h[2]), "udp": sum(1 for h in hits if h[2]),
@@ -145,6 +175,10 @@ def _table(header, rows):
     return out
 
 
+def guess_cell(counts):
+    return "%d / %d / %d" % counts
+
+
 def render_slot(slot, sh, gt):
     seconds = lambda m: "n/a" if m["first_hit_s"] is None else "%.1f" % m["first_hit_s"]
     both = sh["sends"] > 0 and gt["sends"] > 0
@@ -160,6 +194,8 @@ def render_slot(slot, sh, gt):
         ("firewalled hosts", sh["firewalled"], gt["firewalled"]),
         ("hits by transport (TCP / UDP)", "%d / %d" % (sh["tcp"], sh["udp"]),
          "%d / %d" % (gt["tcp"], gt["udp"])),
+        ("GUESS (key pings / keyed queries / GUESS hits)",
+         *(guess_cell(m["guess"]) for m in (sh, gt))),
         ("time to first hit (s)", seconds(sh), seconds(gt)),
         ("hits per 10 s window", windows(sh), windows(gt)),
         ("ratio files (Shareaza / gtk-gnutella)", ratio(sh["files"], gt["files"], both), ""),
@@ -241,6 +277,9 @@ def render_session(traces, sessions, facts):
             lambda i: "%d (%d)" % (traces[i].damaged_bytes, traces[i].damaged_spans))),
         ("malformed messages", *per(lambda i: sessions[i]["malformed"])),
         ("dropped records / bytes", *per(lambda i: "%d / %d" % tuple(facts[i]["dropped"]))),
+        ("GUESS in the whole trace (key pings / keyed queries / GUESS hits)",
+         *per(lambda i: guess_cell(guess_counts(
+             sessions[i]["key_pings"], sessions[i]["queries"], sessions[i]["hits"])))),
         ("dump disabled", *per(lambda i: ", ".join(facts[i]["disabled"]) or "none")),
     ]
     out += _table(("", *CLIENTS), rows) + [""]
@@ -288,6 +327,7 @@ def build_report(shareaza, gtkg, slots, notes):
     conditions = list(notes)
     slots_end = slots[-1]["end_ms"] if slots else None
     attribution = [attribute_sends(s, slots) for s in sessions]
+    ping_slots = [attribute_key_pings(s, slots) for s in sessions]
     for i, slot in enumerate(slots):
         for name, (per_slot, _) in zip(CLIENTS, attribution):
             if not per_slot[i]:
@@ -299,8 +339,8 @@ def build_report(shareaza, gtkg, slots, notes):
     out += ["", "## Per query", ""]
     for i, slot in enumerate(slots):
         next_start = slots[i + 1]["start_ms"] if i + 1 < len(slots) else None
-        out += render_slot(slot, *(group_slot(s, slot, a[0][i], a[1], next_start)
-                                   for s, a in zip(sessions, attribution)))
+        out += render_slot(slot, *(group_slot(s, slot, a[0][i], a[1], next_start, p[i])
+                                   for s, a, p in zip(sessions, attribution, ping_slots)))
     out += render_session(traces, sessions, facts)
     return "\n".join(out) + "\n"
 
