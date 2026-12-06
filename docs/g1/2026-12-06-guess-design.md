@@ -118,13 +118,17 @@ struct Hooks {
 	void	(*NewGuid)(Correlator* pOut);			// Network.CreateID
 };
 
-class QueryKey;										// 4 to 16 bytes; only ParsePong creates one
+class QueryKey;										// 4 to 16 bytes; only ParseQK creates one
 
-struct PongItems {									// raw GGEP payloads; null means absent
+struct PongItem {									// one GGEP item's raw payload
+	bool			bPresent = false;					// an empty item may have a null pointer
+	const uint8_t*	pData = nullptr;
+	size_t			nLength = 0;
+};
+
+struct PongItems {
 	Endpoint		oNamed;
-	const uint8_t*	pQK;	size_t nQK;
-	const uint8_t*	pGUE;	size_t nGUE;
-	const uint8_t*	pIPP;	size_t nIPP;
+	PongItem		oQK, oGUE, oIPP;
 };
 
 struct Pong {
@@ -148,9 +152,9 @@ struct HostEntry {
 	TimeMs		tSeen = 0;
 };
 
-struct IpState {
-	TimeMs		tKeyAsked = 0;
-	uint8_t		nTimeouts = 0;						// consecutive
+struct IpState {										// private to HostTable
+	TimeMs		tKeyAllowed = 0;					// the next key ping is due at this time
+	uint32_t	nTimeouts = 0;						// consecutive
 	TimeMs		tLastTimeout = 0;
 	TimeMs		tNotGuessUntil = 0;
 	bool		bReplied = false;					// any matched reply, ever
@@ -216,7 +220,7 @@ an older build would misread, because `CHostCache::Serialize` has no upper versi
 ### Shape A: events in, one action out
 
 ```cpp
-struct Limits { /* the values of the Limits table; tStartDelay from the setting */ };
+struct Limits { /* the values of the Limits table; HostTable owns them, Phase reads them there */ };
 
 struct Action {
 	enum class Kind { None, KeyPing, Query, Finished };
@@ -236,7 +240,7 @@ struct StepInput {
 
 class HostTable {
 public:
-	HostTable(Hooks oHooks, size_t nCapacity = 1024);
+	HostTable(Hooks oHooks, size_t nCapacity = 1024, const Limits& oLimits = Limits());
 	void	OnGuessHost(Endpoint oHost, uint8_t nVersion, TimeMs tNow);	// handshake, hops-0 TCP pong
 	void	OnGuessHint(Endpoint oHost, TimeMs tNow);					// any other TCP pong
 	bool	OnKeyPong(const Correlator& oGuid, uint32_t nFromIP, const Pong& oPong, TimeMs tNow);
@@ -244,10 +248,15 @@ public:
 	void	CancelKeyPing(const Correlator& oGuid);						// no timeout counted
 	size_t	GetProvenCount() const;
 	size_t	GetHintCount() const;
+	size_t	GetIpCount() const;
+	size_t	PendingKeyPings(TimeMs tNow);
+	std::vector< Candidate > Rank(TimeMs tNow);					// read only
+	// The methods that record RPCs, replies and timeouts are private, for Phase alone.
 };
 
 class HitBinding {
 public:
+	explicit HitBinding(const Limits& oLimits = Limits());		// keeps the linger and hit budget
 	void	OnQuery(const Correlator& oGuessGuid, uint32_t nIP, TimeMs tNow);	// budget set once
 	HitVerdict OnHit(const Correlator& oGuid, uint32_t nFromIP, TimeMs tNow);	// spends budget
 	void	Forget(const Correlator& oGuessGuid);						// then NotGuess
@@ -255,13 +264,14 @@ public:
 
 class Phase {
 public:
-	void	Start(const Limits& oLimits, const Correlator& oGuessGuid, TimeMs tNow);	// Idle only
+	void	Start(TimeMs tStartDelay, const Correlator& oGuessGuid, TimeMs tNow);	// Idle only
 	Action	Step(HostTable& oHosts, const StepInput& oIn, TimeMs tNow);
 	void	OnSent(HostTable& oHosts, const Action& oAction, TimeMs tNow);
 	void	OnSendFailed(HostTable& oHosts, const Action& oAction, TimeMs tNow);
 	void	OnPong(HostTable& oHosts, uint32_t nFromIP, const Pong& oPong, TimeMs tNow);
 	void	End(HostTable& oHosts);						// "Search More", and Remove
 	PhaseState GetState() const;
+	bool	HasPending() const;							// RPCs in flight, also after Finished
 };
 ```
 
@@ -288,7 +298,7 @@ action just before `Step` returns it, and a host that fails leaves `HostTable`.
 An end condition returns `Finished` once. On `HostCap` and `TimeCap` the pending RPCs drain:
 replies and timeouts still count, and nothing new is sent. On `ResultCap`, `NoReplies` and `End`
 the phase drops them and cancels its key pings, so a dropped RPC counts no timeout. After
-`Finished`, `ExecuteG1Guess` keeps calling `Step`, which returns `None`, until no RPC is pending.
+`Finished`, `ExecuteG1Guess` keeps calling `Step`, which returns `None`, until `HasPending()` is false.
 Hits stay bound for the linger after `Finished` while the search stays in `SearchManager`'s list.
 `Remove` forgets the GUESS GUID, and later hits with it take the `NotGuess` path. That is
 intended: a search that has left the list takes no GUESS results.
@@ -406,8 +416,8 @@ holds for a user with a reachable UDP port as for a firewalled one. The gate is
 12. **Parsers.** The core parsers read at most the first 20 `IPP` entries and at most 16 `QK`
     bytes. An `IPP` length that is not a multiple of 6 gives no entries. `GUE` gives its first
     byte, and an empty `GUE` means 0.1. A first byte of 0 leaves the version unknown and the rest
-    of the pong in use. Later `GUE` bytes are never used as a port. The code passes each item's
-    `m_pBuffer` and `m_nLength` to the core parsers, which do all the reading. Core.
+    of the pong in use. Later `GUE` bytes are never used as a port. The code passes each present item's
+    `m_pBuffer` and `m_nLength`, marked present, to the core parsers, which do all the reading. Core.
 13. **Rate.** At most 5 GUESS datagrams per second, process-wide, counting every datagram handed
     to `Datagrams.Send`, retries and refused sends included. Per phase, 100 IPs queried, key pings
     not counted, and 1 retry per IP. Core.
