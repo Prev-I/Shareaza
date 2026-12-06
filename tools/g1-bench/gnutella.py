@@ -1,10 +1,12 @@
 """Decoder for the Gnutella 1 messages the bench report needs.
 
-GGEP items are COBS-decoded; deflate-compressed items are returned raw.
+GGEP items are COBS-decoded; deflate-compressed items are returned raw, except a
+query's XQ, which parse_query inflates.
 """
 
 import base64
 import struct
+import zlib
 from collections import namedtuple
 
 PING = 0x00
@@ -144,13 +146,43 @@ def _urns(ext):
 
 
 def parse_query(payload):
+    """The text is a non-empty GGEP "XQ" when there is one, else the text field:
+    the text field may be cut, XQ holds the full query, and gtk-gnutella reads it.
+    COBS is decoded, then a deflated XQ is inflated (zlib, as Shareaza writes it); an XQ
+    that does not decode is skipped."""
     if len(payload) < 3:
         raise MalformedMessage("short query")
     rest = payload[2:]
     nul = rest.find(b"\0")
     if nul < 0:
         raise MalformedMessage("query text not terminated")
-    return Query(_text(rest[:nul]), _urns(rest[nul + 1:]))
+    text = _text(rest[:nul])
+    ext = rest[nul + 1:]
+    for ident, flags, value in _walk_ext(ext)[1]:
+        if ident != "XQ":
+            continue
+        if flags & 0x40:
+            value = cobs_decode(value)
+        if value and flags & 0x20:
+            value = _inflate(value)
+        if value:
+            text = _text(value)
+            break
+    return Query(text, _urns(ext))
+
+
+# Longest inflated GGEP value accepted, in bytes; a query is far shorter.
+MAX_INFLATED = 4096
+
+
+def _inflate(data):
+    """zlib-inflates data, or returns None if it is damaged or inflates past MAX_INFLATED."""
+    d = zlib.decompressobj()
+    try:
+        out = d.decompress(data, MAX_INFLATED)
+    except zlib.error:
+        return None
+    return out if d.eof else None
 
 
 def _sha1(ext):

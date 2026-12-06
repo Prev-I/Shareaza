@@ -1,5 +1,6 @@
 import struct
 import unittest
+import zlib
 
 import gnutella as g
 
@@ -33,6 +34,12 @@ def cobs_encode(data):
     out.append(len(block) + 1)
     out += block
     return bytes(out)
+
+
+def ggep_item(ident, value, flags=0, last=False):
+    """One GGEP item with a one-byte length (value under 64 bytes)."""
+    return (bytes([flags | (0x80 if last else 0) | len(ident)]) + ident
+            + bytes([0x40 | len(value)]) + value)
 
 
 class GnutellaTest(unittest.TestCase):
@@ -124,6 +131,49 @@ class GnutellaTest(unittest.TestCase):
     def test_query_urn(self):
         q = g.parse_query(b"\x00\x00" + b"\0" + b"urn:sha1:ABCD\x1c\xc3\x80\x01Xs\x00")
         self.assertEqual(q.text, "")
+        self.assertEqual(q.urns, ["urn:sha1:ABCD"])
+
+    def test_query_xq_holds_the_full_text(self):
+        ext = b"\xc3" + ggep_item(b"XQ", b"gnutella protocol specification", last=True)
+        q = g.parse_query(b"\x00\x00" + b"gnutella protocol\0" + ext)
+        self.assertEqual(q.text, "gnutella protocol specification")
+
+    def test_query_without_xq_keeps_its_text(self):
+        ext = b"\xc3" + ggep_item(b"XS", b"", last=True)
+        self.assertEqual(g.parse_query(b"\x00\x00" + b"gnutella protocol\0" + ext).text,
+                         "gnutella protocol")
+        empty = b"\xc3" + ggep_item(b"XQ", b"", last=True)
+        self.assertEqual(g.parse_query(b"\x00\x00" + b"gnutella protocol\0" + empty).text,
+                         "gnutella protocol")
+
+    def test_query_cobs_xq(self):
+        enc = cobs_encode("café del mar remix".encode("utf-8"))
+        ext = b"\xc3" + ggep_item(b"XQ", enc, flags=0x40, last=True)
+        q = g.parse_query(b"\x00\x00" + b"cafe del mar\0" + ext)
+        self.assertEqual(q.text, "café del mar remix")
+
+    def test_query_deflated_xq_is_inflated(self):
+        full = b"the best of the best of the best of the best of the best hits"
+        ext = b"\xc3" + ggep_item(b"XQ", cobs_encode(zlib.compress(full)), flags=0x60,
+                                  last=True)
+        q = g.parse_query(b"\x00\x00" + b"best hits\0" + ext)
+        self.assertEqual(q.text, full.decode("ascii"))
+
+    def test_query_undecodable_xq_falls_back_to_the_text(self):
+        for flags, value in ((0x20, b"not zlib data"),
+                             (0x20, zlib.compress(b"x" * 5000)),
+                             (0x20, zlib.compress(b"gnutella protocol specification")[:-4]),
+                             (0x40, b"\x05ab")):
+            ext = b"\xc3" + ggep_item(b"XQ", value, flags=flags, last=True)
+            q = g.parse_query(b"\x00\x00" + b"gnutella protocol\0" + ext)
+            self.assertEqual(q.text, "gnutella protocol", (flags, value))
+
+    def test_query_xq_beside_urn_and_h(self):
+        h = ggep_item(b"H", b"\x01" + bytes(range(1, 21)), last=True)
+        ext = (b"urn:sha1:ABCD\x1c" + b"\xc3"
+               + ggep_item(b"XQ", b"gnutella protocol specification") + h)
+        q = g.parse_query(b"\x00\x00" + b"gnutella protocol\0" + ext)
+        self.assertEqual(q.text, "gnutella protocol specification")
         self.assertEqual(q.urns, ["urn:sha1:ABCD"])
 
     def test_urn_after_non_ascii_xml(self):

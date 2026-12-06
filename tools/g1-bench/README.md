@@ -217,7 +217,8 @@ The report attributes a client's query to a slot by its words when it was sent f
 before the slot starts until the next slot starts, counts hits only within the slot's length
 after that client's first send (later ones are listed as "hits after the slot"), and lists
 under Conditions a slot where a client sent nothing, a capture that has no `stop` or ends
-before the last slot, and a capture marked invalid.
+before the last slot, and a capture marked invalid. A query's words come from its GGEP "XQ"
+item when it has one, because Shareaza cuts the plain text field to 30 characters.
 
 (Pass only the Shareaza files that exist; `G1Trace.old.bin` exists only after a rotation.)
 
