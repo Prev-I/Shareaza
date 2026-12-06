@@ -63,6 +63,22 @@ static char THIS_FILE[]=__FILE__;
 // When the program runs, create a single, global CG1PacketPool called POOL to hold a bunch of Gnutella packets
 CG1Packet::CG1PacketPool CG1Packet::POOL;
 
+namespace
+{
+	// A GGEP item as the GUESS core reads it. A present item may have no bytes.
+	G1Guess::PongItem GuessPongItem(const CGGEPBlock& pGGEP, LPCTSTR pszID)
+	{
+		G1Guess::PongItem oItem;
+		if ( const CGGEPItem* pItem = pGGEP.Find( pszID ) )
+		{
+			oItem.bPresent = true;
+			oItem.pData = pItem->m_pBuffer;
+			oItem.nLength = pItem->m_nLength;
+		}
+		return oItem;
+	}
+}
+
 //////////////////////////////////////////////////////////////////////
 // CG1Packet construction
 
@@ -706,6 +722,9 @@ BOOL CG1Packet::OnPong(const SOCKADDR_IN* pHost)
 	DWORD nFiles   = ReadLongLE();  // 4 bytes, the number of files the source computer is sharing
 	DWORD nVolume  = ReadLongLE();  // 4 bytes, the total size of all those files
 
+	if ( Settings.Gnutella1.EnableGuess && Settings.Gnutella1.EnableGGEP )
+		OnGuessPong( pHost, nAddress, nPort );
+
 	if ( Security.IsDenied( (IN_ADDR*)&nAddress ) )
 	{
 		Statistics.Current.Gnutella1.Dropped++;
@@ -793,6 +812,29 @@ BOOL CG1Packet::OnPong(const SOCKADDR_IN* pHost)
 	}
 
 	return TRUE;
+}
+
+// A pong answers a GUESS key ping or query only when SearchManager finds the RPC it belongs to.
+// Leaves the packet position where it found it.
+void CG1Packet::OnGuessPong(const SOCKADDR_IN* pHost, DWORD nAddress, WORD nPort)
+{
+	CGGEPBlock pGGEP;
+	if ( GetRemaining() )
+	{
+		const DWORD nPosition = m_nPosition;
+		const BOOL bDecoded = pGGEP.ReadFromPacket( this );
+		m_nPosition = nPosition;
+		if ( ! bDecoded )
+			return;
+	}
+
+	G1Guess::PongItems oItems;
+	oItems.oNamed = G1Guess::Endpoint{ nAddress, nPort };
+	oItems.oQK = GuessPongItem( pGGEP, GGEP_HEADER_QUERY_KEY_SUPPORT );
+	oItems.oGUE = GuessPongItem( pGGEP, GGEP_HEADER_UNICAST_SUPPORT );
+	oItems.oIPP = GuessPongItem( pGGEP, GGEP_HEADER_PACKED_IPPORTS );
+
+	SearchManager.OnGuessPong( m_oGUID, pHost->sin_addr, oItems );
 }
 
 BOOL CG1Packet::OnVendor(const SOCKADDR_IN* pHost)

@@ -175,6 +175,7 @@ public:
 protected:
 	BOOL OnPing(const SOCKADDR_IN* pHost);
 	BOOL OnPong(const SOCKADDR_IN* pHost);
+	void OnGuessPong(const SOCKADDR_IN* pHost, DWORD nAddress, WORD nPort);
 	BOOL OnVendor(const SOCKADDR_IN* pHost);
 	BOOL OnQuery(const SOCKADDR_IN* pHost);
 	BOOL OnCommonHit(const SOCKADDR_IN* pHost);

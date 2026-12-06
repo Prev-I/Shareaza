@@ -459,6 +459,36 @@ void CSearchManager::OnGuessHint(const IN_ADDR& oAddress, WORD nPort)
 	LogGuessHosts();
 }
 
+// A pong settles a pending key ping of the table, or acks the pending query of the search that owns
+// its GUID. Any other pong changes nothing.
+void CSearchManager::OnGuessPong(const Hashes::Guid& oGUID, const IN_ADDR& oFrom, const G1Guess::PongItems& oItems)
+{
+	G1Guess::Pong oPong;
+	if ( ! G1Guess::ParsePong( oItems, &oPong ) )
+		return;
+
+	CSingleLock oLock( &m_pSection );
+	if ( ! oLock.Lock( 100 ) )
+		return;
+
+	const G1Guess::Correlator oGuid = GuessCorrelator( oGUID );
+	const uint32_t nFromIP = oFrom.S_un.S_addr;
+	const ULONGLONG tNow = GetTickCount64();
+
+	if ( m_oGuessHosts.OnKeyPong( oGuid, nFromIP, oPong, tNow ) )
+		return;
+
+	for ( POSITION pos = m_pList.GetHeadPosition() ; pos ; )
+	{
+		CManagedSearch* pSearch = m_pList.GetNext( pos );
+		if ( pSearch->IsGuessGUID( oGUID ) )
+		{
+			pSearch->m_oGuess.OnPong( m_oGuessHosts, nFromIP, oPong, tNow );
+			return;
+		}
+	}
+}
+
 // Logs the host counts when they changed, at most once a minute.
 void CSearchManager::LogGuessHosts()
 {
