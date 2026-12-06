@@ -415,6 +415,24 @@ static void TestGue()
 	Check( oPong.nVersion == 0 && oPong.bHasKey && oPong.nNamed == 4, "a GUE of 0 keeps the key and the hints" );
 }
 
+static void TestXGuess()
+{
+	Case( "X-Guess reads <major>.<minor> as major << 4 | minor, and anything else as 0" );
+	// GUESS 0.1 and 0.2 are the published versions; GUE carries them as 0x01 and 0x02.
+	Check( ParseXGuess( "0.1" ) == 0x01, "X-Guess 0.1 reads 0x01" );
+	Check( ParseXGuess( "0.2" ) == 0x02, "X-Guess 0.2 reads 0x02" );
+	Check( ParseXGuess( L"0.2" ) == 0x02, "a wide X-Guess 0.2 reads 0x02" );
+	Check( ParseXGuess( "1.0" ) == 0x10, "the major version goes in the high nibble" );
+	Check( ParseXGuess( "15.15" ) == 0xFF, "15.15 is the largest version a byte holds" );
+	Check( ParseXGuess( "00.02" ) == 0x02, "leading zeros are digits like any other" );
+	const char* pBad[] = { "", "0", "2", "0.", ".2", "16.0", "16.1", "0.16", "100.1", "0.2.1", "0.2 ", " 0.2",
+		"0,2", "a.b", "-1.2", "+0.2", "0x1.2", "4294967312.2" };
+	for ( const char* psz : pBad )
+		Check( ParseXGuess( psz ) == 0, psz );
+	Check( ParseXGuess( L"16.2" ) == 0, "a wide 16.2 reads 0" );
+	Check( ParseXGuess( static_cast< const char* >( nullptr ) ) == 0, "a null pointer reads 0" );
+}
+
 static void TestIpp()
 {
 	Case( "IPP reads at most 20 whole 6-byte entries, port little-endian" );
@@ -1860,6 +1878,7 @@ int main()
 {
 	TestQkLength();
 	TestGue();
+	TestXGuess();
 	TestIpp();
 	TestNullPayload();
 	TestAbsentItems();

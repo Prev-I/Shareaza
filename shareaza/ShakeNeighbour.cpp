@@ -35,6 +35,7 @@
 #include "G2Neighbour.h"
 #include "Packet.h"
 #include "VendorCache.h"
+#include "SearchManager.h"
 
 #ifdef _DEBUG
 #undef THIS_FILE
@@ -885,6 +886,10 @@ BOOL CShakeNeighbour::OnHeaderLine(CString& strHeader, CString& strValue)
 	{
 		m_bExtProbes = ( strValue != _T("0") && strValue != _T("0.0") );
 	}
+	else if ( strHeader.CompareNoCase( _T("X-Guess") ) == 0 )
+	{
+		m_nGuessVersion = G1Guess::ParseXGuess( (LPCTSTR)strValue );
+	}
 	else if ( m_bBadClient )
 	{
 		// We don't want to accept Hubs or UltraPeers from clients that have bugs that pollute
@@ -1601,6 +1606,10 @@ void CShakeNeighbour::OnHandshakeComplete()
 		// The remote computer is just Gnutella, not Gnutella2
 		// Make a new Gnutella neighbour object by copying values from this ShakeNeighbour one
 		pNeighbour = new CG1Neighbour( this );
+
+		// Only a connection that we opened has the ultrapeer's listening port as its remote port
+		if ( m_nGuessVersion && m_bInitiated && ! IsIPv6Host() && ( m_nNodeType == ntHub || m_nNodeType == ntNode ) )
+			SearchManager.OnGuessHost( m_pHost.sin_addr, ntohs( m_pHost.sin_port ), m_nGuessVersion );
 	}
 
 	if ( pNeighbour == NULL )

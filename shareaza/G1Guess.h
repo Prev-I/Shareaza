@@ -151,6 +151,26 @@ inline uint8_t ParseGUE(const uint8_t* pData, size_t nLength)
 	return ( ! pData || nLength == 0 ) ? uint8_t( 0x01 ) : pData[ 0 ];
 }
 
+// The `X-Guess: <major>.<minor>` handshake value as major << 4 | minor, the byte that `GUE`
+// carries. Anything but two decimal numbers below 16 around one dot gives 0.
+template < typename C >
+inline uint8_t ParseXGuess(const C* psz)
+{
+	if ( ! psz ) return 0;
+	unsigned nPart[ 2 ] = {};
+	for ( int i = 0; i < 2; ++i )
+	{
+		if ( i == 1 && *psz++ != C( '.' ) ) return 0;
+		if ( *psz < C( '0' ) || *psz > C( '9' ) ) return 0;
+		for ( ; *psz >= C( '0' ) && *psz <= C( '9' ); ++psz )
+		{
+			nPart[ i ] = nPart[ i ] * 10 + unsigned( *psz - C( '0' ) );
+			if ( nPart[ i ] > 15 ) return 0;
+		}
+	}
+	return *psz ? 0 : uint8_t( nPart[ 0 ] << 4 | nPart[ 1 ] );
+}
+
 // Reads the first nMax entries of an `IPP` item into pOut. A length that is not a whole number
 // of entries gives none.
 inline size_t ParseIPP(const uint8_t* pData, size_t nLength, Endpoint* pOut, size_t nMax)

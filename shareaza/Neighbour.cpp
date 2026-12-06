@@ -79,6 +79,7 @@ CNeighbour::CNeighbour(PROTOCOLID nProtocol) :
 	m_bUltrapeerQueryRouting( FALSE ),
 	m_bRequeries	( TRUE ),
 	m_bExtProbes	( FALSE ),
+	m_nGuessVersion	( 0 ),
 	// Start out time variables as 0
 	m_tLastQuery	( 0 ),		// We'll set these to the current tick or seconds count when we get a query or packet
 	m_tLastPacket	( 0 ),		//
@@ -132,6 +133,7 @@ CNeighbour::CNeighbour(PROTOCOLID nProtocol, CNeighbour* pBase)
 	, m_sLocalePref				( pBase->m_sLocalePref )
 	, m_bRequeries				( pBase->m_bRequeries )
 	, m_bExtProbes				( pBase->m_bExtProbes )
+	, m_nGuessVersion			( pBase->m_nGuessVersion )
 	, m_nInputCount				( pBase->m_nInputCount )
 	, m_nOutputCount			( pBase->m_nOutputCount )
 	, m_nDropCount				( pBase->m_nDropCount )
