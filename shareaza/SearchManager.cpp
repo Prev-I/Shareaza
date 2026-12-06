@@ -22,6 +22,7 @@
 #include "StdAfx.h"
 #include "Shareaza.h"
 #include "Settings.h"
+#include "Security.h"
 #include "HostCache.h"
 #include "G2Packet.h"
 #include "ManagedSearch.h"
@@ -40,6 +41,26 @@ static char THIS_FILE[]=__FILE__;
 
 CSearchManager SearchManager;
 
+namespace
+{
+	// The hooks run under SearchManager.m_pSection, so the Security lock comes after it.
+	bool GuessIsAllowed(G1Guess::Endpoint oTo)
+	{
+		IN_ADDR oAddress = {};
+		oAddress.S_un.S_addr = oTo.ip;
+		return ! Network.IsFirewalledAddress( &oAddress, TRUE, TRUE ) && ! Security.IsDenied( &oAddress );
+	}
+
+	void GuessNewGuid(G1Guess::Correlator* pOut)
+	{
+		Hashes::Guid oGuid;
+		Network.CreateID( oGuid );
+		CopyMemory( pOut->bytes, &oGuid[ 0 ], sizeof( pOut->bytes ) );
+	}
+
+	const ULONGLONG GUESS_LOG_INTERVAL = 60 * 1000;
+}
+
 
 //////////////////////////////////////////////////////////////////////
 // CSearchManager construction
@@ -48,6 +69,10 @@ CSearchManager::CSearchManager()
 	: m_tLastTick( 0 )
 	, m_nPriorityClass( 0 )
 	, m_nPriorityCount( 0 )
+	, m_oGuessHosts( G1Guess::Hooks{ &GuessIsAllowed, &GuessNewGuid } )
+	, m_tGuessLogged( 0 )
+	, m_nGuessLoggedProven( 0 )
+	, m_nGuessLoggedHints( 0 )
 {
 }
 
@@ -123,6 +148,8 @@ void CSearchManager::OnRun()
 	CSingleLock pLock( &m_pSection );
 	if ( ! pLock.Lock( 100 ) )
 		return;
+
+	LogGuessHosts();
 
 	const int nPriorityFactor[ 3 ] = { 8, 4, 1 };
 
@@ -395,4 +422,54 @@ WORD CSearchManager::OnQueryStatusRequest(const Hashes::Guid& oGUID)
 		}
 	}
 	return 0xFFFF;
+}
+
+//////////////////////////////////////////////////////////////////////
+// CSearchManager GUESS hosts
+
+void CSearchManager::OnGuessHost(const IN_ADDR& oAddress, WORD nPort, BYTE nVersion)
+{
+	if ( ! Settings.Gnutella1.EnableGuess )
+		return;
+
+	CSingleLock oLock( &m_pSection );
+	if ( ! oLock.Lock( 100 ) )
+		return;
+
+	m_oGuessHosts.OnGuessHost( G1Guess::Endpoint{ oAddress.S_un.S_addr, nPort }, nVersion, GetTickCount64() );
+	LogGuessHosts();
+}
+
+void CSearchManager::OnGuessHint(const IN_ADDR& oAddress, WORD nPort)
+{
+	if ( ! Settings.Gnutella1.EnableGuess )
+		return;
+
+	CSingleLock oLock( &m_pSection );
+	if ( ! oLock.Lock( 100 ) )
+		return;
+
+	m_oGuessHosts.OnGuessHint( G1Guess::Endpoint{ oAddress.S_un.S_addr, nPort }, GetTickCount64() );
+	LogGuessHosts();
+}
+
+// Logs the host counts when they changed, at most once a minute.
+void CSearchManager::LogGuessHosts()
+{
+	ASSUME_LOCK( m_pSection );
+
+	const ULONGLONG tNow = GetTickCount64();
+	if ( G1Guess::Elapsed( tNow, m_tGuessLogged ) < GUESS_LOG_INTERVAL )
+		return;
+
+	const size_t nProven = m_oGuessHosts.GetProvenCount();
+	const size_t nHints = m_oGuessHosts.GetHintCount();
+	if ( nProven == m_nGuessLoggedProven && nHints == m_nGuessLoggedHints )
+		return;
+
+	m_tGuessLogged = tNow;
+	m_nGuessLoggedProven = nProven;
+	m_nGuessLoggedHints = nHints;
+	theApp.Message( MSG_DEBUG, _T("GUESS hosts: %u proven, %u hints"),
+		static_cast< UINT >( nProven ), static_cast< UINT >( nHints ) );
 }

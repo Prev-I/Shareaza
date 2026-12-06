@@ -827,6 +827,7 @@
     <ClInclude Include="FontManager.h" />
     <ClInclude Include="FragmentBar.h" />
     <ClInclude Include="FragmentedFile.h" />
+    <ClInclude Include="G1Guess.h" />
     <ClInclude Include="G1Neighbour.h" />
     <ClInclude Include="G1Packet.h" />
     <ClInclude Include="G1Trace.h" />

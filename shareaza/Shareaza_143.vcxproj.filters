@@ -1371,6 +1371,9 @@
     <ClInclude Include="FragmentedFile.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="G1Guess.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="G1Neighbour.h">
       <Filter>Header Files</Filter>
     </ClInclude>
