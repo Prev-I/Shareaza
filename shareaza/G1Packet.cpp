@@ -579,6 +579,20 @@ BOOL CG1Packet::OnPacket(const SOCKADDR_IN* pHost)
 }
 
 //////////////////////////////////////////////////////////////////////
+// GUESS key ping
+
+CG1Packet* CG1Packet::NewGuessKeyPing(const Hashes::Guid& oGUID)
+{
+	CG1Packet* pPing = New( G1_PACKET_PING, 1, oGUID );
+
+	CGGEPBlock pBlock;
+	pBlock.Add( GGEP_HEADER_QUERY_KEY_SUPPORT );
+	pBlock.Write( pPing );
+
+	return pPing;
+}
+
+//////////////////////////////////////////////////////////////////////
 // PING packet handler for G1UDP
 
 BOOL CG1Packet::OnPing(const SOCKADDR_IN* pHost)

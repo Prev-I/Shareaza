@@ -97,6 +97,9 @@ public:
 	// Since we do not provide leaves, ignore the preference data
 	static void GGEPWriteRandomCache(CGGEPBlock& pGGEP, LPCTSTR pszID);
 
+	// A UDP ping with TTL 1 and an empty GGEP "QK": it asks the receiver for a GUESS query key
+	static CG1Packet* NewGuessKeyPing(const Hashes::Guid& oGUID);
+
 	// Read Gnutella HUGE extension
 	bool ReadHUGE(CShareazaFile* pFile);
 	// Read Gnutella XML extension
