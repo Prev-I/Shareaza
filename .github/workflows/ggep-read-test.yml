@@ -1,0 +1,32 @@
+name: GGEP read test
+
+on:
+    pull_request:
+      paths:
+        - shareaza/GGEPRead.h
+        - tests/ggep-read/**
+        - tests/ip-lists/minmax_trap.h
+        - .github/workflows/ggep-read-test.yml
+    push:
+      branches:
+        - main
+      paths:
+        - shareaza/GGEPRead.h
+        - tests/ggep-read/**
+        - tests/ip-lists/minmax_trap.h
+        - .github/workflows/ggep-read-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    ggep-read:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Build and run the GGEP read test
+            run: g++ -std=c++14 -Wall -Wextra -Werror -include tests/ip-lists/minmax_trap.h -I shareaza -o /tmp/ggep-read tests/ggep-read/test_ggep_read.cpp && /tmp/ggep-read
