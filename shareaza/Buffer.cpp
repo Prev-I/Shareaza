@@ -481,7 +481,7 @@ BOOL CBuffer::Ungzip(DWORD nMaxOutput)
 	if ( nFlags & 0x08 )
 	{
 		DWORD i = 0;
-		for( ; m_pBuffer[i] && i < m_nLength; ++i );
+		for ( ; i < m_nLength && m_pBuffer[i] ; ++i );
 		if ( i == m_nLength ) return FALSE;
 		Remove( i + 1 );
 	}
@@ -490,7 +490,7 @@ BOOL CBuffer::Ungzip(DWORD nMaxOutput)
 	if ( nFlags & 0x10 )
 	{
 		DWORD i = 0;
-		for( ; m_pBuffer[i] && i < m_nLength; ++i );
+		for ( ; i < m_nLength && m_pBuffer[i] ; ++i );
 		if ( i == m_nLength ) return FALSE;
 		Remove( i + 1 );
 	}
