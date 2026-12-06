@@ -469,11 +469,13 @@ BOOL CGGEPItem::Decode()
 	if ( ! Cobs::Decode( m_pBuffer, m_nLength, oDecoded ) )
 		return FALSE;
 
-	auto_array< BYTE > pOutput( new BYTE[ oDecoded.size() ] );
+	// One zero byte follows the data, as ReadItem leaves it
+	auto_array< BYTE > pOutput( new BYTE[ oDecoded.size() + 1 ] );
 	if ( ! pOutput.get() )
 		// Out of memory
 		return FALSE;
 	std::copy( oDecoded.begin(), oDecoded.end(), pOutput.get() );
+	pOutput.get()[ oDecoded.size() ] = 0;
 
 	delete [] m_pBuffer;
 	m_pBuffer = pOutput.release();

@@ -31,54 +31,44 @@
 namespace Cobs
 {
 
+// A group is a code byte n followed by n - 1 non-zero bytes, and stands for those bytes
+// and a zero. A full group, code 0xFF, carries 254 bytes and no zero. The zero the last
+// group stands for is not part of the data.
+const uint8_t kFullGroup = 0xFF;
+
+// Returns the encoding, which holds no zero byte. When the data ends with a full group,
+// no group follows it.
 inline std::vector< uint8_t > Encode(const uint8_t* pData, size_t nLength)
 {
 	std::vector< uint8_t > oEncoded;
-	const uint8_t* pRange = nullptr;
-	size_t nRange = 0;
+	oEncoded.reserve( nLength + nLength / 254 + 1 );
+	size_t nCodeAt = 0;
+	oEncoded.push_back( 1 );
+	bool bFullGroupClosed = false;
+
 	for ( const uint8_t* pIn = pData ; pIn != pData + nLength ; ++pIn )
 	{
-		if ( *pIn == 0 )
+		if ( *pIn != 0 )
 		{
-			if ( pRange )
-			{
-				oEncoded.push_back( static_cast< uint8_t >( nRange + 1 ) );
-				oEncoded.insert( oEncoded.end(), pRange, pRange + nRange );
-				pRange = nullptr;
-				nRange = 0;
-			}
-			else
-			{
-				oEncoded.push_back( 1 );
-			}
+			oEncoded.push_back( *pIn );
+			++oEncoded[ nCodeAt ];
 		}
-		else if ( pRange )
+		if ( *pIn == 0 || oEncoded[ nCodeAt ] == kFullGroup )
 		{
-			if ( ++nRange == 254 )
-			{
-				oEncoded.push_back( 255 );
-				oEncoded.insert( oEncoded.end(), pRange, pRange + 254 );
-				pRange = nullptr;
-				nRange = 0;
-			}
-		}
-		else
-		{
-			pRange = pIn;
-			nRange = 1;
+			bFullGroupClosed = oEncoded[ nCodeAt ] == kFullGroup;
+			nCodeAt = oEncoded.size();
+			oEncoded.push_back( 1 );
 		}
 	}
 
-	if ( pRange )
-	{
-		oEncoded.push_back( static_cast< uint8_t >( nRange + 1 ) );
-		oEncoded.insert( oEncoded.end(), pRange, pRange + nRange );
-	}
+	if ( bFullGroupClosed && oEncoded[ nCodeAt ] == 1 )
+		oEncoded.pop_back();
 
 	return oEncoded;
 }
 
-// False when the input is malformed: a zero code byte, or a group that runs past the end.
+// Returns exactly the bytes Encode was given. False when the input is malformed:
+// a zero code byte, or a group that runs past the end.
 inline bool Decode(const uint8_t* pData, size_t nLength, std::vector< uint8_t >& oDecoded)
 {
 	oDecoded.clear();
@@ -91,7 +81,7 @@ inline bool Decode(const uint8_t* pData, size_t nLength, std::vector< uint8_t >&
 		oDecoded.insert( oDecoded.end(), pData + nPos + 1, pData + nPos + nCode );
 		nPos += nCode;
 
-		if ( nCode != 0xFF )
+		if ( nCode != kFullGroup && nPos < nLength )
 			oDecoded.push_back( 0 );
 	}
 	return true;
