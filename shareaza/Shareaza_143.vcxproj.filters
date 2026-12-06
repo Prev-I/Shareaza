@@ -1227,6 +1227,9 @@
     <ClInclude Include="ChatWindows.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Cobs.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="CollectionFile.h">
       <Filter>Header Files</Filter>
     </ClInclude>
