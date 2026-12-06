@@ -366,6 +366,99 @@ class EarlyEndTest(unittest.TestCase):
         self.assertEqual(cell_row(text, "dump disabled")[1], "capture-error, rx (out-of-step)")
 
 
+QK = b"\xc3\x82QK\x44\x01\x02\x03\x04"
+QK_PING = b"\xc3\x82QK\x40"
+
+
+def guess_query(t, text, n, udp=True, ext=QK):
+    payload = b"\x80\x00" + text.encode() + b"\0" + ext
+    flags = (benchfmt.UDP if udp else benchfmt.TCP) | benchfmt.TO | benchfmt.IPV4
+    return benchfmt.Message(t, flags, PEER, 6346, msg_raw(g.QUERY, payload, muid(n)))
+
+
+def key_ping(t, n, udp=True, ext=QK_PING):
+    flags = (benchfmt.UDP if udp else benchfmt.TCP) | benchfmt.TO | benchfmt.IPV4
+    return benchfmt.Message(t, flags, PEER, 6346, msg_raw(g.PING, ext, muid(n)))
+
+
+GUESS_LABEL = "GUESS (key pings / keyed queries / GUESS hits)"
+TOTAL_LABEL = "GUESS in the whole trace (key pings / keyed queries / GUESS hits)"
+
+
+class GuessRowTest(unittest.TestCase):
+    def gtk(self):
+        return trace(
+            key_ping(T0 + 29_000, 20), key_ping(T0 + 30_000, 21),
+            guess_query(T0 + 31_000, "linux iso", 30), guess_query(T0 + 32_000, "linux iso", 31),
+            guess_query(T0 + 33_000, "linux iso", 32),
+            hit(T0 + 35_000, 30, [("a", 5, SHA_A)], udp=True),
+            hit(T0 + 36_000, 31, [("b", 6, None)], host=2, udp=True))
+
+    def test_counts_per_slot_and_client(self):
+        text = report.build_report(trace(query(T0 + 100, "linux iso", 1)), self.gtk(), SLOT, [])
+        self.assertEqual(cell_row(text, GUESS_LABEL), ["0 / 0 / 0", "2 / 3 / 2"])
+
+    def test_keyed_queries_are_also_sends(self):
+        text = report.build_report(trace(), self.gtk(), SLOT, [])
+        self.assertEqual(cell_row(text, "sends"), ["0", "3"])
+
+    def test_only_udp_traffic_counts(self):
+        gt = trace(guess_query(T0 + 1_000, "linux iso", 30, udp=False),
+                   key_ping(T0 + 2_000, 20, udp=False),
+                   hit(T0 + 3_000, 30, [("a", 5, SHA_A)], udp=False))
+        text = report.build_report(trace(), gt, SLOT, [])
+        self.assertEqual(cell_row(text, GUESS_LABEL), ["0 / 0 / 0", "0 / 0 / 0"])
+
+    def test_a_malformed_udp_query_counts_as_malformed_only(self):
+        flags = benchfmt.UDP | benchfmt.TO | benchfmt.IPV4
+        bad = benchfmt.Message(T0 + 1_000, flags, PEER, 6346,
+                               msg_raw(g.QUERY, b"\x80\x00linux iso", muid(30)))
+        text = report.build_report(trace(), trace(bad), SLOT, [])
+        self.assertEqual(cell_row(text, GUESS_LABEL), ["0 / 0 / 0", "0 / 0 / 0"])
+        self.assertEqual(cell_row(text, "malformed messages"), ["0", "1"])
+
+    def test_unkeyed_traffic_does_not_count(self):
+        gt = trace(guess_query(T0 + 1_000, "linux iso", 30, ext=b""),
+                   key_ping(T0 + 2_000, 20, ext=b""),
+                   key_ping(T0 + 3_000, 21, ext=b"\xc3\x82QK\x42\x01\x02"),
+                   hit(T0 + 4_000, 30, [("a", 5, SHA_A)], udp=True))
+        text = report.build_report(trace(), gt, SLOT, [])
+        self.assertEqual(cell_row(text, GUESS_LABEL)[1], "0 / 0 / 0")
+
+    def test_a_udp_hit_for_an_unkeyed_guid_is_not_a_guess_hit(self):
+        gt = trace(guess_query(T0 + 1_000, "linux iso", 30),
+                   query(T0 + 1_500, "linux iso", 40),
+                   hit(T0 + 2_000, 40, [("a", 5, SHA_A)], udp=True),
+                   hit(T0 + 3_000, 30, [("b", 6, None)], host=2, udp=False))
+        text = report.build_report(trace(), gt, SLOT, [])
+        self.assertEqual(cell_row(text, GUESS_LABEL)[1], "0 / 1 / 0")
+
+    def test_a_guess_hit_after_the_window_is_not_in_the_row(self):
+        gt = trace(guess_query(T0 + 1_000, "linux iso", 30),
+                   hit(T0 + 61_001, 30, [("a", 5, SHA_A)], udp=True))
+        text = report.build_report(trace(), gt, SLOT, [])
+        self.assertEqual(cell_row(text, GUESS_LABEL)[1], "0 / 1 / 0")
+        self.assertEqual(cell_row(text, TOTAL_LABEL)[1], "0 / 1 / 1")
+
+    def test_key_pings_belong_to_a_slot_by_time(self):
+        two = SLOT + [{"query": "other", "start_ms": T0 + 120_000, "end_ms": T0 + 180_000}]
+        gt = trace(key_ping(T0 - 10_001, 1), key_ping(T0 - 10_000, 2),
+                   key_ping(T0 + 119_999, 3), key_ping(T0 + 120_000, 4),
+                   guess_query(T0 + 1_000, "linux iso", 30),
+                   guess_query(T0 + 121_000, "other", 31))
+        text = report.build_report(trace(), gt, two, [])
+        rows = [line for line in text.splitlines() if line.startswith("| %s |" % GUESS_LABEL)]
+        self.assertEqual([r.split("|")[3].strip() for r in rows], ["2 / 1 / 0", "1 / 1 / 0"])
+        self.assertEqual(cell_row(text, TOTAL_LABEL)[1], "4 / 2 / 0")
+
+    def test_whole_trace_totals_include_unattributed_sends(self):
+        gt = trace(key_ping(T0 - 50_000, 1), guess_query(T0 + 500_000, "stray", 30),
+                   hit(T0 + 500_100, 30, [("a", 5, SHA_A)], udp=True))
+        text = report.build_report(trace(), gt, SLOT, [])
+        self.assertEqual(cell_row(text, GUESS_LABEL)[1], "0 / 0 / 0")
+        self.assertEqual(cell_row(text, TOTAL_LABEL), ["0 / 0 / 0", "1 / 1 / 1"])
+
+
 class LoadSlotsTest(unittest.TestCase):
     def load(self, slots):
         with tempfile.TemporaryDirectory() as d:

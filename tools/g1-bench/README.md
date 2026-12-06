@@ -246,3 +246,32 @@ of day give an estimate of the spread between runs. The 2026-12-05 baseline has 
 owner's decision. A later change is best judged by back-to-back sessions of the old and the new
 Shareaza on the same day, each beside gtk-gnutella, so that the ratio to gtk-gnutella absorbs
 most of the network's variation.
+
+## 8. GUESS traffic
+
+The report counts GUESS traffic (design: `docs/g1/2026-12-06-guess-design.md`) in a row of each
+query's table, `GUESS (key pings / keyed queries / GUESS hits)`, and in the per-session table over
+the whole trace. GGEP values are compared after COBS decoding; deflated items stay raw.
+
+- A key ping is an outgoing UDP ping with an empty `QK`. It has no words, so it belongs to a slot
+  by time alone: from the slot's start (the first slot from 10 s before it) until the next slot's
+  start, and the last slot to the end of the trace. gtk-gnutella also sends key pings in the
+  background, apart from any query, so its key pings in a slot are not that query's: compare the
+  whole-trace figure.
+- A keyed query is an outgoing UDP query with a `QK`. It is also one of the slot's sends and
+  belongs to a slot by its words, so a keyed query sent after the next slot has started is in no
+  slot.
+- A GUESS hit is a UDP hit whose GUID is one of the keyed queries' GUIDs. In a slot it must also
+  arrive within the slot's length, like every hit in the table. The count does not look at when
+  the hit arrived relative to the keyed query: a client that reuses its search GUID for GUESS, as
+  gtk-gnutella appears to, gets its earlier UDP hits on that GUID counted too.
+
+The whole-trace row counts everything the slot rows leave out.
+
+`guess.py` checks a packet against the design's packet rules and returns the list of violated
+rules, empty for a valid packet. `raw` is a whole message, header included, and a GGEP item whose
+COBS does not decode makes the packet malformed.
+
+- `check_key_ping(raw)`: TTL 1, hops 0, exactly one `QK` and it is empty, no `SCP`.
+- `check_keyed_query(raw)`: TTL 1, exactly one `QK` of 4 to 16 bytes, exactly one `SCP` equal to
+  the single byte `0x00`, no OOB flag, no `SO` item, no `Z` item.
