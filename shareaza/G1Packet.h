@@ -247,10 +247,6 @@ inline void CG1Packet::CG1PacketPool::FreePoolImpl(CPacket* pPacket)
 #define DEFAULT_G1_MCAST_ADDRESS	"234.21.81.1"
 #define DEFAULT_G1_MCAST_PORT		6347
 
-#define QUERY_KEY_LIFETIME		2 * 60 * 60
-#define MIN_QK_SIZE_IN_BYTES	4
-#define MAX_QK_SIZE_IN_BYTES	16
-
 // QueryHit Flags (inside Public data)
 #define G1_QHD_PUSH				0x01
 #define G1_QHD_BAD				0x02
