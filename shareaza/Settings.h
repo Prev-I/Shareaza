@@ -378,7 +378,9 @@ public:
 		DWORD		MaximumTTL;
 		DWORD		MaximumQuery;
 		bool		EnableGGEP;
+		bool		EnableGuess;				// Learn GUESS ultrapeers from handshakes and pongs
 		bool		EnableOOB;
+		DWORD		GuessStartDelay;			// Milliseconds from the start of a search to its GUESS phase
 		bool		VendorMsg;
 		DWORD		QueryThrottle;				// Throttle for G1 neighbor searches (sec)
 		DWORD		HostCount;					// Number of hosts in X-Try-Ultrapeers
