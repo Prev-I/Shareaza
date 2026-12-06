@@ -46,6 +46,7 @@
 #include "QueryHashTable.h"
 #include "LocalSearch.h"
 #include "SearchManager.h"
+#include "G1Guess.h"
 #include "Downloads.h"
 #include "Uploads.h"
 #include "Library.h"
@@ -653,6 +654,8 @@ BOOL CG1Neighbour::OnPong(CG1Packet* pPacket)
 	DWORD nUptime = 0;
 	bool bUltrapeer = false;
 	bool bGDNA = false;
+	bool bGuess = false;
+	BYTE nGuessVersion = 0;
 	int nCachedHostsCount = -1;
 
 	if ( pPacket->m_nLength > 14 && m_bGGEP )
@@ -688,6 +691,12 @@ BOOL CG1Neighbour::OnPong(CG1Packet* pPacket)
 			if ( CGGEPItem* pGDNA = pGGEP.Find( GGEP_HEADER_SUPPORT_GDNA ) )
 			{
 				bGDNA = true;
+			}
+
+			if ( CGGEPItem* pGUE = pGGEP.Find( GGEP_HEADER_UNICAST_SUPPORT ) )
+			{
+				bGuess = true;
+				nGuessVersion = G1Guess::ParseGUE( pGUE->m_pBuffer, pGUE->m_nLength );
 			}
 
 			nCachedHostsCount = CG1Packet::GGEPReadCachedHosts( pGGEP );
@@ -750,6 +759,11 @@ BOOL CG1Neighbour::OnPong(CG1Packet* pPacket)
 			if ( bGDNA )
 				HostCache.G1DNA.Add( (IN_ADDR*)&nAddress, nPort, &m_pHost.sin_addr, 0, strVendorCode, nUptime );
 
+			// An ultrapeer that names itself proves its own GUESS endpoint. On a connection we
+			// opened, the endpoint we dialed is the one proven.
+			if ( bGuess && bUltrapeer )
+				SearchManager.OnGuessHost( m_pHost.sin_addr, m_bInitiated ? ntohs( m_pHost.sin_port ) : nPort, nGuessVersion );
+
 		} // This pong packet wasn't made by the remote computer, just sent to us by it
 		else if ( bUltrapeer )
 		{
@@ -758,6 +772,9 @@ BOOL CG1Neighbour::OnPong(CG1Packet* pPacket)
 
 			if ( bGDNA )
 				HostCache.G1DNA.Add( (IN_ADDR*)&nAddress, nPort, &m_pHost.sin_addr, 0, strVendorCode, nUptime );
+
+			if ( bGuess )
+				SearchManager.OnGuessHint( *(IN_ADDR*)&nAddress, nPort );
 		}
 	}
 
