@@ -1,0 +1,32 @@
+name: COBS test
+
+on:
+    pull_request:
+      paths:
+        - shareaza/Cobs.h
+        - tests/cobs/**
+        - tests/ip-lists/minmax_trap.h
+        - .github/workflows/cobs-test.yml
+    push:
+      branches:
+        - main
+      paths:
+        - shareaza/Cobs.h
+        - tests/cobs/**
+        - tests/ip-lists/minmax_trap.h
+        - .github/workflows/cobs-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    cobs:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Build and run the cobs test
+            run: g++ -std=c++14 -Wall -Wextra -Werror -include tests/ip-lists/minmax_trap.h -I shareaza -o /tmp/cobs tests/cobs/test_cobs.cpp && /tmp/cobs
