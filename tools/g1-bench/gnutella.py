@@ -63,11 +63,17 @@ def cobs_decode(data):
 def ggep_items(data):
     """Returns [(id, value)] of a GGEP block; stops quietly at damage.
     COBS-encoded items are decoded; deflate-compressed ones stay raw."""
+    return _decoded(_ggep_entries(data))
+
+
+def _decoded(entries, strict=False):
     out = []
-    for ident, flags, value in _ggep_entries(data):
+    for ident, flags, value in entries:
         if flags & 0x40 and not flags & 0x20:
             value = cobs_decode(value)
             if value is None:
+                if strict:
+                    raise MalformedMessage("damaged COBS in GGEP item %s" % ident)
                 continue
         out.append((ident, value))
     return out
@@ -139,6 +145,23 @@ def _walk_ext(ext):
             texts.append(ext[pos:stop])
             pos = stop
     return texts, entries
+
+
+def ext_ggep(ext, strict=False):
+    """Returns [(id, value)] of every GGEP block in an extension block, walked as Shareaza
+    does (see _walk_ext), with the decoding of ggep_items. With strict, an item whose COBS
+    does not decode raises MalformedMessage instead of being skipped."""
+    return _decoded(_walk_ext(ext)[1], strict)
+
+
+def query_ggep(payload, strict=False):
+    """The GGEP items of a query payload."""
+    if len(payload) < 3:
+        raise MalformedMessage("short query")
+    nul = payload.find(b"\0", 2)
+    if nul < 0:
+        raise MalformedMessage("query text not terminated")
+    return ext_ggep(payload[nul + 1:], strict)
 
 
 def _urns(ext):
