@@ -1,0 +1,41 @@
+name: Inflate bound test
+
+on:
+    pull_request:
+      paths:
+        - shareaza/InflateBound.h
+        - tests/inflate-bound/**
+        - tests/ip-lists/minmax_trap.h
+        - zlibwapi/zlib/**
+        - .github/workflows/inflate-bound-test.yml
+    push:
+      branches:
+        - main
+      paths:
+        - shareaza/InflateBound.h
+        - tests/inflate-bound/**
+        - tests/ip-lists/minmax_trap.h
+        - zlibwapi/zlib/**
+        - .github/workflows/inflate-bound-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    inflate-bound:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Build the bundled zlib
+            run: |
+                mkdir -p /tmp/zlib
+                for f in adler32 compress crc32 deflate inffast inflate inftrees trees uncompr zutil; do
+                    gcc -O1 -g -fsanitize=address,undefined -c zlibwapi/zlib/$f.c -o /tmp/zlib/$f.o
+                done
+
+        -   name: Build and run the inflate bound test
+            run: g++ -std=c++14 -Wall -Wextra -Werror -include tests/ip-lists/minmax_trap.h -I shareaza -I zlibwapi/zlib -o /tmp/inflate-bound tests/inflate-bound/test_inflate_bound.cpp /tmp/zlib/*.o -fsanitize=address,undefined -fno-sanitize-recover=all && /tmp/inflate-bound
