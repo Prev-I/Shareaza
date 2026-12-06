@@ -24,6 +24,7 @@
 #include "Buffer.h"
 #include "Settings.h"
 #include "GGEP.h"
+#include "Cobs.h"
 #include "G1Packet.h"
 #include "ZLibWarp.h"
 
@@ -446,63 +447,15 @@ BOOL CGGEPItem::Encode()
 		// No need
 		return FALSE;
 
-	auto_array< BYTE > pOutput( new BYTE[ m_nLength * 2 ] );
+	const std::vector< BYTE > oEncoded = Cobs::Encode( m_pBuffer, m_nLength );
+	auto_array< BYTE > pOutput( new BYTE[ oEncoded.size() ] );
 	if ( ! pOutput.get() )
 		// Out of memory
 		return FALSE;
-
-	BYTE* pOut = pOutput.get();
-	BYTE* pRange = NULL;
-	DWORD nRange = 0;
-	nLength = m_nLength;
-	for ( BYTE* pIn = m_pBuffer ; nLength > 0 ; nLength--, pIn++ )
-	{
-		if ( *pIn == 0 )
-		{
-			if ( pRange )
-			{
-				ASSERT( nRange > 0 && nRange < 254 );
-				*pOut++ = (BYTE)( nRange + 1 );
-				CopyMemory( pOut, pRange, nRange );
-				pOut += nRange;
-				pRange = NULL;
-				nRange = 0;
-			}
-			else
-			{
-				*pOut++ = 1;
-			}
-		}
-		else if ( pRange )
-		{
-			if ( ++nRange == 254 )
-			{
-				*pOut++ = 255;
-				CopyMemory( pOut, pRange, 254 );
-				pOut += 254;
-				pRange = NULL;
-				nRange = 0;
-			}
-		}
-		else
-		{
-			pRange = pIn;
-			nRange = 1;
-		}
-	}
-
-	if ( pRange )
-	{
-		ASSERT( nRange > 0 && nRange < 254 );
-		*pOut++ = (BYTE)( nRange + 1 );
-		CopyMemory( pOut, pRange, nRange );
-		pOut += nRange;
-		pRange = NULL;
-		nRange = 0;
-	}
+	std::copy( oEncoded.begin(), oEncoded.end(), pOutput.get() );
 
 	delete [] m_pBuffer;
-	m_nLength = static_cast< DWORD >( pOut - pOutput.get() );
+	m_nLength = static_cast< DWORD >( oEncoded.size() );
 	m_pBuffer = pOutput.release();
 
 	return TRUE;
@@ -512,56 +465,21 @@ BOOL CGGEPItem::Decode()
 {
 	ASSERT( m_nLength );
 
-	// Calculate decoded data size
-	const BYTE* pIn = m_pBuffer;
-	DWORD nDecodedLength = 0;
-	for ( DWORD nLength = m_nLength ; nLength ; )
-	{
-		BYTE nCode = *pIn++;
-		if ( nCode == 0 )
-			// Invalid code
-			return FALSE;
-		nLength--;
+	std::vector< BYTE > oDecoded;
+	if ( ! Cobs::Decode( m_pBuffer, m_nLength, oDecoded ) )
+		return FALSE;
 
-		BYTE nLen = nCode - 1;
-		if ( nLength < nLen )
-			// Too short packet
-			return FALSE;
-
-		pIn += nLen;
-		nDecodedLength += nLen;
-		nLength -= nLen;
-
-		if ( nCode != 0xff )
-			nDecodedLength++; // + zero byte
-	}
-
-	auto_array< BYTE > pOutput( new BYTE[ nDecodedLength ] );
+	// One zero byte follows the data, as ReadItem leaves it
+	auto_array< BYTE > pOutput( new BYTE[ oDecoded.size() + 1 ] );
 	if ( ! pOutput.get() )
 		// Out of memory
 		return FALSE;
-
-	// Decode
-	pIn = m_pBuffer;
-	BYTE* pOut = pOutput.get();
-	for ( DWORD nLength = m_nLength ; nLength ; )
-	{
-		BYTE nCode = *pIn++;
-		nLength--;
-
-		BYTE nLen = nCode - 1;
-
-		nLength -= nLen;
-		while ( nLen-- )
-			*pOut++ = *pIn++;
-
-		if ( nCode != 0xff )
-			*pOut++ = 0;
-	}
+	std::copy( oDecoded.begin(), oDecoded.end(), pOutput.get() );
+	pOutput.get()[ oDecoded.size() ] = 0;
 
 	delete [] m_pBuffer;
 	m_pBuffer = pOutput.release();
-	m_nLength = nDecodedLength;
+	m_nLength = static_cast< DWORD >( oDecoded.size() );
 
 	return TRUE;
 }

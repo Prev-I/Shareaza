@@ -772,6 +772,7 @@
     <ClInclude Include="ChatCore.h" />
     <ClInclude Include="ChatSession.h" />
     <ClInclude Include="ChatWindows.h" />
+    <ClInclude Include="Cobs.h" />
     <ClInclude Include="CollectionFile.h" />
     <ClInclude Include="ComboListCtrl.h" />
     <ClInclude Include="ComMenu.h" />
