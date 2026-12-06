@@ -459,6 +459,8 @@ CEDPacket* CEDPacket::ReadBuffer(CBuffer* pBuffer)
 	if ( pBuffer->m_nLength - sizeof(*pHeader) + 1 < pHeader->nLength ) return NULL;
 	CEDPacket* pPacket = CEDPacket::New( pHeader );
 	pBuffer->Remove( sizeof(*pHeader) + pHeader->nLength - 1 );
+	if ( ! pPacket )
+		return NULL;
 	if ( pPacket->Inflate() )
 		return pPacket;
 	pPacket->Release();
@@ -495,9 +497,7 @@ BOOL CEDPacket::Deflate()
 
 BOOL CEDPacket::Inflate()
 {
-	if ( m_nEdProtocol != ED2K_PROTOCOL_EMULE_PACKED &&
-		 m_nEdProtocol != ED2K_PROTOCOL_KAD_PACKED &&
-		 m_nEdProtocol != ED2K_PROTOCOL_REVCONNECT_PACKED )
+	if ( ! IsPacked( m_nEdProtocol ) )
 		return TRUE;
 
 	DWORD nOutput = 0;

@@ -150,6 +150,10 @@ public:
 	
 	static CEDPacket* New(const ED2K_TCP_HEADER* pHeader)
 	{
+		// Smallest length New can copy
+		if ( pHeader->nLength < ( IsPacked( pHeader->nProtocol ) ? 2u : 1u ) )
+			return NULL;
+
 		if ( CEDPacket* pPacket = (CEDPacket*)POOL.New() )
 		{
 			pPacket->m_nEdProtocol	= pHeader->nProtocol;
@@ -180,6 +184,13 @@ public:
 	inline virtual void Delete()
 	{
 		POOL.Delete( this );
+	}
+
+	static bool IsPacked(BYTE nProtocol)
+	{
+		return nProtocol == ED2K_PROTOCOL_EMULE_PACKED ||
+			nProtocol == ED2K_PROTOCOL_KAD_PACKED ||
+			nProtocol == ED2K_PROTOCOL_REVCONNECT_PACKED;
 	}
 
 	// Packet handler
