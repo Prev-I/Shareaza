@@ -958,6 +958,10 @@ CXMLElement* CQueryHit::ReadXML(CG1Packet* pPacket, int nSize)
 	LPBYTE pszXML = NULL;
 	if ( nSize >= 9 && strncmp( (LPCSTR)pRaw.get(), "{deflate}", 9 ) == 0 )
 	{
+		if ( nSize < 11 )
+			// Too short
+			return NULL;
+
 		// Deflate data
 		DWORD nRealSize = 0;
 		auto_array< BYTE > pText(
