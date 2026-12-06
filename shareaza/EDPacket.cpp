@@ -34,6 +34,7 @@
 #include "Statistics.h"
 #include "XML.h"
 #include "ZLibWarp.h"
+#include "InflateBound.h"
 
 #ifdef _DEBUG
 #undef THIS_FILE
@@ -500,7 +501,7 @@ BOOL CEDPacket::Inflate()
 		return TRUE;
 
 	DWORD nOutput = 0;
-	auto_array< BYTE > pOutput( CZLib::Decompress( m_pBuffer, m_nLength, &nOutput ) );
+	auto_array< BYTE > pOutput( CZLib::Decompress( m_pBuffer, m_nLength, &nOutput, InflateBound::kED2KPacket ) );
 	if ( ! pOutput.get() )
 		return FALSE;
 

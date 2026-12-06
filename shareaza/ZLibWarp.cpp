@@ -26,6 +26,7 @@
 #include "Shareaza.h"
 #include "Settings.h"
 #include "ZLibWarp.h"
+#include "InflateBound.h"
 
 #ifdef _DEBUG
 #undef THIS_FILE
@@ -96,65 +97,54 @@ BYTE* CZLib::Compress2(LPCVOID pInput, DWORD nInput, DWORD* pnOutput, DWORD nSug
 	return pBuffer;
 }
 
-auto_array< BYTE > CZLib::Decompress(LPCVOID pInput, DWORD nInput, DWORD* pnOutput)
+auto_array< BYTE > CZLib::Decompress(LPCVOID pInput, DWORD nInput, DWORD* pnOutput, DWORD nMaxOutput)
 {
-	// Guess how big the data will be decompressed, use nSuggest, or just guess it will be 3 times as big
-	for ( DWORD nSuggest = nInput * 3; ; nSuggest *= 2 )
+	auto_array< BYTE > pBuffer;
+	const auto fnAllocate = [&pBuffer]( uint32_t nSize ) -> BYTE*
 	{
-		*pnOutput = nSuggest;
+		pBuffer.reset();
+		pBuffer.reset( new BYTE[ nSize ] );
+		return pBuffer.get();
+	};
+	const auto fnStep = [=]( BYTE* pOutput, uLongf* pnWritten )
+	{
+		return uncompress( pOutput, pnWritten, (const BYTE *)pInput, nInput );
+	};
 
-		auto_array< BYTE > pBuffer( new BYTE[ *pnOutput ] );
-		if ( ! pBuffer.get() )
-		{
-			// Out of memory
-			*pnOutput = 0;
-			return auto_array< BYTE >();
-		}
-
-		// Uncompress the data from pInput into pBuffer, writing how big it is now in pnOutput
-		int nRes = uncompress( pBuffer.get(), pnOutput, (const BYTE *)pInput, nInput );
-		if ( Z_OK == nRes )
-			return pBuffer;
-
-		if ( Z_BUF_ERROR != nRes )
-		{
-			// Decompression error
-			*pnOutput = 0;
-			return auto_array< BYTE >();
-		}
+	uint32_t nOutput = 0;
+	if ( ! InflateBound::Inflate( fnAllocate, fnStep, nInput, nMaxOutput, nOutput ) )
+	{
+		*pnOutput = 0;
+		return auto_array< BYTE >();
 	}
+
+	*pnOutput = nOutput;
+	return pBuffer;
 }
 
-BYTE* CZLib::Decompress2(LPCVOID pInput, DWORD nInput, DWORD* pnOutput)
+BYTE* CZLib::Decompress2(LPCVOID pInput, DWORD nInput, DWORD* pnOutput, DWORD nMaxOutput)
 {
 	BYTE* pBuffer = NULL;
-
-	// Guess how big the data will be decompressed, use nSuggest, or just guess it will be 3 times as big
-	for ( DWORD nSuggest = nInput * 3; ; nSuggest *= 2 )
+	const auto fnAllocate = [&pBuffer]( uint32_t nSize ) -> BYTE*
 	{
-		*pnOutput = nSuggest;
+		BYTE* pNewBuffer = (BYTE*)realloc( pBuffer, nSize );
+		if ( pNewBuffer )
+			pBuffer = pNewBuffer;
+		return pNewBuffer;
+	};
+	const auto fnStep = [=]( BYTE* pOutput, uLongf* pnWritten )
+	{
+		return uncompress( pOutput, pnWritten, (const BYTE *)pInput, nInput );
+	};
 
-		BYTE* pNewBuffer = (BYTE*)realloc( pBuffer, *pnOutput );
-		if ( ! pNewBuffer )
-		{
-			// Out of memory
-			free( pBuffer );
-			*pnOutput = 0;
-			return NULL;
-		}
-		pBuffer = pNewBuffer;
-
-		// Uncompress the data from pInput into pBuffer, writing how big it is now in pnOutput
-		int nRes = uncompress( pBuffer, pnOutput, (const BYTE *)pInput, nInput );
-		if ( Z_OK == nRes )
-			return pBuffer;
-
-		if ( Z_BUF_ERROR != nRes )
-		{
-			// Decompression error
-			free( pBuffer );
-			*pnOutput = 0;
-			return NULL;
-		}
+	uint32_t nOutput = 0;
+	if ( ! InflateBound::Inflate( fnAllocate, fnStep, nInput, nMaxOutput, nOutput ) )
+	{
+		free( pBuffer );
+		*pnOutput = 0;
+		return NULL;
 	}
+
+	*pnOutput = nOutput;
+	return pBuffer;
 }

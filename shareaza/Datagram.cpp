@@ -25,6 +25,8 @@
 #include "Datagrams.h"
 #include "Buffer.h"
 #include "G2Packet.h"
+#include "InflateBound.h"
+#include "Settings.h"
 
 #ifdef _DEBUG
 #undef THIS_FILE
@@ -134,7 +136,12 @@ CG2Packet* CDatagramIn::ToG2Packet()
 		}
 	}
 
-	if ( m_bCompressed && ! m_pBuffer[0]->Inflate() ) return NULL;
+	if ( m_bCompressed )
+	{
+		const DWORD nLimit = Settings.Gnutella.MaximumPacket;
+		const DWORD nMaxOutput = nLimit < 0xFFFFFFFFu - InflateBound::kG2Header ? nLimit + InflateBound::kG2Header : 0xFFFFFFFFu;
+		if ( ! m_pBuffer[0]->Inflate( nMaxOutput ) ) return NULL;
+	}
 
 	return CG2Packet::ReadBuffer( m_pBuffer[0] );
 }

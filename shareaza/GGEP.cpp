@@ -28,6 +28,7 @@
 #include "GGEPRead.h"
 #include "G1Packet.h"
 #include "ZLibWarp.h"
+#include "InflateBound.h"
 
 #ifdef _DEBUG
 #undef THIS_FILE
@@ -130,6 +131,7 @@ BOOL CGGEPBlock::ReadInternal()
 		// Error: GGEP Magic byte was not found
 		return FALSE;
 
+	DWORD nInflateBudget = InflateBound::kGGEPBlock;
 	while ( m_nInput >= 3 )
 	{
 		BYTE nFlags = ReadByte();
@@ -137,7 +139,7 @@ BOOL CGGEPBlock::ReadInternal()
 			// Error: Invalid format of GGEP header
 			return FALSE;
 
-		CGGEPItem* pItem = ReadItem( nFlags );
+		CGGEPItem* pItem = ReadItem( nFlags, nInflateBudget );
 		if ( ! pItem )
 			return FALSE;
 
@@ -162,7 +164,7 @@ BYTE CGGEPBlock::ReadByte()
 	return *m_pInput ++;
 }
 
-CGGEPItem* CGGEPBlock::ReadItem(BYTE nFlags)
+CGGEPItem* CGGEPBlock::ReadItem(BYTE nFlags, DWORD& nInflateBudget)
 {
 	BYTE nIDLen = ( nFlags & GGEP_HDR_IDLEN );
 	if ( m_nInput < nIDLen )
@@ -241,12 +243,16 @@ CGGEPItem* CGGEPBlock::ReadItem(BYTE nFlags)
 		return NULL;
 	}
 
-	if ( ( nFlags & GGEP_HDR_DEFLATE ) && ! pItem->Inflate() )
+	if ( nFlags & GGEP_HDR_DEFLATE )
 	{
-		delete [] pItem->m_pBuffer;
-		pItem->m_pBuffer = NULL;
-		// Error: Decompress error
-		return NULL;
+		if ( ! pItem->Inflate( nInflateBudget ) )
+		{
+			delete [] pItem->m_pBuffer;
+			pItem->m_pBuffer = NULL;
+			// Error: Decompress error
+			return NULL;
+		}
+		nInflateBudget -= pItem->m_nLength;
 	}
 
 	return pItem.release();
@@ -506,14 +512,14 @@ BOOL CGGEPItem::Deflate()
 	return TRUE;
 }
 
-BOOL CGGEPItem::Inflate()
+BOOL CGGEPItem::Inflate(DWORD nMaxOutput)
 {
 	ASSERT( m_pBuffer );
 	if ( ! m_nLength )
 		return FALSE;
 
 	DWORD nInflated = 0;
-	auto_array< BYTE > pInflated( CZLib::Decompress( m_pBuffer, m_nLength, &nInflated ) );
+	auto_array< BYTE > pInflated( CZLib::Decompress( m_pBuffer, m_nLength, &nInflated, nMaxOutput ) );
 
 	if ( ! pInflated.get() )
 		return FALSE;

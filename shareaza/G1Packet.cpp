@@ -45,6 +45,7 @@
 #include "Statistics.h"
 #include "VendorCache.h"
 #include "XML.h"
+#include "InflateBound.h"
 #ifdef SHAREAZA_G1_TRACE
 #include "G1Trace.h"
 #endif
@@ -441,7 +442,7 @@ bool CG1Packet::ReadXML(CSchemaPtr& pSchema, CXMLElement*& pXML)
 
 		// Deflate data
 		DWORD nRealSize;
-		pTmp = CZLib::Decompress( p, len, &nRealSize );
+		pTmp = CZLib::Decompress( p, len, &nRealSize, InflateBound::kG1XML );
 		if ( ! pTmp.get() )
 			// Invalid data
 			return NULL;
