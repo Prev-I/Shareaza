@@ -148,6 +148,7 @@ protected:
 	BOOL	ExecuteG1Mesh(const DWORD tTicks, const DWORD tSecs);
 	BOOL	ExecuteG2Mesh(const DWORD tTicks, const DWORD tSecs);
 	BOOL	ExecuteDonkeyMesh(const DWORD tTicks, const DWORD tSecs);
+	void	ExecuteG1Guess();
 
 	friend class CSearchManager;				// m_oGuess, m_oGuessGUID
 

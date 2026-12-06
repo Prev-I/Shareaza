@@ -61,12 +61,13 @@ protected:
 	size_t			m_nGuessLoggedHints;
 
 	void			LogGuessHosts();
+	void			OnGuessQuerySent(const G1Guess::Correlator& oGuessGuid, uint32_t nIP, ULONGLONG tNow);
 
 	bool			Add(CManagedSearch* pSearch);
 	bool			Remove(CManagedSearch* pSearch);
 	CSearchPtr		Find(const Hashes::Guid& oGUID) const;
 
-	friend class CManagedSearch;	// m_pSection, m_oLastSearch, m_oGuessHosts, Add(), Remove()
+	friend class CManagedSearch;	// m_pSection, m_oLastSearch, m_oGuessHosts, Add(), Remove(), OnGuessQuerySent()
 };
 
 extern CSearchManager SearchManager;

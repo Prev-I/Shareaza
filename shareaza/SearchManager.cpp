@@ -499,6 +499,15 @@ G1Guess::HitVerdict CSearchManager::CheckGuessHit(const Hashes::Guid& oGUID, con
 	return m_oGuessHits.OnHit( oGuid, oFrom.S_un.S_addr, GetTickCount64() );
 }
 
+// The phase queried nIP: one HitBinding call under the leaf lock, and nothing else.
+void CSearchManager::OnGuessQuerySent(const G1Guess::Correlator& oGuessGuid, uint32_t nIP, ULONGLONG tNow)
+{
+	ASSUME_LOCK( m_pSection );
+
+	CSingleLock oLock( &m_pGuessHitSection, TRUE );
+	m_oGuessHits.OnQuery( oGuessGuid, nIP, tNow );
+}
+
 // Logs the host counts when they changed, at most once a minute.
 void CSearchManager::LogGuessHosts()
 {
