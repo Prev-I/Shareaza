@@ -436,6 +436,10 @@ bool CG1Packet::ReadXML(CSchemaPtr& pSchema, CXMLElement*& pXML)
 	auto_array< BYTE > pTmp;
 	if ( len >= 9 && memcmp( p, "{deflate}", 9 ) == 0 )
 	{
+		if ( len < 10 )
+			// Too short
+			return false;
+
 		// Compressed text
 		p += 9;
 		len -= 9;
