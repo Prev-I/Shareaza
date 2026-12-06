@@ -1,0 +1,34 @@
+name: G1 GUESS test
+
+on:
+    pull_request:
+      paths:
+        - shareaza/G1Guess.h
+        - shareaza/ReservedAddresses.h
+        - tests/g1-guess/**
+        - tests/ip-lists/minmax_trap.h
+        - .github/workflows/g1-guess-test.yml
+    push:
+      branches:
+        - main
+      paths:
+        - shareaza/G1Guess.h
+        - shareaza/ReservedAddresses.h
+        - tests/g1-guess/**
+        - tests/ip-lists/minmax_trap.h
+        - .github/workflows/g1-guess-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    g1_guess:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Build and run the g1-guess test
+            run: g++ -std=c++14 -Wall -Wextra -Werror -include tests/ip-lists/minmax_trap.h -I shareaza -o /tmp/g1-guess tests/g1-guess/test_g1_guess.cpp && /tmp/g1-guess
