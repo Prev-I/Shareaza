@@ -25,6 +25,7 @@
 #include "Settings.h"
 #include "GGEP.h"
 #include "Cobs.h"
+#include "GGEPRead.h"
 #include "G1Packet.h"
 #include "ZLibWarp.h"
 
@@ -290,15 +291,12 @@ CGGEPItem::~CGGEPItem()
 
 void CGGEPItem::Read(LPVOID pData, int nLength)
 {
-	if ( m_nPosition + (DWORD)nLength > m_nLength )
-		nLength = m_nLength;
-	CopyMemory( pData, m_pBuffer + m_nPosition, nLength );
-	m_nPosition += nLength;
+	m_nPosition += GGEPRead::Read( m_pBuffer, m_nLength, m_nPosition, pData, nLength );
 }
 
 BYTE CGGEPItem::ReadByte()
 {
-	BYTE nByte;
+	BYTE nByte = 0;
 	Read( &nByte, 1 );
 	return nByte;
 }
