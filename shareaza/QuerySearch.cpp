@@ -873,7 +873,7 @@ void CQuerySearch::ReadGGEP(CG1Packet* pPacket)
 		for ( BYTE nItemCount = 0; pItemPos && nItemCount < pGGEP.GetCount();
 			nItemCount++, pItemPos = pItemPos->m_pNext )
 		{
-			if ( pItemPos->IsNamed( GGEP_HEADER_HASH ) )
+			if ( pItemPos->IsNamed( GGEP_HEADER_HASH ) && pItemPos->m_nLength )
 			{
 				switch ( pItemPos->m_pBuffer[0] )
 				{
@@ -944,7 +944,7 @@ void CQuerySearch::ReadGGEP(CG1Packet* pPacket)
 			{
 				m_bOOBv3 = true;
 			}
-			else if ( pItemPos->IsNamed( GGEP_HEADER_META ) )
+			else if ( pItemPos->IsNamed( GGEP_HEADER_META ) && pItemPos->m_nLength )
 			{
 				switch ( pItemPos->m_pBuffer[0] & 0xfc )
 				{
