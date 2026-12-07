@@ -1171,7 +1171,7 @@ void CQueryHit::ReadGGEP(CG1Packet* pPacket)
 		for ( BYTE nItemCount = 0; pItemPos && nItemCount < pGGEP.GetCount();
 			nItemCount++, pItemPos = pItemPos->m_pNext )
 		{
-			if ( pItemPos->IsNamed( GGEP_HEADER_HASH ) )
+			if ( pItemPos->IsNamed( GGEP_HEADER_HASH ) && pItemPos->m_nLength )
 			{
 				switch ( pItemPos->m_pBuffer[0] )
 				{

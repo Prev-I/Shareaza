@@ -25,6 +25,7 @@
 #include "Settings.h"
 #include "GGEP.h"
 #include "Cobs.h"
+#include "GGEPRead.h"
 #include "G1Packet.h"
 #include "ZLibWarp.h"
 
@@ -214,10 +215,6 @@ CGGEPItem* CGGEPBlock::ReadItem(BYTE nFlags)
 			return NULL;
 	}
 
-	if ( pItem->m_nLength == 0 )
-		// OK. Its zero length item
-		return pItem.release();
-
 	if ( m_nInput < pItem->m_nLength )
 		// Error: Too short packet
 		return NULL;
@@ -231,6 +228,10 @@ CGGEPItem* CGGEPBlock::ReadItem(BYTE nFlags)
 	pItem->m_pBuffer[ pItem->m_nLength ] = 0;
 	m_pInput += pItem->m_nLength;
 	m_nInput -= pItem->m_nLength;
+
+	if ( pItem->m_nLength == 0 )
+		// OK. Its zero length item
+		return pItem.release();
 
 	if ( ( nFlags & GGEP_HDR_COBS ) && ! pItem->Decode() )
 	{
@@ -290,15 +291,12 @@ CGGEPItem::~CGGEPItem()
 
 void CGGEPItem::Read(LPVOID pData, int nLength)
 {
-	if ( m_nPosition + (DWORD)nLength > m_nLength )
-		nLength = m_nLength;
-	CopyMemory( pData, m_pBuffer + m_nPosition, nLength );
-	m_nPosition += nLength;
+	m_nPosition += GGEPRead::Read( m_pBuffer, m_nLength, m_nPosition, pData, nLength );
 }
 
 BYTE CGGEPItem::ReadByte()
 {
-	BYTE nByte;
+	BYTE nByte = 0;
 	Read( &nByte, 1 );
 	return nByte;
 }
@@ -511,17 +509,23 @@ BOOL CGGEPItem::Deflate()
 BOOL CGGEPItem::Inflate()
 {
 	ASSERT( m_pBuffer );
-	ASSERT( m_nLength );
-
-	DWORD nCompressed = 0;
-	auto_array< BYTE > pCompressed( CZLib::Decompress( m_pBuffer, m_nLength, &nCompressed ) );
-
-	if ( ! pCompressed.get() )
+	if ( ! m_nLength )
 		return FALSE;
 
+	DWORD nInflated = 0;
+	auto_array< BYTE > pInflated( CZLib::Decompress( m_pBuffer, m_nLength, &nInflated ) );
+
+	if ( ! pInflated.get() )
+		return FALSE;
+
+	// One zero byte follows the data, as ReadItem leaves it
+	auto_array< BYTE > pOutput( new BYTE[ nInflated + 1 ] );
+	CopyMemory( pOutput.get(), pInflated.get(), nInflated );
+	pOutput.get()[ nInflated ] = 0;
+
 	delete [] m_pBuffer;
-	m_pBuffer = pCompressed.release();
-	m_nLength = nCompressed;
+	m_pBuffer = pOutput.release();
+	m_nLength = nInflated;
 
 	return TRUE;
 }

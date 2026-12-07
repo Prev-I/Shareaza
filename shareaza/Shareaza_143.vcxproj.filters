@@ -1386,6 +1386,9 @@
     <ClInclude Include="GGEP.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="GGEPRead.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="GProfile.h">
       <Filter>Header Files</Filter>
     </ClInclude>
