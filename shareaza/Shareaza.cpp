@@ -79,6 +79,7 @@
 #include "WndMedia.h"
 #include "WndPacket.h"
 #include "WndSystem.h"
+#include "InflateBound.h"
 #ifdef SHAREAZA_G1_TRACE
 #include "G1Trace.h"
 #endif
@@ -2842,7 +2843,7 @@ CString LoadHTML(HINSTANCE hInstance, UINT nResourceID)
 				{
 					CBuffer buf;
 					buf.Add( pszInput, nSize );
-					if ( buf.Ungzip() )
+					if ( buf.Ungzip( InflateBound::kResource ) )
 					{
 						int nWide = MultiByteToWideChar( 0, 0, (LPCSTR)buf.m_pBuffer, buf.m_nLength, NULL, 0 );
 						LPTSTR pszOutput = strBody.GetBuffer( nWide + 1 );

@@ -33,6 +33,7 @@
 #include "SchemaCache.h"
 #include "Schema.h"
 #include "ZLibWarp.h"
+#include "InflateBound.h"
 #include "XML.h"
 #include "GGEP.h"
 #include "VendorCache.h"
@@ -957,10 +958,14 @@ CXMLElement* CQueryHit::ReadXML(CG1Packet* pPacket, int nSize)
 	LPBYTE pszXML = NULL;
 	if ( nSize >= 9 && strncmp( (LPCSTR)pRaw.get(), "{deflate}", 9 ) == 0 )
 	{
+		if ( nSize < 11 )
+			// Too short
+			return NULL;
+
 		// Deflate data
 		DWORD nRealSize = 0;
 		auto_array< BYTE > pText(
-			CZLib::Decompress( pRaw.get() + 9, nSize - 10, &nRealSize ) );
+			CZLib::Decompress( pRaw.get() + 9, nSize - 10, &nRealSize, InflateBound::kQueryHitXML ) );
 		if ( ! pText.get() )
 			// Invalid data
 			return NULL;

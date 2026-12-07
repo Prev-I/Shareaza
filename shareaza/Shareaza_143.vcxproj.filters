@@ -2391,6 +2391,9 @@
     <ClInclude Include="ZLibWarp.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="InflateBound.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="XML.inl">

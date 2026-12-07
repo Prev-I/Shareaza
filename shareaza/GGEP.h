@@ -75,7 +75,7 @@ protected:
 	void		Clear();
 	BOOL		ReadInternal();
 	BYTE		ReadByte();
-	CGGEPItem*	ReadItem(BYTE nFlags);
+	CGGEPItem*	ReadItem(BYTE nFlags, DWORD& nInflateBudget);
 };
 
 
@@ -112,7 +112,7 @@ protected:
 	BOOL		Encode();
 	BOOL		Decode();
 	BOOL		Deflate();
-	BOOL		Inflate();
+	BOOL		Inflate(DWORD nMaxOutput);
 
 friend class CGGEPBlock;
 };

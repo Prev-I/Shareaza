@@ -25,6 +25,7 @@
 #include "HttpRequest.h"
 #include "Network.h"
 #include "Buffer.h"
+#include "InflateBound.h"
 
 #ifdef _DEBUG
 #undef THIS_FILE
@@ -185,14 +186,15 @@ BOOL CHttpRequest::InflateResponse()
 		return FALSE;
 
 	CString strEncoding( GetHeader( _T("Content-Encoding") ) );
+	const DWORD nMaxOutput = InflateBound::kHTTPBody;
 
 	if ( strEncoding.CompareNoCase( _T("deflate") ) == 0 )
 	{
-		return m_pResponse->Inflate();
+		return m_pResponse->Inflate( nMaxOutput );
 	}
 	else if ( strEncoding.CompareNoCase( _T("gzip") ) == 0 )
 	{
-		return m_pResponse->Ungzip();
+		return m_pResponse->Ungzip( nMaxOutput );
 	}
 
 	return TRUE;

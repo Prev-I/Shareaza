@@ -744,16 +744,18 @@ bool CQueryHashTable::OnPatch(CPacket* pPacket)
 	if ( nSequence < nMaximum )
 		return true;
 
+	const DWORD nExpected = m_nHash / ( 8 / nBits );
+
 	if ( nCompression == 1 )
 	{
-		if ( ! m_pBuffer->Inflate() )
+		if ( ! m_pBuffer->Inflate( nExpected ) )
 		{
 			m_pBuffer->Clear();
 			return false;
 		}
 	}
 
-	if ( m_pBuffer->m_nLength != m_nHash / ( 8 / nBits ) )
+	if ( m_pBuffer->m_nLength != nExpected )
 	{
 		m_pBuffer->Clear();
 		return false;

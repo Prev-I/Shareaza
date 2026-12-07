@@ -27,6 +27,7 @@
 
 #ifdef ZLIB_H
 	#include "ZLibWarp.h"
+	#include "InflateBound.h"
 #endif // ZLIB_H
 
 #ifdef _DEBUG
@@ -428,13 +429,14 @@ BOOL CBuffer::Deflate(BOOL bIfSmaller)
 
 // Decompress the data in this buffer in place
 // Returns true if the data is decompressed, false if there was an error
+// or the decompressed data would be larger than nMaxOutput bytes
 //
 // Side Effect: This function assumes that all of the data in the buffer needs
 // be decompressed, existing contents will be replaced by the decompression.
-BOOL CBuffer::Inflate()
+BOOL CBuffer::Inflate(DWORD nMaxOutput)
 {
 	DWORD nCompress = 0;
-	BYTE* pCompress = CZLib::Decompress2( m_pBuffer, m_nLength, &nCompress );
+	BYTE* pCompress = CZLib::Decompress2( m_pBuffer, m_nLength, &nCompress, nMaxOutput );
 	if ( ! pCompress )
 		return FALSE;
 
@@ -444,8 +446,8 @@ BOOL CBuffer::Inflate()
 }
 
 // If the contents of this buffer are between headers and compressed with gzip, this method can remove all that
-// Returns false on error
-BOOL CBuffer::Ungzip()
+// Returns false on error, or if the decompressed data would be larger than nMaxOutput bytes
+BOOL CBuffer::Ungzip(DWORD nMaxOutput)
 {
 	// Make sure there are at least 10 bytes in this buffer
 	if ( m_nLength < 10 ) return FALSE;
@@ -479,7 +481,7 @@ BOOL CBuffer::Ungzip()
 	if ( nFlags & 0x08 )
 	{
 		DWORD i = 0;
-		for( ; m_pBuffer[i] && i < m_nLength; ++i );
+		for ( ; i < m_nLength && m_pBuffer[i] ; ++i );
 		if ( i == m_nLength ) return FALSE;
 		Remove( i + 1 );
 	}
@@ -488,7 +490,7 @@ BOOL CBuffer::Ungzip()
 	if ( nFlags & 0x10 )
 	{
 		DWORD i = 0;
-		for( ; m_pBuffer[i] && i < m_nLength; ++i );
+		for ( ; i < m_nLength && m_pBuffer[i] ; ++i );
 		if ( i == m_nLength ) return FALSE;
 		Remove( i + 1 );
 	}
@@ -505,65 +507,25 @@ BOOL CBuffer::Ungzip()
 	if ( m_nLength <= 8 ) return FALSE; // Make sure the buffer has more than 8 bytes
 	m_nLength -= 8;                     // Remove the last 8 bytes in the buffer
 
-	// Make a new buffer for the output.
-	// Guess that inflating the data won't make it more than 6 times as big
 	CBuffer pOutput;
-	DWORD nLength = m_nLength * 6;
-	for (;;)
+	const auto fnAllocate = [&pOutput]( uint32_t nSize ) -> BYTE*
 	{
-		if ( ! pOutput.EnsureBuffer( nLength ) )
-		{
-			// Out of memory
-			return FALSE;
-		}
+		return pOutput.EnsureBuffer( nSize ) ? pOutput.m_pBuffer : NULL;
+	};
+	int (*const pfnInflate)(z_streamp, int) = &CBuffer::Inflate;
+	const auto fnStep = [&]( BYTE* pDest, uLongf* pnWritten )
+	{
+		return InflateBound::RawInflate( pDest, pnWritten, m_pBuffer, m_nLength, pfnInflate );
+	};
 
-		// Setup a z_stream structure to perform a raw inflate
-		CAutoPtr< z_stream > pStream ( new z_stream );
-		ZeroMemory( pStream, sizeof( z_stream ) );
-		if ( Z_OK != inflateInit2(	// Initialize a stream inflation with more options than just inflateInit
-			pStream,				// Stream structure to initialize
-			-MAX_WBITS ) )			// Window bits value of -15 to perform a raw inflate
-		{
-			// The Zlib function inflateInit2 returned something other than Z_OK, report error
-			return FALSE;
-		}
+	uint32_t nOutput = 0;
+	if ( ! InflateBound::Inflate( fnAllocate, fnStep, m_nLength, nMaxOutput, nOutput ) )
+		return FALSE;
 
-		// Tell the z_stream structure where to work
-		pStream->next_in   = m_pBuffer;									// Decompress the memory here
-		pStream->avail_in  = static_cast< uInt >( m_nLength );			// There is this much of it
-		pStream->next_out  = pOutput.m_pBuffer;							// Write decompressed data here
-		pStream->avail_out = static_cast< uInt >( pOutput.GetBufferSize() );	// Tell ZLib it has this much space, it makes this smaller to show how much space is left
-
-		// Call ZLib inflate to decompress all the data, and see if it returns Z_STREAM_END
-		int nRes = Inflate( pStream, Z_FINISH );
-
-		// The inflate call returned Z_STREAM_END
-		if ( Z_STREAM_END == nRes )
-		{
-			// Move the decompressed data from the output buffer into this one
-			Clear();                   // Record there are no bytes stored here, doesn't change the allocated block size
-			Add(pOutput.m_pBuffer,     // Add the memory at the start of the output buffer
-				pOutput.GetBufferSize()      // The amount of space the buffer had when we gave it to Zlib
-				- pStream->avail_out ); // Minus the amount it said it left, this is the number of bytes it wrote
-
-			// Close ZLib and report success
-			inflateEnd( pStream );
-			return TRUE;
-		}
-		// Buffer too small
-		else if ( Z_BUF_ERROR == nRes )
-		{
-			nLength *= 2;
-			inflateEnd( pStream );
-		}
-		// The inflate call returned something else
-		else
-		{
-			// Close ZLib and report error
-			inflateEnd( pStream );
-			return FALSE;
-		}
-	}
+	// Move the decompressed data from the output buffer into this one
+	Clear();
+	Add( pOutput.m_pBuffer, nOutput );
+	return TRUE;
 }
 
 int CBuffer::Inflate(z_streamp pStream, int nFlush)
