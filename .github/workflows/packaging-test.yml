@@ -196,11 +196,13 @@ jobs:
           # A hung installer must not hold the job for 30 minutes without a trace.
           $log = Join-Path $env:RUNNER_TEMP 'winget-install.log'
           $install = Start-Process -FilePath winget -PassThru -NoNewWindow -ArgumentList 'install', '--manifest', "`"$manifest`"", '--silent', '--accept-package-agreements', '--disable-interactivity', '--verbose-logs', '--log', "`"$log`""
-          if (-not $install.WaitForExit(600000)) {
-              Write-Output '::error::winget install did not finish in 10 minutes'
-              Get-Process | Where-Object { $_.Name -match 'winget|setup|unins|iShareaza|vc_redist|VC_redist' } | Format-Table Id, Name, StartTime | Out-String | Write-Output
-              if (Test-Path $log) { Get-Content $log -Tail 80 }
-              Get-ChildItem "$env:LOCALAPPDATA\Temp" -Filter 'Setup Log*' -ErrorAction SilentlyContinue | ForEach-Object { Get-Content $_.FullName -Tail 60 }
+          if (-not $install.WaitForExit(240000)) {
+              Write-Output '::error::winget install did not finish in 4 minutes'
+              $since = (Get-Date).AddMinutes(-12)
+              Get-Process | Where-Object { $_.StartTime -gt $since } | Sort-Object StartTime | Format-Table Id, Name, StartTime, Responding | Out-String | Write-Output
+              Get-ChildItem "$env:TEMP\WinGet" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 30 FullName, Length | Out-String | Write-Output
+              Get-ChildItem "$env:LOCALAPPDATA\Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\LocalState\DiagOutputDir" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | Select-Object -Last 3 | ForEach-Object { Write-Output $_.FullName; Get-Content $_.FullName -Tail 60 }
+              if (Test-Path $log) { Get-Content $log -Tail 80 } else { Write-Output "no $log" }
               Get-Process | Where-Object { $_.Name -match 'winget|iShareaza' } | Stop-Process -Force
               throw 'winget install hung'
           }
