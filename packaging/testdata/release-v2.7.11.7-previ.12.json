@@ -1,0 +1,33 @@
+{
+  "tag_name": "v2.7.11.7-previ.12",
+  "draft": false,
+  "prerelease": false,
+  "html_url": "https://github.com/Prev-I/Shareaza/releases/tag/v2.7.11.7-previ.12",
+  "assets": [
+    {
+      "name": "iShareaza_2.7.11.7_Win32_Release_2026-12-07.exe",
+      "digest": "sha256:b2ce8b1960cdb03a4b2a50ee1871fe5df17302f7d40a6beac0ae2327bba9a05f",
+      "browser_download_url": "https://github.com/Prev-I/Shareaza/releases/download/v2.7.11.7-previ.12/iShareaza_2.7.11.7_Win32_Release_2026-12-07.exe"
+    },
+    {
+      "name": "iShareaza_2.7.11.7_Win32_symbols_2026-12-07.zip",
+      "digest": "sha256:51ac63037538f275e01c791ab0e143af5fcd272e6c65e8e0b25e7ff457899c56",
+      "browser_download_url": "https://github.com/Prev-I/Shareaza/releases/download/v2.7.11.7-previ.12/iShareaza_2.7.11.7_Win32_symbols_2026-12-07.zip"
+    },
+    {
+      "name": "iShareaza_2.7.11.7_x64_Release_2026-12-07.exe",
+      "digest": "sha256:bece73c0f6f28c4a9980a08b56d66e9cab47eb27ec7f122af1a7ee87b8b01c79",
+      "browser_download_url": "https://github.com/Prev-I/Shareaza/releases/download/v2.7.11.7-previ.12/iShareaza_2.7.11.7_x64_Release_2026-12-07.exe"
+    },
+    {
+      "name": "iShareaza_2.7.11.7_x64_symbols_2026-12-07.zip",
+      "digest": "sha256:f39916852a7023f6103dbc8aea4fad62e7d7edb6de5f435138ab9797d91b4d4c",
+      "browser_download_url": "https://github.com/Prev-I/Shareaza/releases/download/v2.7.11.7-previ.12/iShareaza_2.7.11.7_x64_symbols_2026-12-07.zip"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "digest": "sha256:588e9c9d499a5d2777da31c346f878a5b29c9fdaa6614c112a01e156091b5d00",
+      "browser_download_url": "https://github.com/Prev-I/Shareaza/releases/download/v2.7.11.7-previ.12/SHA256SUMS.txt"
+    }
+  ]
+}

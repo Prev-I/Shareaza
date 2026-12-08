@@ -1,0 +1,298 @@
+name: Packaging tests
+
+# Tests the winget, Chocolatey and Scoop files that packaging/render.py makes
+# from a published release: the unit tests, then a real install and uninstall
+# with each package manager on a Windows runner. Nothing here submits anything
+# to winget-pkgs, Chocolatey or Scoop.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to render and install
+        default: v2.7.11.7-previ.12
+  pull_request:
+    paths:
+      - 'packaging/**'
+      - '.github/workflows/packaging-test.yml'
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ inputs.tag || 'v2.7.11.7-previ.12' }}
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout GIT sources
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Unit tests
+      run: python3 -I -m unittest discover -v -s packaging
+
+    - name: Render the release
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: python3 -I packaging/render.py "$TAG" "$RUNNER_TEMP/out"
+
+    - name: Upload the rendered files
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: rendered-${{ env.TAG }}
+        path: ${{ runner.temp }}/out
+
+  chocolatey:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+    - name: Checkout GIT sources
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Render the release
+      shell: pwsh
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: python -I packaging/render.py $env:TAG "$env:RUNNER_TEMP\out"
+
+    - name: Pack, install, check, uninstall
+      shell: pwsh
+      run: |
+          . packaging/ci-checks.ps1
+          $out = Join-Path $env:RUNNER_TEMP 'out'
+          $version = ($env:TAG -replace '^v(\d+(\.\d+){3})-previ\.\d+$', '$1')
+          $publisher = (Select-String -Path (Get-ChildItem "$out\winget" -Recurse -Filter *.installer.yaml).FullName -Pattern 'Publisher: "(.+)"').Matches[0].Groups[1].Value
+          $nupkgs = Join-Path $env:RUNNER_TEMP 'nupkg'
+          choco pack "$out\chocolatey\shareaza-previ\shareaza-previ.nuspec" --outputdirectory $nupkgs
+          if ($LASTEXITCODE -ne 0) { throw "choco pack exited with $LASTEXITCODE" }
+          choco install shareaza-previ --source $nupkgs --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw "choco install exited with $LASTEXITCODE" }
+          Assert-ShareazaInstalled $version $publisher
+          choco uninstall shareaza-previ --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw "choco uninstall exited with $LASTEXITCODE" }
+          Assert-ShareazaRemoved
+
+  scoop:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+    - name: Checkout GIT sources
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Render the release
+      shell: pwsh
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: python -I packaging/render.py $env:TAG "$env:RUNNER_TEMP\out"
+
+    - name: Install Scoop
+      shell: pwsh
+      run: |
+          # The installer script is pinned to a commit of ScoopInstaller/Install and
+          # checked against its hash. It still downloads Scoop itself from that
+          # project's current master.
+          $script = "$env:RUNNER_TEMP\install-scoop.ps1"
+          Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/ScoopInstaller/Install/e983215f03f87e63e341337fe106fb5fc9c35bd1/install.ps1' -OutFile $script
+          $want = '4d2e09ddc6deba5268dc8125f5234c16327cc3f39b104172e91fe3838ac9c639'
+          $got = (Get-FileHash $script -Algorithm SHA256).Hash
+          if ($got -ne $want) { throw "install.ps1 hash is $got, expected $want" }
+          & $script -RunAsAdmin
+          Add-Content -Path $env:GITHUB_PATH -Value "$env:USERPROFILE\scoop\shims"
+
+    - name: Install from the manifest
+      shell: pwsh
+      run: |
+          scoop install "$env:RUNNER_TEMP\out\scoop\shareaza-previ.json"
+          if ($LASTEXITCODE -ne 0) { throw "scoop install exited with $LASTEXITCODE" }
+          $app = scoop prefix shareaza-previ
+          foreach ($f in 'Shareaza.exe', 'ImageViewer.dll', 'Schemas', 'Skins') {
+              if (-not (Test-Path (Join-Path $app $f))) { throw "$f is missing from $app" }
+          }
+          if (-not (Get-Command shareaza-previ -ErrorAction SilentlyContinue)) { throw 'the shareaza-previ shim is missing' }
+          $lnk = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Scoop Apps\Shareaza (Prev-I fork).lnk'
+          if (-not (Test-Path $lnk)) { throw "$lnk is missing" }
+
+    - name: Start the client and check what it registered
+      # The runner is elevated, so the client registers for the machine (HKLM). A
+      # Scoop user is not elevated, and the client then registers per user (HKCU).
+      # The second half emulates that with the same per-user calls the client makes.
+      shell: pwsh
+      run: |
+          . packaging/ci-checks.ps1
+          $app = scoop prefix shareaza-previ
+          $before = @(Get-ClassesUnder $app)
+          Write-Output "COM classes pointing into the app directory before first run: $($before.Count)"
+          if ($before.Count) { throw 'nothing may be registered before the client has started' }
+          Test-ShareazaLaunch (Join-Path $app 'Shareaza.exe') 15
+          $after = @(Get-ClassesUnder $app)
+          Write-Output "COM classes pointing into the app directory after first run: $($after.Count)"
+          $after | Out-Host
+          # The client registers about 15 plugin DLLs and 4 EXE servers by itself.
+          if ($after.Count -lt 15) { throw "expected the client to register its plugins, found $($after.Count) classes" }
+          foreach ($dll in 'ImageViewer', 'Preview', 'ZIPBuilder') {
+              # regsvr32 is a GUI program: only Start-Process waits for it and gives its exit code.
+              $r = Start-Process -FilePath regsvr32.exe -ArgumentList "/s /n /i:user `"$(Join-Path $app "$dll.dll")`"" -Wait -PassThru
+              if ($r.ExitCode -ne 0) { throw "regsvr32 /i:user $dll.dll exited with $($r.ExitCode)" }
+          }
+          Start-Process -FilePath (Join-Path $app 'MediaPlayer.exe') -ArgumentList '/RegServerPerUser' -Wait
+          # What an unelevated start does for the client itself: type library, Application
+          # server and the link handlers (magnet:, ed2k: ...) under HKCU.
+          Start-Process -FilePath (Join-Path $app 'Shareaza.exe') -ArgumentList '/RegServerPerUser' -Wait
+          $user = @(Get-ComRegistrationsUnder $app | Where-Object { $_ -like 'HKCU*' })
+          Write-Output "Per-user entries now: $($user.Count)"
+          if (-not $user.Count) { throw 'the per-user registration emulation wrote nothing to HKCU' }
+          if (@(Get-ShareazaArp).Count) { throw 'the extracted install must not create a Shareaza_is1 uninstall key' }
+          $global:LASTEXITCODE = 0
+
+    - name: Check the uninstaller unregisters nothing when another Shareaza is present
+      # Cheapest reliable form: no second installer. For each case, plant another
+      # Shareaza's values (full paths under C:\Program Files\Shareaza) or a Shareaza_is1
+      # key, run the manifest's own uninstaller script, and assert it unregisters nothing,
+      # the planted values survive and this copy's values are all still there. Then put
+      # this copy's registrations back (Shareaza.exe /RegServer and /RegServerPerUser), so
+      # the real uninstall below has something to remove.
+      shell: pwsh
+      run: |
+          . packaging/ci-checks.ps1
+          $app = scoop prefix shareaza-previ
+          $m = Get-Content "$env:RUNNER_TEMP\out\scoop\shareaza-previ.json" -Raw | ConvertFrom-Json
+          $uninstaller = [scriptblock]::Create(($m.uninstaller.script -join "`n"))
+          foreach ($case in Get-ForeignCases) { Invoke-ForeignCase $case $app $uninstaller }
+          $global:LASTEXITCODE = 0
+
+    - name: Check checkver and autoupdate against the release
+      env:
+        # checkver reads the GitHub API; the token avoids the anonymous rate limit.
+        SCOOP_CHECKVER_TOKEN: ${{ github.token }}
+      shell: pwsh
+      run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'bucket'
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          Copy-Item "$env:RUNNER_TEMP\out\scoop\shareaza-previ.json" $dir
+          $scoopHome = scoop prefix scoop
+          & "$scoopHome\bin\checkver.ps1" -Dir $dir -App shareaza-previ -Update -ForceUpdate
+          $want = Get-Content "$env:RUNNER_TEMP\out\scoop\shareaza-previ.json" -Raw | ConvertFrom-Json
+          $got = Get-Content "$dir\shareaza-previ.json" -Raw | ConvertFrom-Json
+          if ($got.version -ne $want.version) { throw "checkver found $($got.version), release is $($want.version)" }
+          foreach ($arch in '64bit', '32bit') {
+              if ($got.architecture.$arch.url -ne $want.architecture.$arch.url) { throw "autoupdate $arch url $($got.architecture.$arch.url) differs from $($want.architecture.$arch.url)" }
+              if ($got.architecture.$arch.hash -ne $want.architecture.$arch.hash) { throw "autoupdate $arch hash $($got.architecture.$arch.hash) differs from $($want.architecture.$arch.hash)" }
+          }
+          Write-Output 'checkver and autoupdate reproduce the rendered version, URLs and hashes.'
+
+    - name: Uninstall
+      shell: pwsh
+      run: |
+          . packaging/ci-checks.ps1
+          $app = scoop prefix shareaza-previ
+          $root = Split-Path -Parent $app
+          Write-Output 'Processes using the app directory before the uninstall:'
+          Get-ProcessesUsing $root | Out-Host
+          scoop uninstall shareaza-previ
+          if ($LASTEXITCODE -ne 0) { throw "scoop uninstall exited with $LASTEXITCODE" }
+          if (Test-Path $root) {
+              Write-Output 'Left in the app directory:'
+              Get-ChildItem $root -Recurse -Force | Select-Object -First 20 FullName | Out-Host
+              Write-Output 'Processes using the app directory after the uninstall:'
+              Get-ProcessesUsing $root | Out-Host
+              throw "$root is still there"
+          }
+          Assert-NoComRegistrationsUnder $root
+          Assert-NoClassesTreeUnder $root
+          $global:LASTEXITCODE = 0
+          Write-Output 'Removed.'
+
+  winget:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+    - name: Checkout GIT sources
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Render the release
+      shell: pwsh
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: python -I packaging/render.py $env:TAG "$env:RUNNER_TEMP\out"
+
+    - name: Find winget
+      id: winget
+      shell: pwsh
+      run: |
+          # The runner image carries an older winget than the manifest schema in use,
+          # so bring it to the latest release first.
+          try {
+              Install-Module -Name Microsoft.WinGet.Client -RequiredVersion 1.29.380 -Force
+              Repair-WinGetPackageManager -AllUsers -Latest
+          } catch { Write-Output "winget update failed: $_" }
+          $cmd = Get-Command winget -ErrorAction SilentlyContinue
+          if ($cmd) {
+              winget --version
+              "usable=true" >> $env:GITHUB_OUTPUT
+          } else {
+              Write-Output '::error::winget is NOT usable on this runner, so the winget install was NOT verified.'
+              "usable=false" >> $env:GITHUB_OUTPUT
+          }
+
+    - name: Stop marking downloads as from the internet
+      # winget marks the download as from the internet. The fork's installers are
+      # not code-signed, so Windows starts SmartScreen (CHXSmartScreen.exe) and the
+      # installer never runs: nobody can click the prompt on a runner. A person at a
+      # desktop would see the "Windows protected your PC" prompt for the same reason.
+      # Not marking the file is enough; turning the SmartScreen policy off is not
+      # (tried alone: the install hangs). Only the current user's setting is needed.
+      if: runner.environment == 'github-hosted'
+      shell: pwsh
+      run: |
+          $att = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Attachments'
+          New-Item -Path $att -Force | Out-Null
+          Set-ItemProperty -Path $att -Name SaveZoneInformation -Value 1 -Type DWord
+
+    - name: Validate, install, check, uninstall
+      if: steps.winget.outputs.usable == 'true'
+      shell: pwsh
+      run: |
+          . packaging/ci-checks.ps1
+          $manifest = (Get-ChildItem "$env:RUNNER_TEMP\out\winget\manifests" -Recurse -Directory | Where-Object { Get-ChildItem $_.FullName -Filter *.installer.yaml }).FullName
+          $version = ($env:TAG -replace '^v(\d+(\.\d+){3})-previ\.\d+$', '$1')
+          $publisher = (Select-String -Path (Get-ChildItem $manifest -Filter *.installer.yaml).FullName -Pattern 'Publisher: "(.+)"').Matches[0].Groups[1].Value
+          winget --version
+          $validate = @(winget validate --manifest $manifest 2>&1)
+          $validate | Out-Host
+          # An older client does not know the newest schema header and warns about it
+          # (and exits non-zero). That warning alone is tolerated; any other is not.
+          $other = @($validate | Where-Object { $_ -match 'Warning|Error' -and $_ -notmatch 'schema header URL does not match' })
+          if ($other.Count -or -not ($validate -match 'validation succeeded')) { throw "winget validate: $($other -join '; ')" }
+          winget settings --enable LocalManifestFiles
+          # A hung installer must not hold the job for 30 minutes without a trace.
+          $log = Join-Path $env:RUNNER_TEMP 'winget-install.log'
+          $install = Start-Process -FilePath winget -PassThru -NoNewWindow -ArgumentList 'install', '--manifest', "`"$manifest`"", '--silent', '--accept-package-agreements', '--disable-interactivity', '--verbose-logs', '--log', "`"$log`""
+          if (-not $install.WaitForExit(240000)) {
+              Write-Output '::error::winget install did not finish in 4 minutes'
+              if (Test-Path $log) { Get-Content $log -Tail 80 } else { Write-Output "no $log" }
+              Get-Process | Where-Object { $_.Name -match 'winget|iShareaza' } | Stop-Process -Force
+              throw 'winget install hung'
+          }
+          if ($install.ExitCode -ne 0) { if (Test-Path $log) { Get-Content $log -Tail 80 }; throw "winget install exited with $($install.ExitCode)" }
+          Assert-ShareazaInstalled $version $publisher
+          # A package installed from a local manifest has no source to be matched
+          # against, so it is removed by its uninstall key, not by Prev-I.Shareaza.
+          winget uninstall --product-code Shareaza_is1 --silent --disable-interactivity --accept-source-agreements
+          if ($LASTEXITCODE -ne 0) { throw "winget uninstall exited with $LASTEXITCODE" }
+          Assert-ShareazaRemoved
+
+    - name: Fail when winget could not be used
+      if: steps.winget.outputs.usable != 'true'
+      shell: pwsh
+      run: |
+          Write-Output 'The winget install and uninstall were not run. winget validate was not run either.'
+          exit 1
