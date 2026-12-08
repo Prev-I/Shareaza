@@ -4127,7 +4127,7 @@
 			<control caption="‪חיפוש"/>
 			<control caption="ביטול"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="...מסנן תוצאות">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="...מסנן תוצאות">
 			<control caption=":הראה רק תוצאות שמכילות את המילים"/>
 			<control/>
 			<control caption="Reg. Exp."/>
@@ -4143,15 +4143,17 @@
 			<control caption=".מקורות"/>
 			<control caption=":הסתר"/>
 			<control caption="משתמשים עסוקים"/>
-			<control caption="תחת חומת אש/push"/>
-			<control caption="משתמשים לא יציבים"/>
 			<control caption="קבצים לא תואמים"/>
+			<control caption="תחת חומת אש/push"/>
 			<control caption="קבצים שכבר יש לך"/>
+			<control caption="משתמשים לא יציבים"/>
 			<control caption="תוצאות שגויות"/>
 			<control caption="DRM קבצי"/>
 			<control caption="תוצאות עם תוכן למבוגרים"/>
 			<control caption="קבצים חשודים"/>
-			<control caption="אישור"/>
+			<control/>
+			<control/>
+			<control/>
 			<control/>
 			<control caption="קבע כברירת מחדל"/>
 			<control caption="שמור בשם"/>

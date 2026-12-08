@@ -4122,7 +4122,7 @@
 			<control caption="Zoeken"/>
 			<control caption="Annuleren"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filter resultaten">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filter resultaten">
 			<control caption="_Alleen resultaten tonen die deze woorden bevatten:"/>
 			<control/>
 			<control caption="Reg. Exp."/>
@@ -4146,6 +4146,8 @@
 			<control caption="DRM bestanden"/>
 			<control caption="16+ resultaten"/>
 			<control caption="Verdachte bestanden"/>
+			<control/>
+			<control/>
 			<control caption="Filters:"/>
 			<control/>
 			<control caption="Markeer als standaard"/>

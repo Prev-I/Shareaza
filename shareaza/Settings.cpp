@@ -103,6 +103,7 @@ void CSettings::Load()
 	Add( _T(""), _T("UnlimitedSettings"), &General.UnlimitedSettings, false );
 
 	Add( _T("Settings"), _T("AlwaysOpenURLs"), &General.AlwaysOpenURLs, false );
+	Add( _T("Settings"), _T("AlwaysOpenURLsSearch"), &General.AlwaysOpenURLsSearch, false );
 	Add( _T("Settings"), _T("CloseMode"), &General.CloseMode, 0, 1, 0, 3 );
 	Add( _T("Settings"), _T("FirstRun"), &General.FirstRun, true, true );
 	Add( _T("Settings"), _T("Upgrade"), &General.Upgrade, true, true );

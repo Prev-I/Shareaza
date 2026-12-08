@@ -149,8 +149,9 @@ The method is the magnet invocation: `drive.py --shareaza-exe <Shareaza.exe>` ru
 already be running: a first instance started by `drive.py` would block until the timeout). It
 hands the link to that instance and exits 0 at once. Shareaza then shows a confirmation dialog
 for each link, unless `General.AlwaysOpenURLs` is on (section 2): then the dialog presses Search
-by itself and the search opens with no click. The dialog's own "always open" box does not work
-for this: pressing Search in it does not save the box.
+by itself and the search opens with no click. From 2.7.11.8 on, ticking the dialog's own
+"Remember my selection next time" box and pressing Search does the same; older builds do not
+save the box when Search is pressed.
 
 Shareaza may reorder the words of a query (`linux iso` went out as `iso linux`); the report
 matches sends by word set, so this is expected.

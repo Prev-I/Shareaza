@@ -4126,7 +4126,7 @@
 			<control caption="Buscar"/>
 			<control caption="Cancelar"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filtro">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filtro">
 			<control caption="Solo mostrar resultados que incluyan:"/>
 			<control/>
 			<control caption="Reg. Exp."/>
@@ -4142,14 +4142,16 @@
 			<control caption="fuentes."/>
 			<control caption="Ocultar:"/>
 			<control caption="Ocupados"/>
-			<control caption="Usuarios firewalled/push"/>
-			<control caption="Inestables"/>
 			<control caption="Resultados erroneos"/>
+			<control caption="Usuarios firewalled/push"/>
 			<control caption="Archivos que ya tienes"/>
+			<control caption="Inestables"/>
 			<control caption="Resultados falsos"/>
 			<control caption="Archivos DRM"/>
 			<control caption="Resultados para adultos"/>
 			<control caption="Archivos Sospechosos"/>
+			<control/>
+			<control/>
 			<control caption="Filtros:"/>
 			<control/>
 			<control caption="Ponerlo por defecto"/>

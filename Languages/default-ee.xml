@@ -4127,7 +4127,7 @@
 			<control caption="Otsing"/>
 			<control caption="Tühista"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filter">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filter">
 			<control caption="Näita ainult neid vastuseid, mis sisaldavad neid s_õnu:"/>
 			<control/>
 			<control caption="Reg. Exp."/>
@@ -4143,14 +4143,16 @@
 			<control caption="allikaga."/>
 			<control caption="_Peida:"/>
 			<control caption="Hõivatud serverid"/>
-			<control caption="Tulemüüritud/peidetud serverid"/>
-			<control caption="Ebastabiilsed serverid"/>
 			<control caption="Ebasobivad failid"/>
+			<control caption="Tulemüüritud/peidetud serverid"/>
 			<control caption="Failid, mis sul juba on"/>
+			<control caption="Ebastabiilsed serverid"/>
 			<control caption="Võlts tulemused"/>
 			<control caption="DRM failid"/>
 			<control caption="Täiskasvanu tulemused"/>
 			<control caption="Kahtlased failid"/>
+			<control/>
+			<control/>
 			<control caption="Filtrid:"/>
 			<control/>
 			<control caption="Sea vaikimisi"/>

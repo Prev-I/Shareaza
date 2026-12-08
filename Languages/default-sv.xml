@@ -4126,7 +4126,7 @@
 			<control caption="Sök"/>
 			<control caption="Avbryt"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filtrera träffar">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filtrera träffar">
 			<control caption="Visa endast träffar som innehåller dessa _ord:"/>
 			<control/>
 			<control caption="Reg. Exp."/>
@@ -4142,14 +4142,16 @@
 			<control caption="källor."/>
 			<control caption="_Dölj:"/>
 			<control caption="Upptagna värdar"/>
-			<control caption="Värdar bakom brandvägg"/>
-			<control caption="Instabila värdar"/>
 			<control caption="Filer som inte matchar"/>
+			<control caption="Värdar bakom brandvägg"/>
 			<control caption="Filer du redan har"/>
+			<control caption="Instabila värdar"/>
 			<control caption="Bluffresultat"/>
 			<control caption="DRM filer"/>
 			<control caption="Filer med åldersgräns"/>
 			<control caption="Misstänkta filer"/>
+			<control/>
+			<control/>
 			<control caption="Filter:"/>
 			<control/>
 			<control caption="Välj som standard"/>

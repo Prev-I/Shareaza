@@ -1318,13 +1318,14 @@ LRESULT CMainWnd::OnWinsock(WPARAM wParam, LPARAM lParam)
 	return 0;
 }
 
-LRESULT CMainWnd::OnHandleURL(WPARAM wParam, LPARAM /*lParam*/)
+LRESULT CMainWnd::OnHandleURL(WPARAM wParam, LPARAM lParam)
 {
 	CWaitCursor wc;
 
 	UpdateWindow();
 
-	new CURLActionDlg( (CShareazaURL*)wParam );
+	// lParam is TRUE when a Download command sent the link
+	new CURLActionDlg( (CShareazaURL*)wParam, lParam != 0 );
 
 	return 0;
 }

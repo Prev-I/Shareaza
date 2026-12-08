@@ -4130,7 +4130,7 @@ pasta dos arquivos baixados a sua biblioteca agora?"/>
 			<control caption="Procurar"/>
 			<control caption="Cancelar"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filtrar Combinações">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filtrar Combinações">
 			<control caption="Só mostrar combinações que incluam as _palavras:"/>
 			<control/>
 			<control caption="Reg. Exp."/>
@@ -4154,6 +4154,8 @@ pasta dos arquivos baixados a sua biblioteca agora?"/>
 			<control caption="Arquivos DRM"/>
 			<control caption="Resultados adultos"/>
 			<control caption="Arquivos suspeitos"/>
+			<control/>
+			<control/>
 			<control caption="Filtros:"/>
 			<control/>
 			<control caption="Definir como padrão"/>

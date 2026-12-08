@@ -4126,7 +4126,7 @@
 			<control caption="Kërko"/>
 			<control caption="Anulo"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filtroni Krahasimet">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filtroni Krahasimet">
 			<control caption="Trego vetëm krahasime me _fjalë:"/>
 			<control/>
 			<control caption="Reg. Exp."/>
@@ -4142,14 +4142,16 @@
 			<control caption="burime."/>
 			<control caption="_Fshehje:"/>
 			<control caption="Hostet e zëna"/>
-			<control caption="Hoste në fajruoll/shtytje"/>
-			<control caption="Hostet e lëkundura"/>
 			<control caption="Skedat jo të njëjta"/>
+			<control caption="Hoste në fajruoll/shtytje"/>
 			<control caption="Skedat e mëparshme"/>
+			<control caption="Hostet e lëkundura"/>
 			<control caption="Rezultate false"/>
 			<control caption="Skedat DRM"/>
 			<control caption="Rezultate për të rritur"/>
 			<control caption="Skedat e dyshimta"/>
+			<control/>
+			<control/>
 			<control caption="Filtro"/>
 			<control/>
 			<control caption="Vendose si tipik"/>

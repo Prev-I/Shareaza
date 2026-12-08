@@ -57,10 +57,11 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // CURLActionDlg construction
 
-CURLActionDlg::CURLActionDlg(CShareazaURL* pURL)
+CURLActionDlg::CURLActionDlg(CShareazaURL* pURL, BOOL bDownloadCommand)
 	: CSkinDialog( CURLActionDlg::IDD )
 	, m_bNewWindow( FALSE )
 	, m_bAlwaysOpen( FALSE )
+	, m_bDownloadCommand( bDownloadCommand )
 {
 	if ( pURL )
 	{
@@ -237,7 +238,10 @@ BOOL CURLActionDlg::OnInitDialog()
 
 	if ( m_bAlwaysOpen )
 	{
-		if ( m_wndDownload.IsWindowEnabled() )
+		// For a hash link, press the button chosen with "Remember my selection"
+		if ( RemembersButton() && Settings.General.AlwaysOpenURLsSearch )
+			PostMessage( WM_COMMAND, IDC_URL_SEARCH );
+		else if ( m_wndDownload.IsWindowEnabled() )
 			PostMessage( WM_COMMAND, IDC_URL_DOWNLOAD );
 		else
 			PostMessage( WM_COMMAND, IDC_URL_SEARCH );
@@ -252,6 +256,8 @@ BOOL CURLActionDlg::PreTranslateMessage(MSG* pMsg)
 	{
 		if ( GetFocus() == &m_wndCancel )
 			PostMessage( WM_COMMAND, IDCANCEL );
+		else if ( GetFocus() == &m_wndSearch )
+			PostMessage( WM_COMMAND, IDC_URL_SEARCH );
 		else if ( m_wndDownload.IsWindowEnabled() )
 			PostMessage( WM_COMMAND, IDC_URL_DOWNLOAD );
 		else if ( m_wndSearch.IsWindowEnabled() )
@@ -262,11 +268,29 @@ BOOL CURLActionDlg::PreTranslateMessage(MSG* pMsg)
 	return CSkinDialog::PreTranslateMessage( pMsg );
 }
 
+// A link to a file by its hash, such as a magnet or ed2k link, remembers Download or Search.
+// A plain web link and a collection's Download command do not.
+bool CURLActionDlg::RemembersButton() const
+{
+	return m_pURL->m_nAction == CShareazaURL::uriDownload && m_pURL->HasHash() && ! m_bDownloadCommand;
+}
+
+// Store "Remember my selection" and, for a hash link, the button it remembers
+void CURLActionDlg::RememberSelection(bool bSearch)
+{
+	Settings.General.AlwaysOpenURLs = m_bAlwaysOpen != FALSE;
+
+	if ( ! m_bAlwaysOpen )
+		Settings.General.AlwaysOpenURLsSearch = false;
+	else if ( RemembersButton() )
+		Settings.General.AlwaysOpenURLsSearch = bSearch;
+}
+
 void CURLActionDlg::OnUrlDownload()
 {
 	UpdateData();
 
-	Settings.General.AlwaysOpenURLs		= m_bAlwaysOpen != FALSE;
+	RememberSelection( false );
 	Settings.Downloads.ShowMonitorURLs	= m_bNewWindow != FALSE;
 
 	if ( m_pURL->m_nAction == CShareazaURL::uriDownload ||
@@ -320,7 +344,9 @@ void CURLActionDlg::OnUrlDownload()
 
 void CURLActionDlg::OnUrlSearch()
 {
-	Settings.General.AlwaysOpenURLs = m_bAlwaysOpen != FALSE;
+	UpdateData();
+
+	RememberSelection( true );
 
 	if ( m_pURL->m_nAction == CShareazaURL::uriHost )
 	{

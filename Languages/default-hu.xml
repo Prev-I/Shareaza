@@ -4126,7 +4126,7 @@
 			<control caption="Keresés"/>
 			<control caption="Mégse"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Találatok szűrése">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Találatok szűrése">
 			<control caption="_Csak azokat mutassa, amiben benne van ez"/>
 			<control/>
 			<control caption="Reg. kif."/>
@@ -4142,14 +4142,16 @@
 			<control caption="forrással."/>
 			<control caption="_Elrejtés"/>
 			<control caption="Forgalmas kiszolgálók"/>
-			<control caption="Passzív kiszolgálók"/>
-			<control caption="Labilis kiszolgálók"/>
 			<control caption="Nem hozzáillő találatok"/>
+			<control caption="Passzív kiszolgálók"/>
 			<control caption="Már meglévő fájlok"/>
+			<control caption="Labilis kiszolgálók"/>
 			<control caption="Hamis találatok"/>
 			<control caption="DRM fájlok"/>
 			<control caption="Felnőtt tartalom"/>
 			<control caption="Gyanús fájlok"/>
+			<control/>
+			<control/>
 			<control caption="Szűrők"/>
 			<control/>
 			<control caption="Alapértelmezett"/>

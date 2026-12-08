@@ -4126,7 +4126,7 @@
 			<control caption="بجث"/>
 			<control caption="إلغاء الأمر"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="فرز الملفات المطابقة">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="فرز الملفات المطابقة">
 			<control caption=":فقط إظهار الملفات المطابقة التي تتضمن ال_كلمات"/>
 			<control/>
 			<control caption="Reg. Exp."/>
@@ -4142,14 +4142,16 @@
 			<control caption="مصدر"/>
 			<control caption=":إ_خفاء"/>
 			<control caption="المضيفون المشغولون"/>
-			<control caption="المضيفون المنهكون/أو خلف جدار ناري"/>
-			<control caption="المضيفون الغير مستقرين"/>
 			<control caption="الملفات الغير مطابقة"/>
+			<control caption="المضيفون المنهكون/أو خلف جدار ناري"/>
 			<control caption="الملفات التي لديك مسبقا"/>
+			<control caption="المضيفون الغير مستقرين"/>
 			<control caption="النتائج المزيفة"/>
-			<control caption="فرز الآن"/>
-			<control caption="إلغاء الأمر"/>
+			<control/>
+			<control/>
 			<control caption="ملفات مشبوهة"/>
+			<control/>
+			<control/>
 			<control caption="المرشحات:"/>
 			<control/>
 			<control caption="وضع كإفتراضي"/>

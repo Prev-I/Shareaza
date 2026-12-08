@@ -57,27 +57,23 @@ bool CModule::Load7zxr()
 #else
 	LPCTSTR sz7zxr = _T("7zxa.dll");
 #endif
-	m_h7zxr = LoadLibrary( sz7zxr );
+	TCHAR szPath[ MAX_PATH ] = {};
+	const DWORD nPath = GetModuleFileName( _AtlBaseModule.GetModuleInstance(), szPath, MAX_PATH );
+	LPTSTR c = _tcsrchr( szPath, _T('\\') );
+	if ( nPath == 0 || nPath >= MAX_PATH || ! c )
+		return false;
+	lstrcpy( c + 1, sz7zxr );
+	m_h7zxr = LoadLibrary( szPath );
 	if ( ! m_h7zxr )
 	{
-		TCHAR szPath[ MAX_PATH ] = {};
-		GetModuleFileName( _AtlBaseModule.GetModuleInstance(), szPath, MAX_PATH );
-		LPTSTR c = _tcsrchr( szPath, _T('\\') );
+		*c = _T('\0');
+		c = _tcsrchr( szPath, _T('\\') );
 		if ( ! c )
 			return false;
 		lstrcpy( c + 1, sz7zxr );
 		m_h7zxr = LoadLibrary( szPath );
 		if ( ! m_h7zxr )
-		{
-			*c = _T('\0');
-			c = _tcsrchr( szPath, _T('\\') );
-			if ( ! c )
-				return false;
-			lstrcpy( c + 1, sz7zxr );
-			m_h7zxr = LoadLibrary( szPath );
-			if ( ! m_h7zxr )
-				return false;
-		}
+			return false;
 	}
 	fnCreateObject = (tCreateObject)GetProcAddress( m_h7zxr, "CreateObject");
 	return ( fnCreateObject != NULL );

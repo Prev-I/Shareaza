@@ -4106,7 +4106,7 @@
 			<control caption="搜索"/>
 			<control caption="取消"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="过滤匹配项">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="过滤匹配项">
 			<control caption="只显示包含此词组的匹配项(_W):"/>
 			<control/>
 			<control caption="Reg. Exp."/>
@@ -4130,6 +4130,8 @@
 			<control caption="版权保护文件"/>
 			<control caption="成人结果"/>
 			<control caption="可疑文件"/>
+			<control/>
+			<control/>
 			<control caption="过滤器:"/>
 			<control/>
 			<control caption="设为默认"/>

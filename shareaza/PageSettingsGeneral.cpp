@@ -183,6 +183,8 @@ void CGeneralSettingsPage::OnOK()
 	Settings.Downloads.AutoExpand		= m_bExpandDownloads != FALSE;
 	Settings.Downloads.ShowMonitorURLs	= m_bNewWindow != FALSE;
 	Settings.General.AlwaysOpenURLs		= ! m_bPromptURLs;
+	if ( m_bPromptURLs )
+		Settings.General.AlwaysOpenURLsSearch = false;
 	Settings.Search.HideSearchPanel		= m_bHideSearch != FALSE;
 	Settings.Search.AdultFilter			= m_bAdultFilter != FALSE;
 	

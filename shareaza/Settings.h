@@ -63,6 +63,7 @@ public:
 		bool		RatesInBytes;				// Show speeds in Bytes/second
 		DWORD		RatesUnit;					// Units that the rates are to be displayed in
 		bool		AlwaysOpenURLs;
+		bool		AlwaysOpenURLsSearch;		// "Remember my selection" chose Search for a hash link
 		CString		Language;
 		bool		LanguageRTL;				// Right-to-Left GUI (2000, XP only)
 		bool		IgnoreXPsp2;				// Ignore the presence of Windows XPsp2 limits

@@ -4129,7 +4129,7 @@
 			<control caption="Hledat"/>
 			<control caption="Zrušit"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Nastavení filtru">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Nastavení filtru">
 			<control caption="_Ukázat jen výsledky které obsahují slova:"/>
 			<control/>
 			<control caption="Reg. Exp."/>
@@ -4145,14 +4145,16 @@
 			<control caption="zdroje."/>
 			<control caption="_Skrýt:"/>
 			<control caption="Aktivní hostitelé"/>
-			<control caption="Hostitelé za firewallem"/>
-			<control caption="Nestálí hostitelé"/>
 			<control caption="Neodpovídající soubory"/>
+			<control caption="Hostitelé za firewallem"/>
 			<control caption="Soubory které již máte"/>
+			<control caption="Nestálí hostitelé"/>
 			<control caption="Falešné výsledky"/>
 			<control caption="Soubory s DRM"/>
 			<control caption="Obsah pro dospělé"/>
 			<control caption="Podezřelé soubory"/>
+			<control/>
+			<control/>
 			<control caption="_Filtry:"/>
 			<control/>
 			<control caption="Nastavit jako standardní"/>

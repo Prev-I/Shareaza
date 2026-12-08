@@ -4114,7 +4114,7 @@
 			<control caption="Arama"/>
 			<control caption="İptal"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filtre Eşleştirmesi">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filtre Eşleştirmesi">
 			<control caption="Sadece şu kelimeleri içeren eşleştirmeleri göster:"/>
 			<control/>
 			<control caption="Düz. İfa."/>
@@ -4138,6 +4138,8 @@
 			<control caption="DRM Dosyaları"/>
 			<control caption="Yetişkinler İçin Sonuçlar"/>
 			<control caption="Şüpheli Dosyalar"/>
+			<control/>
+			<control/>
 			<control caption="Filtreler"/>
 			<control/>
 			<control caption="Varsayılan olarak seç"/>
