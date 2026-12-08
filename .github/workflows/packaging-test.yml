@@ -174,7 +174,11 @@ jobs:
           $app = scoop prefix shareaza-previ
           $root = Split-Path -Parent $app
           scoop uninstall shareaza-previ
-          if ($LASTEXITCODE -ne 0) { throw "scoop uninstall exited with $LASTEXITCODE" }
+          if ($LASTEXITCODE -ne 0) {
+              Write-Output 'Processes still using the app directory:'
+              Get-ProcessesUsing $root | Out-Host
+              throw "scoop uninstall exited with $LASTEXITCODE"
+          }
           if (Test-Path $app) { throw "$app is still there" }
           Assert-NoComRegistrationsUnder $root
           Write-Output 'Removed.'

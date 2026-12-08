@@ -71,3 +71,11 @@ function Assert-NoComRegistrationsUnder([string]$Dir) {
     }
     Write-Output "No COM class or type library entry points into $Dir."
 }
+
+function Get-ProcessesUsing([string]$Dir) {
+    # Processes that run from, or have loaded a module from, $Dir.
+    foreach ($p in Get-Process -ErrorAction SilentlyContinue) {
+        $hit = @($p.Modules 2>$null | Where-Object { $_.FileName -like "$Dir*" } | ForEach-Object { $_.ModuleName })
+        if ($p.Path -like "$Dir*" -or $hit.Count) { "$($p.Id) $($p.ProcessName) $($p.Path) $($hit -join ',')" }
+    }
+}
