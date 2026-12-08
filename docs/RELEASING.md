@@ -66,6 +66,11 @@ the owner switches the ruleset off in Settings first, then switches it on again.
 5. The owner publishes the release.
 6. `verify-release.yml` must pass (see below).
 7. Run the oracles against the release, then open the kits pull request.
+8. Update the packages. Render the release into an empty directory with
+   `python3 -I packaging/render.py v<version>-previ.N <dir>`; the script refuses a draft or a
+   prerelease. Then the owner submits the packages as
+   [packaging/README.md](../packaging/README.md) describes. Once `shareaza-previ` is in Scoop
+   Extras, Extras picks up each release by itself.
 
 If the build or the draft is bad before publication: switch the ruleset off, delete the draft and
 the tag, fix it through a pull request, tag again, switch the ruleset on. Nothing was published,
