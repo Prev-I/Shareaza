@@ -227,7 +227,7 @@ jobs:
           Assert-ShareazaInstalled $version $publisher
           # A package installed from a local manifest has no source to be matched
           # against, so winget lists it by its uninstall key, not by Prev-I.Shareaza.
-          winget list --product-code Shareaza_is1 --accept-source-agreements
+          winget list --name Shareaza --accept-source-agreements
           winget uninstall --product-code Shareaza_is1 --silent --disable-interactivity
           if ($LASTEXITCODE -ne 0) { throw "winget uninstall exited with $LASTEXITCODE" }
           Assert-ShareazaRemoved
