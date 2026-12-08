@@ -193,8 +193,18 @@ jobs:
           $other = @($validate | Where-Object { $_ -match 'Warning|Error' -and $_ -notmatch 'schema header URL does not match' })
           if ($other.Count -or -not ($validate -match 'validation succeeded')) { throw "winget validate: $($other -join '; ')" }
           winget settings --enable LocalManifestFiles
-          winget install --manifest $manifest --silent --accept-package-agreements --disable-interactivity
-          if ($LASTEXITCODE -ne 0) { throw "winget install exited with $LASTEXITCODE" }
+          # A hung installer must not hold the job for 30 minutes without a trace.
+          $log = Join-Path $env:RUNNER_TEMP 'winget-install.log'
+          $install = Start-Process -FilePath winget -PassThru -NoNewWindow -ArgumentList 'install', '--manifest', "`"$manifest`"", '--silent', '--accept-package-agreements', '--disable-interactivity', '--verbose-logs', '--log', "`"$log`""
+          if (-not $install.WaitForExit(600000)) {
+              Write-Output '::error::winget install did not finish in 10 minutes'
+              Get-Process | Where-Object { $_.Name -match 'winget|setup|unins|iShareaza|vc_redist|VC_redist' } | Format-Table Id, Name, StartTime | Out-String | Write-Output
+              if (Test-Path $log) { Get-Content $log -Tail 80 }
+              Get-ChildItem "$env:LOCALAPPDATA\Temp" -Filter 'Setup Log*' -ErrorAction SilentlyContinue | ForEach-Object { Get-Content $_.FullName -Tail 60 }
+              Get-Process | Where-Object { $_.Name -match 'winget|iShareaza' } | Stop-Process -Force
+              throw 'winget install hung'
+          }
+          if ($install.ExitCode -ne 0) { if (Test-Path $log) { Get-Content $log -Tail 80 }; throw "winget install exited with $($install.ExitCode)" }
           Assert-ShareazaInstalled $version $publisher
           winget list --id Prev-I.Shareaza --accept-source-agreements
           winget uninstall --id Prev-I.Shareaza --silent --disable-interactivity
