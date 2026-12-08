@@ -1,0 +1,207 @@
+name: Packaging tests
+
+# Tests the winget, Chocolatey and Scoop files that packaging/render.py makes
+# from a published release: the unit tests, then a real install and uninstall
+# with each package manager on a Windows runner. Nothing here submits anything
+# to winget-pkgs, Chocolatey or Scoop.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to render and install
+        default: v2.7.11.7-previ.12
+  pull_request:
+    paths:
+      - 'packaging/**'
+      - '.github/workflows/packaging-test.yml'
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ inputs.tag || 'v2.7.11.7-previ.12' }}
+  GITHUB_TOKEN: ${{ github.token }}
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout GIT sources
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+    - name: Unit tests
+      run: python3 -I -m unittest discover -v -s packaging
+
+    - name: Render the release
+      run: python3 -I packaging/render.py "$TAG" "$RUNNER_TEMP/out"
+
+    - name: Upload the rendered files
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: rendered-${{ inputs.tag || 'v2.7.11.7-previ.12' }}
+        path: ${{ runner.temp }}/out
+
+  chocolatey:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+    - name: Checkout GIT sources
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+    - name: Render the release
+      shell: pwsh
+      run: python -I packaging/render.py $env:TAG "$env:RUNNER_TEMP\out"
+
+    - name: Pack, install, check, uninstall
+      shell: pwsh
+      run: |
+          . packaging/ci-checks.ps1
+          $out = Join-Path $env:RUNNER_TEMP 'out'
+          $version = ($env:TAG -replace '^v(\d+(\.\d+){3})-previ\.\d+$', '$1')
+          $publisher = (Select-String -Path (Get-ChildItem "$out\winget" -Recurse -Filter *.installer.yaml).FullName -Pattern 'Publisher: "(.+)"').Matches[0].Groups[1].Value
+          $nupkgs = Join-Path $env:RUNNER_TEMP 'nupkg'
+          choco pack "$out\chocolatey\shareaza-previ\shareaza-previ.nuspec" --outputdirectory $nupkgs
+          if ($LASTEXITCODE -ne 0) { throw "choco pack exited with $LASTEXITCODE" }
+          choco install shareaza-previ --source $nupkgs --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw "choco install exited with $LASTEXITCODE" }
+          Assert-ShareazaInstalled $version $publisher
+          choco list --local-only shareaza-previ
+          choco uninstall shareaza-previ --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw "choco uninstall exited with $LASTEXITCODE" }
+          Assert-ShareazaRemoved
+
+  scoop:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      # checkver reads the GitHub API; the token avoids the anonymous rate limit.
+      SCOOP_CHECKVER_TOKEN: ${{ github.token }}
+    steps:
+    - name: Checkout GIT sources
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+    - name: Render the release
+      shell: pwsh
+      run: python -I packaging/render.py $env:TAG "$env:RUNNER_TEMP\out"
+
+    - name: Install Scoop
+      shell: pwsh
+      run: |
+          Invoke-RestMethod -Uri https://get.scoop.sh -OutFile "$env:RUNNER_TEMP\install-scoop.ps1"
+          & "$env:RUNNER_TEMP\install-scoop.ps1" -RunAsAdmin
+          Add-Content -Path $env:GITHUB_PATH -Value "$env:USERPROFILE\scoop\shims"
+
+    - name: Install from the manifest
+      shell: pwsh
+      run: |
+          scoop install "$env:RUNNER_TEMP\out\scoop\shareaza-previ.json"
+          if ($LASTEXITCODE -ne 0) { throw "scoop install exited with $LASTEXITCODE" }
+          $app = scoop prefix shareaza-previ
+          Write-Output "App directory: $app"
+          Get-ChildItem $app | Select-Object Name, Length | Format-Table -AutoSize | Out-String | Write-Output
+          Write-Output "$((Get-ChildItem $app -Recurse -File).Count) files in total"
+          foreach ($f in 'Shareaza.exe', 'Plugins', 'Schemas', 'Skins') {
+              if (-not (Test-Path (Join-Path $app $f))) { throw "$f is missing from $app" }
+          }
+          Write-Output 'Inno Setup extractor in use:'
+          scoop list | Out-String | Write-Output
+
+    - name: Start the client and see what it registered
+      shell: pwsh
+      run: |
+          . packaging/ci-checks.ps1
+          $app = scoop prefix shareaza-previ
+          $before = @(Get-ClassesUnder $app)
+          Write-Output "COM classes pointing into the app directory before first run: $($before.Count)"
+          Test-ShareazaLaunch (Join-Path $app 'Shareaza.exe') 15
+          $after = @(Get-ClassesUnder $app)
+          Write-Output "COM classes pointing into the app directory after first run: $($after.Count)"
+          $after | Select-Object -First 40 | Out-Host
+          # The installer would have registered about 14 plugin DLLs; report, do not guess.
+          if (@(Get-ShareazaArp).Count) { throw 'the extracted install must not create a Shareaza_is1 uninstall key' }
+
+    - name: Check checkver and autoupdate against the release
+      shell: pwsh
+      run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'bucket'
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          Copy-Item "$env:RUNNER_TEMP\out\scoop\shareaza-previ.json" $dir
+          $scoopHome = scoop prefix scoop
+          & "$scoopHome\bin\checkver.ps1" -Dir $dir -App shareaza-previ -Update -ForceUpdate
+          $want = Get-Content "$env:RUNNER_TEMP\out\scoop\shareaza-previ.json" -Raw | ConvertFrom-Json
+          $got = Get-Content "$dir\shareaza-previ.json" -Raw | ConvertFrom-Json
+          if ($got.version -ne $want.version) { throw "checkver found $($got.version), release is $($want.version)" }
+          foreach ($arch in '64bit', '32bit') {
+              if ($got.architecture.$arch.url -ne $want.architecture.$arch.url) { throw "autoupdate $arch url $($got.architecture.$arch.url) differs from $($want.architecture.$arch.url)" }
+              if ($got.architecture.$arch.hash -ne $want.architecture.$arch.hash) { throw "autoupdate $arch hash $($got.architecture.$arch.hash) differs from $($want.architecture.$arch.hash)" }
+          }
+          Write-Output 'checkver and autoupdate reproduce the rendered version, URLs and hashes.'
+
+    - name: Uninstall
+      shell: pwsh
+      run: |
+          $app = scoop prefix shareaza-previ
+          scoop uninstall shareaza-previ
+          if ($LASTEXITCODE -ne 0) { throw "scoop uninstall exited with $LASTEXITCODE" }
+          if (Test-Path $app) { throw "$app is still there" }
+          Write-Output 'Removed.'
+
+  winget:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+    - name: Checkout GIT sources
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+    - name: Render the release
+      shell: pwsh
+      run: python -I packaging/render.py $env:TAG "$env:RUNNER_TEMP\out"
+
+    - name: Find winget
+      id: winget
+      shell: pwsh
+      run: |
+          $cmd = Get-Command winget -ErrorAction SilentlyContinue
+          if (-not $cmd) {
+              Write-Output 'winget is not on this runner; trying Microsoft.WinGet.Client.'
+              try {
+                  Install-PackageProvider -Name NuGet -Force | Out-Null
+                  Install-Module -Name Microsoft.WinGet.Client -Force -Repository PSGallery
+                  Repair-WinGetPackageManager -AllUsers -Latest
+              } catch { Write-Output "bootstrap failed: $_" }
+              $cmd = Get-Command winget -ErrorAction SilentlyContinue
+          }
+          if ($cmd) {
+              winget --version
+              "usable=true" >> $env:GITHUB_OUTPUT
+          } else {
+              Write-Output '::error::winget is NOT usable on this runner, so the winget install was NOT verified.'
+              "usable=false" >> $env:GITHUB_OUTPUT
+          }
+
+    - name: Validate, install, check, uninstall
+      if: steps.winget.outputs.usable == 'true'
+      shell: pwsh
+      run: |
+          . packaging/ci-checks.ps1
+          $manifest = (Get-ChildItem "$env:RUNNER_TEMP\out\winget\manifests" -Recurse -Directory | Where-Object { Get-ChildItem $_.FullName -Filter *.installer.yaml }).FullName
+          $version = ($env:TAG -replace '^v(\d+(\.\d+){3})-previ\.\d+$', '$1')
+          $publisher = (Select-String -Path (Get-ChildItem $manifest -Filter *.installer.yaml).FullName -Pattern 'Publisher: "(.+)"').Matches[0].Groups[1].Value
+          winget validate --manifest $manifest
+          if ($LASTEXITCODE -ne 0) { throw "winget validate exited with $LASTEXITCODE" }
+          winget settings --enable LocalManifestFiles
+          winget install --manifest $manifest --silent --accept-package-agreements --disable-interactivity
+          if ($LASTEXITCODE -ne 0) { throw "winget install exited with $LASTEXITCODE" }
+          Assert-ShareazaInstalled $version $publisher
+          winget list --id Prev-I.Shareaza --accept-source-agreements
+          winget uninstall --id Prev-I.Shareaza --silent --disable-interactivity
+          if ($LASTEXITCODE -ne 0) { throw "winget uninstall exited with $LASTEXITCODE" }
+          Assert-ShareazaRemoved
+
+    - name: Fail when winget could not be used
+      if: steps.winget.outputs.usable != 'true'
+      shell: pwsh
+      run: |
+          Write-Output 'The winget install and uninstall were not run. winget validate was not run either.'
+          exit 1
