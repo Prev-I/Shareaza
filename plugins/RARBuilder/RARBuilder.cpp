@@ -57,27 +57,23 @@ bool CModule::LoadUnrar()
 #else
 	LPCTSTR szUnRAR = _T("unrar.dll");
 #endif
-	m_hUnrar = LoadLibrary( szUnRAR );
+	TCHAR szPath[ MAX_PATH ] = {};
+	const DWORD nPath = GetModuleFileName( _AtlBaseModule.GetModuleInstance(), szPath, MAX_PATH );
+	LPTSTR c = _tcsrchr( szPath, _T('\\') );
+	if ( nPath == 0 || nPath >= MAX_PATH || ! c )
+		return false;
+	lstrcpy( c + 1, szUnRAR );
+	m_hUnrar = LoadLibrary( szPath );
 	if ( ! m_hUnrar )
 	{
-		TCHAR szPath[ MAX_PATH ] = {};
-		GetModuleFileName( _AtlBaseModule.GetModuleInstance(), szPath, MAX_PATH );
-		LPTSTR c = _tcsrchr( szPath, _T('\\') );
+		*c = _T('\0');
+		c = _tcsrchr( szPath, _T('\\') );
 		if ( ! c )
 			return false;
 		lstrcpy( c + 1, szUnRAR );
 		m_hUnrar = LoadLibrary( szPath );
 		if ( ! m_hUnrar )
-		{
-			*c = _T('\0');
-			c = _tcsrchr( szPath, _T('\\') );
-			if ( ! c )
-				return false;
-			lstrcpy( c + 1, szUnRAR );
-			m_hUnrar = LoadLibrary( szPath );
-			if ( ! m_hUnrar )
-				return false;
-		}
+			return false;
 	}
 	fnRAROpenArchiveEx = (tRAROpenArchiveEx)GetProcAddress( m_hUnrar, "RAROpenArchiveEx");
 	fnRARCloseArchive = (tRARCloseArchive)GetProcAddress( m_hUnrar, "RARCloseArchive");
