@@ -4544,6 +4544,42 @@ msgstr ""
 msgid "Free:"
 msgstr ""
 
+#: string;8339
+msgid "This source has a free slot"
+msgstr ""
+
+#: string;8340
+msgid "This source accepts direct connections"
+msgstr ""
+
+#: string;8341
+msgid "This source looks stable"
+msgstr ""
+
+#: string;8342
+msgid "At least one source for this file has a free slot"
+msgstr ""
+
+#: string;8343
+msgid "At least one source for this file accepts direct connections"
+msgstr ""
+
+#: string;8344
+msgid "At least one source for this file looks stable"
+msgstr ""
+
+#: string;8345
+msgid "This source offers a preview"
+msgstr ""
+
+#: string;8346
+msgid "At least one source for this file offers a preview"
+msgstr ""
+
+#: string;8347
+msgid "You can browse the files of this source"
+msgstr ""
+
 #: string;12999
 msgid "Client %s has a prohibited user agent \"%s\", banning."
 msgstr ""

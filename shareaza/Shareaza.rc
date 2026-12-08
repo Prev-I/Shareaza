@@ -3768,6 +3768,15 @@ BEGIN
     IDS_TIP_FILE_UNSTABLE   "Sources for this file may be unstable"
     IDS_TIP_UNTRUSTED       "Untrusted"
     IDS_TIP_FREE_SPACE      "Free:"
+    IDS_TIP_SOURCE_NOT_BUSY "This source has a free slot"
+    IDS_TIP_SOURCE_DIRECT   "This source accepts direct connections"
+    IDS_TIP_SOURCE_STABLE   "This source looks stable"
+    IDS_TIP_FILE_NOT_BUSY   "At least one source for this file has a free slot"
+    IDS_TIP_FILE_DIRECT     "At least one source for this file accepts direct connections"
+    IDS_TIP_FILE_STABLE     "At least one source for this file looks stable"
+    IDS_TIP_SOURCE_PREVIEW  "This source offers a preview"
+    IDS_TIP_FILE_PREVIEW    "At least one source for this file offers a preview"
+    IDS_TIP_SOURCE_BROWSE   "You can browse the files of this source"
 END
 
 STRINGTABLE 

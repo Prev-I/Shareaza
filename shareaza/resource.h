@@ -996,6 +996,15 @@
 #define IDS_TIP_FILE_UNSTABLE           8336
 #define IDS_TIP_UNTRUSTED               8337
 #define IDS_TIP_FREE_SPACE              8338
+#define IDS_TIP_SOURCE_NOT_BUSY         8339
+#define IDS_TIP_SOURCE_DIRECT           8340
+#define IDS_TIP_SOURCE_STABLE           8341
+#define IDS_TIP_FILE_NOT_BUSY           8342
+#define IDS_TIP_FILE_DIRECT             8343
+#define IDS_TIP_FILE_STABLE             8344
+#define IDS_TIP_SOURCE_PREVIEW          8345
+#define IDS_TIP_FILE_PREVIEW            8346
+#define IDS_TIP_SOURCE_BROWSE           8347
 #define IDR_HTML_ABOUT                  12001
 #define IDR_HTML_FILENOTFOUND           12002
 #define IDR_HTML_HASHMISMATCH           12003

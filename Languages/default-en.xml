@@ -2901,6 +2901,15 @@
 		<string id="8336" value="Sources for this file may be unstable"/>
 		<string id="8337" value="Untrusted"/>
 		<string id="8338" value="Free:"/>
+		<string id="8339" value="This source has a free slot"/>
+		<string id="8340" value="This source accepts direct connections"/>
+		<string id="8341" value="This source looks stable"/>
+		<string id="8342" value="At least one source for this file has a free slot"/>
+		<string id="8343" value="At least one source for this file accepts direct connections"/>
+		<string id="8344" value="At least one source for this file looks stable"/>
+		<string id="8345" value="This source offers a preview"/>
+		<string id="8346" value="At least one source for this file offers a preview"/>
+		<string id="8347" value="You can browse the files of this source"/>
 		<string id="12999" value="Client %s has a prohibited user agent &quot;%s&quot;, banning."/>
 		<string id="13000" value="Are you sure you want to delete the selected security rules? This cannot be undone."/>
 		<string id="13001" value="Files shared over the Internet"/>
