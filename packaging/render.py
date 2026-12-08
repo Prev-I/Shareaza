@@ -366,7 +366,17 @@ PLUGIN_DLLS = ("7ZipBuilder", "DocumentReader", "GFLImageServices", "GFLLibraryB
                "ZIPBuilder")
 EXE_SERVERS = ("MediaImageServices", "MediaLibraryBuilder", "MediaPlayer", "WindowsThumbnail")
 SCOOP_UNINSTALL = (
-    ["$ErrorActionPreference = 'Continue'"]
+    ["$ErrorActionPreference = 'Continue'",
+     '# Leave nothing running from the app directory: the client, its EXE servers, and the',
+     '# dllhost.exe surrogate that COM starts for a plugin DLL and keeps for a while.',
+     '# (A process may have loaded its files through the "current" link, so match the app folder.)',
+     '$appRoot = Split-Path -Parent $dir',
+     'foreach ($p in Get-Process) {',
+     '    $held = $false',
+     '    try { $held = [bool]($p.Modules | Where-Object { $_.FileName -like "$appRoot\\*" }) } catch { }',
+     '    if ($held -and $p.Id -ne $PID) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }',
+     '}',
+     'Start-Sleep -Seconds 1']
     + [f'foreach ($n in {", ".join(repr(n) for n in EXE_SERVERS)}) {{',
        '    $exe = "$dir\\$n.exe"',
        '    if (Test-Path $exe) {',
@@ -428,9 +438,13 @@ def scoop_files(r: Release) -> Dict[str, str]:
 
 # ---- output ----
 
-def render(r: Release, outdir: Path) -> list:
+def check_outdir(outdir: Path) -> None:
     if outdir.exists() and (not outdir.is_dir() or any(outdir.iterdir())):
         raise Refused(f"{outdir} exists and is not an empty directory")
+
+
+def render(r: Release, outdir: Path) -> list:
+    check_outdir(outdir)
     written = []
     for sub, files in (("winget", winget_files(r)), ("chocolatey", chocolatey_files(r)),
                        ("scoop", scoop_files(r))):
@@ -448,6 +462,7 @@ def main(argv: list) -> int:
         print(__doc__, file=sys.stderr)
         return 2
     try:
+        check_outdir(Path(argv[2]))
         release = load_release(argv[1])
         paths = render(release, Path(argv[2]))
     except Refused as e:

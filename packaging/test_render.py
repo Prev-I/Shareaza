@@ -205,6 +205,7 @@ class RenderTests(unittest.TestCase):
         self.assertIn("/UnRegServer", script)
         self.assertIn("regsvr32.exe -ArgumentList \"/s /u /n /i:user", script)
         self.assertNotIn("& regsvr32", script)
+        self.assertIn("Stop-Process", script)
         self.assertIn("ImageViewer", script)
         self.assertIn("MediaPlayer", script)
 
@@ -270,14 +271,13 @@ class LoadTests(unittest.TestCase):
         with self.assertRaises(render.Refused):
             render.load_release("latest", boom, boom)
 
-    def test_main_refuses_a_non_empty_outdir(self):
-        rel = good_release()
+    def test_main_refuses_a_non_empty_outdir_before_any_fetch(self):
+        boom = mock.Mock(side_effect=AssertionError("fetched"))
         err = io.StringIO()
         with tempfile.TemporaryDirectory() as d, redirect_stderr(err), \
-                mock.patch.object(render, "fetch_json", return_value=rel), \
-                mock.patch.object(render, "fetch_text", side_effect=lambda u: good_sums() if u.endswith(".txt") else ISS):
+                mock.patch.object(render, "fetch_json", boom), mock.patch.object(render, "load_release", boom):
             (Path(d) / "stale").write_text("x")
-            code = render.main(["render.py", rel["tag_name"], d])
+            code = render.main(["render.py", "v2.7.11.7-previ.12", d])
         self.assertEqual(code, 2)
         self.assertIn("empty directory", err.getvalue())
 
