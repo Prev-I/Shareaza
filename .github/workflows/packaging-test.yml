@@ -225,8 +225,10 @@ jobs:
           }
           if ($install.ExitCode -ne 0) { if (Test-Path $log) { Get-Content $log -Tail 80 }; throw "winget install exited with $($install.ExitCode)" }
           Assert-ShareazaInstalled $version $publisher
-          winget list --id Prev-I.Shareaza --accept-source-agreements
-          winget uninstall --id Prev-I.Shareaza --silent --disable-interactivity
+          # A package installed from a local manifest has no source to be matched
+          # against, so winget lists it by its uninstall key, not by Prev-I.Shareaza.
+          winget list --product-code Shareaza_is1 --accept-source-agreements
+          winget uninstall --product-code Shareaza_is1 --silent --disable-interactivity
           if ($LASTEXITCODE -ne 0) { throw "winget uninstall exited with $LASTEXITCODE" }
           Assert-ShareazaRemoved
 
