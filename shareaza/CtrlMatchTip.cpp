@@ -53,6 +53,7 @@ CMatchTipCtrl::CMatchTipCtrl()
 	: m_pFile	( NULL )
 	, m_pHit	( NULL )
 	, m_nIcon	( 0 )
+	, m_nQueueAt	( 0 )
 {
 }
 
@@ -96,6 +97,58 @@ void CMatchTipCtrl::OnShow()
 
 /////////////////////////////////////////////////////////////////////////////
 // CMatchTipCtrl load from content
+
+// The sentences for each state. A file speaks for its sources: it is busy or
+// firewalled only when no source is free or direct (see CMatchFile::Added), and
+// stable when any source is.
+struct CMatchTipCtrl::CStateIds
+{
+	UINT	nBusy, nNotBusy, nPush, nDirect, nUnstable, nStable, nPreview, nBrowse;
+};
+
+static const CMatchTipCtrl::CStateIds FileIds =
+{
+	IDS_TIP_FILE_BUSY, IDS_TIP_FILE_NOT_BUSY, IDS_TIP_FILE_FIREWALLED, IDS_TIP_FILE_DIRECT,
+	IDS_TIP_FILE_UNSTABLE, IDS_TIP_FILE_STABLE, IDS_TIP_FILE_PREVIEW, 0
+};
+
+static const CMatchTipCtrl::CStateIds HitIds =
+{
+	IDS_TIP_SOURCE_BUSY, IDS_TIP_SOURCE_NOT_BUSY, IDS_TIP_SOURCE_FIREWALLED, IDS_TIP_SOURCE_DIRECT,
+	IDS_TIP_SOURCE_UNSTABLE, IDS_TIP_SOURCE_STABLE, IDS_TIP_SOURCE_PREVIEW, IDS_TIP_SOURCE_BROWSE
+};
+
+// Adds a line for the busy, firewalled, stable, preview and browse icons of the
+// Status column, in its order.
+// An unknown state adds no line.
+void CMatchTipCtrl::LoadStates(const CStateIds& pIds, TRISTATE bBusy, TRISTATE bPush, TRISTATE bStable, BOOL bPreview, BOOL bBrowse)
+{
+	m_pStates.clear();
+
+	const auto Add = [this]( UINT nIcon, UINT nString, BOOL bWarning )
+	{
+		CStateLine pLine = { nIcon, LoadString( nString ), bWarning };
+		m_pStates.push_back( pLine );
+	};
+
+	if ( bBusy != TRI_UNKNOWN )
+		Add( bBusy == TRI_TRUE ? IDI_BUSY : IDI_TICK, bBusy == TRI_TRUE ? pIds.nBusy : pIds.nNotBusy, bBusy == TRI_TRUE );
+
+	// The queue info sits under the busy line
+	m_nQueueAt = (int)m_pStates.size();
+
+	if ( bPush != TRI_UNKNOWN )
+		Add( bPush == TRI_TRUE ? IDI_FIREWALLED : IDI_TICK, bPush == TRI_TRUE ? pIds.nPush : pIds.nDirect, bPush == TRI_TRUE );
+
+	if ( bStable != TRI_UNKNOWN )
+		Add( bStable == TRI_FALSE ? IDI_UNSTABLE : IDI_TICK, bStable == TRI_FALSE ? pIds.nUnstable : pIds.nStable, bStable == TRI_FALSE );
+
+	if ( bPreview )
+		Add( IDI_PREVIEW, pIds.nPreview, FALSE );
+
+	if ( bBrowse )
+		Add( IDI_BROWSE, pIds.nBrowse, FALSE );
+}
 
 void CMatchTipCtrl::LoadFromFile()
 {
@@ -146,32 +199,11 @@ void CMatchTipCtrl::LoadFromFile()
 	m_pFile->GetStatusTip( m_sStatus, m_crStatus );
 	m_pFile->GetUser( m_sUser );
 
-	if (m_pFile->m_bBusy == 2)
-	{
-		LoadString( m_sBusy, IDS_TIP_FILE_BUSY );
-	}
+	// A file with one hit shows that hit's icons (CMatchCtrl::DrawStatus)
+	if ( const CQueryHit* pOnly = ( m_pFile->GetFilteredCount() == 1 ) ? m_pFile->GetBest() : NULL )
+		LoadStates( HitIds, pOnly->m_bBusy, pOnly->m_bPush, pOnly->m_bStable, pOnly->m_bPreview, pOnly->m_bBrowseHost );
 	else
-	{
-		m_sBusy.Empty();
-	}
-
-	if (m_pFile->m_bPush == 2)
-	{
-		LoadString( m_sPush, IDS_TIP_FILE_FIREWALLED );
-	}
-	else
-	{
-		m_sPush.Empty();
-	}
-
-	if (m_pFile->m_bStable == 1)
-	{
-		LoadString( m_sUnstable, IDS_TIP_FILE_UNSTABLE );
-	}
-	else
-	{
-		m_sUnstable.Empty();
-	}
+		LoadStates( FileIds, m_pFile->m_bBusy, m_pFile->m_bPush, m_pFile->m_bStable, m_pFile->m_bPreview, FALSE );
 }
 
 void CMatchTipCtrl::LoadFromHit()
@@ -283,32 +315,7 @@ void CMatchTipCtrl::LoadFromHit()
 	m_sCountryCode = m_pHit->m_sCountry;
 	m_sCountry = theApp.GetCountryName( m_pHit->m_pAddress );
 
-	if (m_pHit->m_bBusy == 2)
-	{
-		LoadString( m_sBusy, IDS_TIP_SOURCE_BUSY );
-	}
-	else
-	{
-		m_sBusy.Empty();
-	}
-
-	if (m_pHit->m_bPush == 2)
-	{
-		LoadString( m_sPush, IDS_TIP_SOURCE_FIREWALLED );
-	}
-	else
-	{
-		m_sPush.Empty();
-	}
-
-	if (m_pHit->m_bStable == 1)
-	{
-		LoadString( m_sUnstable, IDS_TIP_SOURCE_UNSTABLE );
-	}
-	else
-	{
-		m_sUnstable.Empty();
-	}
+	LoadStates( HitIds, m_pHit->m_bBusy, m_pHit->m_bPush, m_pHit->m_bStable, m_pHit->m_bPreview, m_pHit->m_bBrowseHost );
 }
 
 BOOL CMatchTipCtrl::LoadTypeInfo()
@@ -387,40 +394,23 @@ void CMatchTipCtrl::OnCalcSize(CDC* pDC)
 		}
 	}
 
-	// Busy/Firewalled/unstable warnings. Queue info.
-	if ( m_sBusy.GetLength() || m_sPush.GetLength() || m_sUnstable.GetLength() || m_sQueue.GetLength() )
+	// Status lines and queue info
+	if ( ! m_pStates.empty() || m_sQueue.GetLength() )
 	{
 		m_sz.cy += TIP_RULE;
 
-		if ( m_sBusy.GetLength() )
+		for ( int i = 0; i <= (int)m_pStates.size(); i++ )
 		{
-			pDC->SelectObject( &CoolInterface.m_fntBold );
-			AddSize( pDC, m_sBusy, 20 );
-			pDC->SelectObject( &CoolInterface.m_fntNormal );
-			m_sz.cy += max( 16, TIP_TEXTHEIGHT );
-		}
+			if ( i == m_nQueueAt && m_sQueue.GetLength() )
+			{
+				AddSize( pDC, m_sQueue, m_pStates.empty() ? 0 : 20 ); // Align queue info with the lines (if present)
+				m_sz.cy += TIP_TEXTHEIGHT;
+			}
 
-		if ( m_sQueue.GetLength() )
-		{
-			if ( m_sBusy.GetLength() || m_sPush.GetLength() || m_sUnstable.GetLength() ) // Align queue info with above (if present)
-				AddSize( pDC, m_sQueue, 20 );
-			else
-				AddSize( pDC, m_sQueue );
-			m_sz.cy += TIP_TEXTHEIGHT;
-		}
+			if ( i == (int)m_pStates.size() ) break;
 
-		if ( m_sPush.GetLength() )
-		{
-			pDC->SelectObject( &CoolInterface.m_fntBold );
-			AddSize( pDC, m_sPush, 20 );
-			pDC->SelectObject( &CoolInterface.m_fntNormal );
-			m_sz.cy += max( 16, TIP_TEXTHEIGHT );
-		}
-
-		if ( m_sUnstable.GetLength() )
-		{
-			pDC->SelectObject( &CoolInterface.m_fntBold );
-			AddSize( pDC, m_sUnstable, 20 );
+			pDC->SelectObject( m_pStates[ i ].bWarning ? &CoolInterface.m_fntBold : &CoolInterface.m_fntNormal );
+			AddSize( pDC, m_pStates[ i ].sText, 20 );
 			pDC->SelectObject( &CoolInterface.m_fntNormal );
 			m_sz.cy += max( 16, TIP_TEXTHEIGHT );
 		}
@@ -554,67 +544,44 @@ void CMatchTipCtrl::OnPaint(CDC* pDC)
 		}
 	}
 
-	//Busy, firewalled, unstabled warnings. Queue info
-	if ( m_sBusy.GetLength() || m_sPush.GetLength() || m_sUnstable.GetLength() || m_sQueue.GetLength() )
+	//Status lines (warnings in bold) and queue info
+	if ( ! m_pStates.empty() || m_sQueue.GetLength() )
 	{
 		DrawRule( pDC, &pt );
 
-		pDC->SetTextColor( CoolInterface.m_crTipWarnings );
-		pDC->SelectObject( &CoolInterface.m_fntBold );
-
-		//Source busy warning
-		if (m_sBusy.GetLength())
+		for ( int i = 0; i <= (int)m_pStates.size(); i++ )
 		{
-			CoolInterface.Draw( pDC, IDI_BUSY, 16, pt.x, pt.y, CoolInterface.m_crTipBack );
-			pDC->ExcludeClipRect( pt.x, pt.y, pt.x + 16, pt.y + 16 );
-			pt.x += 20;
-			DrawText( pDC, &pt, m_sBusy);
-			pt.x -= 20;
-			pt.y += max( 16, TIP_TEXTHEIGHT );
-		}
-
-		pDC->SetTextColor( CoolInterface.m_crTipText );
-		pDC->SelectObject( &CoolInterface.m_fntNormal );
-
-		//Queue info
-		if ( m_sQueue.GetLength() )
-		{
-			if ( m_sBusy.GetLength() || m_sPush.GetLength() || m_sUnstable.GetLength() ) // Align queue info with above (if present)
+			if ( i == m_nQueueAt && m_sQueue.GetLength() )
 			{
-				pt.x += 20;
-				DrawText( pDC, &pt, m_sQueue );
-				pt.x -= 20;
+				pDC->SetTextColor( CoolInterface.m_crTipText );
+				pDC->SelectObject( &CoolInterface.m_fntNormal );
+				if ( ! m_pStates.empty() ) // Align queue info with the lines (if present)
+				{
+					pt.x += 20;
+					DrawText( pDC, &pt, m_sQueue );
+					pt.x -= 20;
+				}
+				else
+					DrawText( pDC, &pt, m_sQueue );
+
+				pt.y += TIP_TEXTHEIGHT;
 			}
-			else
-				DrawText( pDC, &pt, m_sQueue );
 
-			pt.y += TIP_TEXTHEIGHT;
-		}
+			if ( i == (int)m_pStates.size() ) break;
 
-		pDC->SetTextColor( CoolInterface.m_crTipWarnings );
-		pDC->SelectObject( &CoolInterface.m_fntBold );
+			const CStateLine& pLine = m_pStates[ i ];
 
-		//Source firewalled warning
-		if (m_sPush.GetLength())
-		{
-			CoolInterface.Draw( pDC, IDI_FIREWALLED, 16, pt.x, pt.y, CoolInterface.m_crTipBack );
+			pDC->SetTextColor( pLine.bWarning ? CoolInterface.m_crTipWarnings : CoolInterface.m_crTipText );
+			pDC->SelectObject( pLine.bWarning ? &CoolInterface.m_fntBold : &CoolInterface.m_fntNormal );
+
+			CoolInterface.Draw( pDC, pLine.nIcon, 16, pt.x, pt.y, CoolInterface.m_crTipBack );
 			pDC->ExcludeClipRect( pt.x, pt.y, pt.x + 16, pt.y + 16 );
 			pt.x += 20;
-			DrawText( pDC, &pt, m_sPush);
+			DrawText( pDC, &pt, pLine.sText );
 			pt.x -= 20;
 			pt.y += max( 16, TIP_TEXTHEIGHT );
 		}
 
-		//Source unstable warning
-		if (m_sUnstable.GetLength())
-		{
-			CoolInterface.Draw( pDC, IDI_UNSTABLE, 16, pt.x, pt.y, CoolInterface.m_crTipBack );
-			pDC->ExcludeClipRect( pt.x, pt.y, pt.x + 16, pt.y + 16 );
-			pt.x += 20;
-			DrawText( pDC, &pt, m_sUnstable);
-			pt.x -= 20;
-			pt.y += max( 16, TIP_TEXTHEIGHT );
-		}
 		pDC->SetTextColor( CoolInterface.m_crTipText );
 		pDC->SelectObject( &CoolInterface.m_fntNormal );
 	}

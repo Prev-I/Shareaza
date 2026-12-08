@@ -37,6 +37,8 @@ public:
 
 	void		Show(CMatchFile* pFile, CQueryHit* pHit);
 
+	struct CStateIds;	// The string IDs of each state line, for a file or a hit
+
 protected:
 	CMatchFile*		m_pFile;
 	CQueryHit*		m_pHit;
@@ -51,9 +53,15 @@ protected:
 	CString			m_sMD5;
 	CString			m_sType;
 	CString			m_sSize;
-	CString			m_sBusy;		// Busy status message
-	CString			m_sPush;		// Firewalled status message
-	CString			m_sUnstable;	// Unstable status message
+	// One line of the status section: an icon and a sentence. A warning is drawn bold.
+	struct CStateLine
+	{
+		UINT		nIcon;
+		CString		sText;
+		BOOL		bWarning;
+	};
+	std::vector< CStateLine >	m_pStates;	// Busy, firewalled, stable, preview and browse lines, in icon order
+	int				m_nQueueAt;		// Number of state lines drawn above the queue info
 	int				m_nIcon;
 	CString			m_sStatus;
 	COLORREF		m_crStatus;
@@ -67,6 +75,7 @@ protected:
 protected:
 	void		LoadFromFile();
 	void		LoadFromHit();
+	void		LoadStates(const CStateIds& pIds, TRISTATE bBusy, TRISTATE bPush, TRISTATE bStable, BOOL bPreview, BOOL bBrowse);
 	BOOL		LoadTypeInfo();
 
 	virtual BOOL OnPrepare();
