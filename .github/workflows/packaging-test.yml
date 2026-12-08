@@ -165,8 +165,7 @@ jobs:
           # The runner image carries an older winget than the manifest schema in use,
           # so bring it to the latest release first.
           try {
-              Install-PackageProvider -Name NuGet -Force | Out-Null
-              Install-Module -Name Microsoft.WinGet.Client -Force -Repository PSGallery
+              Install-Module -Name Microsoft.WinGet.Client -Force
               Repair-WinGetPackageManager -AllUsers -Latest
           } catch { Write-Output "winget update failed: $_" }
           $cmd = Get-Command winget -ErrorAction SilentlyContinue
@@ -186,8 +185,13 @@ jobs:
           $manifest = (Get-ChildItem "$env:RUNNER_TEMP\out\winget\manifests" -Recurse -Directory | Where-Object { Get-ChildItem $_.FullName -Filter *.installer.yaml }).FullName
           $version = ($env:TAG -replace '^v(\d+(\.\d+){3})-previ\.\d+$', '$1')
           $publisher = (Select-String -Path (Get-ChildItem $manifest -Filter *.installer.yaml).FullName -Pattern 'Publisher: "(.+)"').Matches[0].Groups[1].Value
-          winget validate --manifest $manifest
-          if ($LASTEXITCODE -ne 0) { throw "winget validate exited with $LASTEXITCODE" }
+          winget --version
+          $validate = @(winget validate --manifest $manifest 2>&1)
+          $validate | Out-Host
+          # An older client does not know the newest schema header and warns about it
+          # (and exits non-zero). That warning alone is tolerated; any other is not.
+          $other = @($validate | Where-Object { $_ -match 'Warning|Error' -and $_ -notmatch 'schema header URL does not match' })
+          if ($other.Count -or -not ($validate -match 'validation succeeded')) { throw "winget validate: $($other -join '; ')" }
           winget settings --enable LocalManifestFiles
           winget install --manifest $manifest --silent --accept-package-agreements --disable-interactivity
           if ($LASTEXITCODE -ne 0) { throw "winget install exited with $LASTEXITCODE" }
