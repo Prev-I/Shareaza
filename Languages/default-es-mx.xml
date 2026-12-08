@@ -4142,10 +4142,10 @@
 			<control caption="fuentes."/>
 			<control caption="Ocultar:"/>
 			<control caption="Ocupados"/>
-			<control caption="Usuarios firewalled/push"/>
-			<control caption="Inestables"/>
 			<control caption="Resultados erroneos"/>
+			<control caption="Usuarios firewalled/push"/>
 			<control caption="Archivos que ya tienes"/>
+			<control caption="Inestables"/>
 			<control caption="Resultados falsos"/>
 			<control caption="Archivos DRM"/>
 			<control caption="Resultados para adultos"/>

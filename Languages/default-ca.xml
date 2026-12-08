@@ -4142,10 +4142,10 @@
 			<control caption="fonts."/>
 			<control caption="_Oculta:"/>
 			<control caption="Ocupats"/>
-			<control caption="Usuaris amb tallafocs/push"/>
-			<control caption="Inestables"/>
 			<control caption="Resultats erronis"/>
+			<control caption="Usuaris amb tallafocs/push"/>
 			<control caption="Arxius que ja tens"/>
+			<control caption="Inestables"/>
 			<control caption="Resultats falsos"/>
 			<control caption="Arxius DRM"/>
 			<control caption="Arxius per a adults"/>

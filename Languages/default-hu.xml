@@ -4142,10 +4142,10 @@
 			<control caption="forrással."/>
 			<control caption="_Elrejtés"/>
 			<control caption="Forgalmas kiszolgálók"/>
-			<control caption="Passzív kiszolgálók"/>
-			<control caption="Labilis kiszolgálók"/>
 			<control caption="Nem hozzáillő találatok"/>
+			<control caption="Passzív kiszolgálók"/>
 			<control caption="Már meglévő fájlok"/>
+			<control caption="Labilis kiszolgálók"/>
 			<control caption="Hamis találatok"/>
 			<control caption="DRM fájlok"/>
 			<control caption="Felnőtt tartalom"/>

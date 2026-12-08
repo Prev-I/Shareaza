@@ -4144,8 +4144,8 @@
 			<control caption="Zauzete hostove"/>
 			<control caption="Non-matching files"/>
 			<control caption="Firewalled/push hosts"/>
-			<control caption="Nestabilne hostove"/>
 			<control caption="Datoteke koje već imate"/>
+			<control caption="Nestabilne hostove"/>
 			<control caption="Lažne rezultate"/>
 			<control caption="DRM files"/>
 			<control caption="Adult results"/>

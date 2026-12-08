@@ -4142,10 +4142,10 @@
 			<control caption="kilder."/>
 			<control caption="_Skjul:"/>
 			<control caption="Opptatt vert"/>
-			<control caption="Bak brannmur/push-verter"/>
-			<control caption="Ustabile verter"/>
 			<control caption="Ikke liknende filer"/>
+			<control caption="Bak brannmur/push-verter"/>
 			<control caption="Filer du allerede har"/>
+			<control caption="Ustabile verter"/>
 			<control caption="Falske resultat"/>
 			<control caption="DRM files"/>
 			<control caption="Adult results"/>

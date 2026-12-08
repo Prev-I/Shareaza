@@ -4143,10 +4143,10 @@
 			<control caption="allikaga."/>
 			<control caption="_Peida:"/>
 			<control caption="Hõivatud serverid"/>
-			<control caption="Tulemüüritud/peidetud serverid"/>
-			<control caption="Ebastabiilsed serverid"/>
 			<control caption="Ebasobivad failid"/>
+			<control caption="Tulemüüritud/peidetud serverid"/>
 			<control caption="Failid, mis sul juba on"/>
+			<control caption="Ebastabiilsed serverid"/>
 			<control caption="Võlts tulemused"/>
 			<control caption="DRM failid"/>
 			<control caption="Täiskasvanu tulemused"/>

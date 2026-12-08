@@ -4142,13 +4142,13 @@
 			<control caption="مصدر"/>
 			<control caption=":إ_خفاء"/>
 			<control caption="المضيفون المشغولون"/>
-			<control caption="المضيفون المنهكون/أو خلف جدار ناري"/>
-			<control caption="المضيفون الغير مستقرين"/>
 			<control caption="الملفات الغير مطابقة"/>
+			<control caption="المضيفون المنهكون/أو خلف جدار ناري"/>
 			<control caption="الملفات التي لديك مسبقا"/>
+			<control caption="المضيفون الغير مستقرين"/>
 			<control caption="النتائج المزيفة"/>
-			<control caption="فرز الآن"/>
-			<control caption="إلغاء الأمر"/>
+			<control/>
+			<control/>
 			<control caption="ملفات مشبوهة"/>
 			<control/>
 			<control/>

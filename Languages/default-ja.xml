@@ -4143,10 +4143,10 @@
 			<control caption="ソース"/>
 			<control caption="非表示(_H):"/>
 			<control caption="ビジー状態のホスト"/>
-			<control caption="FW/プッシュ ホスト"/>
-			<control caption="不安定なホスト"/>
 			<control caption="一致しないファイル"/>
+			<control caption="FW/プッシュ ホスト"/>
 			<control caption="既に所有しているファイル"/>
+			<control caption="不安定なホスト"/>
 			<control caption="役に立たない結果"/>
 			<control caption="DRMファイル"/>
 			<control caption="アダルトファイル"/>

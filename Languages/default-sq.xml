@@ -4142,10 +4142,10 @@
 			<control caption="burime."/>
 			<control caption="_Fshehje:"/>
 			<control caption="Hostet e zëna"/>
-			<control caption="Hoste në fajruoll/shtytje"/>
-			<control caption="Hostet e lëkundura"/>
 			<control caption="Skedat jo të njëjta"/>
+			<control caption="Hoste në fajruoll/shtytje"/>
 			<control caption="Skedat e mëparshme"/>
+			<control caption="Hostet e lëkundura"/>
 			<control caption="Rezultate false"/>
 			<control caption="Skedat DRM"/>
 			<control caption="Rezultate për të rritur"/>

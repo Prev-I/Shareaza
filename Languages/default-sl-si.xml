@@ -4144,10 +4144,10 @@
 			<control caption="viri."/>
 			<control caption="_Skrij:"/>
 			<control caption="Zaposlene gostitelje"/>
-			<control caption="Gost. za požarnim zidom ali potisne"/>
-			<control caption="Nestabilne gostitelje"/>
 			<control caption="Datot., ki se ne ujemajo s filtrom"/>
+			<control caption="Gost. za požarnim zidom ali potisne"/>
 			<control caption="Datot., ki jih že imate"/>
+			<control caption="Nestabilne gostitelje"/>
 			<control caption="Lažne rezultate"/>
 			<control caption="DRM datoteke"/>
 			<control caption="Rezultati za odrasle"/>

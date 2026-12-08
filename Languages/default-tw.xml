@@ -4095,10 +4095,10 @@ Shareaza 在搜尋時忽略標點符號與萬用字元，只使用您鍵入的�
 			<control caption="來源。"/>
 			<control caption="隱藏："/>
 			<control caption="忙碌中的主機"/>
-			<control caption="受到防火牆保護/推播主機"/>
-			<control caption="不穩定的主機"/>
 			<control caption="不吻合的檔案"/>
+			<control caption="受到防火牆保護/推播主機"/>
 			<control caption="您已經擁有的檔案"/>
+			<control caption="不穩定的主機"/>
 			<control caption="假的結果"/>
 			<control caption="DRM 檔案"/>
 			<control caption="成人內容搜尋結果"/>

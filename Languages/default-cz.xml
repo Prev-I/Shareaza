@@ -4145,10 +4145,10 @@
 			<control caption="zdroje."/>
 			<control caption="_Skrýt:"/>
 			<control caption="Aktivní hostitelé"/>
-			<control caption="Hostitelé za firewallem"/>
-			<control caption="Nestálí hostitelé"/>
 			<control caption="Neodpovídající soubory"/>
+			<control caption="Hostitelé za firewallem"/>
 			<control caption="Soubory které již máte"/>
+			<control caption="Nestálí hostitelé"/>
 			<control caption="Falešné výsledky"/>
 			<control caption="Soubory s DRM"/>
 			<control caption="Obsah pro dospělé"/>

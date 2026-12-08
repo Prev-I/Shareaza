@@ -4142,10 +4142,10 @@
 			<control caption="källor."/>
 			<control caption="_Dölj:"/>
 			<control caption="Upptagna värdar"/>
-			<control caption="Värdar bakom brandvägg"/>
-			<control caption="Instabila värdar"/>
 			<control caption="Filer som inte matchar"/>
+			<control caption="Värdar bakom brandvägg"/>
 			<control caption="Filer du redan har"/>
+			<control caption="Instabila värdar"/>
 			<control caption="Bluffresultat"/>
 			<control caption="DRM filer"/>
 			<control caption="Filer med åldersgräns"/>
