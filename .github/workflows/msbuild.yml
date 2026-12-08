@@ -8,6 +8,8 @@ on:
     paths-ignore:
       - '*.md'
       - 'docs/**'
+      - 'packaging/**'
+      - '.github/workflows/packaging-test.yml'
       - '.github/workflows/oracle-wine.yml'
       - '.github/workflows/oracle-windows.yml'
 

@@ -101,7 +101,7 @@ jobs:
           Write-Output "App directory: $app"
           Get-ChildItem $app | Select-Object Name, Length | Format-Table -AutoSize | Out-String | Write-Output
           Write-Output "$((Get-ChildItem $app -Recurse -File).Count) files in total"
-          foreach ($f in 'Shareaza.exe', 'Plugins', 'Schemas', 'Skins') {
+          foreach ($f in 'Shareaza.exe', 'ImageViewer.dll', 'Schemas', 'Skins') {
               if (-not (Test-Path (Join-Path $app $f))) { throw "$f is missing from $app" }
           }
           Write-Output 'Inno Setup extractor in use:'
@@ -162,16 +162,14 @@ jobs:
       id: winget
       shell: pwsh
       run: |
+          # The runner image carries an older winget than the manifest schema in use,
+          # so bring it to the latest release first.
+          try {
+              Install-PackageProvider -Name NuGet -Force | Out-Null
+              Install-Module -Name Microsoft.WinGet.Client -Force -Repository PSGallery
+              Repair-WinGetPackageManager -AllUsers -Latest
+          } catch { Write-Output "winget update failed: $_" }
           $cmd = Get-Command winget -ErrorAction SilentlyContinue
-          if (-not $cmd) {
-              Write-Output 'winget is not on this runner; trying Microsoft.WinGet.Client.'
-              try {
-                  Install-PackageProvider -Name NuGet -Force | Out-Null
-                  Install-Module -Name Microsoft.WinGet.Client -Force -Repository PSGallery
-                  Repair-WinGetPackageManager -AllUsers -Latest
-              } catch { Write-Output "bootstrap failed: $_" }
-              $cmd = Get-Command winget -ErrorAction SilentlyContinue
-          }
           if ($cmd) {
               winget --version
               "usable=true" >> $env:GITHUB_OUTPUT
