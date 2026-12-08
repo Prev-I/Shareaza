@@ -191,6 +191,8 @@ void CSearchPanel::ShowSearch(const CManagedSearch* pManaged)
 {
 	if ( ! pManaged )
 	{
+		if ( m_bAdvanced )
+			m_boxAdvanced.TickEnabledNetworks();
 		OnSchemaChange();
 		return;
 	}
@@ -759,6 +761,15 @@ CSearchAdvancedBox::CSearchAdvancedBox()
 
 CSearchAdvancedBox::~CSearchAdvancedBox()
 {
+}
+
+// A new search starts with the networks that are switched on today
+void CSearchAdvancedBox::TickEnabledNetworks()
+{
+	m_wndCheckBoxG2.SetCheck( Settings.Gnutella2.EnableToday ? BST_CHECKED : BST_UNCHECKED );
+	m_wndCheckBoxG1.SetCheck( Settings.Gnutella1.EnableToday ? BST_CHECKED : BST_UNCHECKED );
+	m_wndCheckBoxED2K.SetCheck( Settings.eDonkey.EnableToday ? BST_CHECKED : BST_UNCHECKED );
+	m_wndCheckBoxDC.SetCheck( Settings.DC.EnableToday ? BST_CHECKED : BST_UNCHECKED );
 }
 
 /////////////////////////////////////////////////////////////////////////////
