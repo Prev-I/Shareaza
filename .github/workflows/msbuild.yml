@@ -156,6 +156,16 @@ jobs:
           $built = @(Get-ChildItem -Path setup\builds -Filter *.exe)
           if ($built.Count -ne 1) { throw "expected one installer in setup\builds, found $($built.Count)" }
           $log = Install-Build $built[0].FullName (Join-Path $env:RUNNER_TEMP 'setup.log')
+          # The uninstall key is what Apps & Features and the package managers read:
+          # it has to name the fork as publisher and point at the fork's pages.
+          $keys = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Shareaza_is1', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Shareaza_is1', 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Shareaza_is1'
+          $arp = @($keys | Where-Object { Test-Path $_ } | ForEach-Object { Get-ItemProperty -Path $_ })
+          if ($arp.Count -ne 1) { throw "expected one Shareaza_is1 uninstall key, found $($arp.Count)" }
+          $arp[0] | Format-List DisplayName, DisplayVersion, Publisher, URLInfoAbout, HelpLink, URLUpdateInfo | Out-String | Write-Output
+          $want = @{ Publisher = 'Prev-I'; URLInfoAbout = 'https://github.com/Prev-I/Shareaza'; HelpLink = 'https://github.com/Prev-I/Shareaza/issues' }
+          foreach ($name in $want.Keys) {
+              if ($arp[0].$name -ne $want[$name]) { throw "Shareaza_is1 $name is '$($arp[0].$name)', expected '$($want[$name])'" }
+          }
           $current = -not ($before | Where-Object { $null -eq $_.Version -or $_.Version -lt $minimum })
           $queued = @($log | Select-String -Pattern 'VC\+\+ runtime: .* needs ')
           if ($current -and $queued.Count) { throw 'the runner has a current runtime, but Setup still queued a download' }

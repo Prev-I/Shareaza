@@ -86,7 +86,7 @@
   #define name internal_name
 #endif
 #define version       GetFileVersion(shareaza)
-#define Publisher     "Shareaza Development Team"
+#define Publisher     "Prev-I"
 #define Description   internal_name + " Ultimate File Sharing"
 #define date          GetDateTimeString('yyyy/mm/dd', '-', '')
 
@@ -167,8 +167,8 @@ AppPublisher={#Publisher}
 AppCopyright=Copyright © Shareaza Development Team 2002-2017, ivan386 2013-2019, Salvatore Ansani 2022-2024, Claudio Previtali (Prev-I) 2026
 
 ; Links to website for software panel
-AppPublisherURL=http://shareaza.sourceforge.net/
-AppSupportURL=http://shareaza.sourceforge.net/?id=support
+AppPublisherURL=https://github.com/Prev-I/Shareaza
+AppSupportURL=https://github.com/Prev-I/Shareaza/issues
 AppUpdatesURL=https://github.com/Prev-I/Shareaza/releases
 
 #if ConfigurationName == "Release"
