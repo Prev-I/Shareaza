@@ -2967,6 +2967,8 @@
 		<string id="16201" value="Received a malformatted query packet from %s, ignoring."/>
 		<string id="16202" value="Received a malformatted query hit packet from %s, ignoring."/>
 		<string id="16203" value="Neighbour %s forwarded a push packet with invalid length, ignoring."/>
+		<string id="16204" value="Ignored a query hit from %s: the hit's address %s is blocked by the IP filter."/>
+		<string id="16205" value="Ignored a UDP query hit from %s: its node address %s differs from the sender."/>
 		<string id="16208" value="Receiving an unexpected query routing table update from neighbour %s."/>
 		<string id="16209" value="Neighbour %s sent an invalid query routing table update, dropping connection."/>
 		<string id="16210" value="Neighbour %s updated its query routing table (%i bit = %lu[%i], %i%% full)."/>

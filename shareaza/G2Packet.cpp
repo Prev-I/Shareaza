@@ -1033,10 +1033,8 @@ BOOL CG2Packet::OnCommonHit(const SOCKADDR_IN* pHost)
 	{
 		if ( !HostCache.Gnutella2.Find( &pHost->sin_addr ) )
 		{
-			theApp.Message( MSG_ERROR, IDS_PROTOCOL_BAD_HIT, (LPCTSTR)HostToString( pHost ) );
-			theApp.Message( MSG_DEBUG, _T("%s != %s"),
-									(LPCTSTR)CString( inet_ntoa( pHits->m_pAddress ) ),
-									(LPCTSTR)CString( inet_ntoa( pHost->sin_addr ) ) );
+			theApp.Message( MSG_INFO, IDS_PROTOCOL_HIT_UDP_MISMATCH, (LPCTSTR)HostToString( pHost ),
+				(LPCTSTR)CString( inet_ntoa( pHits->m_pAddress ) ) );
 
 			DEBUG_ONLY( Debug( _T("Hit sender IP does not match \"Node Address\"") ) );
 
@@ -1049,6 +1047,8 @@ BOOL CG2Packet::OnCommonHit(const SOCKADDR_IN* pHost)
 
 	if ( Security.IsDenied( &pHits->m_pAddress ) )
 	{
+		theApp.Message( MSG_DEBUG, IDS_PROTOCOL_HIT_DENIED, (LPCTSTR)HostToString( pHost ),
+			(LPCTSTR)CString( inet_ntoa( pHits->m_pAddress ) ) );
 		Statistics.Current.Gnutella2.Dropped++;
 		pHits->Delete();
 		return TRUE;

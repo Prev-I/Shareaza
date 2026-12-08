@@ -506,7 +506,8 @@ BOOL CNeighbour::OnCommonHit(CPacket* pPacket)
 
 	if ( Security.IsDenied( &pHits->m_pAddress ) )
 	{
-		theApp.Message( MSG_ERROR, IDS_PROTOCOL_BAD_HIT, (LPCTSTR)m_sAddress );
+		theApp.Message( MSG_DEBUG, IDS_PROTOCOL_HIT_DENIED, (LPCTSTR)m_sAddress,
+			(LPCTSTR)CString( inet_ntoa( pHits->m_pAddress ) ) );
 		m_nDropCount++;
 		if ( m_nProtocol == PROTOCOL_G1 )
 			Statistics.Current.Gnutella1.Dropped++;
