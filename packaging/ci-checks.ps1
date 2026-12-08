@@ -74,56 +74,112 @@ function Assert-NoComRegistrationsUnder([string]$Dir) {
     Write-Output "No COM class or type library entry points into $Dir."
 }
 
-function Assert-NoClassesTreeUnder([string]$Dir) {
-    # The whole HKCU and HKLM Classes trees (class, type library, protocol and file-type
-    # handlers, anything), not just the COM branches: no value may name a file under $Dir.
-    $left = foreach ($root in 'HKCU\Software\Classes', 'HKLM\SOFTWARE\Classes') {
+function Get-ClassesTreeUnder([string]$Dir) {
+    # Every value in the HKCU and HKLM Classes trees (class, type library, protocol and
+    # file-type handlers, anything) and in HKCU\Software\Magnet (the magnet handler list)
+    # that names a file under $Dir.
+    foreach ($root in 'HKCU\Software\Classes', 'HKLM\SOFTWARE\Classes', 'HKCU\Software\Magnet') {
         $out = & reg.exe query $root /s /f $Dir /d 2>$null
         $out | Where-Object { $_ -match [regex]::Escape($Dir) } | ForEach-Object { "$root : $($_.Trim())" }
     }
     $global:LASTEXITCODE = 0
-    $left = @($left)
+}
+
+function Assert-NoClassesTreeUnder([string]$Dir) {
+    $left = @(Get-ClassesTreeUnder $Dir)
     if ($left.Count) {
         $left | Out-Host
-        throw "$($left.Count) values in the Classes trees still point into $Dir"
+        throw "$($left.Count) values in the Classes and Magnet trees still point into $Dir"
     }
-    Write-Output "Nothing in HKCU or HKLM Classes points into $Dir."
+    Write-Output "Nothing in HKCU or HKLM Classes, or HKCU Magnet, points into $Dir."
 }
 
 $script:LibId = '{E3481FE3-E062-4E1C-A23A-62A6D13CBFB8}'
 $script:AppClsId = '{E9B2EF9B-4A0C-451E-801F-257861B87FAD}'
 $script:ForeignExe = 'C:\Program Files\Shareaza\Shareaza.exe'
+$script:ArpHkcu = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Shareaza_is1'
 
-function Get-ForeignPlan {
-    # The keys (default value) another Shareaza registers, in both scopes.
-    foreach ($classes in 'HKCU:\Software\Classes', 'HKLM:\SOFTWARE\Classes') {
-        [pscustomobject]@{ Path = "$classes\TypeLib\$($script:LibId)\1.0\0\win64"; Value = $script:ForeignExe }
-        [pscustomobject]@{ Path = "$classes\CLSID\$($script:AppClsId)\LocalServer32"; Value = "`"$($script:ForeignExe)`"" }
-        [pscustomobject]@{ Path = "$classes\magnet\shell\open\ddeexec\Application"; Value = 'Shareaza' }
+function Get-ForeignEntries([string]$Classes, [string]$Arch) {
+    # The values another Shareaza of architecture $Arch (x64 or x86) writes under $Classes.
+    # Command values are full paths, as the client writes them.
+    $exe = $script:ForeignExe
+    $cmd = "`"$exe`" `"%L`""
+    $clsid = if ($Arch -eq 'x64') { "$Classes\CLSID" } else { "$Classes\WOW6432Node\CLSID" }
+    $tl = "$Classes\TypeLib\$($script:LibId)\1.0\0\" + $(if ($Arch -eq 'x64') { 'win64' } else { 'win32' })
+    [pscustomobject]@{ Path = "$clsid\$($script:AppClsId)\LocalServer32"; Value = "`"$exe`"" }
+    [pscustomobject]@{ Path = $tl; Value = $exe }
+    if ($Arch -eq 'x64') {
+        # Handler keys are shared by both architectures.
+        [pscustomobject]@{ Path = "$Classes\shareaza\shell\open\command"; Value = $cmd }
+        [pscustomobject]@{ Path = "$Classes\magnet\shell\open\command"; Value = $cmd }
+        [pscustomobject]@{ Path = "$Classes\magnet\shell\open\ddeexec\Application"; Value = 'Shareaza' }
     }
 }
 
-function Set-ForeignShareaza {
-    # Overwrites this copy's registration with another copy's, as if that copy had
-    # registered last. Returns what was there, for Restore-ShareazaRegistration.
-    foreach ($e in Get-ForeignPlan) {
-        if (-not (Test-Path -LiteralPath $e.Path)) { throw "$($e.Path) is missing: this copy has not registered it" }
-        $old = (Get-Item -LiteralPath $e.Path).GetValue('')
-        [pscustomobject]@{ Path = $e.Path; Old = $old }
+function Set-PlantedValues($Entries) {
+    # Overwrites (or creates) each value. Returns what was there, for Restore-PlantedValues.
+    foreach ($e in $Entries) {
+        $existed = Test-Path -LiteralPath $e.Path
+        $old = if ($existed) { (Get-Item -LiteralPath $e.Path).GetValue('') } else { $null }
+        [pscustomobject]@{ Path = $e.Path; Existed = $existed; Old = $old }
+        if (-not $existed) { New-Item -Path $e.Path -Force | Out-Null }
         Set-Item -LiteralPath $e.Path -Value $e.Value
     }
 }
 
-function Restore-ShareazaRegistration($Saved) {
-    foreach ($e in $Saved) { Set-Item -LiteralPath $e.Path -Value $e.Old }
+function Restore-PlantedValues($Saved) {
+    foreach ($e in $Saved) {
+        if ($e.Existed) { Set-Item -LiteralPath $e.Path -Value $e.Old }
+        else { Remove-Item -LiteralPath $e.Path -Recurse -Force -ErrorAction SilentlyContinue }
+    }
 }
 
-function Assert-ForeignShareazaIntact {
-    foreach ($e in Get-ForeignPlan) {
-        $now = if (Test-Path -LiteralPath $e.Path) { (Get-Item -LiteralPath $e.Path).GetValue('') } else { $null }
-        if ($now -ne $e.Value) { throw "$($e.Path) was changed or removed: '$now', expected '$($e.Value)'" }
+function Restore-ShareazaRegistration([string]$App) {
+    # What the client does at start: machine registration (elevated) and the per-user emulation.
+    $exe = Join-Path $App 'Shareaza.exe'
+    Start-Process -FilePath $exe -ArgumentList '/RegServer' -Wait
+    Start-Process -FilePath $exe -ArgumentList '/RegServerPerUser' -Wait
+}
+
+function Get-ForeignCases {
+    $hkcu = 'HKCU:\Software\Classes'
+    $hklm = 'HKLM:\SOFTWARE\Classes'
+    [pscustomobject]@{ Name = 'a: another Shareaza in HKCU only'; Entries = @(Get-ForeignEntries $hkcu 'x64'); Arp = $false }
+    [pscustomobject]@{ Name = 'b: another Shareaza in HKLM only'; Entries = @(Get-ForeignEntries $hklm 'x64'); Arp = $false }
+    [pscustomobject]@{ Name = 'c1: another architecture, HKLM WOW6432Node CLSID and typelib win32'; Entries = @(Get-ForeignEntries $hklm 'x86'); Arp = $false }
+    [pscustomobject]@{ Name = 'c2: another architecture, HKCU WOW6432Node CLSID and typelib win32'; Entries = @(Get-ForeignEntries $hkcu 'x86'); Arp = $false }
+    [pscustomobject]@{ Name = 'd: a Shareaza_is1 uninstall key, every value ours'; Entries = @(); Arp = $true }
+}
+
+function Invoke-ForeignCase($Case, [string]$App, [scriptblock]$Uninstaller) {
+    # Plants $Case, runs the manifest's uninstaller script against $App, asserts it
+    # unregistered nothing, the planted values are intact and this copy's are still there.
+    Write-Output "=== $($Case.Name)"
+    $saved = @(Set-PlantedValues $Case.Entries)
+    $arpPlanted = $false
+    try {
+        if ($Case.Arp) { New-Item -Path $script:ArpHkcu -Force | Out-Null; $arpPlanted = $true }
+        $before = @(Get-ClassesTreeUnder $App | Sort-Object)
+        Write-Output "This copy's registry values before: $($before.Count)"
+        if (-not $before.Count) { throw 'this copy has no registrations left to protect' }
+        $dir = $App
+        $log = (& $Uninstaller *>&1 | Out-String)
+        $log | Out-Host
+        if ($log -notmatch 'Another Shareaza is present') { throw "$($Case.Name): the uninstaller did not report another Shareaza" }
+        if ($log -match 'Removing the|/UnregServer|regsvr32') { throw "$($Case.Name): the uninstaller unregistered something" }
+        foreach ($e in $Case.Entries) {
+            $now = if (Test-Path -LiteralPath $e.Path) { (Get-Item -LiteralPath $e.Path).GetValue('') } else { $null }
+            if ($now -ne $e.Value) { throw "$($e.Path) was changed or removed: '$now', expected '$($e.Value)'" }
+        }
+        if ($Case.Arp -and -not (Test-Path -LiteralPath $script:ArpHkcu)) { throw 'the planted Shareaza_is1 key is gone' }
+        $after = @(Get-ClassesTreeUnder $App | Sort-Object)
+        if (($before -join "`n") -ne ($after -join "`n")) { throw "$($Case.Name): this copy's values changed: $($before.Count) before, $($after.Count) after" }
+        Write-Output "OK: nothing unregistered, planted values intact, this copy's $($after.Count) values still present."
+    } finally {
+        if ($arpPlanted) { Remove-Item -LiteralPath $script:ArpHkcu -Recurse -Force -ErrorAction SilentlyContinue }
+        Restore-PlantedValues $saved
+        Restore-ShareazaRegistration $App
     }
-    Write-Output 'The other Shareaza registrations (HKCU and HKLM) are intact.'
 }
 
 function Get-ProcessesUsing([string]$Dir) {

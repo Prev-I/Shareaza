@@ -362,15 +362,16 @@ if ($p.ExitCode -ne 0) {{ throw "Shareaza uninstaller exited with $($p.ExitCode)
 
 # Scoop extracts the installer, so the client registers its plugins and COM servers
 # itself when it starts: for the machine (HKLM) when elevated, per user (HKCU) when
-# not. Scoop knows nothing of either. But COM and URL unregistration delete keys by
-# CLSID, LIBID and protocol name, so they would also remove what a separately
-# installed Shareaza registered. The uninstaller therefore looks, in each of the two
-# scopes, at where the Shareaza type library and Shareaza.Application server point,
-# and unregisters that scope only when the path is under this app's directory.
-# Per-user calls: /UnregServerPerUser (MFC sets m_bRegisterPerUser, which
-# CShareazaApp::ParseCommandLine passes to AfxSetPerUserRegistration), and for the
-# plugin DLLs regsvr32 /n /i:user (they implement DllInstall; /n skips
-# DllRegisterServer). Machine calls: /UnRegServer, /UnregServer, plain regsvr32 /u.
+# not. Scoop knows nothing of either. COM and URL unregistration delete by CLSID, LIBID
+# and protocol name, through HKCR (so also HKCU), and the x86 and x64 builds share the
+# type library key and every handler key. A separately installed Shareaza would be
+# damaged, so the uninstaller is all-or-nothing: it collects every Shareaza registration
+# value that names a file, in both hives and both registry views, and unregisters only
+# when all of them point under this app's directory and no Shareaza_is1 uninstall key
+# exists. Otherwise it unregisters nothing. Per-user calls: /UnregServerPerUser (MFC sets
+# m_bRegisterPerUser, which CShareazaApp::ParseCommandLine passes to
+# AfxSetPerUserRegistration), and for the plugin DLLs regsvr32 /n /i:user (they implement
+# DllInstall; /n skips DllRegisterServer). Machine calls: /UnregServer, regsvr32 /u.
 # regsvr32 is a GUI program, so it is started with -Wait: PowerShell would not wait
 # for it, and Scoop would then try to delete a DLL that regsvr32 still has loaded.
 PLUGIN_DLLS = ("7ZipBuilder", "DocumentReader", "GFLImageServices", "GFLLibraryBuilder",
@@ -381,61 +382,82 @@ EXE_SERVERS = ("MediaImageServices", "MediaLibraryBuilder", "MediaPlayer", "Wind
 LIBID_SHAREAZA = "{E3481FE3-E062-4E1C-A23A-62A6D13CBFB8}"  # shareaza/Shareaza.idl
 CLSID_APPLICATION = "{E9B2EF9B-4A0C-451E-801F-257861B87FAD}"  # ShareazaApplication
 _SCOOP_UNINSTALL_TEXT = r"""$ErrorActionPreference = 'Continue'
+$appRoot = Split-Path -Parent $dir
+function Test-UnderApp([string]$path) { $path.StartsWith("$appRoot\", [StringComparison]::OrdinalIgnoreCase) }
 # Leave nothing running from the app directory: the client, its EXE servers, and the
 # dllhost.exe surrogate that COM starts for a plugin DLL and keeps for a while.
 # (A process may have loaded its files through the "current" link, so match the app folder.)
-$appRoot = Split-Path -Parent $dir
 foreach ($p in Get-Process) {
     $held = $false
-    try { $held = [bool]($p.Modules | Where-Object { $_.FileName -like "$appRoot\*" }) } catch { }
+    try { $held = [bool]($p.Modules | Where-Object { Test-UnderApp $_.FileName }) } catch { }
     if (-not $held -or $p.Id -eq $PID) { continue }
     if ($p.Name -eq 'explorer') { Write-Host "Not stopping explorer (pid $($p.Id)): it holds a file of $appRoot."; continue }
     Write-Host "Stopping $($p.Name) (pid $($p.Id)): it holds a file of $appRoot."
     Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
 }
 Start-Sleep -Seconds 1
-# Unregister a scope only when its Shareaza registration is this copy's.
 $regsvr32 = "$env:SystemRoot\System32\regsvr32.exe"
 $libid = '@LIBID@'
 $appclsid = '@CLSID@'
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-function Get-RegistrationOwner($classes) {
-    $keys = @("$classes\CLSID\$appclsid\LocalServer32", "$classes\WOW6432Node\CLSID\$appclsid\LocalServer32")
-    foreach ($ver in @(Get-ChildItem -LiteralPath "$classes\TypeLib\$libid" -ErrorAction SilentlyContinue)) {
+function Get-PathOf([string]$key) {
+    $v = [string](Get-Item -LiteralPath $key).GetValue('')
+    if ($v -match '^\s*"([^"]+)"') { $v = $Matches[1] }
+    $v
+}
+# Every Shareaza registration value that names a file, in both hives and both registry views.
+$found = @()
+foreach ($scope in @(@{ Hive = 'HKCU'; Classes = 'HKCU:\Software\Classes' }, @{ Hive = 'HKLM'; Classes = 'HKLM:\SOFTWARE\Classes' })) {
+    $c = $scope.Classes
+    $keys = @("$c\CLSID\$appclsid\LocalServer32", "$c\WOW6432Node\CLSID\$appclsid\LocalServer32")
+    foreach ($ver in @(Get-ChildItem -LiteralPath "$c\TypeLib\$libid" -ErrorAction SilentlyContinue)) {
         $keys += "$($ver.PSPath)\0\win64", "$($ver.PSPath)\0\win32"
+    }
+    foreach ($h in @('shareaza', 'magnet', 'ed2k')) {
+        $dde = "$c\$h\shell\open\ddeexec\Application"
+        if ($h -eq 'shareaza' -or ((Test-Path -LiteralPath $dde) -and (Get-PathOf $dde) -like '*Shareaza*')) { $keys += "$c\$h\shell\open\command" }
     }
     foreach ($k in $keys) {
         if (-not (Test-Path -LiteralPath $k)) { continue }
-        $v = [string](Get-Item -LiteralPath $k).GetValue('')
-        if ($v -match '^\s*"([^"]+)"') { $v = $Matches[1] }
-        if ($v.StartsWith("$appRoot\", [StringComparison]::OrdinalIgnoreCase)) { return "$k = $v" }
-        if ($v) { return $null }
-    }
-    return $null
-}
-function Invoke-Unregister($perUser) {
-    $s = if ($perUser) { 'PerUser' } else { '' }
-    foreach ($n in @(@EXE@)) {
-        $exe = "$dir\$n.exe"
-        if (Test-Path $exe) { Write-Host "  $n.exe /UnregServer$s"; Start-Process -FilePath $exe -ArgumentList "/UnregServer$s" -Wait }
-    }
-    if (Test-Path "$dir\Shareaza.exe") { Write-Host "  Shareaza.exe /UnregServer$s"; Start-Process -FilePath "$dir\Shareaza.exe" -ArgumentList "/UnregServer$s" -Wait }
-    $opt = if ($perUser) { '/s /u /n /i:user' } else { '/s /u' }
-    foreach ($n in @(@DLL@)) {
-        $dll = "$dir\$n.dll"
-        if (Test-Path $dll) { Write-Host "  regsvr32 $opt $n.dll"; Start-Process -FilePath $regsvr32 -ArgumentList "$opt `"$dll`"" -Wait }
+        $v = Get-PathOf $k
+        if ($v) { $found += [pscustomobject]@{ Hive = $scope.Hive; Key = $k; Path = $v } }
     }
 }
-foreach ($scope in @(@{ Name = 'per-user (HKCU)'; Classes = 'HKCU:\Software\Classes'; PerUser = $true },
-                     @{ Name = 'machine (HKLM)'; Classes = 'HKLM:\SOFTWARE\Classes'; PerUser = $false })) {
-    $owner = Get-RegistrationOwner $scope.Classes
-    if (-not $owner) {
-        Write-Host "Shareaza registrations, $($scope.Name): none belong to this copy, so none are removed."
-    } elseif (-not $scope.PerUser -and -not $isAdmin) {
-        Write-Host "Shareaza registrations, $($scope.Name): this copy owns them ($owner), but this session is not elevated, so they are left in place."
-    } else {
-        Write-Host "Shareaza registrations, $($scope.Name): this copy owns them ($owner); removing them."
-        Invoke-Unregister $scope.PerUser
+$arp = @(@('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Shareaza_is1',
+           'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Shareaza_is1',
+           'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Shareaza_is1') | Where-Object { Test-Path -LiteralPath $_ })
+$foreign = @($found | Where-Object { -not (Test-UnderApp $_.Path) })
+if ($arp.Count -or $foreign.Count) {
+    Write-Host 'Another Shareaza is present, so no Shareaza registration is removed (that could break it):'
+    foreach ($k in $arp) { Write-Host "  uninstall key $k" }
+    foreach ($f in $foreign) { Write-Host "  $($f.Key) = $($f.Path)" }
+    Write-Host 'Registrations of this copy that are left behind (stale; the other copy re-registers HKCU at its next start):'
+    foreach ($f in @($found | Where-Object { Test-UnderApp $_.Path })) { Write-Host "  $($f.Key) = $($f.Path)" }
+} else {
+    $machine = @($found | Where-Object { $_.Hive -eq 'HKLM' }).Count -gt 0
+    $user = @($found | Where-Object { $_.Hive -eq 'HKCU' }).Count -gt 0
+    if ($machine -and -not $isAdmin) { throw 'Shareaza is registered for the machine (HKLM): run scoop uninstall from an elevated shell.' }
+    function Invoke-Unregister($perUser) {
+        $s = if ($perUser) { 'PerUser' } else { '' }
+        foreach ($n in @(@EXE@)) {
+            $exe = "$dir\$n.exe"
+            if (Test-Path -LiteralPath $exe) { Write-Host "  $n.exe /UnregServer$s"; Start-Process -FilePath $exe -ArgumentList "/UnregServer$s" -Wait }
+        }
+        if (Test-Path -LiteralPath "$dir\Shareaza.exe") { Write-Host "  Shareaza.exe /UnregServer$s"; Start-Process -FilePath "$dir\Shareaza.exe" -ArgumentList "/UnregServer$s" -Wait }
+        $opt = if ($perUser) { '/s /u /n /i:user' } else { '/s /u' }
+        foreach ($n in @(@DLL@)) {
+            $dll = "$dir\$n.dll"
+            if (Test-Path -LiteralPath $dll) { Write-Host "  regsvr32 $opt $n.dll"; Start-Process -FilePath $regsvr32 -ArgumentList "$opt `"$dll`"" -Wait }
+        }
+    }
+    if ($user) { Write-Host 'Removing the per-user (HKCU) Shareaza registrations of this copy.'; Invoke-Unregister $true }
+    if ($machine) { Write-Host 'Removing the machine (HKLM) Shareaza registrations of this copy.'; Invoke-Unregister $false }
+    if (-not $user -and -not $machine) { Write-Host 'No Shareaza registration of this copy found.' }
+    $mh = 'HKCU:\Software\Magnet\Handlers\Shareaza'
+    if (Test-Path -LiteralPath $mh) {
+        $se = [string](Get-ItemProperty -LiteralPath $mh).ShellExecute
+        if ($se -match '^\s*"([^"]+)"') { $se = $Matches[1] }
+        if ($se -and (Test-UnderApp $se)) { Write-Host "Removing $mh"; Remove-Item -LiteralPath $mh -Recurse -Force }
     }
 }"""
 SCOOP_UNINSTALL = (_SCOOP_UNINSTALL_TEXT
@@ -458,8 +480,12 @@ def scoop_files(r: Release) -> Dict[str, str]:
             "Unofficial fork of Shareaza by Prev-I. Not the original Shareaza.",
             "Shareaza keeps its settings and data per user, outside this package: this fork "
             "shares them with any Shareaza already installed. Do not install it beside "
-            "another Shareaza. Uninstalling removes the link handlers (magnet:, ed2k:, "
-            ".torrent ...) that this copy registered.",
+            "another Shareaza. Uninstalling (and 'scoop update') removes the link handlers "
+            "(magnet:, ed2k:, .torrent ...) and COM registrations this copy made, but only "
+            "when no other Shareaza is present: if another copy or a Shareaza_is1 uninstall "
+            "key exists, nothing is unregistered, and this copy's entries stay until the other "
+            "copy next starts. If the client was ever run elevated, uninstall from an elevated "
+            "shell.",
             "Start it with the Start menu shortcut or the 'shareaza-previ' command.",
         ],
         "suggest": {"vcredist": "extras/vcredist2022"},

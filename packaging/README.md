@@ -132,22 +132,36 @@ Shareaza. The manifest says so in `notes`.
 Because the client registers itself, a Scoop user gets registrations that Scoop
 knows nothing about: per user (HKCU) when not elevated, for the machine (HKLM)
 when elevated. The manifest therefore has an `uninstaller.script`. COM and URL
-unregistration delete keys by CLSID, LIBID and protocol name, so they would also
-remove what a separately installed Shareaza registered. The script therefore acts
-on a scope only when that scope's registration belongs to this copy. For each of
-`HKCU\Software\Classes` and `HKLM\SOFTWARE\Classes` it reads the default value of
-`CLSID\{E9B2EF9B-...}\LocalServer32` (the `Shareaza.Application` server) and of
-`TypeLib\{E3481FE3-...}\<version>\0\win64` and `win32` (`LIBID_Shareaza`), and
-treats the scope as this copy's only when the path is under the app directory
-(`scoop\apps\shareaza-previ\`). If a key points elsewhere, the scope is left
-alone. A scope of this copy is unregistered with `/UnregServerPerUser` (HKCU) or
-`/UnRegServer` and `/UnregServer` (HKLM) on `Shareaza.exe` and the four EXE servers,
-and `regsvr32 /s /u /n /i:user` (HKCU; plugins implement `DllInstall`, `/n` skips
-`DllRegisterServer`) or `regsvr32 /s /u` (HKLM) on each plugin DLL. The machine
-variants need an elevated session; otherwise the script says so and leaves them.
-It prints what it does. Uninstalling removes the link handlers (magnet:, ed2k:,
-.torrent ...) this copy registered. The shim is named `shareaza-previ`, so it
-cannot collide with the original's `Shareaza`.
+unregistration delete by CLSID, LIBID and protocol name, through `HKCR` (so also
+HKCU), and the x86 and x64 builds share the type library key and every handler key;
+a separately installed Shareaza would be damaged. The script is therefore
+all-or-nothing. It collects every Shareaza registration value that names a file, in
+`HKCU\Software\Classes` and `HKLM\SOFTWARE\Classes`, for both architectures:
+`CLSID\{E9B2EF9B-...}\LocalServer32` and its `WOW6432Node` twin,
+`TypeLib\{E3481FE3-...}\<version>\0\win64` and `win32`, and the
+`shell\open\command` of the `shareaza:`, `magnet:` and `ed2k:` handlers (the last two
+only when their `ddeexec` Application names Shareaza). It also looks for a
+`Shareaza_is1` uninstall key. If that key exists, or any collected value points
+outside `scoop\apps\shareaza-previ\`, it unregisters nothing, says that another
+Shareaza is present and lists this copy's values, which are now stale (the other copy
+re-registers HKCU at its next start). Otherwise it unregisters: `Shareaza.exe` and the
+four EXE servers get `/UnregServerPerUser` (HKCU values found) or `/UnregServer`
+(HKLM values found), and each plugin DLL gets `regsvr32 /s /u /n /i:user` (plugins
+implement `DllInstall`, `/n` skips `DllRegisterServer`) or `regsvr32 /s /u`. If HKLM
+values exist and the session is not elevated, the script throws, so the uninstall
+aborts while the binaries still exist: run `scoop uninstall` from an elevated shell
+if the client was ever run elevated. It then removes `HKCU\Software\Magnet\Handlers\Shareaza`
+if its `ShellExecute` value points into the app directory. Plugin CLSIDs are not
+checked; the client re-registers them at start (`Shareaza.cpp`, "Test and re-register
+plugins"). Mixed installs (another Shareaza present, either architecture) therefore
+leave this copy's registrations behind until the other copy next starts.
+
+`scoop update` runs the same script: Scoop uninstalls the old version with the old
+manifest's `uninstaller.script` before it installs the new one (`scoop-update.ps1`,
+`Invoke-Installer ... -Uninstall`), unless it first finds a running process from the app
+directory and skips the update. The client's registrations come back the next time it
+starts. The shim is named `shareaza-previ`, so it cannot collide with the original's
+`Shareaza`.
 
 ## Test
 
@@ -159,13 +173,16 @@ The Windows runner is elevated, unlike a normal Scoop user. So after the first
 start the Scoop job asserts that at least 15 COM classes point into the app
 directory (registered for the machine). It then registers three plugins and one
 EXE server per user and runs `Shareaza.exe /RegServerPerUser`, to stand in for an
-unelevated start. A guard step then overwrites this copy's type library,
-Application server and `magnet:` handler, in HKCU and HKLM, with values pointing to
-`C:\Program Files\Shareaza` (as if another copy registered last), runs the
-manifest's uninstaller script and asserts that those values survive and that it
-reported unregistering nothing; it then restores this copy's values. The uninstall
-that follows asserts that no value in the HKCU and HKLM `Classes` trees points into
-the app directory any more. The per-user part is an emulation: the client's own
+unelevated start. A guard step then runs the manifest's uninstaller script against five planted
+cases and asserts, for each, that it unregisters nothing, the planted values survive
+and every value of this copy is still there. The cases: another Shareaza's values (full
+paths under `C:\Program Files\Shareaza`) in HKCU only; in HKLM only; only in the
+other architecture's keys (`WOW6432Node` CLSID, typelib `win32`), in HKLM and in HKCU;
+and a `Shareaza_is1` key with every value ours. Between cases, and before the real
+uninstall, `Shareaza.exe /RegServer` and `/RegServerPerUser` restore this copy's
+registrations. The real uninstall that follows asserts that no value in the HKCU and
+HKLM `Classes` trees or in `HKCU\Software\Magnet` points into the app directory any
+more. The per-user part is an emulation: the client's own
 unelevated start is not run. The Chocolatey and winget jobs assert the
 `Shareaza_is1` uninstall key, its version and its publisher, and that it is
 gone afterwards. Nothing in the workflow checks the unattended first run of a

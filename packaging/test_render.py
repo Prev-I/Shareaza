@@ -211,20 +211,33 @@ class RenderTests(unittest.TestCase):
         self.assertIn("ImageViewer", script)
         self.assertIn("MediaPlayer", script)
 
-    def test_scoop_uninstall_unregisters_only_what_this_copy_owns(self):
+    def test_scoop_uninstall_is_all_or_nothing(self):
         m = json.loads(self.text("scoop/shareaza-previ.json"))
         script = "\n".join(m["uninstaller"]["script"])
         self.assertIn(render.LIBID_SHAREAZA, script)
         self.assertIn(render.CLSID_APPLICATION, script)
         self.assertIn("HKCU:\\Software\\Classes", script)
         self.assertIn("HKLM:\\SOFTWARE\\Classes", script)
-        # One owner check per scope, and the only unregistration sits behind it.
-        self.assertIn("Get-RegistrationOwner $scope.Classes", script)
-        self.assertIn('StartsWith("$appRoot\\"', script)
-        self.assertEqual(script.count("Invoke-Unregister $scope.PerUser"), 1)
+        self.assertIn("WOW6432Node\\CLSID", script)
+        self.assertIn("\\0\\win32", script)
+        self.assertIn("Shareaza_is1", script)
+        self.assertIn("Software\\Magnet\\Handlers\\Shareaza", script)
+        # The check precedes every unregistration, which sits in the one else branch.
+        self.assertIn("if ($arp.Count -or $foreign.Count)", script)
+        self.assertIn("Another Shareaza is present", script)
+        self.assertLess(script.index("$arp.Count -or $foreign.Count"), script.index("Invoke-Unregister $true"))
+        self.assertEqual(script.count("Invoke-Unregister $"), 2)  # the two calls
         self.assertEqual(script.count("Start-Process"), 3)
-        self.assertIn("none belong to this copy", script)
-        self.assertIn("-not $isAdmin", script)
+        self.assertIn("throw 'Shareaza is registered for the machine (HKLM): run scoop uninstall from an elevated shell.'", script)
+        self.assertLess(script.index("throw 'Shareaza is registered"), script.index("Invoke-Unregister $true"))
+
+    def test_scoop_uninstall_matches_paths_literally(self):
+        m = json.loads(self.text("scoop/shareaza-previ.json"))
+        script = "\n".join(m["uninstaller"]["script"])
+        self.assertIn('StartsWith("$appRoot\\", [StringComparison]::OrdinalIgnoreCase)', script)
+        self.assertNotIn("-like \"$appRoot", script)
+        self.assertNotRegex(script, r"Test-Path (?!-LiteralPath)")
+        self.assertIn("Test-Path -LiteralPath", script)
 
     def test_scoop_uninstall_names_what_it_stops_and_spares_explorer(self):
         m = json.loads(self.text("scoop/shareaza-previ.json"))
