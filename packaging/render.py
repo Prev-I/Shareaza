@@ -428,15 +428,15 @@ $arp = @(@('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Shareaza_i
            'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Shareaza_is1') | Where-Object { Test-Path -LiteralPath $_ })
 $foreign = @($found | Where-Object { -not (Test-UnderApp $_.Path) })
 if ($arp.Count -or $foreign.Count) {
-    Write-Host 'Another Shareaza is present, so no Shareaza registration is removed (that could break it):'
+    Write-Host 'Another Shareaza, or a Shareaza registration that is not this copy''s, is present, so no Shareaza registration is removed (that could break it):'
     foreach ($k in $arp) { Write-Host "  uninstall key $k" }
     foreach ($f in $foreign) { Write-Host "  $($f.Key) = $($f.Path)" }
-    Write-Host 'Registrations of this copy that are left behind (stale; the other copy re-registers HKCU at its next start):'
+    Write-Host 'Registrations of this copy that are left behind (stale). They stay until the other copy re-registers them (an unelevated start rewrites HKCU, an elevated one HKLM); entries in the other architecture''s registry view stay until removed by hand:'
     foreach ($f in @($found | Where-Object { Test-UnderApp $_.Path })) { Write-Host "  $($f.Key) = $($f.Path)" }
 } else {
     $machine = @($found | Where-Object { $_.Hive -eq 'HKLM' }).Count -gt 0
     $user = @($found | Where-Object { $_.Hive -eq 'HKCU' }).Count -gt 0
-    if ($machine -and -not $isAdmin) { throw 'Shareaza is registered for the machine (HKLM): run scoop uninstall from an elevated shell.' }
+    if ($machine -and -not $isAdmin) { throw 'Shareaza is registered for the machine (HKLM): run ''scoop uninstall'' or ''scoop update'' from an elevated shell.' }
     function Invoke-Unregister($perUser) {
         $s = if ($perUser) { 'PerUser' } else { '' }
         foreach ($n in @(@EXE@)) {
@@ -484,8 +484,10 @@ def scoop_files(r: Release) -> Dict[str, str]:
             "(magnet:, ed2k:, .torrent ...) and COM registrations this copy made, but only "
             "when no other Shareaza is present: if another copy or a Shareaza_is1 uninstall "
             "key exists, nothing is unregistered, and this copy's entries stay until the other "
-            "copy next starts. If the client was ever run elevated, uninstall from an elevated "
-            "shell.",
+            "copy re-registers them (an unelevated start rewrites HKCU, an elevated one HKLM); "
+            "entries in the other architecture's registry view stay until removed by hand, and "
+            "the script lists them. If the client was ever run elevated, uninstall and update "
+            "from an elevated shell.",
             "Start it with the Start menu shortcut or the 'shareaza-previ' command.",
         ],
         "suggest": {"vcredist": "extras/vcredist2022"},

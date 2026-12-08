@@ -143,18 +143,24 @@ all-or-nothing. It collects every Shareaza registration value that names a file,
 only when their `ddeexec` Application names Shareaza). It also looks for a
 `Shareaza_is1` uninstall key. If that key exists, or any collected value points
 outside `scoop\apps\shareaza-previ\`, it unregisters nothing, says that another
-Shareaza is present and lists this copy's values, which are now stale (the other copy
-re-registers HKCU at its next start). Otherwise it unregisters: `Shareaza.exe` and the
+Shareaza is present and lists this copy's values, which are now stale: they stay until
+the other copy re-registers them (an unelevated start rewrites HKCU, an elevated one
+HKLM), and entries in the other architecture's registry view stay until removed by hand.
+Otherwise it unregisters: `Shareaza.exe` and the
 four EXE servers get `/UnregServerPerUser` (HKCU values found) or `/UnregServer`
 (HKLM values found), and each plugin DLL gets `regsvr32 /s /u /n /i:user` (plugins
 implement `DllInstall`, `/n` skips `DllRegisterServer`) or `regsvr32 /s /u`. If HKLM
 values exist and the session is not elevated, the script throws, so the uninstall
-aborts while the binaries still exist: run `scoop uninstall` from an elevated shell
-if the client was ever run elevated. It then removes `HKCU\Software\Magnet\Handlers\Shareaza`
+aborts while the binaries still exist: run `scoop uninstall` or `scoop update` from an
+elevated shell if the client was ever run elevated. It then removes `HKCU\Software\Magnet\Handlers\Shareaza`
 if its `ShellExecute` value points into the app directory. Plugin CLSIDs are not
-checked; the client re-registers them at start (`Shareaza.cpp`, "Test and re-register
-plugins"). Mixed installs (another Shareaza present, either architecture) therefore
-leave this copy's registrations behind until the other copy next starts.
+checked; the client re-registers them only on its first run or when the `.png`
+ImageService cannot be created (`Shareaza.cpp`, "Test and re-register plugins"), not at
+every start. Mixed installs (another Shareaza present, either architecture) therefore
+leave this copy's registrations behind, as described above. A portable Shareaza copy
+(no uninstall key) of the same architecture and hives, whose registrations this copy's
+last start overwrote, can lose its shared registrations at this uninstall until its
+next start.
 
 `scoop update` runs the same script: Scoop uninstalls the old version with the old
 manifest's `uninstaller.script` before it installs the new one (`scoop-update.ps1`,

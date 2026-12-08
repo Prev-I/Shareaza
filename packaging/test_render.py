@@ -224,11 +224,11 @@ class RenderTests(unittest.TestCase):
         self.assertIn("Software\\Magnet\\Handlers\\Shareaza", script)
         # The check precedes every unregistration, which sits in the one else branch.
         self.assertIn("if ($arp.Count -or $foreign.Count)", script)
-        self.assertIn("Another Shareaza is present", script)
+        self.assertIn("Another Shareaza, or a Shareaza registration that is not this copy''s, is present", script)
         self.assertLess(script.index("$arp.Count -or $foreign.Count"), script.index("Invoke-Unregister $true"))
         self.assertEqual(script.count("Invoke-Unregister $"), 2)  # the two calls
         self.assertEqual(script.count("Start-Process"), 3)
-        self.assertIn("throw 'Shareaza is registered for the machine (HKLM): run scoop uninstall from an elevated shell.'", script)
+        self.assertIn("throw 'Shareaza is registered for the machine (HKLM): run ''scoop uninstall'' or ''scoop update'' from an elevated shell.'", script)
         self.assertLess(script.index("throw 'Shareaza is registered"), script.index("Invoke-Unregister $true"))
 
     def test_scoop_uninstall_matches_paths_literally(self):

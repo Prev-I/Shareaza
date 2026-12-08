@@ -165,9 +165,17 @@ function Invoke-ForeignCase($Case, [string]$App, [scriptblock]$Uninstaller) {
         $dir = $App
         $log = (& $Uninstaller *>&1 | Out-String)
         $log | Out-Host
-        if ($log -notmatch 'Another Shareaza is present') { throw "$($Case.Name): the uninstaller did not report another Shareaza" }
+        if ($log -notmatch 'Another Shareaza, or a Shareaza registration') { throw "$($Case.Name): the uninstaller did not report another Shareaza" }
         if ($log -match 'Removing the|/UnregServer|regsvr32') { throw "$($Case.Name): the uninstaller unregistered something" }
+        $listed = @($log -split "`r?`n" | ForEach-Object { $_.Trim() })
         foreach ($e in $Case.Entries) {
+            # Each planted value that names a file must be in the foreign list, as "<key> = <file>".
+            # Typelib keys print as a PSPath, so compare the key tail below Classes.
+            if ($e.Value -match '^"?([A-Za-z]:\\[^"]+)"?(\s|$)') {
+                $line = ($e.Path -replace '^HK(CU|LM):\\(Software|SOFTWARE)\\Classes', '') + ' = ' + $Matches[1]
+                if (-not @($listed | Where-Object { $_.EndsWith($line, [StringComparison]::OrdinalIgnoreCase) }).Count) { throw "$($Case.Name): the foreign list lacks '$line'" }
+                Write-Output "listed: $line"
+            }
             $now = if (Test-Path -LiteralPath $e.Path) { (Get-Item -LiteralPath $e.Path).GetValue('') } else { $null }
             if ($now -ne $e.Value) { throw "$($e.Path) was changed or removed: '$now', expected '$($e.Value)'" }
         }
