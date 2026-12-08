@@ -94,6 +94,7 @@ public:
 	CImageList		m_gdiProtocols;
 	
 	void	OnSkinChange();
+	void	TickEnabledNetworks();
 
 protected:
 	afx_msg int OnCreate(LPCREATESTRUCT lpCreateStruct);
