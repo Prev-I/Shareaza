@@ -4126,7 +4126,7 @@
 			<control caption="Αναζήτηση"/>
 			<control caption="Άκυρο"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Φίλτρο Αποτελεσμάτων">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Φίλτρο Αποτελεσμάτων">
 			<control caption="Προβολή μόνο όσων αποτελεσμάτων περιέχουν τις _λέξεις:"/>
 			<control/>
 			<control caption="Καν. Έκφ."/>
@@ -4150,6 +4150,8 @@
 			<control caption="Αρχείων DRM"/>
 			<control caption="Αρχείων για Ενήλικες"/>
 			<control caption="Ύποπτων αρχείων"/>
+			<control/>
+			<control/>
 			<control caption="Φίλτρα:"/>
 			<control/>
 			<control caption="Ορισμός προεπιλογής"/>

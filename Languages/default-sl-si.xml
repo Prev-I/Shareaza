@@ -4128,7 +4128,7 @@
 			<control caption="Iskalnik"/>
 			<control caption="Prekliči"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filter rezultatov">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filter rezultatov">
 			<control caption="Pokaži samo rezultate, ki vsebujejo samo _besede:"/>
 			<control/>
 			<control caption="Reg. Exp."/>
@@ -4152,6 +4152,8 @@
 			<control caption="DRM datoteke"/>
 			<control caption="Rezultati za odrasle"/>
 			<control caption="Sumljive datoteke"/>
+			<control/>
+			<control/>
 			<control caption="Filtri:"/>
 			<control/>
 			<control caption="Nastavi kot privzeto"/>

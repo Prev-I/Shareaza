@@ -4126,7 +4126,7 @@
 			<control caption="Soek"/>
 			<control caption="Kanselleer"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filreer Resultate">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filreer Resultate">
 			<control caption="Vertoon net resultate wat die volgende _woorde bevat:"/>
 			<control/>
 			<control caption="Reg. Exp."/>
@@ -4150,6 +4150,8 @@
 			<control caption="DRM files"/>
 			<control caption="Adult results"/>
 			<control caption="Verkeerde lêers"/>
+			<control/>
+			<control/>
 			<control caption="Filters:"/>
 			<control/>
 			<control caption="Stel in as standaard"/>

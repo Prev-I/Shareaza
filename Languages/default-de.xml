@@ -4121,7 +4121,7 @@
 			<control caption="Suchen"/>
 			<control caption="Abbrechen"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Ergebnisse filtern">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Ergebnisse filtern">
 			<control caption="Suchfilter"/>
 			<control/>
 			<control caption="Reg. Exp."/>
@@ -4145,6 +4145,8 @@
 			<control caption="DRM-gesch. Dateien"/>
 			<control caption="Erotikfilter"/>
 			<control caption="Spamverdacht"/>
+			<control/>
+			<control/>
 			<control caption="Benutzerdefinierte Filter"/>
 			<control/>
 			<control caption="Als Standard"/>

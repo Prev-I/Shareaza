@@ -4079,7 +4079,7 @@ Shareaza 在搜尋時忽略標點符號與萬用字元，只使用您鍵入的�
 			<control caption="搜尋"/>
 			<control caption="取消"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="過濾比對">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="過濾比對">
 			<control caption="只顯示包括這些字眼的比對結果："/>
 			<control/>
 			<control caption="Reg. Exp."/>
@@ -4103,6 +4103,8 @@ Shareaza 在搜尋時忽略標點符號與萬用字元，只使用您鍵入的�
 			<control caption="DRM 檔案"/>
 			<control caption="成人內容搜尋結果"/>
 			<control caption="可疑的檔案"/>
+			<control/>
+			<control/>
 			<control caption="過濾："/>
 			<control/>
 			<control caption="設為預設"/>

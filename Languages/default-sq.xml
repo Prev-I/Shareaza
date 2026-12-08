@@ -4126,7 +4126,7 @@
 			<control caption="Kërko"/>
 			<control caption="Anulo"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filtroni Krahasimet">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filtroni Krahasimet">
 			<control caption="Trego vetëm krahasime me _fjalë:"/>
 			<control/>
 			<control caption="Reg. Exp."/>
@@ -4150,6 +4150,8 @@
 			<control caption="Skedat DRM"/>
 			<control caption="Rezultate për të rritur"/>
 			<control caption="Skedat e dyshimta"/>
+			<control/>
+			<control/>
 			<control caption="Filtro"/>
 			<control/>
 			<control caption="Vendose si tipik"/>

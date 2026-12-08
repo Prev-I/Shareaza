@@ -4127,7 +4127,7 @@
 			<control caption="Paieška"/>
 			<control caption="Atšaukti"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filtruoti radinius">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filtruoti radinius">
 			<control caption="Rodyti tik atitikimus, kuriuose yra ž_odžiai:"/>
 			<control/>
 			<control caption="Reg. reišk."/>
@@ -4151,6 +4151,8 @@
 			<control caption="DRM failus"/>
 			<control caption="Turinį suaugusiems"/>
 			<control caption="Įtartinus failus"/>
+			<control/>
+			<control/>
 			<control caption="Filtrai:"/>
 			<control/>
 			<control caption="Nustatyti numatytuoju"/>

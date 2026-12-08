@@ -4124,7 +4124,7 @@
 			<control caption="Nouvelle Recherche"/>
 			<control caption="Annuler"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Assortiments du filtre">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Assortiments du filtre">
 			<control caption="Montrer seulement les résultats qui contiennent les _mots :"/>
 			<control/>
 			<control caption="Exp. Reg."/>
@@ -4148,6 +4148,8 @@
 			<control caption="Fichiers DRM"/>
 			<control caption="Résultats pour adultes"/>
 			<control caption="Fichiers suspects"/>
+			<control/>
+			<control/>
 			<control caption="Filtrer"/>
 			<control/>
 			<control caption="Régler par défaut"/>

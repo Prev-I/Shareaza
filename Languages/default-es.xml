@@ -4122,7 +4122,7 @@ puede comenzar a transferir en cualquier momento.</text>
 			<control caption="Buscar"/>
 			<control caption="Cancelar"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filtro">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filtro">
 			<control caption="Solo mostrar resultados que incluyan las _palabras:"/>
 			<control/>
 			<control caption="Reg. Exp."/>
@@ -4146,6 +4146,8 @@ puede comenzar a transferir en cualquier momento.</text>
 			<control caption="Archivos DRM"/>
 			<control caption="Resultados para adultos"/>
 			<control caption="Archivos Sospechosos"/>
+			<control/>
+			<control/>
 			<control caption="Filtros:"/>
 			<control/>
 			<control caption="Ponerlo por defecto"/>

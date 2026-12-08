@@ -4127,7 +4127,7 @@
 			<control caption="検索"/>
 			<control caption="キャンセル"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="フィルタ一致">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="フィルタ一致">
 			<control caption="フィルタに一致させようとする単語を入力して下さい(_W):"/>
 			<control/>
 			<control caption="Reg. Exp."/>
@@ -4151,6 +4151,8 @@
 			<control caption="DRMファイル"/>
 			<control caption="アダルトファイル"/>
 			<control caption="不審なファイル"/>
+			<control/>
+			<control/>
 			<control caption="フィルタ:"/>
 			<control/>
 			<control caption="デフォルトに設定"/>

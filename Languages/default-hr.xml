@@ -4127,7 +4127,7 @@
 			<control caption="Traži"/>
 			<control caption="Odustani"/>
 		</dialog>
-		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filtrirani Rezultati">
+		<dialog name="CFilterSearchDlg" cookie="BuEdBuStBuStEdStEdStEdmsStBuBuBuBuBuBuBuBuBuBuBuBuBuCoBuBuBuBuBu" caption="Filtrirani Rezultati">
 			<control caption="Pokaži samo rezultate koji sadrže ove riječi:"/>
 			<control/>
 			<control caption="Reg. Exp."/>
@@ -4151,6 +4151,8 @@
 			<control caption="DMR Datoteke"/>
 			<control caption="Rezultati za odrasle"/>
 			<control caption="Sumljive datoteke"/>
+			<control/>
+			<control/>
 			<control caption="Filteri:"/>
 			<control/>
 			<control caption="Postavi za uvjek"/>
