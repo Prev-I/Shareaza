@@ -137,8 +137,9 @@ jobs:
           # The client registers about 15 plugin DLLs and 4 EXE servers by itself.
           if ($after.Count -lt 15) { throw "expected the client to register its plugins, found $($after.Count) classes" }
           foreach ($dll in 'ImageViewer', 'Preview', 'ZIPBuilder') {
-              & regsvr32.exe /s /n /i:user (Join-Path $app "$dll.dll")
-              if ($LASTEXITCODE -ne 0) { throw "regsvr32 /i:user $dll.dll exited with $LASTEXITCODE" }
+              # regsvr32 is a GUI program: only Start-Process waits for it and gives its exit code.
+              $r = Start-Process -FilePath regsvr32.exe -ArgumentList "/s /n /i:user `"$(Join-Path $app "$dll.dll")`"" -Wait -PassThru
+              if ($r.ExitCode -ne 0) { throw "regsvr32 /i:user $dll.dll exited with $($r.ExitCode)" }
           }
           Start-Process -FilePath (Join-Path $app 'MediaPlayer.exe') -ArgumentList '/RegServerPerUser' -Wait
           $user = @(Get-ComRegistrationsUnder $app | Where-Object { $_ -like 'HKCU*' })

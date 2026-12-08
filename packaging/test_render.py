@@ -203,7 +203,8 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(m["suggest"], {"vcredist": "extras/vcredist2022"})
         script = "\n".join(m["uninstaller"]["script"])
         self.assertIn("/UnRegServer", script)
-        self.assertIn("regsvr32.exe /s /u /n /i:user", script)
+        self.assertIn("regsvr32.exe -ArgumentList \"/s /u /n /i:user", script)
+        self.assertNotIn("& regsvr32", script)
         self.assertIn("ImageViewer", script)
         self.assertIn("MediaPlayer", script)
 

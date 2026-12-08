@@ -357,7 +357,9 @@ if ($p.ExitCode -ne 0) {{ throw "Shareaza uninstaller exited with $($p.ExitCode)
 # would leave those entries behind. Plugin DLLs: regsvr32 /i:user calls DllInstall,
 # which these plugins implement, and /n skips DllRegisterServer. The EXE servers are
 # ATL servers that accept /UnregServerPerUser; Shareaza.exe takes /UnRegServer and
-# unregisters per user when it is not elevated.
+# unregisters per user when it is not elevated. regsvr32 is a GUI program, so it is
+# started with -Wait: PowerShell would not wait for it, and Scoop would then try to
+# delete a DLL that regsvr32 still has loaded.
 PLUGIN_DLLS = ("7ZipBuilder", "DocumentReader", "GFLImageServices", "GFLLibraryBuilder",
                "ImageViewer", "Preview", "RARBuilder", "RatDVDReader", "RazaWebHook32",
                "RazaWebHook64", "ShortURL", "SkinScanSKS", "SWFPlugin", "VirusTotal",
@@ -376,8 +378,8 @@ SCOOP_UNINSTALL = (
        f'foreach ($n in {", ".join(repr(n) for n in PLUGIN_DLLS)}) {{',
        '    $dll = "$dir\\$n.dll"',
        '    if (Test-Path $dll) {',
-       '        & regsvr32.exe /s /u /n /i:user $dll',
-       '        & regsvr32.exe /s /u $dll',
+       '        Start-Process -FilePath regsvr32.exe -ArgumentList "/s /u /n /i:user `\"$dll`\"" -Wait',
+       '        Start-Process -FilePath regsvr32.exe -ArgumentList "/s /u `\"$dll`\"" -Wait',
        '    }',
        '}']
 )
