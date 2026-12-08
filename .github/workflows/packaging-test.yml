@@ -177,6 +177,23 @@ jobs:
               "usable=false" >> $env:GITHUB_OUTPUT
           }
 
+    - name: Turn SmartScreen off on the runner
+      # winget marks the download as from the internet. The fork's installers are
+      # not code-signed, so Windows starts SmartScreen (CHXSmartScreen.exe) and the
+      # installer never runs: nobody can click the prompt on a runner. A person at a
+      # desktop would see the "Windows protected your PC" prompt for the same reason.
+      shell: pwsh
+      run: |
+          $sys = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'
+          New-Item -Path $sys -Force | Out-Null
+          Set-ItemProperty -Path $sys -Name EnableSmartScreen -Value 0 -Type DWord
+          foreach ($hive in 'HKLM:', 'HKCU:') {
+              $att = "$hive\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Attachments"
+              New-Item -Path $att -Force | Out-Null
+              Set-ItemProperty -Path $att -Name SaveZoneInformation -Value 1 -Type DWord
+          }
+          Write-Output 'SmartScreen policy and zone marking switched off for this job.'
+
     - name: Validate, install, check, uninstall
       if: steps.winget.outputs.usable == 'true'
       shell: pwsh
