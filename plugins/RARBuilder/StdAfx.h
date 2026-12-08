@@ -72,7 +72,6 @@
 #define RAR_FILE_ENCRYPTED		0x04	// file encrypted with password
 #define RAR_FILE_COMMENT		0x08	// file comment present
 #define RAR_FILE_SOLID			0x10	// compression of previous files is used (solid flag)
-#define RAR_FILE_DIRECTORY		0xe0	// file is directory
 
 typedef HANDLE (PASCAL *tRAROpenArchiveEx)(struct RAROpenArchiveDataEx *ArchiveData);
 typedef int    (PASCAL *tRARCloseArchive)(HANDLE hArcData);

@@ -199,7 +199,7 @@ STDMETHODIMP CRARBuilder::Process (
 				if ( nBackSlashPos >= 0 )
 					strName = strName.Mid( nBackSlashPos + 1 );
 
-				if ( ( hd.Flags & RAR_FILE_DIRECTORY ) == RAR_FILE_DIRECTORY )
+				if ( hd.Flags & RHDF_DIRECTORY )
 					bFolder = true;
 
 				if ( bFolder )
