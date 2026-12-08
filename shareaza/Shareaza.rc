@@ -3894,6 +3894,8 @@ BEGIN
     IDS_PROTOCOL_BAD_QUERY  "Received a malformatted query packet from %s, ignoring."
     IDS_PROTOCOL_BAD_HIT    "Received a malformatted query hit packet from %s, ignoring."
     IDS_PROTOCOL_SIZE_PUSH  "Neighbour %s forwarded a push packet with invalid length, ignoring."
+    IDS_PROTOCOL_HIT_DENIED "Ignored a query hit from %s: the hit's address %s is blocked by the IP filter."
+    IDS_PROTOCOL_HIT_UDP_MISMATCH "Ignored a UDP query hit from %s: its node address %s differs from the sender."
 END
 
 STRINGTABLE

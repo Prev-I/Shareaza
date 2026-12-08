@@ -4844,6 +4844,14 @@ msgstr ""
 msgid "Neighbour %s forwarded a push packet with invalid length, ignoring."
 msgstr ""
 
+#: string;16204
+msgid "Ignored a query hit from %s: the hit's address %s is blocked by the IP filter."
+msgstr ""
+
+#: string;16205
+msgid "Ignored a UDP query hit from %s: its node address %s differs from the sender."
+msgstr ""
+
 #: string;16208
 msgid "Receiving an unexpected query routing table update from neighbour %s."
 msgstr ""

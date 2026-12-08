@@ -871,6 +871,8 @@ BOOL CG1Packet::OnCommonHit(const SOCKADDR_IN* pHost)
 
 	if ( Security.IsDenied( &pHits->m_pAddress ) )
 	{
+		theApp.Message( MSG_DEBUG, IDS_PROTOCOL_HIT_DENIED, (LPCTSTR)HostToString( pHost ),
+			(LPCTSTR)CString( inet_ntoa( pHits->m_pAddress ) ) );
 #ifdef SHAREAZA_G1_TRACE
 		G1Trace.OnHitsDropped( pHits, "security" );
 #endif
