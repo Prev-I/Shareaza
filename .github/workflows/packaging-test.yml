@@ -21,7 +21,6 @@ permissions:
 
 env:
   TAG: ${{ inputs.tag || 'v2.7.11.7-previ.12' }}
-  GITHUB_TOKEN: ${{ github.token }}
 
 jobs:
   unit:
@@ -29,17 +28,21 @@ jobs:
     steps:
     - name: Checkout GIT sources
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
 
     - name: Unit tests
       run: python3 -I -m unittest discover -v -s packaging
 
     - name: Render the release
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
       run: python3 -I packaging/render.py "$TAG" "$RUNNER_TEMP/out"
 
     - name: Upload the rendered files
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        name: rendered-${{ inputs.tag || 'v2.7.11.7-previ.12' }}
+        name: rendered-${{ env.TAG }}
         path: ${{ runner.temp }}/out
 
   chocolatey:
@@ -48,9 +51,13 @@ jobs:
     steps:
     - name: Checkout GIT sources
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
 
     - name: Render the release
       shell: pwsh
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
       run: python -I packaging/render.py $env:TAG "$env:RUNNER_TEMP\out"
 
     - name: Pack, install, check, uninstall
@@ -66,7 +73,6 @@ jobs:
           choco install shareaza-previ --source $nupkgs --yes --no-progress
           if ($LASTEXITCODE -ne 0) { throw "choco install exited with $LASTEXITCODE" }
           Assert-ShareazaInstalled $version $publisher
-          choco list --local-only shareaza-previ
           choco uninstall shareaza-previ --yes --no-progress
           if ($LASTEXITCODE -ne 0) { throw "choco uninstall exited with $LASTEXITCODE" }
           Assert-ShareazaRemoved
@@ -74,22 +80,30 @@ jobs:
   scoop:
     runs-on: windows-latest
     timeout-minutes: 30
-    env:
-      # checkver reads the GitHub API; the token avoids the anonymous rate limit.
-      SCOOP_CHECKVER_TOKEN: ${{ github.token }}
     steps:
     - name: Checkout GIT sources
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
 
     - name: Render the release
       shell: pwsh
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
       run: python -I packaging/render.py $env:TAG "$env:RUNNER_TEMP\out"
 
     - name: Install Scoop
       shell: pwsh
       run: |
-          Invoke-RestMethod -Uri https://get.scoop.sh -OutFile "$env:RUNNER_TEMP\install-scoop.ps1"
-          & "$env:RUNNER_TEMP\install-scoop.ps1" -RunAsAdmin
+          # The installer script is pinned to a commit of ScoopInstaller/Install and
+          # checked against its hash. It still downloads Scoop itself from that
+          # project's current master.
+          $script = "$env:RUNNER_TEMP\install-scoop.ps1"
+          Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/ScoopInstaller/Install/e983215f03f87e63e341337fe106fb5fc9c35bd1/install.ps1' -OutFile $script
+          $want = '4d2e0ddc6deba5268dc8125f5234c16327cc3f39b104172e91fe3838ac9c639'
+          $got = (Get-FileHash $script -Algorithm SHA256).Hash
+          if ($got -ne $want) { throw "install.ps1 hash is $got, expected $want" }
+          & $script -RunAsAdmin
           Add-Content -Path $env:GITHUB_PATH -Value "$env:USERPROFILE\scoop\shims"
 
     - name: Install from the manifest
@@ -98,30 +112,44 @@ jobs:
           scoop install "$env:RUNNER_TEMP\out\scoop\shareaza-previ.json"
           if ($LASTEXITCODE -ne 0) { throw "scoop install exited with $LASTEXITCODE" }
           $app = scoop prefix shareaza-previ
-          Write-Output "App directory: $app"
-          Get-ChildItem $app | Select-Object Name, Length | Format-Table -AutoSize | Out-String | Write-Output
-          Write-Output "$((Get-ChildItem $app -Recurse -File).Count) files in total"
           foreach ($f in 'Shareaza.exe', 'ImageViewer.dll', 'Schemas', 'Skins') {
               if (-not (Test-Path (Join-Path $app $f))) { throw "$f is missing from $app" }
           }
-          Write-Output 'Inno Setup extractor in use:'
-          scoop list | Out-String | Write-Output
+          if (-not (Get-Command shareaza-previ -ErrorAction SilentlyContinue)) { throw 'the shareaza-previ shim is missing' }
+          $lnk = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Scoop Apps\Shareaza (Prev-I fork).lnk'
+          if (-not (Test-Path $lnk)) { throw "$lnk is missing" }
 
-    - name: Start the client and see what it registered
+    - name: Start the client and check what it registered
+      # The runner is elevated, so the client registers for the machine (HKLM). A
+      # Scoop user is not elevated, and the client then registers per user (HKCU).
+      # The second half emulates that with the same per-user calls the client makes.
       shell: pwsh
       run: |
           . packaging/ci-checks.ps1
           $app = scoop prefix shareaza-previ
           $before = @(Get-ClassesUnder $app)
           Write-Output "COM classes pointing into the app directory before first run: $($before.Count)"
+          if ($before.Count) { throw 'nothing may be registered before the client has started' }
           Test-ShareazaLaunch (Join-Path $app 'Shareaza.exe') 15
           $after = @(Get-ClassesUnder $app)
           Write-Output "COM classes pointing into the app directory after first run: $($after.Count)"
-          $after | Select-Object -First 40 | Out-Host
-          # The installer would have registered about 14 plugin DLLs; report, do not guess.
+          $after | Out-Host
+          # The client registers about 15 plugin DLLs and 4 EXE servers by itself.
+          if ($after.Count -lt 15) { throw "expected the client to register its plugins, found $($after.Count) classes" }
+          foreach ($dll in 'ImageViewer', 'Preview', 'ZIPBuilder') {
+              & regsvr32.exe /s /n /i:user (Join-Path $app "$dll.dll")
+              if ($LASTEXITCODE -ne 0) { throw "regsvr32 /i:user $dll.dll exited with $LASTEXITCODE" }
+          }
+          Start-Process -FilePath (Join-Path $app 'MediaPlayer.exe') -ArgumentList '/RegServerPerUser' -Wait
+          $user = @(Get-ComRegistrationsUnder $app | Where-Object { $_ -like 'HKCU*' })
+          Write-Output "Per-user entries now: $($user.Count)"
+          if (-not $user.Count) { throw 'the per-user registration emulation wrote nothing to HKCU' }
           if (@(Get-ShareazaArp).Count) { throw 'the extracted install must not create a Shareaza_is1 uninstall key' }
 
     - name: Check checkver and autoupdate against the release
+      env:
+        # checkver reads the GitHub API; the token avoids the anonymous rate limit.
+        SCOOP_CHECKVER_TOKEN: ${{ github.token }}
       shell: pwsh
       run: |
           $dir = Join-Path $env:RUNNER_TEMP 'bucket'
@@ -141,10 +169,13 @@ jobs:
     - name: Uninstall
       shell: pwsh
       run: |
+          . packaging/ci-checks.ps1
           $app = scoop prefix shareaza-previ
+          $root = Split-Path -Parent $app
           scoop uninstall shareaza-previ
           if ($LASTEXITCODE -ne 0) { throw "scoop uninstall exited with $LASTEXITCODE" }
           if (Test-Path $app) { throw "$app is still there" }
+          Assert-NoComRegistrationsUnder $root
           Write-Output 'Removed.'
 
   winget:
@@ -153,9 +184,13 @@ jobs:
     steps:
     - name: Checkout GIT sources
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
 
     - name: Render the release
       shell: pwsh
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
       run: python -I packaging/render.py $env:TAG "$env:RUNNER_TEMP\out"
 
     - name: Find winget
@@ -165,7 +200,7 @@ jobs:
           # The runner image carries an older winget than the manifest schema in use,
           # so bring it to the latest release first.
           try {
-              Install-Module -Name Microsoft.WinGet.Client -Force
+              Install-Module -Name Microsoft.WinGet.Client -RequiredVersion 1.29.380 -Force
               Repair-WinGetPackageManager -AllUsers -Latest
           } catch { Write-Output "winget update failed: $_" }
           $cmd = Get-Command winget -ErrorAction SilentlyContinue
@@ -177,22 +212,19 @@ jobs:
               "usable=false" >> $env:GITHUB_OUTPUT
           }
 
-    - name: Turn SmartScreen off on the runner
+    - name: Stop marking downloads as from the internet
       # winget marks the download as from the internet. The fork's installers are
       # not code-signed, so Windows starts SmartScreen (CHXSmartScreen.exe) and the
       # installer never runs: nobody can click the prompt on a runner. A person at a
       # desktop would see the "Windows protected your PC" prompt for the same reason.
+      # Not marking the file is enough; turning the SmartScreen policy off is not
+      # (tried alone: the install hangs). Only the current user's setting is needed.
+      if: runner.environment == 'github-hosted'
       shell: pwsh
       run: |
-          $sys = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'
-          New-Item -Path $sys -Force | Out-Null
-          Set-ItemProperty -Path $sys -Name EnableSmartScreen -Value 0 -Type DWord
-          foreach ($hive in 'HKLM:', 'HKCU:') {
-              $att = "$hive\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Attachments"
-              New-Item -Path $att -Force | Out-Null
-              Set-ItemProperty -Path $att -Name SaveZoneInformation -Value 1 -Type DWord
-          }
-          Write-Output 'SmartScreen policy and zone marking switched off for this job.'
+          $att = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Attachments'
+          New-Item -Path $att -Force | Out-Null
+          Set-ItemProperty -Path $att -Name SaveZoneInformation -Value 1 -Type DWord
 
     - name: Validate, install, check, uninstall
       if: steps.winget.outputs.usable == 'true'
@@ -215,10 +247,6 @@ jobs:
           $install = Start-Process -FilePath winget -PassThru -NoNewWindow -ArgumentList 'install', '--manifest', "`"$manifest`"", '--silent', '--accept-package-agreements', '--disable-interactivity', '--verbose-logs', '--log', "`"$log`""
           if (-not $install.WaitForExit(240000)) {
               Write-Output '::error::winget install did not finish in 4 minutes'
-              $since = (Get-Date).AddMinutes(-12)
-              Get-Process | Where-Object { $_.StartTime -gt $since } | Sort-Object StartTime | Format-Table Id, Name, StartTime, Responding | Out-String | Write-Output
-              Get-ChildItem "$env:TEMP\WinGet" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 30 FullName, Length | Out-String | Write-Output
-              Get-ChildItem "$env:LOCALAPPDATA\Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\LocalState\DiagOutputDir" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | Select-Object -Last 3 | ForEach-Object { Write-Output $_.FullName; Get-Content $_.FullName -Tail 60 }
               if (Test-Path $log) { Get-Content $log -Tail 80 } else { Write-Output "no $log" }
               Get-Process | Where-Object { $_.Name -match 'winget|iShareaza' } | Stop-Process -Force
               throw 'winget install hung'
@@ -226,9 +254,8 @@ jobs:
           if ($install.ExitCode -ne 0) { if (Test-Path $log) { Get-Content $log -Tail 80 }; throw "winget install exited with $($install.ExitCode)" }
           Assert-ShareazaInstalled $version $publisher
           # A package installed from a local manifest has no source to be matched
-          # against, so winget lists it by its uninstall key, not by Prev-I.Shareaza.
-          winget list --name Shareaza --accept-source-agreements
-          winget uninstall --product-code Shareaza_is1 --silent --disable-interactivity
+          # against, so it is removed by its uninstall key, not by Prev-I.Shareaza.
+          winget uninstall --product-code Shareaza_is1 --silent --disable-interactivity --accept-source-agreements
           if ($LASTEXITCODE -ne 0) { throw "winget uninstall exited with $LASTEXITCODE" }
           Assert-ShareazaRemoved
 

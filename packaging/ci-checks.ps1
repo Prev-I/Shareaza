@@ -47,3 +47,27 @@ function Get-ClassesUnder([string]$Dir) {
     $out = & reg.exe query 'HKCR\CLSID' /s /f $Dir /d 2>$null
     @($out | Where-Object { $_ -match [regex]::Escape($Dir) } | ForEach-Object { $_.Trim() })
 }
+
+function Get-ComRegistrationsUnder([string]$Dir) {
+    # COM class and type library entries, in every hive and view that a registration
+    # can land in, whose data names a file under $Dir.
+    $roots = foreach ($leaf in 'CLSID', 'TypeLib') {
+        "HKCU\Software\Classes\$leaf"
+        "HKCU\Software\Classes\WOW6432Node\$leaf"
+        "HKLM\SOFTWARE\Classes\$leaf"
+        "HKLM\SOFTWARE\WOW6432Node\Classes\$leaf"
+    }
+    foreach ($root in $roots) {
+        $out = & reg.exe query $root /s /f $Dir /d 2>$null
+        $out | Where-Object { $_ -match [regex]::Escape($Dir) } | ForEach-Object { "$root : $($_.Trim())" }
+    }
+}
+
+function Assert-NoComRegistrationsUnder([string]$Dir) {
+    $left = @(Get-ComRegistrationsUnder $Dir)
+    if ($left.Count) {
+        $left | Out-Host
+        throw "$($left.Count) COM entries still point into $Dir"
+    }
+    Write-Output "No COM class or type library entry points into $Dir."
+}

@@ -53,13 +53,15 @@ class Installer:
 @dataclass(frozen=True)
 class Release:
     version: str
-    previ: int
-    tag: str
     page_url: str
     date: str  # from the installer file names, YYYY-MM-DD
     arp_publisher: str  # what the installer at this tag writes to its uninstall key
     x64: Installer
     x86: Installer
+
+
+def download_url(tag: str, name: str) -> str:
+    return f"{HOMEPAGE}/releases/download/{tag}/{name}"
 
 
 def parse_sums(text: str) -> Dict[str, str]:
@@ -90,7 +92,7 @@ def parse_release(release: dict, sums_text: str, iss_text: str) -> Release:
     m = TAG_RE.match(tag) if isinstance(tag, str) else None
     if not m:
         raise Refused(f"tag {tag!r} is not v<a.b.c.d>-previ.<n>")
-    version, previ = m.group(1), int(m.group(2))
+    version = m.group(1)
     if release.get("draft"):
         raise Refused(f"{tag} is a draft")
     if release.get("prerelease"):
@@ -122,8 +124,8 @@ def parse_release(release: dict, sums_text: str, iss_text: str) -> Release:
         if listed != sha:
             raise Refused(f"{asset['name']}: asset digest {sha} disagrees with {SUMS_NAME} {listed}")
         url = asset.get("browser_download_url")
-        if not isinstance(url, str) or not url.startswith("https://"):
-            raise Refused(f"asset {asset['name']} has no download URL")
+        if url != download_url(tag, asset["name"]):
+            raise Refused(f"asset {asset['name']} download URL {url!r} is not {download_url(tag, asset['name'])}")
         found[arch] = (url, sha, am.group(3))
     for arch in ("x64", "x86"):
         if arch not in found:
@@ -133,7 +135,7 @@ def parse_release(release: dict, sums_text: str, iss_text: str) -> Release:
         raise Refused(f"installers carry different dates: {found['x64'][2]} and {found['x86'][2]}")
 
     return Release(
-        version=version, previ=previ, tag=tag, page_url=page_url,
+        version=version, page_url=page_url,
         date=found["x64"][2], arp_publisher=parse_publisher(iss_text),
         x64=Installer("x64", found["x64"][0], found["x64"][1]),
         x86=Installer("x86", found["x86"][0], found["x86"][1]),
@@ -143,12 +145,13 @@ def parse_release(release: dict, sums_text: str, iss_text: str) -> Release:
 # ---- fetching (the only part that touches the network) ----
 
 def _get(url: str, accept: str) -> bytes:
-    headers = {"Accept": accept, "User-Agent": "shareaza-previ-packaging"}
+    req = urllib.request.Request(url, headers={"Accept": accept, "User-Agent": "shareaza-previ-packaging"})
     token = os.environ.get("GITHUB_TOKEN")
     if token and url.startswith("https://api.github.com/"):
-        headers["Authorization"] = "Bearer " + token
+        # Unredirected: a redirect to another host must not receive the token.
+        req.add_unredirected_header("Authorization", "Bearer " + token)
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as r:
+        with urllib.request.urlopen(req, timeout=60) as r:
             return r.read()
     except (urllib.error.URLError, TimeoutError) as e:
         raise Refused(f"cannot fetch {url}: {e}")
@@ -173,10 +176,14 @@ def load_release(tag: str, get_json: Callable[[str], dict] = fetch_json,
         raise Refused(f"tag {tag!r} is not v<a.b.c.d>-previ.<n>")
     api = f"https://api.github.com/repos/{REPO}"
     release = get_json(f"{api}/releases/tags/{tag}")
+    if release.get("tag_name") != tag:
+        raise Refused(f"asked for {tag}, GitHub returned {release.get('tag_name')!r}")
     sums_urls = [a.get("browser_download_url") for a in release.get("assets", [])
                  if a.get("name") == SUMS_NAME]
     if len(sums_urls) != 1:
         raise Refused(f"{tag} must have exactly one {SUMS_NAME}, found {len(sums_urls)}")
+    if sums_urls[0] != download_url(tag, SUMS_NAME):
+        raise Refused(f"{SUMS_NAME} download URL {sums_urls[0]!r} is not {download_url(tag, SUMS_NAME)}")
     sums = get_text(sums_urls[0])
     iss = get_text(f"{api}/contents/{ISS_PATH}?ref={tag}")
     return parse_release(release, sums, iss)
@@ -282,9 +289,9 @@ def chocolatey_files(r: Release) -> Dict[str, str]:
     <tags>shareaza p2p gnutella gnutella2 ed2k bittorrent file-sharing</tags>
     <summary>Unofficial, maintained fork of Shareaza, a multi-network peer-to-peer client.</summary>
     <description>
-This is an UNOFFICIAL package of the Prev-I fork of Shareaza. It is not the original Shareaza and it is not made by the original Shareaza team.
+This is the Prev-I fork of Shareaza, an unofficial continuation, not made by the original Shareaza team.
 
-The fork keeps the original installer identity, so this package shares the install of an original Shareaza: it installs over an existing original Shareaza (settings and downloads are kept), and installing or upgrading an original Shareaza replaces it. Uninstalling this package removes whichever Shareaza is installed.
+The fork keeps the original installer identity, so this package shares the install of an original Shareaza: it installs over an existing original Shareaza (settings and downloads are kept), and installing or upgrading an original Shareaza replaces it. Uninstalling this package removes whichever Shareaza is installed, together with Shareaza's settings and library data (the installer's uninstall step deletes them).
 
 Shareaza is a client for Gnutella2, Gnutella, eD2k, BitTorrent and other networks. The installer checks for the Microsoft Visual C++ runtime and installs it when it is missing.
 
@@ -317,24 +324,23 @@ Install-ChocolateyPackage @packageArgs
     uninstall = f"""\
 $ErrorActionPreference = 'Stop'
 
-# The installer's identity is the original Shareaza's: key {PRODUCT_CODE}.
-$keys = @(
-  'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{PRODUCT_CODE}',
-  'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{PRODUCT_CODE}',
-  'HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{PRODUCT_CODE}'
-)
-$found = @($keys | Where-Object {{ Test-Path $_ }} | ForEach-Object {{ Get-ItemProperty -Path $_ }})
-if ($found.Count -eq 0) {{
-  Write-Warning 'Shareaza is not installed (no {PRODUCT_CODE} uninstall key); nothing to remove.'
+# The installer's identity is the original Shareaza's: key {PRODUCT_CODE}. Chocolatey
+# installs the 64-bit installer on a 64-bit OS (unless it is forced to x86), and that
+# one writes to the 64-bit registry view; the 32-bit installer writes to WOW6432Node
+# on a 64-bit OS and to the plain key on a 32-bit OS.
+$x64 = (Get-OSArchitectureWidth -Compare 64) -and ($env:chocolateyForceX86 -ne 'true')
+$view = if ($x64 -or -not (Get-OSArchitectureWidth -Compare 64)) {{ 'SOFTWARE' }} else {{ 'SOFTWARE\\WOW6432Node' }}
+$key = "HKLM:\\$view\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{PRODUCT_CODE}"
+if (-not (Test-Path $key)) {{
+  Write-Warning "Shareaza is not installed (no $key); nothing to remove."
   return
 }}
 
-foreach ($entry in $found) {{
-  $exe = ($entry.UninstallString -replace '^"([^"]+)".*$', '$1')
-  if (-not (Test-Path $exe)) {{ throw "Uninstaller not found: $exe" }}
-  $p = Start-Process -FilePath $exe -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait -PassThru
-  if ($p.ExitCode -ne 0) {{ throw "Shareaza uninstaller exited with $($p.ExitCode)" }}
-}}
+$entry = Get-ItemProperty -Path $key
+$exe = ($entry.UninstallString -replace '^"([^"]+)".*$', '$1')
+if (-not (Test-Path $exe)) {{ throw "Uninstaller not found: $exe" }}
+$p = Start-Process -FilePath $exe -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait -PassThru
+if ($p.ExitCode -ne 0) {{ throw "Shareaza uninstaller exited with $($p.ExitCode)" }}
 """
     base = f"{CHOCO_ID}/"
     return {
@@ -346,6 +352,37 @@ foreach ($entry in $found) {{
 
 # ---- Scoop ----
 
+# Scoop extracts the installer, so the client registers its plugins and COM servers
+# itself when it starts. Unelevated it registers them per user, under HKCU, and Scoop
+# would leave those entries behind. Plugin DLLs: regsvr32 /i:user calls DllInstall,
+# which these plugins implement, and /n skips DllRegisterServer. The EXE servers are
+# ATL servers that accept /UnregServerPerUser; Shareaza.exe takes /UnRegServer and
+# unregisters per user when it is not elevated.
+PLUGIN_DLLS = ("7ZipBuilder", "DocumentReader", "GFLImageServices", "GFLLibraryBuilder",
+               "ImageViewer", "Preview", "RARBuilder", "RatDVDReader", "RazaWebHook32",
+               "RazaWebHook64", "ShortURL", "SkinScanSKS", "SWFPlugin", "VirusTotal",
+               "ZIPBuilder")
+EXE_SERVERS = ("MediaImageServices", "MediaLibraryBuilder", "MediaPlayer", "WindowsThumbnail")
+SCOOP_UNINSTALL = (
+    ["$ErrorActionPreference = 'Continue'"]
+    + [f'foreach ($n in {", ".join(repr(n) for n in EXE_SERVERS)}) {{',
+       '    $exe = "$dir\\$n.exe"',
+       '    if (Test-Path $exe) {',
+       '        Start-Process -FilePath $exe -ArgumentList \'/UnregServerPerUser\' -Wait',
+       '        Start-Process -FilePath $exe -ArgumentList \'/UnregServer\' -Wait',
+       '    }',
+       '}',
+       'if (Test-Path "$dir\\Shareaza.exe") { Start-Process -FilePath "$dir\\Shareaza.exe" -ArgumentList \'/UnRegServer\' -Wait }',
+       f'foreach ($n in {", ".join(repr(n) for n in PLUGIN_DLLS)}) {{',
+       '    $dll = "$dir\\$n.dll"',
+       '    if (Test-Path $dll) {',
+       '        & regsvr32.exe /s /u /n /i:user $dll',
+       '        & regsvr32.exe /s /u $dll',
+       '    }',
+       '}']
+)
+
+
 def scoop_files(r: Release) -> Dict[str, str]:
     dl = f"{HOMEPAGE}/releases/download/v$version-previ.$matchPrevi"
     sums = {"url": f"{dl}/{SUMS_NAME}", "regex": "$sha256\\s+$basename"}
@@ -355,14 +392,22 @@ def scoop_files(r: Release) -> Dict[str, str]:
                        "peer-to-peer client (Gnutella2, Gnutella, eD2k, BitTorrent).",
         "homepage": HOMEPAGE,
         "license": LICENSE_ID,
-        "notes": "Unofficial fork of Shareaza by Prev-I. Not the original Shareaza.",
+        "notes": [
+            "Unofficial fork of Shareaza by Prev-I. Not the original Shareaza.",
+            "Shareaza keeps its settings and data per user, outside this package: this fork "
+            "shares them with any Shareaza already installed. Do not install it beside "
+            "another Shareaza.",
+            "Start it with the Start menu shortcut or the 'shareaza-previ' command.",
+        ],
+        "suggest": {"vcredist": "extras/vcredist2022"},
         "architecture": {
             "64bit": {"url": r.x64.url, "hash": r.x64.sha256},
             "32bit": {"url": r.x86.url, "hash": r.x86.sha256},
         },
         "innosetup": True,
-        "bin": "Shareaza.exe",
-        "shortcuts": [["Shareaza.exe", "Shareaza"]],
+        "bin": [["Shareaza.exe", "shareaza-previ"]],
+        "shortcuts": [["Shareaza.exe", TITLE]],
+        "uninstaller": {"script": SCOOP_UNINSTALL},
         "checkver": {
             "url": f"https://api.github.com/repos/{REPO}/releases/latest",
             "regex": '(?s)"tag_name"\\s*:\\s*"v[\\d.]+-previ\\.(?<previ>\\d+)".*?'
@@ -382,13 +427,15 @@ def scoop_files(r: Release) -> Dict[str, str]:
 # ---- output ----
 
 def render(r: Release, outdir: Path) -> list:
+    if outdir.exists() and (not outdir.is_dir() or any(outdir.iterdir())):
+        raise Refused(f"{outdir} exists and is not an empty directory")
     written = []
     for sub, files in (("winget", winget_files(r)), ("chocolatey", chocolatey_files(r)),
                        ("scoop", scoop_files(r))):
         for rel, text in files.items():
-            text.encode("ascii")  # PowerShell 5.1 reads BOM-less files as ANSI
             path = outdir / sub / rel
             path.parent.mkdir(parents=True, exist_ok=True)
+            # ASCII only: PowerShell 5.1 reads BOM-less files as ANSI.
             path.write_bytes(text.encode("ascii"))
             written.append(path)
     return written

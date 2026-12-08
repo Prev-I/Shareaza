@@ -27,7 +27,7 @@ class ParseTests(unittest.TestCase):
 
     def test_good_release(self):
         r = self.parse()
-        self.assertEqual((r.version, r.previ, r.tag), ("2.7.11.7", 12, "v2.7.11.7-previ.12"))
+        self.assertEqual(r.version, "2.7.11.7")
         self.assertEqual(r.date, "2026-12-07")
         self.assertEqual(r.arp_publisher, "Shareaza Development Team")
         self.assertEqual(r.x64.sha256, "bece73c0f6f28c4a9980a08b56d66e9cab47eb27ec7f122af1a7ee87b8b01c79")
@@ -50,9 +50,55 @@ class ParseTests(unittest.TestCase):
 
     def test_symbols_archive_is_not_an_installer(self):
         rel = good_release()
-        rel["assets"] = [a for a in rel["assets"] if "_x64_Release_" not in a["name"]]
-        with self.assertRaises(render.Refused):
+        symbols = [a for a in rel["assets"] if not a["name"].endswith(".exe") and a["name"] != "SHA256SUMS.txt"]
+        self.assertTrue(symbols, "the test data has no non-installer archive")
+        rel["assets"] = [a for a in rel["assets"] if a["name"].endswith((".exe", "SHA256SUMS.txt"))] + symbols
+        r = self.parse(rel)
+        self.assertNotIn(symbols[0]["name"], (r.x64.url, r.x86.url))
+        self.assertTrue(r.x64.url.endswith(".exe") and r.x86.url.endswith(".exe"))
+        # an archive named like an installer's symbols must not stand in for a missing installer
+        rel["assets"] = symbols
+        with self.assertRaisesRegex(render.Refused, "has no .* installer"):
             self.parse(rel)
+
+    def test_duplicate_architecture(self):
+        rel = good_release()
+        x64 = next(a for a in rel["assets"] if "_x64_Release_" in a["name"])
+        twin = dict(x64, name=x64["name"].replace("2026-12-07", "2026-12-06"))
+        rel["assets"].append(twin)
+        with self.assertRaisesRegex(render.Refused, "two x64 installers"):
+            self.parse(rel)
+
+    def test_installers_with_different_dates(self):
+        rel = good_release()
+        for a in rel["assets"]:
+            if "_Win32_Release_" in a["name"]:
+                a["name"] = a["name"].replace("2026-12-07", "2026-12-06")
+                a["browser_download_url"] = a["browser_download_url"].replace("2026-12-07", "2026-12-06")
+        sums = "\n".join(l.replace("Win32_Release_2026-12-07", "Win32_Release_2026-12-06")
+                         for l in good_sums().splitlines())
+        with self.assertRaisesRegex(render.Refused, "different dates"):
+            self.parse(rel, sums=sums)
+
+    def test_malformed_digest(self):
+        for bad in ("sha256:abc", "sha256:" + "G" * 64, "sha256:" + "A" * 64, "md5:" + "0" * 32):
+            rel = good_release()
+            for a in rel["assets"]:
+                if "_x64_Release_" in a["name"]:
+                    a["digest"] = bad
+            with self.assertRaisesRegex(render.Refused, "malformed digest|no sha256 digest"):
+                self.parse(rel)
+
+    def test_installer_url_must_be_the_release_download_url(self):
+        for url in ("https://example.com/x.exe", None, "http://github.com/Prev-I/Shareaza/releases/download/"
+                    "v2.7.11.7-previ.12/", "https://github.com/Prev-I/Shareaza/releases/download/"
+                    "v2.7.11.6-previ.11/iShareaza_2.7.11.7_x64_Release_2026-12-07.exe"):
+            rel = good_release()
+            for a in rel["assets"]:
+                if "_x64_Release_" in a["name"]:
+                    a["browser_download_url"] = url
+            with self.assertRaisesRegex(render.Refused, "download URL"):
+                self.parse(rel)
 
     def test_digest_disagrees_with_sums(self):
         rel = good_release()
@@ -133,7 +179,7 @@ class RenderTests(unittest.TestCase):
         self.assertIn("checksum       = '" + self.release.x86.sha256, t)
         self.assertIn("/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-", t)
         nuspec = self.text("chocolatey/shareaza-previ/shareaza-previ.nuspec")
-        self.assertIn("UNOFFICIAL", nuspec)
+        self.assertIn("an unofficial continuation, not made by the original Shareaza team", nuspec)
         self.assertIn("shares the install of an original Shareaza", nuspec)
 
     def test_scoop_manifest(self):
@@ -141,6 +187,36 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(m["version"], "2.7.11.7")
         self.assertEqual(m["architecture"]["64bit"]["hash"], self.release.x64.sha256)
         self.assertIn("$matchDate", m["autoupdate"]["architecture"]["64bit"]["url"])
+
+    def test_scoop_maps_32bit_to_the_win32_installer(self):
+        m = json.loads(self.text("scoop/shareaza-previ.json"))
+        self.assertEqual(m["architecture"]["32bit"]["url"], self.release.x86.url)
+        self.assertEqual(m["architecture"]["32bit"]["hash"], self.release.x86.sha256)
+        self.assertIn("_Win32_Release_", m["architecture"]["32bit"]["url"])
+        self.assertIn("_x64_Release_", m["architecture"]["64bit"]["url"])
+        self.assertIn("_Win32_Release_", m["autoupdate"]["architecture"]["32bit"]["url"])
+
+    def test_scoop_names_and_cleanup(self):
+        m = json.loads(self.text("scoop/shareaza-previ.json"))
+        self.assertEqual(m["bin"], [["Shareaza.exe", "shareaza-previ"]])
+        self.assertEqual(m["shortcuts"], [["Shareaza.exe", "Shareaza (Prev-I fork)"]])
+        self.assertEqual(m["suggest"], {"vcredist": "extras/vcredist2022"})
+        script = "\n".join(m["uninstaller"]["script"])
+        self.assertIn("/UnRegServer", script)
+        self.assertIn("regsvr32.exe /s /u /n /i:user", script)
+        self.assertIn("ImageViewer", script)
+        self.assertIn("MediaPlayer", script)
+
+    def test_chocolatey_uninstall_reads_one_registry_view(self):
+        t = self.text("chocolatey/shareaza-previ/tools/chocolateyuninstall.ps1")
+        self.assertEqual(t.count("Shareaza_is1"), 2)
+        self.assertNotIn("HKCU", t)
+        self.assertIn("WOW6432Node", t)
+        self.assertIn("settings and library data", self.text("chocolatey/shareaza-previ/shareaza-previ.nuspec"))
+
+    def test_a_non_empty_outdir_is_refused(self):
+        with self.assertRaisesRegex(render.Refused, "empty directory"):
+            render.render(self.release, self.out)
 
     def test_rendering_twice_gives_the_same_files(self):
         again = Path(self.tmp.name) / "again"
@@ -174,10 +250,35 @@ class LoadTests(unittest.TestCase):
         with self.assertRaisesRegex(render.Refused, "SHA256SUMS.txt"):
             render.load_release(rel["tag_name"], *self.fakes(rel))
 
+    def test_tag_name_mismatch(self):
+        rel = good_release()
+        other = dict(rel, tag_name="v2.7.11.6-previ.11")
+        with self.assertRaisesRegex(render.Refused, "GitHub returned"):
+            render.load_release("v2.7.11.7-previ.12", lambda url: other, lambda url: "")
+
+    def test_sums_url_is_validated(self):
+        rel = good_release()
+        for a in rel["assets"]:
+            if a["name"] == "SHA256SUMS.txt":
+                a["browser_download_url"] = "https://example.com/SHA256SUMS.txt"
+        with self.assertRaisesRegex(render.Refused, "download URL"):
+            render.load_release(rel["tag_name"], *self.fakes(rel))
+
     def test_bad_tag_argument_is_refused_before_any_fetch(self):
         boom = mock.Mock(side_effect=AssertionError("fetched"))
         with self.assertRaises(render.Refused):
             render.load_release("latest", boom, boom)
+
+    def test_main_refuses_a_non_empty_outdir(self):
+        rel = good_release()
+        err = io.StringIO()
+        with tempfile.TemporaryDirectory() as d, redirect_stderr(err), \
+                mock.patch.object(render, "fetch_json", return_value=rel), \
+                mock.patch.object(render, "fetch_text", side_effect=lambda u: good_sums() if u.endswith(".txt") else ISS):
+            (Path(d) / "stale").write_text("x")
+            code = render.main(["render.py", rel["tag_name"], d])
+        self.assertEqual(code, 2)
+        self.assertIn("empty directory", err.getvalue())
 
     def test_main_exits_non_zero_with_a_message(self):
         err = io.StringIO()

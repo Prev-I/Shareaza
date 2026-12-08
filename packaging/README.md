@@ -32,7 +32,12 @@ The script refuses, with a non-zero exit and a message, when:
 - the release is a draft or a prerelease;
 - an installer is missing (`iShareaza_<version>_x64_Release_<date>.exe` or
   `..._Win32_Release_...`);
-- an asset's digest differs from `SHA256SUMS.txt`.
+- an asset's digest differs from `SHA256SUMS.txt`, or is not a SHA-256;
+- the two installers carry different dates, or one architecture appears twice;
+- an installer or `SHA256SUMS.txt` is not at
+  `github.com/Prev-I/Shareaza/releases/download/<tag>/<name>`;
+- GitHub returns a release whose tag is not the one asked for;
+- the output directory exists and is not empty.
 
 It also reads `#define Publisher` from `setup/scripts/main.iss` at the tag.
 That is the publisher the installer writes to Apps & Features, and winget's
@@ -64,7 +69,9 @@ software that is notable and has a stable release. Be ready to explain the fork.
 
 The installers are not code-signed. Windows SmartScreen therefore warns when
 winget runs one, and a moderator may ask about it. On the CI runner the
-SmartScreen check blocks the install, so the workflow switches it off first.
+SmartScreen check blocks the install, so the workflow stops Windows from marking
+downloads as from the internet (`SaveZoneInformation`, current user). Turning the
+SmartScreen policy off alone does not help.
 
 ## Later releases
 
@@ -85,15 +92,41 @@ installer with `innounp` and does not run it. On the CI runner this works with
 the fork's Inno Setup 6.7 installer: the full file set lands in the app
 directory and `Shareaza.exe` stays running. The installer's `regserver` steps
 do not run, but the client registers its own plugins and COM servers on first
-start. The `Packaging tests` workflow checks this.
+start.
 
 What extraction skips: the VC++ runtime check, firewall and UPnP tasks, file
 associations, Start menu entries other than Scoop's, and the `Shareaza_is1`
 uninstall key. A machine without the Microsoft Visual C++ runtime needs it
-installed first (`scoop install vcredist2022` from the `extras` bucket).
+installed first (`scoop install vcredist2022` from the `extras` bucket; the
+manifest suggests it).
+
+**A Scoop install shares its state with any installed Shareaza.** The client
+reads its folder from the saved per-user setting, or from `Program Files\Shareaza`
+when that exists, and keeps settings and data under the user's profile and
+`HKCU\Software\Shareaza`. Do not install the Scoop package beside another
+Shareaza. The manifest says so in `notes`.
+
+Because the client registers itself, an unelevated Scoop user gets per-user
+(HKCU) registrations that Scoop knows nothing about. The manifest therefore has
+an `uninstaller.script` that runs `/UnRegServer` on `Shareaza.exe`,
+`/UnregServerPerUser` and `/UnregServer` on the four EXE servers, and
+`regsvr32 /s /u /n /i:user` on each plugin DLL (they implement `DllInstall`;
+`/n` skips `DllRegisterServer`), then a plain `regsvr32 /s /u`. The shim is
+named `shareaza-previ`, so it cannot collide with the original's `Shareaza`.
 
 ## Test
 
 `.github/workflows/packaging-test.yml` renders a release and installs and removes it
 with each manager on a Windows runner. It runs on pull requests that touch
 `packaging/` and can be started by hand with a `tag`.
+
+The Windows runner is elevated, unlike a normal Scoop user. So after the first
+start the Scoop job asserts that at least 15 COM classes point into the app
+directory (registered for the machine). It then registers three plugins and one
+EXE server per user, to stand in for an unelevated start, uninstalls, and asserts
+that no COM class or type library entry in HKCU or HKLM points into the app
+directory any more. The per-user part is an emulation: the client's own
+unelevated start is not run. The Chocolatey and winget jobs assert the
+`Shareaza_is1` uninstall key, its version and its publisher, and that it is
+gone afterwards. Nothing in the workflow checks the unattended first run of a
+non-elevated client.
