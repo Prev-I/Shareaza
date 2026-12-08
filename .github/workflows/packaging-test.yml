@@ -100,7 +100,7 @@ jobs:
           # project's current master.
           $script = "$env:RUNNER_TEMP\install-scoop.ps1"
           Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/ScoopInstaller/Install/e983215f03f87e63e341337fe106fb5fc9c35bd1/install.ps1' -OutFile $script
-          $want = '4d2e0ddc6deba5268dc8125f5234c16327cc3f39b104172e91fe3838ac9c639'
+          $want = '4d2e09ddc6deba5268dc8125f5234c16327cc3f39b104172e91fe3838ac9c639'
           $got = (Get-FileHash $script -Algorithm SHA256).Hash
           if ($got -ne $want) { throw "install.ps1 hash is $got, expected $want" }
           & $script -RunAsAdmin
