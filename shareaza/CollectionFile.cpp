@@ -715,7 +715,7 @@ BOOL CCollectionFile::File::Download()
 	pURL.m_sName	= m_sName;
 	pURL.m_nSize	= m_nSize;
 
-	return PostMainWndMessage( WM_URL, (WPARAM)new CShareazaURL( pURL ) );
+	return PostMainWndMessage( WM_URL, (WPARAM)new CShareazaURL( pURL ), TRUE );
 }
 
 /////////////////////////////////////////////////////////////////////////////

@@ -31,7 +31,7 @@ class CURLActionDlg : public CSkinDialog
 	DECLARE_DYNAMIC(CURLActionDlg)
 
 public:
-	CURLActionDlg(CShareazaURL* pURL);
+	CURLActionDlg(CShareazaURL* pURL, BOOL bDownloadCommand = FALSE);
 	virtual ~CURLActionDlg();
 
 	enum { IDD = IDD_URL_ACTION };
@@ -51,7 +51,11 @@ protected:
 	CString	m_sHashValue;
 	BOOL	m_bNewWindow;
 	BOOL	m_bAlwaysOpen;
+	BOOL	m_bDownloadCommand;	// Opened by a Download command: a remembered Search does not apply
 	CShareazaURL* m_pURL;
+
+	bool	RemembersButton() const;
+	void	RememberSelection(bool bSearch);
 
 	virtual BOOL PreTranslateMessage(MSG* pMsg);
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
