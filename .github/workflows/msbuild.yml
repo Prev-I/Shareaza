@@ -162,7 +162,7 @@ jobs:
           $arp = @($keys | Where-Object { Test-Path $_ } | ForEach-Object { Get-ItemProperty -Path $_ })
           if ($arp.Count -ne 1) { throw "expected one Shareaza_is1 uninstall key, found $($arp.Count)" }
           $arp[0] | Format-List DisplayName, DisplayVersion, Publisher, URLInfoAbout, HelpLink, URLUpdateInfo | Out-String | Write-Output
-          $want = @{ Publisher = 'Prev-I'; URLInfoAbout = 'https://github.com/Prev-I/Shareaza'; HelpLink = 'https://github.com/Prev-I/Shareaza/issues' }
+          $want = @{ Publisher = 'Prev-I'; URLInfoAbout = 'https://github.com/Prev-I/Shareaza'; HelpLink = 'https://github.com/Prev-I/Shareaza/issues'; URLUpdateInfo = 'https://github.com/Prev-I/Shareaza/releases' }
           foreach ($name in $want.Keys) {
               if ($arp[0].$name -ne $want[$name]) { throw "Shareaza_is1 $name is '$($arp[0].$name)', expected '$($want[$name])'" }
           }
