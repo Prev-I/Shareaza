@@ -197,6 +197,9 @@ def _q(s: str) -> str:
 
 
 def winget_files(r: Release) -> Dict[str, str]:
+    # No ProductCode, on purpose: the fork shares the original's AppId, so its
+    # uninstall key is the original's too. A ProductCode would make winget offer
+    # an original install as an upgrade. Name and publisher tell them apart.
     def head(kind: str) -> str:
         schema = f"https://aka.ms/winget-manifest.{kind}.{WINGET_SCHEMA}.schema.json"
         return (f"# yaml-language-server: $schema={schema}\n\n"
@@ -209,12 +212,10 @@ def winget_files(r: Release) -> Dict[str, str]:
 - Architecture: {i.arch}
   InstallerUrl: {i.url}
   InstallerSha256: {i.sha256.upper()}
-  ProductCode: {PRODUCT_CODE}
   AppsAndFeaturesEntries:
   - DisplayName: {_q("Shareaza " + r.version)}
     Publisher: {_q(r.arp_publisher)}
     DisplayVersion: {_q(r.version)}
-    ProductCode: {PRODUCT_CODE}
     InstallerType: inno
 """
     installer_file = head("installer") + f"""\

@@ -39,6 +39,14 @@ The script refuses, with a non-zero exit and a message, when:
 - GitHub returns a release whose tag is not the one asked for;
 - the output directory exists and is not empty.
 
+The winget manifests carry no `ProductCode`. The fork shares the original's
+`AppId`, so both write the uninstall key `Shareaza_is1`; a `ProductCode` would
+make winget offer an original install as an upgrade. They match by the
+`AppsAndFeaturesEntries` name and publisher instead. The first release to
+submit must therefore carry publisher "Prev-I" (previ.13, built with the
+publisher change). previ.12 says "Shareaza Development Team", so it is only the
+CI test fixture.
+
 It also reads `#define Publisher` from `setup/scripts/main.iss` at the tag.
 That is the publisher the installer writes to Apps & Features, and winget's
 `AppsAndFeaturesEntries` must match it. Releases before the publisher change

@@ -170,7 +170,8 @@ class RenderTests(unittest.TestCase):
         t = self.text("winget/manifests/p/Prev-I/Shareaza/2.7.11.7/Prev-I.Shareaza.installer.yaml")
         self.assertIn('Publisher: "Shareaza Development Team"', t)
         self.assertIn('DisplayName: "Shareaza 2.7.11.7"', t)
-        self.assertEqual(t.count("ProductCode: Shareaza_is1"), 4)
+        self.assertNotIn("ProductCode", t)
+        self.assertIn("AppsAndFeaturesEntries", t)
         self.assertIn("BECE73C0F6F28C4A9980A08B56D66E9CAB47EB27EC7F122AF1A7EE87B8B01C79", t)
 
     def test_chocolatey_checksums_and_urls(self):
