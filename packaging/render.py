@@ -26,7 +26,7 @@ CHOCO_ID = "shareaza-previ"
 SCOOP_NAME = "shareaza-previ"
 TITLE = "Shareaza (Prev-I fork)"
 PUBLISHER = "Prev-I"
-PRODUCT_CODE = "Shareaza_is1"
+ARP_KEY = "Shareaza_is1"
 WINGET_SCHEMA = "1.12.0"
 ISS_PATH = "setup/scripts/main.iss"
 SUMS_NAME = "SHA256SUMS.txt"
@@ -247,6 +247,7 @@ Description: >-
   installation of the original Shareaza (same installer identity), so it
   upgrades an original install in place and an original release replaces it.
   It connects to Gnutella2, Gnutella, eD2k, BitTorrent and other networks.
+  Uninstalling removes Shareaza's settings and library data.
 Moniker: {CHOCO_ID}
 Tags:
 - bittorrent
@@ -325,14 +326,20 @@ Install-ChocolateyPackage @packageArgs
     uninstall = f"""\
 $ErrorActionPreference = 'Stop'
 
-# The installer's identity is the original Shareaza's: key {PRODUCT_CODE}. Chocolatey
+# The installer's identity is the original Shareaza's: key {ARP_KEY}. Chocolatey
 # installs the 64-bit installer on a 64-bit OS (unless it is forced to x86), and that
 # one writes to the 64-bit registry view; the 32-bit installer writes to WOW6432Node
 # on a 64-bit OS and to the plain key on a 32-bit OS.
 $x64 = (Get-OSArchitectureWidth -Compare 64) -and ($env:chocolateyForceX86 -ne 'true')
 $view = if ($x64 -or -not (Get-OSArchitectureWidth -Compare 64)) {{ 'SOFTWARE' }} else {{ 'SOFTWARE\\WOW6432Node' }}
-$key = "HKLM:\\$view\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{PRODUCT_CODE}"
+$key = "HKLM:\\$view\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{ARP_KEY}"
 if (-not (Test-Path $key)) {{
+  $other = if ($view -eq 'SOFTWARE') {{ 'SOFTWARE\\WOW6432Node' }} else {{ 'SOFTWARE' }}
+  $otherKey = "HKLM:\\$other\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{ARP_KEY}"
+  if (Test-Path $otherKey) {{
+    $hint = if ($env:chocolateyForceX86 -eq 'true') {{ 'without --x86' }} else {{ 'with --x86' }}
+    throw "Shareaza is installed under $otherKey, not $key, so this package did not install it: repeat the uninstall $hint."
+  }}
   Write-Warning "Shareaza is not installed (no $key); nothing to remove."
   return
 }}
@@ -354,46 +361,88 @@ if ($p.ExitCode -ne 0) {{ throw "Shareaza uninstaller exited with $($p.ExitCode)
 # ---- Scoop ----
 
 # Scoop extracts the installer, so the client registers its plugins and COM servers
-# itself when it starts. Unelevated it registers them per user, under HKCU, and Scoop
-# would leave those entries behind. Plugin DLLs: regsvr32 /i:user calls DllInstall,
-# which these plugins implement, and /n skips DllRegisterServer. The EXE servers are
-# ATL servers that accept /UnregServerPerUser; Shareaza.exe takes /UnRegServer and
-# unregisters per user when it is not elevated. regsvr32 is a GUI program, so it is
-# started with -Wait: PowerShell would not wait for it, and Scoop would then try to
-# delete a DLL that regsvr32 still has loaded.
+# itself when it starts: for the machine (HKLM) when elevated, per user (HKCU) when
+# not. Scoop knows nothing of either. But COM and URL unregistration delete keys by
+# CLSID, LIBID and protocol name, so they would also remove what a separately
+# installed Shareaza registered. The uninstaller therefore looks, in each of the two
+# scopes, at where the Shareaza type library and Shareaza.Application server point,
+# and unregisters that scope only when the path is under this app's directory.
+# Per-user calls: /UnregServerPerUser (MFC sets m_bRegisterPerUser, which
+# CShareazaApp::ParseCommandLine passes to AfxSetPerUserRegistration), and for the
+# plugin DLLs regsvr32 /n /i:user (they implement DllInstall; /n skips
+# DllRegisterServer). Machine calls: /UnRegServer, /UnregServer, plain regsvr32 /u.
+# regsvr32 is a GUI program, so it is started with -Wait: PowerShell would not wait
+# for it, and Scoop would then try to delete a DLL that regsvr32 still has loaded.
 PLUGIN_DLLS = ("7ZipBuilder", "DocumentReader", "GFLImageServices", "GFLLibraryBuilder",
                "ImageViewer", "Preview", "RARBuilder", "RatDVDReader", "RazaWebHook32",
                "RazaWebHook64", "ShortURL", "SkinScanSKS", "SWFPlugin", "VirusTotal",
                "ZIPBuilder")
 EXE_SERVERS = ("MediaImageServices", "MediaLibraryBuilder", "MediaPlayer", "WindowsThumbnail")
-SCOOP_UNINSTALL = (
-    ["$ErrorActionPreference = 'Continue'",
-     '# Leave nothing running from the app directory: the client, its EXE servers, and the',
-     '# dllhost.exe surrogate that COM starts for a plugin DLL and keeps for a while.',
-     '# (A process may have loaded its files through the "current" link, so match the app folder.)',
-     '$appRoot = Split-Path -Parent $dir',
-     'foreach ($p in Get-Process) {',
-     '    $held = $false',
-     '    try { $held = [bool]($p.Modules | Where-Object { $_.FileName -like "$appRoot\\*" }) } catch { }',
-     '    if ($held -and $p.Id -ne $PID) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }',
-     '}',
-     'Start-Sleep -Seconds 1']
-    + [f'foreach ($n in {", ".join(repr(n) for n in EXE_SERVERS)}) {{',
-       '    $exe = "$dir\\$n.exe"',
-       '    if (Test-Path $exe) {',
-       '        Start-Process -FilePath $exe -ArgumentList \'/UnregServerPerUser\' -Wait',
-       '        Start-Process -FilePath $exe -ArgumentList \'/UnregServer\' -Wait',
-       '    }',
-       '}',
-       'if (Test-Path "$dir\\Shareaza.exe") { Start-Process -FilePath "$dir\\Shareaza.exe" -ArgumentList \'/UnRegServer\' -Wait }',
-       f'foreach ($n in {", ".join(repr(n) for n in PLUGIN_DLLS)}) {{',
-       '    $dll = "$dir\\$n.dll"',
-       '    if (Test-Path $dll) {',
-       '        Start-Process -FilePath regsvr32.exe -ArgumentList "/s /u /n /i:user `\"$dll`\"" -Wait',
-       '        Start-Process -FilePath regsvr32.exe -ArgumentList "/s /u `\"$dll`\"" -Wait',
-       '    }',
-       '}']
-)
+LIBID_SHAREAZA = "{E3481FE3-E062-4E1C-A23A-62A6D13CBFB8}"  # shareaza/Shareaza.idl
+CLSID_APPLICATION = "{E9B2EF9B-4A0C-451E-801F-257861B87FAD}"  # ShareazaApplication
+_SCOOP_UNINSTALL_TEXT = r"""$ErrorActionPreference = 'Continue'
+# Leave nothing running from the app directory: the client, its EXE servers, and the
+# dllhost.exe surrogate that COM starts for a plugin DLL and keeps for a while.
+# (A process may have loaded its files through the "current" link, so match the app folder.)
+$appRoot = Split-Path -Parent $dir
+foreach ($p in Get-Process) {
+    $held = $false
+    try { $held = [bool]($p.Modules | Where-Object { $_.FileName -like "$appRoot\*" }) } catch { }
+    if (-not $held -or $p.Id -eq $PID) { continue }
+    if ($p.Name -eq 'explorer') { Write-Host "Not stopping explorer (pid $($p.Id)): it holds a file of $appRoot."; continue }
+    Write-Host "Stopping $($p.Name) (pid $($p.Id)): it holds a file of $appRoot."
+    Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+}
+Start-Sleep -Seconds 1
+# Unregister a scope only when its Shareaza registration is this copy's.
+$regsvr32 = "$env:SystemRoot\System32\regsvr32.exe"
+$libid = '@LIBID@'
+$appclsid = '@CLSID@'
+$isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+function Get-RegistrationOwner($classes) {
+    $keys = @("$classes\CLSID\$appclsid\LocalServer32", "$classes\WOW6432Node\CLSID\$appclsid\LocalServer32")
+    foreach ($ver in @(Get-ChildItem -LiteralPath "$classes\TypeLib\$libid" -ErrorAction SilentlyContinue)) {
+        $keys += "$($ver.PSPath)\0\win64", "$($ver.PSPath)\0\win32"
+    }
+    foreach ($k in $keys) {
+        if (-not (Test-Path -LiteralPath $k)) { continue }
+        $v = [string](Get-Item -LiteralPath $k).GetValue('')
+        if ($v -match '^\s*"([^"]+)"') { $v = $Matches[1] }
+        if ($v.StartsWith("$appRoot\", [StringComparison]::OrdinalIgnoreCase)) { return "$k = $v" }
+        if ($v) { return $null }
+    }
+    return $null
+}
+function Invoke-Unregister($perUser) {
+    $s = if ($perUser) { 'PerUser' } else { '' }
+    foreach ($n in @(@EXE@)) {
+        $exe = "$dir\$n.exe"
+        if (Test-Path $exe) { Write-Host "  $n.exe /UnregServer$s"; Start-Process -FilePath $exe -ArgumentList "/UnregServer$s" -Wait }
+    }
+    if (Test-Path "$dir\Shareaza.exe") { Write-Host "  Shareaza.exe /UnregServer$s"; Start-Process -FilePath "$dir\Shareaza.exe" -ArgumentList "/UnregServer$s" -Wait }
+    $opt = if ($perUser) { '/s /u /n /i:user' } else { '/s /u' }
+    foreach ($n in @(@DLL@)) {
+        $dll = "$dir\$n.dll"
+        if (Test-Path $dll) { Write-Host "  regsvr32 $opt $n.dll"; Start-Process -FilePath $regsvr32 -ArgumentList "$opt `"$dll`"" -Wait }
+    }
+}
+foreach ($scope in @(@{ Name = 'per-user (HKCU)'; Classes = 'HKCU:\Software\Classes'; PerUser = $true },
+                     @{ Name = 'machine (HKLM)'; Classes = 'HKLM:\SOFTWARE\Classes'; PerUser = $false })) {
+    $owner = Get-RegistrationOwner $scope.Classes
+    if (-not $owner) {
+        Write-Host "Shareaza registrations, $($scope.Name): none belong to this copy, so none are removed."
+    } elseif (-not $scope.PerUser -and -not $isAdmin) {
+        Write-Host "Shareaza registrations, $($scope.Name): this copy owns them ($owner), but this session is not elevated, so they are left in place."
+    } else {
+        Write-Host "Shareaza registrations, $($scope.Name): this copy owns them ($owner); removing them."
+        Invoke-Unregister $scope.PerUser
+    }
+}"""
+SCOOP_UNINSTALL = (_SCOOP_UNINSTALL_TEXT
+                   .replace("@LIBID@", LIBID_SHAREAZA).replace("@CLSID@", CLSID_APPLICATION)
+                   .replace("@EXE@", ", ".join(repr(n) for n in EXE_SERVERS))
+                   .replace("@DLL@", ", ".join(repr(n) for n in PLUGIN_DLLS))
+                   .splitlines())
 
 
 def scoop_files(r: Release) -> Dict[str, str]:
@@ -409,7 +458,8 @@ def scoop_files(r: Release) -> Dict[str, str]:
             "Unofficial fork of Shareaza by Prev-I. Not the original Shareaza.",
             "Shareaza keeps its settings and data per user, outside this package: this fork "
             "shares them with any Shareaza already installed. Do not install it beside "
-            "another Shareaza.",
+            "another Shareaza. Uninstalling removes the link handlers (magnet:, ed2k:, "
+            ".torrent ...) that this copy registered.",
             "Start it with the Start menu shortcut or the 'shareaza-previ' command.",
         ],
         "suggest": {"vcredist": "extras/vcredist2022"},

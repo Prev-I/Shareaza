@@ -1,4 +1,3 @@
-import copy
 import io
 import json
 import tempfile
@@ -203,16 +202,54 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(m["shortcuts"], [["Shareaza.exe", "Shareaza (Prev-I fork)"]])
         self.assertEqual(m["suggest"], {"vcredist": "extras/vcredist2022"})
         script = "\n".join(m["uninstaller"]["script"])
-        self.assertIn("/UnRegServer", script)
-        self.assertIn("regsvr32.exe -ArgumentList \"/s /u /n /i:user", script)
-        self.assertNotIn("& regsvr32", script)
+        self.assertIn("/UnregServer$s", script)
+        self.assertIn("/s /u /n /i:user", script)
+        self.assertIn('$regsvr32 = "$env:SystemRoot\\System32\\regsvr32.exe"', script)
+        self.assertNotIn("regsvr32.exe -ArgumentList", script)
+        self.assertNotIn("-FilePath regsvr32", script)
         self.assertIn("Stop-Process", script)
         self.assertIn("ImageViewer", script)
         self.assertIn("MediaPlayer", script)
 
+    def test_scoop_uninstall_unregisters_only_what_this_copy_owns(self):
+        m = json.loads(self.text("scoop/shareaza-previ.json"))
+        script = "\n".join(m["uninstaller"]["script"])
+        self.assertIn(render.LIBID_SHAREAZA, script)
+        self.assertIn(render.CLSID_APPLICATION, script)
+        self.assertIn("HKCU:\\Software\\Classes", script)
+        self.assertIn("HKLM:\\SOFTWARE\\Classes", script)
+        # One owner check per scope, and the only unregistration sits behind it.
+        self.assertIn("Get-RegistrationOwner $scope.Classes", script)
+        self.assertIn('StartsWith("$appRoot\\"', script)
+        self.assertEqual(script.count("Invoke-Unregister $scope.PerUser"), 1)
+        self.assertEqual(script.count("Start-Process"), 3)
+        self.assertIn("none belong to this copy", script)
+        self.assertIn("-not $isAdmin", script)
+
+    def test_scoop_uninstall_names_what_it_stops_and_spares_explorer(self):
+        m = json.loads(self.text("scoop/shareaza-previ.json"))
+        script = "\n".join(m["uninstaller"]["script"])
+        self.assertIn("Write-Host \"Stopping $($p.Name)", script)
+        self.assertIn("-eq 'explorer'", script)
+        self.assertLess(script.index("Write-Host \"Stopping"), script.index("Stop-Process"))
+
+    def test_scoop_notes_mention_link_handlers(self):
+        m = json.loads(self.text("scoop/shareaza-previ.json"))
+        self.assertIn("link handlers (magnet:", " ".join(m["notes"]))
+
+    def test_winget_description_mentions_data_removal(self):
+        t = self.text("winget/manifests/p/Prev-I/Shareaza/2.7.11.7/Prev-I.Shareaza.locale.en-US.yaml")
+        self.assertIn("Uninstalling removes Shareaza's settings and library data", t)
+
+    def test_chocolatey_uninstall_tells_which_view_to_use(self):
+        t = self.text("chocolatey/shareaza-previ/tools/chocolateyuninstall.ps1")
+        self.assertIn("throw \"Shareaza is installed under $otherKey", t)
+        self.assertIn("with --x86", t)
+        self.assertIn("without --x86", t)
+
     def test_chocolatey_uninstall_reads_one_registry_view(self):
         t = self.text("chocolatey/shareaza-previ/tools/chocolateyuninstall.ps1")
-        self.assertEqual(t.count("Shareaza_is1"), 2)
+        self.assertEqual(t.count("Shareaza_is1"), 3)
         self.assertNotIn("HKCU", t)
         self.assertIn("WOW6432Node", t)
         self.assertIn("settings and library data", self.text("chocolatey/shareaza-previ/shareaza-previ.nuspec"))

@@ -46,6 +46,7 @@ function Get-ClassesUnder([string]$Dir) {
     # COM keys under HKEY_CLASSES_ROOT\CLSID whose data names a file in $Dir.
     $out = & reg.exe query 'HKCR\CLSID' /s /f $Dir /d 2>$null
     @($out | Where-Object { $_ -match [regex]::Escape($Dir) } | ForEach-Object { $_.Trim() })
+    $global:LASTEXITCODE = 0  # reg.exe exits 1 when nothing matches
 }
 
 function Get-ComRegistrationsUnder([string]$Dir) {
@@ -61,6 +62,7 @@ function Get-ComRegistrationsUnder([string]$Dir) {
         $out = & reg.exe query $root /s /f $Dir /d 2>$null
         $out | Where-Object { $_ -match [regex]::Escape($Dir) } | ForEach-Object { "$root : $($_.Trim())" }
     }
+    $global:LASTEXITCODE = 0
 }
 
 function Assert-NoComRegistrationsUnder([string]$Dir) {
@@ -70,6 +72,58 @@ function Assert-NoComRegistrationsUnder([string]$Dir) {
         throw "$($left.Count) COM entries still point into $Dir"
     }
     Write-Output "No COM class or type library entry points into $Dir."
+}
+
+function Assert-NoClassesTreeUnder([string]$Dir) {
+    # The whole HKCU and HKLM Classes trees (class, type library, protocol and file-type
+    # handlers, anything), not just the COM branches: no value may name a file under $Dir.
+    $left = foreach ($root in 'HKCU\Software\Classes', 'HKLM\SOFTWARE\Classes') {
+        $out = & reg.exe query $root /s /f $Dir /d 2>$null
+        $out | Where-Object { $_ -match [regex]::Escape($Dir) } | ForEach-Object { "$root : $($_.Trim())" }
+    }
+    $global:LASTEXITCODE = 0
+    $left = @($left)
+    if ($left.Count) {
+        $left | Out-Host
+        throw "$($left.Count) values in the Classes trees still point into $Dir"
+    }
+    Write-Output "Nothing in HKCU or HKLM Classes points into $Dir."
+}
+
+$script:LibId = '{E3481FE3-E062-4E1C-A23A-62A6D13CBFB8}'
+$script:AppClsId = '{E9B2EF9B-4A0C-451E-801F-257861B87FAD}'
+$script:ForeignExe = 'C:\Program Files\Shareaza\Shareaza.exe'
+
+function Get-ForeignPlan {
+    # The keys (default value) another Shareaza registers, in both scopes.
+    foreach ($classes in 'HKCU:\Software\Classes', 'HKLM:\SOFTWARE\Classes') {
+        [pscustomobject]@{ Path = "$classes\TypeLib\$($script:LibId)\1.0\0\win64"; Value = $script:ForeignExe }
+        [pscustomobject]@{ Path = "$classes\CLSID\$($script:AppClsId)\LocalServer32"; Value = "`"$($script:ForeignExe)`"" }
+        [pscustomobject]@{ Path = "$classes\magnet\shell\open\ddeexec\Application"; Value = 'Shareaza' }
+    }
+}
+
+function Set-ForeignShareaza {
+    # Overwrites this copy's registration with another copy's, as if that copy had
+    # registered last. Returns what was there, for Restore-ShareazaRegistration.
+    foreach ($e in Get-ForeignPlan) {
+        if (-not (Test-Path -LiteralPath $e.Path)) { throw "$($e.Path) is missing: this copy has not registered it" }
+        $old = (Get-Item -LiteralPath $e.Path).GetValue('')
+        [pscustomobject]@{ Path = $e.Path; Old = $old }
+        Set-Item -LiteralPath $e.Path -Value $e.Value
+    }
+}
+
+function Restore-ShareazaRegistration($Saved) {
+    foreach ($e in $Saved) { Set-Item -LiteralPath $e.Path -Value $e.Old }
+}
+
+function Assert-ForeignShareazaIntact {
+    foreach ($e in Get-ForeignPlan) {
+        $now = if (Test-Path -LiteralPath $e.Path) { (Get-Item -LiteralPath $e.Path).GetValue('') } else { $null }
+        if ($now -ne $e.Value) { throw "$($e.Path) was changed or removed: '$now', expected '$($e.Value)'" }
+    }
+    Write-Output 'The other Shareaza registrations (HKCU and HKLM) are intact.'
 }
 
 function Get-ProcessesUsing([string]$Dir) {

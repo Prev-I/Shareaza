@@ -142,10 +142,40 @@ jobs:
               if ($r.ExitCode -ne 0) { throw "regsvr32 /i:user $dll.dll exited with $($r.ExitCode)" }
           }
           Start-Process -FilePath (Join-Path $app 'MediaPlayer.exe') -ArgumentList '/RegServerPerUser' -Wait
+          # What an unelevated start does for the client itself: type library, Application
+          # server and the link handlers (magnet:, ed2k: ...) under HKCU.
+          Start-Process -FilePath (Join-Path $app 'Shareaza.exe') -ArgumentList '/RegServerPerUser' -Wait
           $user = @(Get-ComRegistrationsUnder $app | Where-Object { $_ -like 'HKCU*' })
           Write-Output "Per-user entries now: $($user.Count)"
           if (-not $user.Count) { throw 'the per-user registration emulation wrote nothing to HKCU' }
           if (@(Get-ShareazaArp).Count) { throw 'the extracted install must not create a Shareaza_is1 uninstall key' }
+          $global:LASTEXITCODE = 0
+
+    - name: Check the uninstaller leaves another Shareaza's registrations alone
+      # Cheapest reliable form: no second installer. Overwrite this copy's type library,
+      # Application server and magnet: handler, in HKCU and HKLM, with values that point
+      # to C:\Program Files\Shareaza (as if that copy registered last), run the manifest's
+      # own uninstaller script, and assert the planted values survive. Then put this copy's
+      # values back, so the real uninstall below still has something to remove.
+      shell: pwsh
+      run: |
+          . packaging/ci-checks.ps1
+          $app = scoop prefix shareaza-previ
+          $m = Get-Content "$env:RUNNER_TEMP\out\scoop\shareaza-previ.json" -Raw | ConvertFrom-Json
+          $script = [scriptblock]::Create(($m.uninstaller.script -join "`n"))
+          $saved = @(Set-ForeignShareaza)
+          try {
+              $dir = $app
+              $log = (& $script *>&1 | Out-String)
+              $log | Out-Host
+              Assert-ForeignShareazaIntact
+              $none = @([regex]::Matches($log, 'none belong to this copy')).Count
+              if ($none -ne 2) { throw "expected the uninstaller to skip both scopes, it skipped $none" }
+              if ($log -match 'removing them') { throw 'the uninstaller unregistered a scope that is not this copy''s' }
+          } finally {
+              Restore-ShareazaRegistration $saved
+          }
+          $global:LASTEXITCODE = 0
 
     - name: Check checkver and autoupdate against the release
       env:
@@ -185,6 +215,7 @@ jobs:
               throw "$root is still there"
           }
           Assert-NoComRegistrationsUnder $root
+          Assert-NoClassesTreeUnder $root
           $global:LASTEXITCODE = 0
           Write-Output 'Removed.'
 
