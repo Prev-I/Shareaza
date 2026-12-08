@@ -173,14 +173,19 @@ jobs:
           . packaging/ci-checks.ps1
           $app = scoop prefix shareaza-previ
           $root = Split-Path -Parent $app
+          Write-Output 'Processes using the app directory before the uninstall:'
+          Get-ProcessesUsing $root | Out-Host
           scoop uninstall shareaza-previ
-          if ($LASTEXITCODE -ne 0) {
-              Write-Output 'Processes still using the app directory:'
+          if ($LASTEXITCODE -ne 0) { throw "scoop uninstall exited with $LASTEXITCODE" }
+          if (Test-Path $root) {
+              Write-Output 'Left in the app directory:'
+              Get-ChildItem $root -Recurse -Force | Select-Object -First 20 FullName | Out-Host
+              Write-Output 'Processes using the app directory after the uninstall:'
               Get-ProcessesUsing $root | Out-Host
-              throw "scoop uninstall exited with $LASTEXITCODE"
+              throw "$root is still there"
           }
-          if (Test-Path $app) { throw "$app is still there" }
           Assert-NoComRegistrationsUnder $root
+          $global:LASTEXITCODE = 0
           Write-Output 'Removed.'
 
   winget:
