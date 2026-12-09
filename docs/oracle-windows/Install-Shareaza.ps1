@@ -23,7 +23,7 @@
 .EXAMPLE
     .\Install-Shareaza.ps1 -Client Official
 .EXAMPLE
-    .\Install-Shareaza.ps1 -Client Fork -ReleaseTag v2.7.11.7-previ.12
+    .\Install-Shareaza.ps1 -Client Fork -ReleaseTag v2.7.11.8-previ.13
 .EXAMPLE
     .\Install-Shareaza.ps1 -Client Fork -InstallerDir .\build
 #>
@@ -31,7 +31,7 @@
 param(
     [ValidateSet('Official', 'Fork')]
     [string] $Client = 'Official',
-    [string] $ReleaseTag = 'v2.7.11.7-previ.12',
+    [string] $ReleaseTag = 'v2.7.11.8-previ.13',
     [string] $Repository = 'Prev-I/Shareaza',
     # A folder holding one *_x64_Release_*.exe and a SHA256SUMS.txt naming it.
     [string] $InstallerDir = '',
@@ -101,6 +101,7 @@ if ($Client -eq 'Official') {
         'v2.7.11.5-previ.10' = '79CC8D4446689EEF05EC4A18CF859B5A1DE303A6A3EC3B8BE1650FC74C757212'
         'v2.7.11.6-previ.11' = '82873B98C63EB6BB398A6FC5B0F856E39DB157B7AE4561F4A8C1E43719F0D4DA'
         'v2.7.11.7-previ.12' = 'BECE73C0F6F28C4A9980A08B56D66E9CAB47EB27EC7F122AF1A7EE87B8B01C79'
+        'v2.7.11.8-previ.13' = '74DF6D59B8EBC68170F505FD65D68370BFF151008DA5860A36FA958F74285177'
     }
     if ($pinned.ContainsKey($ReleaseTag) -and $pinned[$ReleaseTag] -ne $expected) {
         throw "SHA256SUMS.txt of $ReleaseTag lists $expected, not the pinned $($pinned[$ReleaseTag]). Not installing."
