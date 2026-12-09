@@ -66,11 +66,12 @@ the owner switches the ruleset off in Settings first, then switches it on again.
 5. The owner publishes the release.
 6. `verify-release.yml` must pass (see below).
 7. Run the oracles against the release, then open the kits pull request.
-8. Update the packages. Render the release into an empty directory with
-   `python3 -I packaging/render.py v<version>-previ.N <dir>`; the script refuses a draft or a
-   prerelease. Then the owner submits the packages as
-   [packaging/README.md](../packaging/README.md) describes. Once `shareaza-previ` is in Scoop
-   Extras, Extras picks up each release by itself.
+8. Update the packages. Run `packaging-test.yml` by `workflow_dispatch` with the input `tag`
+   set to the new tag. It renders the release with `packaging/render.py`, which refuses a draft
+   or a prerelease, and installs and removes each package. When it passes, the owner submits the
+   files from its `rendered-<tag>` artifact as [packaging/README.md](../packaging/README.md)
+   describes: a winget pull request, a Chocolatey push, and a commit of the Scoop manifest to
+   `Prev-I/scoop-bucket`.
 
 If the build or the draft is bad before publication: switch the ruleset off, delete the draft and
 the tag, fix it through a pull request, tag again, switch the ruleset on. Nothing was published,
