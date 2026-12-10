@@ -50,7 +50,7 @@ runner; `Shareaza.sln` does not include them. Their workflows pass
 |---|---|
 | `tests/tls/TlsTest_143.vcxproj` | `tls-test.yml`; it also starts local TLS servers (`tests/tls/tls_server.py`, `tests/tls/openssl_driver.py`) and needs network access |
 | `tests/diagnostics/DiagTest_143.vcxproj` | `diag-test.yml` |
-| `tests/hashlib/HashLibTest_143.vcxproj` | `hashlib-test.yml`; it builds HashLib.dll and checks its SHA1, MD4, MD5, Tiger tree and ED2K digests on Win32 (assembly) and x64 (C++); the workflow also runs `python -I tests/hashlib/gen_vectors.py --check`, which confirms the generated rows against independent implementations |
+| `tests/hashlib/HashLibTest_143.vcxproj` | `hashlib-test.yml`; it builds HashLib.dll and checks its SHA1, MD4, MD5, Tiger tree and ED2K digests on Win32 with and without the assembly and on x64; the workflow also runs `python -I tests/hashlib/gen_vectors.py --check`, which confirms the generated rows against independent implementations; `/p:HashLibUseAsm=false` builds Win32 without the assembly, and `HashLibTest.exe --bench [MiB]` times each algorithm (CI runs it once as a smoke test) |
 
 One script check runs on the Windows build runner, as a step of `msbuild.yml`:
 
