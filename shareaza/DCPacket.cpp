@@ -221,15 +221,29 @@ BOOL CDCPacket::OnPacket(const SOCKADDR_IN* pHost)
 	return FALSE;
 }
 
-BOOL CDCPacket::OnCommonHit(const SOCKADDR_IN* /* pHost */)
+// Returns FALSE when the hit cannot be parsed
+BOOL CDCPacket::OnCommonHit(const SOCKADDR_IN* pHost)
 {
-	if ( CQueryHit* pHit = CQueryHit::FromDCPacket( this ) )
-	{
-		// Assume UDP is stable
-		Datagrams.SetStable();
+	CQueryHit* pHit = CQueryHit::FromDCPacket( this );
+	if ( ! pHit )
+		return FALSE;
 
-		Network.OnQueryHits( pHit );
+	// A hit names its hub, or no address at all
+	if ( pHit->m_pAddress.s_addr != INADDR_ANY &&
+		 ( Network.IsFirewalledAddress( &pHit->m_pAddress ) ||
+		   Network.IsReserved( &pHit->m_pAddress ) ||
+		   Security.IsDenied( &pHit->m_pAddress ) ) )
+	{
+		theApp.Message( MSG_DEBUG, _T("[DC++] Ignored a query hit from %s: its hub %s cannot be reached or is blocked."),
+			(LPCTSTR)HostToString( pHost ), (LPCTSTR)CString( inet_ntoa( pHit->m_pAddress ) ) );
+		pHit->Delete();
+		return TRUE;
 	}
+
+	// Assume UDP is stable
+	Datagrams.SetStable();
+
+	Network.OnQueryHits( pHit );
 
 	return TRUE;
 }

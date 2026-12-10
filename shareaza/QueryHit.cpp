@@ -880,13 +880,9 @@ CQueryHit* CQueryHit::FromDCPacket(CDCPacket* pPacket)
 				*szEnd++ = 0;
 			}
 
+			// The caller decides whether the hub can be reached
 			nHubAddress.s_addr = inet_addr( szAddress );
-			if ( nHubAddress.s_addr == INADDR_NONE )
-				return FALSE;
-			if ( Network.IsFirewalledAddress( &nHubAddress ) ||
-				 Network.IsReserved( &nHubAddress ) ||
-				 Security.IsDenied( &nHubAddress ) )
-				// Unaccessible hub
+			if ( nHubAddress.s_addr == INADDR_NONE || nHubAddress.s_addr == INADDR_ANY )
 				return NULL;
 		}
 	}

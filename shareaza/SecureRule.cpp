@@ -651,52 +651,6 @@ CString CSecureRule::ToGnucleusString() const
 	return strRule;
 }
 
-BOOL CSecureRule::FromGnucleusString(CString& str)
-{
-	int nPos, x[4];
-
-	nPos = str.Find( ':' );
-	if ( nPos < 1 ) return FALSE;
-
-	CString strAddress = str.Left( nPos );
-	str = str.Mid( nPos + 1 );
-
-	if ( _stscanf( strAddress, _T("%d.%d.%d.%d"), &x[0], &x[1], &x[2], &x[3] ) != 4 )
-		return FALSE;
-
-	m_nIP[0] = (BYTE)x[0]; m_nIP[1] = (BYTE)x[1];
-	m_nIP[2] = (BYTE)x[2]; m_nIP[3] = (BYTE)x[3];
-
-	nPos = strAddress.Find( '-' );
-
-	if ( nPos >= 0 )
-	{
-		strAddress = strAddress.Mid( nPos + 1 );
-
-		if ( _stscanf( strAddress, _T("%d.%d.%d.%d"), &x[0], &x[1], &x[2], &x[3] ) != 4 )
-			return FALSE;
-
-		for ( int nByte = 0 ; nByte < 4 ; nByte++ )
-		{
-			BYTE nTop = (BYTE)x[ nByte ], nBase = (BYTE)x[ nByte ];
-
-			for ( BYTE nValue = m_nIP[ nByte ] ; nValue < nTop ; nValue++ )
-			{
-				m_nMask[ nByte ] &= ~( nValue ^ nBase );
-			}
-		}
-	}
-
-	m_nType		= srAddress;
-	m_nAction	= srDeny;
-	m_nExpire	= srIndefinite;
-	m_sComment	= str.SpanExcluding( _T(":") );
-
-	MaskFix();
-
-	return TRUE;
-}
-
 //////////////////////////////////////////////////////////////////////
 // CSecureRule Netmask Fix
 void  CSecureRule::MaskFix()
