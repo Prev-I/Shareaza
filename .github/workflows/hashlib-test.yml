@@ -1,0 +1,63 @@
+name: HashLib test
+
+# Builds HashLibTest, the console test program for HashLib.dll (SHA1, MD4, MD5,
+# the Tiger tree root and ED2K), and runs every case. Win32 runs the assembly
+# routines (HASHLIB_USE_ASM), x64 the C++ ones; the same expected digests must
+# hold on both.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'HashLib/**'
+      - 'tests/hashlib/**'
+      - '.github/workflows/hashlib-test.yml'
+  pull_request:
+    paths:
+      - 'HashLib/**'
+      - 'tests/hashlib/**'
+      - '.github/workflows/hashlib-test.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  hashlib-test:
+    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Win32
+            configuration: Release
+          - platform: x64
+            configuration: Release
+    env:
+      # OutDir is $(SolutionDir)HashLibTest\$(Platform)\$(Configuration)\; the build
+      # sets SolutionDir to vc143/, the value a build of vc143/Shareaza.sln uses;
+      # the solution does not include the project. The build also copies
+      # HashLib.dll next to the program.
+      HASHLIBTEST_EXE: vc143/HashLibTest/${{ matrix.platform }}/${{ matrix.configuration }}/HashLibTest.exe
+    steps:
+    - name: Checkout GIT sources
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Add MSBuild to PATH
+      uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
+
+    - name: Build
+      run: msbuild tests/hashlib/HashLibTest_143.vcxproj /nologo /v:m /p:Configuration=${{ matrix.configuration }} /p:Platform=${{ matrix.platform }} /p:SolutionDir=${{ github.workspace }}/vc143/
+
+    - name: Check the generated expected values
+      run: python -I tests/hashlib/gen_vectors.py --check
+
+    - name: Run HashLibTest
+      timeout-minutes: 15
+      shell: pwsh
+      run: |
+        & $env:HASHLIBTEST_EXE
+        exit $LASTEXITCODE
