@@ -18,7 +18,7 @@
 - Python 3.10 or later with the standard library only (`unittest`);
 - GitHub Actions.
 
-**Spec:** `docs/superpowers/specs/2026-11-30-g1-trace-bench-design.md`. It is the authority on what to build and why. This plan decides the names, formats and order.
+**Spec:** `docs/design/2026-11-30-g1-trace-bench-design.md`. It is the authority on what to build and why. This plan decides the names, formats and order.
 
 ## Global Constraints
 
