@@ -854,6 +854,7 @@
     <ClInclude Include="IPListUpdater.h" />
     <ClInclude Include="IPRangeSet.h" />
     <ClInclude Include="Kademlia.h" />
+    <ClInclude Include="Keywords.h" />
     <ClInclude Include="Library.h" />
     <ClInclude Include="LibraryBuilder.h" />
     <ClInclude Include="LibraryBuilderInternals.h" />
