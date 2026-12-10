@@ -69,7 +69,6 @@ public:
 	CXMLElement*	ToXML();
 	BOOL			FromXML(CXMLElement* pXML);
 	CString			ToGnucleusString() const;
-	BOOL			FromGnucleusString(CString& str);
 
 	// Adds new item to CLiveList object
 	void			ToList(CLiveList* pLiveList, int nCount, DWORD tNow) const;
