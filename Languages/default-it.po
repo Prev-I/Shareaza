@@ -5247,27 +5247,27 @@ msgstr "Cartella"
 
 #: string;8331
 msgid "This source is currently busy"
-msgstr "Questo sorgente è al momento occupato"
+msgstr "Questa fonte è al momento occupata"
 
 #: string;8332
 msgid "This source is firewalled"
-msgstr "Questo sorgente è firewallato"
+msgstr "Questa fonte è dietro un firewall"
 
 #: string;8333
 msgid "This source may be unstable"
-msgstr "Questo sorgente può essere instabile"
+msgstr "Questa fonte può essere instabile"
 
 #: string;8334
 msgid "Sources for this file are currently busy"
-msgstr "I sorgenti di questo file sono al momento occupati"
+msgstr "Le fonti di questo file sono al momento occupate"
 
 #: string;8335
 msgid "Sources for this file are firewalled"
-msgstr "I sorgenti di questo file sono firewallati"
+msgstr "Le fonti di questo file sono dietro un firewall"
 
 #: string;8336
 msgid "Sources for this file may be unstable"
-msgstr "I sorgenti di questo file possono essere instabili"
+msgstr "Le fonti di questo file possono essere instabili"
 
 #: string;8337
 msgid "Untrusted"
