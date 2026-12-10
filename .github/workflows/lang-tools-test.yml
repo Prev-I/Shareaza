@@ -1,0 +1,71 @@
+name: Language tools
+
+# Builds SkinTranslate and SkinUpdate from Languages/tools/ and checks that
+# they reproduce the committed language files: default-en.pot from
+# default-en.xml, and every default-*.xml from its .po file. It also runs
+# SkinUpdate once, as Languages/update skin.cmd does. tests/lang-tools/check.sh
+# does the comparing. .gitattributes is a trigger: it sets the line ends the
+# check reads.
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Languages/**'
+      - 'tests/lang-tools/**'
+      - '.gitattributes'
+      - 'shareaza/resource.h'
+      - 'shareaza/Shareaza.rc'
+      - 'vc143/SkinTranslate.sln'
+      - 'vc143/SkinUpdate.sln'
+      - '.github/workflows/lang-tools-test.yml'
+  pull_request:
+    paths:
+      - 'Languages/**'
+      - 'tests/lang-tools/**'
+      - '.gitattributes'
+      - 'shareaza/resource.h'
+      - 'shareaza/Shareaza.rc'
+      - 'vc143/SkinTranslate.sln'
+      - 'vc143/SkinUpdate.sln'
+      - '.github/workflows/lang-tools-test.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  lang-tools:
+    runs-on: windows-2022
+    steps:
+    - name: Checkout GIT sources
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Add MSBuild to PATH
+      uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
+
+    # The solutions put each program in vc143\<name>\Win32\Release\, the path
+    # the scripts in Languages\ use.
+    - name: Build SkinTranslate
+      run: msbuild vc143/SkinTranslate.sln /nologo /v:m /p:Configuration=Release /p:Platform=Win32
+
+    - name: Build SkinUpdate
+      run: msbuild vc143/SkinUpdate.sln /nologo /v:m /p:Configuration=Release /p:Platform=Win32
+
+    # update skin.cmd does the same lookup: SkinUpdate reads the MFC IDs from afxres.h.
+    - name: Locate afxres.h
+      shell: pwsh
+      run: |
+        $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+        $found = & $vswhere -latest -products * -find 'VC\Tools\MSVC\**\atlmfc\include\afxres.h' | Select-Object -Last 1
+        if (-not $found) { throw 'afxres.h not found' }
+        "AFXRES=$found" >> $env:GITHUB_ENV
+
+    - name: Check the language files the tools produce
+      timeout-minutes: 15
+      shell: bash
+      run: tests/lang-tools/check.sh vc143/SkinTranslate/Win32/Release/SkinTranslate.exe vc143/SkinUpdate/Win32/Release/SkinUpdate.exe
