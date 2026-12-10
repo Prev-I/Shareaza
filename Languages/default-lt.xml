@@ -3597,12 +3597,12 @@
 			<control caption="Valyti žurnalą dabar"/>
 			<control caption="_Saugu atverti:"/>
 			<control/>
-			<control caption="_Pridėti"/>
-			<control caption="Š_alinti"/>
+			<control caption="Pridėti"/>
+			<control caption="Šalinti"/>
 			<control caption="_Niekada nebendrinti:"/>
 			<control/>
-			<control caption="_Pridėti"/>
-			<control caption="Š_alinti"/>
+			<control caption="Pridėti"/>
+			<control caption="Šalinti"/>
 			<control caption="Laikyti rinkinius čia"/>
 			<control/>
 			<control/>

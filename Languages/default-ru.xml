@@ -3562,7 +3562,7 @@
 			<control caption="При загрузке перейти к пересылкам"/>
 			<control caption="Скрыть панель поиска начав поиск"/>
 			<control caption="Фильтровать поиск для взрослых"/>
-			<control caption="Показывать _подсказки для:"/>
+			<control caption="По_казывать подсказки для:"/>
 			<control/>
 			<control caption="Задерж.(мс):"/>
 			<control/>
@@ -3593,12 +3593,12 @@
 			<control caption="Очистить список"/>
 			<control caption="_Не опасно открывать:"/>
 			<control/>
-			<control caption="_Внести"/>
-			<control caption="_Удалить"/>
-			<control caption="Не _открывать доступ для:"/>
+			<control caption="Добавить"/>
+			<control caption="Удалить"/>
+			<control caption="Н_е открывать доступ для:"/>
 			<control/>
-			<control caption="_Внести"/>
-			<control caption="_Удалить"/>
+			<control caption="Добавить"/>
+			<control caption="Удалить"/>
 			<control caption="Держать коллекции в папке"/>
 			<control/>
 			<control/>

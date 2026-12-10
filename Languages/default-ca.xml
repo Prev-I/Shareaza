@@ -3596,12 +3596,12 @@
 			<control caption="Esborra l'historial"/>
 			<control caption="_Arxius segurs per a obrir:"/>
 			<control/>
-			<control caption="_Afegeix"/>
-			<control caption="_Esborra"/>
+			<control caption="Afegir"/>
+			<control caption="Esborra"/>
 			<control caption="_Mai compartir:"/>
 			<control/>
-			<control caption="_Afegeix"/>
-			<control caption="_Esborra"/>
+			<control caption="Afegir"/>
+			<control caption="Esborra"/>
 			<control caption="Desa les col·leccions aquí"/>
 			<control/>
 			<control/>

@@ -3572,7 +3572,7 @@
 			<control/>
 			<control caption="Synlig:"/>
 			<control/>
-			<control caption="A_ktivitetsfält:"/>
+			<control caption="_Aktivitetsfält:"/>
 			<control caption="När jag klickar stäng:"/>
 			<control caption="Fråga mig|Stäng omedelbart|Minimera till aktivitetsfältet|Stäng efter överföringar"/>
 			<control caption="När jag klickar minimera."/>
@@ -3597,11 +3597,11 @@
 			<control caption="Säkra att _öppna:"/>
 			<control/>
 			<control caption="Lägg till"/>
-			<control caption="_Radera"/>
+			<control caption="Radera"/>
 			<control caption="_Dela aldrig ut:"/>
 			<control/>
 			<control caption="Lägg till"/>
-			<control caption="_Radera"/>
+			<control caption="Radera"/>
 			<control caption="Lagra samlingar här"/>
 			<control/>
 			<control/>

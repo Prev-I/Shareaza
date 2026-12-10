@@ -3596,12 +3596,12 @@
 			<control caption="Pastro Historinë Tani"/>
 			<control caption="_Hap pa Rrezik:"/>
 			<control/>
-			<control caption="_Shto"/>
-			<control caption="_Fshije"/>
+			<control caption="Shto"/>
+			<control caption="Fshije"/>
 			<control caption="_Kurrë Mos Shpërnda:"/>
 			<control/>
-			<control caption="_Shto"/>
-			<control caption="_Fshije"/>
+			<control caption="Shto"/>
+			<control caption="Fshije"/>
 			<control caption="Depozito Këtu Koleksionet"/>
 			<control/>
 			<control/>

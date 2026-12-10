@@ -3570,7 +3570,7 @@
 			<control/>
 			<control caption="Opacité :"/>
 			<control/>
-			<control caption="_Icône système :"/>
+			<control caption="I_cône système :"/>
 			<control caption="Quand je clique sur Fermer :"/>
 			<control caption="Me demander|Fermer immédiatement|Minimiser dans la barre des tâches|Fermer à la fin des transferts"/>
 			<control caption="Qd je clique sur Minimiser :"/>
@@ -3592,14 +3592,14 @@
 			<control/>
 			<control caption="jours"/>
 			<control caption="Effacer l'historique"/>
-			<control caption="_Ouverture sûre :"/>
+			<control caption="O_uverture sûre :"/>
 			<control/>
-			<control caption="_Ajouter"/>
-			<control caption="_Enlever"/>
+			<control caption="Ajouter"/>
+			<control caption="Supprimer"/>
 			<control caption="Ne _jamais partager :"/>
 			<control/>
-			<control caption="_Ajouter"/>
-			<control caption="_Enlever"/>
+			<control caption="Ajouter"/>
+			<control caption="Supprimer"/>
 			<control caption="Stocker les collections ici"/>
 			<control/>
 			<control/>

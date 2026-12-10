@@ -3572,7 +3572,7 @@
 			<control/>
 			<control caption="Uklarhet:"/>
 			<control/>
-			<control caption="_Systemfeltet:"/>
+			<control caption="S_ystemfeltet:"/>
 			<control caption="Når jeg trykker lukk:"/>
 			<control caption="Spør meg|Avslutt umiddelbart|Minimer til systemfelt|Avslutt etter overføringer"/>
 			<control caption="Når jeg trykker minimer:"/>
@@ -3596,11 +3596,11 @@
 			<control caption="Slett historie nå"/>
 			<control caption="_Sikre å åpne:"/>
 			<control/>
-			<control caption="_Legg til"/>
+			<control caption="Legg til"/>
 			<control caption="Fjern"/>
 			<control caption="_Aldri del:"/>
 			<control/>
-			<control caption="_Legg til"/>
+			<control caption="Legg til"/>
 			<control caption="Fjern"/>
 			<control caption="Lagre samlinger her"/>
 			<control/>

@@ -3598,12 +3598,12 @@
 			<control caption="Počisti zgodovino"/>
 			<control caption="_Varno za odpiranje:"/>
 			<control/>
-			<control caption="_Dodaj"/>
-			<control caption="_Odstrani"/>
-			<control caption="_Nikoli ne deli:"/>
+			<control caption="Dodaj"/>
+			<control caption="Odstrani"/>
+			<control caption="N_ikoli ne deli:"/>
 			<control/>
-			<control caption="_Dodaj"/>
-			<control caption="_Odstrani"/>
+			<control caption="Dodaj"/>
+			<control caption="Odstrani"/>
 			<control caption="Shrani zbirke na tem mestu"/>
 			<control/>
 			<control/>

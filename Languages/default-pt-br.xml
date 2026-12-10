@@ -3569,7 +3569,7 @@ pasta dos arquivos baixados a sua biblioteca agora?"/>
 			<control caption="Trocar para Tranferências ao baixar"/>
 			<control caption="Esconder a barra qdo começar a busca"/>
 			<control caption="Filtrar o conteúdo adulto das buscas"/>
-			<control caption="_Dicas:"/>
+			<control caption="D_icas:"/>
 			<control/>
 			<control caption="Atraso (ms):"/>
 			<control/>
@@ -3600,12 +3600,12 @@ pasta dos arquivos baixados a sua biblioteca agora?"/>
 			<control caption="Limpar Histórico Agora"/>
 			<control caption="_Seguro para Abrir:"/>
 			<control/>
-			<control caption="_Adicionar"/>
-			<control caption="_Remover"/>
+			<control caption="Adicionar"/>
+			<control caption="Remover"/>
 			<control caption="_Nunca Compartilhar:"/>
 			<control/>
-			<control caption="_Adicionar"/>
-			<control caption="_Remover"/>
+			<control caption="Adicionar"/>
+			<control caption="Remover"/>
 			<control caption="Armazenar as Coleções Aqui"/>
 			<control/>
 			<control/>

@@ -3572,7 +3572,7 @@
 			<control/>
 			<control caption="Átlátszó:"/>
 			<control/>
-			<control caption="_Tálca"/>
+			<control caption="T_álca"/>
 			<control caption="Bezárás gomb:"/>
 			<control caption="Rákérdez|Azonnal bezár|Leküldi az óra mellé|Forgalom után bezár"/>
 			<control caption="Kis méret gomb:"/>
@@ -3596,12 +3596,12 @@
 			<control caption="Előzmények törlése"/>
 			<control caption="_Megosztható"/>
 			<control/>
-			<control caption="_Hozzáad"/>
-			<control caption="_Eltávolít"/>
+			<control caption="Hozzáad"/>
+			<control caption="Eltávolítás"/>
 			<control caption="_Soha ne ossza meg"/>
 			<control/>
-			<control caption="_Hozzáad"/>
-			<control caption="_Eltávolít"/>
+			<control caption="Hozzáad"/>
+			<control caption="Eltávolítás"/>
 			<control caption="Gyűjtemények tárolása"/>
 			<control/>
 			<control/>

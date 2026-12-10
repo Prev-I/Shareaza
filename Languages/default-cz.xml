@@ -3563,7 +3563,7 @@
 			<control caption="_Stahování:"/>
 			<control caption="Vždy rozbalit nová stahování"/>
 			<control caption="Otevřít okno _Monitoru stahování"/>
-			<control caption="_Hledat:"/>
+			<control caption="Hl_edat:"/>
 			<control caption="Rozbalit nalezené soubory s více zdroji"/>
 			<control caption="Přejít do okna Přenos a stahování"/>
 			<control caption="Při spouštění hledání skrýt boční okno"/>
@@ -3599,12 +3599,12 @@
 			<control caption="Vymazat historii"/>
 			<control caption="Bezpečné soubory:"/>
 			<control/>
-			<control caption="Přid_at"/>
-			<control caption="Odst_ranit"/>
-			<control caption="_Nikdy nesdílet:"/>
+			<control caption="Přidat"/>
+			<control caption="Odstranit"/>
+			<control caption="N_ikdy nesdílet:"/>
 			<control/>
-			<control caption="Přid_at"/>
-			<control caption="Odst_ranit"/>
+			<control caption="Přidat"/>
+			<control caption="Odstranit"/>
 			<control caption="Sbírky ukládat do adresáře"/>
 			<control/>
 			<control/>

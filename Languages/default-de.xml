@@ -3591,12 +3591,12 @@
 			<control caption="Verlauf jetzt löschen"/>
 			<control caption="_Sichere Dateitypen:"/>
 			<control/>
-			<control caption="_Hinzufügen"/>
-			<control caption="_Entfernen"/>
-			<control caption="_Nie Freigeben:"/>
+			<control caption="Hinzufügen"/>
+			<control caption="Entfernen"/>
+			<control caption="N_ie Freigeben:"/>
 			<control/>
-			<control caption="_Hinzufügen"/>
-			<control caption="_Entfernen"/>
+			<control caption="Hinzufügen"/>
+			<control caption="Entfernen"/>
 			<control caption="Kollektionen hier speichern"/>
 			<control/>
 			<control/>

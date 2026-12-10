@@ -3557,7 +3557,7 @@
 			<control caption="Vra voor URIs oopgemaak word"/>
 			<control caption="Wys Spoed in:"/>
 			<control caption="bits/sekonde|bytes/sekonde|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"/>
-			<control caption="_Aflaaie:"/>
+			<control caption="A_flaaie:"/>
 			<control caption="Vou nuwe aflaaie normaalweg uit"/>
 			<control caption="Open 'n aflaai_monitor venster"/>
 			<control caption="_Soek:"/>
@@ -3594,14 +3594,14 @@
 			<control/>
 			<control caption="dae"/>
 			<control caption="Maak nou skoon"/>
-			<control caption="_Veilig om oop te maak:"/>
+			<control caption="V_eilig om oop te maak:"/>
 			<control/>
-			<control caption="_Voeg by"/>
-			<control caption="_Verwyder"/>
+			<control caption="Voeg By"/>
+			<control caption="Verwyder"/>
 			<control caption="Deel _Nooit:"/>
 			<control/>
-			<control caption="_Voeg by"/>
-			<control caption="_Verwyder"/>
+			<control caption="Voeg By"/>
+			<control caption="Verwyder"/>
 			<control caption="Stoor Versamelings Hier"/>
 			<control/>
 			<control/>

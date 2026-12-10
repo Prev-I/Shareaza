@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shareaza\n"
 "Report-Msgid-Bugs-To: shareaza <shareaza@cherubicsoft.com>\n"
-"POT-Creation-Date: 2026-12-10 20:09+0000\n"
+"POT-Creation-Date: 2026-12-10 21:50+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: ryo-oh-ki <ryo-oh-ki@narod.ru>\n"
 "Language-Team: Shareaza Development Team\n"
@@ -388,6 +388,7 @@ msgid "Add Rule"
 msgstr ""
 
 #: button;id_security_remove button;id_hostcache_remove string;17021
+#: clibrarysettingspage;control;19 clibrarysettingspage;control;23
 #: cfavouritesprofilepage;control;8
 msgid "Remove"
 msgstr "削除"
@@ -1479,8 +1480,7 @@ msgstr "エクスプローラ(_E)"
 #: csecuritywnd;item;id_security_remove
 #: csecuritywnd.lists;item;id_security_list_remove
 #: cschedulerwnd;item;id_scheduler_remove
-#: cdiscoverywnd;item;id_discovery_remove clibrarysettingspage;control;19
-#: clibrarysettingspage;control;23 cmediasettingspage;control;8
+#: cdiscoverywnd;item;id_discovery_remove cmediasettingspage;control;8
 #: cwebsettingspage;control;13 cwizardsharepage;control;6
 #: cavatarprofilepage;control;6 cfilesourcespage;control;6
 #: cgraphlistdlg;control;4 cgraphitemdlg;control;12 csharemanagerdlg;control;4
@@ -6480,7 +6480,8 @@ msgstr "接続(&C)"
 msgid "&Browse"
 msgstr "参照(&B)"
 
-#: string;16776 string;17020
+#: string;16776 string;17020 clibrarysettingspage;control;18
+#: clibrarysettingspage;control;22
 msgid "Add"
 msgstr "追加"
 
@@ -7922,7 +7923,7 @@ msgid "Opacity:"
 msgstr "透明度:"
 
 #: cgeneralsettingspage;control;22
-msgid "_Tray:"
+msgid "T_ray:"
 msgstr "トレイ(_T):"
 
 #: cgeneralsettingspage;control;23
@@ -7990,13 +7991,6 @@ msgstr "履歴をクリア"
 msgid "_Safe to Open:"
 msgstr "安全な拡張子(_S):"
 
-#: clibrarysettingspage;control;18 clibrarysettingspage;control;22
-#: cmediasettingspage;control;7 cwebsettingspage;control;12
-#: cfilesourcespage;control;5 ciplistadddlg;control;18
-#: cdownloadgroupdlg;control;7
-msgid "_Add"
-msgstr "追加(_A)"
-
 #: clibrarysettingspage;control;20
 msgid "_Never Share:"
 msgstr "共有しない拡張子(_N):"
@@ -8020,6 +8014,12 @@ msgstr "下のﾘｽﾄ内のﾌｧｲﾙﾀｲﾌﾟのShareazaﾒﾃﾞｨｱ�
 #: cmediasettingspage;control;5
 msgid "File _Types:"
 msgstr "ファイルタイプ(_T):"
+
+#: cmediasettingspage;control;7 cwebsettingspage;control;12
+#: cfilesourcespage;control;5 ciplistadddlg;control;18
+#: cdownloadgroupdlg;control;7
+msgid "_Add"
+msgstr "追加(_A)"
 
 #: cmediasettingspage;control;9
 msgid "Audio _Visualisation Plugin:"

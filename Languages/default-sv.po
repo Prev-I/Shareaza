@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shareaza\n"
 "Report-Msgid-Bugs-To: shareaza <shareaza@cherubicsoft.com>\n"
-"POT-Creation-Date: 2026-12-10 20:09+0000\n"
+"POT-Creation-Date: 2026-12-10 21:50+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: ryo-oh-ki <ryo-oh-ki@narod.ru>\n"
 "Language-Team: Shareaza Development Team\n"
@@ -388,6 +388,7 @@ msgid "Add Rule"
 msgstr ""
 
 #: button;id_security_remove button;id_hostcache_remove string;17021
+#: clibrarysettingspage;control;19 clibrarysettingspage;control;23
 #: cfavouritesprofilepage;control;8
 msgid "Remove"
 msgstr "Radera"
@@ -1479,8 +1480,7 @@ msgstr "_Utforska"
 #: csecuritywnd;item;id_security_remove
 #: csecuritywnd.lists;item;id_security_list_remove
 #: cschedulerwnd;item;id_scheduler_remove
-#: cdiscoverywnd;item;id_discovery_remove clibrarysettingspage;control;19
-#: clibrarysettingspage;control;23 cmediasettingspage;control;8
+#: cdiscoverywnd;item;id_discovery_remove cmediasettingspage;control;8
 #: cwebsettingspage;control;13 cwizardsharepage;control;6
 #: cavatarprofilepage;control;6 cfilesourcespage;control;6
 #: cgraphlistdlg;control;4 cgraphitemdlg;control;12 csharemanagerdlg;control;4
@@ -6482,7 +6482,8 @@ msgstr "&Anslut"
 msgid "&Browse"
 msgstr "&Bläddra"
 
-#: string;16776 string;17020
+#: string;16776 string;17020 clibrarysettingspage;control;18
+#: clibrarysettingspage;control;22
 msgid "Add"
 msgstr "Lägg till"
 
@@ -7924,8 +7925,8 @@ msgid "Opacity:"
 msgstr "Synlig:"
 
 #: cgeneralsettingspage;control;22
-msgid "_Tray:"
-msgstr "A_ktivitetsfält:"
+msgid "T_ray:"
+msgstr "_Aktivitetsfält:"
 
 #: cgeneralsettingspage;control;23
 msgid "When I click close:"
@@ -7992,13 +7993,6 @@ msgstr "Rensa historik nu"
 msgid "_Safe to Open:"
 msgstr "Säkra att _öppna:"
 
-#: clibrarysettingspage;control;18 clibrarysettingspage;control;22
-#: cmediasettingspage;control;7 cwebsettingspage;control;12
-#: cfilesourcespage;control;5 ciplistadddlg;control;18
-#: cdownloadgroupdlg;control;7
-msgid "_Add"
-msgstr "Lägg till"
-
 #: clibrarysettingspage;control;20
 msgid "_Never Share:"
 msgstr "_Dela aldrig ut:"
@@ -8022,6 +8016,12 @@ msgstr "Använd Shareazas mediaspelare för att KÖLÄGGA filtyper som visas ned
 #: cmediasettingspage;control;5
 msgid "File _Types:"
 msgstr "Fil_typer:"
+
+#: cmediasettingspage;control;7 cwebsettingspage;control;12
+#: cfilesourcespage;control;5 ciplistadddlg;control;18
+#: cdownloadgroupdlg;control;7
+msgid "_Add"
+msgstr "Lägg till"
 
 #: cmediasettingspage;control;9
 msgid "Audio _Visualisation Plugin:"

@@ -3597,12 +3597,12 @@
 			<control caption="履歴をクリア"/>
 			<control caption="安全な拡張子(_S):"/>
 			<control/>
-			<control caption="追加(_A)"/>
-			<control caption="削除(_R)"/>
+			<control caption="追加"/>
+			<control caption="削除"/>
 			<control caption="共有しない拡張子(_N):"/>
 			<control/>
-			<control caption="追加(_A)"/>
-			<control caption="削除(_R)"/>
+			<control caption="追加"/>
+			<control caption="削除"/>
 			<control caption="コレクションの格納先"/>
 			<control/>
 			<control/>

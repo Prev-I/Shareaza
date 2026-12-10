@@ -3592,12 +3592,12 @@
 			<control caption="Wis geschiedenis"/>
 			<control caption="Veilig te o_penen:"/>
 			<control/>
-			<control caption="_Toevoegen"/>
-			<control caption="Ver_wijderen"/>
+			<control caption="Toevoegen"/>
+			<control caption="Verwijderen"/>
 			<control caption="_Nooit delen:"/>
 			<control/>
-			<control caption="_Toevoegen"/>
-			<control caption="Ver_wijderen"/>
+			<control caption="Toevoegen"/>
+			<control caption="Verwijderen"/>
 			<control caption="Verzamelingen hier opslaan"/>
 			<control/>
 			<control/>

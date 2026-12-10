@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shareaza\n"
 "Report-Msgid-Bugs-To: shareaza <shareaza@cherubicsoft.com>\n"
-"POT-Creation-Date: 2026-12-10 20:09+0000\n"
+"POT-Creation-Date: 2026-12-10 21:50+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: ryo-oh-ki <ryo-oh-ki@narod.ru>\n"
 "Language-Team: Shareaza Development Team\n"
@@ -388,6 +388,7 @@ msgid "Add Rule"
 msgstr "Aggiungi Regola"
 
 #: button;id_security_remove button;id_hostcache_remove string;17021
+#: clibrarysettingspage;control;19 clibrarysettingspage;control;23
 #: cfavouritesprofilepage;control;8
 msgid "Remove"
 msgstr "Rimuovi"
@@ -1479,8 +1480,7 @@ msgstr "_Esplora"
 #: csecuritywnd;item;id_security_remove
 #: csecuritywnd.lists;item;id_security_list_remove
 #: cschedulerwnd;item;id_scheduler_remove
-#: cdiscoverywnd;item;id_discovery_remove clibrarysettingspage;control;19
-#: clibrarysettingspage;control;23 cmediasettingspage;control;8
+#: cdiscoverywnd;item;id_discovery_remove cmediasettingspage;control;8
 #: cwebsettingspage;control;13 cwizardsharepage;control;6
 #: cavatarprofilepage;control;6 cfilesourcespage;control;6
 #: cgraphlistdlg;control;4 cgraphitemdlg;control;12 csharemanagerdlg;control;4
@@ -6491,7 +6491,8 @@ msgstr "&Connetti"
 msgid "&Browse"
 msgstr "&Sfoglia"
 
-#: string;16776 string;17020
+#: string;16776 string;17020 clibrarysettingspage;control;18
+#: clibrarysettingspage;control;22
 msgid "Add"
 msgstr "Aggiungi"
 
@@ -7933,7 +7934,7 @@ msgid "Opacity:"
 msgstr "Opacità:"
 
 #: cgeneralsettingspage;control;22
-msgid "_Tray:"
+msgid "T_ray:"
 msgstr "_Barra:"
 
 #: cgeneralsettingspage;control;23
@@ -8001,13 +8002,6 @@ msgstr "Cancella cronologia"
 msgid "_Safe to Open:"
 msgstr "Estensioni _sicure:"
 
-#: clibrarysettingspage;control;18 clibrarysettingspage;control;22
-#: cmediasettingspage;control;7 cwebsettingspage;control;12
-#: cfilesourcespage;control;5 ciplistadddlg;control;18
-#: cdownloadgroupdlg;control;7
-msgid "_Add"
-msgstr "_Aggiungi"
-
 #: clibrarysettingspage;control;20
 msgid "_Never Share:"
 msgstr "_Non condividere mai:"
@@ -8031,6 +8025,12 @@ msgstr "Usa Shareaza media player per ACCODARE i tipi di file elencati di seguit
 #: cmediasettingspage;control;5
 msgid "File _Types:"
 msgstr "_Tipi di file:"
+
+#: cmediasettingspage;control;7 cwebsettingspage;control;12
+#: cfilesourcespage;control;5 ciplistadddlg;control;18
+#: cdownloadgroupdlg;control;7
+msgid "_Add"
+msgstr "_Aggiungi"
 
 #: cmediasettingspage;control;9
 msgid "Audio _Visualisation Plugin:"

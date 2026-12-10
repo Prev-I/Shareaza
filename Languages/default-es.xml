@@ -3568,7 +3568,7 @@ puede comenzar a transferir en cualquier momento.</text>
 			<control/>
 			<control caption="Opacidad:"/>
 			<control/>
-			<control caption="_Barra de tareas:"/>
+			<control caption="B_arra de tareas:"/>
 			<control caption="Cuando hago click en Cerrar:"/>
 			<control caption="Preguntarme|Cerrar Inmediatamente|Minimizar barra de tareas|Cerrar después de transferencias"/>
 			<control caption="Cuando hago click minimizar:"/>
@@ -3592,12 +3592,12 @@ puede comenzar a transferir en cualquier momento.</text>
 			<control caption="Borrar historial"/>
 			<control caption="Extensiones _seguras:"/>
 			<control/>
-			<control caption="_Agregar"/>
-			<control caption="_Eliminar"/>
+			<control caption="Agregar"/>
+			<control caption="Eliminar"/>
 			<control caption="_No compartir:"/>
 			<control/>
-			<control caption="_Agregar"/>
-			<control caption="_Eliminar"/>
+			<control caption="Agregar"/>
+			<control caption="Eliminar"/>
 			<control caption="Guardar Colecciones Aquí"/>
 			<control/>
 			<control/>

@@ -3552,7 +3552,7 @@
 			<control/>
 			<control caption="透明度:"/>
 			<control/>
-			<control caption="系统托盘(_T):"/>
+			<control caption="系统托盘(_A):"/>
 			<control caption="点击关闭时:"/>
 			<control caption="询问我|立即关闭|最小化到系统托盘|传输完毕后关闭"/>
 			<control caption="点击最小化时:"/>
@@ -3576,12 +3576,12 @@
 			<control caption="立即清除历史"/>
 			<control caption="安全的扩展名(_S):"/>
 			<control/>
-			<control caption="添加(_A)"/>
-			<control caption="移除(_R)"/>
+			<control caption="添加"/>
+			<control caption="移除"/>
 			<control caption="不共享扩展名(_N):"/>
 			<control/>
-			<control caption="添加(_A)"/>
-			<control caption="移除(_R)"/>
+			<control caption="添加"/>
+			<control caption="移除"/>
 			<control caption="在这里储存收集"/>
 			<control/>
 			<control/>
