@@ -51,6 +51,7 @@ runner; `Shareaza.sln` does not include them. Their workflows pass
 | `tests/tls/TlsTest_143.vcxproj` | `tls-test.yml`; it also starts local TLS servers (`tests/tls/tls_server.py`, `tests/tls/openssl_driver.py`) and needs network access |
 | `tests/diagnostics/DiagTest_143.vcxproj` | `diag-test.yml` |
 | `tests/hashlib/HashLibTest_143.vcxproj` | `hashlib-test.yml`; it builds HashLib.dll and checks its SHA1, MD4, MD5, Tiger tree and ED2K digests on Win32 and x64; the workflow also runs `python -I tests/hashlib/gen_vectors.py --check`, which confirms the generated rows against independent implementations; `HashLibTest.exe --bench [MiB]` times each algorithm (CI runs it once as a smoke test) |
+| `tests/regexp/RegExpTest_143.vcxproj` | `regexp-test.yml`; it builds RegExp.dll and runs `RegExp::Match` and `RegExp::Split` over the rows of `tests/regexp/cases.tsv` on Win32 and x64; the workflow first runs `node tests/regexp/check_cases.mjs tests/regexp/cases.tsv`, which confirms the `ecma` rows against Node's RegExp (`pinned` rows record RegExp.dll's own result and are skipped) |
 
 One script check runs on the Windows build runner, as a step of `msbuild.yml`:
 
