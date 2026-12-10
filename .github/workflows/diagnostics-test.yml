@@ -4,7 +4,7 @@ on:
     pull_request:
       paths:
         - shareaza/HangDetector.h
-        - tests/diagnostics/**
+        - tests/diagnostics/test_*
         - .github/workflows/diagnostics-test.yml
     push:
       branches:
@@ -12,7 +12,7 @@ on:
         - prev-i/previ9-*
       paths:
         - shareaza/HangDetector.h
-        - tests/diagnostics/**
+        - tests/diagnostics/test_*
         - .github/workflows/diagnostics-test.yml
 
 permissions:

@@ -28,7 +28,7 @@
 #include <winsock2.h>
 #include <ws2tcpip.h>
 
-#include "../shareaza/TlsClient.h"
+#include "../../shareaza/TlsClient.h"
 
 #include <string>
 

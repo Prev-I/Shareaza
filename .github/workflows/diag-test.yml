@@ -14,13 +14,13 @@ on:
     paths:
       - 'shareaza/Diagnostics.*'
       - 'shareaza/HangDetector.h'
-      - 'DiagTest/**'
+      - 'tests/diagnostics/DiagTest*'
       - '.github/workflows/diag-test.yml'
   pull_request:
     paths:
       - 'shareaza/Diagnostics.*'
       - 'shareaza/HangDetector.h'
-      - 'DiagTest/**'
+      - 'tests/diagnostics/DiagTest*'
       - '.github/workflows/diag-test.yml'
 
 permissions:
@@ -39,7 +39,8 @@ jobs:
             configuration: Debug
     env:
       # OutDir is $(SolutionDir)DiagTest\$(Platform)\$(Configuration)\; the build
-      # sets SolutionDir to vc143/, as a build of vc143/Shareaza.sln does.
+      # sets SolutionDir to vc143/, the value a build of vc143/Shareaza.sln uses;
+      # the solution does not include the project.
       DIAGTEST_EXE: vc143/DiagTest/${{ matrix.platform }}/${{ matrix.configuration }}/DiagTest.exe
     steps:
     - name: Checkout GIT sources
@@ -51,7 +52,7 @@ jobs:
       uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
 
     - name: Build
-      run: msbuild DiagTest/DiagTest_143.vcxproj /nologo /v:m /p:Configuration=${{ matrix.configuration }} /p:Platform=${{ matrix.platform }} /p:SolutionDir=${{ github.workspace }}/vc143/
+      run: msbuild tests/diagnostics/DiagTest_143.vcxproj /nologo /v:m /p:Configuration=${{ matrix.configuration }} /p:Platform=${{ matrix.platform }} /p:SolutionDir=${{ github.workspace }}/vc143/
 
     - name: Run DiagTest
       timeout-minutes: 15

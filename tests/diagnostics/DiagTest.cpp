@@ -39,7 +39,7 @@
 #include <dbghelp.h>
 #pragma warning(pop)
 
-#include "..\shareaza\Diagnostics.h"
+#include "..\..\shareaza\Diagnostics.h"
 
 #include <stdio.h>
 #include <stdlib.h>
