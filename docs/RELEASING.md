@@ -102,6 +102,9 @@ A failure is a signal, not a verdict. Look at which check failed:
 A dispatch against a draft fails at the API lookup, because the API does not return a draft by
 tag. Run it against a published release only.
 
+Once the release is out, remove the plans in `docs/design/` of the work it shipped, in a `docs:`
+pull request. Their designs stay. `AGENTS.md` § *Design documents and plans* says why.
+
 ## Verifying a download
 
 Each release body from previ.8 on lists these checks. For older releases only the `Get-FileHash`
