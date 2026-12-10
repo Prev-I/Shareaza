@@ -25,6 +25,7 @@
 #include "QueryHashTable.h"
 #include "QueryHashGroup.h"
 #include "QueryHashMaster.h"
+#include "QueryHashWord.h"
 
 #include "QuerySearch.h"
 #include "Neighbour.h"
@@ -1191,17 +1192,7 @@ bool CQueryHashTable::Check(const CQuerySearch* pSearch) const
 
 DWORD CQueryHashTable::HashWord(LPCTSTR pszString, size_t nStart, size_t nLength, DWORD nBits)
 {
-	DWORD nNumber	= 0;
-	int nByte		= 0;
-
-	for ( pszString += nStart; nLength ; --nLength, ++pszString )
-	{
-		// A known bad using of tolower() with unicode chars but as is...
-		nNumber ^= ( tolower( *pszString ) & 0xFF ) << ( nByte * 8 );
-		nByte = ( nByte + 1 ) & 3;
-	}
-
-	return ( nNumber * 0x4F1BBCDC ) >> ( 32 - nBits );
+	return QueryHash::HashWord( pszString + nStart, nLength, nBits );
 }
 
 //////////////////////////////////////////////////////////////////////
