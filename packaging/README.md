@@ -45,7 +45,7 @@ make winget offer an original install as an upgrade. They match by the
 `AppsAndFeaturesEntries` name and publisher instead. The first release to
 submit must therefore carry publisher "Prev-I" (previ.13, built with the
 publisher change). previ.12 says "Shareaza Development Team", so it is only the
-CI test fixture.
+unit-test fixture.
 
 It also reads `#define Publisher` from `setup/scripts/main.iss` at the tag.
 That is the publisher the installer writes to Apps & Features, and winget's
@@ -183,7 +183,10 @@ starts. The shim is named `shareaza-previ`, so it cannot collide with the origin
 
 `.github/workflows/packaging-test.yml` renders a release and installs and removes it
 with each manager on a Windows runner. It runs on pull requests that touch
-`packaging/` and can be started by hand with a `tag`.
+`packaging/` and can be started by hand with a `tag`. Without a `tag` it tests the
+latest published release. The Scoop job's checkver step runs only for that release,
+because checkver always finds the latest one. After a new release, re-run all jobs of
+an earlier run, not only the failed ones: a re-run keeps the tag it resolved first.
 
 The Windows runner is elevated, unlike a normal Scoop user. So after the first
 start the Scoop job asserts that at least 15 COM classes point into the app

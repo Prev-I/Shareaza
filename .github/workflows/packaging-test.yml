@@ -9,8 +9,8 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag to render and install
-        default: v2.7.11.7-previ.12
+        description: Release tag to render and install; empty for the latest release
+        default: ''
   pull_request:
     paths:
       - 'packaging/**'
@@ -19,12 +19,43 @@ on:
 permissions:
   contents: read
 
-env:
-  TAG: ${{ inputs.tag || 'v2.7.11.7-previ.12' }}
-
 jobs:
-  unit:
+  # Picks the tag every other job tests: the input, or else the latest published
+  # release. A pinned default would go stale at the next release, and the Scoop
+  # checkver step below can only pass for the latest release.
+  tag:
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+      latest: ${{ steps.tag.outputs.latest }}
+    steps:
+    - name: Resolve the tag
+      id: tag
+      env:
+        GH_TOKEN: ${{ github.token }}
+        INPUT_TAG: ${{ inputs.tag }}
+      run: |
+        # The same repository and endpoint as render.py and the Scoop checkver.
+        latest=$(gh api repos/Prev-I/Shareaza/releases/latest --jq .tag_name)
+        tag=${INPUT_TAG:-$latest}
+        if ! [[ $tag =~ ^v[0-9]+(\.[0-9]+){3}-previ\.[0-9]+$ ]]; then
+          echo "::error::the tag input is not a fork release tag (vA.B.C.D-previ.N)"
+          exit 1
+        fi
+        echo "Testing $tag; the latest release is $latest."
+        echo "tag=$tag" >> "$GITHUB_OUTPUT"
+        if [ "$tag" = "$latest" ]; then
+          echo "latest=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "::notice::Scoop checkver is skipped: $tag is not the latest release ($latest)."
+          echo "latest=false" >> "$GITHUB_OUTPUT"
+        fi
+
+  unit:
+    needs: tag
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ needs.tag.outputs.tag }}
     steps:
     - name: Checkout GIT sources
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -46,7 +77,10 @@ jobs:
         path: ${{ runner.temp }}/out
 
   chocolatey:
+    needs: tag
     runs-on: windows-latest
+    env:
+      TAG: ${{ needs.tag.outputs.tag }}
     timeout-minutes: 30
     steps:
     - name: Checkout GIT sources
@@ -78,7 +112,10 @@ jobs:
           Assert-ShareazaRemoved
 
   scoop:
+    needs: tag
     runs-on: windows-latest
+    env:
+      TAG: ${{ needs.tag.outputs.tag }}
     timeout-minutes: 30
     steps:
     - name: Checkout GIT sources
@@ -168,6 +205,8 @@ jobs:
           $global:LASTEXITCODE = 0
 
     - name: Check checkver and autoupdate against the release
+      # checkver always finds the latest release, so an older tag cannot match it.
+      if: needs.tag.outputs.latest == 'true'
       env:
         # checkver reads the GitHub API; the token avoids the anonymous rate limit.
         SCOOP_CHECKVER_TOKEN: ${{ github.token }}
@@ -210,7 +249,10 @@ jobs:
           Write-Output 'Removed.'
 
   winget:
+    needs: tag
     runs-on: windows-latest
+    env:
+      TAG: ${{ needs.tag.outputs.tag }}
     timeout-minutes: 30
     steps:
     - name: Checkout GIT sources

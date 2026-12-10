@@ -289,11 +289,11 @@ went to the provenance pass instead.
   up to `previ.4` (as ansani's own builds do), `RAZI2.7.11.0` in `previ.5`, `RAZI2.7.11.1` in
   `v2.7.11.1-previ.6`, `RAZI2.7.11.2` in `v2.7.11.2-previ.7`, `RAZI2.7.11.3` in
   `v2.7.11.3-previ.8`, `RAZI2.7.11.4` in `v2.7.11.4-previ.9`, `RAZI2.7.11.5` in
-  `v2.7.11.5-previ.10`, `RAZI2.7.11.6` in `v2.7.11.6-previ.11` and `RAZI2.7.11.7` in
-  `v2.7.11.7-previ.12`, with user agents `iShareaza 2.7.11.0`, `iShareaza 2.7.11.1`,
-  `iShareaza 2.7.11.2`, `iShareaza 2.7.11.3`, `iShareaza 2.7.11.4`, `iShareaza 2.7.11.5`,
-  `iShareaza 2.7.11.6` and `iShareaza 2.7.11.7`. The official
-  SourceForge 2.7.10.2 sends `RAZA2.7.10.2`.
+  `v2.7.11.5-previ.10`, `RAZI2.7.11.6` in `v2.7.11.6-previ.11`, `RAZI2.7.11.7` in
+  `v2.7.11.7-previ.12` and `RAZI2.7.11.8` in `v2.7.11.8-previ.13`, with user agents
+  `iShareaza 2.7.11.0`, `iShareaza 2.7.11.1`, `iShareaza 2.7.11.2`, `iShareaza 2.7.11.3`,
+  `iShareaza 2.7.11.4`, `iShareaza 2.7.11.5`, `iShareaza 2.7.11.6`, `iShareaza 2.7.11.7` and
+  `iShareaza 2.7.11.8`. The official SourceForge 2.7.10.2 sends `RAZA2.7.10.2`.
 
 ## Addendum 2026-10-26: fixes for findings 3, 4 and 5
 
