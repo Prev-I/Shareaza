@@ -602,7 +602,7 @@
 					<item id="ID_VIEW_SECURITY" text="Se_guridad" shortcut="F7"/>
 					<item id="ID_VIEW_HOSTS" text="C_ache de host" shortcut="F8"/>
 					<item id="ID_VIEW_DISCOVERY" text="Descu_brimiento" shortcut="F9"/>
-					<item id="ID_VIEW_TRAFFIC" text="_Gráfica" shortcut="F10"/>
+					<item id="ID_VIEW_TRAFFIC" text="_Gráfica" shortcut="Ctrl+F10"/>
 					<item id="ID_VIEW_SCHEDULER" text="Sch_eduler" shortcut="Ctrl+Shift+F11"/>
 					<separator/>
 					<item id="ID_VIEW_PACKETS" text="_Monitor de paquetes" shortcut="Ctrl+F1"/>
@@ -698,7 +698,7 @@
 				<item id="ID_VIEW_SECURITY" text="Se_guridad" shortcut="F7"/>
 				<item id="ID_VIEW_HOSTS" text="C_ache de host" shortcut="F8"/>
 				<item id="ID_VIEW_DISCOVERY" text="Descu_brimiento" shortcut="F9"/>
-				<item id="ID_VIEW_TRAFFIC" text="_Gráfica" shortcut="F10"/>
+				<item id="ID_VIEW_TRAFFIC" text="_Gráfica" shortcut="Ctrl+F10"/>
 				<item id="ID_VIEW_SCHEDULER" text="Sch_eduler" shortcut="Ctrl+Shift+F11"/>
 				<separator/>
 				<item id="ID_VIEW_PACKETS" text="_Monitor de paquetes" shortcut="Ctrl+F1"/>
@@ -1977,6 +1977,10 @@
 			<gap size="4"/>
 			<text>Configurar el comportamiento de las descargas, ancho de banda, verificación, tiempos y manejo.</text>
 			<newline gap="10"/>
+			<link target="raza:page:CTlsSettingsPage" format="b">Certificados:</link>
+			<gap size="4"/>
+			<text>Qué certificados de servidores https aceptar, y los que ya aceptaste.</text>
+			<newline gap="10"/>
 			<link target="raza:page:CUploadsSettingsPage" format="b">Subidas:</link>
 			<gap size="4"/>
 			<text>Capacidad de subida, colas, ancho de banda y tiempos.</text>
@@ -2878,6 +2882,15 @@ puede comenzar a transferir en cualquier momento.</text>
 		<string id="8336" value="Las fuentes pueden ser inestables"/>
 		<string id="8337" value="No confiado"/>
 		<string id="8338" value="Gratuito:"/>
+		<string id="8339" value="Esta fuente tiene un slot de subida libre"/>
+		<string id="8340" value="Esta fuente acepta conexiones directas"/>
+		<string id="8341" value="Esta fuente parece estable"/>
+		<string id="8342" value="Al menos una fuente de este archivo tiene un slot de subida libre"/>
+		<string id="8343" value="Al menos una fuente de este archivo acepta conexiones directas"/>
+		<string id="8344" value="Al menos una fuente de este archivo parece estable"/>
+		<string id="8345" value="Esta fuente ofrece una vista previa"/>
+		<string id="8346" value="Al menos una fuente de este archivo ofrece una vista previa"/>
+		<string id="8347" value="Puedes explorar los archivos de esta fuente"/>
 		<string id="12999" value="Client %s has a prohibited user agent &quot;%s&quot;, banning."/>
 		<string id="13000" value="Estas seguro que quieres borrar las reglas de seguridad seleccionadas? Esto no se puede deshacer."/>
 		<string id="13001" value="Archivos compartidos a través de Internet"/>
@@ -2924,7 +2937,7 @@ puede comenzar a transferir en cualquier momento.</text>
 		<string id="16150" value="Cerrando surplus conexión con%s."/>
 		<string id="16151" value="Rechazado conexión con %s porque es un nodo leaf protegido."/>
 		<string id="16152" value="El Hub vecino %s no va a aceptarnos como hub, cerrando conexión."/>
-		<string id="16153" value="Conectando a vecino %s pero es un nodo leaf  protegido."/>
+		<string id="16153" value="Accepted neighbour %s as a shielded leaf."/>
 		<string id="16154" value="Conexión a hub establecida, cerrando conexiones peer."/>
 		<string id="16155" value="Actuando como hub para vecino leaf %s."/>
 		<string id="16156" value="El vecino %s quiere actuar como hub, cerrando conexión."/>
@@ -2944,12 +2957,36 @@ puede comenzar a transferir en cualquier momento.</text>
 		<string id="16201" value="%s envió una búsqueda incorrecta, ignorando."/>
 		<string id="16202" value="%s envió una respuesta incorrecta, ignorando."/>
 		<string id="16203" value="El vecino %s envió un push incorrecto, ignorando."/>
+		<string id="16204" value="Se ignoró una respuesta de búsqueda de %s: la dirección %s de la respuesta está bloqueada por el filtro IP."/>
+		<string id="16205" value="Se ignoró una respuesta de búsqueda UDP de %s: su dirección de nodo %s no coincide con la del remitente."/>
 		<string id="16208" value="El vecino %s envió un QRT incorrecto."/>
 		<string id="16209" value="El vecino %s envió un QRT inválido, cerrando conexión."/>
 		<string id="16210" value="El vecino %s actualizó el QRT (%i bit = %lu[%i], %i%% full)."/>
 		<string id="16211" value="El vecino %s envió un push a dirección inalcanzable (firewalled), ignorando."/>
 		<string id="16212" value="El vecino %s envió un paquete extendido no compatible con GGEP."/>
 		<string id="16213" value="Enviando QRT a %s (%i bit = %lu[%i], %i%% full)"/>
+		<string id="16214" value="Recibido /LNI/FW de %s:%lu"/>
+		<string id="16215" value="El hub %s:%lu envió un LNI con el indicador de firewall"/>
+		<string id="16236" value="No se pudieron obtener las credenciales TLS."/>
+		<string id="16237" value="No se pudieron leer los certificados aceptados de %s."/>
+		<string id="16238" value="no se pudo realizar la comprobación del certificado"/>
+		<string id="16239" value="No se pudieron guardar los certificados aceptados."/>
+		<string id="16240" value="Rechazar el servidor (recomendado)"/>
+		<string id="16241" value="Preguntarme, y recordar mi respuesta para el servidor"/>
+		<string id="16242" value="Aceptar el certificado de todas formas"/>
+		<string id="16243" value="La conexión sigue cifrada, pero cualquiera en el camino puede hacerse pasar por el servidor. Solo los archivos con un hash conocido se siguen verificando tras la descarga."/>
+		<string id="16244" value="Se olvidaron %u certificado(s) aceptado(s)."/>
+		<string id="16245" value="%s no es una URL https válida."/>
+		<string id="16246" value="Esperando tu decisión sobre el certificado de %s: %s."/>
+		<string id="16247" value="El certificado de %s no es de confianza: %s.\n\nHuella SHA-256:\n%s\n\nUn certificado así no prueba quién es el servidor: cualquiera entre tú y el servidor podría leer o modificar lo que descargas.\n\n¿Confiar en este certificado para este servidor a partir de ahora, y descargar de él?"/>
+		<string id="16248" value="Falló el handshake TLS con %s: %s."/>
+		<string id="16249" value="Se rechazó el certificado de %s: %s."/>
+		<string id="16250" value="el certificado ha caducado o todavía no es válido"/>
+		<string id="16251" value="el certificado no fue emitido para este host"/>
+		<string id="16252" value="el certificado no fue emitido por una autoridad de confianza"/>
+		<string id="16253" value="el certificado ha sido revocado"/>
+		<string id="16254" value="no se pudo verificar el certificado"/>
+		<string id="16255" value="error 0x%08X"/>
 		<string id="16256" value="&quot;%s&quot; fué agregado a la cola de descargas, y tiene %i fuente(s)."/>
 		<string id="16257" value="Completada descarga de &quot;%s&quot;."/>
 		<string id="16258" value="Pausando descarga de &quot;%s&quot;."/>
@@ -3075,6 +3112,7 @@ puede comenzar a transferir en cualquier momento.</text>
 		<string id="16378" value="El host &quot;%s&quot; envió un 416, sin proporcionar rangos disponibles. Cerrando la conexión."/>
 		<string id="16379" value="Archivos de Colección"/>
 		<string id="16380" value="DC++ Guard"/>
+		<string id="16381" value="Las listas de IP y las reglas de seguridad no se aplican a la descarga de la actualización: conectando a %s."/>
 		<string id="16384" value="Estás seguro(a) que quieres ejecutar el archivo &quot;%s&quot;?\n\nAlgunos archivos pueden ser peligrosos para la computadora, es recomendado tener el antivirus funcionando y actualizado."/>
 		<string id="16385" value="Estas a punto de modificar la metadata de %i archivos. ¿Estás seguro(a) en continuar?"/>
 		<string id="16386" value="Editando metadata de %i archivos."/>
@@ -3405,6 +3443,7 @@ puede comenzar a transferir en cualquier momento.</text>
 		<string id="20135" value="Siguiente"/>
 		<string id="20136" value="C"/>
 		<string id="20137" value="fuentes"/>
+		<string id="20138" value="Certificado no fiable"/>
 		<string id="20210" value="(Sin calificar)"/>
 		<string id="20211" value="Falso / Corrupto"/>
 		<string id="20212" value="Malo"/>
@@ -3505,6 +3544,7 @@ puede comenzar a transferir en cualquier momento.</text>
 			<control caption="Aceptar"/>
 			<control caption="Cancelar"/>
 			<control caption="Aplicar"/>
+			<control/>
 		</dialog>
 		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="General">
 			<control caption="_General:"/>
@@ -3697,6 +3737,16 @@ puede comenzar a transferir en cualquier momento.</text>
 			<control caption="Carpeta de archivos incompletos"/>
 			<control/>
 			<control/>
+		</dialog>
+		<dialog name="CTlsSettingsPage" cookie="BuStCoStStBuStBu" caption="Certificados">
+			<control caption="Certificados de _servidor:"/>
+			<control caption="Shareaza comprueba el certificado de cada servidor https del que descarga. Cuando un certificado no es válido:"/>
+			<control/>
+			<control/>
+			<control caption="Las actualizaciones de Shareaza solo se descargan de servidores con un certificado válido, sea cual sea este ajuste."/>
+			<control caption="Certificados _aceptados:"/>
+			<control caption="Los certificados que aceptas para un servidor se recuerdan. Olvídalos para que se te vuelva a preguntar."/>
+			<control caption="_Olvidar certificados aceptados"/>
 		</dialog>
 		<dialog name="CUploadsSettingsPage" cookie="BuBuBuBuStEdmsBuCoBuBuBuStCoStCoBuSyBuBuBuSt" caption="Subidas">
 			<control caption="_Opciones:"/>
@@ -4146,8 +4196,8 @@ puede comenzar a transferir en cualquier momento.</text>
 			<control caption="Archivos DRM"/>
 			<control caption="Resultados para adultos"/>
 			<control caption="Archivos Sospechosos"/>
-			<control/>
-			<control/>
+			<control caption="Fuentes parciales"/>
+			<control caption="Comentarios"/>
 			<control caption="Filtros:"/>
 			<control/>
 			<control caption="Ponerlo por defecto"/>
@@ -4303,7 +4353,7 @@ puede comenzar a transferir en cualquier momento.</text>
 		<dialog name="CSecureRuleDlg" cookie="BuStCoStEdBuStEdEdEdEdStEdEdEdEdBuEdBuBuBuBuStCoStCoEdStEdStEdStBuBu" caption="Reglas de seguridad">
 			<control caption="_Regla:"/>
 			<control caption="Tipo:"/>
-			<control caption="Dirección de Red (IP)|Filtro de contenido"/>
+			<control caption="Dirección de Red (IP)|Filtro de contenido|Dirección de Red (IPv6)"/>
 			<control caption="Comentario:"/>
 			<control/>
 			<control caption="Dirección de red:"/>

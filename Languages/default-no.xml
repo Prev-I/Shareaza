@@ -602,7 +602,7 @@
 					<item id="ID_VIEW_SECURITY" text="Sikkerhet" shortcut="F7"/>
 					<item id="ID_VIEW_HOSTS" text="Vert-cache" shortcut="F8"/>
 					<item id="ID_VIEW_DISCOVERY" text="Oppdagelse" shortcut="F9"/>
-					<item id="ID_VIEW_TRAFFIC" text="Graf" shortcut="F10"/>
+					<item id="ID_VIEW_TRAFFIC" text="Graf" shortcut="Ctrl+F10"/>
 					<item id="ID_VIEW_SCHEDULER" text="Sch_eduler" shortcut="Ctrl+Shift+F11"/>
 					<separator/>
 					<item id="ID_VIEW_PACKETS" text="Pakkedump" shortcut="Ctrl+F1"/>
@@ -698,7 +698,7 @@
 				<item id="ID_VIEW_SECURITY" text="Sikkerhet" shortcut="F7"/>
 				<item id="ID_VIEW_HOSTS" text="Vert-cache" shortcut="F8"/>
 				<item id="ID_VIEW_DISCOVERY" text="Oppdagelse" shortcut="F9"/>
-				<item id="ID_VIEW_TRAFFIC" text="Graf" shortcut="F10"/>
+				<item id="ID_VIEW_TRAFFIC" text="Graf" shortcut="Ctrl+F10"/>
 				<item id="ID_VIEW_SCHEDULER" text="Sch_eduler" shortcut="Ctrl+Shift+F11"/>
 				<separator/>
 				<item id="ID_VIEW_PACKETS" text="Pakkedump" shortcut="Ctrl+F1"/>
@@ -1977,6 +1977,10 @@
 			<gap size="4"/>
 			<text>Nedlastingshastighet, planlegging, godkjennelse, tidsavbrudd og annet.</text>
 			<newline gap="10"/>
+			<link target="raza:page:CTlsSettingsPage" format="b">Certificates:</link>
+			<gap size="4"/>
+			<text>Which https server certificates to accept, and the ones you accepted.</text>
+			<newline gap="10"/>
 			<link target="raza:page:CUploadsSettingsPage" format="b">Opplastinger:</link>
 			<gap size="4"/>
 			<text>Endre opplastingskapasiteten, køer, blokkeringer og andre innstillinger.</text>
@@ -2882,6 +2886,15 @@
 		<string id="8336" value="Kilder til denne filen kan være ustabile"/>
 		<string id="8337" value="Untrusted"/>
 		<string id="8338" value="Free:"/>
+		<string id="8339" value="This source has a free slot"/>
+		<string id="8340" value="This source accepts direct connections"/>
+		<string id="8341" value="This source looks stable"/>
+		<string id="8342" value="At least one source for this file has a free slot"/>
+		<string id="8343" value="At least one source for this file accepts direct connections"/>
+		<string id="8344" value="At least one source for this file looks stable"/>
+		<string id="8345" value="This source offers a preview"/>
+		<string id="8346" value="At least one source for this file offers a preview"/>
+		<string id="8347" value="You can browse the files of this source"/>
 		<string id="12999" value="Client %s has a prohibited user agent &quot;%s&quot;, banning."/>
 		<string id="13000" value="Are you sure you want to delete the selected security rules? This cannot be undone."/>
 		<string id="13001" value="Files shared over the Internet"/>
@@ -2928,7 +2941,7 @@
 		<string id="16150" value="Lukker overskuddskobling fra %s."/>
 		<string id="16151" value="Nekter kobling fra %s fordi dette er en vernet leaf node."/>
 		<string id="16152" value="Hub nabo %s vil ikke godta oss som hub, lukker kobling."/>
-		<string id="16153" value="Tilkoblet nabo %s går tilbake til vernet leaf mode."/>
+		<string id="16153" value="Accepted neighbour %s as a shielded leaf."/>
 		<string id="16154" value="Hub-kobling startet, lukker peer kobling."/>
 		<string id="16155" value="kjører som hub for leaf naboer %s."/>
 		<string id="16156" value="Nabo %s vil være hub, lukker kobling."/>
@@ -2948,12 +2961,36 @@
 		<string id="16201" value="Mottok et feil formatert spørrepakke fra %s, ignorerer."/>
 		<string id="16202" value="Mottok et feil formatert spørre-treff-pakke fra %s, ignorerer."/>
 		<string id="16203" value="Nabo %s videresendte en push-pakke med ugyldig lengde, ignorerer."/>
+		<string id="16204" value="Ignored a query hit from %s: the hit's address %s is blocked by the IP filter."/>
+		<string id="16205" value="Ignored a UDP query hit from %s: its node address %s differs from the sender."/>
 		<string id="16208" value="Mottar en uventet spørre-routingtabell-oppdatering fra nabo  %s."/>
 		<string id="16209" value="Nabo %s sendte en ugyldig spøøre-routingtabell-oppdatering, dropper kobling."/>
 		<string id="16210" value="Nabo %s oppdaterte sin spøøre-routingtabell (%i bit = %lu[%i], %i%% full)."/>
 		<string id="16211" value="Nabo %s videresendte en push-anmodning til en adresse bak brannmur, ignorerer."/>
 		<string id="16212" value="Nabo %s videresendte en utvidet pakke som ikke er GGEP kodet."/>
 		<string id="16213" value="Sender spørre-routingtabell til nabo %s (%i bit = %lu[%i], %i%% full)"/>
+		<string id="16214" value="Received /LNI/FW from %s:%lu"/>
+		<string id="16215" value="Hub %s:%lu sent LNI with firewall flag"/>
+		<string id="16236" value="Failed to acquire the TLS credentials."/>
+		<string id="16237" value="Unable to read the accepted certificates from %s."/>
+		<string id="16238" value="the certificate check could not run"/>
+		<string id="16239" value="Unable to save the accepted certificates."/>
+		<string id="16240" value="Refuse the server (recommended)"/>
+		<string id="16241" value="Ask me, and remember my answer for the server"/>
+		<string id="16242" value="Accept the certificate anyway"/>
+		<string id="16243" value="The connection stays encrypted, but anyone on the path can impersonate the server. Only files with a known hash are still verified after download."/>
+		<string id="16244" value="Forgot %u accepted certificate(s)."/>
+		<string id="16245" value="%s is not a valid https URL."/>
+		<string id="16246" value="Waiting for your decision on the certificate of %s: %s."/>
+		<string id="16247" value="The certificate of %s cannot be trusted: %s.\n\nSHA-256 fingerprint:\n%s\n\nSuch a certificate does not prove who the server is: anyone between you and the server could read or change what you download.\n\nTrust this certificate for this server from now on, and download from it?"/>
+		<string id="16248" value="TLS handshake with %s failed: %s."/>
+		<string id="16249" value="Rejected the certificate of %s: %s."/>
+		<string id="16250" value="the certificate has expired or is not yet valid"/>
+		<string id="16251" value="the certificate was not issued for this host"/>
+		<string id="16252" value="the certificate was not issued by a trusted authority"/>
+		<string id="16253" value="the certificate has been revoked"/>
+		<string id="16254" value="the certificate could not be verified"/>
+		<string id="16255" value="error 0x%08X"/>
 		<string id="16256" value="La til &quot;%s&quot; til nedlastingskø med %i kilder."/>
 		<string id="16257" value="Ferdig med nedlastingen av &quot;%s&quot;."/>
 		<string id="16258" value="Pauser nedlastingen av &quot;%s&quot;."/>
@@ -3079,6 +3116,7 @@
 		<string id="16378" value="Host &quot;%s&quot; sent a 416, without providing available ranges. Closing connection."/>
 		<string id="16379" value="Library Files"/>
 		<string id="16380" value="DC++ Guard"/>
+		<string id="16381" value="IP lists and security rules do not apply to the update download: connecting to %s."/>
 		<string id="16384" value="Er du sikker på at du vil åpne denne filen &quot;%s&quot; ?\n\nNoen filer kan være skadelige for pc-en. Forsikre deg om at du vet hva filen er før du åpner den."/>
 		<string id="16385" value="Du prøver å endre metadataene til %i filer, er du sikker på at du vil fortsette?"/>
 		<string id="16386" value="Endrer metadata til %i filer."/>
@@ -3409,6 +3447,7 @@
 		<string id="20135" value="Neste"/>
 		<string id="20136" value="K"/>
 		<string id="20137" value="sources (e.g. 3/10 sources)"/>
+		<string id="20138" value="Certificate not trusted"/>
 		<string id="20210" value="(Ingen karakter)"/>
 		<string id="20211" value="Falsk / Korrupt"/>
 		<string id="20212" value="Dårlig"/>
@@ -3509,6 +3548,7 @@
 			<control caption="OK"/>
 			<control caption="Avbryt"/>
 			<control caption="Bruk"/>
+			<control/>
 		</dialog>
 		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Generelt">
 			<control caption="_Generelt:"/>
@@ -3701,6 +3741,16 @@
 			<control caption="Lagre midlertidige filer her"/>
 			<control/>
 			<control/>
+		</dialog>
+		<dialog name="CTlsSettingsPage" cookie="BuStCoStStBuStBu" caption="Certificates">
+			<control caption="_Server certificates:"/>
+			<control caption="Shareaza checks the certificate of every https server it downloads from. When a certificate is not valid:"/>
+			<control/>
+			<control/>
+			<control caption="Shareaza upgrades are downloaded only from servers with a valid certificate, whatever this setting."/>
+			<control caption="_Accepted certificates:"/>
+			<control caption="The certificates you accept for a server are remembered. Forget them to be asked again."/>
+			<control caption="_Forget accepted certificates"/>
 		</dialog>
 		<dialog name="CUploadsSettingsPage" cookie="BuBuBuBuStEdmsBuCoBuBuBuStCoStCoBuSyBuBuBuSt" caption="Opplastinger">
 			<control caption="_Egenskaper:"/>
@@ -4150,8 +4200,8 @@
 			<control caption="DRM files"/>
 			<control caption="Adult results"/>
 			<control caption="Suspicious files"/>
-			<control/>
-			<control/>
+			<control caption="Partial sources"/>
+			<control caption="Kommentarer"/>
 			<control caption="Filtere:"/>
 			<control/>
 			<control caption="Bruk som standard"/>
@@ -4307,7 +4357,7 @@
 		<dialog name="CSecureRuleDlg" cookie="BuStCoStEdBuStEdEdEdEdStEdEdEdEdBuEdBuBuBuBuStCoStCoEdStEdStEdStBuBu" caption="Sikkerhetsregel">
 			<control caption="_Regel:"/>
 			<control caption="Type:"/>
-			<control caption="Nettverksadresse (IP)|Innholdsfilter"/>
+			<control caption="Network (IP) Address|Content Filter|Network (IPv6) Address"/>
 			<control caption="Merknad:"/>
 			<control/>
 			<control caption="_Nettverksadresse:"/>

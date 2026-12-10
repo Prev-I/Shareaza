@@ -602,7 +602,7 @@
 					<item id="ID_VIEW_SECURITY" text="安全(_C)" shortcut="F7"/>
 					<item id="ID_VIEW_HOSTS" text="主机缓存(_O)" shortcut="F8"/>
 					<item id="ID_VIEW_DISCOVERY" text="发现服务(_V)" shortcut="F9"/>
-					<item id="ID_VIEW_TRAFFIC" text="图表(_G)" shortcut="F10"/>
+					<item id="ID_VIEW_TRAFFIC" text="图表(_G)" shortcut="Ctrl+F10"/>
 					<item id="ID_VIEW_SCHEDULER" text="计划任务(_E)" shortcut="Ctrl+Shift+F11"/>
 					<separator/>
 					<item id="ID_VIEW_PACKETS" text="数据包转储(_P)" shortcut="Ctrl+F1"/>
@@ -698,7 +698,7 @@
 				<item id="ID_VIEW_SECURITY" text="安全(_C)" shortcut="F7"/>
 				<item id="ID_VIEW_HOSTS" text="主机缓存(_O)" shortcut="F8"/>
 				<item id="ID_VIEW_DISCOVERY" text="发现服务(_V)" shortcut="F9"/>
-				<item id="ID_VIEW_TRAFFIC" text="图表(_G)" shortcut="F10"/>
+				<item id="ID_VIEW_TRAFFIC" text="图表(_G)" shortcut="Ctrl+F10"/>
 				<item id="ID_VIEW_SCHEDULER" text="计划任务(_E)" shortcut="Ctrl+Shift+F11"/>
 				<separator/>
 				<item id="ID_VIEW_PACKETS" text="数据包转储(_P)" shortcut="Ctrl+F1"/>
@@ -1975,6 +1975,10 @@
 			<gap size="4"/>
 			<text>下载吞吐量，策略，认证，超时，管理。</text>
 			<newline gap="10"/>
+			<link target="raza:page:CTlsSettingsPage" format="b">证书:</link>
+			<gap size="4"/>
+			<text>接受哪些 https 服务器证书，以及您已接受的证书。</text>
+			<newline gap="10"/>
 			<link target="raza:page:CUploadsSettingsPage" format="b">上传:</link>
 			<gap size="4"/>
 			<text>上传兼容性，队列，禁止用户，超时和特殊请求。</text>
@@ -2862,6 +2866,15 @@
 		<string id="8336" value="此文件来源可能不稳定"/>
 		<string id="8337" value="未受信任"/>
 		<string id="8338" value="Free:"/>
+		<string id="8339" value="此来源有空闲的上传通道"/>
+		<string id="8340" value="此来源接受直接连接"/>
+		<string id="8341" value="此来源看起来稳定"/>
+		<string id="8342" value="此文件至少有一个来源有空闲的上传通道"/>
+		<string id="8343" value="此文件至少有一个来源接受直接连接"/>
+		<string id="8344" value="此文件至少有一个来源看起来稳定"/>
+		<string id="8345" value="此来源提供预览"/>
+		<string id="8346" value="此文件至少有一个来源提供预览"/>
+		<string id="8347" value="您可以浏览此来源的文件"/>
 		<string id="12999" value="Client %s has a prohibited user agent &quot;%s&quot;, banning."/>
 		<string id="13000" value="您是否确定要删除选中的安全规则？该操作无法还原。"/>
 		<string id="13001" value="通过互联网分享文件"/>
@@ -2908,7 +2921,7 @@
 		<string id="16150" value="关闭到 %s 主机的剩余连接。"/>
 		<string id="16151" value="拒绝来自 %s 主机的连接，因为这是一个屏蔽的子端节点。"/>
 		<string id="16152" value="集端网络的 %s 主机不认可我们为集端，正在关闭连接。"/>
-		<string id="16153" value="到邻居 %s 主机的连接失败使得退回到屏蔽子端模式。"/>
+		<string id="16153" value="Accepted neighbour %s as a shielded leaf."/>
 		<string id="16154" value="集端连接建立完毕，关闭对等连接。"/>
 		<string id="16155" value="作为集端为子端 %s 主机提供服务。"/>
 		<string id="16156" value="邻居 %s 主机将成为集端，正在关闭连接。"/>
@@ -2928,12 +2941,36 @@
 		<string id="16201" value="接收到来自 %s 主机的混乱格式的质询，忽略数据包。"/>
 		<string id="16202" value="接收到来自 %s 主机混乱格式的命中数据包，忽略数据包。"/>
 		<string id="16203" value="邻居 %s 主机发来非法的获取数据包，忽略数据包。"/>
+		<string id="16204" value="已忽略来自 %s 的命中数据包：其中的地址 %s 被 IP 过滤器屏蔽。"/>
+		<string id="16205" value="已忽略来自 %s 的 UDP 命中数据包：其节点地址 %s 与发送方不符。"/>
 		<string id="16208" value="从邻居 %s 主机接收到非正常的查询路由表。"/>
 		<string id="16209" value="邻居 %s 主机发送了非法查询路由表，正在断开连接。 "/>
 		<string id="16210" value="邻居主机 %s 更新了它的查询路由表 (%i bit = %lu[%i]， %i%% 满额)。"/>
 		<string id="16211" value="邻居主机 %s 前送了请求到防火墙阻隔的地址，正被忽略。"/>
 		<string id="16212" value="邻居主机 %s 前送了非 GGEP 编码得扩展数据包。"/>
 		<string id="16213" value="发送查询路由表到邻居主机 %s (%i bit = %lu[%i]， %i%% 满额)。"/>
+		<string id="16214" value="收到来自 %s:%lu 的 /LNI/FW"/>
+		<string id="16215" value="集端 %s:%lu 发送了带防火墙标志的 LNI"/>
+		<string id="16236" value="无法获取 TLS 凭据。"/>
+		<string id="16237" value="无法从 %s 读取已接受的证书。"/>
+		<string id="16238" value="无法执行证书检查"/>
+		<string id="16239" value="无法保存已接受的证书。"/>
+		<string id="16240" value="拒绝该服务器(推荐)"/>
+		<string id="16241" value="询问我，并记住我对该服务器的回答"/>
+		<string id="16242" value="仍然接受该证书"/>
+		<string id="16243" value="连接仍然是加密的，但路径上的任何人都可以冒充该服务器。下载后只有哈希已知的文件仍会被校验。"/>
+		<string id="16244" value="已忘记 %u 个已接受的证书。"/>
+		<string id="16245" value="%s 不是有效的 https URL。"/>
+		<string id="16246" value="正在等待您对 %s 的证书作出决定：%s。"/>
+		<string id="16247" value="%s 的证书不可信：%s。\n\nSHA-256 指纹：\n%s\n\n这样的证书无法证明服务器的身份：您与服务器之间的任何人都可能读取或篡改您下载的内容。\n\n从现在起信任该服务器的此证书，并从其下载吗？"/>
+		<string id="16248" value="与 %s 的 TLS 握手失败：%s。"/>
+		<string id="16249" value="已拒绝 %s 的证书：%s。"/>
+		<string id="16250" value="证书已过期或尚未生效"/>
+		<string id="16251" value="证书不是为此主机颁发的"/>
+		<string id="16252" value="证书不是由受信任的机构颁发的"/>
+		<string id="16253" value="证书已被吊销"/>
+		<string id="16254" value="无法验证证书"/>
+		<string id="16255" value="错误 0x%08X"/>
 		<string id="16256" value="添加 &quot;%s&quot; 的 %i 个资源到下载队列。"/>
 		<string id="16257" value="&quot;%s&quot;已经完成的下载。"/>
 		<string id="16258" value="暂停下载 &quot;%s&quot;。"/>
@@ -3059,6 +3096,7 @@
 		<string id="16378" value="主机 &quot;%s&quot; 发送了一个 416，没有提供可用的范围。关闭连接。"/>
 		<string id="16379" value="库文件"/>
 		<string id="16380" value="DC++ Guard"/>
+		<string id="16381" value="IP 列表和安全规则不适用于更新下载：正在连接到 %s。"/>
 		<string id="16384" value="确定要载入 &quot;%s&quot; 此文件吗？\n\n某些文件可能对您的电脑有害。载入文件前最好能确定文件的用途。"/>
 		<string id="16385" value="您将修改 %i 文件的元数据，确定要继续吗？"/>
 		<string id="16386" value="正在修改 %i 的元数据。"/>
@@ -3389,6 +3427,7 @@
 		<string id="20135" value="下一个"/>
 		<string id="20136" value="队列"/>
 		<string id="20137" value="个资源 (例如 3/10 资源)"/>
+		<string id="20138" value="证书不受信任"/>
 		<string id="20210" value="(无评价)"/>
 		<string id="20211" value="虚假/损坏"/>
 		<string id="20212" value="较差"/>
@@ -3489,6 +3528,7 @@
 			<control caption="确定"/>
 			<control caption="取消"/>
 			<control caption="应用"/>
+			<control/>
 		</dialog>
 		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="常规">
 			<control caption="用户界面(_U):"/>
@@ -3681,6 +3721,16 @@
 			<control caption="只在已连接的网络下载和上传。"/>
 			<control/>
 			<control/>
+		</dialog>
+		<dialog name="CTlsSettingsPage" cookie="BuStCoStStBuStBu" caption="证书">
+			<control caption="服务器证书(_S):"/>
+			<control caption="Shareaza 会检查其下载所用的每个 https 服务器的证书。当证书无效时:"/>
+			<control/>
+			<control/>
+			<control caption="无论此设置如何，Shareaza 的升级都只从具有有效证书的服务器下载。"/>
+			<control caption="已接受的证书(_A):"/>
+			<control caption="您为服务器接受的证书会被记住。忘记它们后会再次询问您。"/>
+			<control caption="忘记已接受的证书(_F)"/>
 		</dialog>
 		<dialog name="CUploadsSettingsPage" cookie="BuBuBuBuStEdmsBuCoBuBuBuStCoStCoBuSyBuBuBuSt" caption="上传">
 			<control caption="选项(_O):"/>
@@ -4130,8 +4180,8 @@
 			<control caption="版权保护文件"/>
 			<control caption="成人结果"/>
 			<control caption="可疑文件"/>
-			<control/>
-			<control/>
+			<control caption="部分来源"/>
+			<control caption="注释"/>
 			<control caption="过滤器:"/>
 			<control/>
 			<control caption="设为默认"/>
@@ -4287,7 +4337,7 @@
 		<dialog name="CSecureRuleDlg" cookie="BuStCoStEdBuStEdEdEdEdStEdEdEdEdBuEdBuBuBuBuStCoStCoEdStEdStEdStBuBu" caption="安全策略">
 			<control caption="规则(_R):"/>
 			<control caption="类型:"/>
-			<control caption="网络 (IP) 地址|内容过滤"/>
+			<control caption="网络 (IP) 地址|内容过滤|网络 (IPv6) 地址"/>
 			<control caption="注释:"/>
 			<control/>
 			<control caption="网络地址(_N):"/>

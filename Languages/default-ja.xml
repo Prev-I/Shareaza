@@ -602,7 +602,7 @@
 					<item id="ID_VIEW_SECURITY" text="セキュリティ(_C)" shortcut="F7"/>
 					<item id="ID_VIEW_HOSTS" text="ホストキャッシュ(_O)" shortcut="F8"/>
 					<item id="ID_VIEW_DISCOVERY" text="ディスカバリ(_V)" shortcut="F9"/>
-					<item id="ID_VIEW_TRAFFIC" text="グラフ(_G)" shortcut="F10"/>
+					<item id="ID_VIEW_TRAFFIC" text="グラフ(_G)" shortcut="Ctrl+F10"/>
 					<item id="ID_VIEW_SCHEDULER" text="Sch_eduler" shortcut="Ctrl+Shift+F11"/>
 					<separator/>
 					<item id="ID_VIEW_PACKETS" text="パケットダンプ(_P)" shortcut="Ctrl+F1"/>
@@ -698,7 +698,7 @@
 				<item id="ID_VIEW_SECURITY" text="セキュリティ(_C)" shortcut="F7"/>
 				<item id="ID_VIEW_HOSTS" text="ホストキャッシュ(_O)" shortcut="F8"/>
 				<item id="ID_VIEW_DISCOVERY" text="ディスカバリ(_V)" shortcut="F9"/>
-				<item id="ID_VIEW_TRAFFIC" text="グラフ(_G)" shortcut="F10"/>
+				<item id="ID_VIEW_TRAFFIC" text="グラフ(_G)" shortcut="Ctrl+F10"/>
 				<item id="ID_VIEW_SCHEDULER" text="Sch_eduler" shortcut="Ctrl+Shift+F11"/>
 				<separator/>
 				<item id="ID_VIEW_PACKETS" text="パケットダンプ(_P)" shortcut="Ctrl+F1"/>
@@ -1977,6 +1977,10 @@
 			<gap size="4"/>
 			<text>ダウンロードのスループット、スケジューリング、検査、タイムアウト等の管理を行います。</text>
 			<newline gap="10"/>
+			<link target="raza:page:CTlsSettingsPage" format="b">証明書:</link>
+			<gap size="4"/>
+			<text>受け入れるhttpsサーバーの証明書と、受け入れ済みの証明書を設定します。</text>
+			<newline gap="10"/>
 			<link target="raza:page:CUploadsSettingsPage" format="b">アップロード:</link>
 			<gap size="4"/>
 			<text>アップロード容量、キュー、BAN(禁止)処理、タイムアウトや特別な要求等の 管理を行います。</text>
@@ -2883,6 +2887,15 @@
 		<string id="8336" value="このファイル用のソースは不安定である可能性があります"/>
 		<string id="8337" value="未検証"/>
 		<string id="8338" value="Free:"/>
+		<string id="8339" value="このソースには空きアップロードスロットがあります"/>
+		<string id="8340" value="このソースは直接接続を受け付けます"/>
+		<string id="8341" value="このソースは安定しているようです"/>
+		<string id="8342" value="このファイル用のソースの少なくとも1つに空きアップロードスロットがあります"/>
+		<string id="8343" value="このファイル用のソースの少なくとも1つが直接接続を受け付けます"/>
+		<string id="8344" value="このファイル用のソースの少なくとも1つが安定しているようです"/>
+		<string id="8345" value="このソースはプレビューを提供しています"/>
+		<string id="8346" value="このファイル用のソースの少なくとも1つがプレビューを提供しています"/>
+		<string id="8347" value="このソースのファイルを参照できます"/>
 		<string id="12999" value="Client %s has a prohibited user agent &quot;%s&quot;, banning."/>
 		<string id="13000" value="Are you sure you want to delete the selected security rules? This cannot be undone."/>
 		<string id="13001" value="Files shared over the Internet"/>
@@ -2929,7 +2942,7 @@
 		<string id="16150" value="%s からの剰余接続を閉じています"/>
 		<string id="16151" value="保護されているリーフノードの為 %s からの接続を拒否しています"/>
 		<string id="16152" value="ハブ近隣 %s がハブとして受け付けない為接続を閉じています"/>
-		<string id="16153" value="保護されたリーフノードへ退行している近隣 %s へ接続中です"/>
+		<string id="16153" value="Accepted neighbour %s as a shielded leaf."/>
 		<string id="16154" value="ハブ接続が確立しました。ピア接続を閉じています"/>
 		<string id="16155" value="リーフ近隣 %s のハブとして動作中です"/>
 		<string id="16156" value="近隣 %s がハブになろうとしている為接続を閉じています"/>
@@ -2949,12 +2962,36 @@
 		<string id="16201" value="%s から不正な形式の問い合わせパケットを受信した為、無視しています"/>
 		<string id="16202" value="%s から不正な形式のヒットパケットを受信した為、無視しています"/>
 		<string id="16203" value="近隣 %s が不正な長さのプッシュパケットを転送した為、無視しています"/>
+		<string id="16204" value="%s からのヒットを無視しました: ヒットのアドレス %s はIPフィルタでブロックされています"/>
+		<string id="16205" value="%s からのUDPヒットを無視しました: ノードアドレス %s が送信元と異なります"/>
 		<string id="16208" value="近隣 %s から予期しない問い合わせルーチンテーブルのアップデートを受信中です"/>
 		<string id="16209" value="近隣 %s が不正な問い合わせルーチンテーブルのアップデートを送信しました。接続を中止しています"/>
 		<string id="16210" value="近隣 %s が問い合わせルーチンテーブルをアップデートしました (%i bit = %lu[%i], 進行 %i%%)"/>
 		<string id="16211" value="近隣 %s がファイアーウォールされたアドレスにプッシュ要求を転送した為、無視しています"/>
 		<string id="16212" value="近隣 %s がGGEP以外でエンコードされた拡張パケットを転送しました"/>
 		<string id="16213" value="近隣 %s に問い合わせルーチンテーブルを送信中です (%i bit = %lu[%i], 進行 %i%%)"/>
+		<string id="16214" value="%s:%lu から /LNI/FW を受信しました"/>
+		<string id="16215" value="ハブ %s:%lu がファイアーウォールフラグ付きのLNIを送信しました"/>
+		<string id="16236" value="TLS資格情報を取得できませんでした"/>
+		<string id="16237" value="%s から受け入れ済みの証明書を読み込めませんでした"/>
+		<string id="16238" value="証明書の検証を実行できませんでした"/>
+		<string id="16239" value="受け入れ済みの証明書を保存できませんでした"/>
+		<string id="16240" value="サーバーを拒否する(推奨)"/>
+		<string id="16241" value="確認して、そのサーバーへの回答を記憶する"/>
+		<string id="16242" value="それでも証明書を受け入れる"/>
+		<string id="16243" value="接続は暗号化されたままですが、経路上の誰でもサーバーになりすますことができます。ダウンロード後に検証されるのは、ハッシュが既知のファイルだけです。"/>
+		<string id="16244" value="受け入れ済みの証明書 %u 件を忘却しました"/>
+		<string id="16245" value="%s は有効なhttps URLではありません"/>
+		<string id="16246" value="%s の証明書についての判断を待っています: %s"/>
+		<string id="16247" value="%s の証明書は信頼できません: %s。\n\nSHA-256 フィンガープリント:\n%s\n\nこのような証明書はサーバーが誰であるかを証明しません。あなたとサーバーの間にいる誰もが、ダウンロードする内容を読んだり変更したりできます。\n\n今後このサーバーに対してこの証明書を信頼し、ダウンロードしますか?"/>
+		<string id="16248" value="%s とのTLSハンドシェイクに失敗しました: %s"/>
+		<string id="16249" value="%s の証明書を拒否しました: %s"/>
+		<string id="16250" value="証明書の有効期限が切れているか、まだ有効になっていません"/>
+		<string id="16251" value="証明書はこのホスト用に発行されたものではありません"/>
+		<string id="16252" value="証明書は信頼された機関によって発行されたものではありません"/>
+		<string id="16253" value="証明書は失効しています"/>
+		<string id="16254" value="証明書を検証できませんでした"/>
+		<string id="16255" value="エラー 0x%08X"/>
 		<string id="16256" value="ダウンロードキューに &quot;%s&quot; を追加しました(ソース数:  %i)"/>
 		<string id="16257" value="&quot;%s&quot;のダウンロードが完了しました"/>
 		<string id="16258" value="&quot;%s&quot;のダウンロードを一時停止しています"/>
@@ -3080,6 +3117,7 @@
 		<string id="16378" value="Host &quot;%s&quot; sent a 416, without providing available ranges. Closing connection."/>
 		<string id="16379" value="ライブラリファイル"/>
 		<string id="16380" value="DC++ Guard"/>
+		<string id="16381" value="IPリストとセキュリティ規則はアップデートのダウンロードには適用されません: %s に接続しています"/>
 		<string id="16384" value="ファイル &quot;%s&quot; を開いてよろしいですか?\n\nファイルがコンピュータに有害であることもあります。  ファイルを開く前に安全であるか確認して下さい"/>
 		<string id="16385" value="%i ファイルのメタデータを改変しようとしています。 続けて宜しいですか?"/>
 		<string id="16386" value="%i ファイルのメタデータを編集中です"/>
@@ -3410,6 +3448,7 @@
 		<string id="20135" value="次へ"/>
 		<string id="20136" value="Q"/>
 		<string id="20137" value="ソース"/>
+		<string id="20138" value="信頼されていない証明書"/>
 		<string id="20210" value="(評価無し)"/>
 		<string id="20211" value="偽物 / 破損"/>
 		<string id="20212" value="悪い"/>
@@ -3510,6 +3549,7 @@
 			<control caption="OK"/>
 			<control caption="キャンセル"/>
 			<control caption="適用"/>
+			<control/>
 		</dialog>
 		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="一般">
 			<control caption="一般(_G):"/>
@@ -3702,6 +3742,16 @@
 			<control caption="未完了ファイルの保存先"/>
 			<control/>
 			<control/>
+		</dialog>
+		<dialog name="CTlsSettingsPage" cookie="BuStCoStStBuStBu" caption="証明書">
+			<control caption="サーバー証明書(_S):"/>
+			<control caption="Shareazaはダウンロード元のすべてのhttpsサーバーの証明書を確認します。証明書が有効でない場合:"/>
+			<control/>
+			<control/>
+			<control caption="Shareazaのアップグレードは、この設定にかかわらず、有効な証明書を持つサーバーからのみダウンロードされます。"/>
+			<control caption="受け入れ済みの証明書(_A):"/>
+			<control caption="サーバーに対して受け入れた証明書は記憶されます。再度確認されるようにするには、忘却してください。"/>
+			<control caption="受け入れ済みの証明書を忘却する(_F)"/>
 		</dialog>
 		<dialog name="CUploadsSettingsPage" cookie="BuBuBuBuStEdmsBuCoBuBuBuStCoStCoBuSyBuBuBuSt" caption="アップロード">
 			<control caption="オプション(_O):"/>
@@ -4151,8 +4201,8 @@
 			<control caption="DRMファイル"/>
 			<control caption="アダルトファイル"/>
 			<control caption="不審なファイル"/>
-			<control/>
-			<control/>
+			<control caption="部分ソース"/>
+			<control caption="コメント"/>
 			<control caption="フィルタ:"/>
 			<control/>
 			<control caption="デフォルトに設定"/>
@@ -4308,7 +4358,7 @@
 		<dialog name="CSecureRuleDlg" cookie="BuStCoStEdBuStEdEdEdEdStEdEdEdEdBuEdBuBuBuBuStCoStCoEdStEdStEdStBuBu" caption="セキュリティ規則">
 			<control caption="規則(_R):"/>
 			<control caption="種類:"/>
-			<control caption="ネットワーク(IP) アドレス|内容フィルタ"/>
+			<control caption="ネットワーク(IP) アドレス|内容フィルタ|ネットワーク(IPv6) アドレス"/>
 			<control caption="コメント:"/>
 			<control/>
 			<control caption="ネットワークアドレス(_N):"/>

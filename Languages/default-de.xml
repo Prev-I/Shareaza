@@ -602,7 +602,7 @@
 					<item id="ID_VIEW_SECURITY" text="_Sicherheit" shortcut="F7"/>
 					<item id="ID_VIEW_HOSTS" text="H_ost-Cache" shortcut="F8"/>
 					<item id="ID_VIEW_DISCOVERY" text="Service-_Provider" shortcut="F9"/>
-					<item id="ID_VIEW_TRAFFIC" text="_Diagramm" shortcut="F10"/>
+					<item id="ID_VIEW_TRAFFIC" text="_Diagramm" shortcut="Ctrl+F10"/>
 					<item id="ID_VIEW_SCHEDULER" text="Sch_eduler" shortcut="Ctrl+Shift+F11"/>
 					<separator/>
 					<item id="ID_VIEW_PACKETS" text="_Packet-Dump" shortcut="Ctrl+F1"/>
@@ -698,7 +698,7 @@
 				<item id="ID_VIEW_SECURITY" text="_Sicherheit" shortcut="F7"/>
 				<item id="ID_VIEW_HOSTS" text="H_ost-Cache" shortcut="F8"/>
 				<item id="ID_VIEW_DISCOVERY" text="Service-_Provider" shortcut="F9"/>
-				<item id="ID_VIEW_TRAFFIC" text="_Diagramm" shortcut="F10"/>
+				<item id="ID_VIEW_TRAFFIC" text="_Diagramm" shortcut="Ctrl+F10"/>
 				<item id="ID_VIEW_SCHEDULER" text="Sch_eduler" shortcut="Ctrl+Shift+F11"/>
 				<separator/>
 				<item id="ID_VIEW_PACKETS" text="_Packet-Dump" shortcut="Ctrl+F1"/>
@@ -1977,6 +1977,10 @@
 			<gap size="4"/>
 			<text>Anzahl gleichzeitiger Downloads und Transfers, Hash-Verifizierung, Timeouts und Management.</text>
 			<newline gap="10"/>
+			<link target="raza:page:CTlsSettingsPage" format="b">Zertifikate:</link>
+			<gap size="4"/>
+			<text>Welche Zertifikate von https-Servern akzeptiert werden, und die bereits akzeptierten.</text>
+			<newline gap="10"/>
 			<link target="raza:page:CUploadsSettingsPage" format="b">Uploads:</link>
 			<gap size="4"/>
 			<text>Uploadkapazität, Warteschlangen, Bannen, Timeouts und spezielle Freigaben.</text>
@@ -2877,6 +2881,15 @@
 		<string id="8336" value="Quellen für diese Datei können instabil sein"/>
 		<string id="8337" value="Nicht vertraut"/>
 		<string id="8338" value="Frei:"/>
+		<string id="8339" value="Diese Quelle hat einen freien Upload-Slot"/>
+		<string id="8340" value="Diese Quelle akzeptiert direkte Verbindungen"/>
+		<string id="8341" value="Diese Quelle scheint stabil zu sein"/>
+		<string id="8342" value="Mindestens eine Quelle für diese Datei hat einen freien Upload-Slot"/>
+		<string id="8343" value="Mindestens eine Quelle für diese Datei akzeptiert direkte Verbindungen"/>
+		<string id="8344" value="Mindestens eine Quelle für diese Datei scheint stabil zu sein"/>
+		<string id="8345" value="Diese Quelle bietet eine Vorschau an"/>
+		<string id="8346" value="Mindestens eine Quelle für diese Datei bietet eine Vorschau an"/>
+		<string id="8347" value="Sie können die Dateien dieser Quelle durchsuchen"/>
 		<string id="12999" value="Client %s has a prohibited user agent &quot;%s&quot;, banning."/>
 		<string id="13000" value="Sind Sie sicher, dass Sie die ausgewählten Sicherheitsregeln löschen möchten? Dieser Schritt kann nicht rückgängig gemacht werden."/>
 		<string id="13001" value="Über das Internet freigegebene Dateien"/>
@@ -2923,7 +2936,7 @@
 		<string id="16150" value="Überflüssige Verbindung mit %s geschlossen."/>
 		<string id="16151" value="Verbindung von %s verweigert, weil Shareaza im shielded-leaf-Modus läuft."/>
 		<string id="16152" value="Hub %s akzeptiert uns nicht als Hub, Verbindung getrennt."/>
-		<string id="16153" value="Verbindung mit %s herstellen. Rückkehr in den shielded-leaf Modus."/>
+		<string id="16153" value="Accepted neighbour %s as a shielded leaf."/>
 		<string id="16154" value="Hub-Verbindung hergestellt. Peer-Verbindungen werden getrennt."/>
 		<string id="16155" value="Hubmodus für Host %s."/>
 		<string id="16156" value="Host %s möchte ein Hub sein, Verbindung wird getrennt."/>
@@ -2943,12 +2956,36 @@
 		<string id="16201" value="Host %s hat ein falsch formatiertes query-Paket weitergeleitet, ignoriert."/>
 		<string id="16202" value="Host %s hat ein falsch formatiertes queryhit-Paket weitergeleitet, ignoriert."/>
 		<string id="16203" value="Host %s hat ein push-Paket mit ungültiger Länge weitergeleitet, ignoriert."/>
+		<string id="16204" value="Queryhit von %s ignoriert: Die Adresse %s im Treffer wird vom IP-Filter blockiert."/>
+		<string id="16205" value="UDP-Queryhit von %s ignoriert: Seine Knotenadresse %s weicht vom Absender ab."/>
 		<string id="16208" value="Unerwartetes QRT-Update von Host %s empfangen."/>
 		<string id="16209" value="Host %s hat ein ungültiges QRT-Update gesendet, Verbindung getrennt."/>
 		<string id="16210" value="Host %s hat seine query-routing-Tabelle aktualisiert (%i bit = %lu[%i], %i%% voll)."/>
 		<string id="16211" value="Host %s hat einen push-request an eine Adresse mit geschlossener Firewall weitergeleitet, ignoriert."/>
 		<string id="16212" value="Host %s hat ein erweitertes Paket weitergeleitet, das nicht GGEP-kodiert ist."/>
 		<string id="16213" value="QRT an Host %s senden (%i bit = %lu[%i], %i%% voll)"/>
+		<string id="16214" value="/LNI/FW von %s:%lu empfangen"/>
+		<string id="16215" value="Hub %s:%lu hat LNI mit Firewall-Flag gesendet"/>
+		<string id="16236" value="Die TLS-Anmeldeinformationen konnten nicht abgerufen werden."/>
+		<string id="16237" value="Die akzeptierten Zertifikate konnten nicht aus %s gelesen werden."/>
+		<string id="16238" value="die Zertifikatsprüfung konnte nicht ausgeführt werden"/>
+		<string id="16239" value="Die akzeptierten Zertifikate konnten nicht gespeichert werden."/>
+		<string id="16240" value="Server ablehnen (empfohlen)"/>
+		<string id="16241" value="Nachfragen und die Antwort für den Server merken"/>
+		<string id="16242" value="Zertifikat trotzdem akzeptieren"/>
+		<string id="16243" value="Die Verbindung bleibt verschlüsselt, aber jeder auf dem Übertragungsweg kann sich als der Server ausgeben. Nur Dateien mit bekanntem Hash werden nach dem Download weiterhin überprüft."/>
+		<string id="16244" value="%u akzeptierte Zertifikat(e) vergessen."/>
+		<string id="16245" value="%s ist keine gültige https-URL."/>
+		<string id="16246" value="Warte auf Ihre Entscheidung zum Zertifikat von %s: %s."/>
+		<string id="16247" value="Dem Zertifikat von %s kann nicht vertraut werden: %s.\n\nSHA-256-Fingerabdruck:\n%s\n\nEin solches Zertifikat beweist nicht, wer der Server ist: Jeder zwischen Ihnen und dem Server könnte lesen oder verändern, was Sie herunterladen.\n\nDiesem Zertifikat für diesen Server ab jetzt vertrauen und davon herunterladen?"/>
+		<string id="16248" value="TLS-Handshake mit %s fehlgeschlagen: %s."/>
+		<string id="16249" value="Zertifikat von %s abgelehnt: %s."/>
+		<string id="16250" value="das Zertifikat ist abgelaufen oder noch nicht gültig"/>
+		<string id="16251" value="das Zertifikat wurde nicht für diesen Host ausgestellt"/>
+		<string id="16252" value="das Zertifikat wurde nicht von einer vertrauenswürdigen Stelle ausgestellt"/>
+		<string id="16253" value="das Zertifikat wurde widerrufen"/>
+		<string id="16254" value="das Zertifikat konnte nicht überprüft werden"/>
+		<string id="16255" value="Fehler 0x%08X"/>
 		<string id="16256" value="&quot;%s&quot; zur Downloadliste mit %i Quelle(n) hinzugefügt."/>
 		<string id="16257" value="Download von &quot;%s&quot; abgeschlossen."/>
 		<string id="16258" value="Download von &quot;%s&quot; angehalten."/>
@@ -3074,6 +3111,7 @@
 		<string id="16378" value="Der Host &quot;%s&quot; hat mit 416 geantwortet, ohne die erforderlichen Bereiche zur Verfügung zu stellen. Schließe Verbindung."/>
 		<string id="16379" value="Dateien in der Bibliothek"/>
 		<string id="16380" value="DC++-Guard"/>
+		<string id="16381" value="IP-Listen und Sicherheitsregeln gelten nicht für den Update-Download: Verbinde mit %s."/>
 		<string id="16384" value="Sind Sie sicher, dass Sie die Datei &quot;%s&quot; ausführen möchten?\n\nManche Dateien können ihren Computer beschädigen. Stellen Sie die Echtheit der Datei sicher, bevor Sie sie ausführen (Virenscan)."/>
 		<string id="16385" value="Sie sind dabei die Metadaten von %i Dateien zu ändern. Wollen Sie fortfahren?"/>
 		<string id="16386" value="Metadaten von %i bearbeiten."/>
@@ -3404,6 +3442,7 @@
 		<string id="20135" value="Vor"/>
 		<string id="20136" value="Q"/>
 		<string id="20137" value="Quellen"/>
+		<string id="20138" value="Zertifikat nicht vertrauenswürdig"/>
 		<string id="20210" value="(Keine Bewertung)"/>
 		<string id="20211" value="Fälschung/Beschädigt/Irreführend"/>
 		<string id="20212" value="Schlecht"/>
@@ -3504,6 +3543,7 @@
 			<control caption="OK"/>
 			<control caption="Abbrechen"/>
 			<control caption="Übernehmen"/>
+			<control/>
 		</dialog>
 		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Allgemein">
 			<control caption="_Allgemein:"/>
@@ -3696,6 +3736,16 @@
 			<control caption="Unvollständige Dateien"/>
 			<control/>
 			<control/>
+		</dialog>
+		<dialog name="CTlsSettingsPage" cookie="BuStCoStStBuStBu" caption="Zertifikate">
+			<control caption="_Server-Zertifikate:"/>
+			<control caption="Shareaza prüft das Zertifikat jedes https-Servers, von dem es herunterlädt. Wenn ein Zertifikat ungültig ist:"/>
+			<control/>
+			<control/>
+			<control caption="Shareaza-Updates werden unabhängig von dieser Einstellung nur von Servern mit gültigem Zertifikat heruntergeladen."/>
+			<control caption="_Akzeptierte Zertifikate:"/>
+			<control caption="Die Zertifikate, die Sie für einen Server akzeptieren, werden gespeichert. Vergessen Sie sie, um erneut gefragt zu werden."/>
+			<control caption="Akzeptierte Zertifikate _vergessen"/>
 		</dialog>
 		<dialog name="CUploadsSettingsPage" cookie="BuBuBuBuStEdmsBuCoBuBuBuStCoStCoBuSyBuBuBuSt" caption="Uploads">
 			<control caption="_Optionen:"/>
@@ -4145,8 +4195,8 @@
 			<control caption="DRM-gesch. Dateien"/>
 			<control caption="Erotikfilter"/>
 			<control caption="Spamverdacht"/>
-			<control/>
-			<control/>
+			<control caption="Unvollständige Quellen"/>
+			<control caption="Kommentare"/>
 			<control caption="Benutzerdefinierte Filter"/>
 			<control/>
 			<control caption="Als Standard"/>
@@ -4302,7 +4352,7 @@
 		<dialog name="CSecureRuleDlg" cookie="BuStCoStEdBuStEdEdEdEdStEdEdEdEdBuEdBuBuBuBuStCoStCoEdStEdStEdStBuBu" caption="Sicherheitsregel">
 			<control caption="Regel"/>
 			<control caption="Typ:"/>
-			<control caption="IP-Adresse|Inhaltsfilter"/>
+			<control caption="IP-Adresse|Inhaltsfilter|IPv6-Adresse"/>
 			<control caption="Kommentar:"/>
 			<control/>
 			<control caption="Netzwerkadresse"/>

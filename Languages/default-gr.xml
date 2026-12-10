@@ -602,7 +602,7 @@
 					<item id="ID_VIEW_SECURITY" text="Ασ_φάλεια" shortcut="F7"/>
 					<item id="ID_VIEW_HOSTS" text="H_ost Cache" shortcut="F8"/>
 					<item id="ID_VIEW_DISCOVERY" text="Ανα_κάλυψη" shortcut="F9"/>
-					<item id="ID_VIEW_TRAFFIC" text="_Γραφήματα" shortcut="F10"/>
+					<item id="ID_VIEW_TRAFFIC" text="_Γραφήματα" shortcut="Ctrl+F10"/>
 					<item id="ID_VIEW_SCHEDULER" text="Sch_eduler" shortcut="Ctrl+Shift+F11"/>
 					<separator/>
 					<item id="ID_VIEW_PACKETS" text="Εποπτεία _Πακέτων" shortcut="Ctrl+F1"/>
@@ -698,7 +698,7 @@
 				<item id="ID_VIEW_SECURITY" text="Ασ_φάλεια" shortcut="F7"/>
 				<item id="ID_VIEW_HOSTS" text="H_ost Cache" shortcut="F8"/>
 				<item id="ID_VIEW_DISCOVERY" text="Ανα_κάλυψη" shortcut="F9"/>
-				<item id="ID_VIEW_TRAFFIC" text="_Γραφήματα" shortcut="F10"/>
+				<item id="ID_VIEW_TRAFFIC" text="_Γραφήματα" shortcut="Ctrl+F10"/>
 				<item id="ID_VIEW_SCHEDULER" text="Sch_eduler" shortcut="Ctrl+Shift+F11"/>
 				<separator/>
 				<item id="ID_VIEW_PACKETS" text="Εποπτεία _Πακέτων" shortcut="Ctrl+F1"/>
@@ -1977,6 +1977,10 @@
 			<gap size="4"/>
 			<text>Όγκος λήψης, χρονοδιάγραμμα, επαλήθευση, προθεσμίες και διαχείριση.</text>
 			<newline gap="10"/>
+			<link target="raza:page:CTlsSettingsPage" format="b">Certificates:</link>
+			<gap size="4"/>
+			<text>Which https server certificates to accept, and the ones you accepted.</text>
+			<newline gap="10"/>
 			<link target="raza:page:CUploadsSettingsPage" format="b">Αποστολές Αρχείων:</link>
 			<gap size="4"/>
 			<text>Χωρητικότητα αποστολών, ουρές, αποκλεισμοί, προθεσμίες και ειδικές αιτήσεις.</text>
@@ -2882,6 +2886,15 @@
 		<string id="8336" value="Οι πηγές αυτού του αρχείου δείχνουν ασταθείς"/>
 		<string id="8337" value="Αφερέγγυο"/>
 		<string id="8338" value="Free:"/>
+		<string id="8339" value="This source has a free slot"/>
+		<string id="8340" value="This source accepts direct connections"/>
+		<string id="8341" value="This source looks stable"/>
+		<string id="8342" value="At least one source for this file has a free slot"/>
+		<string id="8343" value="At least one source for this file accepts direct connections"/>
+		<string id="8344" value="At least one source for this file looks stable"/>
+		<string id="8345" value="This source offers a preview"/>
+		<string id="8346" value="At least one source for this file offers a preview"/>
+		<string id="8347" value="You can browse the files of this source"/>
 		<string id="12999" value="Client %s has a prohibited user agent &quot;%s&quot;, banning."/>
 		<string id="13000" value="Θέλετε σίγουρα να διαγράψετε τους επιλεγμένους κανόνες ασφαλείας; Αυτό δεν μπορεί να αναιρεθεί!"/>
 		<string id="13001" value="Αρχεία κοινοποιημένα στο Διαδίκτυο"/>
@@ -2928,7 +2941,7 @@
 		<string id="16150" value="Κλείσιμο πλεονάζουσας σύνδεσης από %s."/>
 		<string id="16151" value="Απόρριψη σύνδεσης από %s επειδή είναι θωρακισμένο."/>
 		<string id="16152" value="Κλείσιμο σύνδεσης με γειτονικό κόμβο %s, επειδή δεν μας αποδέχεται ως κόμβο."/>
-		<string id="16153" value="Υπαναχώρηση σε θωρακισμένο του συνδεόμενου κόμβου %s."/>
+		<string id="16153" value="Accepted neighbour %s as a shielded leaf."/>
 		<string id="16154" value="Κλείσιμο συνδέσεων peer, λόγω σύναψης σύνδεσης κόμβου."/>
 		<string id="16155" value="Λειτουργία κόμβου προς το γειτονικό φύλλο %s."/>
 		<string id="16156" value="Κλείσιμο σύνδεσης με τον γείτονα %s λόγω πρόθεσής του να γίνει κόμβος."/>
@@ -2948,12 +2961,36 @@
 		<string id="16201" value="Αγνόηση δύσμορφου ερωτηματικού πακέτου από %s."/>
 		<string id="16202" value="Αγνόηση δύσμορφου ερωτηματικού πακέτου εύρεσης από %s."/>
 		<string id="16203" value="Αγνόηση πακέτου push με μη έγκυρο μήκος, προωθημένο από τον γείτονα %s."/>
+		<string id="16204" value="Ignored a query hit from %s: the hit's address %s is blocked by the IP filter."/>
+		<string id="16205" value="Ignored a UDP query hit from %s: its node address %s differs from the sender."/>
 		<string id="16208" value="Παραλαβή απροσδόκητης ενημέρωσης πίνακα δρομολόγησης ερωτημάτων από τον γείτονα %s."/>
 		<string id="16209" value="Απόρριψη σύνδεσης με τον γείτονα %s, λόγω αποστολής μη έγκυρης ενημέρωσης πίνακα δρομολόγησης ερωτημάτων."/>
 		<string id="16210" value="Ενημέρωση πίνακα δρομολόγησης ερωτημάτων του γείτονα %s (%i bit = %lu[%i], %i%% πλήρες)."/>
 		<string id="16211" value="Αγνόηση πακέτου αίτησης push προς διεύθυνση πίσω από firewall, προωθημένο από τον γείτονα %s."/>
 		<string id="16212" value="Μη κωδικοποιημένο κατά GGEP εκτεταμένο πακέτο, προωθημένο από τον γείτονα %s."/>
 		<string id="16213" value="Αποστολή πίνακα δρομολόγησης ερωτημάτων προς τον γείτονα %s (%i bit = %lu[%i], %i%% full)"/>
+		<string id="16214" value="Received /LNI/FW from %s:%lu"/>
+		<string id="16215" value="Hub %s:%lu sent LNI with firewall flag"/>
+		<string id="16236" value="Failed to acquire the TLS credentials."/>
+		<string id="16237" value="Unable to read the accepted certificates from %s."/>
+		<string id="16238" value="the certificate check could not run"/>
+		<string id="16239" value="Unable to save the accepted certificates."/>
+		<string id="16240" value="Refuse the server (recommended)"/>
+		<string id="16241" value="Ask me, and remember my answer for the server"/>
+		<string id="16242" value="Accept the certificate anyway"/>
+		<string id="16243" value="The connection stays encrypted, but anyone on the path can impersonate the server. Only files with a known hash are still verified after download."/>
+		<string id="16244" value="Forgot %u accepted certificate(s)."/>
+		<string id="16245" value="%s is not a valid https URL."/>
+		<string id="16246" value="Waiting for your decision on the certificate of %s: %s."/>
+		<string id="16247" value="The certificate of %s cannot be trusted: %s.\n\nSHA-256 fingerprint:\n%s\n\nSuch a certificate does not prove who the server is: anyone between you and the server could read or change what you download.\n\nTrust this certificate for this server from now on, and download from it?"/>
+		<string id="16248" value="TLS handshake with %s failed: %s."/>
+		<string id="16249" value="Rejected the certificate of %s: %s."/>
+		<string id="16250" value="the certificate has expired or is not yet valid"/>
+		<string id="16251" value="the certificate was not issued for this host"/>
+		<string id="16252" value="the certificate was not issued by a trusted authority"/>
+		<string id="16253" value="the certificate has been revoked"/>
+		<string id="16254" value="the certificate could not be verified"/>
+		<string id="16255" value="error 0x%08X"/>
 		<string id="16256" value="Προσθήκη του &quot;%s&quot; στην ουρά λήψης με %i πηγές."/>
 		<string id="16257" value="Ολοκλήρωση λήψης &quot;%s&quot;."/>
 		<string id="16258" value="Παύση λήψης &quot;%s&quot;."/>
@@ -3079,6 +3116,7 @@
 		<string id="16378" value="Host &quot;%s&quot; sent a 416, without providing available ranges. Closing connection."/>
 		<string id="16379" value="Αρχεία Βιβλιοθήκης"/>
 		<string id="16380" value="DC++ Guard"/>
+		<string id="16381" value="IP lists and security rules do not apply to the update download: connecting to %s."/>
 		<string id="16384" value="Θέλετε σίγουρα να ανοίξετε το αρχείο &quot;%s&quot; ;\n\nΜερικά αρχεία μπορεί να είναι βλαβερά για τον υπολογιστή σας! Βεβαιωθείτε ότι ξέρετε τι είναι το αρχείο πριν το ανοίξετε."/>
 		<string id="16385" value="Θέλετε σίγουρα να τροποποιήσετε τα metadata του αρχείου %i;"/>
 		<string id="16386" value="Επεξεργασία των metadata των αρχείων %i."/>
@@ -3409,6 +3447,7 @@
 		<string id="20135" value="Επόμενο"/>
 		<string id="20136" value="Q"/>
 		<string id="20137" value="πηγές"/>
+		<string id="20138" value="Certificate not trusted"/>
 		<string id="20210" value="(Χωρίς Βαθμολόγηση)"/>
 		<string id="20211" value="Ψεύτικο/Φθαρμένο/Παραπλαν."/>
 		<string id="20212" value="Φτωχό"/>
@@ -3509,6 +3548,7 @@
 			<control caption="OK"/>
 			<control caption="Άκυρο"/>
 			<control caption="Εφαρμογή"/>
+			<control/>
 		</dialog>
 		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Γενικά">
 			<control caption="_Γενικά:"/>
@@ -3701,6 +3741,16 @@
 			<control caption="Αποθήκευση Προσωρινών Ημιτελών Αρχείων Σε"/>
 			<control/>
 			<control/>
+		</dialog>
+		<dialog name="CTlsSettingsPage" cookie="BuStCoStStBuStBu" caption="Certificates">
+			<control caption="_Server certificates:"/>
+			<control caption="Shareaza checks the certificate of every https server it downloads from. When a certificate is not valid:"/>
+			<control/>
+			<control/>
+			<control caption="Shareaza upgrades are downloaded only from servers with a valid certificate, whatever this setting."/>
+			<control caption="_Accepted certificates:"/>
+			<control caption="The certificates you accept for a server are remembered. Forget them to be asked again."/>
+			<control caption="_Forget accepted certificates"/>
 		</dialog>
 		<dialog name="CUploadsSettingsPage" cookie="BuBuBuBuStEdmsBuCoBuBuBuStCoStCoBuSyBuBuBuSt" caption="Αποστολές">
 			<control caption="_Επιλογές:"/>
@@ -4150,8 +4200,8 @@
 			<control caption="Αρχείων DRM"/>
 			<control caption="Αρχείων για Ενήλικες"/>
 			<control caption="Ύποπτων αρχείων"/>
-			<control/>
-			<control/>
+			<control caption="Partial sources"/>
+			<control caption="Σχόλια"/>
 			<control caption="Φίλτρα:"/>
 			<control/>
 			<control caption="Ορισμός προεπιλογής"/>
@@ -4307,7 +4357,7 @@
 		<dialog name="CSecureRuleDlg" cookie="BuStCoStEdBuStEdEdEdEdStEdEdEdEdBuEdBuBuBuBuStCoStCoEdStEdStEdStBuBu" caption="Κανόνας">
 			<control caption="_Κανόνας:"/>
 			<control caption="Τύπος:"/>
-			<control caption="Διεύθυνση Δικτύου (IP)|Φίλτρο Περιεχομένου"/>
+			<control caption="Network (IP) Address|Content Filter|Network (IPv6) Address"/>
 			<control caption="Σχόλιο:"/>
 			<control/>
 			<control caption="_Διεύθυνση Δικτύου:"/>
