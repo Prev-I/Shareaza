@@ -14,9 +14,10 @@
 #endif
 
 ; Microsoft's permalinks for the latest supported runtime. The latest is never
-; older than the one a v143 build needs. Short of a preview runtime, it is not
-; older than one already installed either, which a runtime installer refuses to
-; downgrade.
+; older than the one a v143 build needs, so Setup, which downloads it only when
+; the installed runtime is missing or older than that, never asks for a
+; downgrade. A runtime installer refuses one (exit 1638): the CI's forced
+; download is skipped when the runner already has a newer build than the latest.
 #define vcredist32_exe          "VC_redist.x86.exe"
 #define vcredist32_title        vcredist_name + " (x86)"
 #define vcredist32_url          "https://aka.ms/vc14/vc_redist.x86.exe"

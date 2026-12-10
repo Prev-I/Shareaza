@@ -126,7 +126,8 @@ jobs:
       # checks below read back. The last check is the one that shows whether
       # Microsoft's latest runtime still installs MFC: after a run that needed
       # no reboot, mfc140u.dll has to be from the same minor release as
-      # vcruntime140.dll.
+      # vcruntime140.dll. The forced half is skipped when the runner already
+      # has a newer runtime than Microsoft's latest.
       if: matrix.type == 'Release'
       timeout-minutes: 30
       shell: pwsh
@@ -172,6 +173,26 @@ jobs:
           $queued = @($log | Select-String -Pattern 'VC\+\+ runtime: .* needs ')
           if ($current -and $queued.Count) { throw 'the runner has a current runtime, but Setup still queued a download' }
           if (-not ($log | Select-String -SimpleMatch 'VC++ runtime:' -Quiet)) { throw 'Setup did not check the runtime' }
+
+          # The forced build makes Setup run Microsoft's latest runtime installers.
+          # Those refuse to downgrade (exit 1638), and Setup then stops, so on a
+          # runner that already has a newer build than the latest, the download
+          # path cannot be tested.
+          $latest = @{}
+          foreach ($arch in $dirs.Keys) {
+              $file = Join-Path $env:RUNNER_TEMP "vc_redist.$arch.exe"
+              Invoke-WebRequest -Uri "https://aka.ms/vc14/vc_redist.$arch.exe" -OutFile $file -MaximumRetryCount 3 -RetryIntervalSec 5
+              $latest[$arch] = (Get-Item $file).VersionInfo.FileVersionRaw
+          }
+          Write-Output "latest runtime installers: x86 $($latest.x86), x64 $($latest.x64)"
+          $ahead = @(foreach ($arch in $dirs.Keys) {
+              $newer = @($before | Where-Object { $_.Arch -eq $arch -and $null -ne $_.Version -and $_.Version -gt $latest[$arch] })
+              if ($newer.Count) { "$arch $($newer[0].File) is $($newer[0].Version), the latest runtime is $($latest[$arch])" }
+          })
+          if ($ahead.Count) {
+              Write-Output "::warning::the runner's runtime is newer than Microsoft's latest ($($ahead -join '; ')), so the forced download is not tested"
+              exit 0
+          }
 
           # Run from setup\, as the installer project's build step does.
           $forced = Join-Path $env:RUNNER_TEMP 'forced'
