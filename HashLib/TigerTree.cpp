@@ -57,21 +57,6 @@ CTigerNode::CTigerNode() :
 //////////////////////////////////////////////////////////////////////
 // CTigerTree construction
 
-#ifdef HASHLIB_USE_ASM
-
-namespace
-{
-
-	extern "C" void __stdcall TigerTree_Tiger_p5(const void* str, uint64* state);
-	extern "C" void __stdcall TigerTree_Tiger_SSE2(const void* str, uint64* state);
-	void (__stdcall* const Tiger)(const void*, uint64*) = Machine::SupportsSSE2()
-		? &TigerTree_Tiger_SSE2
-		: &TigerTree_Tiger_p5;
-
-} // namespace
-
-#else // HASHLIB_USE_ASM
-
 namespace
 {
 	const uint64 CTigerTree_m_pTable[4][256] =
@@ -677,8 +662,6 @@ namespace
 	}
 
 } // namespace
-
-#endif // HASHLIB_USE_ASM
 
 CTigerTree::CTigerTree() :
 	m_nHeight		( 0 )

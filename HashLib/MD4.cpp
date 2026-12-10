@@ -23,11 +23,8 @@
 
 #include "StdAfx.h"
 #include "HashLib.h"
+#include <atomic>
 
-
-#ifdef HASHLIB_USE_ASM
-extern "C" void __stdcall MD4_Add_p5(CMD4::MD4State*, const void* pData, std::size_t nLength);
-#endif
 
 const unsigned char hashPadding[ 64 ] = {
 	0x80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -67,17 +64,6 @@ void CMD4::Finish()
 		+ ( index < m_State.blockSize - sizeof( bits ) ? 0 : m_State.blockSize ) );
 	Add( &bits, sizeof( bits ) );
 }
-
-#ifdef HASHLIB_USE_ASM
-
-void CMD4::Add(const void* pData, std::size_t nLength)
-{
-	MD4_Add_p5( &m_State, pData, nLength );
-}
-
-#else // HASHLIB_USE_ASM
-
-#include <atomic>
 
 // Performance only. The signal fences keep the compiler from adding the
 // message word after the round function, where it lengthens the chain from one
@@ -244,8 +230,6 @@ void CMD4::Add(const void* pData, std::size_t nLength)
 	if ( nLength )
 		std::memcpy( m_State.m_oBuffer, input, nLength );
 }
-
-#endif // HASHLIB_USE_ASM
 
 //
 // Free implementation of the MD4 hash algorithm
