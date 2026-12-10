@@ -41,7 +41,9 @@ Run the scripts in `Languages\`, in this order:
 
 The order matters. `SkinTranslate` finds the translation of each entry of
 `default-en.xml` by the `#:` reference in the `.po` first, and by the message
-text second. Some references are positions, such as `control;7` in a dialog.
+text second. Some references are positions, such as `control;7` in a dialog:
+the position is counted per dialog, document or toolbar, except for submenus,
+whose numbers share one counter across all menus.
 A `.po` that was not merged with the current `.pot` still holds the old
 references, so after the first entry that was added or removed in
 `default-en.xml`, positions point at the wrong entries and the tool takes their
@@ -51,7 +53,11 @@ after every change to `default-en.xml`, and step 3 only after it.
 
 `update skin.cmd` is separate. It reads the client's resources and writes
 `default-en-updated.xml`, which a developer compares with `default-en.xml` by
-hand; nothing in the pipeline consumes it.
+hand; nothing in the pipeline consumes it. `SkinUpdate` needs the MFC header
+`afxres.h` as a second `.h` argument: it holds IDs such as `AFX_IDS_APP_TITLE`,
+and strings with an ID it does not know are left out. The script finds the file
+through `%VCToolsInstallDir%` or `vswhere`; Visual Studio's "C++ MFC" component
+provides it.
 
 ## Running the tools from WSL
 
@@ -60,11 +66,12 @@ path, with paths relative to the current directory:
 
 ```bash
 cd Languages
-/mnt/d/Repos/Shareaza/vc143/SkinTranslate/Win32/Release/SkinTranslate.exe default-en.xml default-en.pot
+<clone>/vc143/SkinTranslate/Win32/Release/SkinTranslate.exe default-en.xml default-en.pot
 msgmerge --no-escape --quiet --no-wrap --update --backup=off --no-fuzzy-matching default-it.po default-en.pot
 ```
 
-`SkinTranslate` writes CRLF. The repository stores these files with LF
+The `.xml` files `SkinTranslate` writes have CRLF line ends (MSXML saves them
+so); the `.pot` it writes has LF. The repository stores these files with LF
 (`.gitattributes` sets `* text=auto`), so Git converts them on `git add`, and
 `git diff` shows no difference from the line endings. A file the tool writes
 shows up in `git status` only if its text changed. To compare a file by hand,
@@ -82,6 +89,5 @@ every `.po` holds the same `#:` references as `default-en.pot`, so a `.xml`
 regenerated from a `.po` that was not merged (step 2) fails even when the
 `.xml` matches, and that every `default-*.xml` has a `.po`. The check reads
 files with either line end. A change to `default-en.xml`, a `.po` or a tool
-therefore fails the check until the
-committed files match what the tools produce, which is what step 3 above
-guarantees when steps 1 and 2 ran first.
+therefore fails the check until the committed files match what the tools
+produce, which steps 1 to 3 above guarantee when run in order.
