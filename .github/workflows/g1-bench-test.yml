@@ -4,6 +4,7 @@ on:
     pull_request:
       paths:
         - tools/g1-bench/**
+        - tests/run.sh
         - .github/workflows/g1-bench-test.yml
     push:
       branches:
@@ -11,6 +12,7 @@ on:
         - 'prev-i/g1-*'
       paths:
         - tools/g1-bench/**
+        - tests/run.sh
         - .github/workflows/g1-bench-test.yml
 
 permissions:
@@ -26,4 +28,4 @@ jobs:
                 persist-credentials: false
 
         -   name: Run the g1-bench tests
-            run: python3 -m unittest discover -s tools/g1-bench/tests -t tools/g1-bench
+            run: bash tests/run.sh g1-bench

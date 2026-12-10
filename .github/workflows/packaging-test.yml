@@ -13,6 +13,8 @@ on:
         default: ''
   pull_request:
     paths:
+      # Not tests/run.sh: a change there would start the install jobs below.
+      # all-tests.yml runs the unit tests through it.
       - 'packaging/**'
       - '.github/workflows/packaging-test.yml'
 
@@ -63,7 +65,7 @@ jobs:
         persist-credentials: false
 
     - name: Unit tests
-      run: python3 -I -m unittest discover -v -s packaging
+      run: bash tests/run.sh packaging
 
     - name: Render the release
       env:

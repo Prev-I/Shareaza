@@ -6,6 +6,7 @@ on:
         - shareaza/G1BenchFormat.h
         - shareaza/G1BenchQueue.h
         - tests/g1-trace/**
+        - tests/run.sh
         - .github/workflows/g1-trace-test.yml
     push:
       branches:
@@ -15,6 +16,7 @@ on:
         - shareaza/G1BenchFormat.h
         - shareaza/G1BenchQueue.h
         - tests/g1-trace/**
+        - tests/run.sh
         - .github/workflows/g1-trace-test.yml
 
 permissions:
@@ -30,4 +32,4 @@ jobs:
                 persist-credentials: false
 
         -   name: Build and run the g1-trace test
-            run: g++ -std=c++14 -Wall -Wextra -Werror -I shareaza -o /tmp/g1t tests/g1-trace/test_g1_trace.cpp && /tmp/g1t
+            run: bash tests/run.sh g1-trace

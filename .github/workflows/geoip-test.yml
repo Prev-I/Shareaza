@@ -7,6 +7,7 @@ on:
         - tests/geoip/**
         - setup/scripts/main.iss
         - setup/misc/LICENSE-GeoIP.txt
+        - tests/run.sh
         - .github/workflows/geoip-test.yml
     push:
       branches:
@@ -16,6 +17,7 @@ on:
         - tests/geoip/**
         - setup/scripts/main.iss
         - setup/misc/LICENSE-GeoIP.txt
+        - tests/run.sh
         - .github/workflows/geoip-test.yml
 
 permissions:
@@ -34,4 +36,4 @@ jobs:
             run: sudo apt-get update -q && sudo apt-get install -y -q debian-archive-keyring
 
         -   name: Lookup test, SOURCE.txt check and refresh-script tests
-            run: bash tests/geoip/run_all.sh
+            run: bash tests/run.sh geoip

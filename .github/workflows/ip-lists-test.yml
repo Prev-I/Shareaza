@@ -10,6 +10,7 @@ on:
         - Data/DefaultSecurity.dat
         - tests/ip-lists/**
         - tests/common/minmax_trap.h
+        - tests/run.sh
         - .github/workflows/ip-lists-test.yml
     push:
       branches:
@@ -23,6 +24,7 @@ on:
         - Data/DefaultSecurity.dat
         - tests/ip-lists/**
         - tests/common/minmax_trap.h
+        - tests/run.sh
         - .github/workflows/ip-lists-test.yml
 
 permissions:
@@ -39,14 +41,5 @@ jobs:
                 # check_shipped_guids.py reads Data/DefaultSecurity.dat as of ec36d5849
                 fetch-depth: 0
 
-        -   name: Build and run the reserved-address test
-            run: g++ -std=c++14 -Wall -Wextra -Werror -include tests/common/minmax_trap.h -I shareaza -o /tmp/rsv tests/ip-lists/test_reserved.cpp && /tmp/rsv
-
-        -   name: Build and run the range-set test
-            run: g++ -std=c++14 -Wall -Wextra -Werror -include tests/common/minmax_trap.h -I shareaza -o /tmp/rset tests/ip-lists/test_range_set.cpp && /tmp/rset
-
-        -   name: Build and run the parser test
-            run: g++ -std=c++14 -Wall -Wextra -Werror -include tests/common/minmax_trap.h -I shareaza -o /tmp/parser tests/ip-lists/test_parser.cpp && /tmp/parser
-
-        -   name: Check the shipped-rule GUID table against the old rules file
-            run: python3 -I tests/ip-lists/check_shipped_guids.py
+        -   name: Run the IP lists tests
+            run: bash tests/run.sh ip-lists
