@@ -8,6 +8,7 @@ name: TLS tests
 
 on:
   workflow_dispatch:
+  workflow_call:
   push:
     branches:
       - 'prev-i/schannel-*'

@@ -5,6 +5,7 @@ on:
       paths:
         - shareaza/HangDetector.h
         - tests/diagnostics/test_*
+        - tests/run.sh
         - .github/workflows/diagnostics-test.yml
     push:
       branches:
@@ -13,6 +14,7 @@ on:
       paths:
         - shareaza/HangDetector.h
         - tests/diagnostics/test_*
+        - tests/run.sh
         - .github/workflows/diagnostics-test.yml
 
 permissions:
@@ -28,7 +30,4 @@ jobs:
                 persist-credentials: false
 
         -   name: Build and run the diagnostics tests
-            run: |
-                for t in tests/diagnostics/test_*.cpp; do
-                  g++ -std=c++14 -Wall -Wextra -Werror -I shareaza -o /tmp/diag-test "$t" && /tmp/diag-test || exit 1
-                done
+            run: bash tests/run.sh diagnostics

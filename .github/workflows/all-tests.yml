@@ -1,0 +1,44 @@
+name: All tests
+
+# Runs every test of the fork: the Linux tests through tests/run.sh, and the
+# Windows test workflows as reusable workflows. Started by hand, for example
+# before a release. packaging-test.yml is not called: it installs a published
+# release with each package manager, which a code change does not affect.
+
+on:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    linux:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+                # tests/ip-lists/check_shipped_guids.py reads the git history
+                fetch-depth: 0
+
+        -   name: Install the Debian archive keyring
+            run: sudo apt-get update -q && sudo apt-get install -y -q debian-archive-keyring
+
+        -   name: Run the Linux tests
+            run: bash tests/run.sh all
+
+    tls:
+        uses: ./.github/workflows/tls-test.yml
+
+    diag:
+        uses: ./.github/workflows/diag-test.yml
+
+    hashlib:
+        uses: ./.github/workflows/hashlib-test.yml
+
+    regexp:
+        uses: ./.github/workflows/regexp-test.yml
+
+    keyword:
+        uses: ./.github/workflows/keyword-test.yml

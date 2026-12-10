@@ -5,6 +5,7 @@ on:
       paths:
         - shareaza/ReceiveBudget.h
         - tests/receive-budget/**
+        - tests/run.sh
         - .github/workflows/receive-budget-test.yml
     push:
       branches:
@@ -13,6 +14,7 @@ on:
       paths:
         - shareaza/ReceiveBudget.h
         - tests/receive-budget/**
+        - tests/run.sh
         - .github/workflows/receive-budget-test.yml
 
 permissions:
@@ -28,4 +30,4 @@ jobs:
                 persist-credentials: false
 
         -   name: Build and run the receive-budget test
-            run: g++ -std=c++14 -Wall -Wextra -Werror -I shareaza -o /tmp/rb tests/receive-budget/test_receive_budget.cpp && /tmp/rb
+            run: bash tests/run.sh receive-budget

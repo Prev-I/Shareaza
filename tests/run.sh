@@ -1,0 +1,126 @@
+#!/usr/bin/env bash
+# Runs the tests that run on Linux, by name or all of them. From any directory:
+#
+#   tests/run.sh --list
+#   tests/run.sh cobs ggep-read
+#   tests/run.sh all
+#
+# Each test is a name in TESTS and the function test_<name> below, with the
+# compiler flags its workflow used before the workflows called this script. Binaries go to a
+# directory of their own that is removed on exit, so parallel runs share nothing.
+# The Windows tests are not here; see tests/README.md.
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+TESTS=(
+	cobs diagnostics g1-guess g1-trace ggep-read inflate-bound ip-lists
+	query-hash receive-budget release-notes geoip encoding packaging g1-bench
+)
+
+BIN="$(mktemp -d)"
+trap 'rm -rf "$BIN"' EXIT
+
+# cxx <std> <trap|plain> <test file> [g++ arguments after the common ones]
+# Builds one test file into $BIN and runs it. "trap" includes the min/max
+# macros of windows.h; the file name without directory and extension names
+# the binary.
+cxx() {
+	local std="$1" trap="$2" src="$3" out
+	shift 3
+	out="$BIN/$(basename "$src" .cpp)"
+	local flags=(-std="$std" -Wall -Wextra -Werror)
+	if [[ $trap == trap ]]; then flags+=(-include tests/common/minmax_trap.h); fi
+	g++ "${flags[@]}" -I shareaza "$@" -o "$out" "$src" && "$out"
+}
+
+test_cobs()           { cxx c++14 trap tests/cobs/test_cobs.cpp; }
+test_g1-guess()       { cxx c++14 trap tests/g1-guess/test_g1_guess.cpp; }
+test_g1-trace()       { cxx c++14 plain tests/g1-trace/test_g1_trace.cpp; }
+test_ggep-read()      { cxx c++14 trap tests/ggep-read/test_ggep_read.cpp; }
+test_query-hash()     { cxx c++14 trap tests/query-hash/test_query_hash.cpp; }
+test_receive-budget() { cxx c++14 plain tests/receive-budget/test_receive_budget.cpp; }
+
+# One binary per test file.
+test_diagnostics() {
+	local t
+	for t in tests/diagnostics/test_*.cpp; do
+		cxx c++14 plain "$t" || return 1
+	done
+}
+
+test_release-notes() {
+	cxx c++17 plain tests/release-notes/test_release_notes.cpp &&
+	cxx c++17 plain tests/release-notes/test_upgrade_asset.cpp
+}
+
+# The bundled zlib is built with ASan and UBSan, and the test is linked to it.
+test_inflate-bound() {
+	local f sanitize=(-fsanitize=address,undefined)
+	mkdir -p "$BIN/zlib"
+	for f in adler32 compress crc32 deflate inffast inflate inftrees trees uncompr zutil; do
+		gcc -O1 -g "${sanitize[@]}" -c "zlibwapi/zlib/$f.c" -o "$BIN/zlib/$f.o"
+	done
+	cxx c++14 trap tests/inflate-bound/test_inflate_bound.cpp -I zlibwapi/zlib \
+		"$BIN"/zlib/*.o "${sanitize[@]}" -fno-sanitize-recover=all
+}
+
+# check_shipped_guids.py reads the git history and needs a full clone.
+test_ip-lists() {
+	cxx c++14 trap tests/ip-lists/test_reserved.cpp &&
+	cxx c++14 trap tests/ip-lists/test_range_set.cpp &&
+	cxx c++14 trap tests/ip-lists/test_parser.cpp &&
+	python3 -I tests/ip-lists/check_shipped_guids.py
+}
+
+# test_refresh.sh needs the debian-archive-keyring package and network access.
+test_geoip()     { bash tests/geoip/run_all.sh; }
+# Also a step of msbuild.yml, on the Windows build runner.
+test_encoding()  { python3 -I tests/encoding/check-cp1252.py shareaza/Shareaza.rc setup/scripts/main.iss; }
+test_packaging() { python3 -I -m unittest discover -v -s packaging; }
+test_g1-bench()  { python3 -m unittest discover -s tools/g1-bench/tests -t tools/g1-bench; }
+
+is_test() {
+	local t
+	for t in "${TESTS[@]}"; do [[ $t == "$1" ]] && return 0; done
+	return 1
+}
+
+usage() {
+	echo "usage: tests/run.sh --list | all | <name>..."
+	echo "tests: ${TESTS[*]}"
+}
+
+if [[ $# -eq 0 ]]; then usage >&2; exit 2; fi
+if [[ $1 == --list ]]; then printf '%s\n' "${TESTS[@]}"; exit 0; fi
+
+names=("$@")
+if [[ $1 == all && $# -eq 1 ]]; then names=("${TESTS[@]}"); fi
+for name in "${names[@]}"; do
+	if ! is_test "$name"; then
+		echo "tests/run.sh: unknown test '$name'" >&2
+		usage >&2
+		exit 2
+	fi
+done
+
+results=() failed=0
+for name in "${names[@]}"; do
+	echo "=== $name"
+	# A subshell outside any condition keeps "set -e" in force inside the test.
+	set +e
+	( set -e; "test_$name" )
+	rc=$?
+	set -e
+	if [[ $rc -eq 0 ]]; then
+		results+=("PASS $name")
+	else
+		results+=("FAIL $name")
+		failed=1
+	fi
+done
+
+echo
+echo "=== summary"
+printf '%s\n' "${results[@]}"
+[[ $failed -eq 0 ]]

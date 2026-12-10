@@ -4,46 +4,68 @@ Where the fork's tests live, how to run them, and which workflow runs them.
 Each workflow runs on pull requests that touch the test or the files it
 builds; its `paths:` list is the authority on what triggers it.
 
+## Running the tests
+
+`tests/run.sh` builds and runs the tests that run on Linux, from any directory:
+
+```bash
+tests/run.sh --list          # the names
+tests/run.sh cobs ggep-read  # the named tests
+tests/run.sh all             # every one of them
+```
+
+`all` stands alone: given with other names, it is an unknown name.
+
+It runs every test it is given, prints a `PASS` or `FAIL` line for each, and
+exits non-zero if any failed. An unknown name exits with code 2. Binaries are
+built in a temporary directory that is removed on exit. The script is the
+authority on each test's compiler flags; the tables below say what each test
+is.
+
+Each Linux workflow calls `tests/run.sh <name>`. The workflow
+`all-tests.yml` is started by hand, for example before a release: it runs
+`tests/run.sh all` in one job and calls the Windows test workflows below as
+reusable workflows. It leaves out `packaging-test.yml`, which installs a
+published release. `packaging-test.yml` calls `tests/run.sh packaging` but does
+not list the script in its `paths:`, so a change to the script does not start
+its install jobs.
+
+The tests need g++ (C++17 capable), gcc, Python 3, and `git` with the full
+history for `ip-lists`. The `geoip` test also needs the
+`debian-archive-keyring` package and network access.
+
 ## Linux tests
 
 Most tests are one C++ file that compiles client headers with g++ and runs.
-Run them from the repository root:
 
-```bash
-g++ -std=c++14 -Wall -Wextra -Werror -include tests/common/minmax_trap.h \
-    -I shareaza -o /tmp/t tests/cobs/test_cobs.cpp && /tmp/t
-```
-
-Leave out `-include` where the table says no, and use `-std=c++17` where it
-says C++17.
-
-| Location | Standard | Trap header | Extra | Workflow |
+| Name | Standard | Trap header | Extra | Workflow |
 |---|---|---|---|---|
-| `tests/cobs/` | C++14 | yes | | `cobs-test.yml` |
-| `tests/diagnostics/` | C++14 | no | one binary per `test_*.cpp` | `diagnostics-test.yml` |
-| `tests/g1-guess/` | C++14 | yes | | `g1-guess-test.yml` |
-| `tests/g1-trace/` | C++14 | no | | `g1-trace-test.yml` |
-| `tests/ggep-read/` | C++14 | yes | | `ggep-read-test.yml` |
-| `tests/inflate-bound/` | C++14 | yes | links the bundled zlib, built with ASan and UBSan; see the workflow | `inflate-bound-test.yml` |
-| `tests/ip-lists/` | C++14 | yes | three test files, then `python3 -I tests/ip-lists/check_shipped_guids.py`, which reads the git history and needs a full clone | `ip-lists-test.yml` |
-| `tests/query-hash/` | C++14 | yes | | `query-hash-test.yml` |
-| `tests/receive-budget/` | C++14 | no | | `receive-budget-test.yml` |
-| `tests/release-notes/` | C++17 | no | two test files | `release-notes-test.yml` |
+| `cobs` | C++14 | yes | | `cobs-test.yml` |
+| `diagnostics` | C++14 | no | one binary per `tests/diagnostics/test_*.cpp` | `diagnostics-test.yml` |
+| `g1-guess` | C++14 | yes | | `g1-guess-test.yml` |
+| `g1-trace` | C++14 | no | | `g1-trace-test.yml` |
+| `ggep-read` | C++14 | yes | | `ggep-read-test.yml` |
+| `inflate-bound` | C++14 | yes | links the bundled zlib, built with ASan and UBSan | `inflate-bound-test.yml` |
+| `ip-lists` | C++14 | yes | three test files, then `python3 -I tests/ip-lists/check_shipped_guids.py`, which reads the git history and needs a full clone | `ip-lists-test.yml` |
+| `query-hash` | C++14 | yes | | `query-hash-test.yml` |
+| `receive-budget` | C++14 | no | | `receive-budget-test.yml` |
+| `release-notes` | C++17 | no | two test files | `release-notes-test.yml` |
 
-`tests/common/minmax_trap.h` defines `min` and `max` as macros, the way
-`windows.h` leaves them in the client build, so a header that only compiles
-without them fails here too.
+The sources are in `tests/<name>/`. `tests/common/minmax_trap.h` defines `min`
+and `max` as macros, the way `windows.h` leaves them in the client build, so a
+header that only compiles without them fails here too.
 
 The GeoIP tests run as a script:
 
-| Location | Command | Workflow |
+| Name | What it runs | Workflow |
 |---|---|---|
-| `tests/geoip/` | `bash tests/geoip/run_all.sh`; the workflow first installs `debian-archive-keyring` | `geoip-test.yml` |
+| `geoip` | `tests/geoip/run_all.sh`; the workflow first installs `debian-archive-keyring` | `geoip-test.yml` |
 
 ## Windows tests
 
 Visual Studio projects, built on their own with MSBuild and run on a Windows
-runner; `Shareaza.sln` does not include them. Their workflows pass
+runner; `Shareaza.sln` does not include them. `tests/run.sh` does not run them;
+`all-tests.yml` calls their workflows. Their workflows pass
 `/p:SolutionDir=<repository>/vc143/`, so each program lands in
 `vc143\<project>\<platform>\<configuration>\`.
 
@@ -60,7 +82,8 @@ or a file without rows ends the program with exit code 2.
 | `tests/regexp/RegExpTest_143.vcxproj` | `regexp-test.yml`; it builds RegExp.dll and runs `RegExp::Match` and `RegExp::Split` over the rows of `tests/regexp/cases.tsv` on Win32 and x64; the workflow first runs `node tests/regexp/check_cases.mjs tests/regexp/cases.tsv`, which confirms the `ecma` rows against Node's RegExp (`pinned` rows record RegExp.dll's own result and are skipped) |
 | `tests/keywords/KeywordTest_143.vcxproj` | `keyword-test.yml`; it compiles `shareaza/Keywords.h` without MFC and runs `MakeKeywords` and `BuildWordTable` over the rows of `tests/keywords/cases.tsv` on Win32 and x64; `intent` rows were written from the documented purpose, `pinned` rows record what the code gives |
 
-One script check runs on the Windows build runner, as a step of `msbuild.yml`:
+One script check runs on the Windows build runner, as a step of `msbuild.yml`.
+`tests/run.sh` also runs it, by the name `encoding`:
 
 | Location | Command |
 |---|---|
@@ -68,7 +91,10 @@ One script check runs on the Windows build runner, as a step of `msbuild.yml`:
 
 ## Tests kept beside their tool
 
-| Location | Command | Workflow |
-|---|---|---|
-| `packaging/test_render.py` | `python3 -I -m unittest discover -v -s packaging` | `packaging-test.yml` |
-| `tools/g1-bench/tests/` | `python3 -m unittest discover -s tools/g1-bench/tests -t tools/g1-bench` | `g1-bench-test.yml` |
+Python `unittest` suites. `tests/run.sh` runs them by the names `packaging` and
+`g1-bench`.
+
+| Name | Location | Command | Workflow |
+|---|---|---|---|
+| `packaging` | `packaging/test_render.py` | `python3 -I -m unittest discover -v -s packaging` | `packaging-test.yml`, whose Windows jobs install a rendered release |
+| `g1-bench` | `tools/g1-bench/tests/` | `python3 -m unittest discover -s tools/g1-bench/tests -t tools/g1-bench` | `g1-bench-test.yml` |
