@@ -344,3 +344,6 @@ pip-log.txt
 *.g1b
 G1Trace*.bin
 /tools/g1-bench/runs/
+
+#Language tools: SkinUpdate output (Languages/update skin.cmd)
+/Languages/default-en-updated.xml

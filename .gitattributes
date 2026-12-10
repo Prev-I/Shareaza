@@ -1,6 +1,14 @@
 # Auto detect text files and perform LF normalization
 * text=auto
 
+# Batch files keep CRLF whatever core.autocrlf says: cmd.exe can fail to find
+# labels in a script with LF line ends
+*.cmd    text eol=crlf
+
+# Shell scripts keep LF: a Windows runner with core.autocrlf=true would check
+# them out with CRLF, and Git Bash cannot run those
+*.sh     text eol=lf
+
 # Custom for Visual Studio
 *.cs     diff=csharp
 *.sln    merge=union
