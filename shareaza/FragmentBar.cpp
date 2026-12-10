@@ -210,7 +210,7 @@ void CFragmentBar::DrawDownload(CDC* pDC, CRect* prcBar, CDownload* pDownload, C
 			if ( pDownload->m_pTorrent.IsZeroBlock( nBlockIndex ) )
 			{
 
-				if ( nOffset + nLength == nBlockIndex * nBlockLength )
+				if ( nOffset + nLength == (QWORD)nBlockIndex * nBlockLength )
 					nLength += nBlockLength;
 				else
 				{
@@ -218,7 +218,7 @@ void CFragmentBar::DrawDownload(CDC* pDC, CRect* prcBar, CDownload* pDownload, C
 						CFragmentBar::DrawStateBar( pDC, prcBar, pDownload->m_nSize,
 							nOffset, nLength, CoolInterface.m_crFragmentFail , true );
 
-					nOffset = nBlockIndex * nBlockLength;
+					nOffset = (QWORD)nBlockIndex * nBlockLength;
 					nLength = nBlockLength;
 				}
 			}
@@ -249,7 +249,7 @@ void CFragmentBar::DrawDownload(CDC* pDC, CRect* prcBar, CDownload* pDownload, C
 			{
 				if ( pTigerTree->IsZeroBlock( nBlockIndex ) )
 				{
-					if ( nOffset + nLength == nBlockIndex * nBlockLength )
+					if ( nOffset + nLength == (QWORD)nBlockIndex * nBlockLength )
 						nLength += nBlockLength;
 					else
 					{
@@ -257,7 +257,7 @@ void CFragmentBar::DrawDownload(CDC* pDC, CRect* prcBar, CDownload* pDownload, C
 							CFragmentBar::DrawStateBar( pDC, prcBar, pDownload->m_nSize,
 								nOffset, nLength, CoolInterface.m_crFragmentFail , true );
 
-						nOffset = nBlockIndex * nBlockLength;
+						nOffset = (QWORD)nBlockIndex * nBlockLength;
 						nLength = nBlockLength;
 					}
 				}
@@ -286,7 +286,7 @@ void CFragmentBar::DrawDownload(CDC* pDC, CRect* prcBar, CDownload* pDownload, C
 			{
 				if ( pHashset->IsZeroBlock( nBlockIndex ) )
 				{
-					if ( nOffset + nLength == nBlockIndex * ED2K_PART_SIZE )
+					if ( nOffset + nLength == (QWORD)nBlockIndex * ED2K_PART_SIZE )
 						nLength += ED2K_PART_SIZE;
 					else
 					{
@@ -294,7 +294,7 @@ void CFragmentBar::DrawDownload(CDC* pDC, CRect* prcBar, CDownload* pDownload, C
 							CFragmentBar::DrawStateBar( pDC, prcBar, pDownload->m_nSize,
 								nOffset, nLength, CoolInterface.m_crFragmentFail , true );
 
-						nOffset = nBlockIndex * ED2K_PART_SIZE;
+						nOffset = (QWORD)nBlockIndex * ED2K_PART_SIZE;
 						nLength = ED2K_PART_SIZE;
 					}
 				}
