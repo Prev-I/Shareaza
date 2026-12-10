@@ -602,7 +602,7 @@
 					<item id="ID_VIEW_SECURITY" text="Zabe_zpečení" shortcut="F7"/>
 					<item id="ID_VIEW_HOSTS" text="Cache h_osta" shortcut="F8"/>
 					<item id="ID_VIEW_DISCOVERY" text="Vyhledání" shortcut="F9"/>
-					<item id="ID_VIEW_TRAFFIC" text="_Graf" shortcut="F10"/>
+					<item id="ID_VIEW_TRAFFIC" text="_Graf" shortcut="Ctrl+F10"/>
 					<item id="ID_VIEW_SCHEDULER" text="Sch_eduler" shortcut="Ctrl+Shift+F11"/>
 					<separator/>
 					<item id="ID_VIEW_PACKETS" text="Výpis _paketů" shortcut="Ctrl+F1"/>
@@ -698,7 +698,7 @@
 				<item id="ID_VIEW_SECURITY" text="Zabe_zpečení" shortcut="F7"/>
 				<item id="ID_VIEW_HOSTS" text="Cache h_osta" shortcut="F8"/>
 				<item id="ID_VIEW_DISCOVERY" text="Vyhledání" shortcut="F9"/>
-				<item id="ID_VIEW_TRAFFIC" text="_Graf" shortcut="F10"/>
+				<item id="ID_VIEW_TRAFFIC" text="_Graf" shortcut="Ctrl+F10"/>
 				<item id="ID_VIEW_SCHEDULER" text="Sch_eduler" shortcut="Ctrl+Shift+F11"/>
 				<separator/>
 				<item id="ID_VIEW_PACKETS" text="Výpis _paketů" shortcut="Ctrl+F1"/>
@@ -1977,6 +1977,10 @@
 			<gap size="4"/>
 			<text>Výkon, plánování, ověření, časový limit a správa stahování.</text>
 			<newline gap="10"/>
+			<link target="raza:page:CTlsSettingsPage" format="b">Certificates:</link>
+			<gap size="4"/>
+			<text>Which https server certificates to accept, and the ones you accepted.</text>
+			<newline gap="10"/>
 			<link target="raza:page:CUploadsSettingsPage" format="b">Odesílání:</link>
 			<gap size="4"/>
 			<text>Kapacita ,fronta ,zákazy ,časový limit a zvláštní žádosti pro odesílání.</text>
@@ -2885,6 +2889,15 @@
 		<string id="8336" value="Zdroje pro tento soubor mohou být nestabilní"/>
 		<string id="8337" value="Nedůvěryhodný"/>
 		<string id="8338" value="Free:"/>
+		<string id="8339" value="This source has a free slot"/>
+		<string id="8340" value="This source accepts direct connections"/>
+		<string id="8341" value="This source looks stable"/>
+		<string id="8342" value="At least one source for this file has a free slot"/>
+		<string id="8343" value="At least one source for this file accepts direct connections"/>
+		<string id="8344" value="At least one source for this file looks stable"/>
+		<string id="8345" value="This source offers a preview"/>
+		<string id="8346" value="At least one source for this file offers a preview"/>
+		<string id="8347" value="You can browse the files of this source"/>
 		<string id="12999" value="Client %s has a prohibited user agent &quot;%s&quot;, banning."/>
 		<string id="13000" value="Checte smazat vybraná bezpoečnostní pravidla? Tato operace je nevratná."/>
 		<string id="13001" value="Soubory sdílené v Internetu"/>
@@ -2931,7 +2944,7 @@
 		<string id="16150" value="Zůstávající spojení s %s bylo ukončeno."/>
 		<string id="16151" value="Odmítuto spojení ze %s protože toto je chráněný koncový uzel."/>
 		<string id="16152" value="Sousední uzel %s nás nebude akceptovat jako uzel, spojení ukonečno."/>
-		<string id="16153" value="Sousední spojení %s vypadlo zpět do chráněného režimu."/>
+		<string id="16153" value="Accepted neighbour %s as a shielded leaf."/>
 		<string id="16154" value="Uzel navázal spojení, uzavřeno druhé připojení."/>
 		<string id="16155" value="Aktivní jako uzel pro sousedy %s."/>
 		<string id="16156" value="Soused %s se chce stát uzlem, ukončuji spojení."/>
@@ -2951,12 +2964,36 @@
 		<string id="16201" value="Na dotaz přijat vadný paket ze %s, proto jej ignorujuji."/>
 		<string id="16202" value="Přijat dotaz na poškozený paket od %s, ignoruji."/>
 		<string id="16203" value="Soused %s poslal paket s nesprávnou délkou, ignoruji."/>
+		<string id="16204" value="Ignored a query hit from %s: the hit's address %s is blocked by the IP filter."/>
+		<string id="16205" value="Ignored a UDP query hit from %s: its node address %s differs from the sender."/>
 		<string id="16208" value="Přijímán nečekaný dotaz na aktualizaci směrovací tabulky od souseda %s."/>
 		<string id="16209" value="Soused %s poslal nesprávný dotaz aktualizace směrovací tabulky, vypadlo spojení."/>
 		<string id="16210" value="Soused %s aktualizoval jeho otázku na směrovací tabulku (%i bit = %lu[%i], %i%% full)."/>
 		<string id="16211" value="Soused %s násilím prosadil žádost na adresu firewallu, ignoruji."/>
 		<string id="16212" value="Soused %s násilím prosadil rozšířený balíček který není zakódovaný GGEP."/>
 		<string id="16213" value="Poslán dotaz propojovací tabulky na počítač %s (%i bit = %lu[%i], %i%% full)"/>
+		<string id="16214" value="Received /LNI/FW from %s:%lu"/>
+		<string id="16215" value="Hub %s:%lu sent LNI with firewall flag"/>
+		<string id="16236" value="Failed to acquire the TLS credentials."/>
+		<string id="16237" value="Unable to read the accepted certificates from %s."/>
+		<string id="16238" value="the certificate check could not run"/>
+		<string id="16239" value="Unable to save the accepted certificates."/>
+		<string id="16240" value="Refuse the server (recommended)"/>
+		<string id="16241" value="Ask me, and remember my answer for the server"/>
+		<string id="16242" value="Accept the certificate anyway"/>
+		<string id="16243" value="The connection stays encrypted, but anyone on the path can impersonate the server. Only files with a known hash are still verified after download."/>
+		<string id="16244" value="Forgot %u accepted certificate(s)."/>
+		<string id="16245" value="%s is not a valid https URL."/>
+		<string id="16246" value="Waiting for your decision on the certificate of %s: %s."/>
+		<string id="16247" value="The certificate of %s cannot be trusted: %s.\n\nSHA-256 fingerprint:\n%s\n\nSuch a certificate does not prove who the server is: anyone between you and the server could read or change what you download.\n\nTrust this certificate for this server from now on, and download from it?"/>
+		<string id="16248" value="TLS handshake with %s failed: %s."/>
+		<string id="16249" value="Rejected the certificate of %s: %s."/>
+		<string id="16250" value="the certificate has expired or is not yet valid"/>
+		<string id="16251" value="the certificate was not issued for this host"/>
+		<string id="16252" value="the certificate was not issued by a trusted authority"/>
+		<string id="16253" value="the certificate has been revoked"/>
+		<string id="16254" value="the certificate could not be verified"/>
+		<string id="16255" value="error 0x%08X"/>
 		<string id="16256" value="Přidávám &quot;%s&quot; pro stahování z fronty od zdroje %i."/>
 		<string id="16257" value="Dokončeno stahování od &quot;%s&quot;."/>
 		<string id="16258" value="Pozastaveno stahování od &quot;%s&quot;."/>
@@ -3082,6 +3119,7 @@
 		<string id="16378" value="Host &quot;%s&quot; sent a 416, without providing available ranges. Closing connection."/>
 		<string id="16379" value="Soubory v knihovně"/>
 		<string id="16380" value="DC++ Guard"/>
+		<string id="16381" value="IP lists and security rules do not apply to the update download: connecting to %s."/>
 		<string id="16384" value="Opravdu chcete spustit soubor &quot;%s&quot; ?\n\nNěkteré soubory mohou poškodit váš počítač. Ujistěte se, že víte jaký soubor spouštíte."/>
 		<string id="16385" value="Chystáte se upravit popisky pro %i souborů, opravdu chcete pokračovat?"/>
 		<string id="16386" value="Upravuji popisky %i souborů."/>
@@ -3412,6 +3450,7 @@
 		<string id="20135" value="Další"/>
 		<string id="20136" value="ve frontě"/>
 		<string id="20137" value="zdrojů"/>
+		<string id="20138" value="Certificate not trusted"/>
 		<string id="20210" value="(Není žádné hodnocení)"/>
 		<string id="20211" value="Falešný / Poškozený"/>
 		<string id="20212" value="Mizerná"/>
@@ -3512,6 +3551,7 @@
 			<control caption="OK"/>
 			<control caption="Zrušit"/>
 			<control caption="Použít"/>
+			<control/>
 		</dialog>
 		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Hlavní">
 			<control caption="_Hlavní:"/>
@@ -3704,6 +3744,16 @@
 			<control caption="Ukládat neúplné soubory do"/>
 			<control/>
 			<control/>
+		</dialog>
+		<dialog name="CTlsSettingsPage" cookie="BuStCoStStBuStBu" caption="Certificates">
+			<control caption="_Server certificates:"/>
+			<control caption="Shareaza checks the certificate of every https server it downloads from. When a certificate is not valid:"/>
+			<control/>
+			<control/>
+			<control caption="Shareaza upgrades are downloaded only from servers with a valid certificate, whatever this setting."/>
+			<control caption="_Accepted certificates:"/>
+			<control caption="The certificates you accept for a server are remembered. Forget them to be asked again."/>
+			<control caption="_Forget accepted certificates"/>
 		</dialog>
 		<dialog name="CUploadsSettingsPage" cookie="BuBuBuBuStEdmsBuCoBuBuBuStCoStCoBuSyBuBuBuSt" caption="Odesílání">
 			<control caption="_Nastavení:"/>
@@ -4153,8 +4203,8 @@
 			<control caption="Soubory s DRM"/>
 			<control caption="Obsah pro dospělé"/>
 			<control caption="Podezřelé soubory"/>
-			<control/>
-			<control/>
+			<control caption="Partial sources"/>
+			<control caption="Poznámky"/>
 			<control caption="_Filtry:"/>
 			<control/>
 			<control caption="Nastavit jako standardní"/>
@@ -4310,7 +4360,7 @@
 		<dialog name="CSecureRuleDlg" cookie="BuStCoStEdBuStEdEdEdEdStEdEdEdEdBuEdBuBuBuBuStCoStCoEdStEdStEdStBuBu" caption="Bezpeč.pravidla">
 			<control caption="P_ravidlo:"/>
 			<control caption="Typ:"/>
-			<control caption="Síť (IP) Adresa|Obsah filtru"/>
+			<control caption="Network (IP) Address|Content Filter|Network (IPv6) Address"/>
 			<control caption="Komentář:"/>
 			<control/>
 			<control caption="_Adresa sítě:"/>

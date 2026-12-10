@@ -602,7 +602,7 @@
 					<item id="ID_VIEW_SECURITY" text="Sé_curité" shortcut="F7"/>
 					<item id="ID_VIEW_HOSTS" text="_Hôtes en cache" shortcut="F8"/>
 					<item id="ID_VIEW_DISCOVERY" text="Décou_verte" shortcut="F9"/>
-					<item id="ID_VIEW_TRAFFIC" text="_Graphique" shortcut="F10"/>
+					<item id="ID_VIEW_TRAFFIC" text="_Graphique" shortcut="Ctrl+F10"/>
 					<item id="ID_VIEW_SCHEDULER" text="Tâches _planifiées" shortcut="Ctrl+Shift+F11"/>
 					<separator/>
 					<item id="ID_VIEW_PACKETS" text="_Décharge à paquets" shortcut="Ctrl+F1"/>
@@ -698,7 +698,7 @@
 				<item id="ID_VIEW_SECURITY" text="Sé_curité" shortcut="F7"/>
 				<item id="ID_VIEW_HOSTS" text="_Hôtes en cache" shortcut="F8"/>
 				<item id="ID_VIEW_DISCOVERY" text="Décou_verte" shortcut="F9"/>
-				<item id="ID_VIEW_TRAFFIC" text="_Graphique" shortcut="F10"/>
+				<item id="ID_VIEW_TRAFFIC" text="_Graphique" shortcut="Ctrl+F10"/>
 				<item id="ID_VIEW_SCHEDULER" text="Tâches _planifiées" shortcut="Ctrl+Shift+F11"/>
 				<separator/>
 				<item id="ID_VIEW_PACKETS" text="_Décharge à paquets" shortcut="Ctrl+F1"/>
@@ -1977,6 +1977,10 @@
 			<gap size="4"/>
 			<text>Bande passante dédiée aux téléchargements, planification, vérification, délais d'attente et gestion.</text>
 			<newline gap="10"/>
+			<link target="raza:page:CTlsSettingsPage" format="b">Certificats :</link>
+			<gap size="4"/>
+			<text>Les certificats de serveurs https à accepter, et ceux que vous avez acceptés.</text>
+			<newline gap="10"/>
 			<link target="raza:page:CUploadsSettingsPage" format="b">Envois :</link>
 			<gap size="4"/>
 			<text>Capacité des envois, mise en file, bannissement, délais d'attente et demandes spéciales.</text>
@@ -2880,6 +2884,15 @@
 		<string id="8336" value="Les sources pour ce fichier sont peut-être instables"/>
 		<string id="8337" value="Non fiable"/>
 		<string id="8338" value="Libre :"/>
+		<string id="8339" value="Cette source a un connecteur d'envoi libre"/>
+		<string id="8340" value="Cette source accepte les connexions directes"/>
+		<string id="8341" value="Cette source semble stable"/>
+		<string id="8342" value="Au moins une source pour ce fichier a un connecteur d'envoi libre"/>
+		<string id="8343" value="Au moins une source pour ce fichier accepte les connexions directes"/>
+		<string id="8344" value="Au moins une source pour ce fichier semble stable"/>
+		<string id="8345" value="Cette source propose une prévisualisation"/>
+		<string id="8346" value="Au moins une source pour ce fichier propose une prévisualisation"/>
+		<string id="8347" value="Vous pouvez parcourir les fichiers de cette source"/>
 		<string id="12999" value="Le client %s a un user agent interdit « %s », bannissement."/>
 		<string id="13000" value="Êtes-vous certain de vouloir supprimer ces règles ? Il ne sera pas possible d'annuler cette suppression."/>
 		<string id="13001" value="Fichiers partagés sur Internet"/>
@@ -2926,7 +2939,7 @@
 		<string id="16150" value="Fermeture du surplus de connexions avec %s."/>
 		<string id="16151" value="Refus de connexion avec %s car c'est un « nœud » en mode « leaf » protégé."/>
 		<string id="16152" value="Le « hub » voisin %s ne veut pas nous accepter comme « hub », fermeture de la connexion."/>
-		<string id="16153" value="Connexion au voisin %s, retour en mode « leaf » protégé."/>
+		<string id="16153" value="Accepted neighbour %s as a shielded leaf."/>
 		<string id="16154" value="La connexion « hub » est établie, fermeture des connexions de type « peer »."/>
 		<string id="16155" value="Nous jouons le rôle de « hub » pour le voisin « leaf » %s."/>
 		<string id="16156" value="Le voisin %s veut être un « hub », fermeture de la connexion."/>
@@ -2946,12 +2959,36 @@
 		<string id="16201" value="Réception d'une requête mal formatée de %s, ignore."/>
 		<string id="16202" value="Réception d'une requête de paquet d'accès mal formatée de %s, ignore."/>
 		<string id="16203" value="Le voisin %s a fait suivre un paquet poussé d'une longueur invalide, on l'ignore."/>
+		<string id="16204" value="Réponse de recherche de %s ignorée : l'adresse %s de la réponse est bloquée par le filtre IP."/>
+		<string id="16205" value="Réponse de recherche UDP de %s ignorée : son adresse de nœud %s diffère de celle de l'expéditeur."/>
 		<string id="16208" value="Réception inattendue d'une mise à jour de table de routage du voisin %s."/>
 		<string id="16209" value="Le voisin %s a envoyé une notification de mise à jour de table de routage invalide, connexion abandonnée."/>
 		<string id="16210" value="Le voisin %s a mis à jour sa requête de table de routage (%i bit = %lu[%i], %i%% full)."/>
 		<string id="16211" value="Le voisin %s a fait suivre une demande poussée à une adresse derrière un pare-feu, on l'ignore."/>
 		<string id="16212" value="Le voisin %s a fait suivre un paquet étendu qui n'est pas encodé GGEP."/>
 		<string id="16213" value="Envoi d'une requête de table de routage au voisin %s (%i bit = %lu[%i], %i%% plein)"/>
+		<string id="16214" value="/LNI/FW reçu de %s:%lu"/>
+		<string id="16215" value="Le « hub » %s:%lu a envoyé un LNI avec l'indicateur de pare-feu"/>
+		<string id="16236" value="Impossible d'obtenir les identifiants TLS."/>
+		<string id="16237" value="Impossible de lire les certificats acceptés depuis %s."/>
+		<string id="16238" value="la vérification du certificat n'a pas pu s'exécuter"/>
+		<string id="16239" value="Impossible d'enregistrer les certificats acceptés."/>
+		<string id="16240" value="Refuser le serveur (recommandé)"/>
+		<string id="16241" value="Me demander, et retenir ma réponse pour ce serveur"/>
+		<string id="16242" value="Accepter le certificat malgré tout"/>
+		<string id="16243" value="La connexion reste chiffrée, mais n'importe qui sur le trajet peut se faire passer pour le serveur. Seuls les fichiers dont le hachage est connu sont encore vérifiés après le téléchargement."/>
+		<string id="16244" value="%u certificat(s) accepté(s) oublié(s)."/>
+		<string id="16245" value="%s n'est pas une URL https valide."/>
+		<string id="16246" value="En attente de votre décision sur le certificat de %s : %s."/>
+		<string id="16247" value="Le certificat de %s n'est pas digne de confiance : %s.\n\nEmpreinte SHA-256 :\n%s\n\nUn tel certificat ne prouve pas l'identité du serveur : n'importe qui entre vous et le serveur pourrait lire ou modifier ce que vous téléchargez.\n\nFaire confiance à ce certificat pour ce serveur désormais, et télécharger depuis celui-ci ?"/>
+		<string id="16248" value="Échec de la négociation TLS avec %s : %s."/>
+		<string id="16249" value="Certificat de %s rejeté : %s."/>
+		<string id="16250" value="le certificat a expiré ou n'est pas encore valide"/>
+		<string id="16251" value="le certificat n'a pas été émis pour cet hôte"/>
+		<string id="16252" value="le certificat n'a pas été émis par une autorité de confiance"/>
+		<string id="16253" value="le certificat a été révoqué"/>
+		<string id="16254" value="le certificat n'a pas pu être vérifié"/>
+		<string id="16255" value="erreur 0x%08X"/>
 		<string id="16256" value="Ajout de « %s » avec %i source(s) à la liste des téléchargements."/>
 		<string id="16257" value="Téléchargement de « %s » terminé."/>
 		<string id="16258" value="Mise en pause du téléchargement de « %s »."/>
@@ -3077,6 +3114,7 @@
 		<string id="16378" value="L'hôte « %s » a envoyé un 416 sans fournir les intervalles disponibles. Fermeture de la connexion."/>
 		<string id="16379" value="Fichiers de la bibliothèque"/>
 		<string id="16380" value="Garde DC++"/>
+		<string id="16381" value="Les listes IP et les règles de sécurité ne s'appliquent pas au téléchargement de la mise à jour : connexion à %s."/>
 		<string id="16384" value="Voulez-vous vraiment ouvrir fichier « %s » ?\n\nCertains fichiers exécutables peuvent endommager votre système s'ils comportent des virus."/>
 		<string id="16385" value="Vous allez modifier les métadonnées de %i fichiers, voulez-vous continuer ?"/>
 		<string id="16386" value="Édition des métadonnées de %i fichiers."/>
@@ -3407,6 +3445,7 @@
 		<string id="20135" value="Suivant"/>
 		<string id="20136" value="Q"/>
 		<string id="20137" value="sources"/>
+		<string id="20138" value="Certificat non fiable"/>
 		<string id="20210" value="(Pas d'évaluation)"/>
 		<string id="20211" value="Faux/Corrompu"/>
 		<string id="20212" value="Pauvre"/>
@@ -3507,6 +3546,7 @@
 			<control caption="Valider"/>
 			<control caption="Annuler"/>
 			<control caption="Appliquer"/>
+			<control/>
 		</dialog>
 		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Général">
 			<control caption="_Général :"/>
@@ -3699,6 +3739,16 @@
 			<control caption="Stocker les fichiers incomplets ici"/>
 			<control/>
 			<control/>
+		</dialog>
+		<dialog name="CTlsSettingsPage" cookie="BuStCoStStBuStBu" caption="Certificats">
+			<control caption="Certificats des _serveurs :"/>
+			<control caption="Shareaza vérifie le certificat de chaque serveur https depuis lequel il télécharge. Quand un certificat n'est pas valide :"/>
+			<control/>
+			<control/>
+			<control caption="Les mises à jour de Shareaza ne sont téléchargées que depuis des serveurs ayant un certificat valide, quel que soit ce réglage."/>
+			<control caption="Certificats _acceptés :"/>
+			<control caption="Les certificats que vous acceptez pour un serveur sont retenus. Oubliez-les pour que la question vous soit reposée."/>
+			<control caption="_Oublier les certificats acceptés"/>
 		</dialog>
 		<dialog name="CUploadsSettingsPage" cookie="BuBuBuBuStEdmsBuCoBuBuBuStCoStCoBuSyBuBuBuSt" caption="Mes Envois">
 			<control caption="_Options :"/>
@@ -4148,8 +4198,8 @@
 			<control caption="Fichiers DRM"/>
 			<control caption="Résultats pour adultes"/>
 			<control caption="Fichiers suspects"/>
-			<control/>
-			<control/>
+			<control caption="Sources partielles"/>
+			<control caption="Commentaires"/>
 			<control caption="Filtrer"/>
 			<control/>
 			<control caption="Régler par défaut"/>
@@ -4305,7 +4355,7 @@
 		<dialog name="CSecureRuleDlg" cookie="BuStCoStEdBuStEdEdEdEdStEdEdEdEdBuEdBuBuBuBuStCoStCoEdStEdStEdStBuBu" caption="Règle de sécurité">
 			<control caption="_Règle :"/>
 			<control caption="Type :"/>
-			<control caption="Adresse (IP) réseau|Filtre de contenu"/>
+			<control caption="Adresse (IP) réseau|Filtre de contenu|Adresse (IPv6) réseau"/>
 			<control caption="Commentaire :"/>
 			<control/>
 			<control caption="Adresse _réseau :"/>

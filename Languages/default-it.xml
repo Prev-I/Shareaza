@@ -602,7 +602,7 @@
 					<item id="ID_VIEW_SECURITY" text="_Sicurezza" shortcut="F7"/>
 					<item id="ID_VIEW_HOSTS" text="_Cache host" shortcut="F8"/>
 					<item id="ID_VIEW_DISCOVERY" text="Servizi di connessione" shortcut="F9"/>
-					<item id="ID_VIEW_TRAFFIC" text="_Grafico" shortcut="F10"/>
+					<item id="ID_VIEW_TRAFFIC" text="_Grafico" shortcut="Ctrl+F10"/>
 					<item id="ID_VIEW_SCHEDULER" text="Sch_eduler" shortcut="Ctrl+Shift+F11"/>
 					<separator/>
 					<item id="ID_VIEW_PACKETS" text="Trasferimento _pacchetti" shortcut="Ctrl+F1"/>
@@ -698,7 +698,7 @@
 				<item id="ID_VIEW_SECURITY" text="_Sicurezza" shortcut="F7"/>
 				<item id="ID_VIEW_HOSTS" text="_Cache host" shortcut="F8"/>
 				<item id="ID_VIEW_DISCOVERY" text="Servizi di connessione" shortcut="F9"/>
-				<item id="ID_VIEW_TRAFFIC" text="_Grafico" shortcut="F10"/>
+				<item id="ID_VIEW_TRAFFIC" text="_Grafico" shortcut="Ctrl+F10"/>
 				<item id="ID_VIEW_SCHEDULER" text="Sch_eduler" shortcut="Ctrl+Shift+F11"/>
 				<separator/>
 				<item id="ID_VIEW_PACKETS" text="Trasferimento _pacchetti" shortcut="Ctrl+F1"/>
@@ -1977,6 +1977,10 @@
 			<gap size="4"/>
 			<text>Download, pianificazione, verifica, timeout e gestione.</text>
 			<newline gap="10"/>
+			<link target="raza:page:CTlsSettingsPage" format="b">Certificati:</link>
+			<gap size="4"/>
+			<text>Quali certificati dei server https accettare e quali hai già accettato.</text>
+			<newline gap="10"/>
 			<link target="raza:page:CUploadsSettingsPage" format="b">Upload:</link>
 			<gap size="4"/>
 			<text>Capacità di upload, accodamento, banning, timeout e richieste speciali.</text>
@@ -2874,14 +2878,23 @@
 		<string id="8328" value="Volume Totale:"/>
 		<string id="8329" value="della tua libreria"/>
 		<string id="8330" value="Cartella"/>
-		<string id="8331" value="Questo sorgente è al momento occupato"/>
-		<string id="8332" value="Questo sorgente è firewallato"/>
-		<string id="8333" value="Questo sorgente può essere instabile"/>
-		<string id="8334" value="I sorgenti di questo file sono al momento occupati"/>
-		<string id="8335" value="I sorgenti di questo file sono firewallati"/>
-		<string id="8336" value="I sorgenti di questo file possono essere instabili"/>
+		<string id="8331" value="Questa fonte è al momento occupata"/>
+		<string id="8332" value="Questa fonte è dietro un firewall"/>
+		<string id="8333" value="Questa fonte può essere instabile"/>
+		<string id="8334" value="Le fonti di questo file sono al momento occupate"/>
+		<string id="8335" value="Le fonti di questo file sono dietro un firewall"/>
+		<string id="8336" value="Le fonti di questo file possono essere instabili"/>
 		<string id="8337" value="Non sicuro"/>
 		<string id="8338" value="Free:"/>
+		<string id="8339" value="Questa fonte ha uno slot libero"/>
+		<string id="8340" value="Questa fonte accetta connessioni dirette"/>
+		<string id="8341" value="Questa fonte sembra stabile"/>
+		<string id="8342" value="Almeno una fonte di questo file ha uno slot libero"/>
+		<string id="8343" value="Almeno una fonte di questo file accetta connessioni dirette"/>
+		<string id="8344" value="Almeno una fonte di questo file sembra stabile"/>
+		<string id="8345" value="Questa fonte offre un'anteprima"/>
+		<string id="8346" value="Almeno una fonte di questo file offre un'anteprima"/>
+		<string id="8347" value="Puoi esplorare i file di questa fonte"/>
 		<string id="12999" value="Client %s has a prohibited user agent &quot;%s&quot;, banning."/>
 		<string id="13000" value="Sei sicuro di voler cancellare le regole di sicurezza selezionate?  Ciò non può essere annullato."/>
 		<string id="13001" value="File condivisi su internet"/>
@@ -2948,12 +2961,36 @@
 		<string id="16201" value="Pacchetto di richiesta malformattato ricevuto da %s, ignorato."/>
 		<string id="16202" value="Ricevuto un pacchetto di risposta (query hit) malformato da %s, ignorato."/>
 		<string id="16203" value="L'host %s ha inviato un push packet di lunghezza errata, ignorato."/>
+		<string id="16204" value="Ignorata una risposta (query hit) da %s: l'indirizzo %s della risposta è bloccato dal filtro IP."/>
+		<string id="16205" value="Ignorata una risposta (query hit) UDP da %s: il suo indirizzo di nodo %s è diverso da quello del mittente."/>
 		<string id="16208" value="Ricezione di un aggiornamento inaspettato della richiesta routing table dall'host %s."/>
 		<string id="16209" value="L'host %s ha inviato un aggiornamento della richiesta routing table, chiusura della connessione."/>
 		<string id="16210" value="L'host %s ha aggiornato la sua richiesta routing table (%i bit = %lu[%i], %i%% pieno)."/>
 		<string id="16211" value="L'host %s ha inviato una richiesta push a un indirizzo con un firewall, ignorato."/>
 		<string id="16212" value="L'host %s ha inviato un pacchetto esteso non codificato GGEP."/>
 		<string id="16213" value="Invio di una richiesta routing table all'host %s (%i bit = %lu[%i], %i%% pieno)"/>
+		<string id="16214" value="Ricevuto /LNI/FW da %s:%lu"/>
+		<string id="16215" value="L'hub %s:%lu ha inviato un LNI con il flag firewall"/>
+		<string id="16236" value="Impossibile ottenere le credenziali TLS."/>
+		<string id="16237" value="Impossibile leggere i certificati accettati da %s."/>
+		<string id="16238" value="non è stato possibile eseguire la verifica del certificato"/>
+		<string id="16239" value="Impossibile salvare i certificati accettati."/>
+		<string id="16240" value="Rifiuta il server (consigliato)"/>
+		<string id="16241" value="Chiedimelo e ricorda la mia risposta per quel server"/>
+		<string id="16242" value="Accetta comunque il certificato"/>
+		<string id="16243" value="La connessione resta cifrata, ma chiunque lungo il percorso può spacciarsi per il server. Solo i file con un hash noto vengono comunque verificati dopo il download."/>
+		<string id="16244" value="Certificati accettati dimenticati: %u."/>
+		<string id="16245" value="%s non è un URL https valido."/>
+		<string id="16246" value="In attesa della tua decisione sul certificato di %s: %s."/>
+		<string id="16247" value="Il certificato di %s non è affidabile: %s.\n\nImpronta SHA-256:\n%s\n\nUn certificato del genere non dimostra chi sia il server: chiunque si trovi tra te e il server potrebbe leggere o modificare ciò che scarichi.\n\nVuoi considerare affidabile questo certificato per questo server d'ora in poi e scaricare da lì?"/>
+		<string id="16248" value="Handshake TLS con %s non riuscito: %s."/>
+		<string id="16249" value="Rifiutato il certificato di %s: %s."/>
+		<string id="16250" value="il certificato è scaduto o non è ancora valido"/>
+		<string id="16251" value="il certificato non è stato emesso per questo host"/>
+		<string id="16252" value="il certificato non è stato emesso da un'autorità attendibile"/>
+		<string id="16253" value="il certificato è stato revocato"/>
+		<string id="16254" value="non è stato possibile verificare il certificato"/>
+		<string id="16255" value="errore 0x%08X"/>
 		<string id="16256" value="Aggiunto &quot;%s&quot; per mettersi in coda di download con %i fonti."/>
 		<string id="16257" value="Il download di &quot;%s&quot; è stato completato."/>
 		<string id="16258" value="Il download di &quot;%s&quot; è stato sospeso."/>
@@ -3410,6 +3447,7 @@
 		<string id="20135" value="Successiva"/>
 		<string id="20136" value="C"/>
 		<string id="20137" value="fonti"/>
+		<string id="20138" value="Certificato non attendibile"/>
 		<string id="20210" value="(Nessuna valutazione)"/>
 		<string id="20211" value="Falso / Corrotto"/>
 		<string id="20212" value="Scarso"/>
@@ -3510,6 +3548,7 @@
 			<control caption="OK"/>
 			<control caption="Annulla"/>
 			<control caption="Applica"/>
+			<control/>
 		</dialog>
 		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Generale">
 			<control caption="_Generale:"/>
@@ -3702,6 +3741,16 @@
 			<control caption="Cartella dei file incompleti temporanei"/>
 			<control/>
 			<control/>
+		</dialog>
+		<dialog name="CTlsSettingsPage" cookie="BuStCoStStBuStBu" caption="Certificati">
+			<control caption="Certificati dei _server:"/>
+			<control caption="Shareaza verifica il certificato di ogni server https da cui scarica. Quando un certificato non è valido:"/>
+			<control/>
+			<control/>
+			<control caption="Gli aggiornamenti di Shareaza vengono scaricati solo da server con un certificato valido, qualunque sia questa impostazione."/>
+			<control caption="Certificati _accettati:"/>
+			<control caption="I certificati che accetti per un server vengono ricordati. Dimenticali perché ti venga chiesto di nuovo."/>
+			<control caption="_Dimentica i certificati accettati"/>
 		</dialog>
 		<dialog name="CUploadsSettingsPage" cookie="BuBuBuBuStEdmsBuCoBuBuBuStCoStCoBuSyBuBuBuSt" caption="Upload">
 			<control caption="_Opzioni:"/>
@@ -4147,12 +4196,12 @@
 			<control caption="Host con firewall/push"/>
 			<control caption="File che già possiedi"/>
 			<control caption="Host instabili"/>
-			<control caption="Risulati falsi"/>
+			<control caption="Risultati falsi"/>
 			<control caption="File DRM"/>
 			<control caption="Risultati per adulti"/>
 			<control caption="File sospetti"/>
-			<control/>
-			<control/>
+			<control caption="Fonti parziali"/>
+			<control caption="Commenti"/>
 			<control caption="Filtri:"/>
 			<control/>
 			<control caption="Imposta come predefinito"/>
@@ -4308,7 +4357,7 @@
 		<dialog name="CSecureRuleDlg" cookie="BuStCoStEdBuStEdEdEdEdStEdEdEdEdBuEdBuBuBuBuStCoStCoEdStEdStEdStBuBu" caption="Regole di sicurezza">
 			<control caption="_Regola:"/>
 			<control caption="Tipo:"/>
-			<control caption="Indirizzo rete (IP)|Filtro contenuti"/>
+			<control caption="Indirizzo rete (IP)|Filtro contenuti|Indirizzo rete (IPv6)"/>
 			<control caption="Commento:"/>
 			<control/>
 			<control caption="_Indirizzo rete:"/>

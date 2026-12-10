@@ -602,7 +602,7 @@
 					<item id="ID_VIEW_SECURITY" text="_Güvenlik" shortcut="F7"/>
 					<item id="ID_VIEW_HOSTS" text="Sunucu _Belleği" shortcut="F8"/>
 					<item id="ID_VIEW_DISCOVERY" text="K_eşif" shortcut="F9"/>
-					<item id="ID_VIEW_TRAFFIC" text="Gra_fik" shortcut="F10"/>
+					<item id="ID_VIEW_TRAFFIC" text="Gra_fik" shortcut="Ctrl+F10"/>
 					<item id="ID_VIEW_SCHEDULER" text="Planlayıcı" shortcut="Ctrl+Shift+F11"/>
 					<separator/>
 					<item id="ID_VIEW_PACKETS" text="Çö_p Kutusu" shortcut="Ctrl+F1"/>
@@ -698,7 +698,7 @@
 				<item id="ID_VIEW_SECURITY" text="_Güvenlik" shortcut="F7"/>
 				<item id="ID_VIEW_HOSTS" text="Sunucu _Belleği" shortcut="F8"/>
 				<item id="ID_VIEW_DISCOVERY" text="K_eşif" shortcut="F9"/>
-				<item id="ID_VIEW_TRAFFIC" text="Gra_fik" shortcut="F10"/>
+				<item id="ID_VIEW_TRAFFIC" text="Gra_fik" shortcut="Ctrl+F10"/>
 				<item id="ID_VIEW_SCHEDULER" text="Planlayıcı" shortcut="Ctrl+Shift+F11"/>
 				<separator/>
 				<item id="ID_VIEW_PACKETS" text="Çö_p Kutusu" shortcut="Ctrl+F1"/>
@@ -1977,6 +1977,10 @@
 			<gap size="4"/>
 			<text>İndirme programı, doğrulaması, zaman aşımı ve yönetimi.</text>
 			<newline gap="10"/>
+			<link target="raza:page:CTlsSettingsPage" format="b">Certificates:</link>
+			<gap size="4"/>
+			<text>Which https server certificates to accept, and the ones you accepted.</text>
+			<newline gap="10"/>
 			<link target="raza:page:CUploadsSettingsPage" format="b">Aktarımlar:</link>
 			<gap size="4"/>
 			<text>Aktarım kapasitesi, sıralaması, kısıtlamaları, zaman aşımı ve özel sorgular.</text>
@@ -2870,6 +2874,15 @@
 		<string id="8336" value="Bu dosya için kaynaklar değişken olabilir"/>
 		<string id="8337" value="Güvenliği garanti olmayan"/>
 		<string id="8338" value="Boş:"/>
+		<string id="8339" value="This source has a free slot"/>
+		<string id="8340" value="This source accepts direct connections"/>
+		<string id="8341" value="This source looks stable"/>
+		<string id="8342" value="At least one source for this file has a free slot"/>
+		<string id="8343" value="At least one source for this file accepts direct connections"/>
+		<string id="8344" value="At least one source for this file looks stable"/>
+		<string id="8345" value="This source offers a preview"/>
+		<string id="8346" value="At least one source for this file offers a preview"/>
+		<string id="8347" value="You can browse the files of this source"/>
 		<string id="12999" value="%s istemcisinin &quot;%s&quot; user agent'ı yasaklı, yasaklanıyor."/>
 		<string id="13000" value="Seçilen güvenlik kuralını silmek istediğinizden emin misiniz? Geri dönüş mümkün olmayacaktır."/>
 		<string id="13001" value="İnternet üzerinden paylaşılan dosyalar"/>
@@ -2916,7 +2929,7 @@
 		<string id="16150" value="%s ile aşırı bağlantı kapatıldı."/>
 		<string id="16151" value="%s unsurundan gelen  bağlantı kabul edilmedi, çünkü bu düğüm güvenlik duvarı arkasındadır."/>
 		<string id="16152" value="Hub %s komşu bizi hub olarak kabul etmeyecek, bağlantı kapatılıyor."/>
-		<string id="16153" value="%s komşusu güvenlik duvarı arkasındaki eş durumuna geri dönüyor."/>
+		<string id="16153" value="Accepted neighbour %s as a shielded leaf."/>
 		<string id="16154" value="Hub bağlantısı kuruldu, eşli bağlantılar kapatılıyor."/>
 		<string id="16155" value="Komşu %s için hub rolü oynanıyor."/>
 		<string id="16156" value="Komşu %s hub olmak istiyor, bağlantı kapatılıyor."/>
@@ -2936,12 +2949,36 @@
 		<string id="16201" value="%s'den bozuk bir sorgu paketi alındı, görmezlikten geliniyor."/>
 		<string id="16202" value="%s'den bozuk bir başarı sorgu paketi alındı, görmezlikten geliniyor."/>
 		<string id="16203" value="Komşu %s geçersiz uzunlukta bir itme paketi gönderdi, görmezlikten geliniyor."/>
+		<string id="16204" value="Ignored a query hit from %s: the hit's address %s is blocked by the IP filter."/>
+		<string id="16205" value="Ignored a UDP query hit from %s: its node address %s differs from the sender."/>
 		<string id="16208" value="Komşu %s'den beklenmedik bir sorgu yönlendirme tablo güncelleştirmesi alınıyor."/>
 		<string id="16209" value="Komşu %s geçersiz bir sorgu yönlendirme tablo güncelleştirmesi gönderdi, bağlantı kesiliyor."/>
 		<string id="16210" value="Komşu %s sorgu yönlendirme tablosunu güncelleştirdi (%i bit = %lu[%i], %i%% tam)."/>
 		<string id="16211" value="Komşu %s güvenlik duvarına itme isteği gönderdi, görmezlikten geliniyor."/>
 		<string id="16212" value="Komşu %s GGEP kodunda olmayan bir genişletilmiş paket gönderdi."/>
 		<string id="16213" value="Komşu %s'e sorgu yönlendirme tablosu gönderiliyor (%i bit = %lu[%i], %i%% tam)"/>
+		<string id="16214" value="Received /LNI/FW from %s:%lu"/>
+		<string id="16215" value="Hub %s:%lu sent LNI with firewall flag"/>
+		<string id="16236" value="Failed to acquire the TLS credentials."/>
+		<string id="16237" value="Unable to read the accepted certificates from %s."/>
+		<string id="16238" value="the certificate check could not run"/>
+		<string id="16239" value="Unable to save the accepted certificates."/>
+		<string id="16240" value="Refuse the server (recommended)"/>
+		<string id="16241" value="Ask me, and remember my answer for the server"/>
+		<string id="16242" value="Accept the certificate anyway"/>
+		<string id="16243" value="The connection stays encrypted, but anyone on the path can impersonate the server. Only files with a known hash are still verified after download."/>
+		<string id="16244" value="Forgot %u accepted certificate(s)."/>
+		<string id="16245" value="%s is not a valid https URL."/>
+		<string id="16246" value="Waiting for your decision on the certificate of %s: %s."/>
+		<string id="16247" value="The certificate of %s cannot be trusted: %s.\n\nSHA-256 fingerprint:\n%s\n\nSuch a certificate does not prove who the server is: anyone between you and the server could read or change what you download.\n\nTrust this certificate for this server from now on, and download from it?"/>
+		<string id="16248" value="TLS handshake with %s failed: %s."/>
+		<string id="16249" value="Rejected the certificate of %s: %s."/>
+		<string id="16250" value="the certificate has expired or is not yet valid"/>
+		<string id="16251" value="the certificate was not issued for this host"/>
+		<string id="16252" value="the certificate was not issued by a trusted authority"/>
+		<string id="16253" value="the certificate has been revoked"/>
+		<string id="16254" value="the certificate could not be verified"/>
+		<string id="16255" value="error 0x%08X"/>
 		<string id="16256" value="&quot;%s&quot; %i kaynak(lar) ile indirme sırasına eklendi."/>
 		<string id="16257" value="&quot;%s&quot; indirme tamamlandı."/>
 		<string id="16258" value="&quot;%s&quot; indirme duraklatılıyor."/>
@@ -3067,6 +3104,7 @@
 		<string id="16378" value="&quot;%s&quot; makinesi mevcut aralıkları bildirmeden bir 416 gönderdi. Bağlantı kapatılıyor."/>
 		<string id="16379" value="Kütüphane Dosyaları"/>
 		<string id="16380" value="DC++ Koruma"/>
+		<string id="16381" value="IP lists and security rules do not apply to the update download: connecting to %s."/>
 		<string id="16384" value="&quot;%s&quot; dosyasını başlatmak istediğinize emin misiniz?\n\nBazı dosyalar bilgisayarınıza zarar verebilir. Dosyayı başlatmadan önce ne dosyası olduğundan emin olun."/>
 		<string id="16385" value="%i dosyada veri değiştirmek üzeresiniz, devam etmek istediğinize emin misiniz?"/>
 		<string id="16386" value="%i dosyada veri düzenleniyor."/>
@@ -3397,6 +3435,7 @@
 		<string id="20135" value="Sonraki"/>
 		<string id="20136" value="Q"/>
 		<string id="20137" value="kaynak"/>
+		<string id="20138" value="Certificate not trusted"/>
 		<string id="20210" value="(Yorum Yok)"/>
 		<string id="20211" value="Taklit / Bozuk"/>
 		<string id="20212" value="Kalitesiz"/>
@@ -3497,6 +3536,7 @@
 			<control caption="Tamam"/>
 			<control caption="İptal"/>
 			<control caption="Uygula"/>
+			<control/>
 		</dialog>
 		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Genel">
 			<control caption="_Genel:"/>
@@ -3689,6 +3729,16 @@
 			<control caption="Geçici tamamlanmamış dosyaları burada depola"/>
 			<control/>
 			<control/>
+		</dialog>
+		<dialog name="CTlsSettingsPage" cookie="BuStCoStStBuStBu" caption="Certificates">
+			<control caption="_Server certificates:"/>
+			<control caption="Shareaza checks the certificate of every https server it downloads from. When a certificate is not valid:"/>
+			<control/>
+			<control/>
+			<control caption="Shareaza upgrades are downloaded only from servers with a valid certificate, whatever this setting."/>
+			<control caption="_Accepted certificates:"/>
+			<control caption="The certificates you accept for a server are remembered. Forget them to be asked again."/>
+			<control caption="_Forget accepted certificates"/>
 		</dialog>
 		<dialog name="CUploadsSettingsPage" cookie="BuBuBuBuStEdmsBuCoBuBuBuStCoStCoBuSyBuBuBuSt" caption="Göndermeler">
 			<control caption="_Seçenekler:"/>
@@ -4138,8 +4188,8 @@
 			<control caption="DRM Dosyaları"/>
 			<control caption="Yetişkinler İçin Sonuçlar"/>
 			<control caption="Şüpheli Dosyalar"/>
-			<control/>
-			<control/>
+			<control caption="Partial sources"/>
+			<control caption="Yorumlar"/>
 			<control caption="Filtreler"/>
 			<control/>
 			<control caption="Varsayılan olarak seç"/>
@@ -4295,7 +4345,7 @@
 		<dialog name="CSecureRuleDlg" cookie="BuStCoStEdBuStEdEdEdEdStEdEdEdEdBuEdBuBuBuBuStCoStCoEdStEdStEdStBuBu" caption="Güvenlik Kuralı">
 			<control caption="Kural:"/>
 			<control caption="Tür:"/>
-			<control caption="Ağ Adresi(IP)|İçerik Filtresi"/>
+			<control caption="Network (IP) Address|Content Filter|Network (IPv6) Address"/>
 			<control caption="Açıklama:"/>
 			<control/>
 			<control caption="Ağ Adresi:"/>

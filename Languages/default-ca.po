@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shareaza\n"
 "Report-Msgid-Bugs-To: shareaza <shareaza@cherubicsoft.com>\n"
-"POT-Creation-Date: 2015-02-24 08:37+0000\n"
+"POT-Creation-Date: 2026-12-10 20:09+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: ryo-oh-ki <ryo-oh-ki@narod.ru>\n"
 "Language-Team: Shareaza Development Team\n"
@@ -207,7 +207,7 @@ msgid "Properties"
 msgstr "Informació"
 
 #: button;id_downloads_filter_menu button;id_uploads_filter_menu
-#: cfiltersearchdlg;control;29
+#: cfiltersearchdlg;control;31
 msgid "Filter"
 msgstr "Filtre"
 
@@ -590,10 +590,9 @@ msgstr ""
 msgid "Exit _After Transfers"
 msgstr "_Surt després de les transferències"
 
-#: cmainwnd.basic;1;item;id_network_exit
-#: cmainwnd.tabbed;9;item;id_network_exit
-#: cmainwnd.windowed;18;item;id_network_exit
-#: cmainwnd.tray;item;id_network_exit cremotewnd;item;id_network_exit
+#: cmainwnd.basic;1;item;id_network_exit cmainwnd.tabbed;9;item;id_network_exit
+#: cmainwnd.windowed;18;item;id_network_exit cmainwnd.tray;item;id_network_exit
+#: cremotewnd;item;id_network_exit
 msgid "E_xit"
 msgstr "_Surt"
 
@@ -620,8 +619,7 @@ msgstr "_La Meva Col·lecció"
 #: cmainwnd.basic;3;item;id_tab_media cmainwnd.tabbed;11;item;id_tab_media
 #: cmainwnd.tabbed;11;12;item;id_view_media
 #: cmainwnd.windowed;20;item;id_view_media
-#: cmainwnd.view.basic;item;id_tab_media
-#: cmainwnd.view.tabbed;item;id_tab_media
+#: cmainwnd.view.basic;item;id_tab_media cmainwnd.view.tabbed;item;id_tab_media
 #: cmainwnd.view.windowed;item;id_view_media chomewnd.basic;item;id_tab_media
 #: chomewnd.tabbed;item;id_tab_media
 msgid "_Media Player"
@@ -1111,8 +1109,8 @@ msgstr "Copia _URI"
 #: cuploadswnd.upload.basic;item;id_browse_launch
 #: cuploadswnd.upload;item;id_browse_launch
 #: cneighbourswnd.basic;item;id_browse_launch
-#: cneighbourswnd;item;id_browse_launch
-#: csearchmonitorwnd;item;id_browse_launch cprivatechatwnd;item;id_chat_browse
+#: cneighbourswnd;item;id_browse_launch csearchmonitorwnd;item;id_browse_launch
+#: cprivatechatwnd;item;id_chat_browse
 msgid "_Browse User"
 msgstr "_Explora usuari"
 
@@ -1375,8 +1373,7 @@ msgstr "_Neteja"
 msgid "_Delete File"
 msgstr "_Esborra arxiu"
 
-#: cdownloadswnd.completed;item;id_downloads_rate
-#: cmedialist;item;id_media_rate
+#: cdownloadswnd.completed;item;id_downloads_rate cmedialist;item;id_media_rate
 msgid "_Rate File..."
 msgstr "_Valora arxiu..."
 
@@ -1473,14 +1470,13 @@ msgid "Show _History"
 msgstr "Mostra l'historial"
 
 #: clibrarytree.physical.basic;item;id_library_explore
-#: clibrarytree.physical;item;id_library_explore
-#: path.menu;item;id_path_explore
+#: clibrarytree.physical;item;id_library_explore path.menu;item;id_path_explore
 msgid "_Explore"
 msgstr "_Explora"
 
 #: clibrarytree.physical.basic;item;id_library_remove
-#: clibrarytree.physical;item;id_library_remove
-#: cmedialist;item;id_media_remove csecuritywnd;item;id_security_remove
+#: clibrarytree.physical;item;id_library_remove cmedialist;item;id_media_remove
+#: csecuritywnd;item;id_security_remove
 #: csecuritywnd.lists;item;id_security_list_remove
 #: cschedulerwnd;item;id_scheduler_remove
 #: cdiscoverywnd;item;id_discovery_remove clibrarysettingspage;control;19
@@ -1539,7 +1535,7 @@ msgstr "Reprodueix àlbum"
 #: clibraryfileview.physical;item;id_library_delete
 #: clibraryfileview.virtual.basic;item;id_library_delete
 #: clibraryfileview.virtual;item;id_library_delete
-#: cuploadssettingspage;control;21 cfiltersearchdlg;control;28
+#: cuploadssettingspage;control;21 cfiltersearchdlg;control;30
 msgid "_Delete"
 msgstr "_Esborra"
 
@@ -2523,18 +2519,26 @@ msgid "Download throughput, scheduling, verification, timeouts and management."
 msgstr "Configura el comportament de les descàrregues, ample de banda, verificació, temps i control."
 
 #: cinternetsettingsgroup;link;9
+msgid "Certificates:"
+msgstr ""
+
+#: cinternetsettingsgroup;text;10
+msgid "Which https server certificates to accept, and the ones you accepted."
+msgstr ""
+
+#: cinternetsettingsgroup;link;11
 msgid "Uploads:"
 msgstr "Pujades:"
 
-#: cinternetsettingsgroup;text;10
+#: cinternetsettingsgroup;text;12
 msgid "Upload capacity, queuing, banning, timeouts and special requests."
 msgstr "Capacitat de pujar, encuar, blocar, temps d'expiracions i peticions especials."
 
-#: cinternetsettingsgroup;link;11
+#: cinternetsettingsgroup;link;13
 msgid "Remote:"
 msgstr "Remot:"
 
-#: cinternetsettingsgroup;text;12
+#: cinternetsettingsgroup;text;14
 msgid "Set up the ability to control Shareaza remotely through a web browser."
 msgstr "Configura Shareaza per a ser controlat remotament des d'un navegador d'internet."
 
@@ -5262,6 +5266,42 @@ msgstr "Amb desconfiança"
 msgid "Free:"
 msgstr "Creat:"
 
+#: string;8339
+msgid "This source has a free slot"
+msgstr ""
+
+#: string;8340
+msgid "This source accepts direct connections"
+msgstr ""
+
+#: string;8341
+msgid "This source looks stable"
+msgstr ""
+
+#: string;8342
+msgid "At least one source for this file has a free slot"
+msgstr ""
+
+#: string;8343
+msgid "At least one source for this file accepts direct connections"
+msgstr ""
+
+#: string;8344
+msgid "At least one source for this file looks stable"
+msgstr ""
+
+#: string;8345
+msgid "This source offers a preview"
+msgstr ""
+
+#: string;8346
+msgid "At least one source for this file offers a preview"
+msgstr ""
+
+#: string;8347
+msgid "You can browse the files of this source"
+msgstr ""
+
 #: string;12999
 msgid "Client %s has a prohibited user agent \"%s\", banning."
 msgstr ""
@@ -5528,6 +5568,14 @@ msgstr "%s ha enviat un paquet de resposta a cerca incorrecta."
 msgid "Neighbour %s forwarded a push packet with invalid length, ignoring."
 msgstr "El veí %s ha enviat un push incorrecte."
 
+#: string;16204
+msgid "Ignored a query hit from %s: the hit's address %s is blocked by the IP filter."
+msgstr ""
+
+#: string;16205
+msgid "Ignored a UDP query hit from %s: its node address %s differs from the sender."
+msgstr ""
+
 #: string;16208
 msgid "Receiving an unexpected query routing table update from neighbour %s."
 msgstr "El veí %s ha enviat un QRT incorrecte. %s."
@@ -5551,6 +5599,94 @@ msgstr "El veí %s ha enviat un paquet extès no compatible amb GGEP."
 #: string;16213
 msgid "Sending query routing table to neighbour %s (%i bit = %lu[%i], %i%% full)"
 msgstr "Enviant QRT a %s (%i bit = %lu[%i], %i%% full)"
+
+#: string;16214
+msgid "Received /LNI/FW from %s:%lu"
+msgstr ""
+
+#: string;16215
+msgid "Hub %s:%lu sent LNI with firewall flag"
+msgstr ""
+
+#: string;16236
+msgid "Failed to acquire the TLS credentials."
+msgstr ""
+
+#: string;16237
+msgid "Unable to read the accepted certificates from %s."
+msgstr ""
+
+#: string;16238
+msgid "the certificate check could not run"
+msgstr ""
+
+#: string;16239
+msgid "Unable to save the accepted certificates."
+msgstr ""
+
+#: string;16240
+msgid "Refuse the server (recommended)"
+msgstr ""
+
+#: string;16241
+msgid "Ask me, and remember my answer for the server"
+msgstr ""
+
+#: string;16242
+msgid "Accept the certificate anyway"
+msgstr ""
+
+#: string;16243
+msgid "The connection stays encrypted, but anyone on the path can impersonate the server. Only files with a known hash are still verified after download."
+msgstr ""
+
+#: string;16244
+msgid "Forgot %u accepted certificate(s)."
+msgstr ""
+
+#: string;16245
+msgid "%s is not a valid https URL."
+msgstr ""
+
+#: string;16246
+msgid "Waiting for your decision on the certificate of %s: %s."
+msgstr ""
+
+#: string;16247
+msgid "The certificate of %s cannot be trusted: %s.\\n\\nSHA-256 fingerprint:\\n%s\\n\\nSuch a certificate does not prove who the server is: anyone between you and the server could read or change what you download.\\n\\nTrust this certificate for this server from now on, and download from it?"
+msgstr ""
+
+#: string;16248
+msgid "TLS handshake with %s failed: %s."
+msgstr ""
+
+#: string;16249
+msgid "Rejected the certificate of %s: %s."
+msgstr ""
+
+#: string;16250
+msgid "the certificate has expired or is not yet valid"
+msgstr ""
+
+#: string;16251
+msgid "the certificate was not issued for this host"
+msgstr ""
+
+#: string;16252
+msgid "the certificate was not issued by a trusted authority"
+msgstr ""
+
+#: string;16253
+msgid "the certificate has been revoked"
+msgstr ""
+
+#: string;16254
+msgid "the certificate could not be verified"
+msgstr ""
+
+#: string;16255
+msgid "error 0x%08X"
+msgstr ""
 
 #: string;16256
 msgid "Added \"%s\" to download queue with %i source(s)."
@@ -6053,6 +6189,10 @@ msgstr "Fitxers de col·lecció"
 #, fuzzy
 msgid "DC++ Guard"
 msgstr "Guàrdia eDonkey"
+
+#: string;16381
+msgid "IP lists and security rules do not apply to the update download: connecting to %s."
+msgstr ""
 
 #: string;16384
 msgid "Are you sure you want to launch the file \"%s\" ?\\n\\nSome files can be harmful to your computer. Ensure you know what the file is before launching it."
@@ -7333,6 +7473,10 @@ msgstr "C"
 msgid "sources (e.g. 3/10 sources)"
 msgstr "fonts"
 
+#: string;20138
+msgid "Certificate not trusted"
+msgstr ""
+
 #: string;20210
 msgid "(No Rating)"
 msgstr "(Sense valoració)"
@@ -7408,17 +7552,17 @@ msgstr "Accepta"
 
 #: string;20238 csettingsheet;control;3 cqueuepropertiesdlg;control;38
 #: cprofilemanagerdlg;control;3 cconnecttodlg;control;8 cdownloaddlg;control;5
-#: cnewsearchdlg;control;4 cfiltersearchdlg;control;30
+#: cnewsearchdlg;control;4 cfiltersearchdlg;control;32
 #: csavefilterasdlg;control;3 cdiscoveryservicedlg;control;6
 #: cfilecopydlg;control;5 cfolderpropertiesdlg;control;8
-#: cgraphlistdlg;control;17 cgraphitemdlg;control;2
-#: cschemacolumnsdlg;control;4 csecureruledlg;control;34
-#: ciplistadddlg;control;19 csharemanagerdlg;control;6 curlcopydlg;control;6
-#: curlexportdlg;control;10 curlactiondlg;control;11 cfilepreviewdlg;control;6
+#: cgraphlistdlg;control;17 cgraphitemdlg;control;2 cschemacolumnsdlg;control;4
+#: csecureruledlg;control;34 ciplistadddlg;control;19
+#: csharemanagerdlg;control;6 curlcopydlg;control;6 curlexportdlg;control;10
+#: curlactiondlg;control;11 cfilepreviewdlg;control;6
 #: cexistingfiledlg;control;2 cclosemodedlg;control;6
 #: cdonkeyserversdlg;control;5 cdeletefiledlg;control;5
-#: ctorrentseeddlg;control;4 cdownloadgroupdlg;control;2
-#: cmediavisdlg;control;6 cdecodemetadatadlg;control;9 circinputdlg;control;3
+#: ctorrentseeddlg;control;4 cdownloadgroupdlg;control;2 cmediavisdlg;control;6
+#: cdecodemetadatadlg;control;9 circinputdlg;control;3
 msgid "Cancel"
 msgstr "Cancel·la"
 
@@ -8135,6 +8279,34 @@ msgstr "Mida màxima de les cues:"
 #: cdownloadssettingspage;control;22
 msgid "Only download and upload to networks which are connected."
 msgstr "Sols puja i descarrega per les xarxes connectades."
+
+#: dialog;ctlssettingspage
+msgid "Certificates"
+msgstr ""
+
+#: ctlssettingspage;control;1
+msgid "_Server certificates:"
+msgstr ""
+
+#: ctlssettingspage;control;2
+msgid "Shareaza checks the certificate of every https server it downloads from. When a certificate is not valid:"
+msgstr ""
+
+#: ctlssettingspage;control;5
+msgid "Shareaza upgrades are downloaded only from servers with a valid certificate, whatever this setting."
+msgstr ""
+
+#: ctlssettingspage;control;6
+msgid "_Accepted certificates:"
+msgstr ""
+
+#: ctlssettingspage;control;7
+msgid "The certificates you accept for a server are remembered. Forget them to be asked again."
+msgstr ""
+
+#: ctlssettingspage;control;8
+msgid "_Forget accepted certificates"
+msgstr ""
 
 #: cuploadssettingspage;control;2
 msgid "Share NEW partial downloads"
@@ -9123,19 +9295,19 @@ msgstr "Ocupats"
 
 #: cfiltersearchdlg;control;16
 msgid "Non-matching files"
-msgstr "Usuaris amb tallafocs/push"
+msgstr "Resultats erronis"
 
 #: cfiltersearchdlg;control;17
 msgid "Firewalled/push hosts"
-msgstr "Inestables"
+msgstr "Usuaris amb tallafocs/push"
 
 #: cfiltersearchdlg;control;18
 msgid "Files you have already"
-msgstr "Resultats erronis"
+msgstr "Arxius que ja tens"
 
 #: cfiltersearchdlg;control;19
 msgid "Unstable hosts"
-msgstr "Arxius que ja tens"
+msgstr "Inestables"
 
 #: cfiltersearchdlg;control;20
 msgid "Bogus results"
@@ -9154,14 +9326,22 @@ msgid "Suspicious files"
 msgstr "Arxius sospitosos"
 
 #: cfiltersearchdlg;control;24
+msgid "Partial sources"
+msgstr ""
+
+#: cfiltersearchdlg;control;25 column;comments
+msgid "Comments"
+msgstr "Comentaris"
+
+#: cfiltersearchdlg;control;26
 msgid "Filters:"
 msgstr "Filtra"
 
-#: cfiltersearchdlg;control;26
+#: cfiltersearchdlg;control;28
 msgid "Set as default"
 msgstr "Posa-ho per defecte"
 
-#: cfiltersearchdlg;control;27
+#: cfiltersearchdlg;control;29
 msgid "_Save as"
 msgstr "_Desa com"
 
@@ -9386,8 +9566,8 @@ msgid "_Rule:"
 msgstr "_Norma:"
 
 #: csecureruledlg;control;3
-msgid "Network (IP) Address|Content Filter"
-msgstr "Adreça de xarxa (IP)|Filtre de contingut"
+msgid "Network (IP) Address|Content Filter|Network (IPv6) Address"
+msgstr ""
 
 #: csecureruledlg;control;4
 msgid "Comment:"
@@ -10210,10 +10390,6 @@ msgstr "Rastrejador"
 msgid "User"
 msgstr "Usuari"
 
-#: column;comments
-msgid "Comments"
-msgstr "Comentaris"
-
 #: column;trigger
 #, fuzzy
 msgid "Trigger"
@@ -10223,6 +10399,9 @@ msgstr "TigerTree"
 #, fuzzy
 msgid "NextRun"
 msgstr "Següent"
+
+#~ msgid "Network (IP) Address|Content Filter"
+#~ msgstr "Adreça de xarxa (IP)|Filtre de contingut"
 
 #~ msgid "Store _Collections Here:"
 #~ msgstr "Desa les _col·leccions aquí:"

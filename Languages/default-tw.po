@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shareaza\n"
 "Report-Msgid-Bugs-To: shareaza <shareaza@cherubicsoft.com>\n"
-"POT-Creation-Date: 2015-02-24 08:37+0000\n"
+"POT-Creation-Date: 2026-12-10 20:09+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: ryo-oh-ki <ryo-oh-ki@narod.ru>\n"
 "Language-Team: Shareaza Development Team\n"
@@ -207,7 +207,7 @@ msgid "Properties"
 msgstr "資訊"
 
 #: button;id_downloads_filter_menu button;id_uploads_filter_menu
-#: cfiltersearchdlg;control;29
+#: cfiltersearchdlg;control;31
 msgid "Filter"
 msgstr "過濾器"
 
@@ -1534,7 +1534,7 @@ msgstr "播放專輯"
 #: clibraryfileview.physical;item;id_library_delete
 #: clibraryfileview.virtual.basic;item;id_library_delete
 #: clibraryfileview.virtual;item;id_library_delete
-#: cuploadssettingspage;control;21 cfiltersearchdlg;control;28
+#: cuploadssettingspage;control;21 cfiltersearchdlg;control;30
 msgid "_Delete"
 msgstr "刪除"
 
@@ -2508,18 +2508,26 @@ msgid "Download throughput, scheduling, verification, timeouts and management."
 msgstr "下載總處理能力、預定表、驗證、逾時與管理。"
 
 #: cinternetsettingsgroup;link;9
+msgid "Certificates:"
+msgstr "憑證："
+
+#: cinternetsettingsgroup;text;10
+msgid "Which https server certificates to accept, and the ones you accepted."
+msgstr "要接受哪些 https 伺服器憑證，以及您已接受的憑證。"
+
+#: cinternetsettingsgroup;link;11
 msgid "Uploads:"
 msgstr "上傳："
 
-#: cinternetsettingsgroup;text;10
+#: cinternetsettingsgroup;text;12
 msgid "Upload capacity, queuing, banning, timeouts and special requests."
 msgstr "上傳性能、排隊等候、封鎖、逾時與特別要求。"
 
-#: cinternetsettingsgroup;link;11
+#: cinternetsettingsgroup;link;13
 msgid "Remote:"
 msgstr "遙控："
 
-#: cinternetsettingsgroup;text;12
+#: cinternetsettingsgroup;text;14
 msgid "Set up the ability to control Shareaza remotely through a web browser."
 msgstr "有關經由瀏覽器遠端操控 Shareaza 的設定。"
 
@@ -5126,6 +5134,42 @@ msgstr "不可靠的"
 msgid "Free:"
 msgstr "釋放："
 
+#: string;8339
+msgid "This source has a free slot"
+msgstr "這個來源有空閒的上傳位子"
+
+#: string;8340
+msgid "This source accepts direct connections"
+msgstr "這個來源接受直接連線"
+
+#: string;8341
+msgid "This source looks stable"
+msgstr "這個來源看起來很穩定"
+
+#: string;8342
+msgid "At least one source for this file has a free slot"
+msgstr "這個檔案至少有一個來源有空閒的上傳位子"
+
+#: string;8343
+msgid "At least one source for this file accepts direct connections"
+msgstr "這個檔案至少有一個來源接受直接連線"
+
+#: string;8344
+msgid "At least one source for this file looks stable"
+msgstr "這個檔案至少有一個來源看起來很穩定"
+
+#: string;8345
+msgid "This source offers a preview"
+msgstr "這個來源提供預覽"
+
+#: string;8346
+msgid "At least one source for this file offers a preview"
+msgstr "這個檔案至少有一個來源提供預覽"
+
+#: string;8347
+msgid "You can browse the files of this source"
+msgstr "您可以瀏覽這個來源的檔案"
+
 #: string;12999
 msgid "Client %s has a prohibited user agent \"%s\", banning."
 msgstr "使用者 %s 使用被禁止的用戶代理 \"%s\"，開始禁用。"
@@ -5391,6 +5435,14 @@ msgstr "從 %s 接收到一個錯誤格式的 query hit 封包， 忽略中。"
 msgid "Neighbour %s forwarded a push packet with invalid length, ignoring."
 msgstr "鄰居 %s 轉送了一個無效長度的推播封包， 忽略中。"
 
+#: string;16204
+msgid "Ignored a query hit from %s: the hit's address %s is blocked by the IP filter."
+msgstr "已忽略來自 %s 的 query hit：其中的位址 %s 被 IP 過濾器封鎖。"
+
+#: string;16205
+msgid "Ignored a UDP query hit from %s: its node address %s differs from the sender."
+msgstr "已忽略來自 %s 的 UDP query hit：其節點位址 %s 與傳送者不符。"
+
 #: string;16208
 msgid "Receiving an unexpected query routing table update from neighbour %s."
 msgstr "從鄰居 %s 接收到不可預料的詢問路由表更新。"
@@ -5414,6 +5466,94 @@ msgstr "鄰居 %s 轉送了一個不是使用 GGEP 編碼的延伸封包。"
 #: string;16213
 msgid "Sending query routing table to neighbour %s (%i bit = %lu[%i], %i%% full)"
 msgstr "正在送出詢問路由表至鄰居 %s (%i bit = %lu[%i]， %i%% full)"
+
+#: string;16214
+msgid "Received /LNI/FW from %s:%lu"
+msgstr "收到來自 %s:%lu 的 /LNI/FW"
+
+#: string;16215
+msgid "Hub %s:%lu sent LNI with firewall flag"
+msgstr "結點 %s:%lu 傳送了帶有防火牆旗標的 LNI"
+
+#: string;16236
+msgid "Failed to acquire the TLS credentials."
+msgstr "無法取得 TLS 認證資訊。"
+
+#: string;16237
+msgid "Unable to read the accepted certificates from %s."
+msgstr "無法從 %s 讀取已接受的憑證。"
+
+#: string;16238
+msgid "the certificate check could not run"
+msgstr "無法執行憑證檢查"
+
+#: string;16239
+msgid "Unable to save the accepted certificates."
+msgstr "無法儲存已接受的憑證。"
+
+#: string;16240
+msgid "Refuse the server (recommended)"
+msgstr "拒絕該伺服器 (建議)"
+
+#: string;16241
+msgid "Ask me, and remember my answer for the server"
+msgstr "詢問我，並記住我對該伺服器的回答"
+
+#: string;16242
+msgid "Accept the certificate anyway"
+msgstr "仍然接受該憑證"
+
+#: string;16243
+msgid "The connection stays encrypted, but anyone on the path can impersonate the server. Only files with a known hash are still verified after download."
+msgstr "連線仍然是加密的，但路徑上的任何人都能冒充該伺服器。下載後只有雜湊值已知的檔案仍會被驗證。"
+
+#: string;16244
+msgid "Forgot %u accepted certificate(s)."
+msgstr "已忘卻 %u 個已接受的憑證。"
+
+#: string;16245
+msgid "%s is not a valid https URL."
+msgstr "%s 不是有效的 https URL。"
+
+#: string;16246
+msgid "Waiting for your decision on the certificate of %s: %s."
+msgstr "正在等待您對 %s 的憑證做出決定：%s。"
+
+#: string;16247
+msgid "The certificate of %s cannot be trusted: %s.\\n\\nSHA-256 fingerprint:\\n%s\\n\\nSuch a certificate does not prove who the server is: anyone between you and the server could read or change what you download.\\n\\nTrust this certificate for this server from now on, and download from it?"
+msgstr "%s 的憑證無法信任：%s。\\n\\nSHA-256 指紋：\\n%s\\n\\n這樣的憑證無法證明伺服器的身分：您與伺服器之間的任何人都可能讀取或竄改您下載的內容。\\n\\n從現在起信任這個伺服器的此憑證，並從其下載嗎？"
+
+#: string;16248
+msgid "TLS handshake with %s failed: %s."
+msgstr "與 %s 的 TLS 信號交換失敗：%s。"
+
+#: string;16249
+msgid "Rejected the certificate of %s: %s."
+msgstr "已拒絕 %s 的憑證：%s。"
+
+#: string;16250
+msgid "the certificate has expired or is not yet valid"
+msgstr "憑證已過期或尚未生效"
+
+#: string;16251
+msgid "the certificate was not issued for this host"
+msgstr "憑證不是發給這個主機的"
+
+#: string;16252
+msgid "the certificate was not issued by a trusted authority"
+msgstr "憑證不是由受信任的機構所簽發"
+
+#: string;16253
+msgid "the certificate has been revoked"
+msgstr "憑證已被撤銷"
+
+#: string;16254
+msgid "the certificate could not be verified"
+msgstr "無法驗證憑證"
+
+#: string;16255
+msgid "error 0x%08X"
+msgstr "錯誤 0x%08X"
 
 #: string;16256
 msgid "Added \"%s\" to download queue with %i source(s)."
@@ -5914,6 +6054,10 @@ msgstr "收藏檔案"
 #: string;16380
 msgid "DC++ Guard"
 msgstr "DC++ 防護"
+
+#: string;16381
+msgid "IP lists and security rules do not apply to the update download: connecting to %s."
+msgstr "IP 清單與安全性規則不適用於更新下載：正在連線至 %s。"
 
 #: string;16384
 msgid "Are you sure you want to launch the file \"%s\" ?\\n\\nSome files can be harmful to your computer. Ensure you know what the file is before launching it."
@@ -7184,6 +7328,10 @@ msgstr "Q"
 msgid "sources (e.g. 3/10 sources)"
 msgstr "來源（例如 3/10 個來源）"
 
+#: string;20138
+msgid "Certificate not trusted"
+msgstr "憑證不受信任"
+
 #: string;20210
 msgid "(No Rating)"
 msgstr "（沒有評分）"
@@ -7259,7 +7407,7 @@ msgstr "確定"
 
 #: string;20238 csettingsheet;control;3 cqueuepropertiesdlg;control;38
 #: cprofilemanagerdlg;control;3 cconnecttodlg;control;8 cdownloaddlg;control;5
-#: cnewsearchdlg;control;4 cfiltersearchdlg;control;30
+#: cnewsearchdlg;control;4 cfiltersearchdlg;control;32
 #: csavefilterasdlg;control;3 cdiscoveryservicedlg;control;6
 #: cfilecopydlg;control;5 cfolderpropertiesdlg;control;8
 #: cgraphlistdlg;control;17 cgraphitemdlg;control;2 cschemacolumnsdlg;control;4
@@ -7981,6 +8129,34 @@ msgstr "最大排隊長度："
 #: cdownloadssettingspage;control;22
 msgid "Only download and upload to networks which are connected."
 msgstr "只與您連線的網路下載與上傳。"
+
+#: dialog;ctlssettingspage
+msgid "Certificates"
+msgstr "憑證"
+
+#: ctlssettingspage;control;1
+msgid "_Server certificates:"
+msgstr "伺服器憑證(_S)："
+
+#: ctlssettingspage;control;2
+msgid "Shareaza checks the certificate of every https server it downloads from. When a certificate is not valid:"
+msgstr "Shareaza 會檢查每個下載來源 https 伺服器的憑證。當憑證無效時："
+
+#: ctlssettingspage;control;5
+msgid "Shareaza upgrades are downloaded only from servers with a valid certificate, whatever this setting."
+msgstr "無論這個設定為何，Shareaza 升級都只會從具有有效憑證的伺服器下載。"
+
+#: ctlssettingspage;control;6
+msgid "_Accepted certificates:"
+msgstr "已接受的憑證(_A)："
+
+#: ctlssettingspage;control;7
+msgid "The certificates you accept for a server are remembered. Forget them to be asked again."
+msgstr "您為伺服器接受的憑證會被記住。忘卻它們之後會再次詢問您。"
+
+#: ctlssettingspage;control;8
+msgid "_Forget accepted certificates"
+msgstr "忘卻已接受的憑證(_F)"
 
 #: cuploadssettingspage;control;2
 msgid "Share NEW partial downloads"
@@ -8969,19 +9145,19 @@ msgstr "忙碌中的主機"
 
 #: cfiltersearchdlg;control;16
 msgid "Non-matching files"
-msgstr "受到防火牆保護/推播主機"
+msgstr "不吻合的檔案"
 
 #: cfiltersearchdlg;control;17
 msgid "Firewalled/push hosts"
-msgstr "不穩定的主機"
+msgstr "受到防火牆保護/推播主機"
 
 #: cfiltersearchdlg;control;18
 msgid "Files you have already"
-msgstr "不吻合的檔案"
+msgstr "您已經擁有的檔案"
 
 #: cfiltersearchdlg;control;19
 msgid "Unstable hosts"
-msgstr "您已經擁有的檔案"
+msgstr "不穩定的主機"
 
 #: cfiltersearchdlg;control;20
 msgid "Bogus results"
@@ -9000,14 +9176,22 @@ msgid "Suspicious files"
 msgstr "可疑的檔案"
 
 #: cfiltersearchdlg;control;24
+msgid "Partial sources"
+msgstr "部分來源"
+
+#: cfiltersearchdlg;control;25 column;comments
+msgid "Comments"
+msgstr "評論"
+
+#: cfiltersearchdlg;control;26
 msgid "Filters:"
 msgstr "過濾："
 
-#: cfiltersearchdlg;control;26
+#: cfiltersearchdlg;control;28
 msgid "Set as default"
 msgstr "設為預設"
 
-#: cfiltersearchdlg;control;27
+#: cfiltersearchdlg;control;29
 msgid "_Save as"
 msgstr "另存新檔"
 
@@ -9232,8 +9416,8 @@ msgid "_Rule:"
 msgstr "規則："
 
 #: csecureruledlg;control;3
-msgid "Network (IP) Address|Content Filter"
-msgstr "網路 (IP) 位址|內容過濾"
+msgid "Network (IP) Address|Content Filter|Network (IPv6) Address"
+msgstr "網路 (IP) 位址|內容過濾|網路 (IPv6) 位址"
 
 #: csecureruledlg;control;4
 msgid "Comment:"
@@ -10056,10 +10240,6 @@ msgstr "伺服器"
 msgid "User"
 msgstr "用戶"
 
-#: column;comments
-msgid "Comments"
-msgstr "評論"
-
 #: column;trigger
 msgid "Trigger"
 msgstr "觸發"
@@ -10067,6 +10247,9 @@ msgstr "觸發"
 #: column;nextrun
 msgid "NextRun"
 msgstr "下一輪"
+
+#~ msgid "Network (IP) Address|Content Filter"
+#~ msgstr "網路 (IP) 位址|內容過濾"
 
 #~ msgid "Store _Collections Here:"
 #~ msgstr "將組檔存放在這個位置:"

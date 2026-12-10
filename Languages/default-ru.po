@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shareaza\n"
 "Report-Msgid-Bugs-To: shareaza <shareaza@cherubicsoft.com>\n"
-"POT-Creation-Date: 2015-02-24 08:37+0000\n"
+"POT-Creation-Date: 2026-12-10 20:09+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Nikolay Raspopov <raspopov@cherubicsoft.com>\n"
 "Language-Team: Shareaza Development Team\n"
@@ -207,7 +207,7 @@ msgid "Properties"
 msgstr "Свойства"
 
 #: button;id_downloads_filter_menu button;id_uploads_filter_menu
-#: cfiltersearchdlg;control;29
+#: cfiltersearchdlg;control;31
 msgid "Filter"
 msgstr "Фильтр"
 
@@ -590,10 +590,9 @@ msgstr "Соединить с _BitTorrent"
 msgid "Exit _After Transfers"
 msgstr "Выйти _после пересылок"
 
-#: cmainwnd.basic;1;item;id_network_exit
-#: cmainwnd.tabbed;9;item;id_network_exit
-#: cmainwnd.windowed;18;item;id_network_exit
-#: cmainwnd.tray;item;id_network_exit cremotewnd;item;id_network_exit
+#: cmainwnd.basic;1;item;id_network_exit cmainwnd.tabbed;9;item;id_network_exit
+#: cmainwnd.windowed;18;item;id_network_exit cmainwnd.tray;item;id_network_exit
+#: cremotewnd;item;id_network_exit
 msgid "E_xit"
 msgstr "В_ыход"
 
@@ -620,8 +619,7 @@ msgstr "_Хранилище"
 #: cmainwnd.basic;3;item;id_tab_media cmainwnd.tabbed;11;item;id_tab_media
 #: cmainwnd.tabbed;11;12;item;id_view_media
 #: cmainwnd.windowed;20;item;id_view_media
-#: cmainwnd.view.basic;item;id_tab_media
-#: cmainwnd.view.tabbed;item;id_tab_media
+#: cmainwnd.view.basic;item;id_tab_media cmainwnd.view.tabbed;item;id_tab_media
 #: cmainwnd.view.windowed;item;id_view_media chomewnd.basic;item;id_tab_media
 #: chomewnd.tabbed;item;id_tab_media
 msgid "_Media Player"
@@ -1111,8 +1109,8 @@ msgstr "_Копировать ссылку..."
 #: cuploadswnd.upload.basic;item;id_browse_launch
 #: cuploadswnd.upload;item;id_browse_launch
 #: cneighbourswnd.basic;item;id_browse_launch
-#: cneighbourswnd;item;id_browse_launch
-#: csearchmonitorwnd;item;id_browse_launch cprivatechatwnd;item;id_chat_browse
+#: cneighbourswnd;item;id_browse_launch csearchmonitorwnd;item;id_browse_launch
+#: cprivatechatwnd;item;id_chat_browse
 msgid "_Browse User"
 msgstr "Просмотр _хоста"
 
@@ -1375,8 +1373,7 @@ msgstr "У_брать"
 msgid "_Delete File"
 msgstr "_Удалить файл"
 
-#: cdownloadswnd.completed;item;id_downloads_rate
-#: cmedialist;item;id_media_rate
+#: cdownloadswnd.completed;item;id_downloads_rate cmedialist;item;id_media_rate
 msgid "_Rate File..."
 msgstr "_Оценка файла..."
 
@@ -1473,14 +1470,13 @@ msgid "Show _History"
 msgstr "Показывать _историю"
 
 #: clibrarytree.physical.basic;item;id_library_explore
-#: clibrarytree.physical;item;id_library_explore
-#: path.menu;item;id_path_explore
+#: clibrarytree.physical;item;id_library_explore path.menu;item;id_path_explore
 msgid "_Explore"
 msgstr "_Проводник"
 
 #: clibrarytree.physical.basic;item;id_library_remove
-#: clibrarytree.physical;item;id_library_remove
-#: cmedialist;item;id_media_remove csecuritywnd;item;id_security_remove
+#: clibrarytree.physical;item;id_library_remove cmedialist;item;id_media_remove
+#: csecuritywnd;item;id_security_remove
 #: csecuritywnd.lists;item;id_security_list_remove
 #: cschedulerwnd;item;id_scheduler_remove
 #: cdiscoverywnd;item;id_discovery_remove clibrarysettingspage;control;19
@@ -1538,7 +1534,7 @@ msgstr "Играть _альбом"
 #: clibraryfileview.physical;item;id_library_delete
 #: clibraryfileview.virtual.basic;item;id_library_delete
 #: clibraryfileview.virtual;item;id_library_delete
-#: cuploadssettingspage;control;21 cfiltersearchdlg;control;28
+#: cuploadssettingspage;control;21 cfiltersearchdlg;control;30
 msgid "_Delete"
 msgstr "_Удалить"
 
@@ -2516,18 +2512,26 @@ msgid "Download throughput, scheduling, verification, timeouts and management."
 msgstr "Производительность загрузки, планирование, проверка, перерывы и управление."
 
 #: cinternetsettingsgroup;link;9
+msgid "Certificates:"
+msgstr "Сертификаты:"
+
+#: cinternetsettingsgroup;text;10
+msgid "Which https server certificates to accept, and the ones you accepted."
+msgstr "Какие сертификаты https-серверов принимать, и уже принятые сертификаты."
+
+#: cinternetsettingsgroup;link;11
 msgid "Uploads:"
 msgstr "Раздачи:"
 
-#: cinternetsettingsgroup;text;10
+#: cinternetsettingsgroup;text;12
 msgid "Upload capacity, queuing, banning, timeouts and special requests."
 msgstr "Скорости Раздач, организация очереди, запреты, перерывы и специальные запросы."
 
-#: cinternetsettingsgroup;link;11
+#: cinternetsettingsgroup;link;13
 msgid "Remote:"
 msgstr "Удаленное управление:"
 
-#: cinternetsettingsgroup;text;12
+#: cinternetsettingsgroup;text;14
 msgid "Set up the ability to control Shareaza remotely through a web browser."
 msgstr "Включите поддержку удаленного управления, чтобы контроллировать Shareaza при помощи веб браузера."
 
@@ -5195,6 +5199,42 @@ msgstr "Недоверяемый"
 msgid "Free:"
 msgstr "Свободно:"
 
+#: string;8339
+msgid "This source has a free slot"
+msgstr "У этого источника есть свободный слот раздачи"
+
+#: string;8340
+msgid "This source accepts direct connections"
+msgstr "Этот источник принимает прямые соединения"
+
+#: string;8341
+msgid "This source looks stable"
+msgstr "Этот источник выглядит стабильным"
+
+#: string;8342
+msgid "At least one source for this file has a free slot"
+msgstr "Хотя бы у одного источника этого файла есть свободный слот раздачи"
+
+#: string;8343
+msgid "At least one source for this file accepts direct connections"
+msgstr "Хотя бы один источник этого файла принимает прямые соединения"
+
+#: string;8344
+msgid "At least one source for this file looks stable"
+msgstr "Хотя бы один источник этого файла выглядит стабильным"
+
+#: string;8345
+msgid "This source offers a preview"
+msgstr "Этот источник предлагает просмотр"
+
+#: string;8346
+msgid "At least one source for this file offers a preview"
+msgstr "Хотя бы один источник этого файла предлагает просмотр"
+
+#: string;8347
+msgid "You can browse the files of this source"
+msgstr "Вы можете просмотреть файлы этого источника"
+
 #: string;12999
 msgid "Client %s has a prohibited user agent \"%s\", banning."
 msgstr "Компьютер %s забанен за запрещённый клиент \"%s\"."
@@ -5460,6 +5500,14 @@ msgstr "Получен плохо сформатированный пакет х
 msgid "Neighbour %s forwarded a push packet with invalid length, ignoring."
 msgstr "Хост %s отправил пакет активной доставки с недействительной длиной, игнорирую."
 
+#: string;16204
+msgid "Ignored a query hit from %s: the hit's address %s is blocked by the IP filter."
+msgstr "Проигнорирован хит-запрос от %s: адрес %s в хите заблокирован IP-фильтром."
+
+#: string;16205
+msgid "Ignored a UDP query hit from %s: its node address %s differs from the sender."
+msgstr "Проигнорирован UDP хит-запрос от %s: адрес его узла %s не совпадает с отправителем."
+
 #: string;16208
 msgid "Receiving an unexpected query routing table update from neighbour %s."
 msgstr "Получаю неожиданное обновление таблицы маршрутизации для запросов от хоста %s."
@@ -5483,6 +5531,94 @@ msgstr "Хост %s переслал расширенный пакет, кото
 #: string;16213
 msgid "Sending query routing table to neighbour %s (%i bit = %lu[%i], %i%% full)"
 msgstr "Посылаю таблицу маршрутизации для запросов на хост %s (%i bit = %lu[%i], %i%% заполнен)"
+
+#: string;16214
+msgid "Received /LNI/FW from %s:%lu"
+msgstr "Получен /LNI/FW от %s:%lu"
+
+#: string;16215
+msgid "Hub %s:%lu sent LNI with firewall flag"
+msgstr "Узел %s:%lu отправил LNI с флагом брандмауэра"
+
+#: string;16236
+msgid "Failed to acquire the TLS credentials."
+msgstr "Не удалось получить учётные данные TLS."
+
+#: string;16237
+msgid "Unable to read the accepted certificates from %s."
+msgstr "Не удалось прочитать принятые сертификаты из %s."
+
+#: string;16238
+msgid "the certificate check could not run"
+msgstr "проверку сертификата не удалось выполнить"
+
+#: string;16239
+msgid "Unable to save the accepted certificates."
+msgstr "Не удалось сохранить принятые сертификаты."
+
+#: string;16240
+msgid "Refuse the server (recommended)"
+msgstr "Отклонить сервер (рекомендуется)"
+
+#: string;16241
+msgid "Ask me, and remember my answer for the server"
+msgstr "Спросить меня и запомнить ответ для сервера"
+
+#: string;16242
+msgid "Accept the certificate anyway"
+msgstr "Всё равно принять сертификат"
+
+#: string;16243
+msgid "The connection stays encrypted, but anyone on the path can impersonate the server. Only files with a known hash are still verified after download."
+msgstr "Соединение остаётся зашифрованным, но любой на пути может выдать себя за сервер. После загрузки проверяются только файлы с известным хешем."
+
+#: string;16244
+msgid "Forgot %u accepted certificate(s)."
+msgstr "Забыто принятых сертификатов: %u."
+
+#: string;16245
+msgid "%s is not a valid https URL."
+msgstr "%s не является допустимым адресом https."
+
+#: string;16246
+msgid "Waiting for your decision on the certificate of %s: %s."
+msgstr "Ожидание вашего решения о сертификате %s: %s."
+
+#: string;16247
+msgid "The certificate of %s cannot be trusted: %s.\\n\\nSHA-256 fingerprint:\\n%s\\n\\nSuch a certificate does not prove who the server is: anyone between you and the server could read or change what you download.\\n\\nTrust this certificate for this server from now on, and download from it?"
+msgstr "Сертификату %s нельзя доверять: %s.\\n\\nОтпечаток SHA-256:\\n%s\\n\\nТакой сертификат не доказывает, кто является сервером: любой между вами и сервером может прочитать или изменить то, что вы загружаете.\\n\\nДоверять этому сертификату для этого сервера с этого момента и загружать с него?"
+
+#: string;16248
+msgid "TLS handshake with %s failed: %s."
+msgstr "Ошибка TLS-рукопожатия с %s: %s."
+
+#: string;16249
+msgid "Rejected the certificate of %s: %s."
+msgstr "Отклонён сертификат %s: %s."
+
+#: string;16250
+msgid "the certificate has expired or is not yet valid"
+msgstr "срок действия сертификата истёк или ещё не наступил"
+
+#: string;16251
+msgid "the certificate was not issued for this host"
+msgstr "сертификат выдан не для этого хоста"
+
+#: string;16252
+msgid "the certificate was not issued by a trusted authority"
+msgstr "сертификат выдан не доверенным центром сертификации"
+
+#: string;16253
+msgid "the certificate has been revoked"
+msgstr "сертификат отозван"
+
+#: string;16254
+msgid "the certificate could not be verified"
+msgstr "не удалось проверить сертификат"
+
+#: string;16255
+msgid "error 0x%08X"
+msgstr "ошибка 0x%08X"
 
 #: string;16256
 msgid "Added \"%s\" to download queue with %i source(s)."
@@ -5983,6 +6119,10 @@ msgstr "Файлы хранилища"
 #: string;16380
 msgid "DC++ Guard"
 msgstr "Охраняющяя DC++"
+
+#: string;16381
+msgid "IP lists and security rules do not apply to the update download: connecting to %s."
+msgstr "IP-списки и правила безопасности не применяются к загрузке обновления: соединение с %s."
 
 #: string;16384
 msgid "Are you sure you want to launch the file \"%s\" ?\\n\\nSome files can be harmful to your computer. Ensure you know what the file is before launching it."
@@ -7253,6 +7393,10 @@ msgstr "Оч."
 msgid "sources (e.g. 3/10 sources)"
 msgstr "источников"
 
+#: string;20138
+msgid "Certificate not trusted"
+msgstr "Недоверенный сертификат"
+
 #: string;20210
 msgid "(No Rating)"
 msgstr "(без оценки)"
@@ -7328,17 +7472,17 @@ msgstr "OK"
 
 #: string;20238 csettingsheet;control;3 cqueuepropertiesdlg;control;38
 #: cprofilemanagerdlg;control;3 cconnecttodlg;control;8 cdownloaddlg;control;5
-#: cnewsearchdlg;control;4 cfiltersearchdlg;control;30
+#: cnewsearchdlg;control;4 cfiltersearchdlg;control;32
 #: csavefilterasdlg;control;3 cdiscoveryservicedlg;control;6
 #: cfilecopydlg;control;5 cfolderpropertiesdlg;control;8
-#: cgraphlistdlg;control;17 cgraphitemdlg;control;2
-#: cschemacolumnsdlg;control;4 csecureruledlg;control;34
-#: ciplistadddlg;control;19 csharemanagerdlg;control;6 curlcopydlg;control;6
-#: curlexportdlg;control;10 curlactiondlg;control;11 cfilepreviewdlg;control;6
+#: cgraphlistdlg;control;17 cgraphitemdlg;control;2 cschemacolumnsdlg;control;4
+#: csecureruledlg;control;34 ciplistadddlg;control;19
+#: csharemanagerdlg;control;6 curlcopydlg;control;6 curlexportdlg;control;10
+#: curlactiondlg;control;11 cfilepreviewdlg;control;6
 #: cexistingfiledlg;control;2 cclosemodedlg;control;6
 #: cdonkeyserversdlg;control;5 cdeletefiledlg;control;5
-#: ctorrentseeddlg;control;4 cdownloadgroupdlg;control;2
-#: cmediavisdlg;control;6 cdecodemetadatadlg;control;9 circinputdlg;control;3
+#: ctorrentseeddlg;control;4 cdownloadgroupdlg;control;2 cmediavisdlg;control;6
+#: cdecodemetadatadlg;control;9 circinputdlg;control;3
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -8049,6 +8193,34 @@ msgstr "Макс. номер в очереди:"
 #: cdownloadssettingspage;control;22
 msgid "Only download and upload to networks which are connected."
 msgstr "Загрузки и раздачи только с соединенными сетями."
+
+#: dialog;ctlssettingspage
+msgid "Certificates"
+msgstr "Сертификаты"
+
+#: ctlssettingspage;control;1
+msgid "_Server certificates:"
+msgstr "Сертификаты _серверов:"
+
+#: ctlssettingspage;control;2
+msgid "Shareaza checks the certificate of every https server it downloads from. When a certificate is not valid:"
+msgstr "Shareaza проверяет сертификат каждого https-сервера, с которого загружает. Если сертификат недействителен:"
+
+#: ctlssettingspage;control;5
+msgid "Shareaza upgrades are downloaded only from servers with a valid certificate, whatever this setting."
+msgstr "Обновления Shareaza загружаются только с серверов с действительным сертификатом, независимо от этой настройки."
+
+#: ctlssettingspage;control;6
+msgid "_Accepted certificates:"
+msgstr "_Принятые сертификаты:"
+
+#: ctlssettingspage;control;7
+msgid "The certificates you accept for a server are remembered. Forget them to be asked again."
+msgstr "Сертификаты, принятые вами для сервера, запоминаются. Забудьте их, чтобы вас спросили снова."
+
+#: ctlssettingspage;control;8
+msgid "_Forget accepted certificates"
+msgstr "_Забыть принятые сертификаты"
 
 #: cuploadssettingspage;control;2
 msgid "Share NEW partial downloads"
@@ -9068,14 +9240,22 @@ msgid "Suspicious files"
 msgstr "Подозрительные"
 
 #: cfiltersearchdlg;control;24
+msgid "Partial sources"
+msgstr "Частичные источники"
+
+#: cfiltersearchdlg;control;25 column;comments
+msgid "Comments"
+msgstr "Комментарии"
+
+#: cfiltersearchdlg;control;26
 msgid "Filters:"
 msgstr "Фильтры:"
 
-#: cfiltersearchdlg;control;26
+#: cfiltersearchdlg;control;28
 msgid "Set as default"
 msgstr "По умолчанию"
 
-#: cfiltersearchdlg;control;27
+#: cfiltersearchdlg;control;29
 msgid "_Save as"
 msgstr "_Сохранить как"
 
@@ -9300,8 +9480,8 @@ msgid "_Rule:"
 msgstr "_Правило:"
 
 #: csecureruledlg;control;3
-msgid "Network (IP) Address|Content Filter"
-msgstr "Адрес сети (IP)|Фильтр содержания"
+msgid "Network (IP) Address|Content Filter|Network (IPv6) Address"
+msgstr "Адрес сети (IP)|Фильтр содержания|Адрес сети (IPv6)"
 
 #: csecureruledlg;control;4
 msgid "Comment:"
@@ -10123,10 +10303,6 @@ msgstr "Трекер"
 msgid "User"
 msgstr "Пользователь"
 
-#: column;comments
-msgid "Comments"
-msgstr "Комментарии"
-
 #: column;trigger
 msgid "Trigger"
 msgstr "Триггер"
@@ -10134,6 +10310,9 @@ msgstr "Триггер"
 #: column;nextrun
 msgid "NextRun"
 msgstr "Следующий запуск"
+
+#~ msgid "Network (IP) Address|Content Filter"
+#~ msgstr "Адрес сети (IP)|Фильтр содержания"
 
 #~ msgid "Store _Collections Here:"
 #~ msgstr "Держать _коллекции в папке:"

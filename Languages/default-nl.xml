@@ -602,7 +602,7 @@
 					<item id="ID_VIEW_SECURITY" text="Beveili_ging" shortcut="F7"/>
 					<item id="ID_VIEW_HOSTS" text="Gastheer C_ache" shortcut="F8"/>
 					<item id="ID_VIEW_DISCOVERY" text="Disco_very" shortcut="F9"/>
-					<item id="ID_VIEW_TRAFFIC" text="Gra_fiek" shortcut="F10"/>
+					<item id="ID_VIEW_TRAFFIC" text="Gra_fiek" shortcut="Ctrl+F10"/>
 					<item id="ID_VIEW_SCHEDULER" text="_Planner" shortcut="Ctrl+Shift+F11"/>
 					<separator/>
 					<item id="ID_VIEW_PACKETS" text="Pakke_t dump" shortcut="Ctrl+F1"/>
@@ -698,7 +698,7 @@
 				<item id="ID_VIEW_SECURITY" text="Beveili_ging" shortcut="F7"/>
 				<item id="ID_VIEW_HOSTS" text="Gastheer C_ache" shortcut="F8"/>
 				<item id="ID_VIEW_DISCOVERY" text="Disco_very" shortcut="F9"/>
-				<item id="ID_VIEW_TRAFFIC" text="Gra_fiek" shortcut="F10"/>
+				<item id="ID_VIEW_TRAFFIC" text="Gra_fiek" shortcut="Ctrl+F10"/>
 				<item id="ID_VIEW_SCHEDULER" text="_Planner" shortcut="Ctrl+Shift+F11"/>
 				<separator/>
 				<item id="ID_VIEW_PACKETS" text="Pakke_t dump" shortcut="Ctrl+F1"/>
@@ -1977,6 +1977,10 @@
 			<gap size="4"/>
 			<text>Downloadproductiviteit, planning, controle, pauzes en beheer.</text>
 			<newline gap="10"/>
+			<link target="raza:page:CTlsSettingsPage" format="b">Certificaten:</link>
+			<gap size="4"/>
+			<text>Welke certificaten van https-servers je accepteert, en de certificaten die je al hebt geaccepteerd.</text>
+			<newline gap="10"/>
 			<link target="raza:page:CUploadsSettingsPage" format="b">Uploads:</link>
 			<gap size="4"/>
 			<text>Uploadproductiviteit, wachtrijen, verbannen, pauzes en speciale verzoeken.</text>
@@ -2878,6 +2882,15 @@
 		<string id="8336" value="Bronnen voor dit bestand kunnen instabiel zijn"/>
 		<string id="8337" value="Niet betrouwbaar"/>
 		<string id="8338" value="Vrij:"/>
+		<string id="8339" value="Deze bron heeft een vrije uploadplaats"/>
+		<string id="8340" value="Deze bron accepteert directe verbindingen"/>
+		<string id="8341" value="Deze bron lijkt stabiel"/>
+		<string id="8342" value="Minstens één bron voor dit bestand heeft een vrije uploadplaats"/>
+		<string id="8343" value="Minstens één bron voor dit bestand accepteert directe verbindingen"/>
+		<string id="8344" value="Minstens één bron voor dit bestand lijkt stabiel"/>
+		<string id="8345" value="Deze bron biedt een voorvertoning"/>
+		<string id="8346" value="Minstens één bron voor dit bestand biedt een voorvertoning"/>
+		<string id="8347" value="Je kunt de bestanden van deze bron bekijken"/>
 		<string id="12999" value="Client %s has a prohibited user agent &quot;%s&quot;, banning."/>
 		<string id="13000" value="Weet je zeker dat je deze veiligheidsregels wilt verwijderen? Dit kan niet ongedaan worden gemaakt."/>
 		<string id="13001" value="Bestanden gedeeld over het internet"/>
@@ -2924,7 +2937,7 @@
 		<string id="16150" value="Overbodige verbinding vanaf %s wordt gesloten."/>
 		<string id="16151" value="De verbinding met %s wordt geweigerd omdat het een beschermde leaf node is."/>
 		<string id="16152" value="Hub bron %s accepteert ons niet als hub, de verbinding wordt gesloten."/>
-		<string id="16153" value="Verbinden met bron %s terugvallen op shielded leaf mode."/>
+		<string id="16153" value="Accepted neighbour %s as a shielded leaf."/>
 		<string id="16154" value="Verbinding met hub is aangemaakt, peer-verbindingen worden gesloten."/>
 		<string id="16155" value="Treed op als hub voor leaf bron %s."/>
 		<string id="16156" value="Bron %s wil een hub zijn, de verbinding wordt gesloten."/>
@@ -2944,12 +2957,36 @@
 		<string id="16201" value="Er is een slecht geformatteerd query pakket ontvangen van %s, het wordt genegeerd."/>
 		<string id="16202" value="Er is een slecht geformatteerd query hit pakket ontvangen van %s, het wordt genegeerd."/>
 		<string id="16203" value="Bron %s heeft een pushpakket met een ongeldige lengte doorgestuurd, het wordt genegeerd."/>
+		<string id="16204" value="Query hit van %s genegeerd: het adres %s in de hit wordt door het IP-filter geblokkeerd."/>
+		<string id="16205" value="UDP query hit van %s genegeerd: het knooppuntadres %s verschilt van de afzender."/>
 		<string id="16208" value="Een onverwachte update van de query routing tabel is ontvangen van bron %s."/>
 		<string id="16209" value="Bron %s heeft een ongeldige update gestuurd van de query routing tabel, verbinding verbroken."/>
 		<string id="16210" value="Bron %s heeft zijn query routing tabel geüpdatet (%i bit = %lu[%i], %i%% vol)."/>
 		<string id="16211" value="Bron %s heeft een pushaanvraag doorgestuurd naar een adres met een firewall, het wordt genegeerd."/>
 		<string id="16212" value="Bron %s heeft een uitgebreid pakket doorgestuurd dat niet GGEP gecodeerd is."/>
 		<string id="16213" value="Query routing tabel wordt gestuurd naar bron %s (%i bit = %lu[%i], %i%% vol)"/>
+		<string id="16214" value="/LNI/FW ontvangen van %s:%lu"/>
+		<string id="16215" value="Hub %s:%lu heeft LNI met firewallvlag verzonden"/>
+		<string id="16236" value="Kan de TLS-referenties niet verkrijgen."/>
+		<string id="16237" value="Kan de geaccepteerde certificaten niet lezen uit %s."/>
+		<string id="16238" value="de certificaatcontrole kon niet worden uitgevoerd"/>
+		<string id="16239" value="Kan de geaccepteerde certificaten niet opslaan."/>
+		<string id="16240" value="De server weigeren (aanbevolen)"/>
+		<string id="16241" value="Mij vragen, en mijn antwoord voor de server onthouden"/>
+		<string id="16242" value="Het certificaat toch accepteren"/>
+		<string id="16243" value="De verbinding blijft versleuteld, maar iedereen onderweg kan zich voordoen als de server. Alleen bestanden met een bekende hash worden na het downloaden nog gecontroleerd."/>
+		<string id="16244" value="Geaccepteerde certificaten vergeten: %u."/>
+		<string id="16245" value="%s is geen geldige https-URL."/>
+		<string id="16246" value="Wachten op je beslissing over het certificaat van %s: %s."/>
+		<string id="16247" value="Het certificaat van %s is niet te vertrouwen: %s.\n\nSHA-256-vingerafdruk:\n%s\n\nEen dergelijk certificaat bewijst niet wie de server is: iedereen tussen jou en de server kan lezen of wijzigen wat je downloadt.\n\nDit certificaat voor deze server voortaan vertrouwen, en ervan downloaden?"/>
+		<string id="16248" value="TLS-handshake met %s mislukt: %s."/>
+		<string id="16249" value="Certificaat van %s geweigerd: %s."/>
+		<string id="16250" value="het certificaat is verlopen of nog niet geldig"/>
+		<string id="16251" value="het certificaat is niet voor deze host uitgegeven"/>
+		<string id="16252" value="het certificaat is niet door een vertrouwde instantie uitgegeven"/>
+		<string id="16253" value="het certificaat is ingetrokken"/>
+		<string id="16254" value="het certificaat kon niet worden gecontroleerd"/>
+		<string id="16255" value="fout 0x%08X"/>
 		<string id="16256" value="&quot;%s&quot; toegevoegd aan downloadwachtrij met %i bron(nen)."/>
 		<string id="16257" value="Het downloaden van &quot;%s&quot; is voltooid."/>
 		<string id="16258" value="Het downloaden van &quot;%s&quot; is gepauzeerd."/>
@@ -3075,6 +3112,7 @@
 		<string id="16378" value="Gastheer &quot;%s&quot; verzond een 416, zonder de beschikbare ranges te geven. Connectie wordt gesloten."/>
 		<string id="16379" value="Bibliotheek bestanden"/>
 		<string id="16380" value="DC++ Bescherming"/>
+		<string id="16381" value="IP-lijsten en beveiligingsregels gelden niet voor de download van de update: verbinden met %s."/>
 		<string id="16384" value="Weet je zeker dat je het bestand &quot;%s&quot; wilt openen?\n\nSommige bestanden kunnen kunnen je computer beschadigen. Ga eerst na wat voor soort bestand het is voordat je het opent."/>
 		<string id="16385" value="Je staat op het punt om de metadata van %i bestanden te wijzigen, weet je zeker dat je door wilt gaan?"/>
 		<string id="16386" value="Metadata van %i bestanden worden gewijzigd."/>
@@ -3405,6 +3443,7 @@
 		<string id="20135" value="Volgende"/>
 		<string id="20136" value="Q"/>
 		<string id="20137" value="bronnen"/>
+		<string id="20138" value="Certificaat niet vertrouwd"/>
 		<string id="20210" value="(Geen waarde)"/>
 		<string id="20211" value="Nep/corrupt"/>
 		<string id="20212" value="Slecht"/>
@@ -3505,6 +3544,7 @@
 			<control caption="OK"/>
 			<control caption="Annuleren"/>
 			<control caption="Toepassen"/>
+			<control/>
 		</dialog>
 		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Algemeen">
 			<control caption="_Algemeen:"/>
@@ -3697,6 +3737,16 @@
 			<control caption="Tijdelijke incomplete bestanden hier opslaan"/>
 			<control/>
 			<control/>
+		</dialog>
+		<dialog name="CTlsSettingsPage" cookie="BuStCoStStBuStBu" caption="Certificaten">
+			<control caption="_Servercertificaten:"/>
+			<control caption="Shareaza controleert het certificaat van elke https-server waarvan het downloadt. Als een certificaat niet geldig is:"/>
+			<control/>
+			<control/>
+			<control caption="Shareaza-upgrades worden alleen gedownload van servers met een geldig certificaat, ongeacht deze instelling."/>
+			<control caption="_Geaccepteerde certificaten:"/>
+			<control caption="De certificaten die je voor een server accepteert, worden onthouden. Vergeet ze om opnieuw gevraagd te worden."/>
+			<control caption="Geaccepteerde certificaten _vergeten"/>
 		</dialog>
 		<dialog name="CUploadsSettingsPage" cookie="BuBuBuBuStEdmsBuCoBuBuBuStCoStCoBuSyBuBuBuSt" caption="Uploads">
 			<control caption="_Opties:"/>
@@ -4146,8 +4196,8 @@
 			<control caption="DRM bestanden"/>
 			<control caption="16+ resultaten"/>
 			<control caption="Verdachte bestanden"/>
-			<control/>
-			<control/>
+			<control caption="Gedeeltelijke bronnen"/>
+			<control caption="Commentaar"/>
 			<control caption="Filters:"/>
 			<control/>
 			<control caption="Markeer als standaard"/>
@@ -4303,7 +4353,7 @@
 		<dialog name="CSecureRuleDlg" cookie="BuStCoStEdBuStEdEdEdEdStEdEdEdEdBuEdBuBuBuBuStCoStCoEdStEdStEdStBuBu" caption="Beveiligingsregel">
 			<control caption="_Regel:"/>
 			<control caption="Type:"/>
-			<control caption="Netwerk (IP) adres|Inhoudfilter"/>
+			<control caption="Netwerk (IP) adres|Inhoudfilter|Netwerk (IPv6) adres"/>
 			<control caption="Opmerking:"/>
 			<control/>
 			<control caption="_Netwerk adres:"/>
