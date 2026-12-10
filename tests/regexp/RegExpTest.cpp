@@ -32,89 +32,12 @@
 #include <windows.h>
 
 #include "../../RegExp/RegExp.h"
+#include "../common/case_table.h"
 
-#include <stdio.h>
-#include <string>
-#include <vector>
+using namespace casetable;
 
 namespace
 {
-
-std::vector<std::string> SplitTabs(const std::string& line)
-{
-	std::vector<std::string> cells( 1 );
-	for ( char c : line )
-	{
-		if ( c == '\t' )
-			cells.emplace_back();
-		else
-			cells.back() += c;
-	}
-	return cells;
-}
-
-int HexValue(char c)
-{
-	if ( c >= '0' && c <= '9' ) return c - '0';
-	if ( c >= 'a' && c <= 'f' ) return c - 'a' + 10;
-	if ( c >= 'A' && c <= 'F' ) return c - 'A' + 10;
-	return -1;
-}
-
-// %09, %0A and %25 are the only escapes; false on any other.
-bool Unescape(const std::string& cell, std::string& out)
-{
-	out.clear();
-	for ( size_t i = 0; i < cell.size(); ++i )
-	{
-		if ( cell[i] != '%' )
-		{
-			out += cell[i];
-			continue;
-		}
-		if ( i + 2 >= cell.size() )
-			return false;
-		const int hi = HexValue( cell[i + 1] ), lo = HexValue( cell[i + 2] );
-		const int v = ( hi < 0 || lo < 0 ) ? -1 : hi * 16 + lo;
-		if ( v != 0x09 && v != 0x0A && v != 0x25 )
-			return false;
-		out += (char)v;
-		i += 2;
-	}
-	return true;
-}
-
-bool ToWide(const std::string& utf8, std::wstring& out)
-{
-	out.clear();
-	if ( utf8.empty() )
-		return true;
-	const int n = MultiByteToWideChar( CP_UTF8, MB_ERR_INVALID_CHARS, utf8.data(), (int)utf8.size(), NULL, 0 );
-	if ( n <= 0 )
-		return false;
-	out.resize( (size_t)n );
-	return MultiByteToWideChar( CP_UTF8, MB_ERR_INVALID_CHARS, utf8.data(), (int)utf8.size(), &out[0], n ) == n;
-}
-
-std::string DefaultPath()
-{
-	std::string path = __FILE__;
-	const size_t slash = path.find_last_of( "/\\" );
-	return ( slash == std::string::npos ? std::string() : path.substr( 0, slash + 1 ) ) + "cases.tsv";
-}
-
-bool ReadFile(const std::string& path, std::string& text)
-{
-	FILE* f = NULL;
-	if ( fopen_s( &f, path.c_str(), "rb" ) != 0 || ! f )
-		return false;
-	char buf[4096];
-	size_t n;
-	while ( ( n = fread( buf, 1, sizeof buf, f ) ) > 0 )
-		text.append( buf, n );
-	fclose( f );
-	return true;
-}
 
 // Returns an empty string on success, otherwise what differs.
 std::string RunMatch(const std::wstring& pattern, const std::wstring& subject, bool expected)
@@ -159,7 +82,7 @@ std::string RunSplit(const std::wstring& pattern, const std::wstring& subject, c
 
 int main(int argc, char** argv)
 {
-	const std::string path = argc > 1 ? argv[1] : DefaultPath();
+	const std::string path = argc > 1 ? argv[1] : SiblingPath( __FILE__, "cases.tsv" );
 	std::string text;
 	if ( ! ReadFile( path, text ) )
 	{
@@ -168,28 +91,16 @@ int main(int argc, char** argv)
 	}
 
 	int run = 0, failed = 0;
-	size_t lineNo = 0, pos = 0;
-	while ( pos < text.size() )
+	for ( const Row& row : ParseRows( text ) )
 	{
-		size_t end = text.find( '\n', pos );
-		if ( end == std::string::npos )
-			end = text.size();
-		std::string line = text.substr( pos, end - pos );
-		pos = end + 1;
-		++lineNo;
-		if ( ! line.empty() && line.back() == '\r' )
-			line.pop_back();
-		if ( line.empty() || line[0] == '#' )
-			continue;
-
-		const std::vector<std::string> cells = SplitTabs( line );
+		const size_t lineNo = row.line;
+		const std::vector<std::string>& cells = row.cells;
 		const bool isMatch = cells.size() >= 5 && cells[0] == "match";
 		const bool isSplit = cells.size() >= 5 && cells[0] == "split";
-		std::string raw;
 		std::wstring pattern, subject;
 		std::vector<std::wstring> groups;
-		bool ok = ( isMatch || isSplit ) && ( cells[1] == "ecma" || cells[1] == "pinned" ) && Unescape( cells[2], raw ) && ToWide( raw, pattern ) &&
-			Unescape( cells[3], raw ) && ToWide( raw, subject );
+		bool ok = ( isMatch || isSplit ) && ( cells[1] == "ecma" || cells[1] == "pinned" ) && Wide( cells[2], pattern ) &&
+			Wide( cells[3], subject );
 		size_t count = 0;
 		if ( ok && isMatch )
 			ok = cells.size() == 5 && ( cells[4] == "0" || cells[4] == "1" );
@@ -202,7 +113,7 @@ int main(int argc, char** argv)
 			for ( size_t i = 0; ok && i < count; ++i )
 			{
 				std::wstring group;
-				ok = Unescape( cells[5 + i], raw ) && ToWide( raw, group );
+				ok = Wide( cells[5 + i], group );
 				groups.push_back( group );
 			}
 		}

@@ -1,0 +1,93 @@
+# Keyword helper cases, read by KeywordTest.cpp. UTF-8, tab-separated, one case per line.
+# Lines starting with # and blank lines are ignored.
+# Columns: kind, source, phrase, then:
+#   kind    make:  MakeKeywords( phrase, bExpression ); columns: bExpression (1 or 0), expected keyword string.
+#           words: BuildWordTable( phrase ); columns: expected words, expected negative words.
+#                  A table is written in set order (ascending, case-insensitive), words joined by "|";
+#                  an empty table is an empty cell. Expected words never contain "|".
+#   source  intent: the expected value was written from what the function is documented to do, not
+#                   from its output. The comment above MakeKeywords in Keywords.h says Katakana,
+#                   Hiragana and CJK runs become separate keywords, and BuildWordTable's words
+#                   come from the same rules as a search: a word after "-" is negative, a quoted
+#                   phrase is split into its words, a digits-only word counts when longer than 3
+#                   characters, a word with a letter always counts.
+#           pinned: the row records what the code gives, because the intent was unclear or the code
+#                   differs from it. A comment line above says which.
+# Escapes: a cell that holds a tab, a newline or a percent sign writes %09, %0A or %25. No other
+# escape exists. A row with an empty cell at its end keeps its tab: do not strip it.
+# MakeKeywords: plain ASCII, spaces and punctuation
+make	intent	hello world	1	hello world
+make	intent	hello world	0	hello world
+make	intent	  hello   world  	1	hello world
+make	intent	hello, world!	0	hello world
+make	intent	hello, world!	1	hello world
+make	intent		1	
+make	intent		0	
+# MakeKeywords: minus words and hyphens count only in expression mode
+make	intent	foo -bar	1	foo -bar
+make	intent	foo -bar	0	foo bar
+# Expected by reading, not documented: a hyphen inside a word is kept in expression mode, "wi-fi".
+# The code has a branch that drops such a hyphen and joins the halves: "wifi".
+make	pinned	wi-fi	1	wifi
+make	intent	wi-fi	0	wi fi
+# MakeKeywords: quoted phrases
+make	intent	"hello world" foo	1	"hello world" foo
+make	intent	"hello world" foo	0	hello world foo
+# MakeKeywords: digits and letters are kept as typed
+make	intent	movie 123 mp3	1	movie 123 mp3
+make	intent	movie 123 mp3	0	movie 123 mp3
+# MakeKeywords: accented Latin letters are word characters
+make	intent	café résumé	1	café résumé
+make	intent	café résumé	0	café résumé
+# MakeKeywords: Japanese and Chinese, each script run becomes a keyword
+make	intent	日本語ひらがな	1	日本語 ひらがな
+make	intent	日本語ひらがな	0	日本語 ひらがな
+make	intent	東京カタカナ	1	東京 カタカナ
+make	intent	カタカナ	1	カタカナ
+make	intent	ひらがな	1	ひらがな
+make	intent	你好世界	1	你好世界
+make	intent	shareaza カタカナ	1	shareaza カタカナ
+make	intent	shareazaカタカナ	1	shareaza カタカナ
+make	intent	search 日本語	1	search 日本語
+# MakeKeywords: a negative Asian word keeps its minus
+make	intent	-日本語	1	-日本語
+make	intent	ひらがな -日本語	1	ひらがな -日本語
+# BuildWordTable: plain words, extra spaces and punctuation, case kept from the phrase
+words	intent	hello world	hello|world	
+words	intent	  Hello,   world!! 	Hello|world	
+words	intent			
+# Foo and foo are one word; the set keeps the first spelling it was given.
+words	intent	Foo foo	Foo	
+# One word a prefix of another: both are kept, in either order.
+words	intent	foo foobar	foo|foobar	
+words	intent	foobar foo	foo|foobar	
+# BuildWordTable: a word after "-" at a word start is negative; a hyphen inside a word or after a space is not
+words	intent	foo -bar	foo	bar
+words	intent	foo -bar baz	baz|foo	bar
+words	intent	-foo bar -baz	bar	baz|foo
+words	intent	wi-fi	fi|wi	
+words	intent	a-b	a|b	
+words	intent	foo - bar	bar|foo	
+# BuildWordTable: quoted phrases are split into words; a quoted negative phrase is all negative
+words	intent	"hello world" foo	foo|hello|world	
+words	intent	foo -"bar baz"	foo	bar|baz
+# BuildWordTable: digits-only words need more than 3 characters, words with letters always count
+words	intent	123 1234	1234	
+words	intent	12 abc	abc	
+words	intent	mp3 abc123 3d	3d|abc123|mp3	
+words	intent	"abc" 12	abc	
+# BuildWordTable: the length rule for digits-only words is not documented for negative words;
+# the code keeps a negative word whatever its length or digits.
+words	pinned	-123		123
+# BuildWordTable: accented Latin letters and Asian words
+words	intent	café Résumé	café|Résumé	
+words	intent	日本語 -ひらがな	日本語	ひらがな
+words	intent	shareaza カタカナ	shareaza|カタカナ	
+# MakeKeywords: a leading minus word on its own, and single Latin letters
+make	intent	-foo	1	-foo
+make	intent	a b c	1	a b c
+# MakeKeywords: single CJK characters. Intent unclear, so these rows record what the code gives. The
+# output keeps single characters apart, although a comment in MakeKeywords speaks of joining them.
+make	pinned	私は学生です	1	私 は 学生 です
+make	pinned	日 本 語	1	日 本 語
+make	pinned	日本 語	1	日本 語
