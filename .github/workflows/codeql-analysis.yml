@@ -1,90 +1,83 @@
-# For most projects, this workflow file will not need changing; you simply need
-# to commit it to your repository.
-#
-# You may wish to alter this file to override the set of languages analyzed,
-# or to provide custom queries or build logic.
-#
-# ******** NOTE ********
-# We have attempted to detect the languages in your repository. Please check
-# the `language` matrix defined below to confirm you have the correct set of
-# supported CodeQL languages.
-#
 name: "CodeQL"
 
+# Static analysis of the client (C++) and of the workflows themselves.
+# Results go to code scanning only, never to an artifact or a pull request.
+# - No pull_request trigger: alerts on a pull request show as annotations
+#   that anyone can read, and a traced build is slow.
+# - Never re-run this workflow with debug logging: CodeQL's debug mode
+#   uploads the SARIF and the database as an artifact. The first step
+#   stops such a run.
 on:
   workflow_dispatch:
-#  push:
-#    branches: [ "master" ]
-#  pull_request:
-    # The branches below must be a subset of the branches above
-#    branches: [ "master" ]
-#  schedule:
-#    - cron: '43 9 * * 6'
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - '*.md'
+      - 'docs/**'
+      - 'packaging/**'
+      - 'tests/**'
+  schedule:
+    - cron: '43 9 * * 6'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   analyze:
-    name: Analyze
-    runs-on: self-hosted
+    name: Analyze (${{ matrix.language }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 150
     permissions:
-      actions: read
       contents: read
       security-events: write
-
     strategy:
       fail-fast: false
       matrix:
-        language: [ 'cpp', 'javascript' ]
-        # CodeQL supports [ 'cpp', 'csharp', 'go', 'java', 'javascript', 'python', 'ruby' ]
-        # Learn more about CodeQL language support at https://aka.ms/codeql-docs/language-support
-
+        include:
+          # The client, built with its project references (the libraries it
+          # links). Plugins, tools and the installer are not built.
+          - language: c-cpp
+            build-mode: manual
+            runner: windows-2022
+          - language: actions
+            build-mode: none
+            runner: ubuntu-latest
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v3
+    - name: Refuse a debug run
+      if: runner.debug == '1'
+      run: |
+        echo "::error::Debug logging would upload CodeQL results as an artifact. Re-run without it."
+        exit 1
 
-    # Initializes the CodeQL tools for scanning.
+    - name: Checkout GIT sources
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
     - name: Initialize CodeQL
-      uses: github/codeql-action/init@v2
+      uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
       with:
         languages: ${{ matrix.language }}
-        # If you wish to specify custom queries, you can do so here or in a config file.
-        # By default, queries listed here will override any specified in a config file.
-        # Prefix the list here with "+" to use these queries and those in the config file.
-        
-        # Details on CodeQL's query packs refer to : https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/configuring-code-scanning#using-queries-in-ql-packs
-        # queries: security-extended,security-and-quality
+        build-mode: ${{ matrix.build-mode }}
 
-    - name: Setup MSBuild
-      uses: microsoft/setup-msbuild@v1
+    - name: Add MSBuild to PATH
+      if: matrix.build-mode == 'manual'
+      uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
 
-    #- name: Setup NuGet
-    #  uses: NuGet/setup-nuget@v1.0.2
-      
-    # Autobuild attempts to build any compiled languages  (C/C++, C#, or Java).
-    # If this step fails, then you should remove it and run the build manually (see below)
-    - if: matrix.language == 'javascript'
-      name: Autobuild Javascript
-      uses: github/codeql-action/autobuild@v2
+    - name: Restore NuGet packages
+      if: matrix.build-mode == 'manual'
+      run: nuget restore vc143/Shareaza.sln
 
-    - if: matrix.language == 'cpp'
-      name: Build C++ Shareaza PRJ
+    - name: Build the client
+      if: matrix.build-mode == 'manual'
       env:
+        # As in msbuild.yml: silence STL4043, and build as a release.
         CL: /D_SILENCE_STDEXT_ARR_ITERS_DEPRECATION_WARNING /DRELEASE_BUILD=1
-      run: |
-        nuget restore vc143/Shareaza.sln
-        msbuild vc143/Shareaza.sln /nologo /v:m /t:Rebuild /p:Configuration=Release /p:Platform=Win32 /fl /flp:Summary
+      run: msbuild vc143/Shareaza.sln /nologo /v:m /t:Shareaza /p:Configuration=Release /p:Platform=x64
 
-
-    # ℹ️ Command-line programs to run using the OS shell.
-    # 📚 See https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstepsrun
-
-    #   If the Autobuild fails above, remove it and uncomment the following three lines. 
-    #   modify them (or add more) to build your code if your project, please refer to the EXAMPLE below for guidance.
-
-    # - run: |
-    #   echo "Run, Build Application using script"
-    #   ./location_of_script_within_repo/buildscript.sh
-
-    - name: Perform CodeQL Analysis
-      uses: github/codeql-action/analyze@v2
+    - name: Perform CodeQL analysis
+      uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
       with:
-        category: "/language:${{matrix.language}}"
+        category: "/language:${{ matrix.language }}"
