@@ -64,6 +64,11 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
+    <HashLibUseAsm Condition="'$(HashLibUseAsm)'==''">true</HashLibUseAsm>
+    <HashLibTestAsm Condition="'$(HashLibUseAsm)'=='true'">1</HashLibTestAsm>
+    <HashLibTestAsm Condition="'$(HashLibUseAsm)'!='true'">0</HashLibTestAsm>
+  </PropertyGroup>
+  <PropertyGroup>
     <OutDir>$(SolutionDir)HashLibTest\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>$(Platform)\$(Configuration)\</IntDir>
   </PropertyGroup>
@@ -153,12 +158,18 @@
       <Command>copy /Y "$(SolutionDir)$(Platform)\$(Configuration)\HashLib.dll" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>HASHLIBTEST_ASM=$(HashLibTestAsm);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="HashLibTest.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\HashLib\HashLib_143.vcxproj">
       <Project>{196C99FC-9A4E-421F-B44C-8E3FD177122F}</Project>
+      <AdditionalProperties>HashLibUseAsm=$(HashLibUseAsm)</AdditionalProperties>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

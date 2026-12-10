@@ -22,22 +22,33 @@
 // Console test for HashLib.dll, the file hashing library: SHA1, MD4, MD5, the
 // Tiger tree root (TTH) and ED2K. Every case in the table below is hashed
 // under several chunk sizes, and each run must give the expected digest. The
-// Win32 build of HashLib runs assembly (HASHLIB_USE_ASM), the x64 build C++, so
-// the same table checks both.
+// Win32 build of HashLib runs assembly (HASHLIB_USE_ASM) unless it is built
+// with /p:HashLibUseAsm=false; the x64 build runs C++. The same table checks
+// every variant.
 //
 // SHA1, MD4, MD5 and ED2K values come from gen_vectors.py; its output is the
 // block between the GENERATED markers. TTH values are base32 (RFC 4648, no
 // padding), the form THEX uses.
 //
-//   HashLibTest		run every case, print PASS / FAIL per run and a summary
+//   HashLibTest				run every case, print PASS / FAIL per run and a summary
+//   HashLibTest --bench [MiB]	time each algorithm and the combined pass over MiB of
+//							data (1 to 1024, default 256), one line per measurement
 //
-// Exits 0 if every run passes, 1 otherwise.
+// Exits 0 if every run passes, 1 otherwise. --bench exits 0, or 1 if a digest
+// differs between runs; 2 means a bad argument or not enough memory.
+
+#ifndef HASHLIBTEST_ASM
+#define HASHLIBTEST_ASM 0
+#endif
 
 #include <windows.h>
 
 #include "../../HashLib/HashLib.h"
 
+#include <algorithm>
+#include <new>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <string>
 #include <vector>
@@ -368,10 +379,178 @@ void RunCase(const Case& oCase)
 			fnDigest( oCase.input, ChunkingsFor( oCase.algo, oCase.input.count ).front().size, kFullTigerHeight ) );
 }
 
+// Bench piece size.
+const size_t kBenchChunk = 256 * 1024;
+const int kBenchRuns = 7;
+const uint32 kBenchDefaultMiB = 256;
+
+int g_nBenchMismatches = 0;
+
+double Seconds()
+{
+	LARGE_INTEGER nCount, nFrequency;
+	QueryPerformanceCounter( &nCount );
+	QueryPerformanceFrequency( &nFrequency );
+	return (double)nCount.QuadPart / (double)nFrequency.QuadPart;
 }
 
-int main()
+// Calls fnAdd( pData, nLength ) over the whole buffer, kBenchChunk bytes at a time.
+template<class Add>
+void FeedBench(const std::vector<uint8>& oData, Add fnAdd)
 {
+	for ( size_t nOffset = 0 ; nOffset < oData.size() ; nOffset += kBenchChunk )
+	{
+		const size_t nRest = oData.size() - nOffset;
+		fnAdd( oData.data() + nOffset, (uint32)( nRest < kBenchChunk ? nRest : kBenchChunk ) );
+	}
+}
+
+template<class Hasher, size_t HashSize>
+uint8 BenchClassic(const std::vector<uint8>& oData)
+{
+	Hasher oHash;
+	oHash.Reset();
+	FeedBench( oData, [&oHash](const uint8* pData, uint32 nLength) { oHash.Add( pData, nLength ); } );
+	oHash.Finish();
+	uint8 pHash[ HashSize ] = {};
+	oHash.GetHash( pHash );
+	return pHash[ 0 ];
+}
+
+uint8 BenchTTH(const std::vector<uint8>& oData)
+{
+	CTigerTree oTree;
+	oTree.BeginFile( kClientTigerHeight, oData.size() );
+	FeedBench( oData, [&oTree](const uint8* pData, uint32 nLength) { oTree.AddToFile( pData, nLength ); } );
+	uint8 pHash[ 24 ] = {};
+	oTree.FinishFile();
+	oTree.GetRoot( pHash );
+	return pHash[ 0 ];
+}
+
+uint8 BenchED2K(const std::vector<uint8>& oData)
+{
+	CED2K oHash;
+	oHash.BeginFile( oData.size() );
+	FeedBench( oData, [&oHash](const uint8* pData, uint32 nLength) { oHash.AddToFile( pData, nLength ); } );
+	oHash.FinishFile();
+	uint8 pHash[ 16 ] = {};
+	oHash.GetRoot( pHash );
+	return pHash[ 0 ];
+}
+
+// SHA1, MD5, the Tiger tree and ED2K fed from one buffer.
+uint8 BenchCombined(const std::vector<uint8>& oData)
+{
+	CSHA oSHA;
+	CMD5 oMD5;
+	CTigerTree oTree;
+	CED2K oED2K;
+	oSHA.Reset();
+	oMD5.Reset();
+	oTree.BeginFile( kClientTigerHeight, oData.size() );
+	oED2K.BeginFile( oData.size() );
+	FeedBench( oData, [&](const uint8* pData, uint32 nLength)
+	{
+		oSHA.Add( pData, nLength );
+		oMD5.Add( pData, nLength );
+		oTree.AddToFile( pData, nLength );
+		oED2K.AddToFile( pData, nLength );
+	} );
+	oSHA.Finish();
+	oMD5.Finish();
+	oTree.FinishFile();
+	oED2K.FinishFile();
+	uint8 pSHA[ 20 ] = {}, pMD5[ 16 ] = {}, pTree[ 24 ] = {}, pED2K[ 16 ] = {};
+	oSHA.GetHash( pSHA );
+	oMD5.GetHash( pMD5 );
+	oTree.GetRoot( pTree );
+	oED2K.GetRoot( pED2K );
+	return (uint8)( pSHA[ 0 ] ^ pMD5[ 0 ] ^ pTree[ 0 ] ^ pED2K[ 0 ] );
+}
+
+typedef uint8 (*BenchFn)(const std::vector<uint8>&);
+
+// One warm-up run, then kBenchRuns timed runs; prints the median, min and max in MiB/s.
+// Every timed run must give the warm-up's digest.
+void Measure(const char* szName, BenchFn fnRun, const std::vector<uint8>& oData)
+{
+	const uint8 nReference = fnRun( oData );
+
+	std::vector<double> oRates;
+	for ( int i = 0 ; i < kBenchRuns ; ++i )
+	{
+		const double nStart = Seconds();
+		const uint8 nDigest = fnRun( oData );
+		const double nElapsed = Seconds() - nStart;
+		if ( nDigest != nReference )
+			++g_nBenchMismatches;
+		oRates.push_back( (double)oData.size() / (double)kMiB / nElapsed );
+	}
+	std::sort( oRates.begin(), oRates.end() );
+	printf( "%-10s median %8.1f MiB/s   min %8.1f   max %8.1f\n",
+		szName, oRates[ oRates.size() / 2 ], oRates.front(), oRates.back() );
+	fflush( stdout );
+}
+
+int RunBench(uint32 nMiB)
+{
+#ifdef _WIN64
+	const char* szPlatform = "x64";
+	const bool bAsm = false;	// x64 builds never use the assembly
+#else
+	const char* szPlatform = "Win32";
+	const bool bAsm = HASHLIBTEST_ASM != 0;
+#endif
+	printf( "HashLibTest bench: platform %s, assembly %s, %u MiB, %d runs\n",
+		szPlatform, bAsm ? "yes" : "no", nMiB, kBenchRuns );
+
+	std::vector<uint8> oData;
+	try
+	{
+		oData.resize( (size_t)nMiB * kMiB );
+	}
+	catch ( const std::bad_alloc& )
+	{
+		printf( "not enough memory for %u MiB\n", nMiB );
+		return 2;
+	}
+	for ( size_t i = 0 ; i < oData.size() ; ++i )
+		oData[ i ] = (uint8)( i % 251 );
+
+	Measure( "SHA1", BenchClassic<CSHA, 20>, oData );
+	Measure( "MD5", BenchClassic<CMD5, 16>, oData );
+	Measure( "MD4", BenchClassic<CMD4, 16>, oData );
+	Measure( "TigerTree", BenchTTH, oData );
+	Measure( "ED2K", BenchED2K, oData );
+	Measure( "Combined", BenchCombined, oData );
+
+	if ( g_nBenchMismatches )
+	{
+		printf( "FAIL %d timed runs gave a different digest\n", g_nBenchMismatches );
+		return 1;
+	}
+	return 0;
+}
+
+}
+
+int main(int argc, char** argv)
+{
+	if ( argc > 1 && strcmp( argv[ 1 ], "--bench" ) == 0 )
+	{
+		long nMiB = (long)kBenchDefaultMiB;
+		char* szEnd = NULL;
+		if ( argc > 2 )
+			nMiB = strtol( argv[ 2 ], &szEnd, 10 );
+		if ( ( szEnd && ( szEnd == argv[ 2 ] || *szEnd ) ) || nMiB < 1 || nMiB > 1024 )
+		{
+			printf( "usage: HashLibTest [--bench [MiB, 1 to 1024]]\n" );
+			return 2;
+		}
+		return RunBench( (uint32)nMiB );
+	}
+
 	for ( const Case& oCase : kCases )
 		RunCase( oCase );
 
