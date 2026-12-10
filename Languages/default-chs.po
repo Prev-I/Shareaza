@@ -2509,11 +2509,11 @@ msgstr "下载吞吐量，策略，认证，超时，管理。"
 
 #: cinternetsettingsgroup;link;9
 msgid "Certificates:"
-msgstr ""
+msgstr "证书:"
 
 #: cinternetsettingsgroup;text;10
 msgid "Which https server certificates to accept, and the ones you accepted."
-msgstr ""
+msgstr "接受哪些 https 服务器证书，以及您已接受的证书。"
 
 #: cinternetsettingsgroup;link;11
 msgid "Uploads:"
@@ -5178,39 +5178,39 @@ msgstr "已经创建:"
 
 #: string;8339
 msgid "This source has a free slot"
-msgstr ""
+msgstr "此来源有空闲的上传通道"
 
 #: string;8340
 msgid "This source accepts direct connections"
-msgstr ""
+msgstr "此来源接受直接连接"
 
 #: string;8341
 msgid "This source looks stable"
-msgstr ""
+msgstr "此来源看起来稳定"
 
 #: string;8342
 msgid "At least one source for this file has a free slot"
-msgstr ""
+msgstr "此文件至少有一个来源有空闲的上传通道"
 
 #: string;8343
 msgid "At least one source for this file accepts direct connections"
-msgstr ""
+msgstr "此文件至少有一个来源接受直接连接"
 
 #: string;8344
 msgid "At least one source for this file looks stable"
-msgstr ""
+msgstr "此文件至少有一个来源看起来稳定"
 
 #: string;8345
 msgid "This source offers a preview"
-msgstr ""
+msgstr "此来源提供预览"
 
 #: string;8346
 msgid "At least one source for this file offers a preview"
-msgstr ""
+msgstr "此文件至少有一个来源提供预览"
 
 #: string;8347
 msgid "You can browse the files of this source"
-msgstr ""
+msgstr "您可以浏览此来源的文件"
 
 #: string;12999
 msgid "Client %s has a prohibited user agent \"%s\", banning."
@@ -5479,11 +5479,11 @@ msgstr "邻居 %s 主机发来非法的获取数据包，忽略数据包。"
 
 #: string;16204
 msgid "Ignored a query hit from %s: the hit's address %s is blocked by the IP filter."
-msgstr ""
+msgstr "已忽略来自 %s 的命中数据包：其中的地址 %s 被 IP 过滤器屏蔽。"
 
 #: string;16205
 msgid "Ignored a UDP query hit from %s: its node address %s differs from the sender."
-msgstr ""
+msgstr "已忽略来自 %s 的 UDP 命中数据包：其节点地址 %s 与发送方不符。"
 
 #: string;16208
 msgid "Receiving an unexpected query routing table update from neighbour %s."
@@ -5511,91 +5511,91 @@ msgstr "发送查询路由表到邻居主机 %s (%i bit = %lu[%i]， %i%% 满额
 
 #: string;16214
 msgid "Received /LNI/FW from %s:%lu"
-msgstr ""
+msgstr "收到来自 %s:%lu 的 /LNI/FW"
 
 #: string;16215
 msgid "Hub %s:%lu sent LNI with firewall flag"
-msgstr ""
+msgstr "集端 %s:%lu 发送了带防火墙标志的 LNI"
 
 #: string;16236
 msgid "Failed to acquire the TLS credentials."
-msgstr ""
+msgstr "无法获取 TLS 凭据。"
 
 #: string;16237
 msgid "Unable to read the accepted certificates from %s."
-msgstr ""
+msgstr "无法从 %s 读取已接受的证书。"
 
 #: string;16238
 msgid "the certificate check could not run"
-msgstr ""
+msgstr "无法执行证书检查"
 
 #: string;16239
 msgid "Unable to save the accepted certificates."
-msgstr ""
+msgstr "无法保存已接受的证书。"
 
 #: string;16240
 msgid "Refuse the server (recommended)"
-msgstr ""
+msgstr "拒绝该服务器(推荐)"
 
 #: string;16241
 msgid "Ask me, and remember my answer for the server"
-msgstr ""
+msgstr "询问我，并记住我对该服务器的回答"
 
 #: string;16242
 msgid "Accept the certificate anyway"
-msgstr ""
+msgstr "仍然接受该证书"
 
 #: string;16243
 msgid "The connection stays encrypted, but anyone on the path can impersonate the server. Only files with a known hash are still verified after download."
-msgstr ""
+msgstr "连接仍然是加密的，但路径上的任何人都可以冒充该服务器。下载后只有哈希已知的文件仍会被校验。"
 
 #: string;16244
 msgid "Forgot %u accepted certificate(s)."
-msgstr ""
+msgstr "已忘记 %u 个已接受的证书。"
 
 #: string;16245
 msgid "%s is not a valid https URL."
-msgstr ""
+msgstr "%s 不是有效的 https URL。"
 
 #: string;16246
 msgid "Waiting for your decision on the certificate of %s: %s."
-msgstr ""
+msgstr "正在等待您对 %s 的证书作出决定：%s。"
 
 #: string;16247
 msgid "The certificate of %s cannot be trusted: %s.\\n\\nSHA-256 fingerprint:\\n%s\\n\\nSuch a certificate does not prove who the server is: anyone between you and the server could read or change what you download.\\n\\nTrust this certificate for this server from now on, and download from it?"
-msgstr ""
+msgstr "%s 的证书不可信：%s。\\n\\nSHA-256 指纹：\\n%s\\n\\n这样的证书无法证明服务器的身份：您与服务器之间的任何人都可能读取或篡改您下载的内容。\\n\\n从现在起信任该服务器的此证书，并从其下载吗？"
 
 #: string;16248
 msgid "TLS handshake with %s failed: %s."
-msgstr ""
+msgstr "与 %s 的 TLS 握手失败：%s。"
 
 #: string;16249
 msgid "Rejected the certificate of %s: %s."
-msgstr ""
+msgstr "已拒绝 %s 的证书：%s。"
 
 #: string;16250
 msgid "the certificate has expired or is not yet valid"
-msgstr ""
+msgstr "证书已过期或尚未生效"
 
 #: string;16251
 msgid "the certificate was not issued for this host"
-msgstr ""
+msgstr "证书不是为此主机颁发的"
 
 #: string;16252
 msgid "the certificate was not issued by a trusted authority"
-msgstr ""
+msgstr "证书不是由受信任的机构颁发的"
 
 #: string;16253
 msgid "the certificate has been revoked"
-msgstr ""
+msgstr "证书已被吊销"
 
 #: string;16254
 msgid "the certificate could not be verified"
-msgstr ""
+msgstr "无法验证证书"
 
 #: string;16255
 msgid "error 0x%08X"
-msgstr ""
+msgstr "错误 0x%08X"
 
 #: string;16256
 msgid "Added \"%s\" to download queue with %i source(s)."
@@ -6100,7 +6100,7 @@ msgstr "eDonkey 保护"
 
 #: string;16381
 msgid "IP lists and security rules do not apply to the update download: connecting to %s."
-msgstr ""
+msgstr "IP 列表和安全规则不适用于更新下载：正在连接到 %s。"
 
 #: string;16384
 msgid "Are you sure you want to launch the file \"%s\" ?\\n\\nSome files can be harmful to your computer. Ensure you know what the file is before launching it."
@@ -7376,7 +7376,7 @@ msgstr "个资源 (例如 3/10 资源)"
 
 #: string;20138
 msgid "Certificate not trusted"
-msgstr ""
+msgstr "证书不受信任"
 
 #: string;20210
 msgid "(No Rating)"
@@ -8177,31 +8177,31 @@ msgstr "只上传下载到连接的网络。"
 
 #: dialog;ctlssettingspage
 msgid "Certificates"
-msgstr ""
+msgstr "证书"
 
 #: ctlssettingspage;control;1
 msgid "_Server certificates:"
-msgstr ""
+msgstr "服务器证书(_S):"
 
 #: ctlssettingspage;control;2
 msgid "Shareaza checks the certificate of every https server it downloads from. When a certificate is not valid:"
-msgstr ""
+msgstr "Shareaza 会检查其下载所用的每个 https 服务器的证书。当证书无效时:"
 
 #: ctlssettingspage;control;5
 msgid "Shareaza upgrades are downloaded only from servers with a valid certificate, whatever this setting."
-msgstr ""
+msgstr "无论此设置如何，Shareaza 的升级都只从具有有效证书的服务器下载。"
 
 #: ctlssettingspage;control;6
 msgid "_Accepted certificates:"
-msgstr ""
+msgstr "已接受的证书(_A):"
 
 #: ctlssettingspage;control;7
 msgid "The certificates you accept for a server are remembered. Forget them to be asked again."
-msgstr ""
+msgstr "您为服务器接受的证书会被记住。忘记它们后会再次询问您。"
 
 #: ctlssettingspage;control;8
 msgid "_Forget accepted certificates"
-msgstr ""
+msgstr "忘记已接受的证书(_F)"
 
 #: cuploadssettingspage;control;2
 msgid "Share NEW partial downloads"
@@ -9222,7 +9222,7 @@ msgstr "可疑文件"
 
 #: cfiltersearchdlg;control;24
 msgid "Partial sources"
-msgstr ""
+msgstr "部分来源"
 
 #: cfiltersearchdlg;control;25 column;comments
 msgid "Comments"
@@ -9462,7 +9462,7 @@ msgstr "规则(_R):"
 
 #: csecureruledlg;control;3
 msgid "Network (IP) Address|Content Filter|Network (IPv6) Address"
-msgstr ""
+msgstr "网络 (IP) 地址|内容过滤|网络 (IPv6) 地址"
 
 #: csecureruledlg;control;4
 msgid "Comment:"

@@ -2514,11 +2514,11 @@ msgstr "Taxa de transferência efetiva de download, agendamento, verificação, 
 
 #: cinternetsettingsgroup;link;9
 msgid "Certificates:"
-msgstr ""
+msgstr "Certificados:"
 
 #: cinternetsettingsgroup;text;10
 msgid "Which https server certificates to accept, and the ones you accepted."
-msgstr ""
+msgstr "Quais certificados de servidores https aceitar, e os que você já aceitou."
 
 #: cinternetsettingsgroup;link;11
 msgid "Uploads:"
@@ -5206,39 +5206,39 @@ msgstr "Criado:"
 
 #: string;8339
 msgid "This source has a free slot"
-msgstr ""
+msgstr "Esta fonte tem um slot de upload livre"
 
 #: string;8340
 msgid "This source accepts direct connections"
-msgstr ""
+msgstr "Esta fonte aceita conexões diretas"
 
 #: string;8341
 msgid "This source looks stable"
-msgstr ""
+msgstr "Esta fonte parece estável"
 
 #: string;8342
 msgid "At least one source for this file has a free slot"
-msgstr ""
+msgstr "Pelo menos uma fonte para este arquivo tem um slot de upload livre"
 
 #: string;8343
 msgid "At least one source for this file accepts direct connections"
-msgstr ""
+msgstr "Pelo menos uma fonte para este arquivo aceita conexões diretas"
 
 #: string;8344
 msgid "At least one source for this file looks stable"
-msgstr ""
+msgstr "Pelo menos uma fonte para este arquivo parece estável"
 
 #: string;8345
 msgid "This source offers a preview"
-msgstr ""
+msgstr "Esta fonte oferece uma prévia"
 
 #: string;8346
 msgid "At least one source for this file offers a preview"
-msgstr ""
+msgstr "Pelo menos uma fonte para este arquivo oferece uma prévia"
 
 #: string;8347
 msgid "You can browse the files of this source"
-msgstr ""
+msgstr "Você pode navegar pelos arquivos desta fonte"
 
 #: string;12999
 msgid "Client %s has a prohibited user agent \"%s\", banning."
@@ -5507,11 +5507,11 @@ msgstr "O Vizinho %s repassou uma conexão de push com comprimento inválido, ig
 
 #: string;16204
 msgid "Ignored a query hit from %s: the hit's address %s is blocked by the IP filter."
-msgstr ""
+msgstr "Resposta de busca (query hit) de %s ignorada: o endereço %s da resposta está bloqueado pelo filtro de IP."
 
 #: string;16205
 msgid "Ignored a UDP query hit from %s: its node address %s differs from the sender."
-msgstr ""
+msgstr "Resposta de busca (query hit) UDP de %s ignorada: o endereço de nó %s difere do remetente."
 
 #: string;16208
 msgid "Receiving an unexpected query routing table update from neighbour %s."
@@ -5539,91 +5539,91 @@ msgstr "Enviando tabela de roteamento de pesquisa para o vizinho %s (%i bit = %l
 
 #: string;16214
 msgid "Received /LNI/FW from %s:%lu"
-msgstr ""
+msgstr "Recebido /LNI/FW de %s:%lu"
 
 #: string;16215
 msgid "Hub %s:%lu sent LNI with firewall flag"
-msgstr ""
+msgstr "O hub %s:%lu enviou LNI com o indicador de firewall"
 
 #: string;16236
 msgid "Failed to acquire the TLS credentials."
-msgstr ""
+msgstr "Falha ao obter as credenciais TLS."
 
 #: string;16237
 msgid "Unable to read the accepted certificates from %s."
-msgstr ""
+msgstr "Não foi possível ler os certificados aceitos de %s."
 
 #: string;16238
 msgid "the certificate check could not run"
-msgstr ""
+msgstr "não foi possível executar a verificação do certificado"
 
 #: string;16239
 msgid "Unable to save the accepted certificates."
-msgstr ""
+msgstr "Não foi possível salvar os certificados aceitos."
 
 #: string;16240
 msgid "Refuse the server (recommended)"
-msgstr ""
+msgstr "Recusar o servidor (recomendado)"
 
 #: string;16241
 msgid "Ask me, and remember my answer for the server"
-msgstr ""
+msgstr "Perguntar, e lembrar minha resposta para o servidor"
 
 #: string;16242
 msgid "Accept the certificate anyway"
-msgstr ""
+msgstr "Aceitar o certificado mesmo assim"
 
 #: string;16243
 msgid "The connection stays encrypted, but anyone on the path can impersonate the server. Only files with a known hash are still verified after download."
-msgstr ""
+msgstr "A conexão continua criptografada, mas qualquer um no caminho pode se passar pelo servidor. Somente arquivos com hash conhecido ainda são verificados após o download."
 
 #: string;16244
 msgid "Forgot %u accepted certificate(s)."
-msgstr ""
+msgstr "%u certificado(s) aceito(s) esquecido(s)."
 
 #: string;16245
 msgid "%s is not a valid https URL."
-msgstr ""
+msgstr "%s não é uma URL https válida."
 
 #: string;16246
 msgid "Waiting for your decision on the certificate of %s: %s."
-msgstr ""
+msgstr "Aguardando sua decisão sobre o certificado de %s: %s."
 
 #: string;16247
 msgid "The certificate of %s cannot be trusted: %s.\\n\\nSHA-256 fingerprint:\\n%s\\n\\nSuch a certificate does not prove who the server is: anyone between you and the server could read or change what you download.\\n\\nTrust this certificate for this server from now on, and download from it?"
-msgstr ""
+msgstr "O certificado de %s não é confiável: %s.\\n\\nImpressão digital SHA-256:\\n%s\\n\\nUm certificado assim não prova quem é o servidor: qualquer um entre você e o servidor poderia ler ou alterar o que você baixa.\\n\\nConfiar neste certificado para este servidor de agora em diante, e baixar dele?"
 
 #: string;16248
 msgid "TLS handshake with %s failed: %s."
-msgstr ""
+msgstr "Falha no handshake TLS com %s: %s."
 
 #: string;16249
 msgid "Rejected the certificate of %s: %s."
-msgstr ""
+msgstr "Certificado de %s rejeitado: %s."
 
 #: string;16250
 msgid "the certificate has expired or is not yet valid"
-msgstr ""
+msgstr "o certificado expirou ou ainda não é válido"
 
 #: string;16251
 msgid "the certificate was not issued for this host"
-msgstr ""
+msgstr "o certificado não foi emitido para este host"
 
 #: string;16252
 msgid "the certificate was not issued by a trusted authority"
-msgstr ""
+msgstr "o certificado não foi emitido por uma autoridade confiável"
 
 #: string;16253
 msgid "the certificate has been revoked"
-msgstr ""
+msgstr "o certificado foi revogado"
 
 #: string;16254
 msgid "the certificate could not be verified"
-msgstr ""
+msgstr "não foi possível verificar o certificado"
 
 #: string;16255
 msgid "error 0x%08X"
-msgstr ""
+msgstr "erro 0x%08X"
 
 #: string;16256
 msgid "Added \"%s\" to download queue with %i source(s)."
@@ -6128,7 +6128,7 @@ msgstr "Proteção eDonkey"
 
 #: string;16381
 msgid "IP lists and security rules do not apply to the update download: connecting to %s."
-msgstr ""
+msgstr "Listas de IP e regras de segurança não se aplicam ao download da atualização: conectando a %s."
 
 #: string;16384
 msgid "Are you sure you want to launch the file \"%s\" ?\\n\\nSome files can be harmful to your computer. Ensure you know what the file is before launching it."
@@ -7409,7 +7409,7 @@ msgstr "fontes"
 
 #: string;20138
 msgid "Certificate not trusted"
-msgstr ""
+msgstr "Certificado não confiável"
 
 #: string;20210
 msgid "(No Rating)"
@@ -8213,31 +8213,31 @@ msgstr "Só baixar e enviar para redes nas quais está conectado."
 
 #: dialog;ctlssettingspage
 msgid "Certificates"
-msgstr ""
+msgstr "Certificados"
 
 #: ctlssettingspage;control;1
 msgid "_Server certificates:"
-msgstr ""
+msgstr "Certificados de _servidor:"
 
 #: ctlssettingspage;control;2
 msgid "Shareaza checks the certificate of every https server it downloads from. When a certificate is not valid:"
-msgstr ""
+msgstr "O Shareaza verifica o certificado de cada servidor https do qual baixa. Quando um certificado não é válido:"
 
 #: ctlssettingspage;control;5
 msgid "Shareaza upgrades are downloaded only from servers with a valid certificate, whatever this setting."
-msgstr ""
+msgstr "As atualizações do Shareaza são baixadas somente de servidores com certificado válido, independentemente desta configuração."
 
 #: ctlssettingspage;control;6
 msgid "_Accepted certificates:"
-msgstr ""
+msgstr "Certificados _aceitos:"
 
 #: ctlssettingspage;control;7
 msgid "The certificates you accept for a server are remembered. Forget them to be asked again."
-msgstr ""
+msgstr "Os certificados que você aceita para um servidor são lembrados. Esqueça-os para ser perguntado novamente."
 
 #: ctlssettingspage;control;8
 msgid "_Forget accepted certificates"
-msgstr ""
+msgstr "_Esquecer certificados aceitos"
 
 #: cuploadssettingspage;control;2
 msgid "Share NEW partial downloads"
@@ -9258,7 +9258,7 @@ msgstr "Arquivos suspeitos"
 
 #: cfiltersearchdlg;control;24
 msgid "Partial sources"
-msgstr ""
+msgstr "Fontes parciais"
 
 #: cfiltersearchdlg;control;25 column;comments
 msgid "Comments"
@@ -9498,7 +9498,7 @@ msgstr "_Regra:"
 
 #: csecureruledlg;control;3
 msgid "Network (IP) Address|Content Filter|Network (IPv6) Address"
-msgstr ""
+msgstr "Endereço de rede (IP)|Filtro de conteúdo|Endereço de rede (IPv6)"
 
 #: csecureruledlg;control;4
 msgid "Comment:"

@@ -2513,11 +2513,11 @@ msgstr "Производительность загрузки, планиров�
 
 #: cinternetsettingsgroup;link;9
 msgid "Certificates:"
-msgstr ""
+msgstr "Сертификаты:"
 
 #: cinternetsettingsgroup;text;10
 msgid "Which https server certificates to accept, and the ones you accepted."
-msgstr ""
+msgstr "Какие сертификаты https-серверов принимать, и уже принятые сертификаты."
 
 #: cinternetsettingsgroup;link;11
 msgid "Uploads:"
@@ -5201,39 +5201,39 @@ msgstr "Свободно:"
 
 #: string;8339
 msgid "This source has a free slot"
-msgstr ""
+msgstr "У этого источника есть свободный слот раздачи"
 
 #: string;8340
 msgid "This source accepts direct connections"
-msgstr ""
+msgstr "Этот источник принимает прямые соединения"
 
 #: string;8341
 msgid "This source looks stable"
-msgstr ""
+msgstr "Этот источник выглядит стабильным"
 
 #: string;8342
 msgid "At least one source for this file has a free slot"
-msgstr ""
+msgstr "Хотя бы у одного источника этого файла есть свободный слот раздачи"
 
 #: string;8343
 msgid "At least one source for this file accepts direct connections"
-msgstr ""
+msgstr "Хотя бы один источник этого файла принимает прямые соединения"
 
 #: string;8344
 msgid "At least one source for this file looks stable"
-msgstr ""
+msgstr "Хотя бы один источник этого файла выглядит стабильным"
 
 #: string;8345
 msgid "This source offers a preview"
-msgstr ""
+msgstr "Этот источник предлагает просмотр"
 
 #: string;8346
 msgid "At least one source for this file offers a preview"
-msgstr ""
+msgstr "Хотя бы один источник этого файла предлагает просмотр"
 
 #: string;8347
 msgid "You can browse the files of this source"
-msgstr ""
+msgstr "Вы можете просмотреть файлы этого источника"
 
 #: string;12999
 msgid "Client %s has a prohibited user agent \"%s\", banning."
@@ -5502,11 +5502,11 @@ msgstr "Хост %s отправил пакет активной доставк�
 
 #: string;16204
 msgid "Ignored a query hit from %s: the hit's address %s is blocked by the IP filter."
-msgstr ""
+msgstr "Проигнорирован хит-запрос от %s: адрес %s в хите заблокирован IP-фильтром."
 
 #: string;16205
 msgid "Ignored a UDP query hit from %s: its node address %s differs from the sender."
-msgstr ""
+msgstr "Проигнорирован UDP хит-запрос от %s: адрес его узла %s не совпадает с отправителем."
 
 #: string;16208
 msgid "Receiving an unexpected query routing table update from neighbour %s."
@@ -5534,91 +5534,91 @@ msgstr "Посылаю таблицу маршрутизации для запр
 
 #: string;16214
 msgid "Received /LNI/FW from %s:%lu"
-msgstr ""
+msgstr "Получен /LNI/FW от %s:%lu"
 
 #: string;16215
 msgid "Hub %s:%lu sent LNI with firewall flag"
-msgstr ""
+msgstr "Узел %s:%lu отправил LNI с флагом брандмауэра"
 
 #: string;16236
 msgid "Failed to acquire the TLS credentials."
-msgstr ""
+msgstr "Не удалось получить учётные данные TLS."
 
 #: string;16237
 msgid "Unable to read the accepted certificates from %s."
-msgstr ""
+msgstr "Не удалось прочитать принятые сертификаты из %s."
 
 #: string;16238
 msgid "the certificate check could not run"
-msgstr ""
+msgstr "проверку сертификата не удалось выполнить"
 
 #: string;16239
 msgid "Unable to save the accepted certificates."
-msgstr ""
+msgstr "Не удалось сохранить принятые сертификаты."
 
 #: string;16240
 msgid "Refuse the server (recommended)"
-msgstr ""
+msgstr "Отклонить сервер (рекомендуется)"
 
 #: string;16241
 msgid "Ask me, and remember my answer for the server"
-msgstr ""
+msgstr "Спросить меня и запомнить ответ для сервера"
 
 #: string;16242
 msgid "Accept the certificate anyway"
-msgstr ""
+msgstr "Всё равно принять сертификат"
 
 #: string;16243
 msgid "The connection stays encrypted, but anyone on the path can impersonate the server. Only files with a known hash are still verified after download."
-msgstr ""
+msgstr "Соединение остаётся зашифрованным, но любой на пути может выдать себя за сервер. После загрузки проверяются только файлы с известным хешем."
 
 #: string;16244
 msgid "Forgot %u accepted certificate(s)."
-msgstr ""
+msgstr "Забыто принятых сертификатов: %u."
 
 #: string;16245
 msgid "%s is not a valid https URL."
-msgstr ""
+msgstr "%s не является допустимым адресом https."
 
 #: string;16246
 msgid "Waiting for your decision on the certificate of %s: %s."
-msgstr ""
+msgstr "Ожидание вашего решения о сертификате %s: %s."
 
 #: string;16247
 msgid "The certificate of %s cannot be trusted: %s.\\n\\nSHA-256 fingerprint:\\n%s\\n\\nSuch a certificate does not prove who the server is: anyone between you and the server could read or change what you download.\\n\\nTrust this certificate for this server from now on, and download from it?"
-msgstr ""
+msgstr "Сертификату %s нельзя доверять: %s.\\n\\nОтпечаток SHA-256:\\n%s\\n\\nТакой сертификат не доказывает, кто является сервером: любой между вами и сервером может прочитать или изменить то, что вы загружаете.\\n\\nДоверять этому сертификату для этого сервера с этого момента и загружать с него?"
 
 #: string;16248
 msgid "TLS handshake with %s failed: %s."
-msgstr ""
+msgstr "Ошибка TLS-рукопожатия с %s: %s."
 
 #: string;16249
 msgid "Rejected the certificate of %s: %s."
-msgstr ""
+msgstr "Отклонён сертификат %s: %s."
 
 #: string;16250
 msgid "the certificate has expired or is not yet valid"
-msgstr ""
+msgstr "срок действия сертификата истёк или ещё не наступил"
 
 #: string;16251
 msgid "the certificate was not issued for this host"
-msgstr ""
+msgstr "сертификат выдан не для этого хоста"
 
 #: string;16252
 msgid "the certificate was not issued by a trusted authority"
-msgstr ""
+msgstr "сертификат выдан не доверенным центром сертификации"
 
 #: string;16253
 msgid "the certificate has been revoked"
-msgstr ""
+msgstr "сертификат отозван"
 
 #: string;16254
 msgid "the certificate could not be verified"
-msgstr ""
+msgstr "не удалось проверить сертификат"
 
 #: string;16255
 msgid "error 0x%08X"
-msgstr ""
+msgstr "ошибка 0x%08X"
 
 #: string;16256
 msgid "Added \"%s\" to download queue with %i source(s)."
@@ -6122,7 +6122,7 @@ msgstr "Охраняющяя DC++"
 
 #: string;16381
 msgid "IP lists and security rules do not apply to the update download: connecting to %s."
-msgstr ""
+msgstr "IP-списки и правила безопасности не применяются к загрузке обновления: соединение с %s."
 
 #: string;16384
 msgid "Are you sure you want to launch the file \"%s\" ?\\n\\nSome files can be harmful to your computer. Ensure you know what the file is before launching it."
@@ -7395,7 +7395,7 @@ msgstr "источников"
 
 #: string;20138
 msgid "Certificate not trusted"
-msgstr ""
+msgstr "Недоверенный сертификат"
 
 #: string;20210
 msgid "(No Rating)"
@@ -8196,31 +8196,31 @@ msgstr "Загрузки и раздачи только с соединенны�
 
 #: dialog;ctlssettingspage
 msgid "Certificates"
-msgstr ""
+msgstr "Сертификаты"
 
 #: ctlssettingspage;control;1
 msgid "_Server certificates:"
-msgstr ""
+msgstr "Сертификаты _серверов:"
 
 #: ctlssettingspage;control;2
 msgid "Shareaza checks the certificate of every https server it downloads from. When a certificate is not valid:"
-msgstr ""
+msgstr "Shareaza проверяет сертификат каждого https-сервера, с которого загружает. Если сертификат недействителен:"
 
 #: ctlssettingspage;control;5
 msgid "Shareaza upgrades are downloaded only from servers with a valid certificate, whatever this setting."
-msgstr ""
+msgstr "Обновления Shareaza загружаются только с серверов с действительным сертификатом, независимо от этой настройки."
 
 #: ctlssettingspage;control;6
 msgid "_Accepted certificates:"
-msgstr ""
+msgstr "_Принятые сертификаты:"
 
 #: ctlssettingspage;control;7
 msgid "The certificates you accept for a server are remembered. Forget them to be asked again."
-msgstr ""
+msgstr "Сертификаты, принятые вами для сервера, запоминаются. Забудьте их, чтобы вас спросили снова."
 
 #: ctlssettingspage;control;8
 msgid "_Forget accepted certificates"
-msgstr ""
+msgstr "_Забыть принятые сертификаты"
 
 #: cuploadssettingspage;control;2
 msgid "Share NEW partial downloads"
@@ -9241,7 +9241,7 @@ msgstr "Подозрительные"
 
 #: cfiltersearchdlg;control;24
 msgid "Partial sources"
-msgstr ""
+msgstr "Частичные источники"
 
 #: cfiltersearchdlg;control;25 column;comments
 msgid "Comments"
@@ -9481,7 +9481,7 @@ msgstr "_Правило:"
 
 #: csecureruledlg;control;3
 msgid "Network (IP) Address|Content Filter|Network (IPv6) Address"
-msgstr ""
+msgstr "Адрес сети (IP)|Фильтр содержания|Адрес сети (IPv6)"
 
 #: csecureruledlg;control;4
 msgid "Comment:"

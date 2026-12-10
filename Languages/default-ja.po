@@ -2520,11 +2520,11 @@ msgstr "ダウンロードのスループット、スケジューリング、検
 
 #: cinternetsettingsgroup;link;9
 msgid "Certificates:"
-msgstr ""
+msgstr "証明書:"
 
 #: cinternetsettingsgroup;text;10
 msgid "Which https server certificates to accept, and the ones you accepted."
-msgstr ""
+msgstr "受け入れるhttpsサーバーの証明書と、受け入れ済みの証明書を設定します。"
 
 #: cinternetsettingsgroup;link;11
 msgid "Uploads:"
@@ -5268,39 +5268,39 @@ msgstr "作成:"
 
 #: string;8339
 msgid "This source has a free slot"
-msgstr ""
+msgstr "このソースには空きアップロードスロットがあります"
 
 #: string;8340
 msgid "This source accepts direct connections"
-msgstr ""
+msgstr "このソースは直接接続を受け付けます"
 
 #: string;8341
 msgid "This source looks stable"
-msgstr ""
+msgstr "このソースは安定しているようです"
 
 #: string;8342
 msgid "At least one source for this file has a free slot"
-msgstr ""
+msgstr "このファイル用のソースの少なくとも1つに空きアップロードスロットがあります"
 
 #: string;8343
 msgid "At least one source for this file accepts direct connections"
-msgstr ""
+msgstr "このファイル用のソースの少なくとも1つが直接接続を受け付けます"
 
 #: string;8344
 msgid "At least one source for this file looks stable"
-msgstr ""
+msgstr "このファイル用のソースの少なくとも1つが安定しているようです"
 
 #: string;8345
 msgid "This source offers a preview"
-msgstr ""
+msgstr "このソースはプレビューを提供しています"
 
 #: string;8346
 msgid "At least one source for this file offers a preview"
-msgstr ""
+msgstr "このファイル用のソースの少なくとも1つがプレビューを提供しています"
 
 #: string;8347
 msgid "You can browse the files of this source"
-msgstr ""
+msgstr "このソースのファイルを参照できます"
 
 #: string;12999
 msgid "Client %s has a prohibited user agent \"%s\", banning."
@@ -5570,11 +5570,11 @@ msgstr "近隣 %s が不正な長さのプッシュパケットを転送した�
 
 #: string;16204
 msgid "Ignored a query hit from %s: the hit's address %s is blocked by the IP filter."
-msgstr ""
+msgstr "%s からのヒットを無視しました: ヒットのアドレス %s はIPフィルタでブロックされています"
 
 #: string;16205
 msgid "Ignored a UDP query hit from %s: its node address %s differs from the sender."
-msgstr ""
+msgstr "%s からのUDPヒットを無視しました: ノードアドレス %s が送信元と異なります"
 
 #: string;16208
 msgid "Receiving an unexpected query routing table update from neighbour %s."
@@ -5602,91 +5602,91 @@ msgstr "近隣 %s に問い合わせルーチンテーブルを送信中です (
 
 #: string;16214
 msgid "Received /LNI/FW from %s:%lu"
-msgstr ""
+msgstr "%s:%lu から /LNI/FW を受信しました"
 
 #: string;16215
 msgid "Hub %s:%lu sent LNI with firewall flag"
-msgstr ""
+msgstr "ハブ %s:%lu がファイアーウォールフラグ付きのLNIを送信しました"
 
 #: string;16236
 msgid "Failed to acquire the TLS credentials."
-msgstr ""
+msgstr "TLS資格情報を取得できませんでした"
 
 #: string;16237
 msgid "Unable to read the accepted certificates from %s."
-msgstr ""
+msgstr "%s から受け入れ済みの証明書を読み込めませんでした"
 
 #: string;16238
 msgid "the certificate check could not run"
-msgstr ""
+msgstr "証明書の検証を実行できませんでした"
 
 #: string;16239
 msgid "Unable to save the accepted certificates."
-msgstr ""
+msgstr "受け入れ済みの証明書を保存できませんでした"
 
 #: string;16240
 msgid "Refuse the server (recommended)"
-msgstr ""
+msgstr "サーバーを拒否する(推奨)"
 
 #: string;16241
 msgid "Ask me, and remember my answer for the server"
-msgstr ""
+msgstr "確認して、そのサーバーへの回答を記憶する"
 
 #: string;16242
 msgid "Accept the certificate anyway"
-msgstr ""
+msgstr "それでも証明書を受け入れる"
 
 #: string;16243
 msgid "The connection stays encrypted, but anyone on the path can impersonate the server. Only files with a known hash are still verified after download."
-msgstr ""
+msgstr "接続は暗号化されたままですが、経路上の誰でもサーバーになりすますことができます。ダウンロード後に検証されるのは、ハッシュが既知のファイルだけです。"
 
 #: string;16244
 msgid "Forgot %u accepted certificate(s)."
-msgstr ""
+msgstr "受け入れ済みの証明書 %u 件を忘却しました"
 
 #: string;16245
 msgid "%s is not a valid https URL."
-msgstr ""
+msgstr "%s は有効なhttps URLではありません"
 
 #: string;16246
 msgid "Waiting for your decision on the certificate of %s: %s."
-msgstr ""
+msgstr "%s の証明書についての判断を待っています: %s"
 
 #: string;16247
 msgid "The certificate of %s cannot be trusted: %s.\\n\\nSHA-256 fingerprint:\\n%s\\n\\nSuch a certificate does not prove who the server is: anyone between you and the server could read or change what you download.\\n\\nTrust this certificate for this server from now on, and download from it?"
-msgstr ""
+msgstr "%s の証明書は信頼できません: %s。\\n\\nSHA-256 フィンガープリント:\\n%s\\n\\nこのような証明書はサーバーが誰であるかを証明しません。あなたとサーバーの間にいる誰もが、ダウンロードする内容を読んだり変更したりできます。\\n\\n今後このサーバーに対してこの証明書を信頼し、ダウンロードしますか?"
 
 #: string;16248
 msgid "TLS handshake with %s failed: %s."
-msgstr ""
+msgstr "%s とのTLSハンドシェイクに失敗しました: %s"
 
 #: string;16249
 msgid "Rejected the certificate of %s: %s."
-msgstr ""
+msgstr "%s の証明書を拒否しました: %s"
 
 #: string;16250
 msgid "the certificate has expired or is not yet valid"
-msgstr ""
+msgstr "証明書の有効期限が切れているか、まだ有効になっていません"
 
 #: string;16251
 msgid "the certificate was not issued for this host"
-msgstr ""
+msgstr "証明書はこのホスト用に発行されたものではありません"
 
 #: string;16252
 msgid "the certificate was not issued by a trusted authority"
-msgstr ""
+msgstr "証明書は信頼された機関によって発行されたものではありません"
 
 #: string;16253
 msgid "the certificate has been revoked"
-msgstr ""
+msgstr "証明書は失効しています"
 
 #: string;16254
 msgid "the certificate could not be verified"
-msgstr ""
+msgstr "証明書を検証できませんでした"
 
 #: string;16255
 msgid "error 0x%08X"
-msgstr ""
+msgstr "エラー 0x%08X"
 
 #: string;16256
 msgid "Added \"%s\" to download queue with %i source(s)."
@@ -6192,7 +6192,7 @@ msgstr "eDonkeyガード"
 
 #: string;16381
 msgid "IP lists and security rules do not apply to the update download: connecting to %s."
-msgstr ""
+msgstr "IPリストとセキュリティ規則はアップデートのダウンロードには適用されません: %s に接続しています"
 
 #: string;16384
 msgid "Are you sure you want to launch the file \"%s\" ?\\n\\nSome files can be harmful to your computer. Ensure you know what the file is before launching it."
@@ -7475,7 +7475,7 @@ msgstr "ソース"
 
 #: string;20138
 msgid "Certificate not trusted"
-msgstr ""
+msgstr "信頼されていない証明書"
 
 #: string;20210
 msgid "(No Rating)"
@@ -8282,31 +8282,31 @@ msgstr "接続済みのネットワークでしかアップロード・ダウン
 
 #: dialog;ctlssettingspage
 msgid "Certificates"
-msgstr ""
+msgstr "証明書"
 
 #: ctlssettingspage;control;1
 msgid "_Server certificates:"
-msgstr ""
+msgstr "サーバー証明書(_S):"
 
 #: ctlssettingspage;control;2
 msgid "Shareaza checks the certificate of every https server it downloads from. When a certificate is not valid:"
-msgstr ""
+msgstr "Shareazaはダウンロード元のすべてのhttpsサーバーの証明書を確認します。証明書が有効でない場合:"
 
 #: ctlssettingspage;control;5
 msgid "Shareaza upgrades are downloaded only from servers with a valid certificate, whatever this setting."
-msgstr ""
+msgstr "Shareazaのアップグレードは、この設定にかかわらず、有効な証明書を持つサーバーからのみダウンロードされます。"
 
 #: ctlssettingspage;control;6
 msgid "_Accepted certificates:"
-msgstr ""
+msgstr "受け入れ済みの証明書(_A):"
 
 #: ctlssettingspage;control;7
 msgid "The certificates you accept for a server are remembered. Forget them to be asked again."
-msgstr ""
+msgstr "サーバーに対して受け入れた証明書は記憶されます。再度確認されるようにするには、忘却してください。"
 
 #: ctlssettingspage;control;8
 msgid "_Forget accepted certificates"
-msgstr ""
+msgstr "受け入れ済みの証明書を忘却する(_F)"
 
 #: cuploadssettingspage;control;2
 msgid "Share NEW partial downloads"
@@ -9327,7 +9327,7 @@ msgstr "不審なファイル"
 
 #: cfiltersearchdlg;control;24
 msgid "Partial sources"
-msgstr ""
+msgstr "部分ソース"
 
 #: cfiltersearchdlg;control;25 column;comments
 msgid "Comments"
@@ -9567,7 +9567,7 @@ msgstr "規則(_R):"
 
 #: csecureruledlg;control;3
 msgid "Network (IP) Address|Content Filter|Network (IPv6) Address"
-msgstr ""
+msgstr "ネットワーク(IP) アドレス|内容フィルタ|ネットワーク(IPv6) アドレス"
 
 #: csecureruledlg;control;4
 msgid "Comment:"
