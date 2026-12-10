@@ -10,7 +10,7 @@ with the original Shareaza's packages:
 |---|---|---|
 | winget | `Prev-I.Shareaza` | `microsoft/winget-pkgs` |
 | Chocolatey | `shareaza-previ` | community.chocolatey.org |
-| Scoop | `shareaza-previ` | `ScoopInstaller/Extras` |
+| Scoop | `shareaza-previ` | [`Prev-I/scoop-bucket`](https://github.com/Prev-I/scoop-bucket) |
 
 The display title is "Shareaza (Prev-I fork)". The installer keeps the
 original's identity (`AppId=Shareaza`, uninstall key `Shareaza_is1`). So it
@@ -85,9 +85,12 @@ Chocolatey. Run `choco pack` in `out/chocolatey/shareaza-previ`, then
 A moderator reviews the package before it is listed. The nuspec says plainly
 that the package is unofficial.
 
-Scoop. Copy `shareaza-previ.json` to `bucket/` in a fork of
-`ScoopInstaller/Extras` and open a pull request. The Extras policy asks for
-software that is notable and has a stable release. Be ready to explain the fork.
+Scoop. The package lives in the fork's own bucket,
+[`Prev-I/scoop-bucket`](https://github.com/Prev-I/scoop-bucket), not in
+`ScoopInstaller/Extras`: Extras asks for at least 100 GitHub stars or 50 forks
+before it accepts a package request. The rendered `shareaza-previ.json` is
+committed to `bucket/` there. Users add the bucket once with
+`scoop bucket add prev-i https://github.com/Prev-I/scoop-bucket`.
 
 The installers are not code-signed. Windows SmartScreen therefore warns when
 winget runs one, and a moderator may ask about it. On the CI runner the
@@ -97,6 +100,10 @@ SmartScreen policy off alone does not help.
 
 ## Later releases
 
+First run the packaging test against the new tag (`workflow_dispatch` of
+`packaging-test.yml` with `tag`), and submit the files from its
+`rendered-<tag>` artifact only after it passes.
+
 winget. One pull request per release. Render the new tag and copy the new
 version folder as it is, with the same pull request paragraph about
 `ProductCode`. Do not use `wingetcreate update` or `komac`; if one was used,
@@ -104,9 +111,12 @@ remove any `ProductCode` it added.
 
 Chocolatey. Render, pack and `choco push` again for each release.
 
-Scoop. Nothing to do. The Extras bot runs `checkver` and `autoupdate`. They find
-the release through the GitHub API, read the date from the asset name, and take
-the hashes from `SHA256SUMS.txt`.
+Scoop. Commit the rendered `shareaza-previ.json` to `bucket/` in
+`Prev-I/scoop-bucket`, replacing the old one. The bucket has no update bot:
+Scoop's `autoupdate` changes only the version, URLs and hashes, so a manifest it
+wrote would keep the previous release's notes and uninstaller script, which no
+CI run tested with the new release. The manifest still carries `checkver` and
+`autoupdate`, which the packaging test checks against the release it renders.
 
 ## Scoop installs by extraction
 
