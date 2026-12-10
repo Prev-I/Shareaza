@@ -810,11 +810,11 @@ BOOL CG2Neighbour::OnLNI(CG2Packet* pPacket)
 				nPort = htons( m_pHost.sin_port );
 			}
 
-			theApp.Message( MSG_INFO, _T("Received /LNI/FW from %s:%lu"),
+			theApp.Message( MSG_INFO, IDS_PROTOCOL_LNI_FIREWALL,
 				(LPCTSTR)sAddress, nPort );
 
 			if ( m_nNodeType == ntHub )
-				theApp.Message( MSG_ERROR, _T("Hub %s:%lu sent LNI with firewall flag"),
+				theApp.Message( MSG_ERROR, IDS_PROTOCOL_HUB_LNI_FIREWALL,
 				(LPCTSTR)sAddress, nPort );
 		
 			m_bFirewalled = TRUE;

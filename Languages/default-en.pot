@@ -4876,6 +4876,14 @@ msgstr ""
 msgid "Sending query routing table to neighbour %s (%i bit = %lu[%i], %i%% full)"
 msgstr ""
 
+#: string;16214
+msgid "Received /LNI/FW from %s:%lu"
+msgstr ""
+
+#: string;16215
+msgid "Hub %s:%lu sent LNI with firewall flag"
+msgstr ""
+
 #: string;16256
 msgid "Added \"%s\" to download queue with %i source(s)."
 msgstr ""
