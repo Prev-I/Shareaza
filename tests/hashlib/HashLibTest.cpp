@@ -22,9 +22,7 @@
 // Console test for HashLib.dll, the file hashing library: SHA1, MD4, MD5, the
 // Tiger tree root (TTH) and ED2K. Every case in the table below is hashed
 // under several chunk sizes, and each run must give the expected digest. The
-// Win32 build of HashLib runs assembly (HASHLIB_USE_ASM) unless it is built
-// with /p:HashLibUseAsm=false; the x64 build runs C++. The same table checks
-// every variant.
+// Win32 and x64 builds of HashLib run the same C++ code and the same table.
 //
 // SHA1, MD4, MD5 and ED2K values come from gen_vectors.py; its output is the
 // block between the GENERATED markers. TTH values are base32 (RFC 4648, no
@@ -36,10 +34,6 @@
 //
 // Exits 0 if every run passes, 1 otherwise. --bench exits 0, or 1 if a digest
 // differs between runs; 2 means a bad argument or not enough memory.
-
-#ifndef HASHLIBTEST_ASM
-#define HASHLIBTEST_ASM 0
-#endif
 
 #include <windows.h>
 
@@ -207,7 +201,7 @@ const Case kCases[] =
 		"L66Q4YVNAFWVS23X2HJIRA5ZJ7WXR3F26RSASFA" },
 	{ "tth-rep-A-1025", Algo::TTH, Input::Repeat( 'A', 1025 ),
 		"PZMRYHGY6LTBEH63ZWAHDORHSYTLO4LEFUIKHWY" },
-	// TTH: pins HashLib's result; Win32 (assembly) and x64 (C++) builds must agree.
+	// TTH: pins HashLib's result; the Win32 and x64 builds must agree.
 	{ "tth-pattern-2048", Algo::TTH, Input::Pattern( 2048 ),
 		"GGBYIH5B3CLZHRIKZLCKVUM4XY2HM3IB75UWF2A" },
 	{ "tth-pattern-3073", Algo::TTH, Input::Pattern( 3073 ),
@@ -499,13 +493,11 @@ int RunBench(uint32 nMiB)
 {
 #ifdef _WIN64
 	const char* szPlatform = "x64";
-	const bool bAsm = false;	// x64 builds never use the assembly
 #else
 	const char* szPlatform = "Win32";
-	const bool bAsm = HASHLIBTEST_ASM != 0;
 #endif
-	printf( "HashLibTest bench: platform %s, assembly %s, %u MiB, %d runs\n",
-		szPlatform, bAsm ? "yes" : "no", nMiB, kBenchRuns );
+	printf( "HashLibTest bench: platform %s, %u MiB, %d runs\n",
+		szPlatform, nMiB, kBenchRuns );
 
 	std::vector<uint8> oData;
 	try

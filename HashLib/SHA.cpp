@@ -25,10 +25,6 @@
 #include "HashLib.h"
 
 
-#ifdef HASHLIB_USE_ASM
-extern "C" void __stdcall SHA1_Add_p5(CSHA::SHA1State*, const void* pData, std::size_t nLength);
-#endif
-
 const unsigned char hashPadding[ 64 ] = {
 	0x80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
@@ -67,15 +63,6 @@ void CSHA::Finish()
 		+ ( index < m_State.blockSize - sizeof( bits ) ? 0 : m_State.blockSize ) );
 	Add( &bits, sizeof( bits ) );
 }
-
-#ifdef HASHLIB_USE_ASM
-
-void CSHA::Add(const void* pData, std::size_t nLength)
-{
-	SHA1_Add_p5( &m_State, pData, nLength );
-}
-
-#else // HASHLIB_USE_ASM
 
 namespace
 {
@@ -275,8 +262,6 @@ void CSHA::Add(const void* pData, std::size_t nLength)
 	if ( nLength )
 		std::memcpy( m_State.m_oBuffer, input, nLength );
 }
-
-#endif // HASHLIB_USE_ASM
 
 // ---------------------------------------------------------------------------
 // Copyright (c) 2002, Dr Brian Gladman <brg@gladman.me.uk>, Worcester, UK.

@@ -36,5 +36,3 @@
 
 #include <windows.h>
 #include <algorithm>
-
-// define HASHLIB_USE_ASM for assembler use (several times faster)
