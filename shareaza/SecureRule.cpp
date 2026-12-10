@@ -820,7 +820,7 @@ void CSecureRule::ToList(CLiveList* pLiveList, int nCount, DWORD tNow) const
 		if ( m_nIPv6PrefixLen >= 128 )
 			pItem->Set( 0, IPv6ToString( &m_nIPv6 ) );
 		else
-			pItem->Format( 0, _T("%s/%i"), IPv6ToString( &m_nIPv6 ), m_nIPv6PrefixLen );
+			pItem->Format( 0, _T("%s/%i"), IPv6ToString( &m_nIPv6 ).GetString(), m_nIPv6PrefixLen );
 	}
 	else
 	{

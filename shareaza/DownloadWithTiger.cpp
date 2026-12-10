@@ -801,7 +801,7 @@ void CDownloadWithTiger::FindZerosRangesHashset()
 			if ( !m_pHashsetBlock[i] && m_pHashset.IsZeroBlock( i ) )
 			{
 				if ( nLength == 0 )
-					nOffset = ED2K_PART_SIZE * i;
+					nOffset = (QWORD)ED2K_PART_SIZE * i;
 				
 				nLength +=  ED2K_PART_SIZE;
 			}
@@ -837,7 +837,7 @@ void CDownloadWithTiger::FindZerosRangesTreeTiger()
 			if ( !m_pTigerBlock[i] && m_pTigerTree.IsZeroBlock( i ) )
 			{
 				if ( nLength == 0 )
-					nOffset = nBlockLength * i;
+					nOffset = (QWORD)nBlockLength * i;
 
 				nLength += nBlockLength;
 			}

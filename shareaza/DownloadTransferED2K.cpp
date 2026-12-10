@@ -319,7 +319,7 @@ BOOL CDownloadTransferED2K::OnFileStatus(CEDPacket* pPacket)
 			{
 				if ( nByte & ( 1 << nBit ) )
 				{
-					QWORD nFrom = ED2K_PART_SIZE * nBlock;
+					QWORD nFrom = (QWORD)ED2K_PART_SIZE * nBlock;
 					QWORD nTo = nFrom + ED2K_PART_SIZE;
 					nTo = min( nTo, m_pDownload->m_nSize );
 

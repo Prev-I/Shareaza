@@ -456,7 +456,7 @@ void CDownloadWithTorrent::FindZerosRangesTorrent()
 			if ( !m_pTorrentBlock[i] && m_pTorrent.IsZeroBlock( i ) )
 			{
 				if ( nLength == 0 )
-					nOffset = m_nTorrentSize * i;
+					nOffset = (QWORD)m_nTorrentSize * i;
 
 				nLength += m_nTorrentSize;
 			}
