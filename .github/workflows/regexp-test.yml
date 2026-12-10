@@ -12,11 +12,13 @@ on:
     paths:
       - 'RegExp/**'
       - 'tests/regexp/**'
+      - 'tests/common/case_table.h'
       - '.github/workflows/regexp-test.yml'
   pull_request:
     paths:
       - 'RegExp/**'
       - 'tests/regexp/**'
+      - 'tests/common/case_table.h'
       - '.github/workflows/regexp-test.yml'
 
 permissions:
