@@ -163,8 +163,8 @@ protected:
 	BOOL				RunWebCacheFile();
 	BOOL				SendWebCacheRequest(const CString& strURL);
 	BOOL				EnoughServices() const;
-	void				AddDefaults(BOOL bBeyondCap = FALSE);
-	void				MergeNewDefaults();
+	BOOL				AddDefaults(BOOL bBeyondCap = FALSE);
+	BOOL				MergeNewDefaults();
 	void				MergeURLs();
 
 	friend class CDiscoveryService;

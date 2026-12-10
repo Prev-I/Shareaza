@@ -500,12 +500,13 @@ BOOL CDiscoveryServices::Load()
 	else
 		theApp.Message( MSG_ERROR, _T("Failed to load discovery service list: %s"), (LPCTSTR)strFile );
 
-	// Merge a newer default list into this install once: new caches, lifted bans
+	// Merge a newer default list into this install once: new caches, lifted bans.
+	// Marked done only once the default list was read and the result saved, so a
+	// failed merge is retried next start. A repeated merge adds nothing already listed.
 	if ( Settings.Discovery.DefaultsVersion < DISCOVERY_DEFAULTS_VERSION )
 	{
-		MergeNewDefaults();
-		Settings.Discovery.DefaultsVersion = DISCOVERY_DEFAULTS_VERSION;
-		Save();
+		if ( MergeNewDefaults() && Save() )
+			Settings.Discovery.DefaultsVersion = DISCOVERY_DEFAULTS_VERSION;
 	}
 
 	// Check we have the minimum number of services (in case of file corruption, etc)
@@ -522,7 +523,9 @@ BOOL CDiscoveryServices::Load()
 // and its bans applied by AddDefaults(), which otherwise runs only when the list runs short.
 // Caches whose ban was lifted are first converted in place from blocked to G2 web caches, so
 // AddDefaults() finds them listed and no cache is dropped. Defaults go past the CacheCount cap.
-void CDiscoveryServices::MergeNewDefaults()
+// The lock is held throughout, so Add() cannot give up on a lock timeout. Returns FALSE when
+// DefaultServices.dat could not be read.
+BOOL CDiscoveryServices::MergeNewDefaults()
 {
 	static LPCTSTR const pszUnbanned[] =
 	{
@@ -554,9 +557,9 @@ void CDiscoveryServices::MergeNewDefaults()
 				}
 			}
 		}
-	}
 
-	AddDefaults( TRUE );
+		return AddDefaults( TRUE );
+	}
 }
 
 BOOL CDiscoveryServices::Save()
@@ -650,8 +653,8 @@ void CDiscoveryServices::Serialize(CArchive& ar)
 				pService->Serialize( ar, nVersion );
 				if ( pService->m_nType == CDiscoveryService::dsWebCache && HasQueryOrFragment( pService->m_sAddress ) )
 				{
-					// Saved before such addresses were refused: drop it
-					theApp.Message( MSG_DEBUG, _T("[DiscoveryServices] Dropped stored web cache with a query or fragment: %s"), (LPCTSTR)pService->m_sAddress );
+					// Saved before such addresses were refused: drop it, and say so
+					theApp.Message( MSG_NOTICE, _T("Removed web cache from the discovery list, as its address has a query or fragment: %s"), (LPCTSTR)pService->m_sAddress );
 					continue;
 				}
 				m_pList.AddTail( pService.release() );
@@ -716,7 +719,7 @@ BOOL CDiscoveryServices::EnoughServices() const
 //////////////////////////////////////////////////////////////////////
 // CDiscoveryServices defaults
 
-void CDiscoveryServices::AddDefaults(BOOL bBeyondCap)
+BOOL CDiscoveryServices::AddDefaults(BOOL bBeyondCap)
 {
 	// Reset on every exit path
 	struct CBeyondCapGuard
@@ -793,6 +796,7 @@ void CDiscoveryServices::AddDefaults(BOOL bBeyondCap)
 			}
 
 			theApp.Message( MSG_DEBUG, _T( "[DiscoveryServices] Loaded %d services." ), nCount );
+			return TRUE;
 		}
 		catch ( CException* pException )
 		{
@@ -803,6 +807,8 @@ void CDiscoveryServices::AddDefaults(BOOL bBeyondCap)
 	}
 	else
 		theApp.Message( MSG_ERROR, _T("Failed to load discovery service list: %s"), (LPCTSTR)strFile );
+
+	return FALSE;
 }
 
 //////////////////////////////////////////////////////////////////////
