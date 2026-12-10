@@ -77,9 +77,20 @@ void CMD4::Add(const void* pData, std::size_t nLength)
 
 #else // HASHLIB_USE_ASM
 
+#include <atomic>
+
+// Performance only. The signal fences keep the compiler from adding the
+// message word after the round function, where it lengthens the chain from one
+// step to the next. A signal fence emits no instruction and cannot change the
+// result: the additions are modulo 2^32 and may be done in any order, so a
+// compiler that ignores the fences loses speed, not correctness. Tuned for
+// MSVC v143 on Win32. They hold only while the word is added straight from
+// memory, which needs the data pointer in a register: Compress keeps the block
+// loop out of Add for that reason.
+
 namespace
 {
-	// Constants for MD4 Transform
+	// MD4 shift amounts
 	template< uint32 tier, uint32 stage > struct S;
 	template<> struct S< 0, 0 > { static const uint32 value = 3; };
 	template<> struct S< 0, 1 > { static const uint32 value = 7; };
@@ -101,7 +112,9 @@ namespace
 	{
 		static const uint32 x = round;
 		static const uint8 s = S< 0, round % 4 >::value;
-		a += ( d ^ ( b & ( c ^ d ) ) ) + transformFromLE( data[ x ] );
+		a += transformFromLE( data[ x ] );
+		std::atomic_signal_fence( std::memory_order_seq_cst );
+		a += d ^ ( b & ( c ^ d ) );
 		a = rotateLeft( a, s );
 	}
 	// G transformation
@@ -110,7 +123,9 @@ namespace
 	{
 		static const uint32 x = ( round % 4 ) * 4 + ( round / 4 );
 		static const uint8 s = S< 1, round % 4 >::value;
-		a += ( ( b & c ) | ( d & ( b | c ) ) ) + transformFromLE( data[ x ] ) + 0x5a827999u;
+		a += transformFromLE( data[ x ] ) + 0x5a827999u;
+		std::atomic_signal_fence( std::memory_order_seq_cst );
+		a += ( b & ( c | d ) ) | ( c & d );
 		a = rotateLeft( a, s );
 	}
 	// H transformation
@@ -120,75 +135,84 @@ namespace
 		static const uint32 x = ( round % 2 ) * 8 + ( round / 2 % 2 ) * 4
 			+ ( round / 4 % 2 ) * 2 + ( round / 8 );
 		static const uint8 s = S< 2, round % 4 >::value;
-		a += ( b ^ c ^ d ) + transformFromLE( data[ x ] ) + 0x6ed9eba1u;
+		a += transformFromLE( data[ x ] ) + 0x6ed9eba1u;
+		std::atomic_signal_fence( std::memory_order_seq_cst );
+		a += b ^ ( c ^ d );
 		a = rotateLeft( a, s );
 	}
+
+	// MD4 compression function over nBlocks consecutive 64-byte blocks.
+	void Compress(uint32* state, const uint32* data, std::size_t nBlocks)
+	{
+		uint32 a = state[ 0 ];
+		uint32 b = state[ 1 ];
+		uint32 c = state[ 2 ];
+		uint32 d = state[ 3 ];
+
+		for ( ; nBlocks; --nBlocks, data += 16 )
+		{
+			F<  0 >( data, a, b, c, d );
+			F<  1 >( data, d, a, b, c );
+			F<  2 >( data, c, d, a, b );
+			F<  3 >( data, b, c, d, a );
+			F<  4 >( data, a, b, c, d );
+			F<  5 >( data, d, a, b, c );
+			F<  6 >( data, c, d, a, b );
+			F<  7 >( data, b, c, d, a );
+			F<  8 >( data, a, b, c, d );
+			F<  9 >( data, d, a, b, c );
+			F< 10 >( data, c, d, a, b );
+			F< 11 >( data, b, c, d, a );
+			F< 12 >( data, a, b, c, d );
+			F< 13 >( data, d, a, b, c );
+			F< 14 >( data, c, d, a, b );
+			F< 15 >( data, b, c, d, a );
+
+			G<  0 >( data, a, b, c, d );
+			G<  1 >( data, d, a, b, c );
+			G<  2 >( data, c, d, a, b );
+			G<  3 >( data, b, c, d, a );
+			G<  4 >( data, a, b, c, d );
+			G<  5 >( data, d, a, b, c );
+			G<  6 >( data, c, d, a, b );
+			G<  7 >( data, b, c, d, a );
+			G<  8 >( data, a, b, c, d );
+			G<  9 >( data, d, a, b, c );
+			G< 10 >( data, c, d, a, b );
+			G< 11 >( data, b, c, d, a );
+			G< 12 >( data, a, b, c, d );
+			G< 13 >( data, d, a, b, c );
+			G< 14 >( data, c, d, a, b );
+			G< 15 >( data, b, c, d, a );
+
+			H<  0 >( data, a, b, c, d );
+			H<  1 >( data, d, a, b, c );
+			H<  2 >( data, c, d, a, b );
+			H<  3 >( data, b, c, d, a );
+			H<  4 >( data, a, b, c, d );
+			H<  5 >( data, d, a, b, c );
+			H<  6 >( data, c, d, a, b );
+			H<  7 >( data, b, c, d, a );
+			H<  8 >( data, a, b, c, d );
+			H<  9 >( data, d, a, b, c );
+			H< 10 >( data, c, d, a, b );
+			H< 11 >( data, b, c, d, a );
+			H< 12 >( data, a, b, c, d );
+			H< 13 >( data, d, a, b, c );
+			H< 14 >( data, c, d, a, b );
+			H< 15 >( data, b, c, d, a );
+
+			a += state[ 0 ];
+			b += state[ 1 ];
+			c += state[ 2 ];
+			d += state[ 3 ];
+			state[ 0 ] = a;
+			state[ 1 ] = b;
+			state[ 2 ] = c;
+			state[ 3 ] = d;
+		}
+	}
 } // namespace
-
-// MD4 basic transformation. Transforms state based on block.
-void CMD4::Transform(const uint32* data)
-{
-	uint32 a = m_State.m_nState[ 0 ];
-	uint32 b = m_State.m_nState[ 1 ];
-	uint32 c = m_State.m_nState[ 2 ];
-	uint32 d = m_State.m_nState[ 3 ];
-
-	F<  0 >( data, a, b, c, d );
-	F<  1 >( data, d, a, b, c );
-	F<  2 >( data, c, d, a, b );
-	F<  3 >( data, b, c, d, a );
-	F<  4 >( data, a, b, c, d );
-	F<  5 >( data, d, a, b, c );
-	F<  6 >( data, c, d, a, b );
-	F<  7 >( data, b, c, d, a );
-	F<  8 >( data, a, b, c, d );
-	F<  9 >( data, d, a, b, c );
-	F< 10 >( data, c, d, a, b );
-	F< 11 >( data, b, c, d, a );
-	F< 12 >( data, a, b, c, d );
-	F< 13 >( data, d, a, b, c );
-	F< 14 >( data, c, d, a, b );
-	F< 15 >( data, b, c, d, a );
-
-	G<  0 >( data, a, b, c, d );
-	G<  1 >( data, d, a, b, c );
-	G<  2 >( data, c, d, a, b );
-	G<  3 >( data, b, c, d, a );
-	G<  4 >( data, a, b, c, d );
-	G<  5 >( data, d, a, b, c );
-	G<  6 >( data, c, d, a, b );
-	G<  7 >( data, b, c, d, a );
-	G<  8 >( data, a, b, c, d );
-	G<  9 >( data, d, a, b, c );
-	G< 10 >( data, c, d, a, b );
-	G< 11 >( data, b, c, d, a );
-	G< 12 >( data, a, b, c, d );
-	G< 13 >( data, d, a, b, c );
-	G< 14 >( data, c, d, a, b );
-	G< 15 >( data, b, c, d, a );
-
-	H<  0 >( data, a, b, c, d );
-	H<  1 >( data, d, a, b, c );
-	H<  2 >( data, c, d, a, b );
-	H<  3 >( data, b, c, d, a );
-	H<  4 >( data, a, b, c, d );
-	H<  5 >( data, d, a, b, c );
-	H<  6 >( data, c, d, a, b );
-	H<  7 >( data, b, c, d, a );
-	H<  8 >( data, a, b, c, d );
-	H<  9 >( data, d, a, b, c );
-	H< 10 >( data, c, d, a, b );
-	H< 11 >( data, b, c, d, a );
-	H< 12 >( data, a, b, c, d );
-	H< 13 >( data, d, a, b, c );
-	H< 14 >( data, c, d, a, b );
-	H< 15 >( data, b, c, d, a );
-	
-	m_State.m_nState[ 0 ] += a;
-	m_State.m_nState[ 1 ] += b;
-	m_State.m_nState[ 2 ] += c;
-	m_State.m_nState[ 3 ] += d;
-}
 
 void CMD4::Add(const void* pData, std::size_t nLength)
 {
@@ -209,14 +233,13 @@ void CMD4::Add(const void* pData, std::size_t nLength)
 			std::memcpy( m_State.m_oBuffer + index, input, m_State.blockSize - index );
 			nLength -= m_State.blockSize - index;
 			input += m_State.blockSize - index;
-			Transform( reinterpret_cast< const uint32* >( m_State.m_oBuffer ) );
+			Compress( m_State.m_nState, reinterpret_cast< const uint32* >( m_State.m_oBuffer ), 1 );
 		}
 	}
-	// Transform as many times as possible using the original data stream
-	const char* const end = input + nLength - nLength % m_State.blockSize;
+	// Compress as many whole blocks as possible straight from the input
+	Compress( m_State.m_nState, reinterpret_cast< const uint32* >( input ), nLength / m_State.blockSize );
+	input += nLength - nLength % m_State.blockSize;
 	nLength %= m_State.blockSize;
-	for ( ; input != end; input += m_State.blockSize )
-		Transform( reinterpret_cast< const uint32* >( input ) );
 	// Buffer remaining input
 	if ( nLength )
 		std::memcpy( m_State.m_oBuffer, input, nLength );

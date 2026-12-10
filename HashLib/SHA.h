@@ -40,18 +40,6 @@ public:
 
 	void GetHash(__in_bcount(20) uchar* pHash) const;
 
-#ifndef HASHLIB_USE_ASM
-	struct TransformArray
-	{
-		__forceinline TransformArray(const uint32* const buffer);
-		__forceinline uint32 operator[](uint32 index) const
-		{
-			return m_buffer[ index ];
-		}
-		uint32 m_buffer[ 80 ];
-	};
-#endif
-
 	struct SHA1State
 	{
 		static const size_t	blockSize = 64;
@@ -62,8 +50,4 @@ public:
 
 private:
 	SHA1State m_State;
-
-#ifndef HASHLIB_USE_ASM
-	__forceinline void Transform(const TransformArray w);
-#endif
 };

@@ -77,9 +77,20 @@ void CMD5::Add(const void* pData, std::size_t nLength)
 
 #else // HASHLIB_USE_ASM
 
+#include <atomic>
+
+// Performance only. The signal fences keep the compiler from adding the
+// message word after the round function, where it lengthens the chain from one
+// step to the next. A signal fence emits no instruction and cannot change the
+// result: the additions are modulo 2^32 and may be done in any order, so a
+// compiler that ignores the fences loses speed, not correctness. Tuned for
+// MSVC v143 on Win32. They hold only while the word is added straight from
+// memory, which needs the data pointer in a register: Compress keeps the block
+// loop out of Add for that reason.
+
 namespace
 {
-	// Constants for Transform routine.
+	// MD5 shift amounts
 	template< uint32 tier, uint32 stage > struct S;
 	template<> struct S< 0, 0 > { static const uint32 value = 7; };
 	template<> struct S< 0, 1 > { static const uint32 value = 12; };
@@ -104,7 +115,9 @@ namespace
 	{
 		static const uint32 x = round;
 		static const uint32 s = S< 0, round % 4 >::value;
-		a += ( d ^ ( b & ( c ^ d ) ) ) + transformFromLE( data[ x ] ) + magic;
+		a += transformFromLE( data[ x ] ) + magic;
+		std::atomic_signal_fence( std::memory_order_seq_cst );
+		a += d ^ ( b & ( c ^ d ) );
 		a = rotateLeft( a, s ) + b;
 	}
 	// G transformation
@@ -113,7 +126,9 @@ namespace
 	{
 		static const uint32 x = ( 1 + ( round & 3 ) * 5 + ( round & 12 ) ) & 15;
 		static const uint32 s = S< 1, round % 4 >::value;
-		a += ( c ^ ( d & ( b ^ c ) ) ) + transformFromLE( data[ x ] ) + magic;
+		a += transformFromLE( data[ x ] ) + magic;
+		std::atomic_signal_fence( std::memory_order_seq_cst );
+		a += ( b & d ) | ( c & ~d );
 		a = rotateLeft( a, s ) + b;
 	}
 	// H transformation
@@ -122,7 +137,9 @@ namespace
 	{
 		static const uint32 x = ( 5 + ( round & 7 ) * 3 + ( round & 8 ) ) & 15;
 		static const uint32 s = S< 2, round % 4 >::value;
-		a += ( b ^ c ^ d ) + transformFromLE( data[ x ] ) + magic;
+		a += transformFromLE( data[ x ] ) + magic;
+		std::atomic_signal_fence( std::memory_order_seq_cst );
+		a += b ^ ( c ^ d );
 		a = rotateLeft( a, s ) + b;
 	}
 	// I transformation
@@ -131,92 +148,101 @@ namespace
 	{
 		static const uint32 x = ( ( round & 3 ) * 7 + ( round & 4 ) * 3 + ( round & 8 ) ) & 15;
 		static const uint32 s = S< 3, round % 4 >::value;
-		a += ( c ^ ( b | ~d ) ) + transformFromLE( data[ x ] ) + magic;
+		a += transformFromLE( data[ x ] ) + magic;
+		std::atomic_signal_fence( std::memory_order_seq_cst );
+		a += c ^ ( b | ~d );
 		a = rotateLeft( a, s ) + b;
 	}
+
+	// MD5 compression function over nBlocks consecutive 64-byte blocks.
+	void Compress(uint32* state, const uint32* data, std::size_t nBlocks)
+	{
+		uint32 a = state[ 0 ];
+		uint32 b = state[ 1 ];
+		uint32 c = state[ 2 ];
+		uint32 d = state[ 3 ];
+
+		for ( ; nBlocks; --nBlocks, data += 16 )
+		{
+			F<  0, 0xd76aa478 >( data, a, b, c, d );
+			F<  1, 0xe8c7b756 >( data, d, a, b, c );
+			F<  2, 0x242070db >( data, c, d, a, b );
+			F<  3, 0xc1bdceee >( data, b, c, d, a );
+			F<  4, 0xf57c0faf >( data, a, b, c, d );
+			F<  5, 0x4787c62a >( data, d, a, b, c );
+			F<  6, 0xa8304613 >( data, c, d, a, b );
+			F<  7, 0xfd469501 >( data, b, c, d, a );
+			F<  8, 0x698098d8 >( data, a, b, c, d );
+			F<  9, 0x8b44f7af >( data, d, a, b, c );
+			F< 10, 0xffff5bb1 >( data, c, d, a, b );
+			F< 11, 0x895cd7be >( data, b, c, d, a );
+			F< 12, 0x6b901122 >( data, a, b, c, d );
+			F< 13, 0xfd987193 >( data, d, a, b, c );
+			F< 14, 0xa679438e >( data, c, d, a, b );
+			F< 15, 0x49b40821 >( data, b, c, d, a );
+
+			G<  0, 0xf61e2562 >( data, a, b, c, d );
+			G<  1, 0xc040b340 >( data, d, a, b, c );
+			G<  2, 0x265e5a51 >( data, c, d, a, b );
+			G<  3, 0xe9b6c7aa >( data, b, c, d, a );
+			G<  4, 0xd62f105d >( data, a, b, c, d );
+			G<  5, 0x02441453 >( data, d, a, b, c );
+			G<  6, 0xd8a1e681 >( data, c, d, a, b );
+			G<  7, 0xe7d3fbc8 >( data, b, c, d, a );
+			G<  8, 0x21e1cde6 >( data, a, b, c, d );
+			G<  9, 0xc33707d6 >( data, d, a, b, c );
+			G< 10, 0xf4d50d87 >( data, c, d, a, b );
+			G< 11, 0x455a14ed >( data, b, c, d, a );
+			G< 12, 0xa9e3e905 >( data, a, b, c, d );
+			G< 13, 0xfcefa3f8 >( data, d, a, b, c );
+			G< 14, 0x676f02d9 >( data, c, d, a, b );
+			G< 15, 0x8d2a4c8a >( data, b, c, d, a );
+
+			H<  0, 0xfffa3942 >( data, a, b, c, d );
+			H<  1, 0x8771f681 >( data, d, a, b, c );
+			H<  2, 0x6d9d6122 >( data, c, d, a, b );
+			H<  3, 0xfde5380c >( data, b, c, d, a );
+			H<  4, 0xa4beea44 >( data, a, b, c, d );
+			H<  5, 0x4bdecfa9 >( data, d, a, b, c );
+			H<  6, 0xf6bb4b60 >( data, c, d, a, b );
+			H<  7, 0xbebfbc70 >( data, b, c, d, a );
+			H<  8, 0x289b7ec6 >( data, a, b, c, d );
+			H<  9, 0xeaa127fa >( data, d, a, b, c );
+			H< 10, 0xd4ef3085 >( data, c, d, a, b );
+			H< 11, 0x04881d05 >( data, b, c, d, a );
+			H< 12, 0xd9d4d039 >( data, a, b, c, d );
+			H< 13, 0xe6db99e5 >( data, d, a, b, c );
+			H< 14, 0x1fa27cf8 >( data, c, d, a, b );
+			H< 15, 0xc4ac5665 >( data, b, c, d, a );
+
+			I<  0, 0xf4292244 >( data, a, b, c, d );
+			I<  1, 0x432aff97 >( data, d, a, b, c );
+			I<  2, 0xab9423a7 >( data, c, d, a, b );
+			I<  3, 0xfc93a039 >( data, b, c, d, a );
+			I<  4, 0x655b59c3 >( data, a, b, c, d );
+			I<  5, 0x8f0ccc92 >( data, d, a, b, c );
+			I<  6, 0xffeff47d >( data, c, d, a, b );
+			I<  7, 0x85845dd1 >( data, b, c, d, a );
+			I<  8, 0x6fa87e4f >( data, a, b, c, d );
+			I<  9, 0xfe2ce6e0 >( data, d, a, b, c );
+			I< 10, 0xa3014314 >( data, c, d, a, b );
+			I< 11, 0x4e0811a1 >( data, b, c, d, a );
+			I< 12, 0xf7537e82 >( data, a, b, c, d );
+			I< 13, 0xbd3af235 >( data, d, a, b, c );
+			I< 14, 0x2ad7d2bb >( data, c, d, a, b );
+			I< 15, 0xeb86d391 >( data, b, c, d, a );
+
+			a += state[ 0 ];
+			b += state[ 1 ];
+			c += state[ 2 ];
+			d += state[ 3 ];
+			state[ 0 ] = a;
+			state[ 1 ] = b;
+			state[ 2 ] = c;
+			state[ 3 ] = d;
+		}
+	}
 } // namespace
-
-// MD5 basic transformation. Transforms state based on block.
-void CMD5::Transform(const uint32* data)
-{
-	uint32 a = m_State.m_nState[ 0 ];
-	uint32 b = m_State.m_nState[ 1 ];
-	uint32 c = m_State.m_nState[ 2 ];
-	uint32 d = m_State.m_nState[ 3 ];
-
-	F<  0, 0xd76aa478 >( data, a, b, c, d );
-	F<  1, 0xe8c7b756 >( data, d, a, b, c );
-	F<  2, 0x242070db >( data, c, d, a, b );
-	F<  3, 0xc1bdceee >( data, b, c, d, a );
-	F<  4, 0xf57c0faf >( data, a, b, c, d );
-	F<  5, 0x4787c62a >( data, d, a, b, c );
-	F<  6, 0xa8304613 >( data, c, d, a, b );
-	F<  7, 0xfd469501 >( data, b, c, d, a );
-	F<  8, 0x698098d8 >( data, a, b, c, d );
-	F<  9, 0x8b44f7af >( data, d, a, b, c );
-	F< 10, 0xffff5bb1 >( data, c, d, a, b );
-	F< 11, 0x895cd7be >( data, b, c, d, a );
-	F< 12, 0x6b901122 >( data, a, b, c, d );
-	F< 13, 0xfd987193 >( data, d, a, b, c );
-	F< 14, 0xa679438e >( data, c, d, a, b );
-	F< 15, 0x49b40821 >( data, b, c, d, a );
-
-	G<  0, 0xf61e2562 >( data, a, b, c, d );
-	G<  1, 0xc040b340 >( data, d, a, b, c );
-	G<  2, 0x265e5a51 >( data, c, d, a, b );
-	G<  3, 0xe9b6c7aa >( data, b, c, d, a );
-	G<  4, 0xd62f105d >( data, a, b, c, d );
-	G<  5, 0x02441453 >( data, d, a, b, c );
-	G<  6, 0xd8a1e681 >( data, c, d, a, b );
-	G<  7, 0xe7d3fbc8 >( data, b, c, d, a );
-	G<  8, 0x21e1cde6 >( data, a, b, c, d );
-	G<  9, 0xc33707d6 >( data, d, a, b, c );
-	G< 10, 0xf4d50d87 >( data, c, d, a, b );
-	G< 11, 0x455a14ed >( data, b, c, d, a );
-	G< 12, 0xa9e3e905 >( data, a, b, c, d );
-	G< 13, 0xfcefa3f8 >( data, d, a, b, c );
-	G< 14, 0x676f02d9 >( data, c, d, a, b );
-	G< 15, 0x8d2a4c8a >( data, b, c, d, a );
-
-	H<  0, 0xfffa3942 >( data, a, b, c, d );
-	H<  1, 0x8771f681 >( data, d, a, b, c );
-	H<  2, 0x6d9d6122 >( data, c, d, a, b );
-	H<  3, 0xfde5380c >( data, b, c, d, a );
-	H<  4, 0xa4beea44 >( data, a, b, c, d );
-	H<  5, 0x4bdecfa9 >( data, d, a, b, c );
-	H<  6, 0xf6bb4b60 >( data, c, d, a, b );
-	H<  7, 0xbebfbc70 >( data, b, c, d, a );
-	H<  8, 0x289b7ec6 >( data, a, b, c, d );
-	H<  9, 0xeaa127fa >( data, d, a, b, c );
-	H< 10, 0xd4ef3085 >( data, c, d, a, b );
-	H< 11, 0x04881d05 >( data, b, c, d, a );
-	H< 12, 0xd9d4d039 >( data, a, b, c, d );
-	H< 13, 0xe6db99e5 >( data, d, a, b, c );
-	H< 14, 0x1fa27cf8 >( data, c, d, a, b );
-	H< 15, 0xc4ac5665 >( data, b, c, d, a );
-
-	I<  0, 0xf4292244 >( data, a, b, c, d );
-	I<  1, 0x432aff97 >( data, d, a, b, c );
-	I<  2, 0xab9423a7 >( data, c, d, a, b );
-	I<  3, 0xfc93a039 >( data, b, c, d, a );
-	I<  4, 0x655b59c3 >( data, a, b, c, d );
-	I<  5, 0x8f0ccc92 >( data, d, a, b, c );
-	I<  6, 0xffeff47d >( data, c, d, a, b );
-	I<  7, 0x85845dd1 >( data, b, c, d, a );
-	I<  8, 0x6fa87e4f >( data, a, b, c, d );
-	I<  9, 0xfe2ce6e0 >( data, d, a, b, c );
-	I< 10, 0xa3014314 >( data, c, d, a, b );
-	I< 11, 0x4e0811a1 >( data, b, c, d, a );
-	I< 12, 0xf7537e82 >( data, a, b, c, d );
-	I< 13, 0xbd3af235 >( data, d, a, b, c );
-	I< 14, 0x2ad7d2bb >( data, c, d, a, b );
-	I< 15, 0xeb86d391 >( data, b, c, d, a );
-
-	m_State.m_nState[ 0 ] += a;
-	m_State.m_nState[ 1 ] += b;
-	m_State.m_nState[ 2 ] += c;
-	m_State.m_nState[ 3 ] += d;
-}
 
 void CMD5::Add(const void* pData, std::size_t nLength)
 {
@@ -237,14 +263,13 @@ void CMD5::Add(const void* pData, std::size_t nLength)
 			std::memcpy( m_State.m_oBuffer + index, input, m_State.blockSize - index );
 			nLength -= m_State.blockSize - index;
 			input += m_State.blockSize - index;
-			Transform( reinterpret_cast< const uint32* >( m_State.m_oBuffer ) );
+			Compress( m_State.m_nState, reinterpret_cast< const uint32* >( m_State.m_oBuffer ), 1 );
 		}
 	}
-	// Transform as many times as possible using the original data stream
-	const char* const end = input + nLength - nLength % m_State.blockSize;
+	// Compress as many whole blocks as possible straight from the input
+	Compress( m_State.m_nState, reinterpret_cast< const uint32* >( input ), nLength / m_State.blockSize );
+	input += nLength - nLength % m_State.blockSize;
 	nLength %= m_State.blockSize;
-	for ( ; input != end; input += m_State.blockSize )
-		Transform( reinterpret_cast< const uint32* >( input ) );
 	// Buffer remaining input
 	if ( nLength )
 		std::memcpy( m_State.m_oBuffer, input, nLength );

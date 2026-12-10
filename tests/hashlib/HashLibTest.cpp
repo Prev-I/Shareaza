@@ -258,13 +258,15 @@ std::string ToBase32(const uint8* pHash, size_t nLength)
 template<class Add>
 void Feed(const Input& oInput, uint64 nChunk, Add fnAdd)
 {
-	std::vector<uint8> oBuffer( (size_t)( nChunk < oInput.count ? nChunk : oInput.count ) );
+	// The data starts one byte into the buffer, at an odd address, as a caller's may.
+	std::vector<uint8> oBuffer( (size_t)( nChunk < oInput.count ? nChunk : oInput.count ) + 1 );
+	uint8* const pData = oBuffer.data() + 1;
 	for ( uint64 nOffset = 0 ; nOffset < oInput.count ; )
 	{
 		const uint64 nRest = oInput.count - nOffset;
 		const size_t nLength = (size_t)( nRest < nChunk ? nRest : nChunk );
-		oInput.Fill( oBuffer.data(), nOffset, nLength );
-		fnAdd( oBuffer.data(), (uint32)nLength );
+		oInput.Fill( pData, nOffset, nLength );
+		fnAdd( pData, (uint32)nLength );
 		nOffset += nLength;
 	}
 }
