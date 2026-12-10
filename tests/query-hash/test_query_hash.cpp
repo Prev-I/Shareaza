@@ -1,0 +1,123 @@
+//
+// test_query_hash.cpp
+//
+// Copyright (c) Shareaza Development Team, 2026.
+// This file is part of SHAREAZA (shareaza.sourceforge.net)
+//
+// Shareaza is free software; you can redistribute it
+// and/or modify it under the terms of the GNU General Public License
+// as published by the Free Software Foundation; either version 2
+// of the License, or (at your option) any later version.
+//
+
+#include "QueryHashWord.h"
+
+#include <cstdio>
+#include <cwchar>
+
+static int g_nChecks = 0;
+static int g_nFailed = 0;
+
+static void Check(const wchar_t* pszWord, size_t nLength, uint32_t nBits, uint32_t nExpected)
+{
+	const uint32_t nHash = QueryHash::HashWord( pszWord, nLength, nBits );
+	++g_nChecks;
+	if ( nHash == nExpected )
+		return;
+	++g_nFailed;
+	std::printf( "FAIL: %zu units", nLength );
+	for ( size_t i = 0 ; i < nLength && i < 24 ; ++i )
+		std::printf( " %04x", (unsigned)pszWord[ i ] );
+	std::printf( ", %u bits: got %u, expected %u\n", (unsigned)nBits, (unsigned)nHash, (unsigned)nExpected );
+}
+
+static void CheckDiffers(wchar_t cFirst, wchar_t cSecond)
+{
+	const uint32_t nFirst = QueryHash::HashWord( &cFirst, 1, 32 );
+	const uint32_t nSecond = QueryHash::HashWord( &cSecond, 1, 32 );
+	++g_nChecks;
+	if ( nFirst != nSecond )
+		return;
+	++g_nFailed;
+	std::printf( "FAIL: %04x and %04x hash alike at 32 bits: %u\n",
+		(unsigned)cFirst, (unsigned)cSecond, (unsigned)nFirst );
+}
+
+static void CheckAscii(const wchar_t* pszWord, uint32_t nBits, uint32_t nExpected)
+{
+	Check( pszWord, std::wcslen( pszWord ), nBits, nExpected );
+}
+
+int main()
+{
+	// Expected values: the QRP test vectors published with LimeWire, as kept in
+	// gtk-gnutella's src/core/qrp.c, test_hash(). Its non-ASCII cases are listed there
+	// as code points; qrp_hashcode() hashes one above U+FFFF as its two UTF-16 surrogates,
+	// so U+10400 is D801 DC00 here.
+	CheckAscii( L"", 13, 0 );
+	CheckAscii( L"eb", 13, 6791 );
+	CheckAscii( L"ebc", 13, 7082 );
+	CheckAscii( L"ebck", 13, 6698 );
+	CheckAscii( L"ebckl", 13, 3179 );
+	CheckAscii( L"ebcklm", 13, 3235 );
+	CheckAscii( L"ebcklme", 13, 6438 );
+	CheckAscii( L"ebcklmen", 13, 1062 );
+	CheckAscii( L"ebcklmenq", 13, 3527 );
+	CheckAscii( L"", 16, 0 );
+	CheckAscii( L"n", 16, 65003 );
+	CheckAscii( L"nd", 16, 54193 );
+	CheckAscii( L"ndf", 16, 4953 );
+	CheckAscii( L"ndfl", 16, 58201 );
+	CheckAscii( L"ndfla", 16, 34830 );
+	CheckAscii( L"ndflal", 16, 36910 );
+	CheckAscii( L"ndflale", 16, 34586 );
+	CheckAscii( L"ndflalem", 16, 37658 );
+	CheckAscii( L"ndflaleme", 16, 45559 );
+	CheckAscii( L"ol2j34lj", 10, 318 );
+	CheckAscii( L"asdfas23", 10, 503 );
+	CheckAscii( L"9um3o34fd", 10, 758 );
+	CheckAscii( L"a234d", 10, 281 );
+	CheckAscii( L"a3f", 10, 767 );
+	CheckAscii( L"3nja9", 10, 581 );
+	CheckAscii( L"2459345938032343", 10, 146 );
+	CheckAscii( L"7777a88a8a8a8", 10, 342 );
+	CheckAscii( L"asdfjklkj3k", 10, 861 );
+	CheckAscii( L"adfk32l", 10, 1011 );
+	CheckAscii( L"zzzzzzzzzzz", 10, 944 );
+
+	// QRP hashing is case-insensitive for ASCII.
+	CheckAscii( L"EBCKLMENQ", 13, 3527 );
+	CheckAscii( L"3NJA9", 10, 581 );
+	CheckAscii( L"NDFLALEME", 16, 45559 );
+	CheckAscii( L"Zzzzzzzzzzz", 10, 944 );
+
+	// Non-ASCII: only the low byte of each unit counts.
+	{ const wchar_t w[] = { 0x30a2, 0x30cb, 0x30e1 }; Check( w, 3, 10, 46 ); }
+	{ const wchar_t w[] = { 0x30e9 }; Check( w, 1, 10, 0 ); }
+	{ const wchar_t w[] = { 0x58f0, 0x512a }; Check( w, 2, 10, 731 ); }
+	{ const wchar_t w[] = { 0xD801, 0xDC00 }; Check( w, 2, 10, 316 ); }
+	{ const wchar_t w[] = { 0xD801, 0xDC28 }; Check( w, 2, 10, 658 ); }
+	{ const wchar_t w[] = { 0x0001, 0x0028 }; Check( w, 2, 10, 658 ); }
+	{ const wchar_t w[] = { 0xff01, 0x9428 }; Check( w, 2, 10, 658 ); }
+	{ const wchar_t w[] = { 0x1001, 0x2000 }; Check( w, 2, 10, 316 ); }
+
+	// The values of upstream's HashTest/HashTest.cpp (removed by 6e1a78770): a NUL unit is
+	// a real unit, so the length counts.
+	{ const wchar_t w[] = { 0x0000 }; Check( w, 1, 10, 0 ); }
+	{ const wchar_t w[] = { 0x0001 }; Check( w, 1, 10, 316 ); }
+	CheckAscii( L"0123456789", 10, 551 );
+
+	// 32 bits, the width of URN and G2 hashes: no shift, so one unit of value 1 gives the
+	// multiplier of the QRP specification.
+	{ const wchar_t w[] = { 0x0001 }; Check( w, 1, 32, 0x4F1BBCDC ); }
+
+	// Shareaza's own rule, kept as it is: only ASCII A-Z is lowercased, before the low byte
+	// is taken. Lowercasing the low byte instead would make U+0141 hash like "a"; a
+	// Unicode-aware lowercase would make U+0141 and U+0142, or U+00C0 and U+00E0, alike.
+	CheckDiffers( 0x0141, L'a' );
+	CheckDiffers( 0x0141, 0x0142 );
+	CheckDiffers( 0x00C0, 0x00E0 );
+
+	std::printf( "%d checks, %d failed\n", g_nChecks, g_nFailed );
+	return g_nFailed ? 1 : 0;
+}
