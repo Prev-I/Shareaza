@@ -1,0 +1,90 @@
+# RegExp.dll cases, read by RegExpTest.cpp and check_cases.mjs. UTF-8, tab-separated, one case per line.
+# Lines starting with # and blank lines are ignored.
+# Columns: kind, source, pattern, subject, expected...
+#   kind    match: RegExp::Match, expected is 1 (match) or 0.
+#           split: RegExp::Split, expected is the group count (0 = no match or invalid pattern),
+#                  then one column per group, group 0 (the whole match) first.
+#   source  ecma:   written from ECMAScript semantics; check_cases.mjs confirms it with Node's RegExp
+#                   (flag i, first match, unmatched group = empty string, invalid pattern = no match).
+#           pinned: the row records the result of RegExp.dll, and Node does not check it. Beyond ASCII,
+#                   std::wregex may differ from ECMAScript: icase folds case with the C++ library's
+#                   tables, which also define \w, \s and \d, and \b follows \w. A row that puts a
+#                   non-ASCII character where one of these decides the result is pinned.
+# Escapes: a cell that holds a tab, a newline or a percent sign writes %09, %0A or %25. No other
+# escape exists, so a backslash is literal: a pattern is written exactly as RegExp.dll receives it.
+# AlbumFolder series detection, first pattern: prefix, season word, season number, episode word, episode number
+split	ecma	(.*)(\bse?a?s?o?n?)\s*([0-9]+)\s*(ep?i?s?o?d?e?)\s*([0-9]+)[^0-9]+.*	show name s01e02 title.avi	6	show name s01e02 title.avi	show name 	s	01	e	02
+split	ecma	(.*)(\bse?a?s?o?n?)\s*([0-9]+)\s*(ep?i?s?o?d?e?)\s*([0-9]+)[^0-9]+.*	show name season 1 episode 2 x.avi	6	show name season 1 episode 2 x.avi	show name 	season	1	episode	2
+split	ecma	(.*)(\bse?a?s?o?n?)\s*([0-9]+)\s*(ep?i?s?o?d?e?)\s*([0-9]+)[^0-9]+.*	Show Name S01E02 Title.AVI	6	Show Name S01E02 Title.AVI	Show Name 	S	01	E	02
+split	ecma	(.*)(\bse?a?s?o?n?)\s*([0-9]+)\s*(ep?i?s?o?d?e?)\s*([0-9]+)[^0-9]+.*	show name s1 e2 x	6	show name s1 e2 x	show name 	s	1	e	2
+split	ecma	(.*)(\bse?a?s?o?n?)\s*([0-9]+)\s*(ep?i?s?o?d?e?)\s*([0-9]+)[^0-9]+.*	show 1x02 y.avi	0
+split	ecma	(.*)(\bse?a?s?o?n?)\s*([0-9]+)\s*(ep?i?s?o?d?e?)\s*([0-9]+)[^0-9]+.*	some movie title.avi	0
+split	ecma	(.*)(\bse?a?s?o?n?)\s*([0-9]+)\s*(ep?i?s?o?d?e?)\s*([0-9]+)[^0-9]+.*	show name s01e02	0
+split	ecma	(.*)(\bse?a?s?o?n?)\s*([0-9]+)\s*(ep?i?s?o?d?e?)\s*([0-9]+)[^0-9]+.*	show episode 5 x	0
+# AlbumFolder series detection, second pattern: prefix, season number, episode number
+split	ecma	(.*[^0-9]+\b)([0-9]+)\s*[xX]\s*([0-9]+)[^0-9]+.*	show 1x02 y.avi	4	show 1x02 y.avi	show 	1	02
+split	ecma	(.*[^0-9]+\b)([0-9]+)\s*[xX]\s*([0-9]+)[^0-9]+.*	show name 2 x 05 foo	4	show name 2 x 05 foo	show name 	2	05
+split	ecma	(.*[^0-9]+\b)([0-9]+)\s*[xX]\s*([0-9]+)[^0-9]+.*	Show Name 10X11 Foo	4	Show Name 10X11 Foo	Show Name 	10	11
+split	ecma	(.*[^0-9]+\b)([0-9]+)\s*[xX]\s*([0-9]+)[^0-9]+.*	show 1x02	0
+split	ecma	(.*[^0-9]+\b)([0-9]+)\s*[xX]\s*([0-9]+)[^0-9]+.*	show name s01e02 title.avi	0
+# AlbumFolder: (.*) is greedy, so the last marker in the name wins and the rest stays in the series name
+split	ecma	(.*)(\bse?a?s?o?n?)\s*([0-9]+)\s*(ep?i?s?o?d?e?)\s*([0-9]+)[^0-9]+.*	show s01e02 s03e04 x	6	show s01e02 s03e04 x	show s01e02 	s	03	e	04
+split	ecma	(.*[^0-9]+\b)([0-9]+)\s*[xX]\s*([0-9]+)[^0-9]+.*	show 2x01 3x04 z	4	show 2x01 3x04 z	show 2x01 	3	04
+split	ecma	(.*[^0-9]+\b)([0-9]+)\s*[xX]\s*([0-9]+)[^0-9]+.*	24 1x02 foo	4	24 1x02 foo	24 	1	02
+# AlbumFolder: a name as CXMLNode::UniformString leaves it, with the extension's dot gone
+split	ecma	(.*)(\bse?a?s?o?n?)\s*([0-9]+)\s*(ep?i?s?o?d?e?)\s*([0-9]+)[^0-9]+.*	show name s01e02 title avi	6	show name s01e02 title avi	show name 	s	01	e	02
+# Split: groups, unmatched groups, empty match, no match, invalid pattern
+# Two rows below end with an empty group, so the line ends with a tab: keep it.
+split	ecma	(show)\s+(name)	SHOW   NAME x	3	SHOW   NAME	SHOW	NAME
+split	ecma	(a)|(b)	b	3	b		b
+split	ecma	(a)|(b)	a	3	a	a	
+split	ecma	abc	xabcx	1	abc
+split	ecma	[0-9]+	abc 123 def	1	123
+split	ecma	x*	abc	1	
+split	ecma	(a)(b)?(c)	ac	4	ac	a		c
+split	ecma	abc	ab	0
+split	ecma	(	abc	0
+split	ecma	abc		0
+# Match: BuildRegExp filters (word1\s*word2\s*), case, anchors
+match	ecma	britney\s*spears\s*	Britney Spears - Toxic.mp3	1
+match	ecma	britney\s*spears\s*	britneyspears.mp3	1
+match	ecma	britney\s*spears\s*	BRITNEY   SPEARS.mp3	1
+match	ecma	britney\s*spears\s*	spears britney.mp3	0
+match	ecma	britney\s*spears\s*	britney - spears.mp3	0
+match	ecma	linux\s*	LINUX.iso	1
+match	ecma	linux\s*	unix.iso	0
+match	ecma	^abc	abcdef	1
+match	ecma	^abc	xabc	0
+match	ecma	\.mp3$	song.MP3	1
+match	ecma	\.mp3$	song.mp3.part	0
+match	ecma	a|b	xxB	1
+match	ecma	[0-9]{2,3}	track 7	0
+match	ecma	[0-9]{2,3}	track 07	1
+match	ecma	\bcat\b	the Cat sat	1
+match	ecma	\bcat\b	concatenate	0
+match	ecma	café	café.mp3	1
+match	ecma	東京	東京の夜.mp3	1
+match	ecma	a.b	a%0Ab	0
+match	ecma	a.b	axb	1
+# Match: empty subject and empty pattern
+match	ecma	abc		0
+match	ecma	\s*		1
+match	ecma	^$		1
+match	ecma		abc	1
+match	ecma			1
+# Match: invalid patterns give FALSE
+match	ecma	(	abc	0
+match	ecma	[abc	abc	0
+match	ecma	*a	abc	0
+match	ecma	a{2,1}	abc	0
+match	ecma	)	abc	0
+match	ecma	\	abc	0
+# Pinned: icase on non-ASCII letters. Node matches all four subjects. RegExp.dll does not fold the
+# Latin-1 letters; it folds the fullwidth ones, as ECMAScript does, and that row is pinned only
+# because it was recorded from RegExp.dll.
+match	pinned	café	CAFÉ.mp3	0
+match	pinned	ÄÖ	äö	0
+match	pinned	ＡＢＣ	ａｂｃ	1
+split	pinned	(é)	É	0
+# Pinned: \w. ECMAScript's is [A-Za-z0-9_]; RegExp.dll's comes from MSVC's character tables and takes é.
+match	pinned	^\w+$	café	1
