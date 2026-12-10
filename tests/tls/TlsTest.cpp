@@ -24,7 +24,7 @@
 // The Local tests need tls_server.py listening on [::1]:8443.
 
 #include "TlsTest.h"
-#include "../shareaza/TlsVerify.h"
+#include "../../shareaza/TlsVerify.h"
 
 #include <atomic>
 #include <stdio.h>

@@ -41,13 +41,15 @@ The GeoIP tests run as a script:
 
 ## Windows tests
 
-Visual Studio projects, built with MSBuild and run on a Windows runner. They
-still sit at the repository root.
+Visual Studio projects, built on their own with MSBuild and run on a Windows
+runner; `Shareaza.sln` does not include them. Their workflows pass
+`/p:SolutionDir=<repository>/vc143/`, so each program lands in
+`vc143\<project>\<platform>\<configuration>\`.
 
 | Location | Workflow |
 |---|---|
-| `TlsTest/` | `tls-test.yml`; it also starts local TLS servers (`TlsTest/tls_server.py`, `TlsTest/openssl_driver.py`) and needs network access |
-| `DiagTest/` | `diag-test.yml` |
+| `tests/tls/TlsTest_143.vcxproj` | `tls-test.yml`; it also starts local TLS servers (`tests/tls/tls_server.py`, `tests/tls/openssl_driver.py`) and needs network access |
+| `tests/diagnostics/DiagTest_143.vcxproj` | `diag-test.yml` |
 
 One script check runs on the Windows build runner, as a step of `msbuild.yml`:
 
