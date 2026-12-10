@@ -26,6 +26,7 @@ says C++17.
 | `tests/ggep-read/` | C++14 | yes | | `ggep-read-test.yml` |
 | `tests/inflate-bound/` | C++14 | yes | links the bundled zlib, built with ASan and UBSan; see the workflow | `inflate-bound-test.yml` |
 | `tests/ip-lists/` | C++14 | yes | three test files, then `python3 -I tests/ip-lists/check_shipped_guids.py`, which reads the git history and needs a full clone | `ip-lists-test.yml` |
+| `tests/query-hash/` | C++14 | yes | | `query-hash-test.yml` |
 | `tests/receive-budget/` | C++14 | no | | `receive-budget-test.yml` |
 | `tests/release-notes/` | C++17 | no | two test files | `release-notes-test.yml` |
 

@@ -1,0 +1,32 @@
+name: Query hash test
+
+on:
+    pull_request:
+      paths:
+        - shareaza/QueryHashWord.h
+        - tests/query-hash/**
+        - tests/common/minmax_trap.h
+        - .github/workflows/query-hash-test.yml
+    push:
+      branches:
+        - main
+      paths:
+        - shareaza/QueryHashWord.h
+        - tests/query-hash/**
+        - tests/common/minmax_trap.h
+        - .github/workflows/query-hash-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    query-hash:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Build and run the query hash test
+            run: g++ -std=c++14 -Wall -Wextra -Werror -include tests/common/minmax_trap.h -I shareaza -o /tmp/query-hash tests/query-hash/test_query_hash.cpp && /tmp/query-hash
