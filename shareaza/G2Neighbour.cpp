@@ -802,12 +802,12 @@ BOOL CG2Neighbour::OnLNI(CG2Packet* pPacket)
 			if ( IsIPv6Host() )
 			{
 				sAddress = IPv6ToString( &m_pHostIPv6.sin6_addr );
-				nPort = htons( m_pHostIPv6.sin6_port );
+				nPort = ntohs( m_pHostIPv6.sin6_port );
 			}
 			else
 			{
 				sAddress = CString( inet_ntoa( m_pHost.sin_addr ) );
-				nPort = htons( m_pHost.sin_port );
+				nPort = ntohs( m_pHost.sin_port );
 			}
 
 			theApp.Message( MSG_INFO, IDS_PROTOCOL_LNI_FIREWALL,
@@ -830,10 +830,10 @@ BOOL CG2Neighbour::OnLNI(CG2Packet* pPacket)
 	if ( m_pVendor != NULL && m_nNodeType != ntLeaf )
 	{
 		if ( IsIPv6Host() )
-			HostCache.Gnutella2.AddIPv6( &m_pHostIPv6.sin6_addr, htons( m_pHostIPv6.sin6_port ),
+			HostCache.Gnutella2.AddIPv6( &m_pHostIPv6.sin6_addr, ntohs( m_pHostIPv6.sin6_port ),
 				NULL, 0, m_pVendor->m_sCode );
 		else
-			HostCache.Gnutella2.Add( &m_pHost.sin_addr, htons( m_pHost.sin_port ),
+			HostCache.Gnutella2.Add( &m_pHost.sin_addr, ntohs( m_pHost.sin_port ),
 				NULL, 0, m_pVendor->m_sCode );
 	}
 
