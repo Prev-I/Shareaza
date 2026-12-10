@@ -9268,19 +9268,19 @@ msgstr "Forgalmas kiszolgálók"
 
 #: cfiltersearchdlg;control;16
 msgid "Non-matching files"
-msgstr "Passzív kiszolgálók"
+msgstr "Nem hozzáillő találatok"
 
 #: cfiltersearchdlg;control;17
 msgid "Firewalled/push hosts"
-msgstr "Labilis kiszolgálók"
+msgstr "Passzív kiszolgálók"
 
 #: cfiltersearchdlg;control;18
 msgid "Files you have already"
-msgstr "Nem hozzáillő találatok"
+msgstr "Már meglévő fájlok"
 
 #: cfiltersearchdlg;control;19
 msgid "Unstable hosts"
-msgstr "Már meglévő fájlok"
+msgstr "Labilis kiszolgálók"
 
 #: cfiltersearchdlg;control;20
 msgid "Bogus results"

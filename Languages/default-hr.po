@@ -9298,11 +9298,11 @@ msgstr "Firewalled/push hosts"
 
 #: cfiltersearchdlg;control;18
 msgid "Files you have already"
-msgstr "Nestabilne hostove"
+msgstr "Datoteke koje već imate"
 
 #: cfiltersearchdlg;control;19
 msgid "Unstable hosts"
-msgstr "Datoteke koje već imate"
+msgstr "Nestabilne hostove"
 
 #: cfiltersearchdlg;control;20
 msgid "Bogus results"

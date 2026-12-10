@@ -9291,19 +9291,19 @@ msgstr "Hõivatud serverid"
 
 #: cfiltersearchdlg;control;16
 msgid "Non-matching files"
-msgstr "Tulemüüritud/peidetud serverid"
+msgstr "Ebasobivad failid"
 
 #: cfiltersearchdlg;control;17
 msgid "Firewalled/push hosts"
-msgstr "Ebastabiilsed serverid"
+msgstr "Tulemüüritud/peidetud serverid"
 
 #: cfiltersearchdlg;control;18
 msgid "Files you have already"
-msgstr "Ebasobivad failid"
+msgstr "Failid, mis sul juba on"
 
 #: cfiltersearchdlg;control;19
 msgid "Unstable hosts"
-msgstr "Failid, mis sul juba on"
+msgstr "Ebastabiilsed serverid"
 
 #: cfiltersearchdlg;control;20
 msgid "Bogus results"

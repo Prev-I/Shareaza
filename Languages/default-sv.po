@@ -9297,19 +9297,19 @@ msgstr "Upptagna värdar"
 
 #: cfiltersearchdlg;control;16
 msgid "Non-matching files"
-msgstr "Värdar bakom brandvägg"
+msgstr "Filer som inte matchar"
 
 #: cfiltersearchdlg;control;17
 msgid "Firewalled/push hosts"
-msgstr "Instabila värdar"
+msgstr "Värdar bakom brandvägg"
 
 #: cfiltersearchdlg;control;18
 msgid "Files you have already"
-msgstr "Filer som inte matchar"
+msgstr "Filer du redan har"
 
 #: cfiltersearchdlg;control;19
 msgid "Unstable hosts"
-msgstr "Filer du redan har"
+msgstr "Instabila värdar"
 
 #: cfiltersearchdlg;control;20
 msgid "Bogus results"

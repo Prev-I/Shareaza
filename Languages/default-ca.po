@@ -9295,19 +9295,19 @@ msgstr "Ocupats"
 
 #: cfiltersearchdlg;control;16
 msgid "Non-matching files"
-msgstr "Usuaris amb tallafocs/push"
+msgstr "Resultats erronis"
 
 #: cfiltersearchdlg;control;17
 msgid "Firewalled/push hosts"
-msgstr "Inestables"
+msgstr "Usuaris amb tallafocs/push"
 
 #: cfiltersearchdlg;control;18
 msgid "Files you have already"
-msgstr "Resultats erronis"
+msgstr "Arxius que ja tens"
 
 #: cfiltersearchdlg;control;19
 msgid "Unstable hosts"
-msgstr "Arxius que ja tens"
+msgstr "Inestables"
 
 #: cfiltersearchdlg;control;20
 msgid "Bogus results"

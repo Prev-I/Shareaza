@@ -9145,19 +9145,19 @@ msgstr "忙碌中的主機"
 
 #: cfiltersearchdlg;control;16
 msgid "Non-matching files"
-msgstr "受到防火牆保護/推播主機"
+msgstr "不吻合的檔案"
 
 #: cfiltersearchdlg;control;17
 msgid "Firewalled/push hosts"
-msgstr "不穩定的主機"
+msgstr "受到防火牆保護/推播主機"
 
 #: cfiltersearchdlg;control;18
 msgid "Files you have already"
-msgstr "不吻合的檔案"
+msgstr "您已經擁有的檔案"
 
 #: cfiltersearchdlg;control;19
 msgid "Unstable hosts"
-msgstr "您已經擁有的檔案"
+msgstr "不穩定的主機"
 
 #: cfiltersearchdlg;control;20
 msgid "Bogus results"

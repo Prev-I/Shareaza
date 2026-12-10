@@ -9295,19 +9295,19 @@ msgstr "ビジー状態のホスト"
 
 #: cfiltersearchdlg;control;16
 msgid "Non-matching files"
-msgstr "FW/プッシュ ホスト"
+msgstr "一致しないファイル"
 
 #: cfiltersearchdlg;control;17
 msgid "Firewalled/push hosts"
-msgstr "不安定なホスト"
+msgstr "FW/プッシュ ホスト"
 
 #: cfiltersearchdlg;control;18
 msgid "Files you have already"
-msgstr "一致しないファイル"
+msgstr "既に所有しているファイル"
 
 #: cfiltersearchdlg;control;19
 msgid "Unstable hosts"
-msgstr "既に所有しているファイル"
+msgstr "不安定なホスト"
 
 #: cfiltersearchdlg;control;20
 msgid "Bogus results"

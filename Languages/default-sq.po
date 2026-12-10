@@ -9309,19 +9309,19 @@ msgstr "Hostet e zëna"
 
 #: cfiltersearchdlg;control;16
 msgid "Non-matching files"
-msgstr "Hoste në fajruoll/shtytje"
+msgstr "Skedat jo të njëjta"
 
 #: cfiltersearchdlg;control;17
 msgid "Firewalled/push hosts"
-msgstr "Hostet e lëkundura"
+msgstr "Hoste në fajruoll/shtytje"
 
 #: cfiltersearchdlg;control;18
 msgid "Files you have already"
-msgstr "Skedat jo të njëjta"
+msgstr "Skedat e mëparshme"
 
 #: cfiltersearchdlg;control;19
 msgid "Unstable hosts"
-msgstr "Skedat e mëparshme"
+msgstr "Hostet e lëkundura"
 
 #: cfiltersearchdlg;control;20
 msgid "Bogus results"

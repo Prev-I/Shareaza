@@ -9302,19 +9302,19 @@ msgstr "משתמשים עסוקים"
 
 #: cfiltersearchdlg;control;16
 msgid "Non-matching files"
-msgstr "תחת חומת אש/push"
+msgstr "קבצים לא תואמים"
 
 #: cfiltersearchdlg;control;17
 msgid "Firewalled/push hosts"
-msgstr "משתמשים לא יציבים"
+msgstr "תחת חומת אש/push"
 
 #: cfiltersearchdlg;control;18
 msgid "Files you have already"
-msgstr "קבצים לא תואמים"
+msgstr "קבצים שכבר יש לך"
 
 #: cfiltersearchdlg;control;19
 msgid "Unstable hosts"
-msgstr "קבצים שכבר יש לך"
+msgstr "משתמשים לא יציבים"
 
 #: cfiltersearchdlg;control;20
 msgid "Bogus results"
@@ -9342,7 +9342,7 @@ msgstr "הערות"
 
 #: cfiltersearchdlg;control;26
 msgid "Filters:"
-msgstr "אישור"
+msgstr ""
 
 #: cfiltersearchdlg;control;28
 msgid "Set as default"

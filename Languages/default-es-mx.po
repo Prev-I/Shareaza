@@ -9292,19 +9292,19 @@ msgstr "Ocupados"
 
 #: cfiltersearchdlg;control;16
 msgid "Non-matching files"
-msgstr "Usuarios firewalled/push"
+msgstr "Resultados erroneos"
 
 #: cfiltersearchdlg;control;17
 msgid "Firewalled/push hosts"
-msgstr "Inestables"
+msgstr "Usuarios firewalled/push"
 
 #: cfiltersearchdlg;control;18
 msgid "Files you have already"
-msgstr "Resultados erroneos"
+msgstr "Archivos que ya tienes"
 
 #: cfiltersearchdlg;control;19
 msgid "Unstable hosts"
-msgstr "Archivos que ya tienes"
+msgstr "Inestables"
 
 #: cfiltersearchdlg;control;20
 msgid "Bogus results"

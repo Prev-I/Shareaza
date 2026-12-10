@@ -9295,19 +9295,19 @@ msgstr "Zaposlene gostitelje"
 
 #: cfiltersearchdlg;control;16
 msgid "Non-matching files"
-msgstr "Gost. za požarnim zidom ali potisne"
+msgstr "Datot., ki se ne ujemajo s filtrom"
 
 #: cfiltersearchdlg;control;17
 msgid "Firewalled/push hosts"
-msgstr "Nestabilne gostitelje"
+msgstr "Gost. za požarnim zidom ali potisne"
 
 #: cfiltersearchdlg;control;18
 msgid "Files you have already"
-msgstr "Datot., ki se ne ujemajo s filtrom"
+msgstr "Datot., ki jih že imate"
 
 #: cfiltersearchdlg;control;19
 msgid "Unstable hosts"
-msgstr "Datot., ki jih že imate"
+msgstr "Nestabilne gostitelje"
 
 #: cfiltersearchdlg;control;20
 msgid "Bogus results"

@@ -9290,19 +9290,19 @@ msgstr "Opptatt vert"
 
 #: cfiltersearchdlg;control;16
 msgid "Non-matching files"
-msgstr "Bak brannmur/push-verter"
+msgstr "Ikke liknende filer"
 
 #: cfiltersearchdlg;control;17
 msgid "Firewalled/push hosts"
-msgstr "Ustabile verter"
+msgstr "Bak brannmur/push-verter"
 
 #: cfiltersearchdlg;control;18
 msgid "Files you have already"
-msgstr "Ikke liknende filer"
+msgstr "Filer du allerede har"
 
 #: cfiltersearchdlg;control;19
 msgid "Unstable hosts"
-msgstr "Filer du allerede har"
+msgstr "Ustabile verter"
 
 #: cfiltersearchdlg;control;20
 msgid "Bogus results"

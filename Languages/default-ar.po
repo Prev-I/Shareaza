@@ -9304,19 +9304,19 @@ msgstr "المضيفون المشغولون"
 
 #: cfiltersearchdlg;control;16
 msgid "Non-matching files"
-msgstr "المضيفون المنهكون/أو خلف جدار ناري"
+msgstr "الملفات الغير مطابقة"
 
 #: cfiltersearchdlg;control;17
 msgid "Firewalled/push hosts"
-msgstr "المضيفون الغير مستقرين"
+msgstr "المضيفون المنهكون/أو خلف جدار ناري"
 
 #: cfiltersearchdlg;control;18
 msgid "Files you have already"
-msgstr "الملفات الغير مطابقة"
+msgstr "الملفات التي لديك مسبقا"
 
 #: cfiltersearchdlg;control;19
 msgid "Unstable hosts"
-msgstr "الملفات التي لديك مسبقا"
+msgstr "المضيفون الغير مستقرين"
 
 #: cfiltersearchdlg;control;20
 msgid "Bogus results"
@@ -9324,11 +9324,11 @@ msgstr "النتائج المزيفة"
 
 #: cfiltersearchdlg;control;21
 msgid "DRM files"
-msgstr "فرز الآن"
+msgstr ""
 
 #: cfiltersearchdlg;control;22
 msgid "Adult results"
-msgstr "إلغاء الأمر"
+msgstr ""
 
 #: cfiltersearchdlg;control;23
 msgid "Suspicious files"

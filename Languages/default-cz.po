@@ -9298,19 +9298,19 @@ msgstr "Aktivní hostitelé"
 
 #: cfiltersearchdlg;control;16
 msgid "Non-matching files"
-msgstr "Hostitelé za firewallem"
+msgstr "Neodpovídající soubory"
 
 #: cfiltersearchdlg;control;17
 msgid "Firewalled/push hosts"
-msgstr "Nestálí hostitelé"
+msgstr "Hostitelé za firewallem"
 
 #: cfiltersearchdlg;control;18
 msgid "Files you have already"
-msgstr "Neodpovídající soubory"
+msgstr "Soubory které již máte"
 
 #: cfiltersearchdlg;control;19
 msgid "Unstable hosts"
-msgstr "Soubory které již máte"
+msgstr "Nestálí hostitelé"
 
 #: cfiltersearchdlg;control;20
 msgid "Bogus results"
