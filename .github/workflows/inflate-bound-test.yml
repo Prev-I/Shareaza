@@ -5,7 +5,7 @@ on:
       paths:
         - shareaza/InflateBound.h
         - tests/inflate-bound/**
-        - tests/ip-lists/minmax_trap.h
+        - tests/common/minmax_trap.h
         - zlibwapi/zlib/**
         - .github/workflows/inflate-bound-test.yml
     push:
@@ -14,7 +14,7 @@ on:
       paths:
         - shareaza/InflateBound.h
         - tests/inflate-bound/**
-        - tests/ip-lists/minmax_trap.h
+        - tests/common/minmax_trap.h
         - zlibwapi/zlib/**
         - .github/workflows/inflate-bound-test.yml
 
@@ -38,4 +38,4 @@ jobs:
                 done
 
         -   name: Build and run the inflate bound test
-            run: g++ -std=c++14 -Wall -Wextra -Werror -include tests/ip-lists/minmax_trap.h -I shareaza -I zlibwapi/zlib -o /tmp/inflate-bound tests/inflate-bound/test_inflate_bound.cpp /tmp/zlib/*.o -fsanitize=address,undefined -fno-sanitize-recover=all && /tmp/inflate-bound
+            run: g++ -std=c++14 -Wall -Wextra -Werror -include tests/common/minmax_trap.h -I shareaza -I zlibwapi/zlib -o /tmp/inflate-bound tests/inflate-bound/test_inflate_bound.cpp /tmp/zlib/*.o -fsanitize=address,undefined -fno-sanitize-recover=all && /tmp/inflate-bound

@@ -2,7 +2,8 @@
 
 Measures how many files and distinct hosts Shareaza finds on Gnutella (G1) compared with
 gtk-gnutella, running the same queries at the same time from the same host. Python 3.10+,
-standard library only. Tests: `python3 -m unittest discover -s tests -t .`.
+standard library only. Run the tests from `tools/g1-bench`:
+`python3 -m unittest discover -s tests -t .`.
 
 | Tool | Purpose |
 |---|---|

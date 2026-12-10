@@ -6,7 +6,7 @@ on:
         - shareaza/G1Guess.h
         - shareaza/ReservedAddresses.h
         - tests/g1-guess/**
-        - tests/ip-lists/minmax_trap.h
+        - tests/common/minmax_trap.h
         - .github/workflows/g1-guess-test.yml
     push:
       branches:
@@ -15,7 +15,7 @@ on:
         - shareaza/G1Guess.h
         - shareaza/ReservedAddresses.h
         - tests/g1-guess/**
-        - tests/ip-lists/minmax_trap.h
+        - tests/common/minmax_trap.h
         - .github/workflows/g1-guess-test.yml
 
 permissions:
@@ -31,4 +31,4 @@ jobs:
                 persist-credentials: false
 
         -   name: Build and run the g1-guess test
-            run: g++ -std=c++14 -Wall -Wextra -Werror -include tests/ip-lists/minmax_trap.h -I shareaza -o /tmp/g1-guess tests/g1-guess/test_g1_guess.cpp && /tmp/g1-guess
+            run: g++ -std=c++14 -Wall -Wextra -Werror -include tests/common/minmax_trap.h -I shareaza -o /tmp/g1-guess tests/g1-guess/test_g1_guess.cpp && /tmp/g1-guess

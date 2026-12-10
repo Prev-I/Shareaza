@@ -1,0 +1,63 @@
+# Tests
+
+Where the fork's tests live, how to run them, and which workflow runs them.
+Each workflow runs on pull requests that touch the test or the files it
+builds; its `paths:` list is the authority on what triggers it.
+
+## Linux tests
+
+Most tests are one C++ file that compiles client headers with g++ and runs.
+Run them from the repository root:
+
+```bash
+g++ -std=c++14 -Wall -Wextra -Werror -include tests/common/minmax_trap.h \
+    -I shareaza -o /tmp/t tests/cobs/test_cobs.cpp && /tmp/t
+```
+
+Leave out `-include` where the table says no, and use `-std=c++17` where it
+says C++17.
+
+| Location | Standard | Trap header | Extra | Workflow |
+|---|---|---|---|---|
+| `tests/cobs/` | C++14 | yes | | `cobs-test.yml` |
+| `tests/diagnostics/` | C++14 | no | one binary per `test_*.cpp` | `diagnostics-test.yml` |
+| `tests/g1-guess/` | C++14 | yes | | `g1-guess-test.yml` |
+| `tests/g1-trace/` | C++14 | no | | `g1-trace-test.yml` |
+| `tests/ggep-read/` | C++14 | yes | | `ggep-read-test.yml` |
+| `tests/inflate-bound/` | C++14 | yes | links the bundled zlib, built with ASan and UBSan; see the workflow | `inflate-bound-test.yml` |
+| `tests/ip-lists/` | C++14 | yes | three test files, then `python3 -I tests/ip-lists/check_shipped_guids.py`, which reads the git history and needs a full clone | `ip-lists-test.yml` |
+| `tests/receive-budget/` | C++14 | no | | `receive-budget-test.yml` |
+| `tests/release-notes/` | C++17 | no | two test files | `release-notes-test.yml` |
+
+`tests/common/minmax_trap.h` defines `min` and `max` as macros, the way
+`windows.h` leaves them in the client build, so a header that only compiles
+without them fails here too.
+
+The GeoIP tests run as a script:
+
+| Location | Command | Workflow |
+|---|---|---|
+| `tests/geoip/` | `bash tests/geoip/run_all.sh`; the workflow first installs `debian-archive-keyring` | `geoip-test.yml` |
+
+## Windows tests
+
+Visual Studio projects, built with MSBuild and run on a Windows runner. They
+still sit at the repository root.
+
+| Location | Workflow |
+|---|---|
+| `TlsTest/` | `tls-test.yml`; it also starts local TLS servers (`TlsTest/tls_server.py`, `TlsTest/openssl_driver.py`) and needs network access |
+| `DiagTest/` | `diag-test.yml` |
+
+One script check runs on the Windows build runner, as a step of `msbuild.yml`:
+
+| Location | Command |
+|---|---|
+| `tests/encoding/` | `python tests/encoding/check-cp1252.py shareaza/Shareaza.rc setup/scripts/main.iss` |
+
+## Tests kept beside their tool
+
+| Location | Command | Workflow |
+|---|---|---|
+| `packaging/test_render.py` | `python3 -I -m unittest discover -v -s packaging` | `packaging-test.yml` |
+| `tools/g1-bench/tests/` | `python3 -m unittest discover -s tools/g1-bench/tests -t tools/g1-bench` | `g1-bench-test.yml` |
