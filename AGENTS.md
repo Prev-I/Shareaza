@@ -105,11 +105,14 @@ said which installs the change should reach, ask the owner before adding one.
 ## Tests
 
 `tests/README.md` lists every test, its command and its workflow. A new test
-adds a row there.
+adds a row there. `tests/run.sh <name>` runs a Linux test and `tests/run.sh all`
+runs them all; a new Linux test also adds its name to `TESTS` and its
+function `test_<name>` in that script.
 
 - **Pure logic** goes into an MFC-free, header-only file that the `.cpp` calls,
   such as `shareaza/ReceiveBudget.h`. Its test is a standalone program in
-  `tests/<area>/`, built with g++ on Linux or WSL from the repository root:
+  `tests/<area>/`, built with g++ on Linux or WSL from the repository root
+  (`tests/run.sh` does this for the existing tests):
 
   ```bash
   g++ -std=c++14 -Wall -Wextra -Werror -include tests/common/minmax_trap.h \
@@ -122,10 +125,11 @@ adds a row there.
   `tests/<area>/`, such as `tests/diagnostics/DiagTest_143.vcxproj`. It stays
   out of `Shareaza.sln` and is built by its own workflow.
 - Each test area has its own workflow, `.github/workflows/<area>-test.yml`,
-  copied from the closest one (`cobs-test.yml` for one g++ program, which also
-  builds with the trap header; `diag-test.yml` for a console project). Set its
+  copied from the closest one (`cobs-test.yml` for one g++ program, which calls
+  `tests/run.sh`; `diag-test.yml` for a console project). Set its
   push branches to `main` only, and list in its `paths:` the header under test,
-  the test directory, `tests/common/minmax_trap.h`, and the workflow itself.
+  the test directory, `tests/common/minmax_trap.h`, `tests/run.sh`, and the
+  workflow itself.
 - Run a test and see it fail without the fix before claiming the fix works.
 - clang-tidy works on MFC-free headers and tests. MFC sources cannot be linted
   outside Windows; there the MSVC build and its warnings are the check.
