@@ -4012,6 +4012,9 @@ BEGIN
     IDS_PROTOCOL_GGEP_REQUIRED 
                             "Neighbour %s forwarded an extended packet that is not GGEP encoded."
     IDS_PROTOCOL_QRP_SENT   "Sending query routing table to neighbour %s (%i bit = %lu[%i], %i%% full)"
+    IDS_PROTOCOL_LNI_FIREWALL "Received /LNI/FW from %s:%lu"
+    IDS_PROTOCOL_HUB_LNI_FIREWALL
+                            "Hub %s:%lu sent LNI with firewall flag"
 END
 
 STRINGTABLE 
