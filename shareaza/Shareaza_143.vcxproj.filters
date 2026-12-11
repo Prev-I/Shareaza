@@ -2367,6 +2367,9 @@
     <ClInclude Include="Strings.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="StringSearch.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="DownloadTransferDC.h">
       <Filter>Header Files</Filter>
     </ClInclude>

@@ -21,6 +21,7 @@
 
 #include "StdAfx.h"
 #include "Strings.h"
+#include "StringSearch.h"
 #include <WinDNS.h>
 
 const CLowerCaseTable ToLower;
@@ -520,35 +521,7 @@ LPCTSTR _tcsistr(LPCTSTR pszString, LPCTSTR pszSubString)
 
 LPCTSTR _tcsnistr(LPCTSTR pszString, LPCTSTR pszSubString, size_t nlen)
 {
-	if ( ! *pszString || ! *pszSubString || ! nlen ) return NULL;
-
-	const TCHAR cFirstPatternChar = ToLower( *pszSubString );
-
-	for ( ; ; ++pszString )
-	{
-		while ( *pszString && ToLower( *pszSubString )
-			!= cFirstPatternChar ) ++pszString;
-
-		if ( !*pszString )
-			return NULL;
-
-		DWORD i = 0;
-		while ( ++i < nlen )
-		{
-			if ( const TCHAR cStringChar = ToLower( pszString[ i ] ) )
-			{
-				if ( cStringChar != ToLower( pszSubString[ i ] ) )
-					break;
-			}
-			else
-			{
-				return NULL;
-			}
-		}
-
-		if ( i == nlen )
-			return pszString;
-	}
+	return StringSearch::FindNoCase( pszString, pszSubString, nlen, ToLower );
 }
 
 bool atoin(__in_bcount(nLen) const char* pszString, __in size_t nLen, __int64& nNum)

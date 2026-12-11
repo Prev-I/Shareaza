@@ -933,6 +933,7 @@
     <ClInclude Include="StdAfx.h" />
     <ClInclude Include="StreamArchive.h" />
     <ClInclude Include="Strings.h" />
+    <ClInclude Include="StringSearch.h" />
     <ClInclude Include="ThreadImpl.h" />
     <ClInclude Include="ThumbCache.h" />
     <ClInclude Include="TlsClient.h" />
