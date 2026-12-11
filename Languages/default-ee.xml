@@ -3566,7 +3566,7 @@
 			<control caption="Vaheta Ülekannete vaatesse"/>
 			<control caption="Peida küljeriba,otsingut alustades"/>
 			<control caption="Filtreeri otsingutest täiskasvanute sisu"/>
-			<control caption="T_ooltips:"/>
+			<control caption="Too_ltips:"/>
 			<control/>
 			<control caption="Viivitus (ms):"/>
 			<control/>
@@ -3597,12 +3597,12 @@
 			<control caption="Puhasta Kohe Ajalugu"/>
 			<control caption="_Ohutu Avada:"/>
 			<control/>
-			<control caption="_Lisa"/>
-			<control caption="_Eemalda"/>
+			<control caption="Lisa"/>
+			<control caption="Eemalda"/>
 			<control caption="_Ära Kunagi Jaga:"/>
 			<control/>
-			<control caption="_Lisa"/>
-			<control caption="_Eemalda"/>
+			<control caption="Lisa"/>
+			<control caption="Eemalda"/>
 			<control caption="Siia Salvesta Kollektsioonid"/>
 			<control/>
 			<control/>

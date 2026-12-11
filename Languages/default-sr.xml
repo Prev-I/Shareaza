@@ -3596,12 +3596,12 @@
 			<control caption="Sad Obriši Zapamćene"/>
 			<control caption="_Sigurno za Otvoriti:"/>
 			<control/>
-			<control caption="Dod_aj"/>
-			<control caption="Ukloni"/>
+			<control caption="Dodaj"/>
+			<control caption="Уклони"/>
 			<control caption="_Nikada ne deli:"/>
 			<control/>
-			<control caption="Dod_aj"/>
-			<control caption="Ukloni"/>
+			<control caption="Dodaj"/>
+			<control caption="Уклони"/>
 			<control caption="Ovde Sačuvaj Kolekcije"/>
 			<control/>
 			<control/>

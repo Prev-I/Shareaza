@@ -3584,12 +3584,12 @@
 			<control caption="Geçmişi Temizle"/>
 			<control caption="_Açmak için Güvenli:"/>
 			<control/>
-			<control caption="_Ekle"/>
-			<control caption="_Kaldır"/>
-			<control caption="_Asla Paylaşma:"/>
+			<control caption="Ekle"/>
+			<control caption="Kaldır"/>
+			<control caption="As_la Paylaşma:"/>
 			<control/>
-			<control caption="_Ekle"/>
-			<control caption="_Kaldır"/>
+			<control caption="Ekle"/>
+			<control caption="Kaldır"/>
 			<control caption="Koleksiyonları Burada Sakla"/>
 			<control/>
 			<control/>

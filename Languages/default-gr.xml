@@ -3565,14 +3565,14 @@
 			<control caption="Με εντολή λήψης, προβολή Μεταφορών"/>
 			<control caption="Με έναρξη αναζήτησης, απόκρυψη μπάρας"/>
 			<control caption="Φιλτράρισμα για ανήλικους σε αναζητήσεις"/>
-			<control caption="Αιωρούμενες _Επεξηγήσεις:"/>
+			<control caption="_Αιωρούμενες Επεξηγήσεις:"/>
 			<control/>
 			<control caption="Διάρκεια ms:"/>
 			<control/>
 			<control/>
 			<control caption="Αδιαφάν.:"/>
 			<control/>
-			<control caption="_Γραμμή Συστήματος:"/>
+			<control caption="Γ_ραμμή Συστήματος:"/>
 			<control caption="Με εντολή κλεισίματος:"/>
 			<control caption="Ερώτηση|Άμεσο Κλείσιμο|Ελαχιστ. στη Γραμμή Συστήματος|Κλείσιμο Μετά τις Μεταφορές"/>
 			<control caption="Με εντολή ελαχιστοποίησης:"/>
@@ -3596,12 +3596,12 @@
 			<control caption="Καθαρισμός Ιστορικού"/>
 			<control caption="Ά_φοβο Άνοιγμα:"/>
 			<control/>
-			<control caption="_Προσθήκη"/>
-			<control caption="Α_φαίρεση"/>
+			<control caption="Προσθήκη"/>
+			<control caption="Αφαίρεση"/>
 			<control caption="Απο_κλεισμός Κοινοποίησης:"/>
 			<control/>
-			<control caption="_Προσθήκη"/>
-			<control caption="Α_φαίρεση"/>
+			<control caption="Προσθήκη"/>
+			<control caption="Αφαίρεση"/>
 			<control caption="Αποθήκευση Συλλογών Σε"/>
 			<control/>
 			<control/>

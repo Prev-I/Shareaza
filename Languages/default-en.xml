@@ -3587,7 +3587,7 @@
 			<control/>
 			<control caption="Opacity:"/>
 			<control/>
-			<control caption="_Tray:"/>
+			<control caption="T_ray:"/>
 			<control caption="When I click close:"/>
 			<control caption="Ask Me|Close Immediately|Minimise to Tray|Close After Transfers"/>
 			<control caption="When I click minimise:"/>
@@ -3611,12 +3611,12 @@
 			<control caption="Clear History Now"/>
 			<control caption="_Safe to Open:"/>
 			<control/>
-			<control caption="_Add"/>
-			<control caption="_Remove"/>
+			<control caption="Add"/>
+			<control caption="Remove"/>
 			<control caption="_Never Share:"/>
 			<control/>
-			<control caption="_Add"/>
-			<control caption="_Remove"/>
+			<control caption="Add"/>
+			<control caption="Remove"/>
 			<control caption="Store Collections Here"/>
 			<control/>
 			<control/>

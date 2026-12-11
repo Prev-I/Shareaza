@@ -3596,12 +3596,12 @@
 			<control caption="Cancella cronologia"/>
 			<control caption="Estensioni _sicure:"/>
 			<control/>
-			<control caption="_Aggiungi"/>
-			<control caption="_Rimuovi"/>
+			<control caption="Aggiungi"/>
+			<control caption="Rimuovi"/>
 			<control caption="_Non condividere mai:"/>
 			<control/>
-			<control caption="_Aggiungi"/>
-			<control caption="_Rimuovi"/>
+			<control caption="Aggiungi"/>
+			<control caption="Rimuovi"/>
 			<control caption="Salva collezioni qui"/>
 			<control/>
 			<control/>

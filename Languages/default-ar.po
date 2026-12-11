@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shareaza\n"
 "Report-Msgid-Bugs-To: shareaza <shareaza@cherubicsoft.com>\n"
-"POT-Creation-Date: 2026-12-10 20:09+0000\n"
+"POT-Creation-Date: 2026-12-10 21:50+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: ryo-oh-ki <ryo-oh-ki@narod.ru>\n"
 "Language-Team: Shareaza Development Team\n"
@@ -388,6 +388,7 @@ msgid "Add Rule"
 msgstr ""
 
 #: button;id_security_remove button;id_hostcache_remove string;17021
+#: clibrarysettingspage;control;19 clibrarysettingspage;control;23
 #: cfavouritesprofilepage;control;8
 msgid "Remove"
 msgstr "إزالة"
@@ -1479,8 +1480,7 @@ msgstr "_تصفح"
 #: csecuritywnd;item;id_security_remove
 #: csecuritywnd.lists;item;id_security_list_remove
 #: cschedulerwnd;item;id_scheduler_remove
-#: cdiscoverywnd;item;id_discovery_remove clibrarysettingspage;control;19
-#: clibrarysettingspage;control;23 cmediasettingspage;control;8
+#: cdiscoverywnd;item;id_discovery_remove cmediasettingspage;control;8
 #: cwebsettingspage;control;13 cwizardsharepage;control;6
 #: cavatarprofilepage;control;6 cfilesourcespage;control;6
 #: cgraphlistdlg;control;4 cgraphitemdlg;control;12 csharemanagerdlg;control;4
@@ -6489,7 +6489,8 @@ msgstr "&إتصال"
 msgid "&Browse"
 msgstr "&إستعراض"
 
-#: string;16776 string;17020
+#: string;16776 string;17020 clibrarysettingspage;control;18
+#: clibrarysettingspage;control;22
 msgid "Add"
 msgstr "إضافة"
 
@@ -7888,7 +7889,7 @@ msgstr "بت/ثانية|بايت/ثانية|بت/ث|ب/ث|كبت/ث|كب/ث|مب
 
 #: cgeneralsettingspage;control;7
 msgid "_Downloads:"
-msgstr ":_التحميلات"
+msgstr ":ال_تحميلات"
 
 #: cgeneralsettingspage;control;8
 msgid "Expand new downloads by default"
@@ -7931,7 +7932,7 @@ msgid "Opacity:"
 msgstr ":العتامة"
 
 #: cgeneralsettingspage;control;22
-msgid "_Tray:"
+msgid "T_ray:"
 msgstr "_جوار الساعة:"
 
 #: cgeneralsettingspage;control;23
@@ -7997,18 +7998,11 @@ msgstr "مسح المحفوظات الآن"
 
 #: clibrarysettingspage;control;16
 msgid "_Safe to Open:"
-msgstr "_: أمان في فتح"
-
-#: clibrarysettingspage;control;18 clibrarysettingspage;control;22
-#: cmediasettingspage;control;7 cwebsettingspage;control;12
-#: cfilesourcespage;control;5 ciplistadddlg;control;18
-#: cdownloadgroupdlg;control;7
-msgid "_Add"
-msgstr "إ_ضافة"
+msgstr ": أمان _في فتح"
 
 #: clibrarysettingspage;control;20
 msgid "_Never Share:"
-msgstr "_:بدون مشاركة"
+msgstr ":_بدون مشاركة"
 
 #: clibrarysettingspage;control;27
 msgid "Create ghost files when deleting"
@@ -8029,6 +8023,12 @@ msgstr "لوضع أنواع الملفات التالية بالإنتظار Sha
 #: cmediasettingspage;control;5
 msgid "File _Types:"
 msgstr ":نوع _الملف"
+
+#: cmediasettingspage;control;7 cwebsettingspage;control;12
+#: cfilesourcespage;control;5 ciplistadddlg;control;18
+#: cdownloadgroupdlg;control;7
+msgid "_Add"
+msgstr "إ_ضافة"
 
 #: cmediasettingspage;control;9
 msgid "Audio _Visualisation Plugin:"
