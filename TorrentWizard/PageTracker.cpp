@@ -33,6 +33,7 @@ static char THIS_FILE[] = __FILE__;
 IMPLEMENT_DYNCREATE(CTrackerPage, CWizardPage)
 
 BEGIN_MESSAGE_MAP(CTrackerPage, CWizardPage)
+	ON_BN_CLICKED(IDC_CLEAR_TRACKERS, &CTrackerPage::OnClearTrackers)
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
@@ -102,6 +103,8 @@ BOOL CTrackerPage::OnSetActive()
 
 void CTrackerPage::OnClearTrackers() 
 {
+	UpdateData( TRUE );
+
 	theApp.WriteProfileInt( _T("Trackers"), _T("Count"), 0 );
 
 	m_sTracker.Empty();
