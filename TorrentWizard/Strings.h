@@ -30,9 +30,6 @@
 CStringA UTF8Encode(__in const CStringW& strInput);
 CStringA UTF8Encode(__in_bcount(nInput) LPCWSTR psInput, __in int nInput);
 
-// Decode UTF-8 text to Unicode text
-CStringW UTF8Decode(__in_bcount(nInput) LPCSTR psInput, __in int nInput);
-
 // Convert string to integer (64-bit, decimal only, with sign, no spaces allowed). Returns false on error.
 bool atoin(__in_bcount(nLen) const char* pszString, __in size_t nLen, __int64& nNum);
 

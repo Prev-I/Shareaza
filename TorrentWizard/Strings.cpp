@@ -46,36 +46,6 @@ CStringA UTF8Encode(__in_bcount(nInput) LPCWSTR psInput, __in int nInput)
 	return strUTF8;
 }
 
-CStringW UTF8Decode(__in_bcount(nInput) LPCSTR psInput, __in int nInput)
-{
-	CStringW strWide;
-
-	// Try UTF-8
-	int nWide = ::MultiByteToWideChar( CP_UTF8, MB_ERR_INVALID_CHARS,
-		psInput, nInput, NULL, 0 );
-	if ( nWide > 0 )
-	{
-		nWide = ::MultiByteToWideChar( CP_UTF8, 0, psInput, nInput,
-			strWide.GetBuffer( nWide ), nWide );
-		strWide.ReleaseBuffer( nWide );
-		return strWide;
-	}
-
-	// Try ANSI
-	nWide = ::MultiByteToWideChar( CP_ACP, MB_ERR_INVALID_CHARS,
-		psInput, nInput, NULL, 0 );
-	if ( nWide > 0 )
-	{
-		nWide = ::MultiByteToWideChar( CP_ACP, 0, psInput, nInput,
-			strWide.GetBuffer( nWide ), nWide );
-		strWide.ReleaseBuffer( nWide );
-		return strWide;
-	}
-
-	// As-is
-	return CString( psInput, nInput );
-}
-
 bool atoin(__in_bcount(nLen) const char* pszString, __in size_t nLen, __int64& nNum)
 {
 	bool bNeg = false;
