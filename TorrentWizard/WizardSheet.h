@@ -64,7 +64,6 @@ public:
 	CWizardSheet*	GetSheet();
 	CWizardPage*	GetPage(CRuntimeClass* pClass);
 	void			SetWizardButtons(DWORD dwFlags);
-	void			StaticReplace(LPCTSTR pszSearch, LPCTSTR pszReplace);
 
 protected:
 	afx_msg void OnSize(UINT nType, int cx, int cy);

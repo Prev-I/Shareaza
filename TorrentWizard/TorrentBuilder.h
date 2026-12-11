@@ -33,7 +33,6 @@ public:
 	
 // Operations
 public:
-	BOOL	SetName(LPCTSTR pszName);
 	BOOL	SetOutputFile(LPCTSTR pszPath);
 	void	SetPieceSize(int nPieceIndex);
 	void	Enable(BOOL bSHA1, BOOL bED2K, BOOL bMD5, BOOL TTH);
@@ -89,7 +88,6 @@ protected:
 	DWORD				m_nPieceCount;
 	DWORD				m_nPiecePos;
 	DWORD				m_nPieceUsed;
-	BOOL				m_bAutoPieces;
 	BYTE*				m_pBuffer;
 	DWORD				m_nBuffer;
 	

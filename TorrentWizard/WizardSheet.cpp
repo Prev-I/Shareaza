@@ -308,27 +308,3 @@ void CWizardPage::SetWizardButtons(DWORD dwFlags)
 {
 	GetSheet()->SetWizardButtons( dwFlags );
 }
-
-void CWizardPage::StaticReplace(LPCTSTR pszSearch, LPCTSTR pszReplace)
-{
-	for ( CWnd* pChild = GetWindow( GW_CHILD ) ; pChild ; pChild = pChild->GetNextWindow() )
-	{
-		TCHAR szName[32];
-		GetClassName( pChild->GetSafeHwnd(), szName, 32 );
-		
-		if ( _tcscmp( szName, _T("Static") ) != 0 ) continue;
-		
-		CString strText;
-		pChild->GetWindowText( strText );
-		
-		for (;;)
-		{
-			int nPos = strText.Find( pszSearch );
-			if ( nPos < 0 ) break;
-			strText	= strText.Left( nPos ) + CString( pszReplace )
-					+ strText.Mid( nPos + static_cast< int >( _tcslen( pszSearch ) ) );
-		}
-		
-		pChild->SetWindowText( strText );
-	}
-}

@@ -30,12 +30,10 @@ class CTorrentWizardApp : public CWinApp
 public:
 	CTorrentWizardApp();
 
-	CString		m_sPath;
 	CString		m_sVersion;
 	WORD		m_nVersion[4];
 	CFont		m_fntNormal;
 	CFont		m_fntBold;
-	CFont		m_fntLine;
 	CFont		m_fntHeader;
 	CFont		m_fntTiny;
 
