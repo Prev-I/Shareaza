@@ -320,7 +320,7 @@ struct Chunking
 
 // The sizes each case is fed in: the whole input, then smaller pieces. Inputs
 // over 1 MiB get large pieces only, to keep the run short.
-std::vector<Chunking> ChunkingsFor(Algo nAlgo, uint64 nLength)
+std::vector<Chunking> ChunkingsFor(uint64 nLength)
 {
 	std::vector<Chunking> v;
 	if ( nLength > kMiB )
@@ -332,14 +332,11 @@ std::vector<Chunking> ChunkingsFor(Algo nAlgo, uint64 nLength)
 	v.push_back( Chunking{ "whole", nLength ? nLength : 1 } );
 	v.push_back( Chunking{ "1024", 1024 } );
 	v.push_back( Chunking{ "3072", 3072 } );
-	if ( nAlgo != Algo::TTH )
-	{
-		if ( nLength <= 4096 )
-			v.push_back( Chunking{ "1", 1 } );
-		v.push_back( Chunking{ "7", 7 } );
-		v.push_back( Chunking{ "64", 64 } );
-		v.push_back( Chunking{ "1000", 1000 } );
-	}
+	if ( nLength <= 4096 )
+		v.push_back( Chunking{ "1", 1 } );
+	v.push_back( Chunking{ "7", 7 } );
+	v.push_back( Chunking{ "64", 64 } );
+	v.push_back( Chunking{ "1000", 1000 } );
 	return v;
 }
 
@@ -366,13 +363,13 @@ void RunCase(const Case& oCase)
 	const DigestFn fnDigest = kDigest[ (int)oCase.algo ];
 	const uint32 nHeight = kClientTigerHeight;
 
-	for ( const Chunking& oChunking : ChunkingsFor( oCase.algo, oCase.input.count ) )
+	for ( const Chunking& oChunking : ChunkingsFor( oCase.input.count ) )
 		Report( oCase.name, oChunking.label, oCase.expected, fnDigest( oCase.input, oChunking.size, nHeight ) );
 
 	// The root must not depend on how many levels the tree keeps.
 	if ( oCase.algo == Algo::TTH && oCase.input.count > kTigerHeightCheckSize )
 		Report( oCase.name, "height 32", oCase.expected,
-			fnDigest( oCase.input, ChunkingsFor( oCase.algo, oCase.input.count ).front().size, kFullTigerHeight ) );
+			fnDigest( oCase.input, ChunkingsFor( oCase.input.count ).front().size, kFullTigerHeight ) );
 }
 
 // Bench piece size.

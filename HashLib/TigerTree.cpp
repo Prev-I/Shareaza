@@ -675,6 +675,8 @@ CTigerTree::CTigerTree() :
 ,	m_nBlockPos		( 0 )
 ,	m_pStackBase	( NULL )
 ,	m_pStackTop		( NULL )
+,	m_pLeaf			( NULL )
+,	m_nLeaf			( 0 )
 {
 	InitializeCriticalSection( &m_pSection );
 }
@@ -684,6 +686,7 @@ CTigerTree::~CTigerTree()
 	Clear();
 
 	delete [] m_pStackBase;
+	delete [] m_pLeaf;
 
 	DeleteCriticalSection( &m_pSection );
 }
@@ -869,8 +872,10 @@ void CTigerTree::BeginFile(uint32 nHeight, uint64 nLength)
 	SetupAndAllocate( nHeight, nLength );
 
 	if ( m_pStackBase == NULL ) m_pStackBase = new (std::nothrow) CTigerNode[ STACK_SIZE ];
+	if ( m_pLeaf == NULL ) m_pLeaf = new (std::nothrow) uchar[ BLOCK_SIZE ];
 	m_pStackTop	= m_pStackBase;
 	m_nBlockPos = 0;
+	m_nLeaf		= 0;
 }
 
 //////////////////////////////////////////////////////////////////////
@@ -880,31 +885,7 @@ void CTigerTree::AddToFile(LPCVOID pInput, uint32 nLength)
 {
 	CSectionLock oLock( &m_pSection );
 
-	LPBYTE pBlock = (LPBYTE)pInput;
-
-	while ( nLength > 0 )
-	{
-		uint32 nBlock = min( nLength, BLOCK_SIZE );
-
-		Tiger( pBlock, (uint64)nBlock, m_pStackTop->value );
-		m_pStackTop ++;
-
-		uint32 nCollapse = ++m_nBlockPos;
-
-		while ( ! ( nCollapse & 1 ) )
-		{
-			Collapse();
-			nCollapse >>= 1;
-		}
-
-		if ( m_nBlockPos >= m_nBlockCount )
-		{
-			BlocksToNode();
-		}
-
-		pBlock += nBlock;
-		nLength -= nBlock;
-	}
+	AddLeaves( pInput, nLength, true );
 }
 
 //////////////////////////////////////////////////////////////////////
@@ -915,6 +896,11 @@ BOOL CTigerTree::FinishFile()
 	CSectionLock oLock( &m_pSection );
 
 	if ( m_pStackTop == NULL ) return FALSE;
+	if ( m_nLeaf )
+	{
+		AddLeaf( m_pLeaf, m_nLeaf );
+		m_nLeaf = 0;
+	}
 	if ( m_nBaseUsed == 0 )
 	{
 		Tiger( this, 0, (m_pStackTop++)->value );
@@ -926,9 +912,11 @@ BOOL CTigerTree::FinishFile()
 	if ( m_nNodePos > m_nNodeBase ) return FALSE;
 
 	delete [] m_pStackBase;
+	delete [] m_pLeaf;
 
 	m_pStackBase	= NULL;
 	m_pStackTop		= NULL;
+	m_pLeaf			= NULL;
 
 	CTigerNode* pBase = m_pNode + m_nNodeCount - m_nNodeBase;
 
@@ -964,8 +952,10 @@ void CTigerTree::BeginBlockTest()
 	CSectionLock oLock( &m_pSection );
 
 	if ( m_pStackBase == NULL ) m_pStackBase = new (std::nothrow) CTigerNode[ STACK_SIZE ];
+	if ( m_pLeaf == NULL ) m_pLeaf = new (std::nothrow) uchar[ BLOCK_SIZE ];
 	m_pStackTop	= m_pStackBase;
 	m_nBlockPos = 0;
+	m_nLeaf		= 0;
 }
 
 //////////////////////////////////////////////////////////////////////
@@ -975,26 +965,7 @@ void CTigerTree::AddToTest(LPCVOID pInput, uint32 nLength)
 {
 	CSectionLock oLock( &m_pSection );
 
-	LPBYTE pBlock = (LPBYTE)pInput;
-
-	while ( nLength > 0 )
-	{
-		uint32 nBlock = min( nLength, BLOCK_SIZE );
-
-		Tiger( pBlock, (uint64)nBlock, m_pStackTop->value );
-		m_pStackTop ++;
-
-		uint32 nCollapse = ++m_nBlockPos;
-
-		while ( ! ( nCollapse & 1 ) )
-		{
-			Collapse();
-			nCollapse >>= 1;
-		}
-
-		pBlock += nBlock;
-		nLength -= nBlock;
-	}
+	AddLeaves( pInput, nLength, false );
 }
 
 //////////////////////////////////////////////////////////////////////
@@ -1005,6 +976,12 @@ BOOL CTigerTree::FinishBlockTest(uint32 nBlock)
 	CSectionLock oLock( &m_pSection );
 
 	if ( nBlock >= m_nBaseUsed ) return FALSE;
+
+	if ( m_nLeaf )
+	{
+		AddLeaf( m_pLeaf, m_nLeaf );
+		m_nLeaf = 0;
+	}
 
 	while ( m_pStackTop - 1 > m_pStackBase ) Collapse();
 
@@ -1464,6 +1441,67 @@ void CTigerTree::Tiger(LPCVOID pInput, uint64 nInput, uint64* pOutput, uint64* p
 }
 
 //////////////////////////////////////////////////////////////////////
+// CTigerTree split input into leaves
+
+// Whole leaves are hashed from the input. A partial leaf is kept in m_pLeaf
+// until the next call completes it, or the finish call hashes it as it is.
+void CTigerTree::AddLeaves(LPCVOID pInput, uint32 nLength, bool bToNodes)
+{
+	const uchar* pBytes = (const uchar*)pInput;
+
+	while ( nLength > 0 )
+	{
+		const uchar* pLeaf = pBytes;
+
+		if ( m_nLeaf || nLength < BLOCK_SIZE )
+		{
+			const uint32 nCopy = min( nLength, BLOCK_SIZE - m_nLeaf );
+			CopyMemory( m_pLeaf + m_nLeaf, pBytes, nCopy );
+			m_nLeaf += nCopy;
+			pBytes += nCopy;
+			nLength -= nCopy;
+
+			if ( m_nLeaf < BLOCK_SIZE ) return;
+
+			pLeaf = m_pLeaf;
+			m_nLeaf = 0;
+		}
+		else
+		{
+			pBytes += BLOCK_SIZE;
+			nLength -= BLOCK_SIZE;
+		}
+
+		AddLeaf( pLeaf, BLOCK_SIZE );
+
+		if ( bToNodes && m_nBlockPos >= m_nBlockCount )
+		{
+			BlocksToNode();
+		}
+	}
+}
+
+//////////////////////////////////////////////////////////////////////
+// CTigerTree hash one leaf onto the stack
+
+void CTigerTree::AddLeaf(const void* pInput, uint32 nLength)
+{
+	// Collapse() writes the slot above the top, so that slot must exist too.
+	if ( m_pStackTop + 1 >= m_pStackBase + STACK_SIZE ) return;
+
+	Tiger( pInput, (uint64)nLength, m_pStackTop->value );
+	m_pStackTop ++;
+
+	uint32 nCollapse = ++m_nBlockPos;
+
+	while ( ! ( nCollapse & 1 ) )
+	{
+		Collapse();
+		nCollapse >>= 1;
+	}
+}
+
+//////////////////////////////////////////////////////////////////////
 // CTigerTree collapse stack
 
 void CTigerTree::Collapse()
@@ -1484,12 +1522,17 @@ void CTigerTree::BlocksToNode()
 
 	while ( m_pStackTop - 1 > m_pStackBase ) Collapse();
 
-	CTigerNode* pNode = m_pNode + m_nNodeCount - m_nNodeBase + m_nNodePos++;
+	// A node past the base level is counted but not stored; FinishFile() fails on it.
+	if ( m_nNodePos < m_nNodeBase )
+	{
+		CTigerNode* pNode = m_pNode + m_nNodeCount - m_nNodeBase + m_nNodePos;
 
-	pNode->value[ 0 ]		= m_pStackBase->value[ 0 ];
-	pNode->value[ 1 ]		= m_pStackBase->value[ 1 ];
-	pNode->value[ 2 ]		= m_pStackBase->value[ 2 ];
-	pNode->bValid	= true;
+		pNode->value[ 0 ]		= m_pStackBase->value[ 0 ];
+		pNode->value[ 1 ]		= m_pStackBase->value[ 1 ];
+		pNode->value[ 2 ]		= m_pStackBase->value[ 2 ];
+		pNode->bValid	= true;
+	}
+	m_nNodePos++;
 
 	m_nBlockPos		= 0;
 	m_pStackTop		= m_pStackBase;
