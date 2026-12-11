@@ -42,7 +42,7 @@ const wchar_t* FindNoCase(const wchar_t* pszString, const wchar_t* pszSubString,
 
 	for ( ; ; ++pszString )
 	{
-		while ( *pszString && lower( *pszSubString )
+		while ( *pszString && lower( *pszString )
 			!= cFirstPatternChar ) ++pszString;
 
 		if ( !*pszString )
