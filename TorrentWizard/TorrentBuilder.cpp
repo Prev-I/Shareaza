@@ -59,7 +59,6 @@ CTorrentBuilder::CTorrentBuilder()
 	, m_nPieceCount( 0 )
 	, m_nPiecePos( 0 )
 	, m_nPieceUsed( 0 )
-	, m_bAutoPieces( TRUE )
 	, m_pBuffer( NULL )
 	, m_nBuffer( 0 )
 {
@@ -73,14 +72,6 @@ CTorrentBuilder::~CTorrentBuilder()
 
 /////////////////////////////////////////////////////////////////////////////
 // CTorrentBuilder setup operations
-
-BOOL CTorrentBuilder::SetName(LPCTSTR pszName)
-{
-	CSingleLock pLock( &m_pSection, TRUE );
-	if ( m_bActive ) return FALSE;
-	m_sName = pszName;
-	return TRUE;
-}
 
 void CTorrentBuilder::SetPieceSize(int nPieceIndex)
 {

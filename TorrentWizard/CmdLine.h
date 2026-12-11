@@ -15,14 +15,8 @@
 //
 // After parsing, you can call GetOption to get the value of any switch. Eg:
 //
-//    if (cmdinfo.GetOption("nologo")) {
-//       // handle it
-//    }
-//
-// to get the value of a string option, type
-//
 //    CString filename;
-//    if (cmdinfo.GetOption("f")) {
+//    if (cmdinfo.GetOption("f", filename)) {
 //       // now filename is string following -f option
 //    }
 //
@@ -31,11 +25,6 @@ class CCommandLineInfoEx : public CCommandLineInfo
 {
 public:
 	BOOL GetOption(LPCTSTR option, CString& val);
-	BOOL GetOption(LPCTSTR option)
-	{
-		CString foo;
-		return GetOption(option, foo);
-	}
 
 protected:
 	CMapStringToString m_options; // hash of options

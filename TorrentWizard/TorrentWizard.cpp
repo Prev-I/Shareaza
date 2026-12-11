@@ -121,7 +121,6 @@ void CTorrentWizardApp::InitEnvironment()
 
 	if ( GetModuleFileName( NULL, szPath, 260 ) )
 	{
-		m_sPath	= szPath;
 		dwSize	= GetFileVersionInfoSize( szPath, &dwSize );
 	}
 
@@ -159,10 +158,6 @@ void CTorrentWizardApp::InitResources()
 		DEFAULT_PITCH|FF_DONTCARE, _T("Tahoma") );
 	
 	m_fntBold.CreateFont( -11, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE,
-		DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY,
-		DEFAULT_PITCH|FF_DONTCARE, _T("Tahoma") );
-	
-	m_fntLine.CreateFont( -11, 0, 0, 0, FW_NORMAL, FALSE, TRUE, FALSE,
 		DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY,
 		DEFAULT_PITCH|FF_DONTCARE, _T("Tahoma") );
 	

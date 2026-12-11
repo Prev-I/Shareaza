@@ -20,6 +20,7 @@
 //
 
 #include "StdAfx.h"
+#include <new>
 
 // Disable exceptions if the memory allocation fails
 
