@@ -42,3 +42,6 @@ jobs:
 
     keyword:
         uses: ./.github/workflows/keyword-test.yml
+
+    lang-tools:
+        uses: ./.github/workflows/lang-tools-test.yml
