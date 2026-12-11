@@ -15,7 +15,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 TESTS=(
 	cobs diagnostics g1-guess g1-trace ggep-read inflate-bound ip-lists
-	query-hash receive-budget release-notes geoip encoding lang-po packaging g1-bench
+	query-hash receive-budget release-notes string-search geoip encoding lang-po packaging g1-bench
 )
 
 BIN="$(mktemp -d)"
@@ -40,6 +40,7 @@ test_g1-trace()       { cxx c++14 plain tests/g1-trace/test_g1_trace.cpp; }
 test_ggep-read()      { cxx c++14 trap tests/ggep-read/test_ggep_read.cpp; }
 test_query-hash()     { cxx c++14 trap tests/query-hash/test_query_hash.cpp; }
 test_receive-budget() { cxx c++14 plain tests/receive-budget/test_receive_budget.cpp; }
+test_string-search()  { cxx c++14 trap tests/string-search/test_string_search.cpp; }
 
 # One binary per test file.
 test_diagnostics() {

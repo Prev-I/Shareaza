@@ -50,6 +50,7 @@ Most tests are one C++ file that compiles client headers with g++ and runs.
 | `query-hash` | C++14 | yes | | `query-hash-test.yml` |
 | `receive-budget` | C++14 | no | | `receive-budget-test.yml` |
 | `release-notes` | C++17 | no | two test files | `release-notes-test.yml` |
+| `string-search` | C++14 | yes | | `string-search-test.yml` |
 
 The sources are in `tests/<name>/`. `tests/common/minmax_trap.h` defines `min`
 and `max` as macros, the way `windows.h` leaves them in the client build, so a
