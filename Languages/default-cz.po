@@ -1524,7 +1524,6 @@ msgstr "_Vlastnosti souboru"
 #: clibrarytree.virtual.basic;item;id_library_folder_enqueue
 #: clibrarytree.virtual;item;id_library_folder_enqueue
 #: clibraryfileview.virtual.basic;item;id_library_folder_enqueue
-#, fuzzy
 msgid "Play _Album"
 msgstr "Přehrát album"
 
@@ -1541,7 +1540,6 @@ msgstr "_Vymazat"
 
 #: clibrarytree.virtual.basic;item;id_library_folder_properties
 #: clibrarytree.virtual;item;id_library_folder_properties
-#, fuzzy
 msgid "Album _Properties"
 msgstr "Vlastnosti _albumu"
 
@@ -2123,7 +2121,6 @@ msgid "W A R N I N G   -   Y O U   A R E   F I R E W A L L E D"
 msgstr "P O Z O R   -   M Á T E   Z A P N U T Ý   F I R E W A L L"
 
 #: chomeviewctrl;text;5001
-#, fuzzy
 msgid ""
 "Shareaza has detected that you are behind a NAT router or firewall,\n"
 "\t\t\t\tand are unable to receive connections from the Internet.  "
@@ -2144,7 +2141,6 @@ msgid "W A R N I N G   -   Y O U R   T C P   P O R T   I S   F I R E W A L
 msgstr "P O Z O R   -   N A S T A V E N Ý   T C P   P O R T   J E   B L O K O V Á N"
 
 #: chomeviewctrl;text;6001
-#, fuzzy
 msgid ""
 "Shareaza has detected that you are behind a NAT router or firewall,\n"
 "\t\t\t\tand are unable to receive TCP connections from the Internet.  "
@@ -2161,7 +2157,6 @@ msgid "W A R N I N G   -   Y O U R   U D P   P O R T   I S   F I R E W A L
 msgstr "P O Z O R   -   N A S T A V E N Ý   U D P   P O R T   J E   B L O K O V Á N"
 
 #: chomeviewctrl;text;7001
-#, fuzzy
 msgid ""
 "Shareaza has detected that you are behind a NAT router or firewall,\n"
 "\t\t\t\tand are unable to receive UDP messages from the Internet.  "
@@ -2424,7 +2419,6 @@ msgid "Welcome to Shareaza's Settings Manager"
 msgstr "Vítejte ve správci nastavení Shareazy"
 
 #: cgeneralsettingsgroup;text;2
-#, fuzzy
 msgid ""
 "The Shareaza Settings Manager allows advanced users to completely customise how\n"
 "\t\t\t\tShareaza works. The settings in the"
@@ -2490,7 +2484,6 @@ msgid "Internet"
 msgstr "Internet"
 
 #: cinternetsettingsgroup;text;2
-#, fuzzy
 msgid ""
 "The Shareaza Settings Manager allows advanced users to completely customise \n"
 "\t\t\t\thow Shareaza works. The settings in the"
@@ -2599,7 +2592,6 @@ msgid "Downloads Area"
 msgstr "Oblast stahování"
 
 #: downloadhelp.select;text;2
-#, fuzzy
 msgid ""
 "This is where files currently being downloaded are displayed. You can view\n"
 "\t\t\tindividual sources by expanding each file with the small + on the left."
@@ -2608,19 +2600,18 @@ msgstr ""
 "\t\tjednotlivé zdroje pokud je rozbalíte kliknutím vlevo u souboru na malé +."
 
 #: downloadhelp.select;text;3
-#, fuzzy
 msgid ""
 "Drag'n'Drop downloads higher in the list for priority, or onto Download Group \n"
 "\t\t\ttabs for better organisation (in Power Mode)."
 msgstr ""
-"Tento příkaz můžete využít k získání Nápovědy pro stahování. Jednoduše\n"
-"\t\tvyberte stahování a znovu použijte tento příkaz."
 
 #: downloadhelp.select;text;4
 msgid ""
 "You can also use this command to get help information on a specific download.\n"
 "\t\t\tSimply select a download and choose this Help command again."
 msgstr ""
+"Tento příkaz můžete využít k získání Nápovědy pro stahování. Jednoduše\n"
+"\t\tvyberte stahování a znovu použijte tento příkaz."
 
 #: downloadhelp.seeding;text;1
 msgid "This Torrent is Seeding"
@@ -2637,7 +2628,6 @@ msgid "This Download has Completed"
 msgstr "Toto stahování je dokončeno"
 
 #: downloadhelp.completed;text;2
-#, fuzzy
 msgid ""
 "Shareaza has finished downloading this file, and has verified that it\n"
 "\t\t\tis 100% correct. It has also moved the file to your downloads folder."
@@ -2650,7 +2640,6 @@ msgid "This Download is Moving"
 msgstr "Toto stahování bylo přesunuto"
 
 #: downloadhelp.moving;text;2
-#, fuzzy
 msgid ""
 "Shareaza has finished downloading this file, and has verified that\n"
 "\t\t\tit is correct. It is currently being moved and/or unpacked to your downloads folder."
@@ -2663,7 +2652,6 @@ msgid "This Download is Paused"
 msgstr "Toto stahování je pozastaveno"
 
 #: downloadhelp.paused;text;2
-#, fuzzy
 msgid ""
 "You have paused this download. If you want it to resume downloading, you\n"
 "\t\t\tcan click the '"
@@ -2678,7 +2666,6 @@ msgid "The Disk is Full"
 msgstr "Disk je plný"
 
 #: downloadhelp.diskfull;text;2
-#, fuzzy
 msgid ""
 "Shareaza has paused this download automatically because the hard disk\n"
 "\t\t\tappears to be full, or the download file cannot be written to. If you wish\n"
@@ -2697,7 +2684,6 @@ msgid "This Download is Verifying"
 msgstr "Toto stahování bylo ověřeno"
 
 #: downloadhelp.verifying;text;2
-#, fuzzy
 msgid ""
 "This download has finished, and Shareaza is now checking it to ensure\n"
 "\t\t\tthat it is exactly the same as the original file. If any damaged parts are\n"
@@ -2712,7 +2698,6 @@ msgid "This Download is Active!"
 msgstr "Toto stahování je aktivní!"
 
 #: downloadhelp.downloading;text;2
-#, fuzzy
 msgid ""
 "This download is currently in progress. If it is downloading too slowly,\n"
 "\t\t\tyou could try searching the network for more sources with the '"
@@ -2725,7 +2710,6 @@ msgid "Find More Sources"
 msgstr "Najít více zdrojů."
 
 #: downloadhelp.downloading;text;4
-#, fuzzy
 msgid ""
 "' command. If the speed does not \n"
 "\t\t\timprove it may be due to limited upload speeds of the users you are downloading \n"
@@ -2740,7 +2724,6 @@ msgid "This Download is Pending"
 msgstr "Toto stahování zatím čeká"
 
 #: downloadhelp.pending;text;2
-#, fuzzy
 msgid ""
 "This download is waiting for someone to start uploading.\n"
 "\t\t\tShareaza is ready to start downloading this file, but no-one is sending it at\n"
@@ -2761,7 +2744,6 @@ msgid "This Download is Queued"
 msgstr "Toto stahování čeká ve frontě"
 
 #: downloadhelp.queued;text;2
-#, fuzzy
 msgid ""
 "This download is waiting for some of your other downloads to complete.\n"
 "\t\t\tYour download settings limit the number of downloads which may be active at\n"
@@ -2780,7 +2762,6 @@ msgid "This Download is Searching"
 msgstr "Toto stahování vyhledává zdroje"
 
 #: downloadhelp.searching;text;2
-#, fuzzy
 msgid ""
 "There are no known sources for this download, so Shareaza is searching\n"
 "\t\t\tall connected P2P networks for new sources. Once sources are found, the\n"
@@ -2795,10 +2776,6 @@ msgstr ""
 #: downloadhelp.searching;text;4
 msgid "command."
 msgstr ""
-"Bohužel v mnoha případech nemusí být na lince žádní uživatelé zrovna\n"
-"\t\tpro soubor který hledáte. Potom zbývá jen čekat na někoho\n"
-"\t\tkdo se připojí, nebo stahování zrušit a hledat podobný soubor který\n"
-"\t\tje více dostupný."
 
 #: downloadhelp.searching;text;5
 msgid ""
@@ -2813,7 +2790,6 @@ msgid "This Download is Creating"
 msgstr "Tento stahování se připravuje"
 
 #: downloadhelp.creating;text;2
-#, fuzzy
 msgid ""
 "Shareaza is pre-allocating a file in which to store this download, to\n"
 "\t\t\tsave time later."
@@ -2826,22 +2802,17 @@ msgid "BitTorrent Tracker Down"
 msgstr "BitTorrent Tracker Down"
 
 #: downloadhelp.tracker;text;2
-#, fuzzy
 msgid ""
 "The BitTorrent tracker server for this download appears to be\n"
 "\t\t\tdown or malfunctioning. Shareaza is unable to contact it to receive\n"
 "\t\t\ta list of peers."
 msgstr ""
-"Trasováním serveru BitTorrent pro toto stahování se zdá, že úkol byl\n"
-"\t\tdokončen nebo také mohl selhat. Shareaza se nemůže připojit a přijmout\n"
-"\t\tseznam stahování."
 
 #: uploadhelp;text;1
 msgid "Uploads Area"
 msgstr "Oblast odesílání"
 
 #: uploadhelp;text;2
-#, fuzzy
 msgid ""
 "This is where queues and uploads are displayed. You can expand each queue\n"
 "\t\t\twith the small + on the left, and filter what is displayed with the button on the\n"
@@ -2860,7 +2831,6 @@ msgid "The amount of free space on one or more drives used by Shareaza is low."
 msgstr "Na disku je málo místa."
 
 #: generalhelp.diskspace;text;3
-#, fuzzy
 msgid ""
 "You should always attempt to keep a reasonable amount of disk space free. Programs \n"
 "\t\t\tcan become unstable if the drives become full, and temporary files may be lost. You should \n"
@@ -2879,7 +2849,6 @@ msgid "A disk or directory Shareaza needs cannot be written to."
 msgstr "Na disk nebo do adresáře Shareaza není možno zapisovat."
 
 #: generalhelp.diskwritefail;text;3
-#, fuzzy
 msgid ""
 "A network drive may have been disconnected, or you may not have write permission \n"
 "\t\t\tto a selected directory. Please check directories and permissions, or change the\n"
@@ -2898,7 +2867,6 @@ msgid "Windows reports that there is no internet connection is available."
 msgstr "Windows oznámily že není k dispozici žádné internetové spojení."
 
 #: generalhelp.connectionfail;text;3
-#, fuzzy
 msgid ""
 "It is likely that a modem or router has dropped, meaning the internet cannot\n"
 "\t\t\tbe accessed. You may need to manually re-connect or reset your connection."
@@ -2915,7 +2883,6 @@ msgid "Adult content filter enabled"
 msgstr "Aktivace filtrování obsahu pro dospělé"
 
 #: generalhelp.adultfilter;text;2
-#, fuzzy
 msgid ""
 "Please note that (as with any automated filter) it may not be 100% effective at\n"
 "\t\t\tscreening content. It is designed simply to filter out excess unwanted results, rather than \n"
@@ -2934,7 +2901,6 @@ msgid "This torrent appears to have an encoding error"
 msgstr "Zdá se, že tento torrent má chybný kód"
 
 #: generalhelp.badtorrentencoding;text;2
-#, fuzzy
 msgid ""
 "Windows has reported a translation fault while decoding text in this torrent. It is\n"
 "\t\t\tpossible that the torrent is corrupt, or just incorrectly encoded. The torrent may\n"
@@ -2945,13 +2911,10 @@ msgstr ""
 "\t\tještě řádně stahovat, i když pak mohou být nějaká jména souborů být nesprávná."
 
 #: generalhelp.badtorrentencoding;text;3
-#, fuzzy
 msgid ""
 "Most torrent creation programs should allow you to repair this torrent, which\n"
 "\t\t\twill ensure it works properly in all BitTorrent applications."
 msgstr ""
-"Většina torrentů vytvořených programy by vám měla dovolit opravit tento torrent, takže\n"
-"\t\tpo opravě bude řádně pracovat ve všech aplikacích BitTorrent."
 
 #: generalhelp.badtorrentencoding;link;4
 msgid "Click here for additional help"
@@ -2966,16 +2929,12 @@ msgid "Your eDonkey server list is empty"
 msgstr "Váš seznam serveů eDonkey je prázdný"
 
 #: generalhelp.donkeyserverlist;text;2
-#, fuzzy
 msgid ""
 "There are no servers in your eDonkey server list. You need to download an\n"
 "\t\t\tup to date server list (met file) to connect to ED2K."
 msgstr ""
-"Servery nejsou ve vašem seznamu serverů eDonkey. Potřebujete stáhnout\n"
-"\t\taktualizovaný seznam serverů připojením k ED2K."
 
 #: generalhelp.donkeyserverlist;text;3
-#, fuzzy
 msgid ""
 "You can download a server list from the ed2k setting page, or the discovery\n"
 "\t\t\tservices window. (Press F9 to open the discovery services window)"
@@ -2988,7 +2947,6 @@ msgid "Limiting uploads may slow downloads"
 msgstr "Omezení uploadů může zpomalit stahování souborů"
 
 #: generalhelp.uploadwarning;text;2
-#, fuzzy
 msgid ""
 "Several networks Shareaza connects to enforce ratios, limit uploads to\n"
 "\t\t\tclients that do not share, or simply preference uploading to known sharers."
@@ -2997,18 +2955,13 @@ msgstr ""
 "\t\tkteří nesdílejí, nebo prostě upřednosťují upload známým uživatelům kteří hodně sdílí."
 
 #: generalhelp.uploadwarning;text;3
-#, fuzzy
 msgid ""
 "Fortunately, broadband DSL connections are like a two-lane highway: you have\n"
 "\t\t\tseparate allocations for upload and download. If your client is properly configured, \n"
 "\t\t\tyou should be able to upload at a good rate while retaining full download capacity."
 msgstr ""
-"Naštěstí, širokopásmové připojení DSL jsou jako dvě široké hlavní silnice: máte\n"
-"\t\tpřidělené samostatné přenosy pro odesílání a stahování. Pokud je váš klient vhodně nastavený,\n"
-"\t\tměl by být schopen poskytovat upload při dobré kapacitě stahování."
 
 #: generalhelp.uploadwarning;text;4
-#, fuzzy
 msgid ""
 "By default, your upload limit is set to about 85% of available upstream bandwidth,\n"
 "\t\t\twhile downloads are unlimited. That configuration should give you the fastest possible \n"
@@ -3024,7 +2977,6 @@ msgid "Please re-phrase the search"
 msgstr "Prosím zadejte výraz pro hledání znovu a upřesněte jej"
 
 #: searchhelp.badsearch1;text;2
-#, fuzzy
 msgid ""
 "This search is poorly formatted, and may not function correctly. \n"
 "\t\t\tSearches should include several terms where possible, and should specify a schema \n"
@@ -3037,7 +2989,6 @@ msgstr ""
 "\t\tpodmínky a měli by jste se také vyhnout moc všeobecných výrazů."
 
 #: searchhelp.badsearch1;text;3
-#, fuzzy
 msgid ""
 "Most clients on the network will ignore a search for all MP3 files, for example, \n"
 "\t\t\tbecause it is not specific enough, and would generate too many results."
@@ -3046,7 +2997,6 @@ msgstr ""
 "\t\tprotože hledání není upřesněno a nalezlo by se příliš mnoho výsledků."
 
 #: searchhelp.badsearch2;text;2
-#, fuzzy
 msgid ""
 "This search does not contain enough terms to function properly. All searches need\n"
 "\t\t\ta minimum number of valid, alphabetic characters to be able to start."
@@ -3055,18 +3005,13 @@ msgstr ""
 "\t\tmusí mít všechna hledání minimální počet platných abecedních znaků."
 
 #: searchhelp.badsearch2;text;3
-#, fuzzy
 msgid ""
 "While common file extensions (and numbers) can be searched for, you must enter\n"
 "\t\t\tother terms as well when creating the search. Punctuation and wildcards are not used \n"
 "\t\t\tin searches, just the text you enter."
 msgstr ""
-"Běžně zadané soubory (i čísla) lze vyhledávat, musíte proto zadat\n"
-"\t\ttakové podmínky také umožní hledání. Interpunkce a náhradní znaky nejsou podporované\n"
-"\t\tpři hledání, jen text který zadáte."
 
 #: searchhelp.badsearch3;text;2
-#, fuzzy
 msgid ""
 "This search seems to contain only common file extensions, or no searchable\n"
 "\t\t\twords."
@@ -3075,7 +3020,6 @@ msgstr ""
 "\t\tslova."
 
 #: searchhelp.badsearch3;text;3
-#, fuzzy
 msgid ""
 "If you are having trouble creating searches, keep in mind that it's quite similar\n"
 "\t\t\tto a web search. Specific terms or phrases are best- Unique names, titles and\n"
@@ -3086,7 +3030,6 @@ msgstr ""
 "\t\tklíčová slova."
 
 #: searchhelp.badsearch3;text;4
-#, fuzzy
 msgid ""
 "General terms cannot be searched for efficiently and may result in poor\n"
 "\t\t\tsearch performance, as well as high bandwidth use during searches."
@@ -3103,7 +3046,6 @@ msgid "This search cannot be started"
 msgstr "Toto vyhledávání nemůže být spuštěno"
 
 #: searchhelp.adultsearch;text;2
-#, fuzzy
 msgid ""
 "The specified search would probably return a large number of results with adult \n"
 "\t\t\tcontent, and this has been turned off in the settings. You should either re-phrase the \n"
@@ -3114,13 +3056,10 @@ msgstr ""
 "\t\tnebo musíte vyřadit filtr pro dospělé."
 
 #: searchhelp.adultsearch;text;3
-#, fuzzy
 msgid ""
 "To disable the filter, go into Tools > Settings > General and uncheck the\n"
 "\t\t\tadult content filter."
 msgstr ""
-"Pro vyřazení filtru, jděte do menu: Nástroje > Nastavení Shareazy > U hledání filtrovat\n"
-"\t\tobsah (porno)."
 
 #: sharehelp.alreadyshared;text;1
 msgid "Already Shared"
@@ -3135,7 +3074,6 @@ msgid "This folder should not be shared"
 msgstr "Tato složka nebude sdílená"
 
 #: sharehelp.badshare;text;2
-#, fuzzy
 msgid ""
 "This folder is (or contains) a system folder. Sharing this folder is not\n"
 "\t\t\trecommended, since most of the files in it are of no use to other people."
@@ -3144,30 +3082,23 @@ msgstr ""
 "\t\tdoporučené, většinu souborů nemusí další lidé vidět."
 
 #: sharehelp.badshare;text;3
-#, fuzzy
 msgid ""
 "Folders such as the Windows directory, Program Files, and similar folders\n"
 "\t\t\tdo not usually contain files suitable for sharing. Any files of interest would be in\n"
 "\t\t\tsub-folders located"
 msgstr ""
-"Adrešáře jako jsou Windows, Program Files a podobné obvykle neobsahují\n"
-"\t\tsoubory vhodné pro sdílení. Do těchto adresářů byste"
 
 #: sharehelp.badshare;text;4
 msgid "inside"
 msgstr "neměli"
 
 #: sharehelp.badshare;text;5
-#, fuzzy
 msgid ""
 "these folders.\n"
 "\t\t\tPlease share those instead."
 msgstr ""
-"ukládat zajímavé soubory ke sdílení. Vyberte prosím jiný adresář ke\n"
-"\t\tsdílení."
 
 #: sharehelp.badshare;text;6
-#, fuzzy
 msgid ""
 "The Shareaza 'incomplete' folder should also not be shared through the\n"
 "\t\t\tlibrary, since attempting to hash downloads in progress may impact on performance."
@@ -3180,7 +3111,6 @@ msgid "Shareaza"
 msgstr "Shareaza"
 
 #: message;afx_ids_idlemessage
-#, fuzzy
 msgid "Ready"
 msgstr "Připraven..."
 
@@ -3193,17 +3123,14 @@ msgid "Close print preview mode"
 msgstr ""
 
 #: tip;afx_ids_preview_close
-#, fuzzy
 msgid "Cancel Preview"
-msgstr "Náhled"
+msgstr ""
 
 #: message;afx_ids_scclose
-#, fuzzy
 msgid "Close the active window and prompts to save the documents"
-msgstr "Zvětšit aktivní okno na maximum."
+msgstr ""
 
 #: message;afx_ids_scmaximize
-#, fuzzy
 msgid "Enlarge the window to full size"
 msgstr "Zvětšit aktivní okno na maximum."
 
@@ -3324,9 +3251,8 @@ msgid "Advertise the selected GWebCache service to a random existing GWebCache."
 msgstr "Prohlásit označenou službu GWebCache jako náhodně danou GWebCache."
 
 #: message;id_discovery_blocked
-#, fuzzy
 msgid "Show blocked services in the Discovery window."
-msgstr "Zobrazit služby GWebCache v okně Vyhledávání."
+msgstr ""
 
 #: message;id_discovery_browse
 msgid "Browse statistics for the selected GWebCache service on the Web."
@@ -3517,7 +3443,6 @@ msgid "Add a source URL to the selected download..."
 msgstr "Přidat zdroj URL k vybranému stahování..."
 
 #: message;id_downloads_view_reviews
-#, fuzzy
 msgid "View reviews for the selected download."
 msgstr "Prohlížet hodnocení pro vybrané stahování"
 
@@ -3583,9 +3508,8 @@ msgid "Search the network for the selected term."
 msgstr "Hledání sítě v určeném termínu."
 
 #: message;id_hostcache_bt_cache
-#, fuzzy
 msgid "Show BitTorrent cached hosts."
-msgstr "Ukázat odesílání BitTorrent."
+msgstr ""
 
 #: message;id_hostcache_connect
 msgid "Connect to the selected host(s)."
@@ -3624,9 +3548,8 @@ msgid "Import a list of known hosts, such as a \"server.met\" file..."
 msgstr "Importovat seznam ze známých hostitelů, podobných jako \"server.met\" soubor..."
 
 #: message;id_hostcache_kad_cache
-#, fuzzy
 msgid "Show Kademlia cached hosts."
-msgstr "Ukázat cache hosta Gnutelly1."
+msgstr ""
 
 #: message;id_hostcache_priority
 msgid "Try to connect to this server before other servers."
@@ -3637,9 +3560,8 @@ msgid "Remove the selected hosts from the host cache."
 msgstr "Odstranit označené hosty z cache hostů."
 
 #: message;id_import_downloads
-#, fuzzy
 msgid "Import eMule partial downloads..."
-msgstr "_Importovat soubory z eMule..."
+msgstr ""
 
 #: message;id_library_add
 msgid "Add a new folder to your library..."
@@ -3746,9 +3668,8 @@ msgid "Refresh the library view."
 msgstr "Obnovit zobrazení knihoven."
 
 #: message;id_library_refresh_metadata
-#, fuzzy
 msgid "Refresh file metadata"
-msgstr "_Refresh Metadata"
+msgstr ""
 
 #: message;id_library_remove
 msgid "Remove the selected shared folders."
@@ -3931,7 +3852,6 @@ msgid "Show or hide the playlist editor."
 msgstr "Zobrazit nebo skrýt editor playlistu."
 
 #: message;id_media_position
-#, fuzzy
 msgid "Seek to a position in the media file."
 msgstr "Vyhledat pozici v přehrávání"
 
@@ -4000,7 +3920,6 @@ msgid "Show the video at double its original (natural) size."
 msgstr "Ukázat video v jeho dvojnásobné velikosti."
 
 #: message;id_media_speed
-#, fuzzy
 msgid "Adjust the speed of the media file."
 msgstr "Nastavit rychlost přehrávání"
 
@@ -4021,7 +3940,6 @@ msgid "Select an audio visualisation plugin..."
 msgstr "Vyberte pro audio vzhled..."
 
 #: message;id_media_volume
-#, fuzzy
 msgid "Adjust the audio volume."
 msgstr "Nastavit hlasitost"
 
@@ -4042,9 +3960,8 @@ msgid "Look at all albums for this artist."
 msgstr ""
 
 #: message;id_musicbrainz_matches
-#, fuzzy
 msgid "Search for albums matching the selected file."
-msgstr "Vyhledat další kopie označeného souboru."
+msgstr ""
 
 #: message;id_neighbours_chat message;id_search_chat message;id_transfers_chat
 #: message;id_uploads_chat
@@ -4132,23 +4049,20 @@ msgid "Switch to the next window pane"
 msgstr ""
 
 #: tip;id_next_pane
-#, fuzzy
 msgid "Next Pane"
-msgstr "Další v pořadí"
+msgstr ""
 
 #: message;id_open_downloads_folder
 msgid "Open my folder of completed Downloads"
 msgstr ""
 
 #: message;id_prev_pane
-#, fuzzy
 msgid "Switch back to the previous window pane"
-msgstr "Přeskočit zpět na předchozího soubor v aktuálním playlistu."
+msgstr ""
 
 #: tip;id_prev_pane
-#, fuzzy
 msgid "Previous Pane"
-msgstr "Předchozí soubor"
+msgstr ""
 
 #: message;id_path_copy
 msgid "Copy this path to clipboard."
@@ -4159,28 +4073,24 @@ msgid "Explore this path."
 msgstr ""
 
 #: message;id_scheduler_activate
-#, fuzzy
 msgid "Activates selected task(s) from the list."
-msgstr "Vymazat označené odesílání ze seznamu."
+msgstr ""
 
 #: message;id_scheduler_add
 msgid "Adds a new task to scheduler list."
 msgstr ""
 
 #: message;id_scheduler_deactivate
-#, fuzzy
 msgid "Deactivates selected tasks."
-msgstr "Připojit k síti."
+msgstr ""
 
 #: message;id_scheduler_edit
-#, fuzzy
 msgid "Edit the selected task..."
-msgstr "Upravit označené pravidlo zabezpečení..."
+msgstr ""
 
 #: message;id_scheduler_remove
-#, fuzzy
 msgid "Removes selected task(s) from the list."
-msgstr "Odstranit označené stahování ze seznamu."
+msgstr ""
 
 #: message;id_scheduler_remove_all
 msgid "Removes all scheduled tasks."
@@ -4327,28 +4237,24 @@ msgid "Display a detailed system activity log."
 msgstr "Zobrazit podrobný záznam aktivit záznamu."
 
 #: message;id_system_verbose_debug
-#, fuzzy
 msgid "Display all."
-msgstr "Zobrazit popisek."
+msgstr ""
 
 #: message;id_system_verbose_error
-#, fuzzy
 msgid "Display errors only."
-msgstr "Zobrazit popisek."
+msgstr ""
 
 #: message;id_system_verbose_info
-#, fuzzy
 msgid "Display infos and above."
-msgstr "Zobrazit rastrovou čáru."
+msgstr ""
 
 #: message;id_system_verbose_notice
 msgid "Display notices and above."
 msgstr ""
 
 #: message;id_system_verbose_warning
-#, fuzzy
 msgid "Display warnings and above."
-msgstr "Zobrazit rastrovou čáru."
+msgstr ""
 
 #: message;id_tab_connect
 msgid "Connect or disconnect from the network."
@@ -4539,9 +4445,8 @@ msgid "Show or hide the HIT MONITOR window."
 msgstr "Ukázat se nebo skrýt okno MONITORU."
 
 #: message;id_view_scheduler
-#, fuzzy
 msgid "Show or hide SCHEDULER window."
-msgstr "Ukázat se nebo skrýt okno ZABEZPEČENÍ."
+msgstr ""
 
 #: message;id_view_search_monitor
 msgid "Show or hide the SEARCH MONITOR window."
@@ -5104,9 +5009,8 @@ msgid "Shareaza is checking the download for errors:"
 msgstr "Shareaza kontroluje stahování na chyby:"
 
 #: string;8243
-#, fuzzy
 msgid "Upload ratio:"
-msgstr "Oblast odesílání"
+msgstr ""
 
 #: string;8244
 msgid "Number of reviews:"
@@ -5265,9 +5169,8 @@ msgid "Untrusted"
 msgstr "Nedůvěryhodný"
 
 #: string;8338
-#, fuzzy
 msgid "Free:"
-msgstr "Vytvořit:"
+msgstr ""
 
 #: string;8339
 msgid "This source has a free slot"
@@ -5386,9 +5289,8 @@ msgid "Are you sure you want to disconnect?"
 msgstr "Opravdu se chcete odpojit?"
 
 #: string;16080
-#, fuzzy
 msgid "Would you like to always connect to this network?"
-msgstr "Nejste připojeni do sítě."
+msgstr ""
 
 #: string;16081
 msgid "Sending query for \"%s\" to %s."
@@ -5491,9 +5393,8 @@ msgid "Hub neighbour %s won't accept us as a hub, closing connection."
 msgstr "Sousední uzel %s nás nebude akceptovat jako uzel, spojení ukonečno."
 
 #: string;16153
-#, fuzzy
 msgid "Accepted neighbour %s as a shielded leaf."
-msgstr "Sousední spojení %s vypadlo zpět do chráněného režimu."
+msgstr ""
 
 #: string;16154
 msgid "Hub connection established, closing peer connections."
@@ -5984,7 +5885,6 @@ msgid "Push connection to %s established, waiting for handshake..."
 msgstr "Nucené připojení k %s bylo zavedeno, čeká se na odezvu..."
 
 #: string;16329
-#, fuzzy
 msgid "Can't open \"%s\" to upload to host %s due to disk or file error."
 msgstr "Nelze otevřít \"%s\" pro odeslání pro hosta %s, chyba na disku/souboru."
 
@@ -6189,9 +6089,8 @@ msgid "Library Files"
 msgstr "Soubory v knihovně"
 
 #: string;16380
-#, fuzzy
 msgid "DC++ Guard"
-msgstr "eDonkey Guard"
+msgstr ""
 
 #: string;16381
 msgid "IP lists and security rules do not apply to the update download: connecting to %s."
@@ -6418,14 +6317,12 @@ msgid "Gnutella Packets Lost"
 msgstr "Ztracené pakety Gnutelly"
 
 #: string;16528
-#, fuzzy
 msgid "Gnutella Incoming Queries"
-msgstr "Místní dotazy Gnutelly"
+msgstr ""
 
 #: string;16529
-#, fuzzy
 msgid "Gnutella Processed Queries"
-msgstr "Místní dotazy Gnutelly"
+msgstr ""
 
 #: string;16532
 msgid "Total TCP Receive Bandwidth"
@@ -6934,9 +6831,8 @@ msgid "eDonkey (HighID)"
 msgstr "eDonkey (HighID)"
 
 #: string;17131
-#, fuzzy
 msgid "DC++ Hub Connection"
-msgstr "Připojení"
+msgstr ""
 
 #: string;17216
 msgid "Initiating connection to eDonkey server at %s..."
@@ -7099,9 +6995,8 @@ msgid "BitTorrent coupling with %s established for \"%s\"."
 msgstr "BitTorrent je připojen s %s ustanovený pro \"%s\"."
 
 #: string;17480
-#, fuzzy
 msgid "BitTorrent coupling with %s requested an inactive file."
-msgstr "Připojení BitTorrent se %s požaduje neznámý soubor."
+msgstr ""
 
 #: string;17481
 msgid "Received BitTorrent descriptor file: \"%s\""
@@ -7156,9 +7051,8 @@ msgid "Unable to create BitTorrent share file \"%s\"."
 msgstr "Nelze vytvořit sdílení BitTorrent souboru \"%s\"."
 
 #: string;17494
-#, fuzzy
 msgid "This torrent includes the file \"%s\", but Shareaza cannot find this file in your library. If possible, move the file to a shared folder and try again."
-msgstr "Tento torrent obsahuje soubor \"%s\", ale Shareaza nemůže tento soubor najít ve vaší knihovně. Pokud možno, přesuňte soubor do stejné složky jako torrent a zkuste to znovu."
+msgstr ""
 
 #: string;17495
 msgid "This torrent includes the file \"%s\" which should be %s, however your version of the file is %s."
@@ -7181,9 +7075,8 @@ msgid "Unable to communicate with tracker"
 msgstr "Není možné komunikovat s trackerem"
 
 #: string;17503
-#, fuzzy
 msgid "Trying next tracker (%i of %i)"
-msgstr "Tracker failed- Zkouším další tracker (%i z %i)"
+msgstr "Zkouším další tracker (%i z %i)"
 
 #: string;17505
 msgid "BitTorrent connection to %s was dropped."
@@ -7266,19 +7159,16 @@ msgid "You have made changes to the file size. Are you sure you want to change t
 msgstr "Změnili jste velikost souboru. Opravdu chcete změnit velikost tohoto souboru?"
 
 #: string;18512
-#, fuzzy
 msgid "Are you sure you want to cancel this download but save incomplete file(s)?"
-msgstr "Opravdu chcete zrušit/přerušit všechna stahování v této skupině?"
+msgstr ""
 
 #: string;18513
-#, fuzzy
 msgid "You have typed an %s hash value, however it is invalid. Please check it and try again."
-msgstr "Zadali jste eDonkey hash, který je nesprávný. Prosím překontrolujte to a zkuste znovu."
+msgstr "Zadali jste %s hash, který je nesprávný. Prosím překontrolujte to a zkuste znovu."
 
 #: string;18514
-#, fuzzy
 msgid "You have provided an %s hash value which is different to the one currently associated with this download. Are you sure you want to change the %s hash now?"
-msgstr "Zadali jste hodnotu SHA1 hash která je odlišná od aktuální hodnoty. Opravdu teď chcete změnit SHA1 hash?"
+msgstr "Zadali jste hodnotu %s hash která je odlišná od aktuální hodnoty. Opravdu teď chcete změnit %s hash?"
 
 #: string;18515
 msgid "The selected download item currently has some Task attached, please wait and do it later."
@@ -7297,7 +7187,6 @@ msgid "Unable to accept connections, URL unavailable."
 msgstr "Nelze přijmout spojení, URL je nedostupné."
 
 #: string;19105
-#, fuzzy
 msgid "Chat!"
 msgstr "Pokec"
 
@@ -7607,9 +7496,8 @@ msgid "Failed to load metadata schemas. Please reinstall application."
 msgstr ""
 
 #: string;20248
-#, fuzzy
 msgid "You selected %u files. Are you sure?"
-msgstr "Nezadali jste žádné složky ke sdílení. Opravdu nechcete nic sdílet?"
+msgstr ""
 
 #: string;20249
 msgid "Off"
@@ -7620,9 +7508,8 @@ msgid "Low"
 msgstr ""
 
 #: string;20251
-#, fuzzy
 msgid "Normal"
-msgstr "_Normální režim"
+msgstr ""
 
 #: string;20252
 msgid "High"
@@ -7641,9 +7528,8 @@ msgid "Are you sure you want to remove all scheduled tasks? This cannot be undon
 msgstr ""
 
 #: string;20256
-#, fuzzy
 msgid "System: Start Shareaza"
-msgstr "Hledat v Shareaze"
+msgstr ""
 
 #: string;20257
 msgid "Bandwidth: Full Speed"
@@ -8245,14 +8131,12 @@ msgid "Scan every completed file with AntiVirus"
 msgstr ""
 
 #: cdownloadssettingspage;control;5
-#, fuzzy
 msgid "Select AntiVirus:"
-msgstr "Select preset:"
+msgstr ""
 
 #: cdownloadssettingspage;control;7
-#, fuzzy
 msgid "Number of Downloads"
-msgstr "Počet _stahovaných souborů:"
+msgstr "Počet stahovaných souborů"
 
 #: cdownloadssettingspage;control;8
 msgid "Maximum Files:"
@@ -8267,9 +8151,8 @@ msgid "Transfers per File:"
 msgstr "Přenosy na soubor:"
 
 #: cdownloadssettingspage;control;17
-#, fuzzy
 msgid "Limits"
-msgstr "_Limity:"
+msgstr "Limity"
 
 #: cdownloadssettingspage;control;18
 msgid "Total Download Bandwidth:"
@@ -10153,7 +10036,6 @@ msgid "Action"
 msgstr "Akce"
 
 #: cscheduletaskpage;control;10
-#, fuzzy
 msgid "eDoonkey2K"
 msgstr "eDonkey"
 
@@ -10394,14 +10276,12 @@ msgid "User"
 msgstr "Uživatel"
 
 #: column;trigger
-#, fuzzy
 msgid "Trigger"
-msgstr "TigerTree"
+msgstr ""
 
 #: column;nextrun
-#, fuzzy
 msgid "NextRun"
-msgstr "Další"
+msgstr ""
 
 #~ msgid "Network (IP) Address|Content Filter"
 #~ msgstr "Síť (IP) Adresa|Obsah filtru"

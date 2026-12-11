@@ -1524,9 +1524,8 @@ msgstr "_Vetitë e Skedës"
 #: clibrarytree.virtual.basic;item;id_library_folder_enqueue
 #: clibrarytree.virtual;item;id_library_folder_enqueue
 #: clibraryfileview.virtual.basic;item;id_library_folder_enqueue
-#, fuzzy
 msgid "Play _Album"
-msgstr "Luaj Albumin"
+msgstr "_Luaj Albumin"
 
 #: clibrarytree.virtual.basic;item;id_library_folder_delete
 #: clibrarytree.virtual;item;id_library_folder_delete
@@ -1541,7 +1540,6 @@ msgstr "_Fshije"
 
 #: clibrarytree.virtual.basic;item;id_library_folder_properties
 #: clibrarytree.virtual;item;id_library_folder_properties
-#, fuzzy
 msgid "Album _Properties"
 msgstr "Vetitë e _Albumit"
 
@@ -2123,7 +2121,6 @@ msgid "W A R N I N G   -   Y O U   A R E   F I R E W A L L E D"
 msgstr "K U J D E S   -   J E   P A S   N J Ë   F A J R U O L L I"
 
 #: chomeviewctrl;text;5001
-#, fuzzy
 msgid ""
 "Shareaza has detected that you are behind a NAT router or firewall,\n"
 "\t\t\t\tand are unable to receive connections from the Internet.  "
@@ -2144,7 +2141,6 @@ msgid "W A R N I N G   -   Y O U R   T C P   P O R T   I S   F I R E W A L
 msgstr "K U J D E S   -   P O R T I   T C P   B L L O K O H E T   N G A   F A J R U O L L I"
 
 #: chomeviewctrl;text;6001
-#, fuzzy
 msgid ""
 "Shareaza has detected that you are behind a NAT router or firewall,\n"
 "\t\t\t\tand are unable to receive TCP connections from the Internet.  "
@@ -2161,7 +2157,6 @@ msgid "W A R N I N G   -   Y O U R   U D P   P O R T   I S   F I R E W A L
 msgstr "K U J D E S   -   P O R T I   U D P   B L L O K O H E T   N G A   F A J R U O L L I"
 
 #: chomeviewctrl;text;7001
-#, fuzzy
 msgid ""
 "Shareaza has detected that you are behind a NAT router or firewall,\n"
 "\t\t\t\tand are unable to receive UDP messages from the Internet.  "
@@ -2424,7 +2419,6 @@ msgid "Welcome to Shareaza's Settings Manager"
 msgstr "Mirë se erdhe te Menaxheri i Vendosjeve të Shareaza-s"
 
 #: cgeneralsettingsgroup;text;2
-#, fuzzy
 msgid ""
 "The Shareaza Settings Manager allows advanced users to completely customise how\n"
 "\t\t\t\tShareaza works. The settings in the"
@@ -2490,7 +2484,6 @@ msgid "Internet"
 msgstr "Interneti"
 
 #: cinternetsettingsgroup;text;2
-#, fuzzy
 msgid ""
 "The Shareaza Settings Manager allows advanced users to completely customise \n"
 "\t\t\t\thow Shareaza works. The settings in the"
@@ -2599,7 +2592,6 @@ msgid "Downloads Area"
 msgstr "Zona e Shkarkesave"
 
 #: downloadhelp.select;text;2
-#, fuzzy
 msgid ""
 "This is where files currently being downloaded are displayed. You can view\n"
 "\t\t\tindividual sources by expanding each file with the small + on the left."
@@ -2608,7 +2600,6 @@ msgstr ""
 "\t\tburimet individuale duke e zgjeruar çdo skedë me + e vogël anash."
 
 #: downloadhelp.select;text;3
-#, fuzzy
 msgid ""
 "Drag'n'Drop downloads higher in the list for priority, or onto Download Group \n"
 "\t\t\ttabs for better organisation (in Power Mode)."
@@ -2617,7 +2608,6 @@ msgstr ""
 "\t\ttë Shkarkimit për organizim më të mirë (te Mënyra e Avancuar)."
 
 #: downloadhelp.select;text;4
-#, fuzzy
 msgid ""
 "You can also use this command to get help information on a specific download.\n"
 "\t\t\tSimply select a download and choose this Help command again."
@@ -2630,7 +2620,6 @@ msgid "This Torrent is Seeding"
 msgstr "Ky Torrent Mbillet"
 
 #: downloadhelp.seeding;text;2
-#, fuzzy
 msgid ""
 "Shareaza has verified this complete download, and is actively sharing it\n"
 "\t\t\twith other downloaders through BitTorrent. Please share at least 100%."
@@ -2643,7 +2632,6 @@ msgid "This Download has Completed"
 msgstr "Kjo Shkarkesë Përfundon"
 
 #: downloadhelp.completed;text;2
-#, fuzzy
 msgid ""
 "Shareaza has finished downloading this file, and has verified that it\n"
 "\t\t\tis 100% correct. It has also moved the file to your downloads folder."
@@ -2656,7 +2644,6 @@ msgid "This Download is Moving"
 msgstr "Kjo Shkarkesë Lëvizet"
 
 #: downloadhelp.moving;text;2
-#, fuzzy
 msgid ""
 "Shareaza has finished downloading this file, and has verified that\n"
 "\t\t\tit is correct. It is currently being moved and/or unpacked to your downloads folder."
@@ -2669,7 +2656,6 @@ msgid "This Download is Paused"
 msgstr "Kjo Shkarkesë Pushon"
 
 #: downloadhelp.paused;text;2
-#, fuzzy
 msgid ""
 "You have paused this download. If you want it to resume downloading, you\n"
 "\t\t\tcan click the '"
@@ -2686,7 +2672,6 @@ msgid "The Disk is Full"
 msgstr "Disku Është Plot"
 
 #: downloadhelp.diskfull;text;2
-#, fuzzy
 msgid ""
 "Shareaza has paused this download automatically because the hard disk\n"
 "\t\t\tappears to be full, or the download file cannot be written to. If you wish\n"
@@ -2705,7 +2690,6 @@ msgid "This Download is Verifying"
 msgstr "Kjo Shkarkesë Verifikohet"
 
 #: downloadhelp.verifying;text;2
-#, fuzzy
 msgid ""
 "This download has finished, and Shareaza is now checking it to ensure\n"
 "\t\t\tthat it is exactly the same as the original file. If any damaged parts are\n"
@@ -2720,7 +2704,6 @@ msgid "This Download is Active!"
 msgstr "Kjo Shkarkesë është Aktive!"
 
 #: downloadhelp.downloading;text;2
-#, fuzzy
 msgid ""
 "This download is currently in progress. If it is downloading too slowly,\n"
 "\t\t\tyou could try searching the network for more sources with the '"
@@ -2733,7 +2716,6 @@ msgid "Find More Sources"
 msgstr "Gjej më Shumë Burime"
 
 #: downloadhelp.downloading;text;4
-#, fuzzy
 msgid ""
 "' command. If the speed does not \n"
 "\t\t\timprove it may be due to limited upload speeds of the users you are downloading \n"
@@ -2748,7 +2730,6 @@ msgid "This Download is Pending"
 msgstr "Kjo Shkarkesë Varet"
 
 #: downloadhelp.pending;text;2
-#, fuzzy
 msgid ""
 "This download is waiting for someone to start uploading.\n"
 "\t\t\tShareaza is ready to start downloading this file, but no-one is sending it at\n"
@@ -2769,7 +2750,6 @@ msgid "This Download is Queued"
 msgstr "Kjo Shkarkesë Vendoshet në Pritje"
 
 #: downloadhelp.queued;text;2
-#, fuzzy
 msgid ""
 "This download is waiting for some of your other downloads to complete.\n"
 "\t\t\tYour download settings limit the number of downloads which may be active at\n"
@@ -2788,24 +2768,18 @@ msgid "This Download is Searching"
 msgstr "Kjo Shkarkesë Kërkon"
 
 #: downloadhelp.searching;text;2
-#, fuzzy
 msgid ""
 "There are no known sources for this download, so Shareaza is searching\n"
 "\t\t\tall connected P2P networks for new sources. Once sources are found, the\n"
 "\t\t\tdownload will start automatically. Shareaza searches for sources automatically,\n"
 "\t\t\thowever you can speed up the process using the"
 msgstr ""
-"Për këtë shkarkesë ka burime të njohura, ndaj edhe Shareaza kërkon në\n"
-"\t\ttërë rrjet e lidhura P2P për burime të reja.  Sapo burimet të gjenden, shkarkimi\n"
-"\t\tdo të nisë automatikisht.  Shareaza kërkon automatikisht për burime, gjithsesi\n"
-"\t\tmund ta shpejtosh procesin duke përdorur komandën"
 
 #: downloadhelp.searching;text;4
 msgid "command."
 msgstr "."
 
 #: downloadhelp.searching;text;5
-#, fuzzy
 msgid ""
 "Unfortunately in many cases there may be no users online who have the\n"
 "\t\t\tfile you are looking for. The only course of action here is to wait for\n"
@@ -2822,7 +2796,6 @@ msgid "This Download is Creating"
 msgstr "Kjo Shkarkesë Krijon"
 
 #: downloadhelp.creating;text;2
-#, fuzzy
 msgid ""
 "Shareaza is pre-allocating a file in which to store this download, to\n"
 "\t\t\tsave time later."
@@ -2835,7 +2808,6 @@ msgid "BitTorrent Tracker Down"
 msgstr "Gjurmuesi BitTorrent Bie"
 
 #: downloadhelp.tracker;text;2
-#, fuzzy
 msgid ""
 "The BitTorrent tracker server for this download appears to be\n"
 "\t\t\tdown or malfunctioning. Shareaza is unable to contact it to receive\n"
@@ -2850,7 +2822,6 @@ msgid "Uploads Area"
 msgstr "Zona e Ngarkesave"
 
 #: uploadhelp;text;2
-#, fuzzy
 msgid ""
 "This is where queues and uploads are displayed. You can expand each queue\n"
 "\t\t\twith the small + on the left, and filter what is displayed with the button on the\n"
@@ -2869,7 +2840,6 @@ msgid "The amount of free space on one or more drives used by Shareaza is low."
 msgstr "Hapësira e lirë në një ose disa prej disqeve që përdoren nga Shareaza është e ulët."
 
 #: generalhelp.diskspace;text;3
-#, fuzzy
 msgid ""
 "You should always attempt to keep a reasonable amount of disk space free. Programs \n"
 "\t\t\tcan become unstable if the drives become full, and temporary files may be lost. You should \n"
@@ -2888,7 +2858,6 @@ msgid "A disk or directory Shareaza needs cannot be written to."
 msgstr "Te disku ose direktoria që nevojitet nga Shareaza nuk mund të shkruhet."
 
 #: generalhelp.diskwritefail;text;3
-#, fuzzy
 msgid ""
 "A network drive may have been disconnected, or you may not have write permission \n"
 "\t\t\tto a selected directory. Please check directories and permissions, or change the\n"
@@ -2907,7 +2876,6 @@ msgid "Windows reports that there is no internet connection is available."
 msgstr "Windows raporton se nuk je i lidhur në Internet."
 
 #: generalhelp.connectionfail;text;3
-#, fuzzy
 msgid ""
 "It is likely that a modem or router has dropped, meaning the internet cannot\n"
 "\t\t\tbe accessed. You may need to manually re-connect or reset your connection."
@@ -2924,7 +2892,6 @@ msgid "Adult content filter enabled"
 msgstr "Aktivizohet Filtri i përmbajtjeve për të rritur"
 
 #: generalhelp.adultfilter;text;2
-#, fuzzy
 msgid ""
 "Please note that (as with any automated filter) it may not be 100% effective at\n"
 "\t\t\tscreening content. It is designed simply to filter out excess unwanted results, rather than \n"
@@ -2943,7 +2910,6 @@ msgid "This torrent appears to have an encoding error"
 msgstr "Ky torrent duket se ka gabime në kodim"
 
 #: generalhelp.badtorrentencoding;text;2
-#, fuzzy
 msgid ""
 "Windows has reported a translation fault while decoding text in this torrent. It is\n"
 "\t\t\tpossible that the torrent is corrupt, or just incorrectly encoded. The torrent may\n"
@@ -2954,7 +2920,6 @@ msgstr ""
 "\t\ttë shkarkohet siç duhet, edhe pse disa emra skedash mund të mos jenë korrekte."
 
 #: generalhelp.badtorrentencoding;text;3
-#, fuzzy
 msgid ""
 "Most torrent creation programs should allow you to repair this torrent, which\n"
 "\t\t\twill ensure it works properly in all BitTorrent applications."
@@ -2975,7 +2940,6 @@ msgid "Your eDonkey server list is empty"
 msgstr "Lista e serverit eDonkey është bosh"
 
 #: generalhelp.donkeyserverlist;text;2
-#, fuzzy
 msgid ""
 "There are no servers in your eDonkey server list. You need to download an\n"
 "\t\t\tup to date server list (met file) to connect to ED2K."
@@ -2984,7 +2948,6 @@ msgstr ""
 "\t\tduhet të shkarkosh një listë serverash të ridatuar (skedë met)."
 
 #: generalhelp.donkeyserverlist;text;3
-#, fuzzy
 msgid ""
 "You can download a server list from the ed2k setting page, or the discovery\n"
 "\t\t\tservices window. (Press F9 to open the discovery services window)"
@@ -2997,7 +2960,6 @@ msgid "Limiting uploads may slow downloads"
 msgstr "Kufizimi i ngarkesave mund të ngadalësojë shkarkimin"
 
 #: generalhelp.uploadwarning;text;2
-#, fuzzy
 msgid ""
 "Several networks Shareaza connects to enforce ratios, limit uploads to\n"
 "\t\t\tclients that do not share, or simply preference uploading to known sharers."
@@ -3006,7 +2968,6 @@ msgstr ""
 "\t\tklientë që nuk shpërndajnë, ose thjesht parapëlqejnë ngarkim tek shpërndarësit e njohur."
 
 #: generalhelp.uploadwarning;text;3
-#, fuzzy
 msgid ""
 "Fortunately, broadband DSL connections are like a two-lane highway: you have\n"
 "\t\t\tseparate allocations for upload and download. If your client is properly configured, \n"
@@ -3017,15 +2978,11 @@ msgstr ""
 "\t\tdo të jesh i aftë të ngarkosh me një raport të mirë, ndërkohë që mban kapacitet të plotë shkarkues."
 
 #: generalhelp.uploadwarning;text;4
-#, fuzzy
 msgid ""
 "By default, your upload limit is set to about 85% of available upstream bandwidth,\n"
 "\t\t\twhile downloads are unlimited. That configuration should give you the fastest possible \n"
 "\t\t\tdownloads that are available."
 msgstr ""
-"Normalisht, kufiri i shkarkimit vendoset rreth 85% nga shtrirja e bandës së mbirrymës së vlefshme,\n"
-"\t\tkurse shkarkesat janë pa kufij. Ky konfigurim do japë shkarkimin më të shpejtë \n"
-"\t\ttë mundshëm."
 
 #: searchhelp.badsearch1;text;1 searchhelp.badsearch2;text;1
 #: searchhelp.badsearch3;text;1
@@ -3033,7 +2990,6 @@ msgid "Please re-phrase the search"
 msgstr "Të lutem rishkruaj kërkimin"
 
 #: searchhelp.badsearch1;text;2
-#, fuzzy
 msgid ""
 "This search is poorly formatted, and may not function correctly. \n"
 "\t\t\tSearches should include several terms where possible, and should specify a schema \n"
@@ -3046,16 +3002,12 @@ msgstr ""
 "\t\tnegativë, pra nevojitet që të shmangësh hetimet mjaft të përgjithshme."
 
 #: searchhelp.badsearch1;text;3
-#, fuzzy
 msgid ""
 "Most clients on the network will ignore a search for all MP3 files, for example, \n"
 "\t\t\tbecause it is not specific enough, and would generate too many results."
 msgstr ""
-"Shumë nga klientët në rrjet, për shembull, do e përbuznin kërkimin për një skedë MP3: \n"
-"\t\tnuk është aq i mirëpërcaktuar dhe gjeneron shumë rezultate."
 
 #: searchhelp.badsearch2;text;2
-#, fuzzy
 msgid ""
 "This search does not contain enough terms to function properly. All searches need\n"
 "\t\t\ta minimum number of valid, alphabetic characters to be able to start."
@@ -3064,18 +3016,13 @@ msgstr ""
 "\t\tnevojitet të kenë një minimum numrash me shkronja alfabetike me vlerë."
 
 #: searchhelp.badsearch2;text;3
-#, fuzzy
 msgid ""
 "While common file extensions (and numbers) can be searched for, you must enter\n"
 "\t\t\tother terms as well when creating the search. Punctuation and wildcards are not used \n"
 "\t\t\tin searches, just the text you enter."
 msgstr ""
-"Ndonëse mund të kërkosh shtojca të zakonshme të skedave (edhe numra), gjatë krijimit \n"
-"\t\ttë një kërkimi duhet të shkruash\n"
-"\t\tedhe terma të tjerë. Pikësimi dhe thonjëzat nuk përdoren, vetëm teksti që shkruan."
 
 #: searchhelp.badsearch3;text;2
-#, fuzzy
 msgid ""
 "This search seems to contain only common file extensions, or no searchable\n"
 "\t\t\twords."
@@ -3084,7 +3031,6 @@ msgstr ""
 "\t\tnuk kërkohen."
 
 #: searchhelp.badsearch3;text;3
-#, fuzzy
 msgid ""
 "If you are having trouble creating searches, keep in mind that it's quite similar\n"
 "\t\t\tto a web search. Specific terms or phrases are best- Unique names, titles and\n"
@@ -3095,7 +3041,6 @@ msgstr ""
 "\t\tfjalët kyçe."
 
 #: searchhelp.badsearch3;text;4
-#, fuzzy
 msgid ""
 "General terms cannot be searched for efficiently and may result in poor\n"
 "\t\t\tsearch performance, as well as high bandwidth use during searches."
@@ -3112,7 +3057,6 @@ msgid "This search cannot be started"
 msgstr "Ky kërkim nuk mund të nisë"
 
 #: searchhelp.adultsearch;text;2
-#, fuzzy
 msgid ""
 "The specified search would probably return a large number of results with adult \n"
 "\t\t\tcontent, and this has been turned off in the settings. You should either re-phrase the \n"
@@ -3123,7 +3067,6 @@ msgstr ""
 "\t\tkërkesën, ose të çaktivizosh filtrin."
 
 #: searchhelp.adultsearch;text;3
-#, fuzzy
 msgid ""
 "To disable the filter, go into Tools > Settings > General and uncheck the\n"
 "\t\t\tadult content filter."
@@ -3144,7 +3087,6 @@ msgid "This folder should not be shared"
 msgstr "Kjo dosje nuk duhet shpërndarë"
 
 #: sharehelp.badshare;text;2
-#, fuzzy
 msgid ""
 "This folder is (or contains) a system folder. Sharing this folder is not\n"
 "\t\t\trecommended, since most of the files in it are of no use to other people."
@@ -3153,7 +3095,6 @@ msgstr ""
 "\t\tnuk rekomandohet, derisa shumica e skedave në të nuk përdoren nga të tjerë."
 
 #: sharehelp.badshare;text;3
-#, fuzzy
 msgid ""
 "Folders such as the Windows directory, Program Files, and similar folders\n"
 "\t\t\tdo not usually contain files suitable for sharing. Any files of interest would be in\n"
@@ -3168,7 +3109,6 @@ msgid "inside"
 msgstr "brenda"
 
 #: sharehelp.badshare;text;5
-#, fuzzy
 msgid ""
 "these folders.\n"
 "\t\t\tPlease share those instead."
@@ -3177,7 +3117,6 @@ msgstr ""
 "\t\tTë lutem shpërdaji më mirë."
 
 #: sharehelp.badshare;text;6
-#, fuzzy
 msgid ""
 "The Shareaza 'incomplete' folder should also not be shared through the\n"
 "\t\t\tlibrary, since attempting to hash downloads in progress may impact on performance."
@@ -3190,7 +3129,6 @@ msgid "Shareaza"
 msgstr "Shareaza"
 
 #: message;afx_ids_idlemessage
-#, fuzzy
 msgid "Ready"
 msgstr "Gati..."
 
@@ -3203,17 +3141,14 @@ msgid "Close print preview mode"
 msgstr ""
 
 #: tip;afx_ids_preview_close
-#, fuzzy
 msgid "Cancel Preview"
-msgstr "Ruaj Parashikimin"
+msgstr ""
 
 #: message;afx_ids_scclose
-#, fuzzy
 msgid "Close the active window and prompts to save the documents"
-msgstr "Zmadhon dritaren aktive sa për të mbushur dritaren."
+msgstr ""
 
 #: message;afx_ids_scmaximize
-#, fuzzy
 msgid "Enlarge the window to full size"
 msgstr "Zmadhon dritaren aktive sa për të mbushur dritaren."
 
@@ -3334,9 +3269,8 @@ msgid "Advertise the selected GWebCache service to a random existing GWebCache."
 msgstr "Reklamon shërbimin e zgjedhur GWebDepo në një GWebDepo ekzistues rastësor."
 
 #: message;id_discovery_blocked
-#, fuzzy
 msgid "Show blocked services in the Discovery window."
-msgstr "Tregon shërbimet GWebDepo në dritaren Zbulimi."
+msgstr ""
 
 #: message;id_discovery_browse
 msgid "Browse statistics for the selected GWebCache service on the Web."
@@ -3527,7 +3461,6 @@ msgid "Add a source URL to the selected download..."
 msgstr "Shton një URL-burim në shkarkesën e zgjedhur..."
 
 #: message;id_downloads_view_reviews
-#, fuzzy
 msgid "View reviews for the selected download."
 msgstr "Shikon pasqyrimet për shkarkesën e zgjedhur"
 
@@ -3593,9 +3526,8 @@ msgid "Search the network for the selected term."
 msgstr "Kërkon në rrjet për termin e zgjedhur."
 
 #: message;id_hostcache_bt_cache
-#, fuzzy
 msgid "Show BitTorrent cached hosts."
-msgstr "Tregon ngarkesat e BitTorrent."
+msgstr ""
 
 #: message;id_hostcache_connect
 msgid "Connect to the selected host(s)."
@@ -3634,9 +3566,8 @@ msgid "Import a list of known hosts, such as a \"server.met\" file..."
 msgstr "Importon listën me hostet e njohura, p.sh. skedën \"server.met\"..."
 
 #: message;id_hostcache_kad_cache
-#, fuzzy
 msgid "Show Kademlia cached hosts."
-msgstr "Tregon hostet në depot e Gnutella1."
+msgstr ""
 
 #: message;id_hostcache_priority
 msgid "Try to connect to this server before other servers."
@@ -3647,9 +3578,8 @@ msgid "Remove the selected hosts from the host cache."
 msgstr "Fshin hostin e zgjedhur nga depoja e hosteve."
 
 #: message;id_import_downloads
-#, fuzzy
 msgid "Import eMule partial downloads..."
-msgstr "_Importo Shkarkesat e Pjesshme nga eMule..."
+msgstr "Importo Shkarkesat e Pjesshme nga eMule..."
 
 #: message;id_library_add
 msgid "Add a new folder to your library..."
@@ -3756,9 +3686,8 @@ msgid "Refresh the library view."
 msgstr "Rifreskon pamjen e librarisë."
 
 #: message;id_library_refresh_metadata
-#, fuzzy
 msgid "Refresh file metadata"
-msgstr "_Rifresko Metadata"
+msgstr "Rifresko Metadata"
 
 #: message;id_library_remove
 msgid "Remove the selected shared folders."
@@ -3941,7 +3870,6 @@ msgid "Show or hide the playlist editor."
 msgstr "Tregon ose fsheh editorin e listës."
 
 #: message;id_media_position
-#, fuzzy
 msgid "Seek to a position in the media file."
 msgstr "Kërkon në pozicionin e skedës mediatike"
 
@@ -4010,7 +3938,6 @@ msgid "Show the video at double its original (natural) size."
 msgstr "Tregon videon me masë dyfishe nga origjinali (natyrale)."
 
 #: message;id_media_speed
-#, fuzzy
 msgid "Adjust the speed of the media file."
 msgstr "Ndreq shpejtësinë e skedës mediatike"
 
@@ -4031,7 +3958,6 @@ msgid "Select an audio visualisation plugin..."
 msgstr "Zgjedh spinën e vegimit zanor..."
 
 #: message;id_media_volume
-#, fuzzy
 msgid "Adjust the audio volume."
 msgstr "Ndreq volumin e zërit"
 
@@ -4052,9 +3978,8 @@ msgid "Look at all albums for this artist."
 msgstr ""
 
 #: message;id_musicbrainz_matches
-#, fuzzy
 msgid "Search for albums matching the selected file."
-msgstr "Kërkon kopjen tjetër të skedës së zgjedhur."
+msgstr ""
 
 #: message;id_neighbours_chat message;id_search_chat message;id_transfers_chat
 #: message;id_uploads_chat
@@ -4142,23 +4067,20 @@ msgid "Switch to the next window pane"
 msgstr ""
 
 #: tip;id_next_pane
-#, fuzzy
 msgid "Next Pane"
-msgstr "Tjetri në Rresht"
+msgstr ""
 
 #: message;id_open_downloads_folder
 msgid "Open my folder of completed Downloads"
 msgstr ""
 
 #: message;id_prev_pane
-#, fuzzy
 msgid "Switch back to the previous window pane"
-msgstr "Kalon pas në skedën tjetër të listës aktuale."
+msgstr ""
 
 #: tip;id_prev_pane
-#, fuzzy
 msgid "Previous Pane"
-msgstr "Skedë e Pasme"
+msgstr ""
 
 #: message;id_path_copy
 msgid "Copy this path to clipboard."
@@ -4169,28 +4091,24 @@ msgid "Explore this path."
 msgstr ""
 
 #: message;id_scheduler_activate
-#, fuzzy
 msgid "Activates selected task(s) from the list."
-msgstr "Pastron nga lista ngarkesën e zgjedhur."
+msgstr ""
 
 #: message;id_scheduler_add
 msgid "Adds a new task to scheduler list."
 msgstr ""
 
 #: message;id_scheduler_deactivate
-#, fuzzy
 msgid "Deactivates selected tasks."
-msgstr "Lidhet në rrjet."
+msgstr ""
 
 #: message;id_scheduler_edit
-#, fuzzy
 msgid "Edit the selected task..."
-msgstr "Editon rregullin e zgjedhur të sigurisë..."
+msgstr ""
 
 #: message;id_scheduler_remove
-#, fuzzy
 msgid "Removes selected task(s) from the list."
-msgstr "Fshin nga lista shkarkesën e zgjedhur."
+msgstr ""
 
 #: message;id_scheduler_remove_all
 msgid "Removes all scheduled tasks."
@@ -4337,28 +4255,24 @@ msgid "Display a detailed system activity log."
 msgstr "Tregon një ditar me detaje për aktivitetet e sistemit."
 
 #: message;id_system_verbose_debug
-#, fuzzy
 msgid "Display all."
-msgstr "Tregon legjendën."
+msgstr ""
 
 #: message;id_system_verbose_error
-#, fuzzy
 msgid "Display errors only."
-msgstr "Tregon legjendën."
+msgstr ""
 
 #: message;id_system_verbose_info
-#, fuzzy
 msgid "Display infos and above."
-msgstr "Tregon pamje me rrjetë."
+msgstr ""
 
 #: message;id_system_verbose_notice
 msgid "Display notices and above."
 msgstr ""
 
 #: message;id_system_verbose_warning
-#, fuzzy
 msgid "Display warnings and above."
-msgstr "Tregon pamje me rrjetë."
+msgstr ""
 
 #: message;id_tab_connect
 msgid "Connect or disconnect from the network."
@@ -4549,9 +4463,8 @@ msgid "Show or hide the HIT MONITOR window."
 msgstr "Tregon ose fsheh dritaren MONITORI I HITEVE."
 
 #: message;id_view_scheduler
-#, fuzzy
 msgid "Show or hide SCHEDULER window."
-msgstr "Tregon ose fsheh dritaren SIGURI."
+msgstr ""
 
 #: message;id_view_search_monitor
 msgid "Show or hide the SEARCH MONITOR window."
@@ -4586,9 +4499,8 @@ msgid "Choose the web service to get more information about the selected file."
 msgstr "Zgjedh shërbimin e rrjetit për të marrë më shumë informacion për skedën e zgjedhur."
 
 #: message;id_webservices_musicbrainz
-#, fuzzy
 msgid "Search for the same artist songs using MusicBrainz service."
-msgstr "Kërkon për informacionin e skedës duke përdorur shërbimin ShareMonkey."
+msgstr ""
 
 #: message;id_window_arrange
 msgid "Arrange icons at the bottom of the window"
@@ -5115,9 +5027,8 @@ msgid "Shareaza is checking the download for errors:"
 msgstr "Shareaza verifikon shkarkesën për gabime:"
 
 #: string;8243
-#, fuzzy
 msgid "Upload ratio:"
-msgstr "Zona e Ngarkesave"
+msgstr ""
 
 #: string;8244
 msgid "Number of reviews:"
@@ -5276,9 +5187,8 @@ msgid "Untrusted"
 msgstr "I pasigurt"
 
 #: string;8338
-#, fuzzy
 msgid "Free:"
-msgstr "Krijimi:"
+msgstr ""
 
 #: string;8339
 msgid "This source has a free slot"
@@ -5397,9 +5307,8 @@ msgid "Are you sure you want to disconnect?"
 msgstr "Je i sigurt se do të shkëputesh?"
 
 #: string;16080
-#, fuzzy
 msgid "Would you like to always connect to this network?"
-msgstr "Nuk je i lidhur në rrjet."
+msgstr ""
 
 #: string;16081
 msgid "Sending query for \"%s\" to %s."
@@ -5502,9 +5411,8 @@ msgid "Hub neighbour %s won't accept us as a hub, closing connection."
 msgstr "Fqinji nyjë %s nuk na pranon si nyjë, mbyllje e lidhjes."
 
 #: string;16153
-#, fuzzy
 msgid "Accepted neighbour %s as a shielded leaf."
-msgstr "Fqinji në lidhje %s kthehet pas në gjethe nyjë me mburojë."
+msgstr ""
 
 #: string;16154
 msgid "Hub connection established, closing peer connections."
@@ -5995,9 +5903,8 @@ msgid "Push connection to %s established, waiting for handshake..."
 msgstr "Push connection to %s established, waiting for handshake..."
 
 #: string;16329
-#, fuzzy
 msgid "Can't open \"%s\" to upload to host %s due to disk or file error."
-msgstr "Can't open \"%s\" to upload to host %s, disk/file error."
+msgstr ""
 
 #: string;16330
 msgid "Sending upload content range %I64i-%I64i from \"%s\" to host %s (%s)."
@@ -6200,9 +6107,8 @@ msgid "Library Files"
 msgstr "Library Files"
 
 #: string;16380
-#, fuzzy
 msgid "DC++ Guard"
-msgstr "eDonkey Guard"
+msgstr ""
 
 #: string;16381
 msgid "IP lists and security rules do not apply to the update download: connecting to %s."
@@ -6429,14 +6335,12 @@ msgid "Gnutella Packets Lost"
 msgstr "Gnutella Packets Lost"
 
 #: string;16528
-#, fuzzy
 msgid "Gnutella Incoming Queries"
-msgstr "Gnutella Local Queries"
+msgstr ""
 
 #: string;16529
-#, fuzzy
 msgid "Gnutella Processed Queries"
-msgstr "Gnutella Local Queries"
+msgstr ""
 
 #: string;16532
 msgid "Total TCP Receive Bandwidth"
@@ -6945,9 +6849,8 @@ msgid "eDonkey (HighID)"
 msgstr "eDonkey (HighID)"
 
 #: string;17131
-#, fuzzy
 msgid "DC++ Hub Connection"
-msgstr "Lidhje"
+msgstr ""
 
 #: string;17216
 msgid "Initiating connection to eDonkey server at %s..."
@@ -7110,9 +7013,8 @@ msgid "BitTorrent coupling with %s established for \"%s\"."
 msgstr "BitTorrent coupling with %s established for \"%s\"."
 
 #: string;17480
-#, fuzzy
 msgid "BitTorrent coupling with %s requested an inactive file."
-msgstr "BitTorrent coupling with %s requested an unknown file."
+msgstr ""
 
 #: string;17481
 msgid "Received BitTorrent descriptor file: \"%s\""
@@ -7167,9 +7069,8 @@ msgid "Unable to create BitTorrent share file \"%s\"."
 msgstr "Unable to create BitTorrent share file \"%s\"."
 
 #: string;17494
-#, fuzzy
 msgid "This torrent includes the file \"%s\", but Shareaza cannot find this file in your library. If possible, move the file to a shared folder and try again."
-msgstr "Ky torrent përfshin skedën \"%s\", të cilën Shareaza nuk e gjen dot në librarinë tuaj.  Nëse mundeni, lëvizeni skedën në të njëjtën dosje me torrentin dhe provoni përsëri."
+msgstr ""
 
 #: string;17495
 msgid "This torrent includes the file \"%s\" which should be %s, however your version of the file is %s."
@@ -7192,9 +7093,8 @@ msgid "Unable to communicate with tracker"
 msgstr "Unable to communicate with tracker"
 
 #: string;17503
-#, fuzzy
 msgid "Trying next tracker (%i of %i)"
-msgstr "Tracker failed- Trying next tracker (%i of %i)"
+msgstr ""
 
 #: string;17505
 msgid "BitTorrent connection to %s was dropped."
@@ -7277,19 +7177,16 @@ msgid "You have made changes to the file size. Are you sure you want to change t
 msgstr "Kryet ndryshime te masa e skedës. Je i sigurt për ndryshimin e masës për këtë shkarkesë?"
 
 #: string;18512
-#, fuzzy
 msgid "Are you sure you want to cancel this download but save incomplete file(s)?"
-msgstr "Anulo shkarkimin por ruaj skedat e papërfunduara:"
+msgstr ""
 
 #: string;18513
-#, fuzzy
 msgid "You have typed an %s hash value, however it is invalid. Please check it and try again."
-msgstr "Shkruat një vlerë hashi për eDonkey, gjithsesi nuk ka vlerë.  Të lutem rishikoje dhe provoje përsëri."
+msgstr "Shkruat një vlerë hashi për %s, gjithsesi nuk ka vlerë.  Të lutem rishikoje dhe provoje përsëri."
 
 #: string;18514
-#, fuzzy
 msgid "You have provided an %s hash value which is different to the one currently associated with this download. Are you sure you want to change the %s hash now?"
-msgstr "Dhatë një vlerë hashi SHA1 që ndryshon nga ajo që aktualisht shoqërohet me këtë shkarkesë.  Je i sigurt se tani do të ndryshosh hashin SHA1?"
+msgstr "Dhatë një vlerë hashi %s që ndryshon nga ajo që aktualisht shoqërohet me këtë shkarkesë.  Je i sigurt se tani do të ndryshosh hashin %s?"
 
 #: string;18515
 msgid "The selected download item currently has some Task attached, please wait and do it later."
@@ -7308,9 +7205,8 @@ msgid "Unable to accept connections, URL unavailable."
 msgstr "Nuk mund të pranoj lidhjet, URLi pa vlerë."
 
 #: string;19105
-#, fuzzy
 msgid "Chat!"
-msgstr "Chat"
+msgstr ""
 
 #: string;20000
 msgid "No URN available"
@@ -7618,9 +7514,8 @@ msgid "Failed to load metadata schemas. Please reinstall application."
 msgstr ""
 
 #: string;20248
-#, fuzzy
 msgid "You selected %u files. Are you sure?"
-msgstr "Nuk ke përcaktuar asnjë dosje për ta shpërndarë. Je i sigurt?"
+msgstr ""
 
 #: string;20249
 msgid "Off"
@@ -7631,9 +7526,8 @@ msgid "Low"
 msgstr ""
 
 #: string;20251
-#, fuzzy
 msgid "Normal"
-msgstr "Mënyrë N_ormale"
+msgstr ""
 
 #: string;20252
 msgid "High"
@@ -7652,9 +7546,8 @@ msgid "Are you sure you want to remove all scheduled tasks? This cannot be undon
 msgstr ""
 
 #: string;20256
-#, fuzzy
 msgid "System: Start Shareaza"
-msgstr "Kërko te Shareaza"
+msgstr ""
 
 #: string;20257
 msgid "Bandwidth: Full Speed"
@@ -8256,14 +8149,12 @@ msgid "Scan every completed file with AntiVirus"
 msgstr ""
 
 #: cdownloadssettingspage;control;5
-#, fuzzy
 msgid "Select AntiVirus:"
-msgstr "Zgjidhe paravendosjen:"
+msgstr ""
 
 #: cdownloadssettingspage;control;7
-#, fuzzy
 msgid "Number of Downloads"
-msgstr "_Numri i Shkarkesave:"
+msgstr "Numri i Shkarkesave"
 
 #: cdownloadssettingspage;control;8
 msgid "Maximum Files:"
@@ -8278,9 +8169,8 @@ msgid "Transfers per File:"
 msgstr "Transferta për Skedë:"
 
 #: cdownloadssettingspage;control;17
-#, fuzzy
 msgid "Limits"
-msgstr "_Kufijtë:"
+msgstr "Kufijtë"
 
 #: cdownloadssettingspage;control;18
 msgid "Total Download Bandwidth:"
@@ -10164,7 +10054,6 @@ msgid "Action"
 msgstr "Veprimi"
 
 #: cscheduletaskpage;control;10
-#, fuzzy
 msgid "eDoonkey2K"
 msgstr "eDonkey"
 
@@ -10405,14 +10294,12 @@ msgid "User"
 msgstr "Përdoruesi"
 
 #: column;trigger
-#, fuzzy
 msgid "Trigger"
-msgstr "TigerTree"
+msgstr ""
 
 #: column;nextrun
-#, fuzzy
 msgid "NextRun"
-msgstr "Tjetër"
+msgstr ""
 
 #~ msgid "Network (IP) Address|Content Filter"
 #~ msgstr "Adresa e Rrjetit (IP)|Filtër i Përmbajtjes"

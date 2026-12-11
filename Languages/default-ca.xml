@@ -1204,14 +1204,14 @@
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="Propietats d'_arxiu"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual.Basic">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="_Reprodueix àlbum"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="_Esborra"/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="Propietats d'_arxiu"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="_Propietats de l'àlbum"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="_Reprodueix àlbum"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="_Esborra"/>
 			<separator/>
 			<item id="ID_LIBRARY_REBUILD" text="Re_fés"/>
@@ -1220,7 +1220,7 @@
 			<item id="ID_LIBRARY_FOLDER_NEW" text="_Nova carpeta..."/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="Propietats d'_arxiu"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="_Propietats de l'àlbum"/>
 		</menu>
 		<!-- LIBRARY VIEWS -->
 		<menu name="CLibraryTileView">
@@ -1299,7 +1299,7 @@
 		<menu name="CLibraryFileView.Virtual.Basic">
 			<item id="ID_LIBRARY_LAUNCH" text="_Obre o reprodueix"/>
 			<item id="ID_LIBRARY_ENQUEUE" text="Afegeix a  la llista de reproducció"/>
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="_Reprodueix àlbum"/>
 			<separator/>
 			<item id="ID_LIBRARY_SHARED_FILE" text="_Compartit"/>
 			<separator/>
@@ -1715,8 +1715,8 @@
 				<icon res="252" width="32" height="32"/><gap size="8"/>
 				<heading align="middle">A D V E R T I M E N T   -   P R O B L E M A   A M B   C O N N E X I O N S   E N T R A N T S</heading>
 				<newline gap="8" indent="42"/>
-				<text colour="FF0000">Shareaza has detected that you are behind a NAT router or firewall,
-				and are unable to receive connections from the Internet.  </text>
+				<text colour="FF0000">Shareaza ha detectat que estàs sota un NAT, router o un tallafocs,
+			i no pots rebre connexions entrants d'Internet.  </text>
 				<text colour="FF0000" format="b">Això provocarà un rendiment baix a les descàrregues.</text>
 				<newline gap="6"/>
 				<link target="raza:command:ID_HELP_ROUTER">Clica aquí per a aprendre com configurar el teu router o tallafocs</link>
@@ -1726,8 +1726,8 @@
 				<icon res="252" width="32" height="32"/><gap size="8"/>
 				<heading align="middle">A D V E R T I M E N T   -   E L   T E U   P O R T   T C P   E S T À   T A L L A T</heading>
 				<newline gap="8" indent="42"/>
-				<text colour="FF0000">Shareaza has detected that you are behind a NAT router or firewall,
-				and are unable to receive TCP connections from the Internet.  </text>
+				<text colour="FF0000">Shareaza ha detectat que estàs sota un NAT, router o un tallafocs,
+			i no pots rebre connexions TCP entrants d'Internet.  </text>
 				<text colour="FF0000" format="b">Això provocarà un rendiment baix a les descàrregues.</text>
 				<newline gap="6"/>
 				<link target="raza:command:ID_HELP_ROUTER">Clica aquí per a aprendre com configurar el teu router o tallafocs</link>
@@ -2088,14 +2088,14 @@
 		<document name="DownloadHelp.Select">
 			<text format="b">Àrea de descàrregues</text>
 			<newline gap="8"/>
-			<text>This is where files currently being downloaded are displayed. You can view
-			individual sources by expanding each file with the small + on the left.</text>
+			<text>Aquí és on pots veure els arxius que s'estan descarregant. Pots veure
+		fonts individuals expandint cada arxiu amb el petit + a l'esquerra.</text>
 			<newline gap="8"/>
 			<text>Drag'n'Drop downloads higher in the list for priority, or onto Download Group 
 			tabs for better organisation (in Power Mode).</text>
 			<newline gap="16"/>
-			<text>You can also use this command to get help information on a specific download.
-			Simply select a download and choose this Help command again.</text>
+			<text>També pots aconseguir informació d'ajuda amb una descàrrega especifica.
+		Simplement selecciona una descàrrega i escull aquesta comanda altra vegada.</text>
 		</document>
 		<document name="DownloadHelp.Seeding">
 			<text format="b">This Torrent is Seeding</text>
@@ -2106,8 +2106,8 @@
 		<document name="DownloadHelp.Completed">
 			<text format="b">Transferència completada</text>
 			<newline gap="8"/>
-			<text>Shareaza has finished downloading this file, and has verified that it
-			is 100% correct. It has also moved the file to your downloads folder.</text>
+			<text>Shareaza ha acabat de descarregar l'arxiu, i l'ha verificat i és
+		100% correcte.  També ha mogut aquesta descàrrega a la carpeta de descàrregues.</text>
 		</document>
 		<document name="DownloadHelp.Moving">
 			<text format="b">Movent l'arxiu transferit</text>
@@ -2118,8 +2118,8 @@
 		<document name="DownloadHelp.Paused">
 			<text format="b">Descàrrega pausada</text>
 			<newline gap="8"/>
-			<text>You have paused this download. If you want it to resume downloading, you
-			can click the '</text><text format="b">Continua la descàrrega</text><text>'.</text>
+			<text>La transferència d'aquest arxiu està actualment detinguda. Pots reanudar-la
+		fent clic en '</text><text format="b">Continua la descàrrega</text><text>'.</text>
 		</document>
 		<document name="DownloadHelp.DiskFull">
 			<text format="b">El disc està ple</text>
@@ -2133,17 +2133,16 @@
 		<document name="DownloadHelp.Verifying">
 			<text format="b">Verificant l'arxiu</text>
 			<newline gap="8"/>
-			<text>This download has finished, and Shareaza is now checking it to ensure
-			that it is exactly the same as the original file. If any damaged parts are
-			found, Shareaza will repair them automatically.</text>
+			<text>Shareaza ha acabat de descarregar l'arxiu i està verificant per a
+		assegurar-se que l'arxiu descarregat sigui idèntic a l'original.  Si alguna part ha estat
+		transferida incorrectament, Shareaza s'encarregarà de restaurar-la de forma automàtica.</text>
 		</document>
 		<document name="DownloadHelp.Downloading">
 			<text format="b">Transferència activa</text>
 			<newline gap="8"/>
-			<text>This download is currently in progress. If it is downloading too slowly,
-			you could try searching the network for more sources with the '</text><text format="b">cerca més fonts.</text><text>' command. If the speed does not 
-			improve it may be due to limited upload speeds of the users you are downloading 
-			from. Download speed usually increases over time.</text>
+			<text>Aquesta descàrrega està en progrès. Si està baixant massa lent,
+		pots tractar de cercar a la Xarxa més fonts usant la comanda '</text><text format="b">cerca més fonts.</text><text>'  Si la velocitat no s'incrementa i no millora pot ser que els usuaris
+		dels que estàs descarregant l'arxiu tinguin una velocitat de pujada molt baixa. La velocitat de descàrrega millora amb el temps.</text>
 		</document>
 		<document name="DownloadHelp.Pending">
 			<text format="b">Transferència pendent</text>
@@ -2158,25 +2157,23 @@
 		<document name="DownloadHelp.Queued">
 			<text format="b">Aquesta descàrrega està en cua</text>
 			<newline gap="8"/>
-			<text>This download is waiting for some of your other downloads to complete.
-			Your download settings limit the number of downloads which may be active at
-			any given time, to ensure that each download gets a good share of the available
-			bandwidth. You can change these settings via Tools, Shareaza Settings.
-			Alternatively, you may manually start this download with the resume command.</text>
+			<text>Aquesta descàrrega està esperant a que una de les teves descàrregues es complete.
+		La teva configuració limita el nombre de descàrregues que poden estar actives
+		al mateix temps, per a assegurar-se de que cada descàrrega tingui una quantitat bona de banda
+		ampla. Pots canviar aquesta configuració en Eines, Configuració de Shareaza.
+		També pots continuar la descàrraga amb la comanda 'Continua'.</text>
 		</document>
 		<document name="DownloadHelp.Searching">
 			<text format="b">Buscant més fonts</text>
 			<newline gap="8"/>
-			<text>There are no known sources for this download, so Shareaza is searching
-			all connected P2P networks for new sources. Once sources are found, the
-			download will start automatically. Shareaza searches for sources automatically,
-			however you can speed up the process using the</text>
+			<text>No hi ha fonts conegudes per a descarregar aquest arxiu. Shareaza està cercant
+		més fonts en les xarxes connectades. Quan s'aconsegueixin noves fonts, la
+		transferència començarà automaticament. Shareaza cerca fonts automàticament,
+		però pots fer més ràpid el procès emprant:</text>
 			<text format="b">cerca més fonts.</text><text>.</text>
 			<newline gap="8"/>
-			<text>Unfortunately in many cases there may be no users online who have the
-			file you are looking for. The only course of action here is to wait for
-			someone to come online, or cancel it and try to find a similar file which is
-			more widely available.</text>
+			<text>Desafortunadament hi ha cassos en que la persona que té l'arxiu que vols no està connectada. L'única cosa que pots fer és
+		esperar o cancel·lar la transferència i descarregar un arxiu similar que sí estigui disponible.</text>
 		</document>
 		<document name="DownloadHelp.Creating">
 			<text format="b">Creant l'arxiu de descàrrega</text>
@@ -2205,44 +2202,43 @@
 			<newline gap="8"/>
 			<text>La quantitat de espai disponible en un o varis discos és baix.</text>
 			<newline gap="8"/>
-			<text>You should always attempt to keep a reasonable amount of disk space free. Programs 
-			can become unstable if the drives become full, and temporary files may be lost. You should 
-			run a disk clean-up, delete unwanted files, or uninstall software you no longer need.</text>
+			<text>Sempre n'has de tenir una quantitat considerable al disc dur.
+		Els programes es poden fer inestables quant els discos estan plens i els arxius temporals poden ser
+		perduts. Fes neteja de disc, elimina arxius que ja no usis, o desinstal·la programari que ja no necessitis.</text>
 		</document>
 		<document name="GeneralHelp.DiskWriteFail">
 			<text format="b">No s'ha pogut escriure a un directori requerit</text>
 			<newline gap="8"/>
 			<text>Un disc o directori que Shareaza necessita no poden ser escrits.</text>
 			<newline gap="8"/>
-			<text>A network drive may have been disconnected, or you may not have write permission 
-			to a selected directory. Please check directories and permissions, or change the
-			temporary files location.</text>
+			<text>Un disc de Xarxa pot estar desconnectat, o no tens permís d'escripteura
+		a un directori seleccionat. Si us plau, revisa els directoris i els permissos, o canvia la
+		localització d'arxius temporals.</text>
 		</document>
 		<document name="GeneralHelp.ConnectionFail">
 			<text format="b">La connexió a internet ha estat perduda</text>
 			<newline gap="8"/>
 			<text>Windows diu que no hi ha cap connexió d'internet disponible.</text>
 			<newline gap="8"/>
-			<text>It is likely that a modem or router has dropped, meaning the internet cannot
-			be accessed. You may need to manually re-connect or reset your connection.</text>
+			<text>És molt posible que un mòdem o un router s'hagin caigut, de manera que no es pot accedir a internet.
+		Pots necessitar reconnectar-te manualment o reiniciar la teva connexió.</text>
 			<newline gap="8"/>
 			<text>Shareaza ha aturat els intents de connexió per a no perdre els servidors que estan al caxè.</text>
 		</document>
 		<document name="GeneralHelp.AdultFilter">
 			<text format="b">Filtre de contingut sols apte per a adults actiu</text>
 			<newline gap="8"/>
-			<text>Please note that (as with any automated filter) it may not be 100% effective at
-			screening content. It is designed simply to filter out excess unwanted results, rather than 
-			as a 100% safe block.</text>
+			<text>Si us plau, recorda que, com qualsevol filtre automàtic, potser no sigui 100% efectiu.
+		Està disenyat simplement per aliminar resultats no desitjats, no un bloqueig 100% segur.</text>
 			<newline gap="8"/>
 			<text>Si un menor/a està utilitzant Internet (incloent-ne el P2P) sempre ha de tenir supervisió dels pares.</text>
 		</document>
 		<document name="GeneralHelp.BadTorrentEncoding">
 			<text format="b">Sembla que aquest torrent té un error de codificació</text>
 			<newline gap="8"/>
-			<text>Windows has reported a translation fault while decoding text in this torrent. It is
-			possible that the torrent is corrupt, or just incorrectly encoded. The torrent may
-			still download properly, although some file names could be incorrect.</text>
+			<text>Windows ha avisat d'un problema al tractar de decodificar el text d'aquest torrent. És
+		possible que el torrent sigui corrupte, o simplement mal codificat. El torrent pot
+		encara baixar-se correctament, tot i que alguns arxius poden tenir noms incorrectes.</text>
 			<newline gap="8"/>
 			<text>Most torrent creation programs should allow you to repair this torrent, which
 			will ensure it works properly in all BitTorrent applications.</text>
@@ -2253,11 +2249,11 @@
 		<document name="GeneralHelp.DonkeyServerList">
 			<text format="b">La teva llista de servidors eDonkey està buida</text>
 			<newline gap="8"/>
-			<text>There are no servers in your eDonkey server list. You need to download an
-			up to date server list (met file) to connect to ED2K.</text>
+			<text>No hi ha servidors eDonkey a la teva llista. Necessites descarregar
+		una llista actualitzada (arxiu .met) per a connectar-te a ED2K.</text>
 			<newline gap="8"/>
-			<text>You can download a server list from the ed2k setting page, or the discovery
-			services window. (Press F9 to open the discovery services window)</text>
+			<text>Te la pots baixar des de la configuració de ed2k, o de la llista
+		de descobriments (accés directe F9).</text>
 		</document>
 		<document name="GeneralHelp.UploadWarning">
 			<text format="b">Limitar les pujades pot derivar en una baixa velocitat de descàrrega</text>
@@ -2282,31 +2278,31 @@
 			(file type). Furthermore, searches must not be limited to numbers or negative
 			terms only, and you should avoid overly general queries.</text>
 			<newline gap="8"/>
-			<text>Most clients on the network will ignore a search for all MP3 files, for example, 
-			because it is not specific enough, and would generate too many results.</text>
+			<text>Quasi tots els clients de la xarxa ignoraran una cerca de tots els arxius MP3, per exemple,
+		perquè no és sufientment específic i pot generar massa resultats.</text>
 		</document>
 		<document name="SearchHelp.BadSearch2">
 			<text format="b">Si us plau, torni a reformular la cerca</text>
 			<newline gap="8"/>
-			<text>This search does not contain enough terms to function properly. All searches need
-			a minimum number of valid, alphabetic characters to be able to start.</text>
+			<text>Aquesta cerca no conté suficients termes per a funcionar correctament. Totes les recerques necessiten
+		un nombre minim de lletres alfabètiques vàlides per a poder començar.</text>
 			<newline gap="8"/>
-			<text>While common file extensions (and numbers) can be searched for, you must enter
-			other terms as well when creating the search. Punctuation and wildcards are not used 
-			in searches, just the text you enter.</text>
+			<text>Cercar únicament les extensions més comuns (i números) no està permès. Has de posar
+		altres paraules quan estàs fent la cerca. La puntuació i els caracters comodí no seran processats
+		en la cerca, solament el text que tu posis.</text>
 		</document>
 		<document name="SearchHelp.BadSearch3">
 			<text format="b">Si us plau, torni a reformular la cerca</text>
 			<newline gap="8"/>
-			<text>This search seems to contain only common file extensions, or no searchable
-			words.</text>
+			<text>Sembla que la cerca solament conté extensions d'arxius comuns, o paraules
+		que no poden ser utilitzades.</text>
 			<newline gap="8"/>
 			<text>If you are having trouble creating searches, keep in mind that it's quite similar
 			to a web search. Specific terms or phrases are best- Unique names, titles and
 			keywords.</text>
 			<newline gap="8"/>
-			<text>General terms cannot be searched for efficiently and may result in poor
-			search performance, as well as high bandwidth use during searches.</text>
+			<text>Els termes generals no poden ser buscats amb eficièncía i pot resultar
+		una cerca pobra, i també fer servir massa banda ampla utilitzada en la cerca.</text>
 			<newline gap="8"/>
 			<text>Pots trobar més ajuda a la web de Shareaza</text>
 		</document>
@@ -2317,8 +2313,8 @@
 			content, and this has been turned off in the settings. You should either re-phrase the 
 			search, or disable the filter.</text>
 			<newline gap="8"/>
-			<text>To disable the filter, go into Tools &gt; Settings &gt; General and uncheck the
-			adult content filter.</text>
+			<text>Per a deshabilitar el filtre, ves a Eines &gt; Configuració &gt;
+		General i deshabilita el filtre de contingut per a adults.</text>
 		</document>
 		<!-- Share help documents -->
 		<document name="ShareHelp.AlreadyShared">
@@ -2331,16 +2327,16 @@
 		<document name="ShareHelp.BadShare">
 			<text format="b">Aquesta carpeta no ha de ser compartida</text>
 			<newline gap="8"/>
-			<text>This folder is (or contains) a system folder. Sharing this folder is not
-			recommended, since most of the files in it are of no use to other people.</text>
+			<text>Aquesta carpeta és (o conté) una carpeta del sistema. Compartir aquesta carpeta no està
+		recomanat, perquè la majoria dels arxius que són aquí no són usats per altres persones.</text>
 			<newline gap="8"/>
-			<text>Folders such as the Windows directory, Program Files, and similar folders
-			do not usually contain files suitable for sharing. Any files of interest would be in
-			sub-folders located</text><text format="i">dins</text><text>these folders.
+			<text>Carpetes com la carpeta de Windows, arxius dels programes, i carpetes similars
+		no contenen arxius per a compartir. Qualsevol arxiu d'interés hauria d'estar localitzat a un
+		subdirectori</text><text format="i">dins</text><text>these folders.
 			Please share those instead.</text>
 			<newline gap="8"/>
-			<text>The Shareaza 'incomplete' folder should also not be shared through the
-			library, since attempting to hash downloads in progress may impact on performance.</text>
+			<text>Els arxius de Shareaza de la carpeta 'incomplete' no han de ser compartits en la col·lecció,
+		perquè quan toqui fer el hashing tindràs problemes de rendiment.</text>
 		</document>
 	</documents>
 	<!-- Localised Command Tip Text. The "message" is displayed in the status bar, while the "tip" is shown in a tooltip -->
@@ -2350,7 +2346,7 @@
 		<tip id="AFX_IDS_MDICHILD" message="Activate this window"/>
 		<tip id="AFX_IDS_PREVIEW_CLOSE" message="Close print preview mode" tip="Cancel Preview"/>
 		<tip id="AFX_IDS_SCCLOSE" message="Close the active window and prompts to save the documents"/>
-		<tip id="AFX_IDS_SCMAXIMIZE" message="Enlarge the window to full size"/>
+		<tip id="AFX_IDS_SCMAXIMIZE" message="Canvia la mida de la finestra a tota la pantalla (Maximitza)."/>
 		<tip id="AFX_IDS_SCMINIMIZE" message="Reduce the window to an icon"/>
 		<tip id="AFX_IDS_SCMOVE" message="Change the window position"/>
 		<tip id="AFX_IDS_SCNEXTWINDOW" message="Switch to the next document window"/>
@@ -2428,7 +2424,7 @@
 		<tip id="ID_DOWNLOADS_SHOW_SOURCES" message="Mostra totes les fonts."/>
 		<tip id="ID_DOWNLOADS_SOURCES" message="Cerca més fonts per a aquest(s) arxiu(s)."/>
 		<tip id="ID_DOWNLOADS_URL" message="Afegeix font (URI) a la descàrrega seleccionada..."/>
-		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="View reviews for the selected download."/>
+		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="Mostra ressenyes per a la descàrrega seleccionada"/>
 		<tip id="ID_HELP_ABOUT" message="Informació sobre el programa Shareaza..."/>
 		<tip id="ID_HELP_CODEC" message="Tot sobre còdecs i problemes de vídeo."/>
 		<tip id="ID_HELP_FAQ" message="Visita les preguntes freqüents (F.A.Q.) de Shareaza"/>
@@ -2462,7 +2458,7 @@
 		<tip id="ID_HOSTCACHE_KAD_CACHE" message="Show Kademlia cached hosts."/>
 		<tip id="ID_HOSTCACHE_PRIORITY" message="Connecta primer a aquest servidor."/>
 		<tip id="ID_HOSTCACHE_REMOVE" message="Elimina els usuaris seleccionats del caxè."/>
-		<tip id="ID_IMPORT_DOWNLOADS" message="Import eMule partial downloads..."/>
+		<tip id="ID_IMPORT_DOWNLOADS" message="Importa descàrregues parcials de l'eMule"/>
 		<tip id="ID_LIBRARY_ADD" message="Afegeix una nova carpeta a la col·lecció..."/>
 		<tip id="ID_LIBRARY_ALBUM_DELETE" message="Esborra l'àlbum seleccionat."/>
 		<tip id="ID_LIBRARY_ALBUM_OPEN" message="Obre l'àlbum seleccionat."/>
@@ -2530,7 +2526,7 @@
 		<tip id="ID_MEDIA_PAUSE" message="Posa en pausa la reproducció." tip="Pausa"/>
 		<tip id="ID_MEDIA_PLAY" message="Inicia la reproducció del fitxer actual." tip="Reprodueix"/>
 		<tip id="ID_MEDIA_PLAYLIST" message="Mostra la llista de reproducció."/>
-		<tip id="ID_MEDIA_POSITION" message="Seek to a position in the media file." tip="Seek"/>
+		<tip id="ID_MEDIA_POSITION" message="Vés a una posició en l'arxiu" tip="Seek"/>
 		<tip id="ID_MEDIA_PREVIOUS" message="Va a l'arxiu anterior de la llista de reproducció." tip="Anterior arxiu"/>
 		<tip id="ID_MEDIA_PROPERTIES" message="Mostra i edita les propietats dels fitxers seleccionats."/>
 		<tip id="ID_MEDIA_RANDOM" message="Activa o desactiva la reproducció a l'atzar a l'actual llista de reproducció."/>
@@ -2545,11 +2541,11 @@
 		<tip id="ID_MEDIA_SIZE_ONE" message="Mostra el vídeo en sa mida original."/>
 		<tip id="ID_MEDIA_SIZE_THREE" message="Mostra el vídeo en mida triple."/>
 		<tip id="ID_MEDIA_SIZE_TWO" message="Mostra el vídeo en mida doble."/>
-		<tip id="ID_MEDIA_SPEED" message="Adjust the speed of the media file." tip="Velocitat"/>
+		<tip id="ID_MEDIA_SPEED" message="Ajusta la velocitat de reproducció" tip="Velocitat"/>
 		<tip id="ID_MEDIA_STATUS" message="Mostra o amaga la línia d'estat de multimèdia."/>
 		<tip id="ID_MEDIA_STOP" message="Atura la reproducció de l'arxiu actual." tip="Atura"/>
 		<tip id="ID_MEDIA_VIS" message="Selecciona un component de visualització d'audio."/>
-		<tip id="ID_MEDIA_VOLUME" message="Adjust the audio volume." tip="Volume"/>
+		<tip id="ID_MEDIA_VOLUME" message="Ajusta el volum" tip="Volume"/>
 		<tip id="ID_MEDIA_ZOOM" message="Ajust de la proporció del vídeo."/>
 		<tip id="ID_MONITOR_CLOSE" message="Tanca la finestra del monitor."/>
 		<tip id="ID_MUSICBRAINZ_ALBUMS" message="Look at all albums for this artist."/>
@@ -3064,7 +3060,7 @@
 		<string id="16326" value="El servidor de pujada %s ha demanat &quot;%s&quot; amb SHA1 diferent."/>
 		<string id="16327" value="Actualitzant pujada de &quot;%s&quot; a %s (%s), ocupat o el client no suporta cues."/>
 		<string id="16328" value="Connexió push a %s establerta, esperant per a la negociació..."/>
-		<string id="16329" value="Can't open &quot;%s&quot; to upload to host %s due to disk or file error."/>
+		<string id="16329" value="No s'ha pogut obrir &quot;%s&quot; per a pujar al servidor %s, error d'arxiu o disc."/>
 		<string id="16330" value="Enviant rang %I64i-%I64i de l'arxiu &quot;%s&quot; a  %s (%s)."/>
 		<string id="16331" value="Acabada la pujada de la part part &quot;%s&quot; a %s."/>
 		<string id="16332" value="La connexió entrant de %s és una petició de pujada HTTP."/>
@@ -3115,7 +3111,7 @@
 		<string id="16377" value="Guàrdia HTTP"/>
 		<string id="16378" value="Host &quot;%s&quot; sent a 416, without providing available ranges. Closing connection."/>
 		<string id="16379" value="Fitxers de col·lecció"/>
-		<string id="16380" value="DC++ Guard"/>
+		<string id="16380" value="Guàrdia DC++"/>
 		<string id="16381" value="IP lists and security rules do not apply to the update download: connecting to %s."/>
 		<string id="16384" value="Estàs segur(a) que vols executar l'arxiu &quot;%s&quot;?\n\nAlguns arxius poden ser perillosos per a l'ordinador, i es recomana tenir l'antivirus actiu i actualitzat."/>
 		<string id="16385" value="Estàs a punt de modificar la metainformació de %i arxius. Estàs segur(a) en continuar?"/>
@@ -3722,7 +3718,7 @@
 			<control caption="Scan every completed file with AntiVirus"/>
 			<control caption="Select AntiVirus:"/>
 			<control/>
-			<control caption="Number of Downloads"/>
+			<control caption="Nombre de descàrregues"/>
 			<control caption="Arxius màx:"/>
 			<control/>
 			<control/>
@@ -4696,7 +4692,7 @@
 			<control/>
 			<control caption="Gnutella1"/>
 			<control caption="Gnutella2"/>
-			<control caption="eDoonkey2K"/>
+			<control caption="eDonkey"/>
 			<control caption="DC++"/>
 			<control caption="BitTorrent"/>
 			<control caption="Select the event type:"/>

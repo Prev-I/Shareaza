@@ -1204,14 +1204,14 @@
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="_Postavke Datoteke"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual.Basic">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Pokreni Album"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="Obriši"/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="_Postavke Datoteke"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Postavke _Albuma"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Pokreni Album"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="Obriši"/>
 			<separator/>
 			<item id="ID_LIBRARY_REBUILD" text="O_bnovi"/>
@@ -1220,7 +1220,7 @@
 			<item id="ID_LIBRARY_FOLDER_NEW" text="_Nova Mapa..."/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="_Postavke Datoteke"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Postavke _Albuma"/>
 		</menu>
 		<!-- LIBRARY VIEWS -->
 		<menu name="CLibraryTileView">
@@ -1299,7 +1299,7 @@
 		<menu name="CLibraryFileView.Virtual.Basic">
 			<item id="ID_LIBRARY_LAUNCH" text="_Pokreni"/>
 			<item id="ID_LIBRARY_ENQUEUE" text="Dodaj u Pla_ylistu"/>
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Pokreni Album"/>
 			<separator/>
 			<item id="ID_LIBRARY_SHARED_FILE" text="Djeljeno"/>
 			<separator/>
@@ -1717,7 +1717,7 @@
 				<newline gap="8" indent="42"/>
 				<text colour="FF0000">Shareaza has detected that you are behind a NAT router or firewall,
 				and are unable to receive connections from the Internet.  </text>
-				<text colour="FF0000" format="b"> - Promjeni Shareazin Izgled i doživljaj</text>
+				<text colour="FF0000" format="b">This may cause poor download and search performance.</text>
 				<newline gap="6"/>
 				<link target="raza:command:ID_HELP_ROUTER">Pomoćnik s Postavkama</link>
 				<newline gap="18" indent="0"/>
@@ -1927,8 +1927,8 @@
 			</styles>
 			<text format="b">Dobrodošli u Shareazin Pomoćnik za Postavke</text>
 			<newline gap="16"/>
-			<text>The Shareaza Settings Manager allows advanced users to completely customise how
-				Shareaza works. The settings in the</text>
+			<text>Shareazin Pomoćnik za Postavke omogućuje naprednim korisnicima da
+			naštimaju Shareazu po svom guštu.Postavke u</text>
 			<text format="b">Općenito</text>
 			<text>dijelu ovise o vašem iskustvu.</text>
 			<newline gap="16" indent="16"/>
@@ -1964,8 +1964,8 @@
 			</styles>
 			<text format="b">Dobrodošli u Shareazin Pomoćnik za Postavke</text>
 			<newline gap="16"/>
-			<text>The Shareaza Settings Manager allows advanced users to completely customise 
-				how Shareaza works. The settings in the</text>
+			<text>Shareazin Pomoćnik za Postavke omogućuje naprednim korisnicima da
+			naštimaju Shareazu po svom guštu.Postavke u</text>
 			<text format="b">Internet</text>
 			<text>djelu određuju kako Shareaza komunicira sa ostalim čvorovima u P2P
 			mreži.</text>
@@ -2089,14 +2089,14 @@
 		<document name="DownloadHelp.Select">
 			<text format="b">Praćenje Skidanja</text>
 			<newline gap="8"/>
-			<text>This is where files currently being downloaded are displayed. You can view
-			individual sources by expanding each file with the small + on the left.</text>
+			<text>Ovdje se nalaze datoteke koje skidate. Ako datoteka ima više izvora
+		pritiskom na + ispred nje otvara pogled na sve dostupne izvore.</text>
 			<newline gap="8"/>
 			<text>Drag'n'Drop downloads higher in the list for priority, or onto Download Group 
 			tabs for better organisation (in Power Mode).</text>
 			<newline gap="16"/>
-			<text>You can also use this command to get help information on a specific download.
-			Simply select a download and choose this Help command again.</text>
+			<text>Ovom naredbom možete dobiti pomoć i za stanje određene datoteke.
+		Jednostavno odaberite datoteku i ponovno stisnite pomoć.</text>
 		</document>
 		<document name="DownloadHelp.Seeding">
 			<text format="b">This Torrent is Seeding</text>
@@ -2107,8 +2107,8 @@
 		<document name="DownloadHelp.Completed">
 			<text format="b">Ovo Skidanje je Završeno</text>
 			<newline gap="8"/>
-			<text>Shareaza has finished downloading this file, and has verified that it
-			is 100% correct. It has also moved the file to your downloads folder.</text>
+			<text>Shareaza je završila skidanje ove datoteke, također je provjerila
+		da je 100% ispravna.Još je i premjestila datoteku u mapu za skinute datoteke.</text>
 		</document>
 		<document name="DownloadHelp.Moving">
 			<text format="b">Premještam Skinuto</text>
@@ -2119,32 +2119,29 @@
 		<document name="DownloadHelp.Paused">
 			<text format="b">Ovo Skidanje je Pauzirano</text>
 			<newline gap="8"/>
-			<text>You have paused this download. If you want it to resume downloading, you
-			can click the '</text><text format="b">Nastavi Skidanje</text><text>naredbu.</text>
+			<text>Pauzirali ste skidanje. Kada poželite nastaviti možete pritisnuti</text><text format="b">Nastavi Skidanje</text><text>naredbu.</text>
 		</document>
 		<document name="DownloadHelp.DiskFull">
 			<text format="b">Nema Više Mjesta na Disku</text>
 			<newline gap="8"/>
-			<text>Shareaza has paused this download automatically because the hard disk
-			appears to be full, or the download file cannot be written to. If you wish
-			to continue downloading, please free some space on your hard disk and/or check
-			to make sure the incomplete file folder is accessible, and then resume the
-			download.</text>
+			<text>Shareaza je automatski zaustavila skidanje jer izgleda da nemate više
+		mjesta na disku, ili se skinuto ne može zapisati. Ako želite nastaviti skidanje
+		morate ili očistiti disk ili provjerite da li je omogučeno zapisivanje u mapu
+		za nedovršena skidanja, potom možete nastaviti skidanje.</text>
 		</document>
 		<document name="DownloadHelp.Verifying">
 			<text format="b">Provjeravam Skinuto</text>
 			<newline gap="8"/>
-			<text>This download has finished, and Shareaza is now checking it to ensure
-			that it is exactly the same as the original file. If any damaged parts are
-			found, Shareaza will repair them automatically.</text>
+			<text>Ova datoteka je skinuta, Shareaza provjerava da li je ispravna.
+		ako se nađe koja greška ili oštečenje Shareaza će to automatski ispraviti.</text>
 		</document>
 		<document name="DownloadHelp.Downloading">
 			<text format="b">Ovo Skidanje je u Tijeku!</text>
 			<newline gap="8"/>
-			<text>This download is currently in progress. If it is downloading too slowly,
-			you could try searching the network for more sources with the '</text><text format="b">Nađi više izvora</text><text>' command. If the speed does not 
-			improve it may be due to limited upload speeds of the users you are downloading 
-			from. Download speed usually increases over time.</text>
+			<text>Ovu datoteku upravo skidam.Ako je skidanje sporo,	probajte
+		potražiti više izvora naredbom</text><text format="b">Nađi više izvora</text><text>.  Ako ni to ne pomogne
+		može biti da korisnici koji djele imaju malu brzinu davanja.
+		Brzina skidanja se obično poveća s vremenom.</text>
 		</document>
 		<document name="DownloadHelp.Pending">
 			<text format="b">Ovo Skidanje je na Čekanju</text>
@@ -2182,8 +2179,8 @@
 		<document name="DownloadHelp.Creating">
 			<text format="b">Ovo Skidanje je u Fazi Nastanka</text>
 			<newline gap="8"/>
-			<text>Shareaza is pre-allocating a file in which to store this download, to
-			save time later.</text>
+			<text>Shareaza stvara datoteku u koju će spremati skinuti sadržaj.
+		Time se kasnije štedi vrijeme.</text>
 		</document>
 		<document name="DownloadHelp.Tracker">
 			<text format="b">BitTorrent Tracker Down</text>
@@ -2196,9 +2193,8 @@
 		<document name="UploadHelp">
 			<text format="b">Praćenje Davanja</text>
 			<newline gap="8"/>
-			<text>This is where queues and uploads are displayed. You can expand each queue
-			with the small + on the left, and filter what is displayed with the button on the
-			right of the window's toolbar.</text>
+			<text>Ovdje se nalaze datoteke koje trenutno dajete. Pritiskom na maleni +	na lijevoj
+		strani otvara se red čekanja, a dole desno pored windows trake sa alatima imate koristan filter.</text>
 		</document>
 		<!-- General help documents -->
 		<document name="GeneralHelp.DiskSpace">
@@ -2224,17 +2220,17 @@
 			<newline gap="8"/>
 			<text>Windows javljaju da nema dostupne internet veze.</text>
 			<newline gap="8"/>
-			<text>It is likely that a modem or router has dropped, meaning the internet cannot
-			be accessed. You may need to manually re-connect or reset your connection.</text>
+			<text>Vjerovatno je greška u modemu ili routeru, internet je
+		nedostupan. Morati čete se ručno spojiti ili resetirati vezu.</text>
 			<newline gap="8"/>
 			<text>Shareaza se više ne pokušava spojiti da izbjegne mogući gubitak svih hostova u cachu.</text>
 		</document>
 		<document name="GeneralHelp.AdultFilter">
 			<text format="b">Filter za sadržaje za odrasle je uključen</text>
 			<newline gap="8"/>
-			<text>Please note that (as with any automated filter) it may not be 100% effective at
-			screening content. It is designed simply to filter out excess unwanted results, rather than 
-			as a 100% safe block.</text>
+			<text>Molimo da zapamtite da (kao i svi automatski filteri) ovaj filter nije 100% učinkovit
+		u blokiranju sadržaja. Postavljen je da jednostavno izbaci neželjeni višak,a ne da
+		blokira 100% sadržaja.</text>
 			<newline gap="8"/>
 			<text>Kada djeca koriste internet (uključujući P2P djeljenje) moraju uvjek biti pod roditeljskim nadzorom.</text>
 		</document>
@@ -2254,11 +2250,11 @@
 		<document name="GeneralHelp.DonkeyServerList">
 			<text format="b">Vaša eDonkey server lista je prazna</text>
 			<newline gap="8"/>
-			<text>There are no servers in your eDonkey server list. You need to download an
-			up to date server list (met file) to connect to ED2K.</text>
+			<text>Nemate servera u vašoj eDonkey2000 server listi. Morate skinuti najnoviju
+		server listu (met file) da bi se mogli spojiti na ED2K.</text>
 			<newline gap="8"/>
-			<text>You can download a server list from the ed2k setting page, or the discovery
-			services window. (Press F9 to open the discovery services window)</text>
+			<text>Možete skinuti server listu iz stranice postavka za ed2k,ili sa discovery services
+		prozora. (F9 otvara discovery services prozor)</text>
 		</document>
 		<document name="GeneralHelp.UploadWarning">
 			<text format="b">Ograničenje brzine davanja može usporiti skidanje</text>
@@ -2283,8 +2279,8 @@
 			(file type). Furthermore, searches must not be limited to numbers or negative
 			terms only, and you should avoid overly general queries.</text>
 			<newline gap="8"/>
-			<text>Most clients on the network will ignore a search for all MP3 files, for example, 
-			because it is not specific enough, and would generate too many results.</text>
+			<text>Večina klijenata na mreži ignorira potragu za npr. svim mp3-cama,
+		iz jednostavnog razloga što nije dovoljno određena, a i ima previše rezultata.</text>
 		</document>
 		<document name="SearchHelp.BadSearch2">
 			<text format="b">Molim da promjenite frazu za traženje</text>
@@ -2332,26 +2328,25 @@
 		<document name="ShareHelp.BadShare">
 			<text format="b">Ovu mapu ne biste smjeli djeliti</text>
 			<newline gap="8"/>
-			<text>This folder is (or contains) a system folder. Sharing this folder is not
-			recommended, since most of the files in it are of no use to other people.</text>
+			<text>Ova mapa je (ili sadrži) sistemska mapa. Djeljenje ove mape
+		se ne preporuča, iz razloga što je večina vaših sistemskih datoteka nekorisna drugima.</text>
 			<newline gap="8"/>
-			<text>Folders such as the Windows directory, Program Files, and similar folders
-			do not usually contain files suitable for sharing. Any files of interest would be in
-			sub-folders located</text><text format="i">unutar</text><text>these folders.
-			Please share those instead.</text>
+			<text>Mape kao Windows, Program Files, i slično obično ne sadrže
+		datoteke pogodne za djeljenje. Zanimljive datoteke mogu biti
+		pod-mape smještene</text><text format="i">unutar</text><text>ovih mapa. Molimo da djelite te mape.</text>
 			<newline gap="8"/>
-			<text>The Shareaza 'incomplete' folder should also not be shared through the
-			library, since attempting to hash downloads in progress may impact on performance.</text>
+			<text>Shareazina 'incomplete' mapa nebi smjela biti djeljena kroz kolekciju,
+		 jer provjeravanje i dodavanje sadržaja koji se još uvijek skida može značajno usporiti rad.</text>
 		</document>
 	</documents>
 	<!-- Localised Command Tip Text. The "message" is displayed in the status bar, while the "tip" is shown in a tooltip -->
 	<commandTips>
 		<tip id="AFX_IDS_APP_TITLE" message="Shareaza"/>
-		<tip id="AFX_IDS_IDLEMESSAGE" message="Ready"/>
+		<tip id="AFX_IDS_IDLEMESSAGE" message="Spremno..."/>
 		<tip id="AFX_IDS_MDICHILD" message="Activate this window"/>
 		<tip id="AFX_IDS_PREVIEW_CLOSE" message="Close print preview mode" tip="Cancel Preview"/>
 		<tip id="AFX_IDS_SCCLOSE" message="Close the active window and prompts to save the documents"/>
-		<tip id="AFX_IDS_SCMAXIMIZE" message="Enlarge the window to full size"/>
+		<tip id="AFX_IDS_SCMAXIMIZE" message="Uvečavj trenutni prozor tako da popuni prozor."/>
 		<tip id="AFX_IDS_SCMINIMIZE" message="Reduce the window to an icon"/>
 		<tip id="AFX_IDS_SCMOVE" message="Change the window position"/>
 		<tip id="AFX_IDS_SCNEXTWINDOW" message="Switch to the next document window"/>
@@ -2531,7 +2526,7 @@
 		<tip id="ID_MEDIA_PAUSE" message="Pause playback of the media file." tip="Pauziraj"/>
 		<tip id="ID_MEDIA_PLAY" message="Start playing the current media file." tip="Pokreni"/>
 		<tip id="ID_MEDIA_PLAYLIST" message="Show or hide the playlist editor."/>
-		<tip id="ID_MEDIA_POSITION" message="Seek to a position in the media file." tip="Seek"/>
+		<tip id="ID_MEDIA_POSITION" message="Brzo Traži u Datoteci" tip="Seek"/>
 		<tip id="ID_MEDIA_PREVIOUS" message="Skip back to the previous file in the current playlist." tip="Prethodna datoteka"/>
 		<tip id="ID_MEDIA_PROPERTIES" message="View and edit the properties of the selected files."/>
 		<tip id="ID_MEDIA_RANDOM" message="Toggle random (shuffle) mode in the current playlist."/>
@@ -2546,11 +2541,11 @@
 		<tip id="ID_MEDIA_SIZE_ONE" message="Show the video at its original (natural) size."/>
 		<tip id="ID_MEDIA_SIZE_THREE" message="Show the video at triple its original (natural) size."/>
 		<tip id="ID_MEDIA_SIZE_TWO" message="Show the video at double its original (natural) size."/>
-		<tip id="ID_MEDIA_SPEED" message="Adjust the speed of the media file." tip="Brzina"/>
+		<tip id="ID_MEDIA_SPEED" message="Namijesti Brzinu Odvijanja" tip="Brzina"/>
 		<tip id="ID_MEDIA_STATUS" message="Show or hide the media status line."/>
 		<tip id="ID_MEDIA_STOP" message="Stani playing the media file." tip="Stani"/>
 		<tip id="ID_MEDIA_VIS" message="Select an audio visualisation plugin..."/>
-		<tip id="ID_MEDIA_VOLUME" message="Adjust the audio volume." tip="Volume"/>
+		<tip id="ID_MEDIA_VOLUME" message="Namjesti Glasnoću" tip="Volume"/>
 		<tip id="ID_MEDIA_ZOOM" message="Adjust video zoom and aspect ratio settings."/>
 		<tip id="ID_MONITOR_CLOSE" message="Close the monitor window."/>
 		<tip id="ID_MUSICBRAINZ_ALBUMS" message="Look at all albums for this artist."/>
@@ -3396,7 +3391,7 @@
 		<string id="19002" value="U nemogučnosti sam primati veze, URL je nedostupan."/>
 		<string id="19103" value="Welcome to Shareaza Chat!"/>
 		<string id="19104" value="Please respect others while using this service"/>
-		<string id="19105" value="Chat!"/>
+		<string id="19105" value="Razgovor"/>
 		<string id="20000" value="Nema dostupnog URN-a"/>
 		<string id="20001" value="Zatvori"/>
 		<string id="20002" value="od"/>
@@ -3723,7 +3718,7 @@
 			<control caption="Scan every completed file with AntiVirus"/>
 			<control caption="Select AntiVirus:"/>
 			<control/>
-			<control caption="Number of Downloads"/>
+			<control caption="Broj Skidanja"/>
 			<control caption="Maximum Datoteka:"/>
 			<control/>
 			<control/>
@@ -3733,7 +3728,7 @@
 			<control caption="Razmjena po Datoteci:"/>
 			<control/>
 			<control/>
-			<control caption="Limits"/>
+			<control caption="Granice"/>
 			<control caption="Totalna Brzina Skidanja:"/>
 			<control/>
 			<control caption="Maximalna Dužina Čekanja:"/>
@@ -4697,7 +4692,7 @@
 			<control/>
 			<control caption="Gnutella1"/>
 			<control caption="Gnutella2"/>
-			<control caption="eDoonkey2K"/>
+			<control caption="eDonkey2000"/>
 			<control caption="DC++"/>
 			<control caption="BitTorrent"/>
 			<control caption="Select the event type:"/>

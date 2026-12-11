@@ -1204,14 +1204,14 @@
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="Tiedoston _Ominaisuudet"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual.Basic">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Toista _Albumi"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="_Poista"/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="Tiedoston _Ominaisuudet"/>
 			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Toista _Albumi"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="_Poista"/>
 			<separator/>
 			<item id="ID_LIBRARY_REBUILD" text="Ra_kenna Uudelleen"/>
@@ -1299,7 +1299,7 @@
 		<menu name="CLibraryFileView.Virtual.Basic">
 			<item id="ID_LIBRARY_LAUNCH" text="_Avaa tai Toista"/>
 			<item id="ID_LIBRARY_ENQUEUE" text="Lisää Soi_ttolistaan"/>
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Toista _Albumi"/>
 			<separator/>
 			<item id="ID_LIBRARY_SHARED_FILE" text="_Jaettu"/>
 			<separator/>
@@ -1717,7 +1717,7 @@
 				<newline gap="8" indent="42"/>
 				<text colour="FF0000">Shareaza has detected that you are behind a NAT router or firewall,
 				and are unable to receive connections from the Internet.  </text>
-				<text colour="FF0000" format="b"> - Muuta Shareazan ulkonäköä</text>
+				<text colour="FF0000" format="b">This may cause poor download and search performance.</text>
 				<newline gap="6"/>
 				<link target="raza:command:ID_HELP_ROUTER">Asetus Velho</link>
 				<newline gap="18" indent="0"/>
@@ -1771,7 +1771,7 @@
 				<icon res="128" width="32" height="32"/><gap size="8"/>
 				<heading align="middle">R E M O T E   A C C E S S   I S   E N A B L E D</heading>
 				<newline gap="8" indent="42"/>
-				<text>Shareaza Remote Access is enabled. Control Shareaza using your web browser at:</text>
+				<text>Shareazan Kauko Ohjaus on päällä. Voit kontrolloida Shareazaa nettiselaimellasi osoitteessa:</text>
 				<newline gap="6"/>
 				<link id="RemoteAccessURL1"/>
 				<text> - or - </text>
@@ -2088,14 +2088,14 @@
 		<document name="DownloadHelp.Select">
 			<text format="b">Lataus Alue</text>
 			<newline gap="8"/>
-			<text>This is where files currently being downloaded are displayed. You can view
-			individual sources by expanding each file with the small + on the left.</text>
+			<text>Tämä on missä tällä hetkellä latauksessa olevat tiedostot vat näytillä. Sinä voit katsoa
+		yksittäisiä lähteitä laajentamalla jokaisen tiedoston missä on vasemmalla puolella + merkki.</text>
 			<newline gap="8"/>
 			<text>Drag'n'Drop downloads higher in the list for priority, or onto Download Group 
 			tabs for better organisation (in Power Mode).</text>
 			<newline gap="16"/>
-			<text>You can also use this command to get help information on a specific download.
-			Simply select a download and choose this Help command again.</text>
+			<text>Sinä voit käyttää tätä komentoa saadaksesi tietoa tietystä latauksesta.
+		Valitse vain lataus ja valitse tämä komento uudelleen.</text>
 		</document>
 		<document name="DownloadHelp.Seeding">
 			<text format="b">This Torrent is Seeding</text>
@@ -2124,26 +2124,26 @@
 		<document name="DownloadHelp.DiskFull">
 			<text format="b">Levy on täynnä</text>
 			<newline gap="8"/>
-			<text>Shareaza has paused this download automatically because the hard disk
-			appears to be full, or the download file cannot be written to. If you wish
-			to continue downloading, please free some space on your hard disk and/or check
-			to make sure the incomplete file folder is accessible, and then resume the
-			download.</text>
+			<text>Shareaza on pysäyttänyt latauksen automaattisesti koska kovalevy
+		näyttää olevan täynnä, tai lataus tiedostoa ei voida kirjoittaa. Jos haluat
+		jatkaa latausta, ole hyvä ja vapauta tilaa kovalevyltäsi ja/tai tarkista
+		että keskeneräiset kansion on luettavissa, sitten jatka
+		latausta.</text>
 		</document>
 		<document name="DownloadHelp.Verifying">
 			<text format="b">Tätä latausta ollaan varmistamassa</text>
 			<newline gap="8"/>
-			<text>This download has finished, and Shareaza is now checking it to ensure
-			that it is exactly the same as the original file. If any damaged parts are
-			found, Shareaza will repair them automatically.</text>
+			<text>Tämä lataus on valmis ja Shareaza tarkistaa varmistaakseen
+		että se on sama kuin alkuperäinen tiedosto. Jos vahingoittuneita osia
+		löydetään, Shareaza korjaa ne automaattisesti.</text>
 		</document>
 		<document name="DownloadHelp.Downloading">
 			<text format="b">Tämä lataus on aktiivinen!</text>
 			<newline gap="8"/>
-			<text>This download is currently in progress. If it is downloading too slowly,
-			you could try searching the network for more sources with the '</text><text format="b">Etsi Lisää Lähteitä</text><text>' command. If the speed does not 
-			improve it may be due to limited upload speeds of the users you are downloading 
-			from. Download speed usually increases over time.</text>
+			<text>Tämä tiedosto on nyt latauksessa.  Jos tiedosto latautuu liian hitaasti,
+		sinä voit yrittää etsiä verkosta lisää lähteitä</text><text format="b">Etsi Lisää Lähteitä</text><text>komennolla.  Jos nopeus ei
+		parannu se voi johtua rajoitetusta lähetys nopeudesta jota käyttäjä jolta lataat käyttää.
+		Lataus nopeus yleensä nopeentuu ajan kuluessa.</text>
 		</document>
 		<document name="DownloadHelp.Pending">
 			<text format="b">Tämä lataus on Pyynnössä</text>
@@ -2158,19 +2158,19 @@
 		<document name="DownloadHelp.Queued">
 			<text format="b">Tämä lataus on jonossa</text>
 			<newline gap="8"/>
-			<text>This download is waiting for some of your other downloads to complete.
-			Your download settings limit the number of downloads which may be active at
-			any given time, to ensure that each download gets a good share of the available
-			bandwidth. You can change these settings via Tools, Shareaza Settings.
-			Alternatively, you may manually start this download with the resume command.</text>
+			<text>Tämä lataus odottaa, että joku muu sinun latauksistasi valmistuisi.
+		Sinu lataus rajoituksesi määrittävät kuinka monta latausta sinulla voi olla aktiivisena
+		mihinkä annettuna aikana tahansa, varmistakseen että jokaine lataus saa hyvän nopeuden saatavasta
+		lataus nopeudesta.  Voit muuttaa näitä asetuksia Työkalu, Shareazan Asetukset.
+		Kuitenkin voit manuaalisesti aloittaa latauksen jatka komennolla.</text>
 		</document>
 		<document name="DownloadHelp.Searching">
 			<text format="b">Tämä lataus on Hakee</text>
 			<newline gap="8"/>
-			<text>There are no known sources for this download, so Shareaza is searching
-			all connected P2P networks for new sources. Once sources are found, the
-			download will start automatically. Shareaza searches for sources automatically,
-			however you can speed up the process using the</text>
+			<text>Tälle lataukselle ei ole olemassa tunnettuja lähteitä, joten Shareaza etsii
+		kaikista yhdistetyistä P2P verkoista uusia lähteitä. Kun lähteet on löydetty
+		lataus alkaa automaattisesti.  Shareaza etsii lähteitä automaattisesti,
+		kuitenkin voit nopeuttaa prosessia käyttämällä</text>
 			<text format="b">Etsi Lisää Lähteitä</text><text>komennolla.</text>
 			<newline gap="8"/>
 			<text>Unfortunately in many cases there may be no users online who have the
@@ -2181,15 +2181,15 @@
 		<document name="DownloadHelp.Creating">
 			<text format="b">Tätä latausta luodaan</text>
 			<newline gap="8"/>
-			<text>Shareaza is pre-allocating a file in which to store this download, to
-			save time later.</text>
+			<text>Shareaza on luomassa väliaikais tiedostoa mihinkä tallentaa lataus
+		säästääkseen aikaa myöhemmin.</text>
 		</document>
 		<document name="DownloadHelp.Tracker">
 			<text format="b">BitTorrent Jäjitin Alhaalla</text>
 			<newline gap="8"/>
-			<text>The BitTorrent tracker server for this download appears to be
-			down or malfunctioning. Shareaza is unable to contact it to receive
-			a list of peers.</text>
+			<text>The BitTorrent jäljitys palvelin tälle lataukselle näyttää olevan
+		suljettu tai epäkunnossa.  Shareaza ei voi ottaa siihen yhteyttä saadakseen
+		listan peereistä.</text>
 		</document>
 		<!-- Upload help documents -->
 		<document name="UploadHelp">
@@ -2214,9 +2214,9 @@
 			<newline gap="8"/>
 			<text>Levy tai kansio mitä Shareaza käyttää ei voida kirjoittaa.</text>
 			<newline gap="8"/>
-			<text>A network drive may have been disconnected, or you may not have write permission 
-			to a selected directory. Please check directories and permissions, or change the
-			temporary files location.</text>
+			<text>Verkko kovalevy voi olla offline tilassa, tai sinulla ei ole kirjoitus lupaa
+		hakemistoon. Ole hyvä ja tarkista hakemistot ja luvat, tai vaihda
+		väliaikais tiedostojen sijaintia.</text>
 		</document>
 		<document name="GeneralHelp.ConnectionFail">
 			<text format="b">Internet yhteys on hvitetty</text>
@@ -2530,7 +2530,7 @@
 		<tip id="ID_MEDIA_PAUSE" message="Pause playback of the media file." tip="Keskeytä"/>
 		<tip id="ID_MEDIA_PLAY" message="Start playing the current media file." tip="Play"/>
 		<tip id="ID_MEDIA_PLAYLIST" message="Show or hide the playlist editor."/>
-		<tip id="ID_MEDIA_POSITION" message="Seek to a position in the media file." tip="Seek"/>
+		<tip id="ID_MEDIA_POSITION" message="Hae kohtaan media tiedostossa" tip="Seek"/>
 		<tip id="ID_MEDIA_PREVIOUS" message="Skip back to the previous file in the current playlist." tip="Previous File"/>
 		<tip id="ID_MEDIA_PROPERTIES" message="View and edit the properties of the selected files."/>
 		<tip id="ID_MEDIA_RANDOM" message="Toggle random (shuffle) mode in the current playlist."/>
@@ -2545,11 +2545,11 @@
 		<tip id="ID_MEDIA_SIZE_ONE" message="Show the video at its original (natural) size."/>
 		<tip id="ID_MEDIA_SIZE_THREE" message="Show the video at triple its original (natural) size."/>
 		<tip id="ID_MEDIA_SIZE_TWO" message="Show the video at double its original (natural) size."/>
-		<tip id="ID_MEDIA_SPEED" message="Adjust the speed of the media file." tip="Speed"/>
+		<tip id="ID_MEDIA_SPEED" message="Säädä mediatiedoston toisto nopeutta" tip="Speed"/>
 		<tip id="ID_MEDIA_STATUS" message="Show or hide the media status line."/>
 		<tip id="ID_MEDIA_STOP" message="Stop playing the media file." tip="Pysäytä"/>
 		<tip id="ID_MEDIA_VIS" message="Select an audio visualisation plugin..."/>
-		<tip id="ID_MEDIA_VOLUME" message="Adjust the audio volume." tip="Volume"/>
+		<tip id="ID_MEDIA_VOLUME" message="Säädä äänen voimakkuuta" tip="Volume"/>
 		<tip id="ID_MEDIA_ZOOM" message="Adjust video zoom and aspect ratio settings."/>
 		<tip id="ID_MONITOR_CLOSE" message="Close the monitor window."/>
 		<tip id="ID_MUSICBRAINZ_ALBUMS" message="Look at all albums for this artist."/>
@@ -4696,7 +4696,7 @@
 			<control/>
 			<control caption="Gnutella1"/>
 			<control caption="Gnutella2"/>
-			<control caption="eDoonkey2K"/>
+			<control caption="eDonkey"/>
 			<control caption="DC++"/>
 			<control caption="BitTorrent"/>
 			<control caption="Select the event type:"/>

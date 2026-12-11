@@ -1204,14 +1204,14 @@
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="Faili _Omadused"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual.Basic">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Mängi Albumit"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="_Kustuta"/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="Faili _Omadused"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="_Albumi Omadused"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Mängi Albumit"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="_Kustuta"/>
 			<separator/>
 			<item id="ID_LIBRARY_REBUILD" text="_Taasloo sisu"/>
@@ -1220,7 +1220,7 @@
 			<item id="ID_LIBRARY_FOLDER_NEW" text="_Uus Kaust..."/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="Faili _Omadused"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="_Albumi Omadused"/>
 		</menu>
 		<!-- LIBRARY VIEWS -->
 		<menu name="CLibraryTileView">
@@ -1299,7 +1299,7 @@
 		<menu name="CLibraryFileView.Virtual.Basic">
 			<item id="ID_LIBRARY_LAUNCH" text="_Ava"/>
 			<item id="ID_LIBRARY_ENQUEUE" text="Lisa Pla_ylisti"/>
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Mängi Albumit"/>
 			<separator/>
 			<item id="ID_LIBRARY_SHARED_FILE" text="_Jagatud"/>
 			<separator/>
@@ -1717,7 +1717,7 @@
 				<newline gap="8" indent="42"/>
 				<text colour="FF0000">Shareaza has detected that you are behind a NAT router or firewall,
 				and are unable to receive connections from the Internet.  </text>
-				<text colour="FF0000" format="b"> - Muuda Shareaza välimust</text>
+				<text colour="FF0000" format="b">This may cause poor download and search performance.</text>
 				<newline gap="6"/>
 				<link target="raza:command:ID_HELP_ROUTER">Seadete Abiline</link>
 				<newline gap="18" indent="0"/>
@@ -1927,8 +1927,8 @@
 			</styles>
 			<text format="b">Teretulemast Shareaza seadmehaldurisse</text>
 			<newline gap="16"/>
-			<text>The Shareaza Settings Manager allows advanced users to completely customise how
-				Shareaza works. The settings in the</text>
+			<text>Shareaza Seadehaldur lubab edasijõudnud kasutajal täielikult kohandada
+			Shareaza töötamist.  Seaded</text>
 			<text format="b">Üldist</text>
 			<text>osas on seotud kasutusmugavusega.</text>
 			<newline gap="16" indent="16"/>
@@ -1964,8 +1964,8 @@
 			</styles>
 			<text format="b">Teretulemast Shareaza seadmehaldurisse</text>
 			<newline gap="16"/>
-			<text>The Shareaza Settings Manager allows advanced users to completely customise 
-				how Shareaza works. The settings in the</text>
+			<text>Shareaza Seadehaldur lubab edasijõudnud kasutajal täielikult kohandada
+			Shareaza töötamist.  Seaded</text>
 			<text format="b">Internet</text>
 			<text>osas, kontrollib kuidas Shareaza suhtleb teiste serveritega  peer-to-peer
 			võrgus.</text>
@@ -2089,14 +2089,14 @@
 		<document name="DownloadHelp.Select">
 			<text format="b">Allalaadimised</text>
 			<newline gap="8"/>
-			<text>This is where files currently being downloaded are displayed. You can view
-			individual sources by expanding each file with the small + on the left.</text>
+			<text>Siin kuvatakse hetkel allalaaditavad failid. Sa saad vaadata
+		iga faili allikaid, vajutades vasakul oleval väikesel + märgil.</text>
 			<newline gap="8"/>
 			<text>Drag'n'Drop downloads higher in the list for priority, or onto Download Group 
 			tabs for better organisation (in Power Mode).</text>
 			<newline gap="16"/>
-			<text>You can also use this command to get help information on a specific download.
-			Simply select a download and choose this Help command again.</text>
+			<text>Sa saad seda käsku kasutada ka iga laadimise kohta eraldi.
+		Lihtsalt vali laadimine ja vali sama käsklus uuesti.</text>
 		</document>
 		<document name="DownloadHelp.Seeding">
 			<text format="b">This Torrent is Seeding</text>
@@ -2107,77 +2107,75 @@
 		<document name="DownloadHelp.Completed">
 			<text format="b">See laadimine on lõpetatud</text>
 			<newline gap="8"/>
-			<text>Shareaza has finished downloading this file, and has verified that it
-			is 100% correct. It has also moved the file to your downloads folder.</text>
+			<text>Shareaza on lõpetanud selle faili allalaadimise ja on kinnitanud, et
+		see on 100% korras.  See on samuti viidud Sinu Allalaaditud failide kausta.</text>
 		</document>
 		<document name="DownloadHelp.Moving">
 			<text format="b">Seda Faili viiakse Failide kausta</text>
 			<newline gap="8"/>
-			<text>Shareaza has finished downloading this file, and has verified that
-			it is correct. It is currently being moved and/or unpacked to your downloads folder.</text>
+			<text>Shareaza on lõpetanud selle faili allalaadimise ja on kinnitanud, et see on
+		korralik.  Seda parajasti viiakse ja/või pakitakse lahti sinu Allalaaditud failide kausta.</text>
 		</document>
 		<document name="DownloadHelp.Paused">
 			<text format="b">See allalaadimine on peataud</text>
 			<newline gap="8"/>
-			<text>You have paused this download. If you want it to resume downloading, you
-			can click the '</text><text format="b">Jätka</text><text>' käsklust.</text>
+			<text>Sa oled selle allalaadimise peatanud.  Kui tahad allalaadimist jätkata, siis
+		kliki '</text><text format="b">Jätka</text><text>' käsklust.</text>
 		</document>
 		<document name="DownloadHelp.DiskFull">
 			<text format="b">Ketas on täis</text>
 			<newline gap="8"/>
-			<text>Shareaza has paused this download automatically because the hard disk
-			appears to be full, or the download file cannot be written to. If you wish
-			to continue downloading, please free some space on your hard disk and/or check
-			to make sure the incomplete file folder is accessible, and then resume the
-			download.</text>
+			<text>Shareaza on peatanud automaatselt allalaadimise, sest kõvaketas tundub täis olevat,
+		või faili ei ole võimalik sellele kirjutada.  Kui sa soovid allalaadimist jätkata, palun
+		tee kõvakettale vaba ruumi juurde, ja/või kontrolli, et poolikute failide kaust on
+		ligipääsetav ja jätka allalaadimist.</text>
 		</document>
 		<document name="DownloadHelp.Verifying">
 			<text format="b">Seda allalaadimist kinnitatakse</text>
 			<newline gap="8"/>
-			<text>This download has finished, and Shareaza is now checking it to ensure
-			that it is exactly the same as the original file. If any damaged parts are
-			found, Shareaza will repair them automatically.</text>
+			<text>See allalaadimine on lõpetatud ja Shareaza kontrollib nüüd, et
+		fail vastaks originaalile.  Kui leitakse kahjustatud osasid, siis
+		Shareaza üritab need ise parandada.</text>
 		</document>
 		<document name="DownloadHelp.Downloading">
 			<text format="b">See allalaadimine on Aktiivne!</text>
 			<newline gap="8"/>
-			<text>This download is currently in progress. If it is downloading too slowly,
-			you could try searching the network for more sources with the '</text><text format="b">Leia Rohkem Kasutajaid</text><text>' command. If the speed does not 
-			improve it may be due to limited upload speeds of the users you are downloading 
-			from. Download speed usually increases over time.</text>
+			<text>Sea allalaadimist parajasti töödeldakse.  Kui ta tõmbab liiga aeglaselt,
+		proovi otsida lisa allikaid '</text><text format="b">Leia Rohkem Kasutajaid</text><text>' käsuga. Kui kiirus ei parane
+		võib see olla põhjustatud üleslaadimis kiiruse piirangust, mille on määranud faili
+		kautaja, kellelt faili tõmbad.  Tavaliselt kiirused ajapikku tõusevad.</text>
 		</document>
 		<document name="DownloadHelp.Pending">
 			<text format="b">See allalaadimine on Ootel</text>
 			<newline gap="8"/>
-			<text>This download is waiting for someone to start uploading.
-			Shareaza is ready to start downloading this file, but no-one is sending it at
-			the moment. You are probably waiting in other user's queues, and the download
-			may start transferring at any time. You can examine the individual sources to 
-			see each queue you are waiting in. If you are sharing files yourself, it may
-			improve the chances of a download transfer starting quickly.</text>
+			<text>See fail ootab, et keegi hakkaks seda jagama.
+		Shareaza on valmis faili allalaadima, aga momendil ei jaga seda keegi.
+		Tõenäoliselt ootad sa järjekorras ja allalaadimine võib iga hetk alata.
+		Sa saad uurida iga allika järjekordi eraldi ja mitmes sa järjekorras oled.
+		Kui sa ise ka faile jagad, võib see kiirendada allalaadimist.</text>
 		</document>
 		<document name="DownloadHelp.Queued">
 			<text format="b">See allalaadimine on järjekorras</text>
 			<newline gap="8"/>
-			<text>This download is waiting for some of your other downloads to complete.
-			Your download settings limit the number of downloads which may be active at
-			any given time, to ensure that each download gets a good share of the available
-			bandwidth. You can change these settings via Tools, Shareaza Settings.
-			Alternatively, you may manually start this download with the resume command.</text>
+			<text>See allalaadimine ootab, et mõni teine sinu allalaadimine lõpetaks.
+		Sinu allalaadimise seaded piiravad korraga allalaaditavate failide arvu,
+		et kindlustada igale failile parim võimalik allalaadimiskiirus. Sa saad
+		muuta neid seadeid - Tööriistad, Shareaza seaded. Sa võid ka ise alustada
+		allalaadimist kasutades "Jätka" käsklust.</text>
 		</document>
 		<document name="DownloadHelp.Searching">
 			<text format="b">See allalaadimine otsib</text>
 			<newline gap="8"/>
-			<text>There are no known sources for this download, so Shareaza is searching
-			all connected P2P networks for new sources. Once sources are found, the
-			download will start automatically. Shareaza searches for sources automatically,
-			however you can speed up the process using the</text>
+			<text>Sellele allalaadimisele ei ole hetkel ühtegi allikat ja Shareaza otsib
+		kõigist P2P võrkudest uusi allikaid.  Kui allikas on leitud algalab
+		allalaadimine automaatselt.  Shareaza otsib allikaid automaatselt, aga
+		sa saad protsessi kiirendada, kasutades</text>
 			<text format="b">Leia Rohkem Kasutajaid</text><text>käsklust.</text>
 			<newline gap="8"/>
-			<text>Unfortunately in many cases there may be no users online who have the
-			file you are looking for. The only course of action here is to wait for
-			someone to come online, or cancel it and try to find a similar file which is
-			more widely available.</text>
+			<text>Mõnikord kahjuks ei ole ühtegi selle faili kasutajat võrgus.
+		Sellisel juhul on ainuke võimalus oodata, etkeegi selle faili kasutaja tuleb
+		võrku, või tühistada allalaadimine ja leida sarnane fail, millel on rohkem
+		kasutajaid.</text>
 		</document>
 		<document name="DownloadHelp.Creating">
 			<text format="b">Seda allalaadimist Kirjutatakse</text>
@@ -2188,9 +2186,9 @@
 		<document name="DownloadHelp.Tracker">
 			<text format="b">BitTorrenti Jälitus ei vasta</text>
 			<newline gap="8"/>
-			<text>The BitTorrent tracker server for this download appears to be
-			down or malfunctioning. Shareaza is unable to contact it to receive
-			a list of peers.</text>
+			<text>BitTorrenti server selle allalaadimiseks tundub olevat maas
+		või ei vasta.  Shareazal ei ole võimalik saada selle faili
+		jagajate kohta infot.</text>
 		</document>
 		<!-- Upload help documents -->
 		<document name="UploadHelp">
@@ -2206,47 +2204,46 @@
 			<newline gap="8"/>
 			<text>Ühe või rohkema Shareaza poolt kasutatava ketta maht on liiga väike.</text>
 			<newline gap="8"/>
-			<text>You should always attempt to keep a reasonable amount of disk space free. Programs 
-			can become unstable if the drives become full, and temporary files may be lost. You should 
-			run a disk clean-up, delete unwanted files, or uninstall software you no longer need.</text>
+			<text>Sul peaks alati olema piisavalt palju vaba kettaruumi. Programmid võivad muutuda
+		ebastabiilseks, kui ketas hakkab täis saama ajutised failid võivad kaduma minna. Sa peaks
+		tegema ketta puhastust, kustutama mittevajalikud failid või kustutama mittevajalikud programmid.</text>
 		</document>
 		<document name="GeneralHelp.DiskWriteFail">
 			<text format="b">Näidatud Kausta ei ole võimalik kirjutada</text>
 			<newline gap="8"/>
 			<text>Ketas või kaust, mida Shareaza vajab ei ole ligipääsetav.</text>
 			<newline gap="8"/>
-			<text>A network drive may have been disconnected, or you may not have write permission 
-			to a selected directory. Please check directories and permissions, or change the
-			temporary files location.</text>
+			<text>Võrguketas võib olla lahti ühendatud, või ei ole sul kirjutusõigusi valitud
+		kaustas. Kontrolli kausata ja õigusi, või muuda ajutiste failide
+		asukohta.</text>
 		</document>
 		<document name="GeneralHelp.ConnectionFail">
 			<text format="b">Puudub Internetiühendus</text>
 			<newline gap="8"/>
 			<text>Windowsi teatel ei ole hetkel internetiühendust.</text>
 			<newline gap="8"/>
-			<text>It is likely that a modem or router has dropped, meaning the internet cannot
-			be accessed. You may need to manually re-connect or reset your connection.</text>
+			<text>Tõenäoliselt on modem or ruuter ühenduse katkestanud, tähendab, etinternetti
+		puudub juurdepääs. Sa pead käsitsi looma uue ühenduse või taaskäivitama süsteemi.</text>
 			<newline gap="8"/>
 			<text>Shareaza on sulgenud kõik ühendused, et vältida baasserverite kadu.</text>
 		</document>
 		<document name="GeneralHelp.AdultFilter">
 			<text format="b">Täiskasvanu filter</text>
 			<newline gap="8"/>
-			<text>Please note that (as with any automated filter) it may not be 100% effective at
-			screening content. It is designed simply to filter out excess unwanted results, rather than 
-			as a 100% safe block.</text>
+			<text>Tähelepanu (nagu kõik automaatsed filtrid) ei pruugi see olla 100% efektiivne.
+		See on mõeldud pigem üleliigse välja sorteerimiseks, mitte niivõrd, 100% tõkkeks</text>
 			<newline gap="8"/>
 			<text>Laste interneti kasutus (P2P kaasaarvatud) peaks alati täiskasvanute valve all olema.</text>
 		</document>
 		<document name="GeneralHelp.BadTorrentEncoding">
 			<text format="b">Sellel torrentil paistavad olema kodeerimisvead</text>
 			<newline gap="8"/>
-			<text>Windows has reported a translation fault while decoding text in this torrent. It is
-			possible that the torrent is corrupt, or just incorrectly encoded. The torrent may
-			still download properly, although some file names could be incorrect.</text>
+			<text>Windows teatel on selle torentil vigane kodeering. On võimalik, et torrent
+		on vigane, või lihtsalt valesti kodeeritud. Torrent võib õigesti allalaaditud
+		olla aga nimes võivad erinevused olla.</text>
 			<newline gap="8"/>
-			<text>Most torrent creation programs should allow you to repair this torrent, which
-			will ensure it works properly in all BitTorrent applications.</text>
+			<text>Enamus torrentitegemise programme peaksid olema suutelised seda torrentit
+		parandama, et kõik BitTorrenti programmid oleksid suutelised seda lugema.</text>
 			<newline gap="8"/>
 			<link target="raza:command:ID_HELP_TORRENT">Kliki lisaabi saamiseks siia</link>
 			<text>, või tõmba torrenti parandamiseks vastav tarkvara.</text>
@@ -2254,11 +2251,11 @@
 		<document name="GeneralHelp.DonkeyServerList">
 			<text format="b">Sinu eDonkey serveri nimekiri on tühi</text>
 			<newline gap="8"/>
-			<text>There are no servers in your eDonkey server list. You need to download an
-			up to date server list (met file) to connect to ED2K.</text>
+			<text>Sinu eDonkey2000 serveri nimekirjas ei ole ühtegi serverit. Sa pead tõmbama uuendatud
+		serveri nimekirja (met faili), et ühendada ED2K võrku.</text>
 			<newline gap="8"/>
-			<text>You can download a server list from the ed2k setting page, or the discovery
-			services window. (Press F9 to open the discovery services window)</text>
+			<text>Sa saad tõmmata serveri nimekirja ed2k seadete lehelt, või serverite aknas.
+		(Vajuta F9-t, et avada serverite aken)</text>
 		</document>
 		<document name="GeneralHelp.UploadWarning">
 			<text format="b">Piiratud üleslaadimine võib langetada allalaadimiskiirust</text>
@@ -2266,13 +2263,13 @@
 			<text>Several networks Shareaza connects to enforce ratios, limit uploads to
 			clients that do not share, or simply preference uploading to known sharers.</text>
 			<newline/>
-			<text>Fortunately, broadband DSL connections are like a two-lane highway: you have
-			separate allocations for upload and download. If your client is properly configured, 
-			you should be able to upload at a good rate while retaining full download capacity.</text>
+			<text>Õnneks, püsiühendusega DSL ühendused on nagu kahesuunalised kiirteed: siin on
+		eraldi kanalid allalaadimiseks ja üleslaadimiseks. Kui klient on õigesti seadistatud,
+		saad head tulemused nii alla- kui üleslaadimisel.</text>
 			<newline gap="8"/>
-			<text>By default, your upload limit is set to about 85% of available upstream bandwidth,
-			while downloads are unlimited. That configuration should give you the fastest possible 
-			downloads that are available.</text>
+			<text>Vaikimisi on sinu üleslaadimise piirang seatud 85% võimalikust ülesalaadimisest,
+		samas allalaadimine on piiramatu. Selline konfiguratsioon peaks andma kiireima võimaliku
+		allalaadimis kiiruse.</text>
 		</document>
 		<!-- Search help documents -->
 		<document name="SearchHelp.BadSearch1">
@@ -2283,43 +2280,42 @@
 			(file type). Furthermore, searches must not be limited to numbers or negative
 			terms only, and you should avoid overly general queries.</text>
 			<newline gap="8"/>
-			<text>Most clients on the network will ignore a search for all MP3 files, for example, 
-			because it is not specific enough, and would generate too many results.</text>
+			<text>Enamus kliente eirab liiga üldsõnalisi otsinguid, näiteks MP3, sest see
+		ei ole piisavalt täpne, ja võib anda liiga palju vastuseid.</text>
 		</document>
 		<document name="SearchHelp.BadSearch2">
 			<text format="b">Palun sõnasta otsingusõna ümber</text>
 			<newline gap="8"/>
-			<text>This search does not contain enough terms to function properly. All searches need
-			a minimum number of valid, alphabetic characters to be able to start.</text>
+			<text>Otsing ei sisalda piisavalt märksõnu, et anda korralikku vastust. Kõik otsingud
+		vajavad minimaalset arvu sümboleid et, alustada.</text>
 			<newline gap="8"/>
-			<text>While common file extensions (and numbers) can be searched for, you must enter
-			other terms as well when creating the search. Punctuation and wildcards are not used 
-			in searches, just the text you enter.</text>
+			<text>Kuigi on võimalik otsida levinud faililaiendeid (ja numbreid), siiski peab
+		sisestama ka teisi märksõnu, et otsida. Otsingus ei kasutata kirjavahemärke, sisestatakse
+		ainult tekst.</text>
 		</document>
 		<document name="SearchHelp.BadSearch3">
 			<text format="b">Palun sõnasta otsingusõna ümber</text>
 			<newline gap="8"/>
-			<text>This search seems to contain only common file extensions, or no searchable
-			words.</text>
+			<text>Otsing sisaldab ainult faililaindit, või mitteotsitavat sõna.</text>
 			<newline gap="8"/>
-			<text>If you are having trouble creating searches, keep in mind that it's quite similar
-			to a web search. Specific terms or phrases are best- Unique names, titles and
-			keywords.</text>
+			<text>Kui sul on otsinguga raskusi, siis pea meeles, et see on sarnane
+		weebiotsingule. Parimad on täpsed terminid ja sõnad- ainulaadsed sõnad, pealkirjad
+		ja võtmesõnad.</text>
 			<newline gap="8"/>
-			<text>General terms cannot be searched for efficiently and may result in poor
-			search performance, as well as high bandwidth use during searches.</text>
+			<text>Liiga üldsõnalisi termineid ei saa eriti efektiivselt otsida ja liiga palju vastuseid
+		langetavad otsingu kvaliteeti, samuti ka liiga suur ressursikasutus.</text>
 			<newline gap="8"/>
 			<text>Edasiseks abiks külastage Shareaza kodulehte.</text>
 		</document>
 		<document name="SearchHelp.AdultSearch">
 			<text format="b">Otsingut ei saa teha</text>
 			<newline gap="8"/>
-			<text>The specified search would probably return a large number of results with adult 
-			content, and this has been turned off in the settings. You should either re-phrase the 
-			search, or disable the filter.</text>
+			<text>Antud otsing annab liiga palju täiskasvanutele orienteeritud vastuseid ja see
+		on seadetest keelatud toiming. Sa peaksid kas otsingu ümbersõnastama või
+		filtri välja lülitama.</text>
 			<newline gap="8"/>
-			<text>To disable the filter, go into Tools &gt; Settings &gt; General and uncheck the
-			adult content filter.</text>
+			<text>Et filtrit välja lülitada, mine Tööriistad - Seaded - Üldiselt ja võta linnuke
+		täiskasvanu filtri eest.</text>
 		</document>
 		<!-- Share help documents -->
 		<document name="ShareHelp.AlreadyShared">
@@ -2332,13 +2328,12 @@
 		<document name="ShareHelp.BadShare">
 			<text format="b">Seda kausta ei tohiks jagada</text>
 			<newline gap="8"/>
-			<text>This folder is (or contains) a system folder. Sharing this folder is not
-			recommended, since most of the files in it are of no use to other people.</text>
+			<text>See kaust on (või sisaldab) süsteemi kaust. Selle kausta jagamine ei ole
+		soovitatav, kuna enamus failitest pole teistele mingit kasu.</text>
 			<newline gap="8"/>
-			<text>Folders such as the Windows directory, Program Files, and similar folders
-			do not usually contain files suitable for sharing. Any files of interest would be in
-			sub-folders located</text><text format="i">nende</text><text>these folders.
-			Please share those instead.</text>
+			<text>Kaustad nagu Windowsi kaustad, Program Files, ja teised sarnased kaustad
+		ei sisalda tavaliselt jagamiseks sobivaid faile. Failid, mida võiks jagada ja mis
+		asuvad</text><text format="i">nende</text><text>alamkaustades. Jagage siis alamkauste.</text>
 			<newline gap="8"/>
 			<text>The Shareaza 'incomplete' folder should also not be shared through the
 			library, since attempting to hash downloads in progress may impact on performance.</text>
@@ -2347,11 +2342,11 @@
 	<!-- Localised Command Tip Text. The "message" is displayed in the status bar, while the "tip" is shown in a tooltip -->
 	<commandTips>
 		<tip id="AFX_IDS_APP_TITLE" message="Shareaza"/>
-		<tip id="AFX_IDS_IDLEMESSAGE" message="Ready"/>
+		<tip id="AFX_IDS_IDLEMESSAGE" message="Valmis..."/>
 		<tip id="AFX_IDS_MDICHILD" message="Activate this window"/>
 		<tip id="AFX_IDS_PREVIEW_CLOSE" message="Close print preview mode" tip="Cancel Preview"/>
 		<tip id="AFX_IDS_SCCLOSE" message="Close the active window and prompts to save the documents"/>
-		<tip id="AFX_IDS_SCMAXIMIZE" message="Enlarge the window to full size"/>
+		<tip id="AFX_IDS_SCMAXIMIZE" message="Suurenda aktiivne aken."/>
 		<tip id="AFX_IDS_SCMINIMIZE" message="Reduce the window to an icon"/>
 		<tip id="AFX_IDS_SCMOVE" message="Change the window position"/>
 		<tip id="AFX_IDS_SCNEXTWINDOW" message="Switch to the next document window"/>
@@ -2429,7 +2424,7 @@
 		<tip id="ID_DOWNLOADS_SHOW_SOURCES" message="Kuva kasutult seisvaid allikaid."/>
 		<tip id="ID_DOWNLOADS_SOURCES" message="Otsi valitud allalaadimisele rohkem kasutajaid."/>
 		<tip id="ID_DOWNLOADS_URL" message="Lisa URL allikas valitud allalaadimisele..."/>
-		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="View reviews for the selected download."/>
+		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="Vaata valitud allalaadimise kohta kirjutatud arvamusi"/>
 		<tip id="ID_HELP_ABOUT" message="Kuva Shareaza dialoog aken..."/>
 		<tip id="ID_HELP_CODEC" message="Koodekite ja video probleemide kohta käiv abi."/>
 		<tip id="ID_HELP_FAQ" message="Vaata Shareaza Korduvaid küsimusi."/>
@@ -2546,11 +2541,11 @@
 		<tip id="ID_MEDIA_SIZE_ONE" message="Näita pilti originaal suuruses."/>
 		<tip id="ID_MEDIA_SIZE_THREE" message="Näita pilti kolm korda suurmana originaalist."/>
 		<tip id="ID_MEDIA_SIZE_TWO" message="Näita pilt topelt suuruses."/>
-		<tip id="ID_MEDIA_SPEED" message="Adjust the speed of the media file." tip="Kiirus"/>
+		<tip id="ID_MEDIA_SPEED" message="Muuda heli kiirust" tip="Kiirus"/>
 		<tip id="ID_MEDIA_STATUS" message="Näita või peida meedia oleku riba."/>
 		<tip id="ID_MEDIA_STOP" message="Peata meedia." tip="Stop"/>
 		<tip id="ID_MEDIA_VIS" message="Vali audio-video plugin..."/>
-		<tip id="ID_MEDIA_VOLUME" message="Adjust the audio volume." tip="Volume"/>
+		<tip id="ID_MEDIA_VOLUME" message="Muuda helitugevust" tip="Volume"/>
 		<tip id="ID_MEDIA_ZOOM" message="Muuda pildi suurenduse ja kuvasuhte seadeid."/>
 		<tip id="ID_MONITOR_CLOSE" message="Sulge jälgimise aken."/>
 		<tip id="ID_MUSICBRAINZ_ALBUMS" message="Look at all albums for this artist."/>
@@ -3065,7 +3060,7 @@
 		<string id="16326" value="Server %s esitas päringu &quot;%s&quot; erineva SHA1- ga."/>
 		<string id="16327" value="Keeldun &quot;%s&quot; üleslaadimisest  %s (%s), hõivatud ja klient ei toeta järjekordi."/>
 		<string id="16328" value="Surutud ühendus %s saavutatud, ootan kinnitust..."/>
-		<string id="16329" value="Can't open &quot;%s&quot; to upload to host %s due to disk or file error."/>
+		<string id="16329" value="Ei saa avada &quot;%s&quot; et üleslaadida serverile %s, ketta/faili viga."/>
 		<string id="16330" value="Saadan üleslaadimiste sisu, ulauses %I64i-%I64i  &quot;%s&quot; serverile %s (%s)."/>
 		<string id="16331" value="Lõpetatud üleslaadimise osa &quot;%s&quot; serverile %s."/>
 		<string id="16332" value="Sissetulev ühendus %s on HTTP üleslaadimise päring."/>
@@ -3116,7 +3111,7 @@
 		<string id="16377" value="HTTP Kaitse"/>
 		<string id="16378" value="Host &quot;%s&quot; sent a 416, without providing available ranges. Closing connection."/>
 		<string id="16379" value="Library Files"/>
-		<string id="16380" value="DC++ Guard"/>
+		<string id="16380" value="DC++ Valvur"/>
 		<string id="16381" value="IP lists and security rules do not apply to the update download: connecting to %s."/>
 		<string id="16384" value="Oled kuindel, et tahad selle faili käivitada &quot;%s&quot; ?\n\nMõned failid võivad sinu arvutile kahjulikud olla.  Ole enne faili käivitamist kindel, millega tegu."/>
 		<string id="16385" value="Sa hakkad faili %i andmebaasi muutma, oled kindel, et tahad jätkata?"/>
@@ -3388,15 +3383,15 @@
 		<string id="18510" value="Oled kindel, et tahad eeldada, et fail on tervenisti alla tõmmatud ja üle kinnitada?  Terve fail vaadatakse üle ja Shareaza nõustub kinnitatud faili osadega ja tõmbab uuesti need osad, mis kinnitust ei läbinud."/>
 		<string id="18511" value="Sa oled muutnud faili suurust.  Oled kindel, et tahad selle tõmbamise failisuurust muuta?"/>
 		<string id="18512" value="Are you sure you want to cancel this download but save incomplete file(s)?"/>
-		<string id="18513" value="You have typed an %s hash value, however it is invalid. Please check it and try again."/>
-		<string id="18514" value="You have provided an %s hash value which is different to the one currently associated with this download. Are you sure you want to change the %s hash now?"/>
+		<string id="18513" value="Sa oled sisestanud %s hash väärtuse, mis aga on vale.  Palun kontrolli seda ja proovi uuesti."/>
+		<string id="18514" value="Sa oled andnud uue %s hash väärtuse, mis on aga erinev käesolevast.  Oled kindel, et tahad muuta %s hash -i?"/>
 		<string id="18515" value="The selected download item currently has some Task attached, please wait and do it later."/>
 		<string id="19000" value="Kaugtöö ei ole käivitatud."/>
 		<string id="19001" value="Sa pead valima kasutajanime ja salasõna."/>
 		<string id="19002" value="Ei saa ühendust, URL ei ole saadaval."/>
 		<string id="19103" value="Welcome to Shareaza Chat!"/>
 		<string id="19104" value="Please respect others while using this service"/>
-		<string id="19105" value="Chat!"/>
+		<string id="19105" value="Vestlus"/>
 		<string id="20000" value="URN-i ei ole saadaval"/>
 		<string id="20001" value="Sule"/>
 		<string id="20002" value="of"/>
@@ -3733,7 +3728,7 @@
 			<control caption="Ülekandeid Faili Kohta:"/>
 			<control/>
 			<control/>
-			<control caption="Limits"/>
+			<control caption="_Piirangud"/>
 			<control caption="Allalaadimiskiiruse Piirang:"/>
 			<control/>
 			<control caption="Maksimaalne Järjekordade arv:"/>
@@ -4697,7 +4692,7 @@
 			<control/>
 			<control caption="Gnutella1"/>
 			<control caption="Gnutella2"/>
-			<control caption="eDoonkey2K"/>
+			<control caption="eDonkey2000"/>
 			<control caption="DC++"/>
 			<control caption="BitTorrent"/>
 			<control caption="Select the event type:"/>

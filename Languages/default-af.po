@@ -1524,9 +1524,8 @@ msgstr "Lêer _Eienskappe"
 #: clibrarytree.virtual.basic;item;id_library_folder_enqueue
 #: clibrarytree.virtual;item;id_library_folder_enqueue
 #: clibraryfileview.virtual.basic;item;id_library_folder_enqueue
-#, fuzzy
 msgid "Play _Album"
-msgstr "Speel Album"
+msgstr "Speel _Album"
 
 #: clibrarytree.virtual.basic;item;id_library_folder_delete
 #: clibrarytree.virtual;item;id_library_folder_delete
@@ -1541,7 +1540,6 @@ msgstr "_Skrap"
 
 #: clibrarytree.virtual.basic;item;id_library_folder_properties
 #: clibrarytree.virtual;item;id_library_folder_properties
-#, fuzzy
 msgid "Album _Properties"
 msgstr "_Album Eienskappe"
 
@@ -2123,7 +2121,6 @@ msgid "W A R N I N G   -   Y O U   A R E   F I R E W A L L E D"
 msgstr "W A A R S K U W I N G   -   A G T E R   'N   N E T S K A N S"
 
 #: chomeviewctrl;text;5001
-#, fuzzy
 msgid ""
 "Shareaza has detected that you are behind a NAT router or firewall,\n"
 "\t\t\t\tand are unable to receive connections from the Internet.  "
@@ -2144,13 +2141,10 @@ msgid "W A R N I N G   -   Y O U R   T C P   P O R T   I S   F I R E W A L
 msgstr "W A R N I N G   -   Y O U R   T C P   P O R T   I S   F I R E W A L L E D"
 
 #: chomeviewctrl;text;6001
-#, fuzzy
 msgid ""
 "Shareaza has detected that you are behind a NAT router or firewall,\n"
 "\t\t\t\tand are unable to receive TCP connections from the Internet.  "
 msgstr ""
-"Shareaza has detected that you are behind a NAT router or firewall,\n"
-"\t\t\tand are unable to receive TCP connections from the Internet.  "
 
 #: chomeviewctrl;text;6002
 msgid "This may cause poor download performance."
@@ -2161,13 +2155,10 @@ msgid "W A R N I N G   -   Y O U R   U D P   P O R T   I S   F I R E W A L
 msgstr "W A R N I N G   -   Y O U R   U D P   P O R T   I S   F I R E W A L L E D"
 
 #: chomeviewctrl;text;7001
-#, fuzzy
 msgid ""
 "Shareaza has detected that you are behind a NAT router or firewall,\n"
 "\t\t\t\tand are unable to receive UDP messages from the Internet.  "
 msgstr ""
-"Shareaza has detected that you are behind a NAT router or firewall,\n"
-"\t\t\tand are unable to receive UDP messages from the Internet.  "
 
 #: chomeviewctrl;text;7002
 msgid "This may cause poor search performance."
@@ -2424,7 +2415,6 @@ msgid "Welcome to Shareaza's Settings Manager"
 msgstr "Welkom by die Shareaza Verstellingsbeheerder"
 
 #: cgeneralsettingsgroup;text;2
-#, fuzzy
 msgid ""
 "The Shareaza Settings Manager allows advanced users to completely customise how\n"
 "\t\t\t\tShareaza works. The settings in the"
@@ -2490,7 +2480,6 @@ msgid "Internet"
 msgstr "Internet"
 
 #: cinternetsettingsgroup;text;2
-#, fuzzy
 msgid ""
 "The Shareaza Settings Manager allows advanced users to completely customise \n"
 "\t\t\t\thow Shareaza works. The settings in the"
@@ -2599,7 +2588,6 @@ msgid "Downloads Area"
 msgstr "Aflaaie Area"
 
 #: downloadhelp.select;text;2
-#, fuzzy
 msgid ""
 "This is where files currently being downloaded are displayed. You can view\n"
 "\t\t\tindividual sources by expanding each file with the small + on the left."
@@ -2608,19 +2596,18 @@ msgstr ""
 "\t\tbronne vertoon deur elke lêer uit te brei met die klein + aan die linkerkant."
 
 #: downloadhelp.select;text;3
-#, fuzzy
 msgid ""
 "Drag'n'Drop downloads higher in the list for priority, or onto Download Group \n"
 "\t\t\ttabs for better organisation (in Power Mode)."
 msgstr ""
-"Jy kan ook hierdie opdrag gebruik om hulp oor 'n spesifieke aflaai te verkry.\n"
-"\t\tSelekteer net eenvoudig 'n aflaai en kies hierdie opdrag weer."
 
 #: downloadhelp.select;text;4
 msgid ""
 "You can also use this command to get help information on a specific download.\n"
 "\t\t\tSimply select a download and choose this Help command again."
 msgstr ""
+"Jy kan ook hierdie opdrag gebruik om hulp oor 'n spesifieke aflaai te verkry.\n"
+"\t\tSelekteer net eenvoudig 'n aflaai en kies hierdie opdrag weer."
 
 #: downloadhelp.seeding;text;1
 msgid "This Torrent is Seeding"
@@ -2637,7 +2624,6 @@ msgid "This Download has Completed"
 msgstr "Hierdie Aflaai het Voltooi"
 
 #: downloadhelp.completed;text;2
-#, fuzzy
 msgid ""
 "Shareaza has finished downloading this file, and has verified that it\n"
 "\t\t\tis 100% correct. It has also moved the file to your downloads folder."
@@ -2650,7 +2636,6 @@ msgid "This Download is Moving"
 msgstr "Hierdie Aflaai is besig om te Skuif"
 
 #: downloadhelp.moving;text;2
-#, fuzzy
 msgid ""
 "Shareaza has finished downloading this file, and has verified that\n"
 "\t\t\tit is correct. It is currently being moved and/or unpacked to your downloads folder."
@@ -2663,7 +2648,6 @@ msgid "This Download is Paused"
 msgstr "Hierdie Aflaai is Gevries"
 
 #: downloadhelp.paused;text;2
-#, fuzzy
 msgid ""
 "You have paused this download. If you want it to resume downloading, you\n"
 "\t\t\tcan click the '"
@@ -2678,7 +2662,6 @@ msgid "The Disk is Full"
 msgstr "Die Skyf is Vol"
 
 #: downloadhelp.diskfull;text;2
-#, fuzzy
 msgid ""
 "Shareaza has paused this download automatically because the hard disk\n"
 "\t\t\tappears to be full, or the download file cannot be written to. If you wish\n"
@@ -2696,7 +2679,6 @@ msgid "This Download is Verifying"
 msgstr "Hierdie Aflaai word Gekontroleer"
 
 #: downloadhelp.verifying;text;2
-#, fuzzy
 msgid ""
 "This download has finished, and Shareaza is now checking it to ensure\n"
 "\t\t\tthat it is exactly the same as the original file. If any damaged parts are\n"
@@ -2711,7 +2693,6 @@ msgid "This Download is Active!"
 msgstr "Hierdie Aflaai is Aktief!"
 
 #: downloadhelp.downloading;text;2
-#, fuzzy
 msgid ""
 "This download is currently in progress. If it is downloading too slowly,\n"
 "\t\t\tyou could try searching the network for more sources with the '"
@@ -2724,7 +2705,6 @@ msgid "Find More Sources"
 msgstr "Vind Meer Bronne"
 
 #: downloadhelp.downloading;text;4
-#, fuzzy
 msgid ""
 "' command. If the speed does not \n"
 "\t\t\timprove it may be due to limited upload speeds of the users you are downloading \n"
@@ -2739,7 +2719,6 @@ msgid "This Download is Pending"
 msgstr "Hierdie Aflaai is Hangende"
 
 #: downloadhelp.pending;text;2
-#, fuzzy
 msgid ""
 "This download is waiting for someone to start uploading.\n"
 "\t\t\tShareaza is ready to start downloading this file, but no-one is sending it at\n"
@@ -2760,7 +2739,6 @@ msgid "This Download is Queued"
 msgstr "Hierdie Aflaai is op 'n Waglys"
 
 #: downloadhelp.queued;text;2
-#, fuzzy
 msgid ""
 "This download is waiting for some of your other downloads to complete.\n"
 "\t\t\tYour download settings limit the number of downloads which may be active at\n"
@@ -2780,7 +2758,6 @@ msgid "This Download is Searching"
 msgstr "Hierdie Aflaai is besig om te Soek"
 
 #: downloadhelp.searching;text;2
-#, fuzzy
 msgid ""
 "There are no known sources for this download, so Shareaza is searching\n"
 "\t\t\tall connected P2P networks for new sources. Once sources are found, the\n"
@@ -2797,7 +2774,6 @@ msgid "command."
 msgstr "opdrag te gebruik."
 
 #: downloadhelp.searching;text;5
-#, fuzzy
 msgid ""
 "Unfortunately in many cases there may be no users online who have the\n"
 "\t\t\tfile you are looking for. The only course of action here is to wait for\n"
@@ -2814,7 +2790,6 @@ msgid "This Download is Creating"
 msgstr "Hierdie Aflaai is besig om te Skep"
 
 #: downloadhelp.creating;text;2
-#, fuzzy
 msgid ""
 "Shareaza is pre-allocating a file in which to store this download, to\n"
 "\t\t\tsave time later."
@@ -2827,7 +2802,6 @@ msgid "BitTorrent Tracker Down"
 msgstr "BitTorrent Verwyser Van Lyn Af"
 
 #: downloadhelp.tracker;text;2
-#, fuzzy
 msgid ""
 "The BitTorrent tracker server for this download appears to be\n"
 "\t\t\tdown or malfunctioning. Shareaza is unable to contact it to receive\n"
@@ -2842,7 +2816,6 @@ msgid "Uploads Area"
 msgstr "Oplaaie Area"
 
 #: uploadhelp;text;2
-#, fuzzy
 msgid ""
 "This is where queues and uploads are displayed. You can expand each queue\n"
 "\t\t\twith the small + on the left, and filter what is displayed with the button on the\n"
@@ -2861,7 +2834,6 @@ msgid "The amount of free space on one or more drives used by Shareaza is low."
 msgstr "Die hoeveelheid vrye skyfspasie op een of meer hardeskywe wat Shareaza gebruik is laag."
 
 #: generalhelp.diskspace;text;3
-#, fuzzy
 msgid ""
 "You should always attempt to keep a reasonable amount of disk space free. Programs \n"
 "\t\t\tcan become unstable if the drives become full, and temporary files may be lost. You should \n"
@@ -2881,7 +2853,6 @@ msgid "A disk or directory Shareaza needs cannot be written to."
 msgstr "'n Skyf of gids wat Shareaza benodig kan nie na geskryf word nie."
 
 #: generalhelp.diskwritefail;text;3
-#, fuzzy
 msgid ""
 "A network drive may have been disconnected, or you may not have write permission \n"
 "\t\t\tto a selected directory. Please check directories and permissions, or change the\n"
@@ -2900,7 +2871,6 @@ msgid "Windows reports that there is no internet connection is available."
 msgstr "Windows rapporteer dat daar geen internet konneksie beskikbaar is nie."
 
 #: generalhelp.connectionfail;text;3
-#, fuzzy
 msgid ""
 "It is likely that a modem or router has dropped, meaning the internet cannot\n"
 "\t\t\tbe accessed. You may need to manually re-connect or reset your connection."
@@ -2918,7 +2888,6 @@ msgid "Adult content filter enabled"
 msgstr "Volwasse inhoud filter aangeskakel"
 
 #: generalhelp.adultfilter;text;2
-#, fuzzy
 msgid ""
 "Please note that (as with any automated filter) it may not be 100% effective at\n"
 "\t\t\tscreening content. It is designed simply to filter out excess unwanted results, rather than \n"
@@ -2937,7 +2906,6 @@ msgid "This torrent appears to have an encoding error"
 msgstr "Hierdie torrent blyk 'n enkoderings fout te hê"
 
 #: generalhelp.badtorrentencoding;text;2
-#, fuzzy
 msgid ""
 "Windows has reported a translation fault while decoding text in this torrent. It is\n"
 "\t\t\tpossible that the torrent is corrupt, or just incorrectly encoded. The torrent may\n"
@@ -2948,7 +2916,6 @@ msgstr ""
 "\t\tDie torrent mag steeds korrek aflaai, alhoewel sommige lêername dalk foutief kan wees."
 
 #: generalhelp.badtorrentencoding;text;3
-#, fuzzy
 msgid ""
 "Most torrent creation programs should allow you to repair this torrent, which\n"
 "\t\t\twill ensure it works properly in all BitTorrent applications."
@@ -2969,7 +2936,6 @@ msgid "Your eDonkey server list is empty"
 msgstr "Jou eDonkey bedienerlys is leeg"
 
 #: generalhelp.donkeyserverlist;text;2
-#, fuzzy
 msgid ""
 "There are no servers in your eDonkey server list. You need to download an\n"
 "\t\t\tup to date server list (met file) to connect to ED2K."
@@ -2978,7 +2944,6 @@ msgstr ""
 "\t\tnuwe bedienerlys (.met lêer) moet aflaai om aan ED2K te kan konnekteer."
 
 #: generalhelp.donkeyserverlist;text;3
-#, fuzzy
 msgid ""
 "You can download a server list from the ed2k setting page, or the discovery\n"
 "\t\t\tservices window. (Press F9 to open the discovery services window)"
@@ -2991,7 +2956,6 @@ msgid "Limiting uploads may slow downloads"
 msgstr "Beperkde oplaaie mag aflaaie affekteer"
 
 #: generalhelp.uploadwarning;text;2
-#, fuzzy
 msgid ""
 "Several networks Shareaza connects to enforce ratios, limit uploads to\n"
 "\t\t\tclients that do not share, or simply preference uploading to known sharers."
@@ -3000,7 +2964,6 @@ msgstr ""
 "\t\tbeperk oplaaie na kliënte wat nie deel nie, of gee eenvoudig oplaai prioriteit aan bekende delers."
 
 #: generalhelp.uploadwarning;text;3
-#, fuzzy
 msgid ""
 "Fortunately, broadband DSL connections are like a two-lane highway: you have\n"
 "\t\t\tseparate allocations for upload and download. If your client is properly configured, \n"
@@ -3011,7 +2974,6 @@ msgstr ""
 "\t\tbehoort jy teen 'n goeie tempo te kan oplaai en nogsteeds volle aflaai kapasiteit behou."
 
 #: generalhelp.uploadwarning;text;4
-#, fuzzy
 msgid ""
 "By default, your upload limit is set to about 85% of available upstream bandwidth,\n"
 "\t\t\twhile downloads are unlimited. That configuration should give you the fastest possible \n"
@@ -3027,7 +2989,6 @@ msgid "Please re-phrase the search"
 msgstr "Herbewoord asseblief die soektog"
 
 #: searchhelp.badsearch1;text;2
-#, fuzzy
 msgid ""
 "This search is poorly formatted, and may not function correctly. \n"
 "\t\t\tSearches should include several terms where possible, and should specify a schema \n"
@@ -3040,7 +3001,6 @@ msgstr ""
 "\t\tjy moet oorveralgemeende soekterme vermy."
 
 #: searchhelp.badsearch1;text;3
-#, fuzzy
 msgid ""
 "Most clients on the network will ignore a search for all MP3 files, for example, \n"
 "\t\t\tbecause it is not specific enough, and would generate too many results."
@@ -3050,7 +3010,6 @@ msgstr ""
 "\t\ten te veel resultate sal lewer."
 
 #: searchhelp.badsearch2;text;2
-#, fuzzy
 msgid ""
 "This search does not contain enough terms to function properly. All searches need\n"
 "\t\t\ta minimum number of valid, alphabetic characters to be able to start."
@@ -3060,7 +3019,6 @@ msgstr ""
 "\t\tte kan begin."
 
 #: searchhelp.badsearch2;text;3
-#, fuzzy
 msgid ""
 "While common file extensions (and numbers) can be searched for, you must enter\n"
 "\t\t\tother terms as well when creating the search. Punctuation and wildcards are not used \n"
@@ -3071,7 +3029,6 @@ msgstr ""
 "\t\twisselkaarte word nie in soektogte gebruik nie, slegs die teks wat jy intik."
 
 #: searchhelp.badsearch3;text;2
-#, fuzzy
 msgid ""
 "This search seems to contain only common file extensions, or no searchable\n"
 "\t\t\twords."
@@ -3080,7 +3037,6 @@ msgstr ""
 "\t\twaarvoor gesoek kan word nie."
 
 #: searchhelp.badsearch3;text;3
-#, fuzzy
 msgid ""
 "If you are having trouble creating searches, keep in mind that it's quite similar\n"
 "\t\t\tto a web search. Specific terms or phrases are best- Unique names, titles and\n"
@@ -3091,7 +3047,6 @@ msgstr ""
 "\t\ten sleutelwoorde."
 
 #: searchhelp.badsearch3;text;4
-#, fuzzy
 msgid ""
 "General terms cannot be searched for efficiently and may result in poor\n"
 "\t\t\tsearch performance, as well as high bandwidth use during searches."
@@ -3108,7 +3063,6 @@ msgid "This search cannot be started"
 msgstr "Hierdie soektog kan nie begin word nie"
 
 #: searchhelp.adultsearch;text;2
-#, fuzzy
 msgid ""
 "The specified search would probably return a large number of results with adult \n"
 "\t\t\tcontent, and this has been turned off in the settings. You should either re-phrase the \n"
@@ -3119,7 +3073,6 @@ msgstr ""
 "\t\tmoet herbewoord, of die volwasse filter afskakel."
 
 #: searchhelp.adultsearch;text;3
-#, fuzzy
 msgid ""
 "To disable the filter, go into Tools > Settings > General and uncheck the\n"
 "\t\t\tadult content filter."
@@ -3140,7 +3093,6 @@ msgid "This folder should not be shared"
 msgstr "Hierdie gids moet nie gedeel word nie"
 
 #: sharehelp.badshare;text;2
-#, fuzzy
 msgid ""
 "This folder is (or contains) a system folder. Sharing this folder is not\n"
 "\t\t\trecommended, since most of the files in it are of no use to other people."
@@ -3150,7 +3102,6 @@ msgstr ""
 "\t\tis vir ander mense nie."
 
 #: sharehelp.badshare;text;3
-#, fuzzy
 msgid ""
 "Folders such as the Windows directory, Program Files, and similar folders\n"
 "\t\t\tdo not usually contain files suitable for sharing. Any files of interest would be in\n"
@@ -3165,7 +3116,6 @@ msgid "inside"
 msgstr "binne"
 
 #: sharehelp.badshare;text;5
-#, fuzzy
 msgid ""
 "these folders.\n"
 "\t\t\tPlease share those instead."
@@ -3174,7 +3124,6 @@ msgstr ""
 "\t\tgidse. Deel hulle asseblief eerder."
 
 #: sharehelp.badshare;text;6
-#, fuzzy
 msgid ""
 "The Shareaza 'incomplete' folder should also not be shared through the\n"
 "\t\t\tlibrary, since attempting to hash downloads in progress may impact on performance."
@@ -3187,7 +3136,6 @@ msgid "Shareaza"
 msgstr "Shareaza"
 
 #: message;afx_ids_idlemessage
-#, fuzzy
 msgid "Ready"
 msgstr "Reg..."
 
@@ -3200,19 +3148,16 @@ msgid "Close print preview mode"
 msgstr ""
 
 #: tip;afx_ids_preview_close
-#, fuzzy
 msgid "Cancel Preview"
-msgstr "Save Preview"
+msgstr ""
 
 #: message;afx_ids_scclose
-#, fuzzy
 msgid "Close the active window and prompts to save the documents"
-msgstr "Vergroot die aktiewe venster om die venster te vul."
+msgstr ""
 
 #: message;afx_ids_scmaximize
-#, fuzzy
 msgid "Enlarge the window to full size"
-msgstr "Vergroot die aktiewe venster om die venster te vul."
+msgstr ""
 
 #: message;afx_ids_scminimize
 msgid "Reduce the window to an icon"
@@ -3331,9 +3276,8 @@ msgid "Advertise the selected GWebCache service to a random existing GWebCache."
 msgstr "Adverteer die geselekteerde GWebCache diens aan 'n willekeurige bestaande GWebCache."
 
 #: message;id_discovery_blocked
-#, fuzzy
 msgid "Show blocked services in the Discovery window."
-msgstr "Vertoon GWebCache dienste in die Ontdekkings-venster."
+msgstr ""
 
 #: message;id_discovery_browse
 msgid "Browse statistics for the selected GWebCache service on the Web."
@@ -3524,7 +3468,6 @@ msgid "Add a source URL to the selected download..."
 msgstr "Voeg 'n bron URL by die geselekteerde aflaai..."
 
 #: message;id_downloads_view_reviews
-#, fuzzy
 msgid "View reviews for the selected download."
 msgstr "Vertoon resensies van die geselekteerde aflaai"
 
@@ -3590,9 +3533,8 @@ msgid "Search the network for the selected term."
 msgstr "Deursoek die netwerk vir die geselekteerde term."
 
 #: message;id_hostcache_bt_cache
-#, fuzzy
 msgid "Show BitTorrent cached hosts."
-msgstr "Vertoon BitTorrent oplaaie."
+msgstr ""
 
 #: message;id_hostcache_connect
 msgid "Connect to the selected host(s)."
@@ -3631,9 +3573,8 @@ msgid "Import a list of known hosts, such as a \"server.met\" file..."
 msgstr "Trek 'n lys van bekende bedieners in, soos 'n \"server.met\" lêer..."
 
 #: message;id_hostcache_kad_cache
-#, fuzzy
 msgid "Show Kademlia cached hosts."
-msgstr "Vertoon Gnutella1 gasheer kasgeheue."
+msgstr ""
 
 #: message;id_hostcache_priority
 msgid "Try to connect to this server before other servers."
@@ -3644,9 +3585,8 @@ msgid "Remove the selected hosts from the host cache."
 msgstr "Verwyder die geselekteerde gashere van die gasheerlys."
 
 #: message;id_import_downloads
-#, fuzzy
 msgid "Import eMule partial downloads..."
-msgstr "_Import eMule partial downloads..."
+msgstr ""
 
 #: message;id_library_add
 msgid "Add a new folder to your library..."
@@ -3753,9 +3693,8 @@ msgid "Refresh the library view."
 msgstr "Verfris die biblioteek aansig."
 
 #: message;id_library_refresh_metadata
-#, fuzzy
 msgid "Refresh file metadata"
-msgstr "_Refresh Metadata"
+msgstr ""
 
 #: message;id_library_remove
 msgid "Remove the selected shared folders."
@@ -3938,7 +3877,6 @@ msgid "Show or hide the playlist editor."
 msgstr "Vertoon of verwyder die medialys redigeerder."
 
 #: message;id_media_position
-#, fuzzy
 msgid "Seek to a position in the media file."
 msgstr "Soek 'n posisie in die medialêer"
 
@@ -4007,7 +3945,6 @@ msgid "Show the video at double its original (natural) size."
 msgstr "Vertoon die video teen dubbel sy oorspronklike (natuurlike) grootte."
 
 #: message;id_media_speed
-#, fuzzy
 msgid "Adjust the speed of the media file."
 msgstr "Verander die spoed van die medialêer"
 
@@ -4028,7 +3965,6 @@ msgid "Select an audio visualisation plugin..."
 msgstr "Selekteer 'n klankvisualiserings-inpropprogram..."
 
 #: message;id_media_volume
-#, fuzzy
 msgid "Adjust the audio volume."
 msgstr "Verstel die volume"
 
@@ -4049,9 +3985,8 @@ msgid "Look at all albums for this artist."
 msgstr ""
 
 #: message;id_musicbrainz_matches
-#, fuzzy
 msgid "Search for albums matching the selected file."
-msgstr "Soek vir ander kopieë van die geselekteerde lêer."
+msgstr ""
 
 #: message;id_neighbours_chat message;id_search_chat message;id_transfers_chat
 #: message;id_uploads_chat
@@ -4139,23 +4074,20 @@ msgid "Switch to the next window pane"
 msgstr ""
 
 #: tip;id_next_pane
-#, fuzzy
 msgid "Next Pane"
-msgstr "Volgende in Lyn"
+msgstr ""
 
 #: message;id_open_downloads_folder
 msgid "Open my folder of completed Downloads"
 msgstr ""
 
 #: message;id_prev_pane
-#, fuzzy
 msgid "Switch back to the previous window pane"
-msgstr "Gaan terug na die vorige medialêer in die huidige medialys."
+msgstr ""
 
 #: tip;id_prev_pane
-#, fuzzy
 msgid "Previous Pane"
-msgstr "Vorige Lêer"
+msgstr ""
 
 #: message;id_path_copy
 msgid "Copy this path to clipboard."
@@ -4166,28 +4098,24 @@ msgid "Explore this path."
 msgstr ""
 
 #: message;id_scheduler_activate
-#, fuzzy
 msgid "Activates selected task(s) from the list."
-msgstr "Verwyder die geselekteerde oplaai(e) van die lys."
+msgstr ""
 
 #: message;id_scheduler_add
 msgid "Adds a new task to scheduler list."
 msgstr ""
 
 #: message;id_scheduler_deactivate
-#, fuzzy
 msgid "Deactivates selected tasks."
-msgstr "Konnekteer aan die netwerk."
+msgstr ""
 
 #: message;id_scheduler_edit
-#, fuzzy
 msgid "Edit the selected task..."
-msgstr "Verander die geselekteerde sekuriteitsreël..."
+msgstr ""
 
 #: message;id_scheduler_remove
-#, fuzzy
 msgid "Removes selected task(s) from the list."
-msgstr "Verwyder die geselekteerde aflaai(e) van die lys."
+msgstr ""
 
 #: message;id_scheduler_remove_all
 msgid "Removes all scheduled tasks."
@@ -4334,28 +4262,24 @@ msgid "Display a detailed system activity log."
 msgstr "Vertoon 'n gedetailleerde stelselaktiwiteitslog."
 
 #: message;id_system_verbose_debug
-#, fuzzy
 msgid "Display all."
-msgstr "Vertoon verklarings."
+msgstr ""
 
 #: message;id_system_verbose_error
-#, fuzzy
 msgid "Display errors only."
-msgstr "Vertoon verklarings."
+msgstr ""
 
 #: message;id_system_verbose_info
-#, fuzzy
 msgid "Display infos and above."
-msgstr "Vertoon grafieklyne."
+msgstr ""
 
 #: message;id_system_verbose_notice
 msgid "Display notices and above."
 msgstr ""
 
 #: message;id_system_verbose_warning
-#, fuzzy
 msgid "Display warnings and above."
-msgstr "Vertoon grafieklyne."
+msgstr ""
 
 #: message;id_tab_connect
 msgid "Connect or disconnect from the network."
@@ -4546,9 +4470,8 @@ msgid "Show or hide the HIT MONITOR window."
 msgstr "Vertoon of verwyder die TREFMONITOR venster."
 
 #: message;id_view_scheduler
-#, fuzzy
 msgid "Show or hide SCHEDULER window."
-msgstr "Vertoon die SEKURITEIT venster."
+msgstr ""
 
 #: message;id_view_search_monitor
 msgid "Show or hide the SEARCH MONITOR window."
@@ -4583,9 +4506,8 @@ msgid "Choose the web service to get more information about the selected file."
 msgstr "Choose the web service to get more information about the selected file."
 
 #: message;id_webservices_musicbrainz
-#, fuzzy
 msgid "Search for the same artist songs using MusicBrainz service."
-msgstr "Search for the file infomation using ShareMonkey service."
+msgstr ""
 
 #: message;id_window_arrange
 msgid "Arrange icons at the bottom of the window"
@@ -5112,9 +5034,8 @@ msgid "Shareaza is checking the download for errors:"
 msgstr "Shareaza kontroleer die aflaai vir foute:"
 
 #: string;8243
-#, fuzzy
 msgid "Upload ratio:"
-msgstr "Oplaaie Area"
+msgstr ""
 
 #: string;8244
 msgid "Number of reviews:"
@@ -5273,9 +5194,8 @@ msgid "Untrusted"
 msgstr "Untrusted"
 
 #: string;8338
-#, fuzzy
 msgid "Free:"
-msgstr "Geskep:"
+msgstr ""
 
 #: string;8339
 msgid "This source has a free slot"
@@ -5394,9 +5314,8 @@ msgid "Are you sure you want to disconnect?"
 msgstr "Is jy seker jy wil diskonnekteer?"
 
 #: string;16080
-#, fuzzy
 msgid "Would you like to always connect to this network?"
-msgstr "Jy is nie aan die netwerk gekonnekteer nie."
+msgstr ""
 
 #: string;16081
 msgid "Sending query for \"%s\" to %s."
@@ -5499,9 +5418,8 @@ msgid "Hub neighbour %s won't accept us as a hub, closing connection."
 msgstr "Hub-Gasheer %s weier ons as 'n hub, konneksie word gesluit."
 
 #: string;16153
-#, fuzzy
 msgid "Accepted neighbour %s as a shielded leaf."
-msgstr "Gasheer %s is besig om terug te val na geskermde kliëntmodus."
+msgstr ""
 
 #: string;16154
 msgid "Hub connection established, closing peer connections."
@@ -5992,7 +5910,6 @@ msgid "Push connection to %s established, waiting for handshake..."
 msgstr "Druk konneksie na %s bewerkstellig, wag vir bladskud..."
 
 #: string;16329
-#, fuzzy
 msgid "Can't open \"%s\" to upload to host %s due to disk or file error."
 msgstr "Kan nie \"%s\" oopmaak om na gasheer %s op te laai nie, skyf/lêer foutief."
 
@@ -6197,9 +6114,8 @@ msgid "Library Files"
 msgstr "Library Files"
 
 #: string;16380
-#, fuzzy
 msgid "DC++ Guard"
-msgstr "eDonkey Beskerming"
+msgstr "DC++ Beskerming"
 
 #: string;16381
 msgid "IP lists and security rules do not apply to the update download: connecting to %s."
@@ -6426,14 +6342,12 @@ msgid "Gnutella Packets Lost"
 msgstr "Gnutella Pakkies Verloor"
 
 #: string;16528
-#, fuzzy
 msgid "Gnutella Incoming Queries"
-msgstr "Gnutella Lokale Navrae"
+msgstr ""
 
 #: string;16529
-#, fuzzy
 msgid "Gnutella Processed Queries"
-msgstr "Gnutella Lokale Navrae"
+msgstr ""
 
 #: string;16532
 msgid "Total TCP Receive Bandwidth"
@@ -6942,9 +6856,8 @@ msgid "eDonkey (HighID)"
 msgstr "eDonkey2000 (HighID)"
 
 #: string;17131
-#, fuzzy
 msgid "DC++ Hub Connection"
-msgstr "Konneksie"
+msgstr ""
 
 #: string;17216
 msgid "Initiating connection to eDonkey server at %s..."
@@ -7107,9 +7020,8 @@ msgid "BitTorrent coupling with %s established for \"%s\"."
 msgstr "BitTorrent koppeling met %s bewerkstellig vir \"%s\"."
 
 #: string;17480
-#, fuzzy
 msgid "BitTorrent coupling with %s requested an inactive file."
-msgstr "BitTorrent koppeling met %s het 'n onbekende lêer versoek."
+msgstr ""
 
 #: string;17481
 msgid "Received BitTorrent descriptor file: \"%s\""
@@ -7164,9 +7076,8 @@ msgid "Unable to create BitTorrent share file \"%s\"."
 msgstr "Kon nie die BitTorrent delingslêer \"%s\" skep nie."
 
 #: string;17494
-#, fuzzy
 msgid "This torrent includes the file \"%s\", but Shareaza cannot find this file in your library. If possible, move the file to a shared folder and try again."
-msgstr "Hierdie torrent bevat die lêer \"%s\", maar Shareaza kan nie hierdie lêer in jou biblioteek vind nie. Indien moontlik, skuif die lêer na dieselfde gids as die torrent en probeer weer."
+msgstr ""
 
 #: string;17495
 msgid "This torrent includes the file \"%s\" which should be %s, however your version of the file is %s."
@@ -7189,9 +7100,8 @@ msgid "Unable to communicate with tracker"
 msgstr "Kon nie met verwyser kommunikeer nie"
 
 #: string;17503
-#, fuzzy
 msgid "Trying next tracker (%i of %i)"
-msgstr "Tracker failed- Trying next tracker (%i of %i)"
+msgstr ""
 
 #: string;17505
 msgid "BitTorrent connection to %s was dropped."
@@ -7274,19 +7184,16 @@ msgid "You have made changes to the file size. Are you sure you want to change t
 msgstr "You have made changes to the file size. Are you sure you want to change the file size for this download?"
 
 #: string;18512
-#, fuzzy
 msgid "Are you sure you want to cancel this download but save incomplete file(s)?"
-msgstr "Is jy seker jy wil al die aflaaie in hierdie groep kanselleer?"
+msgstr ""
 
 #: string;18513
-#, fuzzy
 msgid "You have typed an %s hash value, however it is invalid. Please check it and try again."
-msgstr "Jy het 'n eDonkey2000 hash-waarde ingetik, maar dit is foutief. Kontroleer dit asseblief en probeer weer."
+msgstr "Jy het 'n %s hash-waarde ingetik, maar dit is foutief. Kontroleer dit asseblief en probeer weer."
 
 #: string;18514
-#, fuzzy
 msgid "You have provided an %s hash value which is different to the one currently associated with this download. Are you sure you want to change the %s hash now?"
-msgstr "Jy het 'n SHA1-hashwaarde verskaf wat verskil van die huidige een vir hierdie aflaai. Is jy seker jy wil die SHA1-hash verander?"
+msgstr "Jy het 'n %s-hashwaarde verskaf wat verskil van die huidige een vir hierdie aflaai. Is jy seker jy wil die %s-hash verander?"
 
 #: string;18515
 msgid "The selected download item currently has some Task attached, please wait and do it later."
@@ -7305,7 +7212,6 @@ msgid "Unable to accept connections, URL unavailable."
 msgstr "Kan nie konneksies ontvang nie, URL nie beskikbaar."
 
 #: string;19105
-#, fuzzy
 msgid "Chat!"
 msgstr "Chat"
 
@@ -7615,9 +7521,8 @@ msgid "Failed to load metadata schemas. Please reinstall application."
 msgstr ""
 
 #: string;20248
-#, fuzzy
 msgid "You selected %u files. Are you sure?"
-msgstr "Jy het nie enige gidse geselekteer om te deel nie.  Is jy seker?"
+msgstr ""
 
 #: string;20249
 msgid "Off"
@@ -7628,9 +7533,8 @@ msgid "Low"
 msgstr ""
 
 #: string;20251
-#, fuzzy
 msgid "Normal"
-msgstr "_Normale Modus"
+msgstr ""
 
 #: string;20252
 msgid "High"
@@ -7649,9 +7553,8 @@ msgid "Are you sure you want to remove all scheduled tasks? This cannot be undon
 msgstr ""
 
 #: string;20256
-#, fuzzy
 msgid "System: Start Shareaza"
-msgstr "Soek Met Shareaza"
+msgstr ""
 
 #: string;20257
 msgid "Bandwidth: Full Speed"
@@ -8253,14 +8156,12 @@ msgid "Scan every completed file with AntiVirus"
 msgstr ""
 
 #: cdownloadssettingspage;control;5
-#, fuzzy
 msgid "Select AntiVirus:"
-msgstr "Selekteer instellings:"
+msgstr ""
 
 #: cdownloadssettingspage;control;7
-#, fuzzy
 msgid "Number of Downloads"
-msgstr "_Aantal Aflaaie:"
+msgstr "Aantal Aflaaie"
 
 #: cdownloadssettingspage;control;8
 msgid "Maximum Files:"
@@ -8275,9 +8176,8 @@ msgid "Transfers per File:"
 msgstr "Oordragte per Lêer:"
 
 #: cdownloadssettingspage;control;17
-#, fuzzy
 msgid "Limits"
-msgstr "_Limiete:"
+msgstr "Limiete"
 
 #: cdownloadssettingspage;control;18
 msgid "Total Download Bandwidth:"
@@ -10161,7 +10061,6 @@ msgid "Action"
 msgstr "Aksie"
 
 #: cscheduletaskpage;control;10
-#, fuzzy
 msgid "eDoonkey2K"
 msgstr "eDonkey2000"
 
@@ -10402,14 +10301,12 @@ msgid "User"
 msgstr "Gebruiker"
 
 #: column;trigger
-#, fuzzy
 msgid "Trigger"
-msgstr "TigerTree"
+msgstr ""
 
 #: column;nextrun
-#, fuzzy
 msgid "NextRun"
-msgstr "Volgende"
+msgstr ""
 
 #~ msgid "Network (IP) Address|Content Filter"
 #~ msgstr "Netwerk (IP) Adres|Inhoud Filter"

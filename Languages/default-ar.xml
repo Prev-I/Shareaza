@@ -1204,14 +1204,14 @@
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="خصائص  _الملف"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual.Basic">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="تشغيل الألبوم"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="_حذف"/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="خصائص  _الملف"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="_خصائص الألبوم"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="تشغيل الألبوم"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="_حذف"/>
 			<separator/>
 			<item id="ID_LIBRARY_REBUILD" text="إع_ادة بناء"/>
@@ -1220,7 +1220,7 @@
 			<item id="ID_LIBRARY_FOLDER_NEW" text="_مجلد جديد..."/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="خصائص  _الملف"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="_خصائص الألبوم"/>
 		</menu>
 		<!-- LIBRARY VIEWS -->
 		<menu name="CLibraryTileView">
@@ -1299,7 +1299,7 @@
 		<menu name="CLibraryFileView.Virtual.Basic">
 			<item id="ID_LIBRARY_LAUNCH" text="_فتح او تشغيل"/>
 			<item id="ID_LIBRARY_ENQUEUE" text="إضافة إلى _قائمة التشغيل"/>
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="تشغيل الألبوم"/>
 			<separator/>
 			<item id="ID_LIBRARY_SHARED_FILE" text="_مشاركة"/>
 			<separator/>
@@ -1715,8 +1715,8 @@
 				<icon res="252" width="32" height="32"/><gap size="8"/>
 				<heading align="middle">تـــحـــذيـــر - أنـــت خـــلـــف جـــدار نـــاري</heading>
 				<newline gap="8" indent="42"/>
-				<text colour="FF0000">Shareaza has detected that you are behind a NAT router or firewall,
-				and are unable to receive connections from the Internet.  </text>
+				<text colour="FF0000">إكتشف Shareaza أنك خلف جهاز توجيه NAT أو جدار ناري ،
+			و لذلك يتعذر إستقبال الإتصالات من الإنترنت .  </text>
 				<text colour="FF0000" format="b">قد يسبب هذا ضعف في التحميل و ضعف في عملية البحث .</text>
 				<newline gap="6"/>
 				<link target="raza:command:ID_HELP_ROUTER">إنقر هنا لتتعلم عن كيفية تكوين جهاز الوجيه الخاص بك أو الجدار الناري</link>
@@ -1726,8 +1726,8 @@
 				<icon res="252" width="32" height="32"/><gap size="8"/>
 				<heading align="middle">تـــحـــذيـــر - منفذ T C P خـــلـــف جـــدار نـــاري</heading>
 				<newline gap="8" indent="42"/>
-				<text colour="FF0000">Shareaza has detected that you are behind a NAT router or firewall,
-				and are unable to receive TCP connections from the Internet.  </text>
+				<text colour="FF0000">تم إكتشاف أنك وراء جهاز توجيه NAT أو جدار ناري
+و غير قادر على إستقبال إتصالات TCP من الإنترنت</text>
 				<text colour="FF0000" format="b">هذا قد يسبب اداء سئ في التحميل</text>
 				<newline gap="6"/>
 				<link target="raza:command:ID_HELP_ROUTER">إنقر هنا لتتعلم عن كيفية تكوين جهاز الوجيه الخاص بك أو الجدار الناري</link>
@@ -1964,8 +1964,8 @@
 			</styles>
 			<text format="b">اهلا بك في مدير إعدادات Shareaza</text>
 			<newline gap="16"/>
-			<text>The Shareaza Settings Manager allows advanced users to completely customise 
-				how Shareaza works. The settings in the</text>
+			<text>يسمح مدير إعدادات شير-أزا للمستخدمين المتقدمين بتخصيص كيفية
+			عمل شير-أزا بالكامل . الإعدادات في قسم</text>
 			<text format="b">الانترنت</text>
 			<text>للتحكم بكيفية تفاعل Shareaza مع العقد الأخرى ضمن شبكة نظير إلى	إلى نظير</text>
 			<newline gap="16" indent="16"/>
@@ -2088,26 +2088,26 @@
 		<document name="DownloadHelp.Select">
 			<text format="b">منطقة التحميل</text>
 			<newline gap="8"/>
-			<text>This is where files currently being downloaded are displayed. You can view
-			individual sources by expanding each file with the small + on the left.</text>
+			<text>هذا هو مكان الملفات المحملة حاليا حيث يتم عرضها . يمكنك عرض
+		المصادر الفردية بتوسيع كل ملف بالعلامة + الصغيرة على اليسار</text>
 			<newline gap="8"/>
 			<text>Drag'n'Drop downloads higher in the list for priority, or onto Download Group 
 			tabs for better organisation (in Power Mode).</text>
 			<newline gap="16"/>
-			<text>You can also use this command to get help information on a specific download.
-			Simply select a download and choose this Help command again.</text>
+			<text>يمكن أن تستعمل هذا الأمر أيضا للحصول على معلومات مساعدة حول تحميل معين
+		حدد ببساطة تحميل ما ثم إختر أمر الماسعدة هذا مرة ثانية</text>
 		</document>
 		<document name="DownloadHelp.Seeding">
 			<text format="b">هذا الـ Torrent هو تلقيم</text>
 			<newline gap="8"/>
-			<text>Shareaza has verified this complete download, and is actively sharing it
-			with other downloaders through BitTorrent. Please share at least 100%.</text>
+			<text>تحقق Shareaza من إكتمال هذا التحميل ، و يشارك به بشكل نشيط
+		مع أشخاص آخرين من خلال BitTorrent . الرجاء المشاركة بما لا يقل عن 100%</text>
 		</document>
 		<document name="DownloadHelp.Completed">
 			<text format="b">هذا التحميل أكتمل</text>
 			<newline gap="8"/>
-			<text>Shareaza has finished downloading this file, and has verified that it
-			is 100% correct. It has also moved the file to your downloads folder.</text>
+			<text>لقد تم تحميل هذا الملف و تم التحقق من صحته
+		100% . كما تم نقله أيضا إلى مجلد التحميلات</text>
 		</document>
 		<document name="DownloadHelp.Moving">
 			<text format="b">هذا التحميل يتحرك</text>
@@ -2118,51 +2118,50 @@
 		<document name="DownloadHelp.Paused">
 			<text format="b">هذا التحميل متوقّف</text>
 			<newline gap="8"/>
-			<text>You have paused this download. If you want it to resume downloading, you
-			can click the '</text><text format="b">متابعة التحميل</text><text>' الأمر</text>
+			<text>أوقفت هذا التحميل مؤقتا . إذا تريده إستئناف التحميل ، أنقر		على '</text><text format="b">متابعة التحميل</text><text>' الأمر</text>
 		</document>
 		<document name="DownloadHelp.DiskFull">
 			<text format="b">القرص ممتلئ</text>
 			<newline gap="8"/>
-			<text>Shareaza has paused this download automatically because the hard disk
-			appears to be full, or the download file cannot be written to. If you wish
-			to continue downloading, please free some space on your hard disk and/or check
-			to make sure the incomplete file folder is accessible, and then resume the
-			download.</text>
+			<text>قام Shareaza بإيقاف هذا التحميل مؤقتا آليا لأن القرص الصلب
+		يبدو أنه ممتلئ أو لا يمكن نسخ ملف التحميل إليه . إذا تريد
+		للإستمرار بالتحميل ، الرجاء إفراغ بعض المساحة من قرصك الصلب و/أو دقق
+		للتأكد من أن مجلد الملف الناقص قابل للوصول و بعد ذلك استأنف
+		التحميل</text>
 		</document>
 		<document name="DownloadHelp.Verifying">
 			<text format="b">هذا التحميل يحقّق</text>
 			<newline gap="8"/>
-			<text>This download has finished, and Shareaza is now checking it to ensure
-			that it is exactly the same as the original file. If any damaged parts are
-			found, Shareaza will repair them automatically.</text>
+			<text>هذا التحميل أنتهى و شير-أزا يدققه الآن لضمان
+		أنه مضبوط تماما مثل الملف الأصلي . إذا يوجد أي أجزاء متضررة
+		سيصلحها شير-أزا آليا</text>
 		</document>
 		<document name="DownloadHelp.Downloading">
 			<text format="b">هذا التحميل نشيط!</text>
 			<newline gap="8"/>
-			<text>This download is currently in progress. If it is downloading too slowly,
-			you could try searching the network for more sources with the '</text><text format="b">البحث عن مصادر أخرى</text><text>' command. If the speed does not 
+			<text>هذا التحميل حاليا مستمر . إذا كان تحميله بطيئ جدا ,
+		فيمكن أن تحاول البحث في الشبكة عن مصادر أكثر مع الأمر '</text><text format="b">البحث عن مصادر أخرى</text><text>' command. If the speed does not 
 			improve it may be due to limited upload speeds of the users you are downloading 
 			from. Download speed usually increases over time.</text>
 		</document>
 		<document name="DownloadHelp.Pending">
 			<text format="b">هذا التحميل معلق</text>
 			<newline gap="8"/>
-			<text>This download is waiting for someone to start uploading.
-			Shareaza is ready to start downloading this file, but no-one is sending it at
-			the moment. You are probably waiting in other user's queues, and the download
-			may start transferring at any time. You can examine the individual sources to 
-			see each queue you are waiting in. If you are sharing files yourself, it may
-			improve the chances of a download transfer starting quickly.</text>
+			<text>هذا التحميل ينتظر شخص ما للبدء بالإرسال
+		شير-أزا مستعد للبدء بتحميل هذا الملف ، لكن لا أحد يرسله حاليا
+		يمكنك أن تنتظر التحميل من قوائم مستخدم آخر و من ثم قد يبدأ التحميل
+		في أي وقت كان . يمكنك أن تفحص المصادر الفردية لمشاهدة كل 
+		قائمة إنتظار أنت تنتظر التحميل منها . إذا كنت تشارك في الملفات بنفسك فلديك
+		فرصة لتحسين بدء النقل للتحميل بسرعة</text>
 		</document>
 		<document name="DownloadHelp.Queued">
 			<text format="b">هذا التحميل في قائمة الإنتظار</text>
 			<newline gap="8"/>
-			<text>This download is waiting for some of your other downloads to complete.
-			Your download settings limit the number of downloads which may be active at
-			any given time, to ensure that each download gets a good share of the available
-			bandwidth. You can change these settings via Tools, Shareaza Settings.
-			Alternatively, you may manually start this download with the resume command.</text>
+			<text>هذا التحميل ينتظر بعض من تحميلاتك الأخرى أن تكتمل
+		إن إعدادات تحميلك تحدد عدد الملفات المحملة و التي قد تكون نشطة في
+		أي وقت معطى ، لكي تضمن أن تحصل كل تحميله على حصة جيدة من 
+		الموجة المتوفرة . يمكن أن تغير هذه الإعدادات عن طريق الأدوات ، إعدادات
+		و بدلا عن ذلك أنت قد تبدأ هذا التحميل يدويا بالأمر إستئناف</text>
 		</document>
 		<document name="DownloadHelp.Searching">
 			<text format="b">هذا التحميل في البحث</text>
@@ -2171,33 +2170,33 @@
 			all connected P2P networks for new sources. Once sources are found, the
 			download will start automatically. Shareaza searches for sources automatically,
 			however you can speed up the process using the</text>
-			<text format="b">البحث عن مصادر أخرى</text><text>البحث عن مصادر أخرى</text>
+			<text format="b">البحث عن مصادر أخرى</text><text>command.</text>
 			<newline gap="8"/>
-			<text>Unfortunately in many cases there may be no users online who have the
-			file you are looking for. The only course of action here is to wait for
-			someone to come online, or cancel it and try to find a similar file which is
-			more widely available.</text>
+			<text>لسوء الحظ في كثير من الأحيان قد لا يكون هناك مستعملين على الإنترنت عندهم
+		ما تبحث عنه . لذا فالطريقة الوحيدة هنا هي أن تنتظر
+		شخص ما للمجيء على الإنترنت ، أو إلغائه و محاولة إيجاد ملف مماثل يكون
+		متوفرا أكثر من الأول</text>
 		</document>
 		<document name="DownloadHelp.Creating">
 			<text format="b">هذا التحميل تحت الإنشاء</text>
 			<newline gap="8"/>
-			<text>Shareaza is pre-allocating a file in which to store this download, to
-			save time later.</text>
+			<text>يقوم شير-أزا بتخصيص مكان لتخزين هذا التحميل مسبقا ، من أجل
+		توفير الوقت فيما بعد</text>
 		</document>
 		<document name="DownloadHelp.Tracker">
 			<text format="b">ملقم التعقب لـ BitTorrent منهار</text>
 			<newline gap="8"/>
-			<text>The BitTorrent tracker server for this download appears to be
-			down or malfunctioning. Shareaza is unable to contact it to receive
-			a list of peers.</text>
+			<text>يبدو أن ملقم التعقب لـ بيت-تورينت لهذا التحميل
+		منهار أو معطل . شير-أزا غير قادر على الإتصال به لإستلام
+		قائمة نظائر أدوات التحميل</text>
 		</document>
 		<!-- Upload help documents -->
 		<document name="UploadHelp">
 			<text format="b">منطقة رفع الملفات</text>
 			<newline gap="8"/>
-			<text>This is where queues and uploads are displayed. You can expand each queue
-			with the small + on the left, and filter what is displayed with the button on the
-			right of the window's toolbar.</text>
+			<text>هذا هو المكان حيث يتم عرض قوائم الإنتزار و الإرسال . يمكنك أن توسع كل قائمة
+		بواسطة + الصغير على اليسار و قم بفرز المعروض بواسطة الزر على
+		اليمين لشريط أدوات النافذة</text>
 		</document>
 		<!-- General help documents -->
 		<document name="GeneralHelp.DiskSpace">
@@ -2205,47 +2204,47 @@
 			<newline gap="8"/>
 			<text>إن المساحة الحرة في أحد الأقراص أو غيرها من الأقراص الأخرى و المستعملة من قبل شير-أزا منخفضة</text>
 			<newline gap="8"/>
-			<text>You should always attempt to keep a reasonable amount of disk space free. Programs 
-			can become unstable if the drives become full, and temporary files may be lost. You should 
-			run a disk clean-up, delete unwanted files, or uninstall software you no longer need.</text>
+			<text>يجب أن تحاول دائما إبقاء كمية معقولة من سعة القرص حرة. البرامج
+		قد تصبح غير مستقرة إذا كانت الأقراص ممتلئة ، و قد تفقد الملفات المؤقتة . يجب أن
+		تقوم بتشغيل منظف الأقراص و حذف الملفات الغير مرغوبة أو حذف البرامج التي لا تحتاجها</text>
 		</document>
 		<document name="GeneralHelp.DiskWriteFail">
 			<text format="b">المجلد المطلوب غير قابل للكتابة</text>
 			<newline gap="8"/>
 			<text>لم يتمكن شير-أزا من الكتابة على قرص أو دليل المطلوب</text>
 			<newline gap="8"/>
-			<text>A network drive may have been disconnected, or you may not have write permission 
-			to a selected directory. Please check directories and permissions, or change the
-			temporary files location.</text>
+			<text>ربما تم فصل قرص الشبكة أو ربما لا يوجد لديك إذن بالكتابة
+		إلى الدليل المحدد . الرجاء عمل تدقيق للأدلة و للرخص ، أو قم بتغيير
+		موقع الملفات المؤقتة</text>
 		</document>
 		<document name="GeneralHelp.ConnectionFail">
 			<text format="b">ضاع الإتصال بالإنترنت</text>
 			<newline gap="8"/>
 			<text>الويندوز يفيد بأنه ليس هناك إتصال متوفر بالإنترنت</text>
 			<newline gap="8"/>
-			<text>It is likely that a modem or router has dropped, meaning the internet cannot
-			be accessed. You may need to manually re-connect or reset your connection.</text>
+			<text>يبدو أن المودم أو جهاز التوجيه فيه مشكلة بمعنى أنه لا يمكن دخول الإنترنت
+		ربما يلزمك أن تعاود الإتصال يدويا أو إعادة إعدادات الإتصال</text>
 			<newline gap="8"/>
 			<text>تم تعليق الإتصال مؤقتا من قبل شير-أزا تجنبا لفقد جميع المضيفين المخزنين بشكل وقتي</text>
 		</document>
 		<document name="GeneralHelp.AdultFilter">
 			<text format="b">تم تمكين مرشح محتوى البالغين</text>
 			<newline gap="8"/>
-			<text>Please note that (as with any automated filter) it may not be 100% effective at
-			screening content. It is designed simply to filter out excess unwanted results, rather than 
-			as a 100% safe block.</text>
+			<text>الرجاء ملاحظة أنه (كما هو الحال مع أي مرشح آلي) قد لا يكون مؤثرا 100% في
+		غربلة المحتوى . فهو مصمم ببساطة لفرز النتائج الغير مرغوبة الفائضة ، بدلا من
+		كتلة آمنة 100%</text>
 			<newline gap="8"/>
 			<text>إستعمال الإنترنت للأطفال (متضمنا مشاركة الملفات) يجب دائما أن يكون تحت الإشراف الأبوي</text>
 		</document>
 		<document name="GeneralHelp.BadTorrentEncoding">
 			<text format="b">يبدو ان ملف تورينت هذا فيه خطأ بالترميز</text>
 			<newline gap="8"/>
-			<text>Windows has reported a translation fault while decoding text in this torrent. It is
-			possible that the torrent is corrupt, or just incorrectly encoded. The torrent may
-			still download properly, although some file names could be incorrect.</text>
+			<text>أظهر الويندوز عيب بالترجمة أثناء فك ترميز النص في ملف التورينت هذا . قد
+		يكون الملف تالفا ، أو تم فك تشفيره بشكل غير صحيح . بالإمكان تحميل
+		بشكل صحيح ، من ناحية أخرى قد تكون بعض أسماء الملفات غير صحيحة</text>
 			<newline gap="8"/>
-			<text>Most torrent creation programs should allow you to repair this torrent, which
-			will ensure it works properly in all BitTorrent applications.</text>
+			<text>أكثر برامج إنشاء تورينت يجب أن تسمح لك بتصليح هذا الترورينت ، بحيث
+		تضمن عمله بشكل صحيح في كل تطبيقات بيتورينت</text>
 			<newline gap="8"/>
 			<link target="raza:command:ID_HELP_TORRENT">انقر هنا لتعليمات إضافية</link>
 			<text>، أو لتحميل برنامج لتصليح التورينت</text>
@@ -2262,16 +2261,16 @@
 		<document name="GeneralHelp.UploadWarning">
 			<text format="b">إن تحديد عمليات الإرسال أو الرفع قد تبطئ التحميلات</text>
 			<newline gap="8"/>
-			<text>Several networks Shareaza connects to enforce ratios, limit uploads to
-			clients that do not share, or simply preference uploading to known sharers.</text>
+			<text>العديد من الشبكات التي يتصل بها شير-أزا تفرض النسب ، ضع حدا للعملاء
+		الذي لا يشاركون ، أو ببساطة التفضيل للإرسال يكون لمشاركين معروفين</text>
 			<newline/>
 			<text>Fortunately, broadband DSL connections are like a two-lane highway: you have
 			separate allocations for upload and download. If your client is properly configured, 
 			you should be able to upload at a good rate while retaining full download capacity.</text>
 			<newline gap="8"/>
-			<text>By default, your upload limit is set to about 85% of available upstream bandwidth,
-			while downloads are unlimited. That configuration should give you the fastest possible 
-			downloads that are available.</text>
+			<text>إفتراضيا ، تم وضع إرسالك إلى حوالي 85% من تدفق نطاق العرض المتوفر ،
+		علما أن التحميل غير محدود . التكوين يجب أن يعطيك أسرع تحميل
+		ممكن يكون متوفر</text>
 		</document>
 		<!-- Search help documents -->
 		<document name="SearchHelp.BadSearch1">
@@ -2298,12 +2297,12 @@
 		<document name="SearchHelp.BadSearch3">
 			<text format="b">الرجاء إعادة كتابة عبارة البحث</text>
 			<newline gap="8"/>
-			<text>This search seems to contain only common file extensions, or no searchable
-			words.</text>
+			<text>هذا البحث يبدو أنه يحتوي على إمتدادات ملفات مشتركة فقط أو لا يحتوي
+على كلمات قابلة للبحث</text>
 			<newline gap="8"/>
-			<text>If you are having trouble creating searches, keep in mind that it's quite similar
-			to a web search. Specific terms or phrases are best- Unique names, titles and
-			keywords.</text>
+			<text>إذا البحث عندك مشكلة فتذكر بأنه مشابه للبحث على الإنترنت
+فقط قم بوضع الشروط أو العبارات و يفضل الأسماء الفريدة
+و العناوين و الكلمات الرئيسية</text>
 			<newline gap="8"/>
 			<text>General terms cannot be searched for efficiently and may result in poor
 			search performance, as well as high bandwidth use during searches.</text>
@@ -2313,9 +2312,9 @@
 		<document name="SearchHelp.AdultSearch">
 			<text format="b">الرجاء إعادة كتابة عبارة البحث</text>
 			<newline gap="8"/>
-			<text>The specified search would probably return a large number of results with adult 
-			content, and this has been turned off in the settings. You should either re-phrase the 
-			search, or disable the filter.</text>
+			<text>البحث المحدد قد يؤدي إلى العثور على عدد كبير من النتائج
+التي تحتوي على أمور للبالغين . علما أن ذلك الخيار مغلق في الإعدادات
+يجب أن تعيذ صياغة العبارة أو تقوم بتعطيل المرشح</text>
 			<newline gap="8"/>
 			<text>To disable the filter, go into Tools &gt; Settings &gt; General and uncheck the
 			adult content filter.</text>
@@ -2331,26 +2330,24 @@
 		<document name="ShareHelp.BadShare">
 			<text format="b">هذا المجلد لا يجب المشاركة فيه</text>
 			<newline gap="8"/>
-			<text>This folder is (or contains) a system folder. Sharing this folder is not
-			recommended, since most of the files in it are of no use to other people.</text>
+			<text>هذا المجلد يحتوي على ملفات للنظام أو أن المجلد نفسه للنظام
+يستحسن عدم المشاركة به بما أن أعلب الملفات التي فيه الناس في غنى عنها</text>
 			<newline gap="8"/>
-			<text>Folders such as the Windows directory, Program Files, and similar folders
-			do not usually contain files suitable for sharing. Any files of interest would be in
-			sub-folders located</text><text format="i">في داخلها</text><text>these folders.
-			Please share those instead.</text>
+			<text>المجلدات مثل مجلد Windows و Program Files و المجلدات المماثلة
+		لا تحتوي عادة على ملفات مناسب للمشاركة . أي ملفات مثيرة للإهتمام ستكون		في المجلدات الفرعية</text><text format="i">في داخلها</text><text>حيث أن هذه المجلدات يمكن المشاركة بها بدلا من ذلك</text>
 			<newline gap="8"/>
-			<text>The Shareaza 'incomplete' folder should also not be shared through the
-			library, since attempting to hash downloads in progress may impact on performance.</text>
+			<text>مجلد Shareaza 'للغير مكتملة' يجب أن أيضا عدم المشاركة به من خلال
+		المكتبة ، لأن تجزئة التحميلات مستمر مما قد يؤثر على الأداء</text>
 		</document>
 	</documents>
 	<!-- Localised Command Tip Text. The "message" is displayed in the status bar, while the "tip" is shown in a tooltip -->
 	<commandTips>
 		<tip id="AFX_IDS_APP_TITLE" message="Shareaza"/>
-		<tip id="AFX_IDS_IDLEMESSAGE" message="Ready"/>
+		<tip id="AFX_IDS_IDLEMESSAGE" message="جاهز"/>
 		<tip id="AFX_IDS_MDICHILD" message="Activate this window"/>
 		<tip id="AFX_IDS_PREVIEW_CLOSE" message="Close print preview mode" tip="Cancel Preview"/>
 		<tip id="AFX_IDS_SCCLOSE" message="Close the active window and prompts to save the documents"/>
-		<tip id="AFX_IDS_SCMAXIMIZE" message="Enlarge the window to full size"/>
+		<tip id="AFX_IDS_SCMAXIMIZE" message="تكبير النافذة النشطة لملء الشاشة"/>
 		<tip id="AFX_IDS_SCMINIMIZE" message="Reduce the window to an icon"/>
 		<tip id="AFX_IDS_SCMOVE" message="Change the window position"/>
 		<tip id="AFX_IDS_SCNEXTWINDOW" message="Switch to the next document window"/>
@@ -2459,10 +2456,10 @@
 		<tip id="ID_HOSTCACHE_G2_CACHE" message="إظهار المضيف المخزن مؤقتا لـ Gnutella2"/>
 		<tip id="ID_HOSTCACHE_G2_HORIZON" message="إظهار محاور الأفق لـ Gnutella2"/>
 		<tip id="ID_HOSTCACHE_IMPORT" message="إستيراد قائمة المضيفين المعروفين ، مثل ملف &quot;server.met&quot;..."/>
-		<tip id="ID_HOSTCACHE_KAD_CACHE" message="Show Kademlia cached hosts."/>
+		<tip id="ID_HOSTCACHE_KAD_CACHE" message="إظهار المضيف المخزن مؤقتا لـ Kademlia"/>
 		<tip id="ID_HOSTCACHE_PRIORITY" message="حاول الإتصال إلى هذا الخادم قبل الخادمات الأخرى"/>
 		<tip id="ID_HOSTCACHE_REMOVE" message="إزالة مضيفين محددين من المخزون المؤقت للمضيف"/>
-		<tip id="ID_IMPORT_DOWNLOADS" message="Import eMule partial downloads..."/>
+		<tip id="ID_IMPORT_DOWNLOADS" message="إستيراد تحميلات eMule الجزئية"/>
 		<tip id="ID_LIBRARY_ADD" message="إضافة مجلد جديد إلى مكتبتك..."/>
 		<tip id="ID_LIBRARY_ALBUM_DELETE" message="حذف مجلد الألبوم المحدد"/>
 		<tip id="ID_LIBRARY_ALBUM_OPEN" message="فتح مجلد الألبوم المحدد"/>
@@ -2530,7 +2527,7 @@
 		<tip id="ID_MEDIA_PAUSE" message="إيقاف تشغيل ملف الوسائط مؤقتا" tip="إيقاف مؤقت"/>
 		<tip id="ID_MEDIA_PLAY" message="تشغيل ملف الوسائط الحالي" tip="تشغيل"/>
 		<tip id="ID_MEDIA_PLAYLIST" message="إظهار أو إخفاء محرر قائمة التشغيل"/>
-		<tip id="ID_MEDIA_POSITION" message="Seek to a position in the media file." tip="Seek"/>
+		<tip id="ID_MEDIA_POSITION" message="انقل الؤشر الى المكان الذي تريد البدا منه" tip="Seek"/>
 		<tip id="ID_MEDIA_PREVIOUS" message="الرجوع إلى الملف السابق في قائمة التشغيل الحالية" tip="الملف السابق"/>
 		<tip id="ID_MEDIA_PROPERTIES" message="عرض و تحرير خصائص الملفات المحددة"/>
 		<tip id="ID_MEDIA_RANDOM" message="تشغيل نمط (الخلط) العشوائي في قائمنة التشغيل الحالية"/>
@@ -2545,11 +2542,11 @@
 		<tip id="ID_MEDIA_SIZE_ONE" message="إظهار الفيديو بحجمه الأصلي (الطبيعي) ـ"/>
 		<tip id="ID_MEDIA_SIZE_THREE" message="إظهار الفيديو بثلاثة أضعاف حجمه الأصلي (الطبيعي) ـ"/>
 		<tip id="ID_MEDIA_SIZE_TWO" message="إظهار الفيديو بضعف حجمه الأصلي (الطبيعي) ـ"/>
-		<tip id="ID_MEDIA_SPEED" message="Adjust the speed of the media file." tip="السرعة"/>
+		<tip id="ID_MEDIA_SPEED" message="التحكم بسرعة قرائة ملف الوسائط المتعددة" tip="السرعة"/>
 		<tip id="ID_MEDIA_STATUS" message="إظهار أو إخفاء سطر معلومات الوسائط"/>
 		<tip id="ID_MEDIA_STOP" message="إيقاف تشغيل ملف الوسائط" tip="إيقاف"/>
 		<tip id="ID_MEDIA_VIS" message="تحديد وظيفة المرئيات الإضافية للصوت..."/>
-		<tip id="ID_MEDIA_VOLUME" message="Adjust the audio volume." tip="Volume"/>
+		<tip id="ID_MEDIA_VOLUME" message="ضبط التحكم بالصوت" tip="Volume"/>
 		<tip id="ID_MEDIA_ZOOM" message="ضبط بؤرة الفيديو و إعدادات النسبة المساحية"/>
 		<tip id="ID_MONITOR_CLOSE" message="إغلاق نافذة المراقبة"/>
 		<tip id="ID_MUSICBRAINZ_ALBUMS" message="Look at all albums for this artist."/>
@@ -3395,7 +3392,7 @@
 		<string id="19002" value="Unable to accept connections, URL unavailable."/>
 		<string id="19103" value="Welcome to Shareaza Chat!"/>
 		<string id="19104" value="Please respect others while using this service"/>
-		<string id="19105" value="Chat!"/>
+		<string id="19105" value="محادثة"/>
 		<string id="20000" value="No URN available"/>
 		<string id="20001" value="إغلاق"/>
 		<string id="20002" value="of"/>
@@ -3722,7 +3719,7 @@
 			<control caption="Scan every completed file with AntiVirus"/>
 			<control caption="Select AntiVirus:"/>
 			<control/>
-			<control caption="Number of Downloads"/>
+			<control caption="_عدد التحميلات"/>
 			<control caption=":أقصى ملفات"/>
 			<control/>
 			<control/>
@@ -3732,7 +3729,7 @@
 			<control caption=":المصادر لكل ملف"/>
 			<control/>
 			<control/>
-			<control caption="Limits"/>
+			<control caption="ال_حدود"/>
 			<control caption=":نطاق العرض الإجمالي للتحميل"/>
 			<control/>
 			<control caption=":أقصى طول لقائمة الإنتظار"/>
@@ -4696,7 +4693,7 @@
 			<control/>
 			<control caption="Gnutella1"/>
 			<control caption="Gnutella2"/>
-			<control caption="eDoonkey2K"/>
+			<control caption="eDonkey"/>
 			<control caption="DC++"/>
 			<control caption="BitTorrent"/>
 			<control caption="Select the event type:"/>

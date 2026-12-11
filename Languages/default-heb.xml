@@ -1204,14 +1204,14 @@
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="‪מאפייני הקובץ"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual.Basic">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="‪נגן אלבום"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="‪_מחק"/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="‪מאפייני הקובץ"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="‪מאפייני אלבום"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="‪נגן אלבום"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="‪_מחק"/>
 			<separator/>
 			<item id="ID_LIBRARY_REBUILD" text="‪בנה מחדש"/>
@@ -1220,7 +1220,7 @@
 			<item id="ID_LIBRARY_FOLDER_NEW" text="‪...ספריה חדשה"/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="‪מאפייני הקובץ"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="‪מאפייני אלבום"/>
 		</menu>
 		<!-- LIBRARY VIEWS -->
 		<menu name="CLibraryTileView">
@@ -1299,7 +1299,7 @@
 		<menu name="CLibraryFileView.Virtual.Basic">
 			<item id="ID_LIBRARY_LAUNCH" text="‪_פתח או הפעל"/>
 			<item id="ID_LIBRARY_ENQUEUE" text="‪הוסף לרשימת השמעה"/>
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="‪נגן אלבום"/>
 			<separator/>
 			<item id="ID_LIBRARY_SHARED_FILE" text="‪_משותף"/>
 			<separator/>
@@ -1927,8 +1927,8 @@
 			</styles>
 			<text format="b">‫‮‫‮ ברוכים הבאים למנהל ההגדרות של שרזה</text>
 			<newline gap="16"/>
-			<text>The Shareaza Settings Manager allows advanced users to completely customise how
-				Shareaza works. The settings in the</text>
+			<text>אשף ההגדרות של שרזה מאפשר למשתמשים מתקדמים להתאים באופן
+			מלא איך שרזה תפעל.</text>
 			<text format="b">כללי</text>
 			<text>נועד להגדרת העדפות המשתמש:</text>
 			<newline gap="16" indent="16"/>
@@ -1964,8 +1964,8 @@
 			</styles>
 			<text format="b">‫‮‫‮ ברוכים הבאים למנהל ההגדרות של שרזה</text>
 			<newline gap="16"/>
-			<text>The Shareaza Settings Manager allows advanced users to completely customise 
-				how Shareaza works. The settings in the</text>
+			<text>‪אשף ההגדרות של שרזה מאפשר למשתמשים מתקדמים להתאים באופן
+			מלא את האופן שבו שרזה פועלת.</text>
 			<text format="b">אינטרנט</text>
 			<text>חלק זה מגדיר את האופן שבה
 			שרזה מתקשרת עם נקודות אחרות ברשתות שיתוף:</text>
@@ -2089,14 +2089,14 @@
 		<document name="DownloadHelp.Select">
 			<text format="b">אזור הורדות</text>
 			<newline gap="8"/>
-			<text>This is where files currently being downloaded are displayed. You can view
-			individual sources by expanding each file with the small + on the left.</text>
+			<text>כאן יוצגו הקבצים שכרגע בהורדה. תוכל/י לראות
+		כל מקור בנפרד ע`י הרחבת כל קובץ בעזרת ה-'+' שמימינו.</text>
 			<newline gap="8"/>
 			<text>Drag'n'Drop downloads higher in the list for priority, or onto Download Group 
 			tabs for better organisation (in Power Mode).</text>
 			<newline gap="16"/>
-			<text>You can also use this command to get help information on a specific download.
-			Simply select a download and choose this Help command again.</text>
+			<text>תוכל להשתמש בפקודה זו לקבלת עזרה לגבי הורדה ספציפית
+		פשוט לחץ על ההורדה ובחר את פקודה זו שנית.</text>
 		</document>
 		<document name="DownloadHelp.Seeding">
 			<text format="b">This Torrent is Seeding</text>
@@ -2125,18 +2125,18 @@
 		<document name="DownloadHelp.DiskFull">
 			<text format="b">הדיסק מלא</text>
 			<newline gap="8"/>
-			<text>Shareaza has paused this download automatically because the hard disk
-			appears to be full, or the download file cannot be written to. If you wish
-			to continue downloading, please free some space on your hard disk and/or check
-			to make sure the incomplete file folder is accessible, and then resume the
-			download.</text>
+			<text>שרזה השהה את ההורדה אוטמטית כי הכונן נראה מלא
+		או שלא ניתן לכתוב לתוך קובץ ההורדה. אם אתה מעוניין להמשיך
+		להוריד, אנא פנה קצת מקום בכון קשיח ו/או בדוק שספריית
+		הקבצים החלקיים לא מגבילה גישה, ואז המשך את ההורדה
+		.</text>
 		</document>
 		<document name="DownloadHelp.Verifying">
 			<text format="b">ההורדה מאומתת</text>
 			<newline gap="8"/>
-			<text>This download has finished, and Shareaza is now checking it to ensure
-			that it is exactly the same as the original file. If any damaged parts are
-			found, Shareaza will repair them automatically.</text>
+			<text>ההורדה הסתיימה, שרזה כרגע בודק אותה בכדי להבטיח
+		שהיא בדיוק כמו הקובץ המקורי. אם חלק כלשהו נמצא פגום
+		שרזה יתקנו באופן אוטמטי.</text>
 		</document>
 		<document name="DownloadHelp.Downloading">
 			<text format="b">!ההורדה פעילה</text>
@@ -2149,21 +2149,21 @@
 		<document name="DownloadHelp.Pending">
 			<text format="b">ההורדה בהמתנה לתשובה</text>
 			<newline gap="8"/>
-			<text>This download is waiting for someone to start uploading.
-			Shareaza is ready to start downloading this file, but no-one is sending it at
-			the moment. You are probably waiting in other user's queues, and the download
-			may start transferring at any time. You can examine the individual sources to 
-			see each queue you are waiting in. If you are sharing files yourself, it may
-			improve the chances of a download transfer starting quickly.</text>
+			<text>הורדה זו נמצאת בהמתנה עד שמשתמש כלשהו יציע את הקובץ
+		.שרזה מוכנה להורדת הקובץ, אך עדיין לא נמצא משתמש עם קובץ זה זמין
+		.אם הינך בהמתנה בתורים של משתמשים אחרים, ההורדה יכולה להתחיל בכל רגע
+		.באפשרותך לבחון מקורות בודדים בכדי לבחון את התורות בהן אתה ממתין
+		.אם תשתף קבצים בעצמך, יגדל הסיכוי שההורדה תחל מהר יותר
+		.</text>
 		</document>
 		<document name="DownloadHelp.Queued">
 			<text format="b">הורדה בהמתנה לסיום הורדות</text>
 			<newline gap="8"/>
-			<text>This download is waiting for some of your other downloads to complete.
-			Your download settings limit the number of downloads which may be active at
-			any given time, to ensure that each download gets a good share of the available
-			bandwidth. You can change these settings via Tools, Shareaza Settings.
-			Alternatively, you may manually start this download with the resume command.</text>
+			<text>.הורדה זו ממתינה לסיום אחת ההורדות האחרות שלך
+		.הגדרות ההורדה מגבילות את כמות ההורדות שניתן לבצע בו זמנית
+		.זאת בכדי לוודא שכל הורדה תקבל כמות סבירה של רוחב-פס
+		.תוכל לשנות את ההגדרות הללו דרך כלים, הגדרות שרזה
+		.'לחילופין אתה יכול להתחיל ידנית את ההורדה על ידי פקודת 'המשך.</text>
 		</document>
 		<document name="DownloadHelp.Searching">
 			<text format="b">This Download is Searching</text>
@@ -2196,9 +2196,9 @@
 		<document name="UploadHelp">
 			<text format="b">אזור העלאות</text>
 			<newline gap="8"/>
-			<text>This is where queues and uploads are displayed. You can expand each queue
-			with the small + on the left, and filter what is displayed with the button on the
-			right of the window's toolbar.</text>
+			<text>זהו המקום בו מוצגות ההעלאות ותורות ההמתנה להעלאה. תוכל להרחיב כל תור
+		עם ה-'+' הקטן שמימין, ולסנן את מה שמוצג עם הלחצן משמאל לסרגל הכלים
+		.</text>
 		</document>
 		<!-- General help documents -->
 		<document name="GeneralHelp.DiskSpace">
@@ -2347,11 +2347,11 @@
 	<!-- Localised Command Tip Text. The "message" is displayed in the status bar, while the "tip" is shown in a tooltip -->
 	<commandTips>
 		<tip id="AFX_IDS_APP_TITLE" message="‪‪שרזה"/>
-		<tip id="AFX_IDS_IDLEMESSAGE" message="Ready"/>
+		<tip id="AFX_IDS_IDLEMESSAGE" message="מוכן"/>
 		<tip id="AFX_IDS_MDICHILD" message="Activate this window"/>
 		<tip id="AFX_IDS_PREVIEW_CLOSE" message="Close print preview mode" tip="Cancel Preview"/>
 		<tip id="AFX_IDS_SCCLOSE" message="Close the active window and prompts to save the documents"/>
-		<tip id="AFX_IDS_SCMAXIMIZE" message="Enlarge the window to full size"/>
+		<tip id="AFX_IDS_SCMAXIMIZE" message="הגדל את החלון הפעיל בכדי למלא את החלון"/>
 		<tip id="AFX_IDS_SCMINIMIZE" message="Reduce the window to an icon"/>
 		<tip id="AFX_IDS_SCMOVE" message="Change the window position"/>
 		<tip id="AFX_IDS_SCNEXTWINDOW" message="Switch to the next document window"/>
@@ -2429,7 +2429,7 @@
 		<tip id="ID_DOWNLOADS_SHOW_SOURCES" message="הצג מקורות שכרגע לא בשימוש"/>
 		<tip id="ID_DOWNLOADS_SOURCES" message="חפש מקורות נוספים עבור ההורדה הנבחרת"/>
 		<tip id="ID_DOWNLOADS_URL" message="להורדה הנבחרת URL הוסף כתובת"/>
-		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="View reviews for the selected download."/>
+		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="הצג ביקורות להורדה הנבחרת"/>
 		<tip id="ID_HELP_ABOUT" message="הצג מידע אודות שרזה"/>
 		<tip id="ID_HELP_CODEC" message="הכל אודות מקודדים ובעיות וידאו"/>
 		<tip id="ID_HELP_FAQ" message="הצג שאלות נפוצות של שרזה"/>
@@ -2463,7 +2463,7 @@
 		<tip id="ID_HOSTCACHE_KAD_CACHE" message="Show Kademlia cached hosts."/>
 		<tip id="ID_HOSTCACHE_PRIORITY" message="נסה להתחבר לשרת זה לפני שרתים אחרים"/>
 		<tip id="ID_HOSTCACHE_REMOVE" message="הסר את הכתובות הנבחרות מהרשימה"/>
-		<tip id="ID_IMPORT_DOWNLOADS" message="Import eMule partial downloads..."/>
+		<tip id="ID_IMPORT_DOWNLOADS" message="ייבא קבצים חלקיים של אי-מיול..."/>
 		<tip id="ID_LIBRARY_ADD" message="הוסף תיקייה חדשה לספריה שלך"/>
 		<tip id="ID_LIBRARY_ALBUM_DELETE" message="מחק את תיקיית האלבום הנבחרת"/>
 		<tip id="ID_LIBRARY_ALBUM_OPEN" message="פתח את תיקיית האלבום הנבחרת"/>
@@ -2531,7 +2531,7 @@
 		<tip id="ID_MEDIA_PAUSE" message="השהה ניכון של קובץ המדיה" tip="‪השהה"/>
 		<tip id="ID_MEDIA_PLAY" message="התחל לנגן את קובץ המדיה הנוכחי" tip="נגן"/>
 		<tip id="ID_MEDIA_PLAYLIST" message="הצג או הסתר את עורך רשימת ההשמעה"/>
-		<tip id="ID_MEDIA_POSITION" message="Seek to a position in the media file." tip="Seek"/>
+		<tip id="ID_MEDIA_POSITION" message="עבור למיקום אחר בקובץ המדיה" tip="Seek"/>
 		<tip id="ID_MEDIA_PREVIOUS" message="דלג לקובץ הקודם ברשימת ההשמעה הנוכחית" tip="הקובץ הקודם"/>
 		<tip id="ID_MEDIA_PROPERTIES" message="הצג וערוך את המאפיינים של הקבצים שנבחרו."/>
 		<tip id="ID_MEDIA_RANDOM" message="קבע מצב בחירה רנדומלית ברשימת ההשמעה הנוכחית"/>
@@ -2546,11 +2546,11 @@
 		<tip id="ID_MEDIA_SIZE_ONE" message="הצג את הוידאו בגודלו המקורי"/>
 		<tip id="ID_MEDIA_SIZE_THREE" message="הצג את הוידאו בגודל משולש מגודלו המקורי"/>
 		<tip id="ID_MEDIA_SIZE_TWO" message="הצג את הוידאו בגודל כפול מגודלו המקורי"/>
-		<tip id="ID_MEDIA_SPEED" message="Adjust the speed of the media file." tip="מהירות"/>
+		<tip id="ID_MEDIA_SPEED" message="כוונן את מהירות השמעת קובץ המדיה" tip="מהירות"/>
 		<tip id="ID_MEDIA_STATUS" message="הצג או הסתר את שורת מצב המדיה"/>
 		<tip id="ID_MEDIA_STOP" message="הפסק השמעת קובץ המדיה" tip="‪הפסק"/>
 		<tip id="ID_MEDIA_VIS" message="בחר תוסף לאפקט אודיו ויזואלי"/>
-		<tip id="ID_MEDIA_VOLUME" message="Adjust the audio volume." tip="Volume"/>
+		<tip id="ID_MEDIA_VOLUME" message="כוונן את עוצמת הקול" tip="Volume"/>
 		<tip id="ID_MEDIA_ZOOM" message="שנה את הגדרות הזום ויחס התמונה"/>
 		<tip id="ID_MONITOR_CLOSE" message="סגור את חלון המוניטור"/>
 		<tip id="ID_MUSICBRAINZ_ALBUMS" message="Look at all albums for this artist."/>
@@ -3396,7 +3396,7 @@
 		<string id="19002" value="‪לא מצליח לקבל התקשרויות, כתובת האינטרנט לא זמינה"/>
 		<string id="19103" value="Welcome to Shareaza Chat!"/>
 		<string id="19104" value="Please respect others while using this service"/>
-		<string id="19105" value="Chat!"/>
+		<string id="19105" value="חדר שיחה"/>
 		<string id="20000" value="‪זמין URN אין"/>
 		<string id="20001" value="סגור"/>
 		<string id="20002" value="מתוך"/>
@@ -3723,7 +3723,7 @@
 			<control caption="Scan every completed file with AntiVirus"/>
 			<control caption="Select AntiVirus:"/>
 			<control/>
-			<control caption="Number of Downloads"/>
+			<control caption="מספר הורדות"/>
 			<control caption=":מקסימום העברות"/>
 			<control/>
 			<control/>
@@ -3733,7 +3733,7 @@
 			<control caption=":מקס' העברות לקובץ"/>
 			<control/>
 			<control/>
-			<control caption="Limits"/>
+			<control caption="הגבלות"/>
 			<control caption=":רוחב פס להורדות"/>
 			<control/>
 			<control caption=":אורך תורות מקסימלי"/>
@@ -4697,7 +4697,7 @@
 			<control/>
 			<control caption="‪גנוטלה 1"/>
 			<control caption="‪גנוטלה 2"/>
-			<control caption="eDoonkey2K"/>
+			<control caption="‪אי-דונקי 2000"/>
 			<control caption="DC++"/>
 			<control caption="ביט-טורנט"/>
 			<control caption="Select the event type:"/>

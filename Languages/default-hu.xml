@@ -1204,14 +1204,14 @@
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="_Fájl tulajdonságai"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual.Basic">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Album lejátszása"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="Tö_rlés"/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="_Fájl tulajdonságai"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="_Album tulajdonságai"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Album lejátszása"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="Tö_rlés"/>
 			<separator/>
 			<item id="ID_LIBRARY_REBUILD" text="Ú_jraépít"/>
@@ -1220,7 +1220,7 @@
 			<item id="ID_LIBRARY_FOLDER_NEW" text="Ú_j mappa..."/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="_Fájl tulajdonságai"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="_Album tulajdonságai"/>
 		</menu>
 		<!-- LIBRARY VIEWS -->
 		<menu name="CLibraryTileView">
@@ -1299,7 +1299,7 @@
 		<menu name="CLibraryFileView.Virtual.Basic">
 			<item id="ID_LIBRARY_LAUNCH" text="_Megnyitás és Lejátszás"/>
 			<item id="ID_LIBRARY_ENQUEUE" text="_Listához ad"/>
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Album lejátszása"/>
 			<separator/>
 			<item id="ID_LIBRARY_SHARED_FILE" text="_Megosztott"/>
 			<separator/>
@@ -2088,8 +2088,7 @@
 		<document name="DownloadHelp.Select">
 			<text format="b">Letöltések</text>
 			<newline gap="8"/>
-			<text>This is where files currently being downloaded are displayed. You can view
-			individual sources by expanding each file with the small + on the left.</text>
+			<text>Itt találhatók a letöltések. A + jelre való kattintással megnézheti a fájlokhoz tartozó forrásokat.</text>
 			<newline gap="8"/>
 			<text>Drag'n'Drop downloads higher in the list for priority, or onto Download Group 
 			tabs for better organisation (in Power Mode).</text>
@@ -2106,8 +2105,8 @@
 		<document name="DownloadHelp.Completed">
 			<text format="b">Ez a letöltés befejeződött</text>
 			<newline gap="8"/>
-			<text>Shareaza has finished downloading this file, and has verified that it
-			is 100% correct. It has also moved the file to your downloads folder.</text>
+			<text>Ezt a letöltést a Shareaza már befejezte és le is ellenőrizte.
+		A fájlt megtalálhatja a beállított letöltési mappában.</text>
 		</document>
 		<document name="DownloadHelp.Moving">
 			<text format="b">Ez a letöltés áthelyezés alatt áll</text>
@@ -2148,12 +2147,11 @@
 		<document name="DownloadHelp.Pending">
 			<text format="b">A letöltés függőben van</text>
 			<newline gap="8"/>
-			<text>This download is waiting for someone to start uploading.
-			Shareaza is ready to start downloading this file, but no-one is sending it at
-			the moment. You are probably waiting in other user's queues, and the download
-			may start transferring at any time. You can examine the individual sources to 
-			see each queue you are waiting in. If you are sharing files yourself, it may
-			improve the chances of a download transfer starting quickly.</text>
+			<text>A fájl feltöltésre vár.
+		A Shareaza készen áll a letöltésre, de még senki nem küld adatokat.
+		Valószínűleg másoknál sorbanáll ezért a fájlért. A letöltés bármelyik percben elkezdődhet.
+		Lehetősége van megnézni, hogy hányadik helyen áll a sorban.
+		Ha ön is megoszt fájlokat, nagyobb eséllyel kerülhet sorra, mint aki nem oszt meg semmit.</text>
 		</document>
 		<document name="DownloadHelp.Queued">
 			<text format="b">A letöltés sorbanáll</text>
@@ -2205,18 +2203,17 @@
 			<newline gap="8"/>
 			<text>A Shareaza által használt lemez(ek)en kevés a szabad lemezterület.</text>
 			<newline gap="8"/>
-			<text>You should always attempt to keep a reasonable amount of disk space free. Programs 
-			can become unstable if the drives become full, and temporary files may be lost. You should 
-			run a disk clean-up, delete unwanted files, or uninstall software you no longer need.</text>
+			<text>Valamennyi szabad helynek mindig kell lenni a lemezeken. Ha megtelik a lemez, a programok instabillá válhatnak,
+		és az ideiglenes fájlok is elveszhetnek.
+		Futtasson le egy lemezkarbantartó programot, törölje le a szükségtelen fájlokat és/vagy törölje le a nem használt programokat.</text>
 		</document>
 		<document name="GeneralHelp.DiskWriteFail">
 			<text format="b">Egy fontos mappába nem lehet írni</text>
 			<newline gap="8"/>
 			<text>Egy, a Shareaza által használt mappa vagy lemez nem írható.</text>
 			<newline gap="8"/>
-			<text>A network drive may have been disconnected, or you may not have write permission 
-			to a selected directory. Please check directories and permissions, or change the
-			temporary files location.</text>
+			<text>Lehet, hogy egy hálózati vagy cserélhető meghajtó el lett távolítva vagy nincs írási joga a megadott mappában.
+		Kérem, ellenőrizze a mappákat és a jogait vagy adjon meg egy másik mappát.</text>
 		</document>
 		<document name="GeneralHelp.ConnectionFail">
 			<text format="b">Az internetkapcsolat megszakadt</text>
@@ -2240,9 +2237,9 @@
 		<document name="GeneralHelp.BadTorrentEncoding">
 			<text format="b">Ennek a torrentnek valószínűleg karakterkódolási hibája van</text>
 			<newline gap="8"/>
-			<text>Windows has reported a translation fault while decoding text in this torrent. It is
-			possible that the torrent is corrupt, or just incorrectly encoded. The torrent may
-			still download properly, although some file names could be incorrect.</text>
+			<text>A Windows nem tudta megfelelően értelmezni a torrentfájl karakterkódolását.
+		Lehet, hogy a torrent hibás vagy csak rosszul lett kódolva.
+		Valószínűleg működni fog bár lehet, hogy néhány fájl neve helytelenül fog megjelenni.</text>
 			<newline gap="8"/>
 			<text>Most torrent creation programs should allow you to repair this torrent, which
 			will ensure it works properly in all BitTorrent applications.</text>
@@ -2253,11 +2250,11 @@
 		<document name="GeneralHelp.DonkeyServerList">
 			<text format="b">Az eDonkey szerverlista üres</text>
 			<newline gap="8"/>
-			<text>There are no servers in your eDonkey server list. You need to download an
-			up to date server list (met file) to connect to ED2K.</text>
+			<text>Nincs szerver az eDonkey szerverlistában. Le kell töltenis egy
+		friss listát (.met fájlt), hogy kapcsolódni tudjon az eD2k hálózathoz.</text>
 			<newline gap="8"/>
-			<text>You can download a server list from the ed2k setting page, or the discovery
-			services window. (Press F9 to open the discovery services window)</text>
+			<text>Ezt megteheti az ed2k beállításoknál vagy a szerverkereső
+		ablakban. Nyomja le F9 gombot a Szerverkereső szolgáltatás megnyitásához.</text>
 		</document>
 		<document name="GeneralHelp.UploadWarning">
 			<text format="b">A feltöltés korlátozása csökkentheti a letöltési sebességet!</text>
@@ -2265,9 +2262,9 @@
 			<text>Several networks Shareaza connects to enforce ratios, limit uploads to
 			clients that do not share, or simply preference uploading to known sharers.</text>
 			<newline/>
-			<text>Fortunately, broadband DSL connections are like a two-lane highway: you have
-			separate allocations for upload and download. If your client is properly configured, 
-			you should be able to upload at a good rate while retaining full download capacity.</text>
+			<text>Szerencsére a DSL kapcsolat olyan, mint egy autópálya: a feltöltésnek és
+		a letöltésnek is külön sávja van. Ha megfelelően beállította a kliensét,
+		akkor egy jó feltöltési sebesség mellett akár maximális letöltést el tud vele érni.</text>
 			<newline gap="8"/>
 			<text>By default, your upload limit is set to about 85% of available upstream bandwidth,
 			while downloads are unlimited. That configuration should give you the fastest possible 
@@ -2282,8 +2279,8 @@
 			(file type). Furthermore, searches must not be limited to numbers or negative
 			terms only, and you should avoid overly general queries.</text>
 			<newline gap="8"/>
-			<text>Most clients on the network will ignore a search for all MP3 files, for example, 
-			because it is not specific enough, and would generate too many results.</text>
+			<text>Például a legtöbb kliensprogram nem engedélyezi csak az MP3 szóra
+		való rákeresést, mert nem elég sajátos és ezért túl sok találatot eredményezne.</text>
 		</document>
 		<document name="SearchHelp.BadSearch2">
 			<text format="b">Gyenge keresés</text>
@@ -2291,34 +2288,30 @@
 			<text>This search does not contain enough terms to function properly. All searches need
 			a minimum number of valid, alphabetic characters to be able to start.</text>
 			<newline gap="8"/>
-			<text>While common file extensions (and numbers) can be searched for, you must enter
-			other terms as well when creating the search. Punctuation and wildcards are not used 
-			in searches, just the text you enter.</text>
+			<text>Számok és kiterjesztések után is lehet keresni, de ezekhez még egyéb kifejezéseket is
+		hozzá kell venni a keresés előtt. Az írásjeleket nem veszi figyelembe a kereső.</text>
 		</document>
 		<document name="SearchHelp.BadSearch3">
 			<text format="b">Gyenge keresés</text>
 			<newline gap="8"/>
-			<text>This search seems to contain only common file extensions, or no searchable
-			words.</text>
+			<text>Ez a keresés csak fájlkiterjesztéseket vagy nem kereshető kifejezéseket tartalmaz.</text>
 			<newline gap="8"/>
 			<text>If you are having trouble creating searches, keep in mind that it's quite similar
 			to a web search. Specific terms or phrases are best- Unique names, titles and
 			keywords.</text>
 			<newline gap="8"/>
-			<text>General terms cannot be searched for efficiently and may result in poor
-			search performance, as well as high bandwidth use during searches.</text>
+			<text>Az általános szavak használata valószínűleg nem ad megfelelő eredményt,
+		így csökken a hatékonyság és a fölösleges eredmények csak növelik a program sávszéligényét.</text>
 			<newline gap="8"/>
 			<text>További segítséget a Shareaza weboldalán találhat.</text>
 		</document>
 		<document name="SearchHelp.AdultSearch">
 			<text format="b">Ezt a keresést nem lehet elkezdeni</text>
 			<newline gap="8"/>
-			<text>The specified search would probably return a large number of results with adult 
-			content, and this has been turned off in the settings. You should either re-phrase the 
-			search, or disable the filter.</text>
+			<text>A keresés valószínűleg hatalmas mennyiségű felnőtt tartalommal rendelkező fájlt produkálna,
+		ezt a beépített tartalomszűrő megakadályozta. Fogalmazza át a keresést vagy	kapcsolja ki a szűrőt.</text>
 			<newline gap="8"/>
-			<text>To disable the filter, go into Tools &gt; Settings &gt; General and uncheck the
-			adult content filter.</text>
+			<text>A szűrő kikapcsolása: Eszközök &gt; Beállítások &gt; Általános és itt szedje ki a pipát a tartalomszűrő elől.</text>
 		</document>
 		<!-- Share help documents -->
 		<document name="ShareHelp.AlreadyShared">
@@ -2331,16 +2324,15 @@
 		<document name="ShareHelp.BadShare">
 			<text format="b">Ezt a mappát nem kéne megosztani</text>
 			<newline gap="8"/>
-			<text>This folder is (or contains) a system folder. Sharing this folder is not
-			recommended, since most of the files in it are of no use to other people.</text>
+			<text>Ez egy rendszermappa vagy rendszerfájlokat tartalmazó mappa. Nem ajánlatos
+		megosztani, mert mások semmi hasznát sem fogják venni.</text>
 			<newline gap="8"/>
-			<text>Folders such as the Windows directory, Program Files, and similar folders
-			do not usually contain files suitable for sharing. Any files of interest would be in
-			sub-folders located</text><text format="i">bennük</text><text>these folders.
-			Please share those instead.</text>
+			<text>A Windows, Program Files és hasonló mappák
+		általában nem tartalmaznak megosztásra alkalmas fájlokat. Esetleg a</text><text format="i">bennük</text><text>található almappák
+		lehetnek megosztásra érdemesek.</text>
 			<newline gap="8"/>
-			<text>The Shareaza 'incomplete' folder should also not be shared through the
-			library, since attempting to hash downloads in progress may impact on performance.</text>
+			<text>A Shareaza 'Félkész letöltések' mappát sem kéne megosztani,
+		mert a folyamatban lévő letöltések hashelése csökkentheti a rendszer teljesítményét.</text>
 		</document>
 	</documents>
 	<!-- Localised Command Tip Text. The "message" is displayed in the status bar, while the "tip" is shown in a tooltip -->
@@ -2350,7 +2342,7 @@
 		<tip id="AFX_IDS_MDICHILD" message="Activate this window"/>
 		<tip id="AFX_IDS_PREVIEW_CLOSE" message="Close print preview mode" tip="Cancel Preview"/>
 		<tip id="AFX_IDS_SCCLOSE" message="Close the active window and prompts to save the documents"/>
-		<tip id="AFX_IDS_SCMAXIMIZE" message="Enlarge the window to full size"/>
+		<tip id="AFX_IDS_SCMAXIMIZE" message="Ablak nagyítása."/>
 		<tip id="AFX_IDS_SCMINIMIZE" message="Reduce the window to an icon"/>
 		<tip id="AFX_IDS_SCMOVE" message="Change the window position"/>
 		<tip id="AFX_IDS_SCNEXTWINDOW" message="Switch to the next document window"/>
@@ -2428,7 +2420,7 @@
 		<tip id="ID_DOWNLOADS_SHOW_SOURCES" message="Jelenleg nem használt források megjelenítése."/>
 		<tip id="ID_DOWNLOADS_SOURCES" message="Több forrást keres a kiválasztott letöltés(ek)hez."/>
 		<tip id="ID_DOWNLOADS_URL" message="URL hozzáadása a letöltéshez..."/>
-		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="View reviews for the selected download."/>
+		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="Vélemények megtekintése a kiválasztott letöltésről"/>
 		<tip id="ID_HELP_ABOUT" message="A Shareaza névjegye."/>
 		<tip id="ID_HELP_CODEC" message="Minden ami kodek és videó."/>
 		<tip id="ID_HELP_FAQ" message="A Shareaza gyakran ismételt kérdésekhez vezet el."/>
@@ -2462,7 +2454,7 @@
 		<tip id="ID_HOSTCACHE_KAD_CACHE" message="Show Kademlia cached hosts."/>
 		<tip id="ID_HOSTCACHE_PRIORITY" message="Próbáljon előbb ehhez a szerverhez kapcsolódni."/>
 		<tip id="ID_HOSTCACHE_REMOVE" message="Eltávolítja a kiválasztott kiszolgálókat a Kiszolgálók listájából."/>
-		<tip id="ID_IMPORT_DOWNLOADS" message="Import eMule partial downloads..."/>
+		<tip id="ID_IMPORT_DOWNLOADS" message="eMule félkész letöltések importálása..."/>
 		<tip id="ID_LIBRARY_ADD" message="Új mappa a könyvtárban..."/>
 		<tip id="ID_LIBRARY_ALBUM_DELETE" message="Törli a kiválasztott mappát."/>
 		<tip id="ID_LIBRARY_ALBUM_OPEN" message="Album megnyitása."/>
@@ -2492,7 +2484,7 @@
 		<tip id="ID_LIBRARY_REBUILD" message="Új metaadat és hash értékek megadása."/>
 		<tip id="ID_LIBRARY_REBUILD_ANSI" message="Metaadat kijavítása egy másik kódtáblára."/>
 		<tip id="ID_LIBRARY_REFRESH" message="A könyvtár frissítése."/>
-		<tip id="ID_LIBRARY_REFRESH_METADATA" message="Refresh file metadata"/>
+		<tip id="ID_LIBRARY_REFRESH_METADATA" message="Metaadat frissítése"/>
 		<tip id="ID_LIBRARY_REMOVE" message="Eltávolítja a kiválasztott mappákat."/>
 		<tip id="ID_LIBRARY_RENAME" message="A fájl átnevezése."/>
 		<tip id="ID_LIBRARY_SCAN" message="Átnézi a mappá(k)at változások után kutatva."/>
@@ -2530,7 +2522,7 @@
 		<tip id="ID_MEDIA_PAUSE" message="Lejátszás szüneteltetése." tip="Szünet"/>
 		<tip id="ID_MEDIA_PLAY" message="Lejátszás elkezdése." tip="Lejátszás"/>
 		<tip id="ID_MEDIA_PLAYLIST" message="Lejátszólista-szerkesztő megjelenítése, elrejtése."/>
-		<tip id="ID_MEDIA_POSITION" message="Seek to a position in the media file." tip="Seek"/>
+		<tip id="ID_MEDIA_POSITION" message="A médián belül keres" tip="Seek"/>
 		<tip id="ID_MEDIA_PREVIOUS" message="Visszamegy az előző fájlra." tip="Előző"/>
 		<tip id="ID_MEDIA_PROPERTIES" message="A kiválasztott fájl tulajdonságainak szerkesztése."/>
 		<tip id="ID_MEDIA_RANDOM" message="Véletlenszerű lejátszás kapcsolgatása."/>
@@ -2545,11 +2537,11 @@
 		<tip id="ID_MEDIA_SIZE_ONE" message="Eredeti méretben mutatja a videót."/>
 		<tip id="ID_MEDIA_SIZE_THREE" message="Háromszoros méretben mutatja a videót."/>
 		<tip id="ID_MEDIA_SIZE_TWO" message="Kétszeres méretben mutatja a videót."/>
-		<tip id="ID_MEDIA_SPEED" message="Adjust the speed of the media file." tip="Sebesség"/>
+		<tip id="ID_MEDIA_SPEED" message="Állítsa be a lejátszás sebességét" tip="Sebesség"/>
 		<tip id="ID_MEDIA_STATUS" message="Média állapotsorának megjelenítése, elrejtése."/>
 		<tip id="ID_MEDIA_STOP" message="Lejátszás leállítása." tip="Stop"/>
 		<tip id="ID_MEDIA_VIS" message="Válassz egy képi megjelenítést..."/>
-		<tip id="ID_MEDIA_VOLUME" message="Adjust the audio volume." tip="Volume"/>
+		<tip id="ID_MEDIA_VOLUME" message="Állítsa be a megfelelő hangerőt" tip="Volume"/>
 		<tip id="ID_MEDIA_ZOOM" message="Zoom és képarány beállítása."/>
 		<tip id="ID_MONITOR_CLOSE" message="Monitorablak bezárása."/>
 		<tip id="ID_MUSICBRAINZ_ALBUMS" message="Look at all albums for this artist."/>
@@ -3064,7 +3056,7 @@
 		<string id="16326" value=" %s a feltöltési kiszolgáló a(z) &quot;%s&quot; fájlt kéte más SHA1 értékkel."/>
 		<string id="16327" value="A(z) &quot;%s&quot; feltöltésének megtagadása ide: %s (%s), a kliens nem támogatja a sorbanállást."/>
 		<string id="16328" value="Push kapcsolat létrehozva: %s, viszontválaszra várok..."/>
-		<string id="16329" value="Can't open &quot;%s&quot; to upload to host %s due to disk or file error."/>
+		<string id="16329" value="Nem tudom megnyitni a feltöltéshez: &quot;%s&quot; ide: %s, lemez/fájlhiba."/>
 		<string id="16330" value="Az adatrész %I64i-%I64i a(z) &quot;%s&quot; fájlból a %s (%s) címre való átküldése."/>
 		<string id="16331" value="A(z) &quot;%s&quot; egy része átküldve ide: %s."/>
 		<string id="16332" value="%s bejövő kapcsolat egy HTTP feltöltési kérelem."/>
@@ -3115,7 +3107,7 @@
 		<string id="16377" value="HTTP őr"/>
 		<string id="16378" value="Host &quot;%s&quot; sent a 416, without providing available ranges. Closing connection."/>
 		<string id="16379" value="Könyvtári fájlok"/>
-		<string id="16380" value="DC++ Guard"/>
+		<string id="16380" value="DC++ őr"/>
 		<string id="16381" value="IP lists and security rules do not apply to the update download: connecting to %s."/>
 		<string id="16384" value="Biztos, hogy futtatni akarja: &quot;%s&quot; ?\n\nNéhány fájl káros a számítógépnek. Ha nem bízik meg a fájlban, inkább futtasson le egy vírusellenőrzét."/>
 		<string id="16385" value="%i fájl metaadat részét akarja módosítani. Biztos ezt akarja?"/>
@@ -3387,7 +3379,7 @@
 		<string id="18510" value="Késznek veszis a letöltést és úgy ellenőrzi? A fájl újra lesz hashelve, jó és rossz részek is elfogadásra kerülnek."/>
 		<string id="18511" value="You have made changes to the file size. Are you sure you want to change the file size for this download?"/>
 		<string id="18512" value="Are you sure you want to cancel this download but save incomplete file(s)?"/>
-		<string id="18513" value="You have typed an %s hash value, however it is invalid. Please check it and try again."/>
+		<string id="18513" value="A beírt %s érték érvénytelen. Ellenőrizze és próbálja meg újra."/>
 		<string id="18514" value="You have provided an %s hash value which is different to the one currently associated with this download. Are you sure you want to change the %s hash now?"/>
 		<string id="18515" value="The selected download item currently has some Task attached, please wait and do it later."/>
 		<string id="19000" value="Távoli használat kikapcsolva."/>
@@ -3395,7 +3387,7 @@
 		<string id="19002" value="Nem tudom fogadni a kapcsolatokat, URL érvénytelen."/>
 		<string id="19103" value="Welcome to Shareaza Chat!"/>
 		<string id="19104" value="Please respect others while using this service"/>
-		<string id="19105" value="Chat!"/>
+		<string id="19105" value="Csevegés"/>
 		<string id="20000" value="Nincs elérhető URN"/>
 		<string id="20001" value="Bezárás"/>
 		<string id="20002" value="/"/>
@@ -3722,7 +3714,7 @@
 			<control caption="Scan every completed file with AntiVirus"/>
 			<control caption="Select AntiVirus:"/>
 			<control/>
-			<control caption="Number of Downloads"/>
+			<control caption="Letöltések _száma"/>
 			<control caption="Max fájlok:"/>
 			<control/>
 			<control/>
@@ -4696,7 +4688,7 @@
 			<control/>
 			<control caption="Gnutella1"/>
 			<control caption="Gnutella2"/>
-			<control caption="eDoonkey2K"/>
+			<control caption="eDonkey"/>
 			<control caption="DC++"/>
 			<control caption="BitTorrent"/>
 			<control caption="Select the event type:"/>

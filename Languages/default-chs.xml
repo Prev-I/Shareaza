@@ -3095,7 +3095,7 @@
 		<string id="16377" value="HTTP 保护"/>
 		<string id="16378" value="主机 &quot;%s&quot; 发送了一个 416，没有提供可用的范围。关闭连接。"/>
 		<string id="16379" value="库文件"/>
-		<string id="16380" value="DC++ Guard"/>
+		<string id="16380" value="DC++ 保护"/>
 		<string id="16381" value="IP 列表和安全规则不适用于更新下载：正在连接到 %s。"/>
 		<string id="16384" value="确定要载入 &quot;%s&quot; 此文件吗？\n\n某些文件可能对您的电脑有害。载入文件前最好能确定文件的用途。"/>
 		<string id="16385" value="您将修改 %i 文件的元数据，确定要继续吗？"/>

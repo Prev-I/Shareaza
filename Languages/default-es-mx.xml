@@ -1204,14 +1204,14 @@
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="Propiedades de _Archivo"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual.Basic">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Reproducir _Album"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="_Eliminar"/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="Propiedades de _Archivo"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="_Propiedades de Album"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Reproducir _Album"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="_Eliminar"/>
 			<separator/>
 			<item id="ID_LIBRARY_REBUILD" text="Re_hacer"/>
@@ -1220,7 +1220,7 @@
 			<item id="ID_LIBRARY_FOLDER_NEW" text="_Nueva Carpeta..."/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="Propiedades de _Archivo"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="_Propiedades de Album"/>
 		</menu>
 		<!-- LIBRARY VIEWS -->
 		<menu name="CLibraryTileView">
@@ -1299,7 +1299,7 @@
 		<menu name="CLibraryFileView.Virtual.Basic">
 			<item id="ID_LIBRARY_LAUNCH" text="_Abrir o Reproducir"/>
 			<item id="ID_LIBRARY_ENQUEUE" text="Agregar a la lista de reproducción"/>
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Reproducir _Album"/>
 			<separator/>
 			<item id="ID_LIBRARY_SHARED_FILE" text="_Compartido"/>
 			<separator/>
@@ -1717,7 +1717,7 @@
 				<newline gap="8" indent="42"/>
 				<text colour="FF0000">Shareaza has detected that you are behind a NAT router or firewall,
 				and are unable to receive connections from the Internet.  </text>
-				<text colour="FF0000" format="b"> - Configura Shareaza</text>
+				<text colour="FF0000" format="b">This may cause poor download and search performance.</text>
 				<newline gap="6"/>
 				<link target="raza:command:ID_HELP_ROUTER">Configuración Rápida</link>
 				<newline gap="18" indent="0"/>
@@ -1771,7 +1771,7 @@
 				<icon res="128" width="32" height="32"/><gap size="8"/>
 				<heading align="middle">R E M O T E   A C C E S S   I S   E N A B L E D</heading>
 				<newline gap="8" indent="42"/>
-				<text>Shareaza Remote Access is enabled. Control Shareaza using your web browser at:</text>
+				<text>Acceso Remoto de Shareaza habilitado. Controla Shareaza usando tu navegador en:</text>
 				<newline gap="6"/>
 				<link id="RemoteAccessURL1"/>
 				<text> - or - </text>
@@ -2088,14 +2088,14 @@
 		<document name="DownloadHelp.Select">
 			<text format="b">Por favor seleccione una transferencia</text>
 			<newline gap="8"/>
-			<text>This is where files currently being downloaded are displayed. You can view
-			individual sources by expanding each file with the small + on the left.</text>
+			<text>Aquí es donde puedes ver los archivos que estan siendo descargados. Puedes ver
+		fuentes individuales expandiendo cada archivo con un pequeño + a la izquierda.</text>
 			<newline gap="8"/>
 			<text>Drag'n'Drop downloads higher in the list for priority, or onto Download Group 
 			tabs for better organisation (in Power Mode).</text>
 			<newline gap="16"/>
-			<text>You can also use this command to get help information on a specific download.
-			Simply select a download and choose this Help command again.</text>
+			<text>También puedes conseguir información de ayuda con una descarga especifica.
+		Simplemente selecciona una descarga y escoge este comando otra vez.</text>
 		</document>
 		<document name="DownloadHelp.Seeding">
 			<text format="b">This Torrent is Seeding</text>
@@ -2106,8 +2106,8 @@
 		<document name="DownloadHelp.Completed">
 			<text format="b">Transferencia completada</text>
 			<newline gap="8"/>
-			<text>Shareaza has finished downloading this file, and has verified that it
-			is 100% correct. It has also moved the file to your downloads folder.</text>
+			<text>Shareaza ha terminado de descargar el archivo, y lo ha verificado y es
+		100% correcto.  También ha movido esta descarga a la carpeta de descargas.</text>
 		</document>
 		<document name="DownloadHelp.Moving">
 			<text format="b">Moviendo el archivo transferido</text>
@@ -2118,8 +2118,8 @@
 		<document name="DownloadHelp.Paused">
 			<text format="b">En Pausa</text>
 			<newline gap="8"/>
-			<text>You have paused this download. If you want it to resume downloading, you
-			can click the '</text><text format="b">Resumir Descarga</text><text>comando.</text>
+			<text>La transferencia de este archivo está actualmente detenida, por que fué
+		puesta en pausa. Puede hacer click en</text><text format="b">Resumir Descarga</text><text>comando.</text>
 		</document>
 		<document name="DownloadHelp.DiskFull">
 			<text format="b">El disco está lleno</text>
@@ -2133,17 +2133,16 @@
 		<document name="DownloadHelp.Verifying">
 			<text format="b">Verificando el archivo</text>
 			<newline gap="8"/>
-			<text>This download has finished, and Shareaza is now checking it to ensure
-			that it is exactly the same as the original file. If any damaged parts are
-			found, Shareaza will repair them automatically.</text>
+			<text>Shareaza ha terminado de descargar el archivo, ahora esta verificando para
+		asegurarse que el archivo descargado sea idéntico al original.  Si alguna parte fué
+		transferida incorrectamente, Shareaza se encargará de repararla de forma automática.</text>
 		</document>
 		<document name="DownloadHelp.Downloading">
 			<text format="b">Transferencia Activa!</text>
 			<newline gap="8"/>
-			<text>This download is currently in progress. If it is downloading too slowly,
-			you could try searching the network for more sources with the '</text><text format="b">Buscar Más Fuentes.</text><text>' command. If the speed does not 
-			improve it may be due to limited upload speeds of the users you are downloading 
-			from. Download speed usually increases over time.</text>
+			<text>Esta descarga esta en progreso.  Si esta bajando demásiado lento,
+		puedes tratar de buscar en la red más fuentes usando el comando</text><text format="b">Buscar Más Fuentes.</text><text>Si la velocidad no incrementa y no mejora puede ser que los usuarios
+		de los que estas descargando el archivo tienen una velocidad de subida muy baja. La velocidad de descarga mejora con el tiempo.</text>
 		</document>
 		<document name="DownloadHelp.Pending">
 			<text format="b">Transferencia pendiente</text>
@@ -2167,16 +2166,16 @@
 		<document name="DownloadHelp.Searching">
 			<text format="b">Buscando Más fuentes</text>
 			<newline gap="8"/>
-			<text>There are no known sources for this download, so Shareaza is searching
-			all connected P2P networks for new sources. Once sources are found, the
-			download will start automatically. Shareaza searches for sources automatically,
-			however you can speed up the process using the</text>
+			<text>No hay fuentes conocidas para descargar este archivo, Shareaza esta buscando
+		más fuentes en las redes conectadas.  Cuando se consigan nuevas fuentes, la
+		transferencia empezará automáticamente.  Shareaza busca fuentes automaticamente,
+		puedes hacer más rápido el proceso usando:</text>
 			<text format="b">Buscar Más Fuentes.</text><text>comando.</text>
 			<newline gap="8"/>
-			<text>Unfortunately in many cases there may be no users online who have the
-			file you are looking for. The only course of action here is to wait for
-			someone to come online, or cancel it and try to find a similar file which is
-			more widely available.</text>
+			<text>Desafortunadamente hay casos en que la persona que tiene el archivo que a
+		usted le intereza, no esta conectada.  Lo único que se puede hacer es
+		esperar, o cancelar la transferencia, y descargar un archivo similar que esté
+		más disponible.</text>
 		</document>
 		<document name="DownloadHelp.Creating">
 			<text format="b">Creando el archivo</text>
@@ -2214,9 +2213,9 @@
 			<newline gap="8"/>
 			<text>Un disco o directorio que Shareaza necesita no pueden ser escritos.</text>
 			<newline gap="8"/>
-			<text>A network drive may have been disconnected, or you may not have write permission 
-			to a selected directory. Please check directories and permissions, or change the
-			temporary files location.</text>
+			<text>Un disco de red puede estar desconectado, o tu no tienes permiso de escribir
+		a un directorio seleccionado. Por favor revisa los directorios y los permisos, o cambiar la
+		ubicación de archivos temporales.</text>
 		</document>
 		<document name="GeneralHelp.ConnectionFail">
 			<text format="b">La conexión a Internet ha sido perdida</text>
@@ -2231,18 +2230,18 @@
 		<document name="GeneralHelp.AdultFilter">
 			<text format="b">Habilitado filtro de contenido solo apto para adultos</text>
 			<newline gap="8"/>
-			<text>Please note that (as with any automated filter) it may not be 100% effective at
-			screening content. It is designed simply to filter out excess unwanted results, rather than 
-			as a 100% safe block.</text>
+			<text>Por favor recuerda (como cualquier filtro automatico) puede que no sea 100% efectivo al bloquear contenido.
+		Es diseñado simplemente para eliminar resultados no deseados,
+		no un bloqueo 100% seguro.</text>
 			<newline gap="8"/>
 			<text>Si un niño esta usando Internet (incluyendo P2P) debe tener supervisión de padres.</text>
 		</document>
 		<document name="GeneralHelp.BadTorrentEncoding">
 			<text format="b">Parece que este torrent tiene un error de codificación</text>
 			<newline gap="8"/>
-			<text>Windows has reported a translation fault while decoding text in this torrent. It is
-			possible that the torrent is corrupt, or just incorrectly encoded. The torrent may
-			still download properly, although some file names could be incorrect.</text>
+			<text>Windows ha reportado un problema al tratar de decodificar el texto en este torrent. Es
+		posible que el torrent sea corrupto, o simplemente mal codificado. El torrent puede
+		todavía bajarse correctamente, a pesar de que algunos archivos pueden tener nombres incorrectos.</text>
 			<newline gap="8"/>
 			<text>Most torrent creation programs should allow you to repair this torrent, which
 			will ensure it works properly in all BitTorrent applications.</text>
@@ -2253,8 +2252,8 @@
 		<document name="GeneralHelp.DonkeyServerList">
 			<text format="b">Tu lista de servidores eDonkey2000 está vacía</text>
 			<newline gap="8"/>
-			<text>There are no servers in your eDonkey server list. You need to download an
-			up to date server list (met file) to connect to ED2K.</text>
+			<text>No hay servidores eDonkey2000 en tu lista. Tu necesitas descargar
+		una lista actualizada (archivo met) para conectarte a ED2K.</text>
 			<newline gap="8"/>
 			<text>You can download a server list from the ed2k setting page, or the discovery
 			services window. (Press F9 to open the discovery services window)</text>
@@ -2282,14 +2281,15 @@
 			(file type). Furthermore, searches must not be limited to numbers or negative
 			terms only, and you should avoid overly general queries.</text>
 			<newline gap="8"/>
-			<text>Most clients on the network will ignore a search for all MP3 files, for example, 
-			because it is not specific enough, and would generate too many results.</text>
+			<text>Casi todos los clientes de la red van a ignorar la busuqeda
+		todos los archivos MP3, por ejemplo, porque no es muy especifico
+		y puede hacer demásiados resultados.</text>
 		</document>
 		<document name="SearchHelp.BadSearch2">
 			<text format="b">Por favor vuelve a reformular la busqueda</text>
 			<newline gap="8"/>
-			<text>This search does not contain enough terms to function properly. All searches need
-			a minimum number of valid, alphabetic characters to be able to start.</text>
+			<text>Esta búsqueda no contiene suficientes términos para funcionar correctamente. Todas las búsquedas necesitan
+		un número minimo de letras alfabeticas válidas para poder comenzar.</text>
 			<newline gap="8"/>
 			<text>While common file extensions (and numbers) can be searched for, you must enter
 			other terms as well when creating the search. Punctuation and wildcards are not used 
@@ -2298,15 +2298,15 @@
 		<document name="SearchHelp.BadSearch3">
 			<text format="b">Por favor vuelve a reformular la busqueda</text>
 			<newline gap="8"/>
-			<text>This search seems to contain only common file extensions, or no searchable
-			words.</text>
+			<text>Parece que la búsqueda solamente contiene extensiones de archivos comunes, o palabras
+		que no pueden ser utilizadas.</text>
 			<newline gap="8"/>
-			<text>If you are having trouble creating searches, keep in mind that it's quite similar
-			to a web search. Specific terms or phrases are best- Unique names, titles and
-			keywords.</text>
+			<text>Si estas teniendo problemas creando búsquedas, recuerda que es muy similar a una búsqueda
+		de Internet. Terminos especificos y frases son los mejores - Nombres únicos, titulos
+		y palabras clave.</text>
 			<newline gap="8"/>
-			<text>General terms cannot be searched for efficiently and may result in poor
-			search performance, as well as high bandwidth use during searches.</text>
+			<text>Terminos generales no pueden ser buscados con eficiencía y puede resultar
+		en búsquedas pobres, y también como alta banda ancha utilizada en la búsqueda.</text>
 			<newline gap="8"/>
 			<text>Más ayuda puede ser encontrada en el sitio de Shareaza.</text>
 		</document>
@@ -2317,8 +2317,8 @@
 			content, and this has been turned off in the settings. You should either re-phrase the 
 			search, or disable the filter.</text>
 			<newline gap="8"/>
-			<text>To disable the filter, go into Tools &gt; Settings &gt; General and uncheck the
-			adult content filter.</text>
+			<text>Para deshabilitar el filtro, ve a Herramientas &gt; Configurar &gt;
+		General y desabilita "Filtro de contenido para adultos".</text>
 		</document>
 		<!-- Share help documents -->
 		<document name="ShareHelp.AlreadyShared">
@@ -2331,16 +2331,15 @@
 		<document name="ShareHelp.BadShare">
 			<text format="b">Esta carpeta no debe ser compartida</text>
 			<newline gap="8"/>
-			<text>This folder is (or contains) a system folder. Sharing this folder is not
-			recommended, since most of the files in it are of no use to other people.</text>
+			<text>Esta carpeta es(o contiene) una carpeta del sistema. Compartir esta carpeta no es
+		recomendado, porque la mayoria de los archivos que estan aqui no son usados por otras personas.</text>
 			<newline gap="8"/>
-			<text>Folders such as the Windows directory, Program Files, and similar folders
-			do not usually contain files suitable for sharing. Any files of interest would be in
-			sub-folders located</text><text format="i">adentro</text><text>these folders.
-			Please share those instead.</text>
+			<text>Carpetas como la carpeta de Windows, Archivos del Programa, y carpetas similares
+		no continen archivos suitables para compartir. Cualquier archivo de interés deberia estar ubicado en un
+		sub-folder</text><text format="i">adentro</text><text>estas carpetas. Por favor comparte estos en vez de los otros.</text>
 			<newline gap="8"/>
-			<text>The Shareaza 'incomplete' folder should also not be shared through the
-			library, since attempting to hash downloads in progress may impact on performance.</text>
+			<text>Los archivos de Shareaza de la carpeta 'incomplete' no deben ser compartidos en Mi Colección,
+		porque cuando trates de hacer el hashing process vas a tener problemás en el rendimiento.</text>
 		</document>
 	</documents>
 	<!-- Localised Command Tip Text. The "message" is displayed in the status bar, while the "tip" is shown in a tooltip -->
@@ -2350,7 +2349,7 @@
 		<tip id="AFX_IDS_MDICHILD" message="Activate this window"/>
 		<tip id="AFX_IDS_PREVIEW_CLOSE" message="Close print preview mode" tip="Cancel Preview"/>
 		<tip id="AFX_IDS_SCCLOSE" message="Close the active window and prompts to save the documents"/>
-		<tip id="AFX_IDS_SCMAXIMIZE" message="Enlarge the window to full size"/>
+		<tip id="AFX_IDS_SCMAXIMIZE" message="Maximizar."/>
 		<tip id="AFX_IDS_SCMINIMIZE" message="Reduce the window to an icon"/>
 		<tip id="AFX_IDS_SCMOVE" message="Change the window position"/>
 		<tip id="AFX_IDS_SCNEXTWINDOW" message="Switch to the next document window"/>
@@ -2428,7 +2427,7 @@
 		<tip id="ID_DOWNLOADS_SHOW_SOURCES" message="Mostrar todas las fuentes."/>
 		<tip id="ID_DOWNLOADS_SOURCES" message="Buscar más fuentes para este archivo en la red."/>
 		<tip id="ID_DOWNLOADS_URL" message="Agregar fuente (URI)..."/>
-		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="View reviews for the selected download."/>
+		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="Ver reviews para la descarga seleccionada"/>
 		<tip id="ID_HELP_ABOUT" message="Información acerca de Shareaza..."/>
 		<tip id="ID_HELP_CODEC" message="Todo sobre codecs y problemas de video."/>
 		<tip id="ID_HELP_FAQ" message="Visitar los Forums de Shareaza, donde puedes solicitar ayuda. Si deseas pregunta en Español!"/>
@@ -2530,7 +2529,7 @@
 		<tip id="ID_MEDIA_PAUSE" message="Poner en pausa la reproducción." tip="Pausa"/>
 		<tip id="ID_MEDIA_PLAY" message="Iniciar reproducción." tip="Play"/>
 		<tip id="ID_MEDIA_PLAYLIST" message="Mostrar la lista de reproducción."/>
-		<tip id="ID_MEDIA_POSITION" message="Seek to a position in the media file." tip="Seek"/>
+		<tip id="ID_MEDIA_POSITION" message="Ir a una posición en el archivo" tip="Seek"/>
 		<tip id="ID_MEDIA_PREVIOUS" message="Ir al archivo anterior." tip="Previous File"/>
 		<tip id="ID_MEDIA_PROPERTIES" message="View and edit the properties of the selected files."/>
 		<tip id="ID_MEDIA_RANDOM" message="Reproducción al azar."/>
@@ -2549,7 +2548,7 @@
 		<tip id="ID_MEDIA_STATUS" message="Mostrar o Esconder la linea del estado del archivo de media."/>
 		<tip id="ID_MEDIA_STOP" message="Parar reproducción." tip="Detener"/>
 		<tip id="ID_MEDIA_VIS" message="Seleccionar un componente de visualización de audio..."/>
-		<tip id="ID_MEDIA_VOLUME" message="Adjust the audio volume." tip="Volume"/>
+		<tip id="ID_MEDIA_VOLUME" message="Ajustar el volumen" tip="Volume"/>
 		<tip id="ID_MEDIA_ZOOM" message="Ajuste de la proporción del video."/>
 		<tip id="ID_MONITOR_CLOSE" message="Cerrar el monitor."/>
 		<tip id="ID_MUSICBRAINZ_ALBUMS" message="Look at all albums for this artist."/>
@@ -3064,7 +3063,7 @@
 		<string id="16326" value="El host de subida %s pidio &quot;%s&quot; con SHA1 diferente."/>
 		<string id="16327" value="Rechazando subida de &quot;%s&quot; a %s (%s), ocupado o el cliente no soporta colas."/>
 		<string id="16328" value="Conexión push a %s establecida, esperando para handshake..."/>
-		<string id="16329" value="Can't open &quot;%s&quot; to upload to host %s due to disk or file error."/>
+		<string id="16329" value="No se pudo abrir &quot;%s&quot; para subir a host %s, disco/error de archivo."/>
 		<string id="16330" value="Enviando contenido de subida del rango %I64i-%I64i de &quot;%s&quot; a host %s (%s)."/>
 		<string id="16331" value="Terminada la subida de parte &quot;%s&quot; a %s."/>
 		<string id="16332" value="Conexión entrante de %s es un pedido de subida HTTP."/>
@@ -3722,7 +3721,7 @@
 			<control caption="Scan every completed file with AntiVirus"/>
 			<control caption="Select AntiVirus:"/>
 			<control/>
-			<control caption="Number of Downloads"/>
+			<control caption="Número de descargas"/>
 			<control caption="Archivos máx:"/>
 			<control/>
 			<control/>
@@ -4696,7 +4695,7 @@
 			<control/>
 			<control caption="Gnutella1"/>
 			<control caption="Gnutella2"/>
-			<control caption="eDoonkey2K"/>
+			<control caption="eDonkey2000"/>
 			<control caption="DC++"/>
 			<control caption="BitTorrent"/>
 			<control caption="Select the event type:"/>
