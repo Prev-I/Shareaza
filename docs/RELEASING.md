@@ -19,8 +19,21 @@ Each release has these assets:
 The update check finds the installer by the word `Release` and the platform in its URL. Names must
 keep that form.
 
-Every release raises the fourth number of the version. A published release is never made again
-under the same number; a discarded draft does not count.
+## Version lines
+
+Releases come in version lines, one per network: 2.8 Gnutella, 2.9 eD2k and Kad, 2.10 BitTorrent,
+2.11 Gnutella2, 2.12 Direct Connect. Each line is a GitHub milestone that says what the line must
+reach before it closes.
+
+- Within a line, each release raises the fourth number. The first release of a line is
+  `2.<minor>.0.0`, such as 2.8.0.0.
+- The tags keep counting `previ.N` across lines: the first release of 2.8 is `v2.8.0.0-previ.15`.
+- A published release is never made again under the same number; a discarded draft does not count.
+- A release's scope is the pull requests merged between the previous tag and this one, not a
+  milestone. Work for another line ships in the first release tagged after it merges, whatever its line.
+- Do not retitle a release: the update check reads the version from the first digits of its title.
+- The update check compares the four numbers as integers, so 2.10 is newer than 2.9. The G1
+  vendor field holds the minor number in 4 bits, so lines can go up to 2.15.
 
 ## Hashes for a future client check
 

@@ -19,8 +19,13 @@ These instructions are for anyone, human or agent, who changes the fork.
 - Once a pull request is handed over for review, push nothing more to it. A
   follow-up is a new pull request.
 - A version bump is a pull request of its own that changes the four version
-  lines in `shareaza/Shareaza.rc`. Each release raises the fourth number. Run
-  the cp1252 check afterwards (see *Code*).
+  lines in `shareaza/Shareaza.rc`. Run the cp1252 check afterwards (see
+  *Code*).
+- Releases come in version lines, one per network, each planned as a GitHub
+  milestone: 2.8 Gnutella, 2.9 eD2k and Kad, 2.10 BitTorrent, 2.11 Gnutella2,
+  2.12 Direct Connect. Within a line, each release raises the fourth number.
+  The first release of a line is `2.<minor>.0.0`, such as 2.8.0.0. `docs/RELEASING.md` says
+  more.
 - Release tags are `v<version>-previ.N`, pushed by name:
   `git push origin v<version>-previ.N`. Never `git push --tags`: any `v*.*.*`
   tag starts `release.yml`, and a clone may still hold the former upstream's
