@@ -238,7 +238,7 @@ BOOL CVersionChecker::ExecuteRequest()
 		CT2CA pszUtf8( strOutput, CP_UTF8 );
 		std::string jsonResponse( pszUtf8 );
 
-		boost::json::error_code ec;
+		boost::system::error_code ec;
 		boost::json::value jv = boost::json::parse( jsonResponse, ec );
 		if ( ec )
 		{
