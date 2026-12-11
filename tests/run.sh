@@ -15,7 +15,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 TESTS=(
 	cobs diagnostics g1-guess g1-trace ggep-read inflate-bound ip-lists
-	query-hash receive-budget release-notes geoip encoding packaging g1-bench
+	query-hash receive-budget release-notes geoip encoding lang-po packaging g1-bench
 )
 
 BIN="$(mktemp -d)"
@@ -77,6 +77,7 @@ test_ip-lists() {
 test_geoip()     { bash tests/geoip/run_all.sh; }
 # Also a step of msbuild.yml, on the Windows build runner.
 test_encoding()  { python3 -I tests/encoding/check-cp1252.py shareaza/Shareaza.rc setup/scripts/main.iss; }
+test_lang-po()   { python3 -I -m unittest discover -s tests/lang-po && python3 -I tests/lang-po/check_po.py; }
 test_packaging() { python3 -I -m unittest discover -v -s packaging; }
 test_g1-bench()  { python3 -m unittest discover -s tools/g1-bench/tests -t tools/g1-bench; }
 

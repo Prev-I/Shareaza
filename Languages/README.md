@@ -91,3 +91,23 @@ regenerated from a `.po` that was not merged (step 2) fails even when the
 files with either line end. A change to `default-en.xml`, a `.po` or a tool
 therefore fails the check until the committed files match what the tools
 produce, which steps 1 to 3 above guarantee when run in order.
+
+A second check needs no Windows. `tests/lang-po/check_po.py`, run by
+`lang-po-test.yml` and by `tests/run.sh lang-po`, reads every `.po` and fails
+on a translated entry that is not marked fuzzy when:
+
+- its `%` specifiers, in order, or its number of `|` separators differ from the
+  English text. `SkinTranslate` reports such an entry as "Ill-formated" and
+  writes the English text into the skin. A literal `%` before a digit, `#`, or
+  a letter that can start a printf conversion counts as a specifier, as it
+  does for `SkinTranslate`: write "100 %" or reword. The check also compares
+  the conversion letter, so `%.2f` and `%.2s` differ; `d`, `i` and `u` count
+  as one;
+- its backslashes differ from the English text. In a string-table text (refs
+  `string;N`) the client turns `\n` into a line break, so those may differ;
+  elsewhere, and for any other backslash, the client shows the text as it is;
+- it is a menu item with a tab, or a text after the tab, that the English text
+  does not have.
+
+Run it on a catalogue after editing it:
+`python3 -I tests/lang-po/check_po.py Languages/default-it.po`.

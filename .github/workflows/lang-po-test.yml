@@ -1,0 +1,32 @@
+name: Language catalogues test
+
+on:
+    pull_request:
+      paths:
+        - Languages/*.po
+        - tests/lang-po/**
+        - tests/run.sh
+        - .github/workflows/lang-po-test.yml
+    push:
+      branches:
+        - main
+      paths:
+        - Languages/*.po
+        - tests/lang-po/**
+        - tests/run.sh
+        - .github/workflows/lang-po-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    lang_po:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Check the translations in the language catalogues
+            run: bash tests/run.sh lang-po
