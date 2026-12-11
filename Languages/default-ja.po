@@ -2330,11 +2330,11 @@ msgstr "Gnutella1:"
 
 #: chomeconnectionbox;text;13
 msgid "%i ultrapeers"
-msgstr "eDonkey:"
+msgstr ""
 
 #: chomeconnectionbox;text;15
 msgid "eDonkey:"
-msgstr "接続中..."
+msgstr "eDonkey:"
 
 #: chomeconnectionbox;text;19
 msgid "DC++:"
@@ -2342,7 +2342,7 @@ msgstr "DC++:"
 
 #: chomeconnectionbox;text;23
 msgid "You have been connected for"
-msgstr "時間"
+msgstr ""
 
 #: chomeconnectionbox;text;24 chomeconnectionbox;text;26
 msgid "%i"
@@ -2350,11 +2350,11 @@ msgstr "%i"
 
 #: chomeconnectionbox;text;25
 msgid "hours and"
-msgstr "分"
+msgstr "時間"
 
 #: chomeconnectionbox;text;27
 msgid "minutes."
-msgstr ""
+msgstr "分"
 
 #: document;chomeuploadsbox string;window_uploads string;8317
 #: dialog;cuploadssettingspage column;uploads
@@ -6208,7 +6208,7 @@ msgstr "%i ファイルのメタデータを編集中です"
 
 #: string;16389
 msgid "Are you sure you want to permanently delete the %i selected file(s) ?\\n\\nThe files will be moved to your \"recycle bin\" if it is enabled."
-msgstr "選択した %1 ファイルを完全に削除して本当に宜しいですか?\\n\\n設定次第では削除したファイルが\"ごみ箱\"に移動される可能性があります"
+msgstr "選択した %i ファイルを完全に削除して本当に宜しいですか?\\n\\n設定次第では削除したファイルが\"ごみ箱\"に移動される可能性があります"
 
 #: string;16390
 msgid "You have not yet selected a media player to enqueue files with, such as Nullsoft Winamp. Would you like to select one now?\\n\\nShareaza will pass the name of the file to your selected program with the \"/ADD\" argument."
@@ -7248,7 +7248,7 @@ msgstr "ダウンロードから %I64i バイトを消去しました"
 
 #: string;18508
 msgid "Dropping download source %s for \"%s\" because queue position %i is too high."
-msgstr "ダウンロードソース %s (\"%s\") はキューの順番待ち位置が高すぎる為、破棄されました"
+msgstr "ダウンロードソース %s (\"%s\") はキューの順番待ち位置 %i が高すぎる為、破棄されました"
 
 #: string;18509
 msgid "You cannot assume this download is complete and reverify it because you do not yet have any partial verification data, such as tiger-tree volume, eDonkey hashset or BitTorrent hashset. Without verification information the download cannot be reverified."
@@ -8462,51 +8462,51 @@ msgstr "Gnutella"
 
 #: cgnutellasettingspage;control;1
 msgid "Always connect to Gnutella2"
-msgstr "Gnutella2ネットワーク:"
+msgstr "常時Gnutella2に接続する"
 
 #: cgnutellasettingspage;control;2
 msgid "Connect to Gnutella2 today"
-msgstr "常時Gnutella2に接続する"
+msgstr "今回Gnutella2に接続する"
 
 #: cgnutellasettingspage;control;3
 msgid "Optimal|Leaf|Hub"
-msgstr "今回Gnutella2に接続する"
+msgstr "自動|リーフ|ハブ"
 
 #: cgnutellasettingspage;control;4
 msgid "Always connect to Gnutella1"
-msgstr "モード:"
+msgstr ""
 
 #: cgnutellasettingspage;control;5
 msgid "Connect to Gnutella1 today"
-msgstr "自動|リーフ|ハブ"
+msgstr ""
 
 #: cgnutellasettingspage;control;6
 msgid "Optimal|Leaf|Ultrapeer"
-msgstr "G2接続(_2):"
+msgstr "自動|リーフ|ウルトラピア"
 
 #: cgnutellasettingspage;control;19
 msgid "Hub to Leaf"
-msgstr "モード:"
+msgstr "ハブ → リーフ"
 
 #: cgnutellasettingspage;control;20
 msgid "Leaf to Hub"
-msgstr "自動|リーフ|ウルトラピア"
+msgstr "リーフ → ハブ"
 
 #: cgnutellasettingspage;control;21
 msgid "Hub to Hub"
-msgstr "G1接続(_1):"
+msgstr "ハブ → ハブ"
 
 #: cgnutellasettingspage;control;23 cgnutellasettingspage;control;29
 msgid "Mode: "
-msgstr ""
+msgstr "モード:"
 
 #: cgnutellasettingspage;control;24
 msgid "G_2 Connections:"
-msgstr ""
+msgstr "G2接続(_2):"
 
 #: cgnutellasettingspage;control;25
 msgid "Leaf to Hub:"
-msgstr "ウルトラピア → リーフ:"
+msgstr ""
 
 #: cgnutellasettingspage;control;26
 msgid "Hub to Leaf:"
@@ -8518,27 +8518,27 @@ msgstr ""
 
 #: cgnutellasettingspage;control;28
 msgid "Gnutella1 Network:"
-msgstr "ピア → ピア:"
+msgstr ""
 
 #: cgnutellasettingspage;control;30
 msgid "G_1 Connections:"
-msgstr ""
+msgstr "G1接続(_1):"
 
 #: cgnutellasettingspage;control;31
 msgid "Leaf to Ultrapeer:"
-msgstr "リンク圧縮(_L):"
+msgstr ""
 
 #: cgnutellasettingspage;control;32
 msgid "Ultrapeer to Leaf:"
-msgstr "ハブ → リーフ"
+msgstr "ウルトラピア → リーフ:"
 
 #: cgnutellasettingspage;control;33
 msgid "Peer to Peer:"
-msgstr "リーフ → ハブ"
+msgstr "ピア → ピア:"
 
 #: cgnutellasettingspage;control;34
 msgid "_Link Compression:"
-msgstr "ハブ → ハブ"
+msgstr "リンク圧縮(_L):"
 
 #: cdonkeysettingspage;control;1
 msgid "Always connect to eDonkey"
@@ -9047,7 +9047,7 @@ msgstr "身体(_V):"
 
 #: cidentityprofilepage;control;8
 msgid "Male|Female"
-msgstr "|男性|女性"
+msgstr "男性|女性"
 
 #: cidentityprofilepage;control;9
 msgid "Gender:"
@@ -9211,11 +9211,11 @@ msgstr "使用言語を選択"
 
 #: dialog;cconnecttodlg
 msgid "Connect To|Browse User|Chat to User"
-msgstr "接続|ホスト参照"
+msgstr "接続|ホスト参照|チャット"
 
 #: cconnecttodlg;control;1
 msgid "Initiate a new connection to host or server:|Browse this user:|Chat to this user:"
-msgstr "ホスト又はサーバへの新規接続を開始:|このホストを参照:"
+msgstr "ホスト又はサーバへの新規接続を開始:|このホストを参照:|チャット:"
 
 #: cconnecttodlg;control;4
 msgid "Network _Protocol:"
@@ -9679,7 +9679,7 @@ msgstr "トークン挿入:"
 
 #: curlexportdlg;control;4
 msgid "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"
-msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|ファイル名|ファイル名(URI)|基本ファイル名|ファイル拡張子|ファイルサイズ|ファイルサイズ(バイト)|フォルダパス|ローカルホスト|ローカルポート"
+msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|ファイル名|ファイル名(URI)|基本ファイル名|ファイル拡張子|ファイルサイズ|ファイルサイズ(バイト)|フォルダパス|ローカルホスト|ローカルポート|Link|Link (URI)"
 
 #: curlexportdlg;control;5
 msgid "Select preset:"
@@ -10003,19 +10003,19 @@ msgstr "BitTorrentを使用して完全なファイルを共有するには、�
 
 #: ctorrentgeneralpage;control;6
 msgid " As needed| When ratio over 100%| Only when requested| Never"
-msgstr "作成者:"
+msgstr " 必要に応じて行う| 割合が100%を超えた時| 要求された場合のみ| 決して行わない"
 
 #: ctorrentgeneralpage;control;8
 msgid "Torrent _Information:"
-msgstr "コメント:"
+msgstr ""
 
 #: ctorrentgeneralpage;control;11
 msgid "By:"
-msgstr "新規ダウンロード転送の開始時期:"
+msgstr "作成者:"
 
 #: ctorrentgeneralpage;control;12
 msgid "Comments:"
-msgstr " 必要に応じて行う| 割合が100%を超えた時| 要求された場合のみ| 決して行わない"
+msgstr "コメント:"
 
 #: ctorrentgeneralpage;control;13
 msgid "Transfers:"
@@ -10023,15 +10023,15 @@ msgstr ""
 
 #: ctorrentgeneralpage;control;14
 msgid "Start new download transfers:"
-msgstr "アップロード合計:"
+msgstr "新規ダウンロード転送の開始時期:"
 
 #: ctorrentgeneralpage;control;15
 msgid "Total Uploaded:"
-msgstr "注記:"
+msgstr "アップロード合計:"
 
 #: ctorrentgeneralpage;control;16
 msgid "Notes:"
-msgstr ""
+msgstr "注記:"
 
 #: dialog;ctorrenttrackerspage
 msgid "Trackers"
@@ -10039,11 +10039,11 @@ msgstr "トラッカー"
 
 #: ctorrenttrackerspage;control;4
 msgid "Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"
-msgstr "トラッカー:"
+msgstr ""
 
 #: ctorrenttrackerspage;control;7
 msgid "Tracker:"
-msgstr "完了済み (シード):"
+msgstr "トラッカー:"
 
 #: ctorrenttrackerspage;control;8
 msgid "_Current Tracker:"
@@ -10051,15 +10051,15 @@ msgstr ""
 
 #: ctorrenttrackerspage;control;9
 msgid "Completed (Seeds):"
-msgstr "未完了:"
+msgstr "完了済み (シード):"
 
 #: ctorrenttrackerspage;control;10
 msgid "Incomplete:"
-msgstr ""
+msgstr "未完了:"
 
 #: ctorrenttrackerspage;control;11
 msgid "Tracker Mode:"
-msgstr "更新(_R)"
+msgstr ""
 
 #: dialog;cdownloadgroupdlg
 msgid "Download Group Properties"

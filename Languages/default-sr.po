@@ -2271,7 +2271,7 @@ msgstr ""
 
 #: chomelibrarybox;text;7
 msgid "Shareaza is scanning and processing"
-msgstr "%lu"
+msgstr ""
 
 #: chomelibrarybox;text;9
 msgid "files."
@@ -2279,11 +2279,11 @@ msgstr ""
 
 #: chomelibrarybox;link;10
 msgid "Click here to hash faster"
-msgstr "Klikni ovde za sporiji hash"
+msgstr ""
 
 #: chomelibrarybox;link;11
 msgid "Click here to hash slower"
-msgstr ""
+msgstr "Klikni ovde za sporiji hash"
 
 #: document;chomeconnectionbox dialog;cconnectionsettingspage
 msgid "Connection"
@@ -2330,11 +2330,11 @@ msgstr "Gnutella1:"
 
 #: chomeconnectionbox;text;13
 msgid "%i ultrapeers"
-msgstr "eDonkey:"
+msgstr ""
 
 #: chomeconnectionbox;text;15
 msgid "eDonkey:"
-msgstr "Spajam..."
+msgstr "eDonkey:"
 
 #: chomeconnectionbox;text;19
 msgid "DC++:"
@@ -2342,7 +2342,7 @@ msgstr "DC++:"
 
 #: chomeconnectionbox;text;23
 msgid "You have been connected for"
-msgstr "sati i"
+msgstr ""
 
 #: chomeconnectionbox;text;24 chomeconnectionbox;text;26
 msgid "%i"
@@ -2350,11 +2350,11 @@ msgstr "%i"
 
 #: chomeconnectionbox;text;25
 msgid "hours and"
-msgstr "minuta."
+msgstr "sati i"
 
 #: chomeconnectionbox;text;27
 msgid "minutes."
-msgstr ""
+msgstr "minuta."
 
 #: document;chomeuploadsbox string;window_uploads string;8317
 #: dialog;cuploadssettingspage column;uploads
@@ -5026,7 +5026,7 @@ msgstr ""
 
 #: string;8208
 msgid "Shareaza is creating hashes for %Iu file(s):"
-msgstr "Shareaza stvara hashes za %i datoteka:"
+msgstr "Shareaza stvara hashes za %Iu datoteka:"
 
 #: string;8223
 msgid "%i days and %i hours"
@@ -5758,7 +5758,7 @@ msgstr "Domaćin skidanja %s nema potrbnu \"%s\" datoteku."
 
 #: string;16273
 msgid "Download host %s responded with an invalid HTTP response."
-msgstr "Download host % responded with an invalid HTTP response."
+msgstr ""
 
 #: string;16274
 msgid "Download host %s responded with %s (%s)."
@@ -8461,51 +8461,51 @@ msgstr "Gnutella"
 
 #: cgnutellasettingspage;control;1
 msgid "Always connect to Gnutella2"
-msgstr "Gnutella2 Mreža:"
+msgstr "Uvek se spoji na Gnutellu2"
 
 #: cgnutellasettingspage;control;2
 msgid "Connect to Gnutella2 today"
-msgstr "Uvek se spoji na Gnutellu2"
+msgstr "Spoji se na Gnutellu2"
 
 #: cgnutellasettingspage;control;3
 msgid "Optimal|Leaf|Hub"
-msgstr "Spoji se na Gnutellu2"
+msgstr "Optimalno|Leaf|Hub"
 
 #: cgnutellasettingspage;control;4
 msgid "Always connect to Gnutella1"
-msgstr "Način Spajanja:"
+msgstr ""
 
 #: cgnutellasettingspage;control;5
 msgid "Connect to Gnutella1 today"
-msgstr "Optimalno|Leaf|Hub"
+msgstr ""
 
 #: cgnutellasettingspage;control;6
 msgid "Optimal|Leaf|Ultrapeer"
-msgstr "G_2 Veze:"
+msgstr "Optimalno|Leaf|Ultrapeer"
 
 #: cgnutellasettingspage;control;19
 msgid "Hub to Leaf"
-msgstr "Način Spajanja:"
+msgstr "Hub u Leaf"
 
 #: cgnutellasettingspage;control;20
 msgid "Leaf to Hub"
-msgstr "Optimalno|Leaf|Ultrapeer"
+msgstr "Leaf u Hub"
 
 #: cgnutellasettingspage;control;21
 msgid "Hub to Hub"
-msgstr "G_1 Veze:"
+msgstr "Hub u Hub"
 
 #: cgnutellasettingspage;control;23 cgnutellasettingspage;control;29
 msgid "Mode: "
-msgstr ""
+msgstr "Način Spajanja:"
 
 #: cgnutellasettingspage;control;24
 msgid "G_2 Connections:"
-msgstr ""
+msgstr "G_2 Veze:"
 
 #: cgnutellasettingspage;control;25
 msgid "Leaf to Hub:"
-msgstr "Ultrapeer u Leaf:"
+msgstr ""
 
 #: cgnutellasettingspage;control;26
 msgid "Hub to Leaf:"
@@ -8517,27 +8517,27 @@ msgstr ""
 
 #: cgnutellasettingspage;control;28
 msgid "Gnutella1 Network:"
-msgstr "Peer u Peer:"
+msgstr ""
 
 #: cgnutellasettingspage;control;30
 msgid "G_1 Connections:"
-msgstr ""
+msgstr "G_1 Veze:"
 
 #: cgnutellasettingspage;control;31
 msgid "Leaf to Ultrapeer:"
-msgstr "Kompresija _Linka:"
+msgstr ""
 
 #: cgnutellasettingspage;control;32
 msgid "Ultrapeer to Leaf:"
-msgstr "Hub u Leaf"
+msgstr "Ultrapeer u Leaf:"
 
 #: cgnutellasettingspage;control;33
 msgid "Peer to Peer:"
-msgstr "Leaf u Hub"
+msgstr "Peer u Peer:"
 
 #: cgnutellasettingspage;control;34
 msgid "_Link Compression:"
-msgstr "Hub u Hub"
+msgstr "Kompresija _Linka:"
 
 #: cdonkeysettingspage;control;1
 msgid "Always connect to eDonkey"
@@ -8845,7 +8845,7 @@ msgstr "Ako znate brzinu vaše veze na Internet molim da odaberete najbolju opci
 
 #: cwizardconnectionpage;control;3
 msgid "Dial up Modem|ISDN|ADSL (256K)|ADSL (512K)|ADSL (768K)|ADSL (1.5M)|ADSL (4.0M)|ADSL2 (8.0M)|ADSL2 (12.0M)|ADSL2+ (24.0M)|Cable Modem/SDSL|T1|T3|LAN|OC3"
-msgstr "| Običan Modem (56K)| ISDN| ADSL (256K)| ADSL (512K)| ADSL (768K)| ADSL (1.5M)| ADSL (4.0M)| ADSL2 (8.0M)| ADSL2 (12.0M)| ADSL2+ (24.0M)| Kablovski Modem/SDSL| T1| T3| LAN| OC3"
+msgstr "Običan Modem (56K)|ISDN|ADSL (256K)|ADSL (512K)|ADSL (768K)|ADSL (1.5M)|ADSL (4.0M)|ADSL2 (8.0M)|ADSL2 (12.0M)|ADSL2+ (24.0M)|Kablovski Modem/SDSL|T1|T3|LAN|OC3"
 
 #: cwizardconnectionpage;control;4
 msgid "Or choose the download speed:"
@@ -9046,7 +9046,7 @@ msgstr "Podaci o Polu i Starosti:"
 
 #: cidentityprofilepage;control;8
 msgid "Male|Female"
-msgstr "|Muško|Žensko"
+msgstr "Muško|Žensko"
 
 #: cidentityprofilepage;control;9
 msgid "Gender:"
@@ -9210,11 +9210,11 @@ msgstr "Odaberite Jezik"
 
 #: dialog;cconnecttodlg
 msgid "Connect To|Browse User|Chat to User"
-msgstr "Spoji se|Pogledaj šta ima"
+msgstr "Spoji se|Pogledaj šta ima|Ћаскај са корисником"
 
 #: cconnecttodlg;control;1
 msgid "Initiate a new connection to host or server:|Browse this user:|Chat to this user:"
-msgstr "Započmi novu vezu sa hostom ili serverom:|Pogledaj šta ima ovaj host:"
+msgstr "Započmi novu vezu sa hostom ili serverom:|Pogledaj šta ima ovaj host:|Ћаскај са корисником:"
 
 #: cconnecttodlg;control;4
 msgid "Network _Protocol:"
@@ -9678,7 +9678,7 @@ msgstr "Insert Token:"
 
 #: curlexportdlg;control;4
 msgid "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"
-msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port"
+msgstr ""
 
 #: curlexportdlg;control;5
 msgid "Select preset:"
@@ -9886,7 +9886,7 @@ msgstr "Export Folder-Izvezi Fasciklu"
 
 #: ccollectionexportdlg;control;1
 msgid "This feature is used to export the contents of a folder or playlist as a rich collection file.  Please select a template and press Next to continue.|Customize your collection by entering data below."
-msgstr "Ova funkcija se koristi za izvoz sadržaja album fascikle kao rich collection file."
+msgstr ""
 
 #: ccollectionexportdlg;control;3
 msgid "Template Information:"
@@ -10002,19 +10002,19 @@ msgstr "Da bi ste delili komletne(seed) datoteke koristeći BitTorrent one moraj
 
 #: ctorrentgeneralpage;control;6
 msgid " As needed| When ratio over 100%| Only when requested| Never"
-msgstr "Napravio:"
+msgstr ""
 
 #: ctorrentgeneralpage;control;8
 msgid "Torrent _Information:"
-msgstr "Komentari:"
+msgstr ""
 
 #: ctorrentgeneralpage;control;11
 msgid "By:"
-msgstr "Start new download transfers:"
+msgstr "Napravio:"
 
 #: ctorrentgeneralpage;control;12
 msgid "Comments:"
-msgstr " As needed| When ratio over 100%| Only when requested| Never"
+msgstr "Komentari:"
 
 #: ctorrentgeneralpage;control;13
 msgid "Transfers:"
@@ -10022,11 +10022,11 @@ msgstr ""
 
 #: ctorrentgeneralpage;control;14
 msgid "Start new download transfers:"
-msgstr "_Downloaders:"
+msgstr ""
 
 #: ctorrentgeneralpage;control;15
 msgid "Total Uploaded:"
-msgstr "Završeni(celi) (Seeds):"
+msgstr ""
 
 #: ctorrentgeneralpage;control;16
 msgid "Notes:"
@@ -10038,11 +10038,11 @@ msgstr "Trackers"
 
 #: ctorrenttrackerspage;control;4
 msgid "Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"
-msgstr "Tracker:"
+msgstr ""
 
 #: ctorrenttrackerspage;control;7
 msgid "Tracker:"
-msgstr "Completed (Seeds):"
+msgstr "Tracker:"
 
 #: ctorrenttrackerspage;control;8
 msgid "_Current Tracker:"
@@ -10050,7 +10050,7 @@ msgstr ""
 
 #: ctorrenttrackerspage;control;9
 msgid "Completed (Seeds):"
-msgstr "Incomplete:"
+msgstr "Završeni(celi) (Seeds):"
 
 #: ctorrenttrackerspage;control;10
 msgid "Incomplete:"
@@ -10058,7 +10058,7 @@ msgstr ""
 
 #: ctorrenttrackerspage;control;11
 msgid "Tracker Mode:"
-msgstr "_Refresh"
+msgstr ""
 
 #: dialog;cdownloadgroupdlg
 msgid "Download Group Properties"

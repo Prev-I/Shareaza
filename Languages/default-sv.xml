@@ -1624,7 +1624,7 @@
 			<item id="ImageViewer_BestFit" text="_Best Fit"/>
 			<item id="ImageViewer_ActualSize" text="_Actual Size"/>
 			<separator/>
-			<item id="ImageViewer_Refresh" text="_Refresh"/>
+			<item id="ImageViewer_Refresh" text="_Uppdatera"/>
 			<separator/>
 			<item id="ImageViewer_Close" text="_Stng"/>
 		</menu>
@@ -1858,7 +1858,7 @@
 			<text group="15" align="middle" id="G1Leaves">%i löv</text>
 			<newline group="10" gap="2"/>
 			<icon group="30" command="ID_NETWORK_ED2K"/><gap group="30" size="4"/>
-			<text group="30" align="middle" format="b">Ansluter…</text>
+			<text group="30" align="middle" format="b">eDonkey:</text>
 			<text group="31" align="middle">Inte ansluten</text>
 			<text group="32" align="middle">Ansluter…</text>
 			<text group="33" align="middle">Ansluten</text>
@@ -1872,12 +1872,12 @@
 			<group id="2">
 				<para align="center">
 					<newline gap="4"/>
-					<text>timmar och</text>
+					<text>You have been connected for</text>
 					<newline gap="0"/>
 					<text id="ConnectedHours" format="b">%i</text>
-					<text>minuter.</text>
+					<text>timmar och</text>
 					<text id="ConnectedMinutes" format="b">%i</text>
-					<text>minutes.</text>
+					<text>minuter.</text>
 				</para>
 			</group>
 		</document>
@@ -1908,7 +1908,7 @@
 				<text id="TorrentsOne" format="b">1 sådd torren</text>
 				<text id="TorrentsMany" format="b">%i sådda torrents</text>
 				<newline gap="4"/>
-				<link id="ReseedTorrent" format="bu" target="raza:command:ID_TOOLS_RESEEDTORRENT">Re-seed %s</link>
+				<link id="ReseedTorrent" format="bu" target="raza:command:ID_TOOLS_RESEEDTORRENT">Återså %s</link>
 				<newline gap="4"/>
 				<group id="1">
 					<link id="SeedTorrent" format="bu" target="raza:command:ID_TOOLS_SEEDTORRENT">Så en torrent</link>
@@ -3804,10 +3804,10 @@
 			<control caption="Anpassa Gnutella1"/>
 		</dialog>
 		<dialog name="CGnutellaSettingsPage" cookie="BuBuCoBuBuCoEdmsEdmsEdmsEdmsEdmsEdmsBuBuBuBuStBuStStStBuStBuStStStBu" caption="Gnutella">
-			<control caption="Gnutella2-nätverk:"/>
-			<control caption="(G2 rekommenderad)"/>
-			<control caption="Optimal|Leaf|Hub"/>
-			<control caption="Läge:"/>
+			<control caption="Always connect to Gnutella2"/>
+			<control caption="Anslut till Gnutella2 idag"/>
+			<control caption="Optimal|Löv|Nav"/>
+			<control caption="Always connect to Gnutella1"/>
 			<control caption="Connect to Gnutella1 today"/>
 			<control caption="Optimal|Leaf|Ultrapeer"/>
 			<control/>
@@ -3822,22 +3822,22 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption="Läge:"/>
-			<control caption="Leaf to Hub"/>
-			<control caption="G_1-anslutningar:"/>
-			<control caption="Gnutella2-nätverk:"/>
-			<control caption="Mode: "/>
-			<control caption="G_2 Connections:"/>
-			<control caption="Ultralike to löv:"/>
-			<control caption="Hub to Leaf:"/>
-			<control caption="Hub to Hub:"/>
-			<control caption="Like till like:"/>
-			<control caption="Mode: "/>
-			<control caption="G_1 Connections:"/>
-			<control caption="_Länkkomprimering:"/>
 			<control caption="Nav till löv"/>
 			<control caption="Löv till nav"/>
 			<control caption="Nav till nav"/>
+			<control caption="Gnutella2-nätverk:"/>
+			<control caption="Läge:"/>
+			<control caption="G_2-anslutningar:"/>
+			<control caption="Leaf to Hub:"/>
+			<control caption="Hub to Leaf:"/>
+			<control caption="Hub to Hub:"/>
+			<control caption="Gnutella1 Network:"/>
+			<control caption="Läge:"/>
+			<control caption="G_1-anslutningar:"/>
+			<control caption="Leaf to Ultrapeer:"/>
+			<control caption="Ultralike till löv:"/>
+			<control caption="Like till like:"/>
+			<control caption="_Länkkomprimering:"/>
 		</dialog>
 		<dialog name="CDonkeySettingsPage" cookie="BuBuBuEdmsBuEdmsBuBuBuStStBuStStBuSt" caption="eDonkey">
 			<control caption="Anslut till eDonkey idag"/>
@@ -4074,7 +4074,7 @@
 			<control/>
 			<control/>
 			<control caption="_Livuppgifter:"/>
-			<control caption="Male|Female"/>
+			<control caption="Man|Kvinna"/>
 			<control caption="Kön:"/>
 			<control/>
 			<control caption="Ålder:"/>
@@ -4150,8 +4150,8 @@
 		</dialog>
 		<dialog name="CLanguageDlg" cookie="" caption="Välj språk">
 		</dialog>
-		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Connect To|Browse User|Chat to User">
-			<control caption="Initiate a new connection to host or server:|Browse this user:|Chat to this user:"/>
+		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Anslut till|Visa värdens filer|Chatta med användare">
+			<control caption="Skapa en ny anslutning till värden eller servern:|Visa värdens filer|Chatta med användare:"/>
 			<control/>
 			<control/>
 			<control caption="Nätverks_protokoll:"/>
@@ -4601,17 +4601,17 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption=" As needed| When ratio over 100%| Only when requested| Never"/>
+			<control caption=" Efter behov| När proportionen är över 100%| Enbart vid förfrågan| Aldrig"/>
 			<control/>
-			<control caption="Kommentarer:"/>
+			<control caption="Torrent _Information:"/>
 			<control caption="Namn:"/>
 			<control caption="Skapad:"/>
-			<control caption="Påbörja ny överföring:"/>
-			<control caption="Comments:"/>
+			<control caption="Av:"/>
+			<control caption="Kommentarer:"/>
 			<control caption="Transfers:"/>
+			<control caption="Påbörja ny överföring:"/>
 			<control caption="Totalt uppladdade:"/>
 			<control caption="Anteckningar:"/>
-			<control caption="Notes:"/>
 		</dialog>
 		<dialog name="CTorrentFilesPage" cookie="Sy" caption="Filer">
 			<control/>
@@ -4621,13 +4621,13 @@
 			<control/>
 			<control/>
 			<control caption="Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"/>
-			<control caption="_Refresh"/>
-			<control/>
-			<control caption="Färdiga (Seeds):"/>
-			<control caption="_Current Tracker:"/>
-			<control caption="Ofullständiga:"/>
-			<control caption="Incomplete:"/>
 			<control caption="_Uppdatera"/>
+			<control/>
+			<control caption="Tracker:"/>
+			<control caption="_Current Tracker:"/>
+			<control caption="Färdiga (Seeds):"/>
+			<control caption="Ofullständiga:"/>
+			<control caption="Tracker Mode:"/>
 			<control/>
 			<control/>
 			<control/>

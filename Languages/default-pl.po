@@ -8965,7 +8965,7 @@ msgstr "Płeć i wiek:"
 
 #: cidentityprofilepage;control;8
 msgid "Male|Female"
-msgstr "|Mężczyzna|Kobieta"
+msgstr "Mężczyzna|Kobieta"
 
 #: cidentityprofilepage;control;9
 msgid "Gender:"
@@ -9129,11 +9129,11 @@ msgstr "Wybierz Język"
 
 #: dialog;cconnecttodlg
 msgid "Connect To|Browse User|Chat to User"
-msgstr "Połącz z|Przeglądaj Hosta"
+msgstr "Połącz z|Przeglądaj Hosta|Czat z użytkownikiem"
 
 #: cconnecttodlg;control;1
 msgid "Initiate a new connection to host or server:|Browse this user:|Chat to this user:"
-msgstr "Inicjuj nowe połączenie z hostem lub serwerem:|Przeglądaj tego hosta:"
+msgstr "Inicjuj nowe połączenie z hostem lub serwerem:|Przeglądaj tego hosta:|Czat z użytkownikiem:"
 
 #: cconnecttodlg;control;4
 msgid "Network _Protocol:"
@@ -9805,7 +9805,7 @@ msgstr "Eksportuj kolekcję"
 
 #: ccollectionexportdlg;control;1
 msgid "This feature is used to export the contents of a folder or playlist as a rich collection file.  Please select a template and press Next to continue.|Customize your collection by entering data below."
-msgstr "Ta funkcjonalność jest używana do eksportowania zawartości foldera albumu jako plik kolekcji (as a rich collection file)."
+msgstr ""
 
 #: ccollectionexportdlg;control;3
 msgid "Template Information:"

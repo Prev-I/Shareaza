@@ -9061,7 +9061,7 @@ msgstr "_Jetësore:"
 
 #: cidentityprofilepage;control;8
 msgid "Male|Female"
-msgstr "|Mashkull|Femër"
+msgstr "Mashkull|Femër"
 
 #: cidentityprofilepage;control;9
 msgid "Gender:"
@@ -9225,11 +9225,11 @@ msgstr "Zgjidheni Gjuhën"
 
 #: dialog;cconnecttodlg
 msgid "Connect To|Browse User|Chat to User"
-msgstr "Lidhuni Te|Shfletoni Hostin"
+msgstr "Lidhuni Te|Shfleto Përdoruesin|Bisedo me Përdoruesin"
 
 #: cconnecttodlg;control;1
 msgid "Initiate a new connection to host or server:|Browse this user:|Chat to this user:"
-msgstr "Nis një lidhje të re te hosti/serveri:|Shfleto këtë host:"
+msgstr ""
 
 #: cconnecttodlg;control;4
 msgid "Network _Protocol:"

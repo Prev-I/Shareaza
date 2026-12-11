@@ -2892,7 +2892,7 @@
 		<string id="16074" value="不能解析 &quot;%s&quot; 主机。"/>
 		<string id="16075" value="安全管理器拒绝来自 %s 主机的连接。"/>
 		<string id="16076" value="安全管理器禁止连接 %s 主机。"/>
-		<string id="16077" value="The address %s is already blocked by your security rules."/>
+		<string id="16077" value="您的安全策略已经屏蔽了地址 %s。"/>
 		<string id="16078" value="添加安全策略屏蔽 %s 主机。"/>
 		<string id="16079" value="您确定要断开连接吗？"/>
 		<string id="16080" value="您正运行任务计划在 '只连接 G2 ' 的模式。您是否要关闭该模式？那样所有的活动网络将会被连接。"/>
@@ -2917,7 +2917,7 @@
 		<string id="16145" value="已和 Gnutella 中的 %s 主机成功建立连接 (G%i.%i : %s)。"/>
 		<string id="16146" value="因为传输中的错误数据导致和 %s 主机的握手失败。"/>
 		<string id="16147" value="按照主机意图，关闭到 %s 主机的剩余连接 (%s 主机的 %i 端口)。"/>
-		<string id="16148" value="Connection to %s rejected (%s)."/>
+		<string id="16148" value="到 %s 主机的连接被拒绝 (%s)。"/>
 		<string id="16150" value="关闭到 %s 主机的剩余连接。"/>
 		<string id="16151" value="拒绝来自 %s 主机的连接，因为这是一个屏蔽的子端节点。"/>
 		<string id="16152" value="集端网络的 %s 主机不认可我们为集端，正在关闭连接。"/>
@@ -2990,8 +2990,8 @@
 		<string id="16272" value="目标下载主机 %s 没有要下载的 &quot;%s&quot; 文件。"/>
 		<string id="16273" value="目标下载主机 %s 的 HTTP 响应是非法的。"/>
 		<string id="16274" value="下载主机 %s 响应时伴随 %s (%s)。"/>
-		<string id="16275" value="Download host %s's version of &quot;%s&quot; has a different URN, aborting."/>
-		<string id="16276" value="Download host %s's version of &quot;%s&quot; has a different length, aborting."/>
+		<string id="16275" value="下载主机 %s 的 &quot;%s&quot; 版本有不同的 URN，正在终止。"/>
+		<string id="16276" value="下载主机 %s 的 &quot;%s&quot; 版本有着不同的长度，正在终止。"/>
 		<string id="16277" value="下载主机 %s 响应了 &quot;%s&quot; 无用的数据范围，待定。"/>
 		<string id="16278" value="到 %s 的下载连接已经丢失。"/>
 		<string id="16279" value="接收到 %s 的下载内容 (%s)。"/>
@@ -3003,7 +3003,7 @@
 		<string id="16285" value="接收到来自 %s 不必要的进入连接。"/>
 		<string id="16286" value="%s 主机正发送下载 &quot;%s&quot;，接受。"/>
 		<string id="16287" value="不能获取到 &quot;%s&quot; 更多的下载资源，因为现在没有网络连接。"/>
-		<string id="16288" value="Querying for more sources for download &quot;%s&quot; on %i connection(s)..."/>
+		<string id="16288" value="为下载 &quot;%s&quot; 在 %i 个连接中查询更多资源..."/>
 		<string id="16289" value="发送请求下载 &quot;%s&quot;..."/>
 		<string id="16290" value="下载主机 %s 相应了不同的，但是有用的范围 (%I64i-%I64i)，属于 &quot;%s&quot;。"/>
 		<string id="16291" value="移动 &quot;%s&quot; 到 &quot;%s&quot;，下载完毕。"/>
@@ -3106,17 +3106,17 @@
 		<string id="16392" value="点击连接按钮开始。"/>
 		<string id="16393" value="此文件 &quot;%s&quot; 未通过 Hash 确认测试，有可能不是您计划要下载的文件。确定要打开吗？"/>
 		<string id="16394" value="确定要移除 &quot;可能不安全&quot; 的文件吗？"/>
-		<string id="16395" value="Your downloaded files folder &quot;%s&quot; is not yet in your library.\n\nIncluding your downloaded files folder in your library makes it easier to view and organise new downloads, and lets you take advantage of advanced Shareaza features such as download verification and automatic upgrading. Placing downloaded files in your library does not necessarily require you to share them: you can choose whether or not to share files independently.\n\nWould you like to add your downloaded files folder to your library now?"/>
+		<string id="16395" value="您的下载完成文件夹 &quot;%s&quot; 不在收藏中。\n\n将下载完成文件夹包括在收藏中，查看和管理将更加容易，还可以使用 Shareaza 的验证功能和自动更新。共享放在收藏中下载文件是不必要的。您可以单独选择是否共享文件。\n\n确定马上把下载文件加入收藏中吗？"/>
 		<string id="16396" value="下载文件夹已经被添加到收藏中。您想要共享吗？"/>
 		<string id="16397" value="您确定要删除 %i 个选定的专辑文件夹吗？\n\n注意: 仅仅是删除文件夹本身，并不包括专辑文件夹。"/>
 		<string id="16398" value="Shareaza 不能把 \n\n%s\n 更名为 \n%s"/>
 		<string id="16399" value="Shareaza 不能删除 \n\n%s"/>
 		<string id="16400" value="目标文件已存在:\n\n%s\n\n您要覆盖吗？"/>
 		<string id="16401" value="显示所有文件类型"/>
-		<string id="16402" value="Shareaza 已经收到一个收集文件:\r\n\r\n&quot;%s&quot;\r\n\r\n此文件可能不是一个有效的收集文件。"/>
+		<string id="16402" value="Shareaza 已经收到一个收集文件:\n\n&quot;%s&quot;\n\n此文件可能不是一个有效的收集文件。"/>
 		<string id="16403" value="Shareaza 已经将收集文件 &quot;%s&quot; 添加到您的收藏中。"/>
 		<string id="16404" value="Shareaza 不能安装收集文件 &quot;%s&quot; 通过复制它到文件夹 &quot;%s&quot;。"/>
-		<string id="16406" value="您要下载此收集中的所有文件吗？\r\n\r\n选择取消以停止任何进一步的提示。"/>
+		<string id="16406" value="您要下载此收集中的所有文件吗？\n\n选择取消以停止任何进一步的提示。"/>
 		<string id="16407" value="您要防止此收集提示您下载的任何文件吗？"/>
 		<string id="16408" value="复制 URI(_U)"/>
 		<string id="16409" value="导出 URI(_U)..."/>
@@ -3965,7 +3965,7 @@
 		<dialog name="CWizardConnectionPage" cookie="StStCoStCoStCoStCoStms" caption="欢迎使用 Shareaza [1/6]">
 			<control caption="为获得最佳效果，Shareaza 必须知道您的互联网连接。"/>
 			<control caption="Choose the type of your Internet connection:"/>
-			<control caption="Dial up Modem|ISDN|ADSL (256K)|ADSL (512K)|ADSL (768K)|ADSL (1.5M)|ADSL (4.0M)|ADSL2 (8.0M)|ADSL2 (12.0M)|ADSL2+ (24.0M)|Cable Modem/SDSL|T1|T3|LAN|OC3"/>
+			<control caption="调制解调器拨号|ISDN|ADSL (256K)|ADSL (512K)|ADSL (768K)|ADSL (1.5M)|ADSL (4.0M)|ADSL2 (8.0M)|ADSL2 (12.0M)|ADSL2+ (24.0M)|Cable Modem/SDSL|T1|T3|LAN|OC3"/>
 			<control caption="Or choose the download speed:"/>
 			<control/>
 			<control caption="and the upload speed:"/>
@@ -4026,7 +4026,7 @@
 		<dialog name="CDonkeyImportDlg" cookie="StBuBuEdBu" caption="导入 edonkey 下载">
 			<control caption="Shareaza 检测到您已安装了其他的电驴程序〉您是否要导入所有未完成的下载到 Shareaza ？"/>
 			<control caption="是"/>
-			<control caption="No|Cancel"/>
+			<control caption="否|取消"/>
 			<control/>
 			<control caption="关闭"/>
 		</dialog>
@@ -4054,7 +4054,7 @@
 			<control/>
 			<control/>
 			<control caption="基本信息(_V):"/>
-			<control caption="Male|Female"/>
+			<control caption="男|女"/>
 			<control caption="性别:"/>
 			<control/>
 			<control caption="年龄:"/>
@@ -4130,8 +4130,8 @@
 		</dialog>
 		<dialog name="CLanguageDlg" cookie="" caption="选择语言">
 		</dialog>
-		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Connect To|Browse User|Chat to User">
-			<control caption="Initiate a new connection to host or server:|Browse this user:|Chat to this user:"/>
+		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="连接到|浏览用户|与用户聊天">
+			<control caption="初始化新的连接到主机或服务器:|浏览该用户:|与用户聊天:"/>
 			<control/>
 			<control/>
 			<control caption="网络协议(_P):"/>
@@ -4411,11 +4411,11 @@
 			<control caption="您已经选择 %lu 个文件作为 Shareaza 支持的 URI 导出。请为这些 URI 选择格式，并单击保存:"/>
 			<control/>
 			<control caption="插入标记:"/>
-			<control caption="Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"/>
-			<control caption="Select preset:"/>
+			<control caption="Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|文件名|文件名 (URI)|基础文件名|文件扩展名|文件大小|文件大小 (字节)|文件夹路径|本地主机|本地端口|Link|Link (URI)"/>
+			<control caption="选择预设:"/>
 			<control caption="Magnet|eDonkey|Magnet HTML|eDonkey HTML"/>
 			<control caption="复制(_C)"/>
-			<control caption="复制(_C)"/>
+			<control caption="_Save..."/>
 			<control/>
 			<control caption="取消"/>
 		</dialog>
@@ -4504,10 +4504,10 @@
 			<control caption="取消"/>
 			<control/>
 			<control caption="Shareaza 能够记住此文件，当您再次搜索到它时将会给予提示。请选择删除此文件的原因:"/>
-			<control caption="我不想添加注释。"/>
-			<control caption="这个文件名不正确，可能会产生误导。"/>
+			<control caption="Create a ghost file"/>
+			<control caption="The reason for deleting:"/>
 			<control caption="Just deleting, keep my comments|This file is named incorrectly, and could be misleading|This file is of very poor quality|This file is a fake, or is corrupt or somehow unusable|Replace my comments with the new ones"/>
-			<control caption="这个文件是假的，损坏或者不可用。"/>
+			<control caption="File rating:"/>
 			<control caption="(未评级)|假的/损坏/误导|差的|一般|不错|很好|极棒"/>
 			<control caption="您可以输入一段简短的记录来描述您为什么删除这个文件："/>
 			<control/>

@@ -2227,9 +2227,9 @@
 		<document name="GeneralHelp.AdultFilter">
 			<text format="b">Erotikfitler aktiviert</text>
 			<newline gap="8"/>
-			<text>Please note that (as with any automated filter) it may not be 100% effective at
-			screening content. It is designed simply to filter out excess unwanted results, rather than 
-			as a 100% safe block.</text>
+			<text>Bitte beachten Sie, dass dieser Filter (wie jeder automatische Filter) nicht mit 100-prozentiger Genauigkeit arbeiten kann.
+		Er wurde entwickelt, um übermäßige, ungewollte Spam-Suchergebnisse herauszufiltern und nicht als eine
+		100-prozentig sichere Blockade.</text>
 			<newline gap="8"/>
 			<text>Wenn Kinder das Internet nutzen (inklusive P2P), sollte dies immer von den Eltern überwacht werden.</text>
 		</document>
@@ -2276,7 +2276,7 @@
 			<text>Diese Suche ist schlecht formuliert und wird nicht richtig funktionieren.
 		Die Suche sollte, falls möglich, mehrere Wörter und/oder ein Schema beinhalten.
 		Auch sollten sie nicht nur aus ausgeschlossenen Wörtern oder Zahlen bestehen 
-	\oder zu Allgemein sein. Auch zu kurze Suchanfragen können nicht behandelt werden.</text>
+		oder zu Allgemein sein. Auch zu kurze Suchanfragen können nicht behandelt werden.</text>
 			<newline gap="8"/>
 			<text>Die meisten Clients im Netzwerk ignorieren zum Beispiel die Suche nach allen
 		 MP3-Dateien, da diese nicht spezifisch genug ist und zu viele Resultate generiert.</text>
@@ -3204,7 +3204,7 @@
 		<string id="16815" value="UPnP-Host-Service ist nicht gestartet. Dieser Dienst wird benötigt, um die Installation durchzuführen.\nEs ist erforderlich, dass der Startup-Typ dieses Dienstes auf Automatisch eingestellt ist."/>
 		<string id="16816" value="eDonkey-Clients benutzen meist nicht-lineare Warteschlangen. Hohe Warteschlangenpositionen bedeuten nicht unbedingt lange Wartezeiten. Wenn Sie die Maximale Warteschlangenlänge zu strikt einstellen, könnten Sie Probleme bekommen, Dateien herunterzuladen.\nSind Sie sicher, dass Sie die Maximale Warteschlangenposition auf diesen Wert setzen wollen?"/>
 		<string id="16817" value="Windows unterstützt keine Dateipfade länger als 256 Zeichen.\nBitte wählen Sie einen Ordner mit einem kürzeren Pfad."/>
-		<string id="16818" value="Das Verzeichnis für unvollständige Dateien darf sich nicht im Downloadverzeichnis befinden."/>
+		<string id="16818" value="The complete and incomplete folders should not be the same"/>
 		<string id="16819" value="The incomplete files folder should not be in the library, as it would reduce performance. Incomplete files may be shared directly from the transfers window."/>
 		<string id="16864" value="Service-Provider abfragen..."/>
 		<string id="16865" value="Service-Provider &quot;%s&quot; abfragen..."/>
@@ -3382,8 +3382,8 @@
 		<string id="18510" value="Sind Sie sicher, dass Sie diesen Download als komplett annehmen und neu verifizieren wollen?  Die ganze Datei wird untersucht und Shareaza wird die Teile akzeptieren, die die Verifizierung bestehen und die, die sie nicht bestehen neu herunterladen."/>
 		<string id="18511" value="Sie wollen Änderungen an der Dateigröße vornehmen. Sind Sie sicher, dass Sie die Dateigröße dieses Downloads ändern wollen?"/>
 		<string id="18512" value="Download abbrechen aber unvollstaendige Datei(en) behalten"/>
-		<string id="18513" value="You have typed an %s hash value, however it is invalid. Please check it and try again."/>
-		<string id="18514" value="You have provided an %s hash value which is different to the one currently associated with this download. Are you sure you want to change the %s hash now?"/>
+		<string id="18513" value="Sie haben einen ungültigen %s-Hash angegeben. Bitte überprüfen Sie Ihre Eingabe und versuchen Sie es erneut."/>
+		<string id="18514" value="Sie haben einen %s-Hash eingegeben, der sich von dem unterscheidet, der zur Zeit mit diesem Download verknüpft ist. Sind Sie sicher, dass Sie den %s-Hash jetzt ändern wollen?"/>
 		<string id="18515" value="Der ausgewählte Download ist gerade in Bearbeitung. Bitte versuchen Sie es später erneut."/>
 		<string id="19000" value="Remote-Zugriff ist deaktiviert."/>
 		<string id="19001" value="Sie müssen Benutzername und Passwort angeben."/>
@@ -4459,7 +4459,7 @@
 			<control caption="Abbrechen"/>
 		</dialog>
 		<dialog name="CWarningsDlg" cookie="StStStStStStBu" caption="Shareaza respektiert seine Benutzer">
-			<control caption="Did you know Shareaza is a 100% free product?"/>
+			<control caption="Wussten Sie, dass Shareaza 100-prozentig kostenlose Software ist?"/>
 			<control caption="Shareaza enthält KEINE weder Spy-, noch Adware und auch keine Software Dritter. Es zeigt weder Werbung oder Popups an.{n}{n}Sollten Sie Werbung oder Popups sehen, während Sie Shareaza benutzen, können Sie sicher sein, dass diese nicht von Shareaza stammen."/>
 			<control caption="Leider installieren viele andere Programme unerwünschte Adware oder Spyware. Falls Sie etwas Verdächtiges beobachten, können Sie ihren PC mit einem Anti-Spyware-Programm überprüfen."/>
 			<control caption="Shareaza ist kostenlos und kann von jedem auf http://shareaza.sourceforge.net/ heruntergeladen werden. Wenn Sie jemandem Geld für Shareaza bezahlt haben, sollten Sie dieses sofort zurückverlangen."/>

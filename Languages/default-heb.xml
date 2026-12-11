@@ -1624,7 +1624,7 @@
 			<item id="ImageViewer_BestFit" text="_Best Fit"/>
 			<item id="ImageViewer_ActualSize" text="_Actual Size"/>
 			<separator/>
-			<item id="ImageViewer_Refresh" text="_Refresh"/>
+			<item id="ImageViewer_Refresh" text="רענן"/>
 			<separator/>
 			<item id="ImageViewer_Close" text="_סגור"/>
 		</menu>
@@ -1858,7 +1858,7 @@
 			<text group="15" align="middle" id="G1Leaves">‪  ענפי קו‎ %i.</text>
 			<newline group="10" gap="2"/>
 			<icon group="30" command="ID_NETWORK_ED2K"/><gap group="30" size="4"/>
-			<text group="30" align="middle" format="b">מתחבר...</text>
+			<text group="30" align="middle" format="b">אידונקי:</text>
 			<text group="31" align="middle">מנותק.</text>
 			<text group="32" align="middle">מתחבר...</text>
 			<text group="33" align="middle">מחובר.</text>
@@ -1872,12 +1872,12 @@
 			<group id="2">
 				<para align="center">
 					<newline gap="4"/>
-					<text>שעות ו-</text>
+					<text>You have been connected for</text>
 					<newline gap="0"/>
 					<text id="ConnectedHours" format="b">%i</text>
-					<text>דקות.</text>
+					<text>שעות ו-</text>
 					<text id="ConnectedMinutes" format="b">%i</text>
-					<text>minutes.</text>
+					<text>דקות.</text>
 				</para>
 			</group>
 		</document>
@@ -3805,12 +3805,12 @@
 			<control caption="קבע הגדרות לגנוטלה1"/>
 		</dialog>
 		<dialog name="CGnutellaSettingsPage" cookie="BuBuCoBuBuCoEdmsEdmsEdmsEdmsEdmsEdmsBuBuBuBuStBuStStStBuStBuStStStBu" caption="גונטלה">
-			<control caption=":רשת גנוטלה2"/>
 			<control caption="תמיד התחבר לגנוטלה2"/>
-			<control caption="Optimal|Leaf|Hub"/>
-			<control caption=":מצב"/>
+			<control caption="התחבר אל גנוטלה2 היום"/>
+			<control caption="אופטימלי|קו ענף|מוקד"/>
+			<control caption="Always connect to Gnutella1"/>
 			<control caption="Connect to Gnutella1 today"/>
-			<control caption="Optimal|Leaf|Ultrapeer"/>
+			<control caption="אופטימלי|קו ענף|Ultrapeer"/>
 			<control/>
 			<control/>
 			<control/>
@@ -3823,22 +3823,22 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption=":מצב"/>
-			<control caption="Leaf to Hub"/>
-			<control caption=":חיבורי גנוטלה1"/>
-			<control caption=":רשת גנוטלה2"/>
-			<control caption="Mode: "/>
-			<control caption="G_2 Connections:"/>
-			<control caption="אל קו ענף Ultrapeer"/>
-			<control caption="Hub to Leaf:"/>
-			<control caption="Hub to Hub:"/>
-			<control caption="Peer אל Peer"/>
-			<control caption="Mode: "/>
-			<control caption="G_1 Connections:"/>
-			<control caption=":כיווץ קישור"/>
 			<control caption="מוקד אל קו ענף"/>
 			<control caption="קו ענף אל מוקד"/>
 			<control caption="מוקד אל מוקד"/>
+			<control caption=":רשת גנוטלה2"/>
+			<control caption=":מצב"/>
+			<control caption=":חיבורי גנוטלה2"/>
+			<control caption="Leaf to Hub:"/>
+			<control caption="Hub to Leaf:"/>
+			<control caption="Hub to Hub:"/>
+			<control caption="Gnutella1 Network:"/>
+			<control caption=":מצב"/>
+			<control caption=":חיבורי גנוטלה1"/>
+			<control caption="Leaf to Ultrapeer:"/>
+			<control caption="Ultrapeer to Leaf:"/>
+			<control caption="Peer אל Peer"/>
+			<control caption=":כיווץ קישור"/>
 		</dialog>
 		<dialog name="CDonkeySettingsPage" cookie="BuBuBuEdmsBuEdmsBuBuBuStStBuStStBuSt" caption="‪אי-דונקי 2000">
 			<control caption="התחבר לרשת אידונקי"/>
@@ -3894,7 +3894,7 @@
 		<dialog name="CSkinsSettingsPage" cookie="SyBuStStStStStEdBuBuBu" caption="מעטפות">
 			<control/>
 			<control caption=":מידע על המעטפות"/>
-			<control caption=" - תוסף"/>
+			<control caption="Name:"/>
 			<control caption="..."/>
 			<control caption=" - עורך"/>
 			<control caption="..."/>
@@ -3907,7 +3907,7 @@
 		<dialog name="CPluginsSettingsPage" cookie="SyBuStStStEdBuBu" caption="תוספים">
 			<control/>
 			<control caption=":מידע על התוסף"/>
-			<control caption=" - תוסף"/>
+			<control caption="Name:"/>
 			<control caption="..."/>
 			<control caption=":מידע נוסף"/>
 			<control/>
@@ -4075,7 +4075,7 @@
 			<control/>
 			<control/>
 			<control caption=":מין וגיל"/>
-			<control caption="Male|Female"/>
+			<control caption="זכר|נקבה"/>
 			<control caption=":מין"/>
 			<control/>
 			<control caption=":גיל"/>
@@ -4151,8 +4151,8 @@
 		</dialog>
 		<dialog name="CLanguageDlg" cookie="" caption="בחר שפה">
 		</dialog>
-		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Connect To|Browse User|Chat to User">
-			<control caption="Initiate a new connection to host or server:|Browse this user:|Chat to this user:"/>
+		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="התחבר אל|סייר במידע משתמש|שוחח עם משתמש">
+			<control caption=":צור חיבור חדש עם כתובת המשתמש או השרת|סייר במידע המשתמש|שוחח עם משתמש"/>
 			<control/>
 			<control/>
 			<control caption=":פרוטוקול רשת"/>
@@ -4270,7 +4270,7 @@
 		<dialog name="CFileCommentsPage" cookie="StStCoStEdEd" caption="הביקורת שלי">
 			<control caption="הדירוג שלי"/>
 			<control caption="הדירוג שלי לקובץ - "/>
-			<control caption="(No Rating)|Fake/Corrupt/Misleading|Poor|Average|Good|Very Good|Excellent"/>
+			<control caption="ללא דירוג|זיוף/שגוי/מטעה|גרוע|ממוצע|טוב|טוב מאוד|מעולה"/>
 			<control caption="הביקורת והתגובות שלי"/>
 			<control/>
 			<control/>
@@ -4529,7 +4529,7 @@
 			<control caption="The reason for deleting:"/>
 			<control caption="Just deleting, keep my comments|This file is named incorrectly, and could be misleading|This file is of very poor quality|This file is a fake, or is corrupt or somehow unusable|Replace my comments with the new ones"/>
 			<control caption="File rating:"/>
-			<control caption="(No Rating)|Fake/Corrupt/Misleading|Poor|Average|Good|Very Good|Excellent"/>
+			<control caption="ללא דירוג|זיוף/שגוי/מטעה|גרוע|ממוצע|טוב|טוב מאוד|מעולה"/>
 			<control caption=":הינך יכול לכתוב הערה קצרה המתארת מדוע הקובץ לא טוב"/>
 			<control/>
 		</dialog>
@@ -4537,7 +4537,7 @@
 			<control caption=".אפשרות זו נועדה לייצא את התכנים של תיקיית האלבום כקובץ אוסף מתקדם. אנא בחר תבנית ולחץ הבא כדי להמשיך. |התאם אישית את האוסף שלך על ידי הכנסת המידע מטה."/>
 			<control/>
 			<control caption="מידע התבנית:"/>
-			<control caption=" - תוסף"/>
+			<control caption="Name:"/>
 			<control caption="..."/>
 			<control caption=" - עורך"/>
 			<control caption="..."/>
@@ -4602,16 +4602,16 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption=" As needed| When ratio over 100%| Only when requested| Never"/>
+			<control caption="לפי הצורך|כשהיחס העברות מעל 100%|רק כשמתבקש|אף פעם"/>
 			<control/>
-			<control caption=":הערות"/>
-			<control caption=" - תוסף"/>
+			<control caption="Torrent _Information:"/>
+			<control caption="Name:"/>
 			<control caption=":נוצר"/>
-			<control caption=":התחל העברות של הורדה חדשה"/>
-			<control caption="Comments:"/>
+			<control caption=":לפי"/>
+			<control caption=":הערות"/>
 			<control caption="Transfers:"/>
+			<control caption=":התחל העברות של הורדה חדשה"/>
 			<control caption="Total Uploaded:"/>
-			<control caption="Notes:"/>
 			<control caption="Notes:"/>
 		</dialog>
 		<dialog name="CTorrentFilesPage" cookie="Sy" caption="קבצים">
@@ -4622,13 +4622,13 @@
 			<control/>
 			<control/>
 			<control caption="Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"/>
-			<control caption="_Refresh"/>
-			<control/>
-			<control caption="Completed (Seeds):"/>
-			<control caption="_Current Tracker:"/>
-			<control caption="Incomplete:"/>
-			<control caption="Incomplete:"/>
 			<control caption="רענן"/>
+			<control/>
+			<control caption=":גשש"/>
+			<control caption="_Current Tracker:"/>
+			<control caption="Completed (Seeds):"/>
+			<control caption="Incomplete:"/>
+			<control caption="Tracker Mode:"/>
 			<control/>
 			<control/>
 			<control/>

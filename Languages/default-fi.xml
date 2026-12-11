@@ -1821,10 +1821,10 @@
 					<newline gap="8"/>
 				</group>
 				<group id="3">
-					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Klikkaa tähän käsitelläksesi hitaammin</link>
+					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Click here to hash faster</link>
 				</group>
 				<group id="4">
-					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Click here to hash slower</link>
+					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Klikkaa tähän käsitelläksesi hitaammin</link>
 				</group>
 			</para>
 		</document>
@@ -1858,7 +1858,7 @@
 			<text group="15" align="middle" id="G1Leaves">%i lehteä</text>
 			<newline group="10" gap="2"/>
 			<icon group="30" command="ID_NETWORK_ED2K"/><gap group="30" size="4"/>
-			<text group="30" align="middle" format="b">Yhdistetään...</text>
+			<text group="30" align="middle" format="b">eDonkey:</text>
 			<text group="31" align="middle">Ei Yhdistetty</text>
 			<text group="32" align="middle">Yhdistetään...</text>
 			<text group="33" align="middle">Yhdistetty</text>
@@ -1872,12 +1872,12 @@
 			<group id="2">
 				<para align="center">
 					<newline gap="4"/>
-					<text>tuntia ja</text>
+					<text>You have been connected for</text>
 					<newline gap="0"/>
 					<text id="ConnectedHours" format="b">%i</text>
-					<text>minuuttia.</text>
+					<text>tuntia ja</text>
 					<text id="ConnectedMinutes" format="b">%i</text>
-					<text>minutes.</text>
+					<text>minuuttia.</text>
 				</para>
 			</group>
 		</document>

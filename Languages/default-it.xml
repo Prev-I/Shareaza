@@ -571,7 +571,7 @@
 				</menu>
 				<separator/>
 				<item id="ID_NETWORK_CONNECT_TO" text="Connetti a..." shortcut="Ctrl+T"/>
-				<item id="ID_NETWORK_BROWSE_TO" text="Esplora host..."/>
+				<item id="ID_NETWORK_BROWSE_TO" text="Esplora utente..."/>
 				<item id="ID_NETWORK_CHAT_TO" text="Chat to _User..."/>
 				<separator/>
 				<item id="ID_NETWORK_AUTO_CLOSE" text="Esci al termine dei trasferimenti"/>
@@ -672,7 +672,7 @@
 				<item id="ID_NETWORK_DISCONNECT" text="Disconnetti"/>
 				<separator/>
 				<item id="ID_NETWORK_CONNECT_TO" text="Connetti a..." shortcut="Ctrl+T"/>
-				<item id="ID_NETWORK_BROWSE_TO" text="Esplora host..."/>
+				<item id="ID_NETWORK_BROWSE_TO" text="Esplora utente..."/>
 				<item id="ID_NETWORK_CHAT_TO" text="Chat to _User..."/>
 				<separator/>
 				<menu text="Scegli le _reti">
@@ -1847,18 +1847,18 @@
 			<text group="22" align="middle">Connessione...</text>
 			<text group="23" align="middle">Connesso</text>
 			<text group="24" align="middle" id="G2Hubs">%i hub</text>
-			<text group="25" align="middle" id="G2Leaves">%i permessi</text>
+			<text group="25" align="middle" id="G2Leaves">%i leaf</text>
 			<newline group="20" gap="2"/>
 			<icon group="10" command="ID_NETWORK_G1"/><gap group="10" size="4"/>
 			<text group="10" align="middle" format="b">Gnutella1:</text>
 			<text group="11" align="middle">Disconnesso</text>
 			<text group="12" align="middle">Connessione...</text>
 			<text group="13" align="middle">Connesso</text>
-			<text group="14" align="middle" id="G1Hubs">%i ultrapeers</text>
-			<text group="15" align="middle" id="G1Leaves">%i permessi</text>
+			<text group="14" align="middle" id="G1Hubs">%i ultrapeer</text>
+			<text group="15" align="middle" id="G1Leaves">%i leaf</text>
 			<newline group="10" gap="2"/>
 			<icon group="30" command="ID_NETWORK_ED2K"/><gap group="30" size="4"/>
-			<text group="30" align="middle" format="b">Connessione...</text>
+			<text group="30" align="middle" format="b">eDonkey:</text>
 			<text group="31" align="middle">Disconnesso</text>
 			<text group="32" align="middle">Connessione...</text>
 			<text group="33" align="middle">Connesso</text>
@@ -1872,12 +1872,12 @@
 			<group id="2">
 				<para align="center">
 					<newline gap="4"/>
-					<text>ore e</text>
+					<text>Sei connesso da</text>
 					<newline gap="0"/>
 					<text id="ConnectedHours" format="b">%i</text>
-					<text>minuti.</text>
+					<text>ore e</text>
 					<text id="ConnectedMinutes" format="b">%i</text>
-					<text>minutes.</text>
+					<text>minuti.</text>
 				</para>
 			</group>
 		</document>
@@ -2801,7 +2801,7 @@
 		<string id="8149" value="Cerca questo tipo di file:"/>
 		<string id="8150" value="Ricerca su:"/>
 		<string id="8151" value="Trovati:"/>
-		<string id="8152" value="%lu hub, %lu permessi"/>
+		<string id="8152" value="%lu hub, %lu leaf"/>
 		<string id="8153" value="Nessuna ricerca in corso"/>
 		<string id="8154" value="Nessun file trovato"/>
 		<string id="8155" value="%lu file su %lu richiesta|%lu file su %lu richieste|%lu file su %lu richieste"/>
@@ -2812,7 +2812,7 @@
 		<string id="8160" value="Connessione con l'host in corso..."/>
 		<string id="8161" value="Richiesta push inviata, in attesa di connessione..."/>
 		<string id="8162" value="Connesso, richiesta della lista dei file in corso..."/>
-		<string id="8163" value="Downloading browse response (%2.f%%)..."/>
+		<string id="8163" value="Trasferimento della lista dei file in corso (%2.f%%)..."/>
 		<string id="8164" value="Impossibile connettersi all'host per esaminare i file."/>
 		<string id="8165" value="Impossibile scaricare la lista dei file. Questo host potrebbe non supportare l'esplorazione."/>
 		<string id="8166" value="Cerca su questa rete:"/>
@@ -3017,7 +3017,7 @@
 		<string id="16279" value="Contenuto del download dall'host %s (%s) in ricezione."/>
 		<string id="16280" value="L'host di download %s è occupato, nuovo tentativo tra %i secondi."/>
 		<string id="16281" value="Desideri annullare &quot;%s&quot;?\n\nUna volta che il download è stato annullato, non potrà essere più ripristinato."/>
-		<string id="16282" value="Aborting download of &quot;%s&quot; from %s (%s), network disabled."/>
+		<string id="16282" value="Download di &quot;%s&quot; da %s (%s) annullato, rete disabilitata."/>
 		<string id="16283" value="Il file &quot;%s&quot; si sta già scaricando, verrà aggiunto alle fonti."/>
 		<string id="16284" value="Richiesta GIV malformattata %s ricevuta, chiusura della connessione."/>
 		<string id="16285" value="Richiesta GIV sconosciuto da %s ricevuto, chiusura della connessione."/>
@@ -3026,14 +3026,14 @@
 		<string id="16288" value="Richiesta di ulteriori fonti per il download &quot;%s&quot; su %i connessione(i) effettuata..."/>
 		<string id="16289" value="Invio della richiesta di push per il download &quot;%s&quot; in corso..."/>
 		<string id="16290" value="L'host di download %s ha risposto con un differente, ma utile range (%I64i-%I64i) di &quot;%s&quot;."/>
-		<string id="16291" value="Moved &quot;%s&quot; to &quot;%s&quot;, download complete."/>
-		<string id="16292" value="Couldn't move download &quot;%s&quot; to &quot;%s&quot;. Check that the incomplete file is not in use, and that your downloads folder exists and is writable."/>
+		<string id="16291" value="Spostato &quot;%s&quot; su &quot;%s&quot;, download completato."/>
+		<string id="16292" value="Non posso spostare il download &quot;%s&quot; su &quot;%s&quot;. Verifica se il file incompleto non è in uso e che la tua cartella dei download esista e che vi si possa scrivere."/>
 		<string id="16293" value="Risoluzione &quot;%s&quot; per scaricare &quot;%s&quot; in corso..."/>
 		<string id="16294" value="Impossibile risolvere &quot;%s&quot;."/>
 		<string id="16295" value="Avvio del download &quot;%s&quot; rimuovendo le protezioni di banda."/>
 		<string id="16296" value="Download di &quot;%s&quot; verificato con successo."/>
 		<string id="16297" value="ATTENZIONE: Verifica fallita per il download di &quot;%s&quot;, potrebbe non essere il file che volevi scaricare!"/>
-		<string id="16298" value="Download host %s is busy, waiting in queue at position #%i of %i (&quot;%s&quot;)."/>
+		<string id="16298" value="L'host di download %s è occupato, attesa in coda alla posizione #%i di %i (&quot;%s&quot;)."/>
 		<string id="16299" value="Desideri annullare tutti i download sospesi? Una volta che un download è stato annullato dalla finestra dei Download, non può essere più ripristinato."/>
 		<string id="16300" value="Desideri annullare il download &quot;%s&quot;?"/>
 		<string id="16301" value="Richiesta del tiger-tree per &quot;%s&quot; da %s in corso..."/>
@@ -3822,7 +3822,7 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption="Hub a Leaf:"/>
+			<control caption="Hub a Leaf"/>
 			<control caption="Leaf a Hub"/>
 			<control caption="Hub a Hub:"/>
 			<control caption="Rete Gnutella2:"/>
@@ -4074,7 +4074,7 @@
 			<control/>
 			<control/>
 			<control caption="_Principali:"/>
-			<control caption="Male|Female"/>
+			<control caption="Maschio|Femmina"/>
 			<control caption="Sesso:"/>
 			<control/>
 			<control caption="Età:"/>
@@ -4150,8 +4150,8 @@
 		</dialog>
 		<dialog name="CLanguageDlg" cookie="" caption="Seleziona lingua">
 		</dialog>
-		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Connect To|Browse User|Chat to User">
-			<control caption="Initiate a new connection to host or server:|Browse this user:|Chat to this user:"/>
+		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Connetti a|Esplora utente|Chat con l'utente">
+			<control caption="Avvia una nuova connessione con l'host o il server:|Esplora questo utente:|Chatta con questo utente:"/>
 			<control/>
 			<control/>
 			<control caption="_Protocollo rete:"/>
@@ -4620,7 +4620,7 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption="Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"/>
+			<control caption="Disabilitato|Tracker singolo|Multi-tracker|Multi-tracker (bloccato)"/>
 			<control caption="_Aggiorna"/>
 			<control/>
 			<control caption="Tracker:"/>
@@ -4746,7 +4746,7 @@
 			<column from="Bandwidth" to="Banda"/>
 			<column from="Total" to="Totale"/>
 			<column from="Flow" to="Flusso"/>
-			<column from="Leaves" to="Permessi"/>
+			<column from="Leaves" to="Leaf"/>
 			<column from="Mode" to="Modalità"/>
 			<column from="Client" to="Client"/>
 			<column from="Name" to="Nome"/>

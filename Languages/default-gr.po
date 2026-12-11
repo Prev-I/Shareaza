@@ -2330,11 +2330,11 @@ msgstr "Gnutella:"
 
 #: chomeconnectionbox;text;13
 msgid "%i ultrapeers"
-msgstr "ED2K:"
+msgstr ""
 
 #: chomeconnectionbox;text;15
 msgid "eDonkey:"
-msgstr "Σύνδεση..."
+msgstr "ED2K:"
 
 #: chomeconnectionbox;text;19
 msgid "DC++:"
@@ -2342,7 +2342,7 @@ msgstr "DC++:"
 
 #: chomeconnectionbox;text;23
 msgid "You have been connected for"
-msgstr "ώρες και"
+msgstr ""
 
 #: chomeconnectionbox;text;24 chomeconnectionbox;text;26
 msgid "%i"
@@ -2350,11 +2350,11 @@ msgstr "%i"
 
 #: chomeconnectionbox;text;25
 msgid "hours and"
-msgstr "λεπτά."
+msgstr "ώρες και"
 
 #: chomeconnectionbox;text;27
 msgid "minutes."
-msgstr ""
+msgstr "λεπτά."
 
 #: document;chomeuploadsbox string;window_uploads string;8317
 #: dialog;cuploadssettingspage column;uploads
@@ -8474,51 +8474,51 @@ msgstr "G2 & G1"
 
 #: cgnutellasettingspage;control;1
 msgid "Always connect to Gnutella2"
-msgstr "Δίκτυο Gnutella2:"
+msgstr "Πάντα σύνδεση στο Gnutella2"
 
 #: cgnutellasettingspage;control;2
 msgid "Connect to Gnutella2 today"
-msgstr "Πάντα σύνδεση στο Gnutella2"
+msgstr "Σύνδεση στο Gnutella2 σήμερα"
 
 #: cgnutellasettingspage;control;3
 msgid "Optimal|Leaf|Hub"
-msgstr "Σύνδεση στο Gnutella2 σήμερα"
+msgstr "Βέλτιστη|Φύλλου|Κόμβου"
 
 #: cgnutellasettingspage;control;4
 msgid "Always connect to Gnutella1"
-msgstr "Λειτουργία:"
+msgstr ""
 
 #: cgnutellasettingspage;control;5
 msgid "Connect to Gnutella1 today"
-msgstr "Βέλτιστη|Φύλλου|Κόμβου"
+msgstr ""
 
 #: cgnutellasettingspage;control;6
 msgid "Optimal|Leaf|Ultrapeer"
-msgstr "Όριο αριθμού συνδέσεων G_2:"
+msgstr "Βέλτιστη|Φύλλου|Ultrapeer"
 
 #: cgnutellasettingspage;control;19
 msgid "Hub to Leaf"
-msgstr "Λειτουργία:"
+msgstr "Κόμβου σε Φύλλο"
 
 #: cgnutellasettingspage;control;20
 msgid "Leaf to Hub"
-msgstr "Βέλτιστη|Φύλλου|Ultrapeer"
+msgstr "Φύλλου σε  Κόμβο"
 
 #: cgnutellasettingspage;control;21
 msgid "Hub to Hub"
-msgstr "Όριο αριθμού συνδέσεων G_1:"
+msgstr "Κόμβου σε Κόμβο"
 
 #: cgnutellasettingspage;control;23 cgnutellasettingspage;control;29
 msgid "Mode: "
-msgstr ""
+msgstr "Λειτουργία:"
 
 #: cgnutellasettingspage;control;24
 msgid "G_2 Connections:"
-msgstr ""
+msgstr "Όριο αριθμού συνδέσεων G_2:"
 
 #: cgnutellasettingspage;control;25
 msgid "Leaf to Hub:"
-msgstr "Ultrapeer σε Φύλλο:"
+msgstr ""
 
 #: cgnutellasettingspage;control;26
 msgid "Hub to Leaf:"
@@ -8530,27 +8530,27 @@ msgstr ""
 
 #: cgnutellasettingspage;control;28
 msgid "Gnutella1 Network:"
-msgstr "Peer σε Peer:"
+msgstr ""
 
 #: cgnutellasettingspage;control;30
 msgid "G_1 Connections:"
-msgstr ""
+msgstr "Όριο αριθμού συνδέσεων G_1:"
 
 #: cgnutellasettingspage;control;31
 msgid "Leaf to Ultrapeer:"
-msgstr "Συμπίεση _Επικοινωνίας:"
+msgstr ""
 
 #: cgnutellasettingspage;control;32
 msgid "Ultrapeer to Leaf:"
-msgstr "Κόμβου σε Φύλλο"
+msgstr "Ultrapeer σε Φύλλο:"
 
 #: cgnutellasettingspage;control;33
 msgid "Peer to Peer:"
-msgstr "Φύλλου σε  Κόμβο"
+msgstr "Peer σε Peer:"
 
 #: cgnutellasettingspage;control;34
 msgid "_Link Compression:"
-msgstr "Κόμβου σε Κόμβο"
+msgstr "Συμπίεση _Επικοινωνίας:"
 
 #: cdonkeysettingspage;control;1
 msgid "Always connect to eDonkey"
@@ -9059,7 +9059,7 @@ msgstr "_Δημογραφικά:"
 
 #: cidentityprofilepage;control;8
 msgid "Male|Female"
-msgstr "|Άνδρας|Γυναίκα"
+msgstr "Άνδρας|Γυναίκα"
 
 #: cidentityprofilepage;control;9
 msgid "Gender:"
@@ -9223,11 +9223,11 @@ msgstr "Επιλογή Γλώσσας"
 
 #: dialog;cconnecttodlg
 msgid "Connect To|Browse User|Chat to User"
-msgstr "Σύνδεση με|Περιήγηση Host"
+msgstr "Σύνδεση με|Περιήγηση Χρήστη|Συνομιλία με Χρήστη"
 
 #: cconnecttodlg;control;1
 msgid "Initiate a new connection to host or server:|Browse this user:|Chat to this user:"
-msgstr "Εγκαινίαση νέας σύνδεσης με host ή server:|Περιήγηση του εξής host:"
+msgstr ""
 
 #: cconnecttodlg;control;4
 msgid "Network _Protocol:"
@@ -9691,7 +9691,7 @@ msgstr "Εισαγωγή Κουπονιού:"
 
 #: curlexportdlg;control;4
 msgid "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"
-msgstr "Ρίζα Tiger|SHA1|MD5|ED2K (CMD4)|Όνομα Αρχείου|Όνομα Αρχείου (URI)|Βασικό Όνομα Αρχείου|Τύπος Αρχείου|Μέγεθος Αρχείου|Μέγεθος Αρχείου (bytes)|Path Φακέλου|Τοπικός Host|Τοπική Θύρα"
+msgstr "Ρίζα Tiger|SHA1|MD5|ED2K (CMD4)|BitTorrent|Όνομα Αρχείου|Όνομα Αρχείου (URI)|Βασικό Όνομα Αρχείου|Τύπος Αρχείου|Μέγεθος Αρχείου|Μέγεθος Αρχείου (bytes)|Path Φακέλου|Τοπικός Host|Τοπική Θύρα|Link|Link (URI)"
 
 #: curlexportdlg;control;5
 msgid "Select preset:"
@@ -9911,7 +9911,7 @@ msgstr "Διαγραφή|_Πίσω"
 
 #: ccollectionexportdlg;control;11
 msgid "_Next|_Export..."
-msgstr "Εξαγωγή..."
+msgstr "_Επόμενο|Εξαγωγή..."
 
 #: ccollectionexportdlg;control;12
 msgid "_Cancel"
@@ -10015,19 +10015,19 @@ msgstr "Για να κοινοποιήσετε ολοκληρωμένα αρχε
 
 #: ctorrentgeneralpage;control;6
 msgid " As needed| When ratio over 100%| Only when requested| Never"
-msgstr "Από:"
+msgstr " Βάσει αναγκών| Όταν η αναλογία υπερβαίνει το 100%| Μόνο κατά απαίτηση| Ποτέ"
 
 #: ctorrentgeneralpage;control;8
 msgid "Torrent _Information:"
-msgstr "Σχόλια:"
+msgstr ""
 
 #: ctorrentgeneralpage;control;11
 msgid "By:"
-msgstr "Έναρξη νέων μεταφορών:"
+msgstr "Από:"
 
 #: ctorrentgeneralpage;control;12
 msgid "Comments:"
-msgstr " Βάσει αναγκών| Όταν η αναλογία υπερβαίνει το 100%| Μόνο κατά απαίτηση| Ποτέ"
+msgstr "Σχόλια:"
 
 #: ctorrentgeneralpage;control;13
 msgid "Transfers:"
@@ -10035,15 +10035,15 @@ msgstr ""
 
 #: ctorrentgeneralpage;control;14
 msgid "Start new download transfers:"
-msgstr "Σύνολο Απεσταλμένων:"
+msgstr "Έναρξη νέων μεταφορών:"
 
 #: ctorrentgeneralpage;control;15
 msgid "Total Uploaded:"
-msgstr "Σημειώσεις:"
+msgstr "Σύνολο Απεσταλμένων:"
 
 #: ctorrentgeneralpage;control;16
 msgid "Notes:"
-msgstr ""
+msgstr "Σημειώσεις:"
 
 #: dialog;ctorrenttrackerspage
 msgid "Trackers"
@@ -10051,11 +10051,11 @@ msgstr "Trackers"
 
 #: ctorrenttrackerspage;control;4
 msgid "Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"
-msgstr "Tracker:"
+msgstr ""
 
 #: ctorrenttrackerspage;control;7
 msgid "Tracker:"
-msgstr "Ολοκληρωμένο (Seeds):"
+msgstr "Tracker:"
 
 #: ctorrenttrackerspage;control;8
 msgid "_Current Tracker:"
@@ -10063,15 +10063,15 @@ msgstr ""
 
 #: ctorrenttrackerspage;control;9
 msgid "Completed (Seeds):"
-msgstr "Ημιτελές:"
+msgstr "Ολοκληρωμένο (Seeds):"
 
 #: ctorrenttrackerspage;control;10
 msgid "Incomplete:"
-msgstr ""
+msgstr "Ημιτελές:"
 
 #: ctorrenttrackerspage;control;11
 msgid "Tracker Mode:"
-msgstr "_Ανανέωση"
+msgstr ""
 
 #: dialog;cdownloadgroupdlg
 msgid "Download Group Properties"

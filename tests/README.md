@@ -55,11 +55,12 @@ The sources are in `tests/<name>/`. `tests/common/minmax_trap.h` defines `min`
 and `max` as macros, the way `windows.h` leaves them in the client build, so a
 header that only compiles without them fails here too.
 
-The GeoIP tests run as a script:
+Two tests run as scripts:
 
 | Name | What it runs | Workflow |
 |---|---|---|
 | `geoip` | `tests/geoip/run_all.sh`; the workflow first installs `debian-archive-keyring` | `geoip-test.yml` |
+| `lang-po` | `python3 -I -m unittest discover -s tests/lang-po`, then `python3 -I tests/lang-po/check_po.py`, which checks every translated, non-fuzzy entry of `Languages/default-*.po` against its English text: the `%` specifiers in order with their conversion letter and the number of `|` separators (SkinTranslate drops a translation that differs), the backslashes (a string-table text may differ in its `\n` line breaks), and the tab of a menu item | `lang-po-test.yml` |
 
 ## Windows tests
 

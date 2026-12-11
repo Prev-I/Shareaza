@@ -1858,7 +1858,7 @@
 			<text group="15" align="middle" id="G1Leaves">%i kliënte</text>
 			<newline group="10" gap="2"/>
 			<icon group="30" command="ID_NETWORK_ED2K"/><gap group="30" size="4"/>
-			<text group="30" align="middle" format="b">Konnekteer nou...</text>
+			<text group="30" align="middle" format="b">eDonkey:</text>
 			<text group="31" align="middle">Nie Gekonnekteer</text>
 			<text group="32" align="middle">Konnekteer nou...</text>
 			<text group="33" align="middle">Gekonnekteer</text>
@@ -1872,12 +1872,12 @@
 			<group id="2">
 				<para align="center">
 					<newline gap="4"/>
-					<text>ure en</text>
+					<text>You have been connected for</text>
 					<newline gap="0"/>
 					<text id="ConnectedHours" format="b">%i</text>
-					<text>minute.</text>
+					<text>ure en</text>
 					<text id="ConnectedMinutes" format="b">%i</text>
-					<text>minutes.</text>
+					<text>minute.</text>
 				</para>
 			</group>
 		</document>
@@ -3804,12 +3804,12 @@
 			<control caption="Konfigureer Gnutella1"/>
 		</dialog>
 		<dialog name="CGnutellaSettingsPage" cookie="BuBuCoBuBuCoEdmsEdmsEdmsEdmsEdmsEdmsBuBuBuBuStBuStStStBuStBuStStStBu" caption="Gnutella">
-			<control caption="Gnutella2 Netwerk:"/>
 			<control caption="Konnekteer altyd aan Gnutella2"/>
-			<control caption="Optimal|Leaf|Hub"/>
-			<control caption="Modus:"/>
+			<control caption="Konnekteer vandag aan Gnutella2"/>
+			<control caption="Optimaal|Leaf|Hub"/>
+			<control caption="Always connect to Gnutella1"/>
 			<control caption="Connect to Gnutella1 today"/>
-			<control caption="Optimal|Leaf|Ultrapeer"/>
+			<control caption="Optimaal|Leaf|Ultrapeer"/>
 			<control/>
 			<control/>
 			<control/>
@@ -3822,22 +3822,22 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption="Modus:"/>
-			<control caption="Leaf to Hub"/>
-			<control caption="G_1 Konneksies:"/>
-			<control caption="Gnutella2 Netwerk:"/>
-			<control caption="Mode: "/>
-			<control caption="G_2 Connections:"/>
-			<control caption="Ultrapeer na Leaf:"/>
-			<control caption="Hub to Leaf:"/>
-			<control caption="Hub to Hub:"/>
-			<control caption="Peer na Peer:"/>
-			<control caption="Mode: "/>
-			<control caption="G_1 Connections:"/>
-			<control caption="_Koppeling Kompressie:"/>
 			<control caption="Hub na Leaf"/>
 			<control caption="Leaf na Hub"/>
 			<control caption="Hub na Hub"/>
+			<control caption="Gnutella2 Netwerk:"/>
+			<control caption="Modus:"/>
+			<control caption="G_2 Konneksies:"/>
+			<control caption="Leaf to Hub:"/>
+			<control caption="Hub to Leaf:"/>
+			<control caption="Hub to Hub:"/>
+			<control caption="Gnutella1 Network:"/>
+			<control caption="Modus:"/>
+			<control caption="G_1 Konneksies:"/>
+			<control caption="Leaf to Ultrapeer:"/>
+			<control caption="Ultrapeer na Leaf:"/>
+			<control caption="Peer na Peer:"/>
+			<control caption="_Koppeling Kompressie:"/>
 		</dialog>
 		<dialog name="CDonkeySettingsPage" cookie="BuBuBuEdmsBuEdmsBuBuBuStStBuStStBuSt" caption="eDonkey2000">
 			<control caption="Konnekteer aan eDonkey2000"/>
@@ -4074,7 +4074,7 @@
 			<control/>
 			<control/>
 			<control caption="_Persoonsbesonderhede:"/>
-			<control caption="Male|Female"/>
+			<control caption="Manlik|Vroulik"/>
 			<control caption="Geslag:"/>
 			<control/>
 			<control caption="Ouderdom:"/>
@@ -4150,8 +4150,8 @@
 		</dialog>
 		<dialog name="CLanguageDlg" cookie="" caption="Selekteer Taal">
 		</dialog>
-		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Connect To|Browse User|Chat to User">
-			<control caption="Initiate a new connection to host or server:|Browse this user:|Chat to this user:"/>
+		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Konnekteer Aan|Blaai deur Gebruikersinligting|Gesels met Gebruiker">
+			<control caption="Maak 'n nuwe konneksie na 'n gasheer of bediener:|Blaai deur hierdie kliënt se profiel en gedeelde lêers:|Gesels met Gebruiker:"/>
 			<control/>
 			<control/>
 			<control caption="Netwerk_protokol:"/>
@@ -4431,7 +4431,7 @@
 			<control caption="Jy het %lu lêers geselekteer om uit te voer as Shareaza ondersteunende URI verwysings.  Selekteer asseblief die formaat van die URIs en kliek Stoor:"/>
 			<control/>
 			<control caption="Voeg Teken By:"/>
-			<control caption="Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"/>
+			<control caption="Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Lêernaam|Lêernaam (URI)|Lêernaam Basis|Lêeruitbreiding|Lêer Grootte|Lêer Grootte (bytes)|Gids Pad|Lokale Gasheer|Lokale Poort|Link|Link (URI)"/>
 			<control caption="Selekteer instellings:"/>
 			<control caption="Magnet|eDonkey|Magnet HTML|eDonkey HTML"/>
 			<control caption="_Copy"/>
@@ -4525,9 +4525,9 @@
 			<control/>
 			<control caption="Shareaza kan hierdie lêer onthou en jou waarsku as jy dit weer teëkom in 'n ander soektog.  Selekteer asseblief die rede waarom jy die lêer skrap:"/>
 			<control caption="Create a ghost file"/>
-			<control caption="Ek wil nie kommentaar byvoeg nie."/>
+			<control caption="The reason for deleting:"/>
 			<control caption="Just deleting, keep my comments|This file is named incorrectly, and could be misleading|This file is of very poor quality|This file is a fake, or is corrupt or somehow unusable|Replace my comments with the new ones"/>
-			<control caption="Hierdie lêer is van swak gehalte."/>
+			<control caption="File rating:"/>
 			<control caption="(Geen Gradering)|Vals/Korrup/Misleidend|Swak|Gemiddeld|Goed|Baie Goed|Uitstekend"/>
 			<control caption="Jy kan 'n kort nota skryf om te verduidelik hoekom die lêer sleg is:"/>
 			<control/>
@@ -4603,14 +4603,14 @@
 			<control/>
 			<control caption=" As needed| When ratio over 100%| Only when requested| Never"/>
 			<control/>
-			<control caption="Kommentaar:"/>
+			<control caption="Torrent _Information:"/>
 			<control caption="Naam:"/>
 			<control caption="Geskep:"/>
-			<control caption="Begin nuwe aflaai oordragte:"/>
-			<control caption="Comments:"/>
+			<control caption="Deur:"/>
+			<control caption="Kommentaar:"/>
 			<control caption="Transfers:"/>
+			<control caption="Begin nuwe aflaai oordragte:"/>
 			<control caption="Total Uploaded:"/>
-			<control caption="Notes:"/>
 			<control caption="Notes:"/>
 		</dialog>
 		<dialog name="CTorrentFilesPage" cookie="Sy" caption="Lêers">
@@ -4623,11 +4623,11 @@
 			<control caption="Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"/>
 			<control caption="_Refresh"/>
 			<control/>
-			<control caption="Completed (Seeds):"/>
+			<control caption="Tracker:"/>
 			<control caption="_Current Tracker:"/>
+			<control caption="Completed (Seeds):"/>
 			<control caption="Incomplete:"/>
-			<control caption="Incomplete:"/>
-			<control caption="_Refresh"/>
+			<control caption="Tracker Mode:"/>
 			<control/>
 			<control/>
 			<control/>

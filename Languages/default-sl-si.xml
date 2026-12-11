@@ -1624,7 +1624,7 @@
 			<item id="ImageViewer_BestFit" text="_Best Fit"/>
 			<item id="ImageViewer_ActualSize" text="_Actual Size"/>
 			<separator/>
-			<item id="ImageViewer_Refresh" text="_Refresh"/>
+			<item id="ImageViewer_Refresh" text="_Osveži"/>
 			<separator/>
 			<item id="ImageViewer_Close" text="_Close"/>
 		</menu>
@@ -1821,10 +1821,10 @@
 					<newline gap="8"/>
 				</group>
 				<group id="3">
-					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Kliknite sem za počasnejše zgoščevanje (hashing)</link>
+					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Click here to hash faster</link>
 				</group>
 				<group id="4">
-					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Click here to hash slower</link>
+					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Kliknite sem za počasnejše zgoščevanje (hashing)</link>
 				</group>
 			</para>
 		</document>
@@ -1858,7 +1858,7 @@
 			<text group="15" align="middle" id="G1Leaves">listov (leaves): %i</text>
 			<newline group="10" gap="2"/>
 			<icon group="30" command="ID_NETWORK_ED2K"/><gap group="30" size="4"/>
-			<text group="30" align="middle" format="b">Povezujem...</text>
+			<text group="30" align="middle" format="b">eDonkey:</text>
 			<text group="31" align="middle">Povezava prekinjena</text>
 			<text group="32" align="middle">Povezujem...</text>
 			<text group="33" align="middle">Povezan</text>
@@ -1872,12 +1872,12 @@
 			<group id="2">
 				<para align="center">
 					<newline gap="4"/>
-					<text>ur in</text>
+					<text>You have been connected for</text>
 					<newline gap="0"/>
 					<text id="ConnectedHours" format="b">%i</text>
-					<text>minut.</text>
+					<text>ur in</text>
 					<text id="ConnectedMinutes" format="b">%i</text>
-					<text>minutes.</text>
+					<text>minut.</text>
 				</para>
 			</group>
 		</document>
@@ -3806,12 +3806,12 @@
 			<control caption="Nastavitve Gnutella1"/>
 		</dialog>
 		<dialog name="CGnutellaSettingsPage" cookie="BuBuCoBuBuCoEdmsEdmsEdmsEdmsEdmsEdmsBuBuBuBuStBuStStStBuStBuStStStBu" caption="Gnutella">
-			<control caption="Gnutella2 omrežje:"/>
 			<control caption="Vedno se poveži v Gnutella2"/>
-			<control caption="Optimal|Leaf|Hub"/>
-			<control caption="Način:"/>
+			<control caption="Poveži se v Gnutello2 takoj"/>
+			<control caption="Optimalni|Listnati|Zvezdišče"/>
+			<control caption="Always connect to Gnutella1"/>
 			<control caption="Connect to Gnutella1 today"/>
-			<control caption="Optimal|Leaf|Ultrapeer"/>
+			<control caption="Optimalni|Listnati (leaf)|Ultravrstnik (ultrapeer)"/>
 			<control/>
 			<control/>
 			<control/>
@@ -3824,22 +3824,22 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption="Način:"/>
-			<control caption="Leaf to Hub"/>
-			<control caption="G_1 povezave:"/>
-			<control caption="Gnutella2 omrežje:"/>
-			<control caption="Mode: "/>
-			<control caption="G_2 Connections:"/>
-			<control caption="Ultravrstnik do lista:"/>
-			<control caption="Hub to Leaf:"/>
-			<control caption="Hub to Hub:"/>
-			<control caption="Vrstnik do vrstnika:"/>
-			<control caption="Mode: "/>
-			<control caption="G_1 Connections:"/>
-			<control caption="_Stiskanje povezave:"/>
 			<control caption="Zvezdišče do lista"/>
 			<control caption="List do zvezdišča"/>
 			<control caption="Zvezdišče do zvezd."/>
+			<control caption="Gnutella2 omrežje:"/>
+			<control caption="Način:"/>
+			<control caption="G_2 povezave:"/>
+			<control caption="Leaf to Hub:"/>
+			<control caption="Hub to Leaf:"/>
+			<control caption="Hub to Hub:"/>
+			<control caption="Gnutella1 Network:"/>
+			<control caption="Način:"/>
+			<control caption="G_1 povezave:"/>
+			<control caption="Leaf to Ultrapeer:"/>
+			<control caption="Ultravrstnik do lista:"/>
+			<control caption="Vrstnik do vrstnika:"/>
+			<control caption="_Stiskanje povezave:"/>
 		</dialog>
 		<dialog name="CDonkeySettingsPage" cookie="BuBuBuEdmsBuEdmsBuBuBuStStBuStStBuSt" caption="eDonkey2000">
 			<control caption="Poveži se v eDonkey2000 takoj"/>
@@ -3987,7 +3987,7 @@
 		<dialog name="CWizardConnectionPage" cookie="StStCoStCoStCoStCoStms" caption="Dobrodošli v Shareazi (1/6)">
 			<control caption="For optimum performance, Shareaza needs to know a little bit about your connection to the Internet."/>
 			<control caption="Če poznate hitrost vaše povezave v medmrežje, jo izberite iz spodnjega seznama:"/>
-			<control caption="Dial up Modem|ISDN|ADSL (256K)|ADSL (512K)|ADSL (768K)|ADSL (1.5M)|ADSL (4.0M)|ADSL2 (8.0M)|ADSL2 (12.0M)|ADSL2+ (24.0M)|Cable Modem/SDSL|T1|T3|LAN|OC3"/>
+			<control caption="Modemska povezava|ISDN|ADSL (256K)|ADSL (512K)|ADSL (768K)|ADSL (1.5M)|ADSL (4.0M)|ADSL2 (8.0M)|ADSL2 (12.0M)|ADSL2+ (24.0M)|Kabelski modem/SDSL|T1|T3|LAN|OC3"/>
 			<control caption="ALI izberite (download):"/>
 			<control/>
 			<control caption="ALI izberite (upload):"/>
@@ -4076,7 +4076,7 @@
 			<control/>
 			<control/>
 			<control caption="Osnovne informacije:"/>
-			<control caption="Male|Female"/>
+			<control caption="Moški|Ženska"/>
 			<control caption="Spol:"/>
 			<control/>
 			<control caption="Starost:"/>
@@ -4152,8 +4152,8 @@
 		</dialog>
 		<dialog name="CLanguageDlg" cookie="" caption="Izberi jezik">
 		</dialog>
-		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Connect To|Browse User|Chat to User">
-			<control caption="Initiate a new connection to host or server:|Browse this user:|Chat to this user:"/>
+		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Poveži se z|Brskalni gostitelj|Kramljaj z uporabnikom">
+			<control caption="Začni novo povezavo do gostitelja ali strežnika:|Brskaj po gostitelju:|Kramljaj z uporabnikom:"/>
 			<control/>
 			<control/>
 			<control caption="Omrežni _protokol:"/>
@@ -4433,7 +4433,7 @@
 			<control caption="Izbrali ste %lu datotek za izvoz, kot Shareaza podprto URI referenco. Izberite format URI-ja in kliknite Shrani:"/>
 			<control/>
 			<control caption="Vstavi žeton:"/>
-			<control caption="Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"/>
+			<control caption="Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Datotečno ime|Datotečno ime (URI)|Base datotečno ime|Končnica datoteke|Velikost datoteke|Velikost datoteke (v bajtih)|Pot do mape|Lokalni gostitelj|Lokalna vrata|Link|Link (URI)"/>
 			<control caption="Izberi predizbor:"/>
 			<control caption="Magnet|eDonkey|Magnet HTML|eDonkey HTML"/>
 			<control caption="_Kopiraj"/>
@@ -4603,17 +4603,17 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption=" As needed| When ratio over 100%| Only when requested| Never"/>
+			<control caption=" Po potrebi| Ko razmerje preseže 100%| Ob zahtevku| Nikoli"/>
 			<control/>
-			<control caption="Komentarji:"/>
+			<control caption="Torrent _Information:"/>
 			<control caption="Naziv:"/>
 			<control caption="Ustvarjen:"/>
-			<control caption="Začni nov prenos:"/>
-			<control caption="Comments:"/>
+			<control caption="Ustvaril:"/>
+			<control caption="Komentarji:"/>
 			<control caption="Transfers:"/>
+			<control caption="Začni nov prenos:"/>
 			<control caption="Skupno naloženo:"/>
 			<control caption="Opombe:"/>
-			<control caption="Notes:"/>
 		</dialog>
 		<dialog name="CTorrentFilesPage" cookie="Sy" caption="Datoteke">
 			<control/>
@@ -4623,13 +4623,13 @@
 			<control/>
 			<control/>
 			<control caption="Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"/>
-			<control caption="_Refresh"/>
-			<control/>
-			<control caption="Dokončani (semena):"/>
-			<control caption="_Current Tracker:"/>
-			<control caption="Nedokončani:"/>
-			<control caption="Incomplete:"/>
 			<control caption="_Osveži"/>
+			<control/>
+			<control caption="Sledilnik:"/>
+			<control caption="_Current Tracker:"/>
+			<control caption="Dokončani (semena):"/>
+			<control caption="Nedokončani:"/>
+			<control caption="Tracker Mode:"/>
 			<control/>
 			<control/>
 			<control/>

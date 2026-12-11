@@ -2251,23 +2251,23 @@ msgstr "Jūs kol kas nesate atsisiuntę jokių failų."
 
 #: chomelibrarybox;text;2 chomelibrarybox;text;8
 msgid "%lu"
-msgstr "Viso failų:"
+msgstr ""
 
 #: chomelibrarybox;text;3
 msgid "files,"
-msgstr "%lu"
+msgstr ""
 
 #: chomelibrarybox;text;4 sharehelp.alreadyshared;text;3
 msgid "%s"
-msgstr ","
+msgstr ""
 
 #: chomelibrarybox;link;5
 msgid "Go to My Library"
-msgstr ""
+msgstr "Eiti į savo kolekciją"
 
 #: chomelibrarybox;link;6
 msgid "Open my Downloads folder"
-msgstr "Eiti į savo kolekciją"
+msgstr ""
 
 #: chomelibrarybox;text;7
 msgid "Shareaza is scanning and processing"
@@ -2275,15 +2275,15 @@ msgstr ""
 
 #: chomelibrarybox;text;9
 msgid "files."
-msgstr "%lu"
+msgstr ""
 
 #: chomelibrarybox;link;10
 msgid "Click here to hash faster"
-msgstr ""
+msgstr "Skaičiuoti maišas sparčiau"
 
 #: chomelibrarybox;link;11
 msgid "Click here to hash slower"
-msgstr "Skaičiuoti maišas sparčiau"
+msgstr ""
 
 #: document;chomeconnectionbox dialog;cconnectionsettingspage
 msgid "Connection"
@@ -5798,7 +5798,7 @@ msgstr "Ar tikrai norite ištrinti failą „%s“?\\n\\nJei failą pašalinsite
 
 #: string;16282
 msgid "Aborting download of \"%s\" from %s (%s), network disabled."
-msgstr "Ar tikrai norite vykdyti atsisiųstą failą „%s“ ?\\n\\nKai kurie failai gali pakenkti Jūsų kompiuteriui. Įsitikinkite, kas tai per failas, prieš vykdydami jį."
+msgstr ""
 
 #: string;16283
 msgid "The file \"%s\" is already being downloaded, adding sources."
@@ -9051,7 +9051,7 @@ msgstr "_Demografiniai duomenys:"
 
 #: cidentityprofilepage;control;8
 msgid "Male|Female"
-msgstr "|Vyras|Moteris"
+msgstr "Vyras|Moteris"
 
 #: cidentityprofilepage;control;9
 msgid "Gender:"
@@ -9215,11 +9215,11 @@ msgstr "Pasirinkite kalbą"
 
 #: dialog;cconnecttodlg
 msgid "Connect To|Browse User|Chat to User"
-msgstr "Jungtis prie|Naršyti adresatą"
+msgstr ""
 
 #: cconnecttodlg;control;1
 msgid "Initiate a new connection to host or server:|Browse this user:|Chat to this user:"
-msgstr "Užmegzti naują ryšį su kompiuteriu ar serveriu:|Naršyti šį kompiuterį:"
+msgstr ""
 
 #: cconnecttodlg;control;4
 msgid "Network _Protocol:"
@@ -9683,7 +9683,7 @@ msgstr "Įterpti ženklą:"
 
 #: curlexportdlg;control;4
 msgid "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"
-msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|Pilnas failo vardas|Failo vardas (nuoroda)|Failo vardas|Failo plėtinys|Failo dydis|Failo dydis (baitais)|Aplanko kelias|Vietinis adresas|Vietinis prievadas"
+msgstr ""
 
 #: curlexportdlg;control;5
 msgid "Select preset:"

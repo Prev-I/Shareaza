@@ -1624,7 +1624,7 @@
 			<item id="ImageViewer_BestFit" text="_Best Fit"/>
 			<item id="ImageViewer_ActualSize" text="_Actual Size"/>
 			<separator/>
-			<item id="ImageViewer_Refresh" text="_Refresh"/>
+			<item id="ImageViewer_Refresh" text="_Värskenda"/>
 			<separator/>
 			<item id="ImageViewer_Close" text="_Close"/>
 		</menu>
@@ -1821,10 +1821,10 @@
 					<newline gap="8"/>
 				</group>
 				<group id="3">
-					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Kliki siia, et aeglasemalt</link>
+					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Click here to hash faster</link>
 				</group>
 				<group id="4">
-					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Click here to hash slower</link>
+					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Kliki siia, et aeglasemalt</link>
 				</group>
 			</para>
 		</document>
@@ -1858,7 +1858,7 @@
 			<text group="15" align="middle" id="G1Leaves">%i leaves</text>
 			<newline group="10" gap="2"/>
 			<icon group="30" command="ID_NETWORK_ED2K"/><gap group="30" size="4"/>
-			<text group="30" align="middle" format="b">Ühendan...</text>
+			<text group="30" align="middle" format="b">eDonkey:</text>
 			<text group="31" align="middle">Ühenduseta</text>
 			<text group="32" align="middle">Ühendan...</text>
 			<text group="33" align="middle">Ühendatud</text>
@@ -1872,12 +1872,12 @@
 			<group id="2">
 				<para align="center">
 					<newline gap="4"/>
-					<text>tundi ja</text>
+					<text>You have been connected for</text>
 					<newline gap="0"/>
 					<text id="ConnectedHours" format="b">%i</text>
-					<text>minutit.</text>
+					<text>tundi ja</text>
 					<text id="ConnectedMinutes" format="b">%i</text>
-					<text>minutes.</text>
+					<text>minutit.</text>
 				</para>
 			</group>
 		</document>
@@ -3805,10 +3805,10 @@
 			<control caption="Seadista Gnutella1 -te"/>
 		</dialog>
 		<dialog name="CGnutellaSettingsPage" cookie="BuBuCoBuBuCoEdmsEdmsEdmsEdmsEdmsEdmsBuBuBuBuStBuStStStBuStBuStStStBu" caption="Gnutella">
-			<control caption="Gnutella2 Võrgustik:"/>
 			<control caption="Ühenda alati Gnutella2-e"/>
-			<control caption="Optimal|Leaf|Hub"/>
-			<control caption="Rešiim:"/>
+			<control caption="Ühenda täna Gnutella2-e"/>
+			<control caption="Optimaalne|Leaf|Hub"/>
+			<control caption="Always connect to Gnutella1"/>
 			<control caption="Connect to Gnutella1 today"/>
 			<control caption="Optimal|Leaf|Ultrapeer"/>
 			<control/>
@@ -3823,22 +3823,22 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption="Rešiim:"/>
-			<control caption="Leaf to Hub"/>
-			<control caption="G_1 Connections:"/>
-			<control caption="Gnutella2 Võrgustik:"/>
-			<control caption="Mode: "/>
-			<control caption="G_2 Connections:"/>
-			<control caption="Ultrapeer to Leaf:"/>
-			<control caption="Hub to Leaf:"/>
-			<control caption="Hub to Hub:"/>
-			<control caption="Peer to Peer:"/>
-			<control caption="Mode: "/>
-			<control caption="G_1 Connections:"/>
-			<control caption="_Link Compression:"/>
 			<control caption="Hub to Leaf"/>
 			<control caption="Leaf to Hub"/>
 			<control caption="Hub to Hub"/>
+			<control caption="Gnutella2 Võrgustik:"/>
+			<control caption="Rešiim:"/>
+			<control caption="G_2 Ühendused:"/>
+			<control caption="Leaf to Hub:"/>
+			<control caption="Hub to Leaf:"/>
+			<control caption="Hub to Hub:"/>
+			<control caption="Gnutella1 Network:"/>
+			<control caption="Rešiim:"/>
+			<control caption="G_1 Connections:"/>
+			<control caption="Leaf to Ultrapeer:"/>
+			<control caption="Ultrapeer to Leaf:"/>
+			<control caption="Peer to Peer:"/>
+			<control caption="_Link Compression:"/>
 		</dialog>
 		<dialog name="CDonkeySettingsPage" cookie="BuBuBuEdmsBuEdmsBuBuBuStStBuStStBuSt" caption="eDonkey2000">
 			<control caption="Ühenda eDonkey2000-ga täna"/>
@@ -4075,7 +4075,7 @@
 			<control/>
 			<control/>
 			<control caption="_Muud:"/>
-			<control caption="Male|Female"/>
+			<control caption="Mees|Naine"/>
 			<control caption="Sugu:"/>
 			<control/>
 			<control caption="Vanus:"/>
@@ -4379,15 +4379,15 @@
 			<control caption="Reg. Exp."/>
 			<control caption="_Seaded:"/>
 			<control caption="Action:"/>
-			<control caption="None|Accept|Deny"/>
-			<control caption="Expire:"/>
-			<control caption="Never (Indefinite)|At End of Session|After:"/>
+			<control caption="Ära tee midagi|Luba|Keela"/>
+			<control caption="Aegub:"/>
+			<control caption="Mitte kunagi (Lõputu)|Sessiooni lõppedes|Peale:"/>
 			<control/>
 			<control caption="d"/>
 			<control/>
 			<control caption="h"/>
 			<control/>
-			<control caption="OK"/>
+			<control caption="m"/>
 			<control caption="OK"/>
 			<control caption="Tühista"/>
 		</dialog>
@@ -4525,10 +4525,10 @@
 			<control caption="Tühista"/>
 			<control/>
 			<control caption="Shareaza jätab selle faili meelde ja hoiatab sind kui proovid seda faili uuesti allalaadida.  Vali faili kustutamiseks põhjus:"/>
-			<control caption="Ma ei taha kommentaari lisada."/>
-			<control caption="See fail on vale nimega ja võib olla eksitav."/>
+			<control caption="Create a ghost file"/>
+			<control caption="The reason for deleting:"/>
 			<control caption="Just deleting, keep my comments|This file is named incorrectly, and could be misleading|This file is of very poor quality|This file is a fake, or is corrupt or somehow unusable|Replace my comments with the new ones"/>
-			<control caption="See fail on vale või vigane või mõnel muul moel kasutu."/>
+			<control caption="File rating:"/>
 			<control caption="(Hinnanguta)|Vale/Vigane/Eksitav|Kehv|Keskmine|Hea|Väga hea|Suurepärane"/>
 			<control caption="You can type a short note describing why you are deleting the file:"/>
 			<control/>
@@ -4604,15 +4604,15 @@
 			<control/>
 			<control caption=" As needed| When ratio over 100%| Only when requested| Never"/>
 			<control/>
-			<control caption="Kommentaarid:"/>
+			<control caption="Torrent _Information:"/>
 			<control caption="Nimi:"/>
 			<control caption="Loodud:"/>
-			<control caption="Alusta uut ülekannet:"/>
-			<control caption="Comments:"/>
+			<control caption="Autor:"/>
+			<control caption="Kommentaarid:"/>
 			<control caption="Transfers:"/>
+			<control caption="Alusta uut ülekannet:"/>
 			<control caption="Kokku Üles Laaditud:"/>
 			<control caption="Märkmed:"/>
-			<control caption="Notes:"/>
 		</dialog>
 		<dialog name="CTorrentFilesPage" cookie="Sy" caption="Failid">
 			<control/>
@@ -4622,13 +4622,13 @@
 			<control/>
 			<control/>
 			<control caption="Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"/>
-			<control caption="_Refresh"/>
-			<control/>
-			<control caption="Valmis (Jagatav):"/>
-			<control caption="_Current Tracker:"/>
-			<control caption="Poolik:"/>
-			<control caption="Incomplete:"/>
 			<control caption="_Värskenda"/>
+			<control/>
+			<control caption="Jälitaja:"/>
+			<control caption="_Current Tracker:"/>
+			<control caption="Valmis (Jagatav):"/>
+			<control caption="Poolik:"/>
+			<control caption="Tracker Mode:"/>
 			<control/>
 			<control/>
 			<control/>

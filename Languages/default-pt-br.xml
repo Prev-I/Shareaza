@@ -3810,9 +3810,9 @@ pasta dos arquivos baixados a sua biblioteca agora?"/>
 		<dialog name="CGnutellaSettingsPage" cookie="BuBuCoBuBuCoEdmsEdmsEdmsEdmsEdmsEdmsBuBuBuBuStBuStStStBuStBuStStStBu" caption="Gnutella">
 			<control caption="Sempre conectar a Gnutella2"/>
 			<control caption="Conectar a Gnutella2 hoje"/>
-			<control caption="Optimal|Leaf|Hub"/>
+			<control caption="Otimizado|Leaf|Hub"/>
 			<control caption="Always connect to Gnutella1"/>
-			<control caption="C_onexões G2:"/>
+			<control caption="Connect to Gnutella1 today"/>
 			<control caption="Optimal|Leaf|Ultrapeer"/>
 			<control/>
 			<control/>

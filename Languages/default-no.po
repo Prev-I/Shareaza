@@ -2265,7 +2265,7 @@ msgstr ""
 
 #: chomelibrarybox;text;7
 msgid "Shareaza is scanning and processing"
-msgstr "%lu"
+msgstr ""
 
 #: chomelibrarybox;text;9
 msgid "files."
@@ -2273,11 +2273,11 @@ msgstr ""
 
 #: chomelibrarybox;link;10
 msgid "Click here to hash faster"
-msgstr "Klikk her for å hashe tregere"
+msgstr ""
 
 #: chomelibrarybox;link;11
 msgid "Click here to hash slower"
-msgstr ""
+msgstr "Klikk her for å hashe tregere"
 
 #: document;chomeconnectionbox dialog;cconnectionsettingspage
 msgid "Connection"
@@ -2324,11 +2324,11 @@ msgstr "Gnutella1:"
 
 #: chomeconnectionbox;text;13
 msgid "%i ultrapeers"
-msgstr "eDonkey:"
+msgstr ""
 
 #: chomeconnectionbox;text;15
 msgid "eDonkey:"
-msgstr "Kobler til..."
+msgstr "eDonkey:"
 
 #: chomeconnectionbox;text;19
 msgid "DC++:"
@@ -2336,7 +2336,7 @@ msgstr "DC++:"
 
 #: chomeconnectionbox;text;23
 msgid "You have been connected for"
-msgstr "timer og"
+msgstr ""
 
 #: chomeconnectionbox;text;24 chomeconnectionbox;text;26
 msgid "%i"
@@ -2344,11 +2344,11 @@ msgstr "%i"
 
 #: chomeconnectionbox;text;25
 msgid "hours and"
-msgstr "minutter."
+msgstr "timer og"
 
 #: chomeconnectionbox;text;27
 msgid "minutes."
-msgstr ""
+msgstr "minutter."
 
 #: document;chomeuploadsbox string;window_uploads string;8317
 #: dialog;cuploadssettingspage column;uploads
@@ -5983,7 +5983,7 @@ msgstr "Kan ikke åpne \"%s\" for å laste opp til vert %s, disk/fil feil."
 
 #: string;16330
 msgid "Sending upload content range %I64i-%I64i from \"%s\" to host %s (%s)."
-msgstr "Sender innhold %I64i-%I64fra \"%s\" til vert %s (%s)."
+msgstr "Sender innhold %I64i-%I64i fra \"%s\" til vert %s (%s)."
 
 #: string;16331
 msgid "Finished uploading part of \"%s\" to %s."
@@ -6047,7 +6047,7 @@ msgstr "Stengte opplasting \"%s\" til %s fordi filen var slettet."
 
 #: string;16346
 msgid "Sending upload content range %I64i-%I64i from partial file \"%s\" to host %s (%s)."
-msgstr "Sender innhold %I64i-%I64fra partiell fil \"%s\" til vert %s (%s)."
+msgstr "Sender innhold %I64i-%I64i fra partiell fil \"%s\" til vert %s (%s)."
 
 #: string;16347
 msgid "Queued upload %s is re-requesting too fast, closing connection."
@@ -6256,7 +6256,7 @@ msgstr "Vis alle fil-typer"
 
 #: string;16402
 msgid "Shareaza received a collection file:\\n\\n\"%s\"\\n\\nThis file does not appear to be a valid collection file."
-msgstr "Shareaza mottok en samlings-fil:\\r\\n\\r\\n\"%s\"\\r\\n\\r\\nDette ser ikke ut som en gyldig samlings-fil."
+msgstr "Shareaza mottok en samlings-fil:\\n\\n\"%s\"\\n\\nDette ser ikke ut som en gyldig samlings-fil."
 
 #: string;16403
 msgid "Shareaza has added the collection file \"%s\" to your library."
@@ -6268,7 +6268,7 @@ msgstr "Shareaza klarte ikke å legge inn samlings-filen \"%s\" ved  kopiere den
 
 #: string;16406
 msgid "Would you like to download all files in this collection?\\n\\nChoose Cancel to stop any further prompts."
-msgstr "Vil du laste ned alle filene i denne samlingen?\\r\\n\\r\\nVelg avbryt for å slippe flere spørsmål."
+msgstr "Vil du laste ned alle filene i denne samlingen?\\n\\nVelg avbryt for å slippe flere spørsmål."
 
 #: string;16407
 msgid "Would you like to prevent this collection from prompting you to download anything else?"
@@ -6284,7 +6284,7 @@ msgstr "Eksporter &URI'er..."
 
 #: string;16410
 msgid "A subfolder of the selected folder \"%s\" is already part of your library.\\nAdding this folder will cause re-hashing of some files.\\n\\nDo you want to continue ?"
-msgstr "Mappen for fullstendige filer og mappen for ufullstendige filer bør ikke være den samme"
+msgstr "En undermappe av den valgte mappen \"%s\" er allerede en del av biblioteket ditt.\\nÅ legge til denne mapen vil føre til re-hashing av noen filer.\\n\\nØnsker du å fortsette?"
 
 #: string;16411
 msgid "Unable to move the file %s. The file may be in use by another application.\\n\\nDo you wish to try to copy this file instead?"
@@ -6560,11 +6560,11 @@ msgstr "Windows støtter ikke filbaner langre enn 256 tegn.\\nVennligst angi en 
 
 #: string;16818
 msgid "The complete and incomplete folders should not be the same"
-msgstr "Mappen for ufullstendige filer bør ikke være i biblioteket, ettersom det vil senkt ytelsen. Ufullstendige filer kan deles direkte fra overføringsvinduet."
+msgstr "Mappen for fullstendige filer og mappen for ufullstendige filer bør ikke være den samme"
 
 #: string;16819
 msgid "The incomplete files folder should not be in the library, as it would reduce performance. Incomplete files may be shared directly from the transfers window."
-msgstr "En undermappe av den valgte mappen \"%s\" er allerede en del av biblioteket ditt.\\nÅ legge til denne mapen vil føre til re-hashing av noen filer.\\n\\nØnsker du å fortsette?"
+msgstr "Mappen for ufullstendige filer bør ikke være i biblioteket, ettersom det vil senkt ytelsen. Ufullstendige filer kan deles direkte fra overføringsvinduet."
 
 #: string;16864
 msgid "Querying host discovery services..."
@@ -8457,51 +8457,51 @@ msgstr "Gnutella"
 
 #: cgnutellasettingspage;control;1
 msgid "Always connect to Gnutella2"
-msgstr "Gnutella2-nettverket:"
+msgstr "Koble alltid til Gnutella2"
 
 #: cgnutellasettingspage;control;2
 msgid "Connect to Gnutella2 today"
-msgstr "Koble alltid til Gnutella2"
+msgstr "Koble til Gnutella2 i dag"
 
 #: cgnutellasettingspage;control;3
 msgid "Optimal|Leaf|Hub"
-msgstr "Koble til Gnutella2 i dag"
+msgstr "Optimal|Leaf|Hub"
 
 #: cgnutellasettingspage;control;4
 msgid "Always connect to Gnutella1"
-msgstr "Modus:"
+msgstr ""
 
 #: cgnutellasettingspage;control;5
 msgid "Connect to Gnutella1 today"
-msgstr "Optimal|Leaf|Hub"
+msgstr ""
 
 #: cgnutellasettingspage;control;6
 msgid "Optimal|Leaf|Ultrapeer"
-msgstr "G_2-tilkoblinger:"
+msgstr "Optimal|Leaf|Ultrapeer"
 
 #: cgnutellasettingspage;control;19
 msgid "Hub to Leaf"
-msgstr "Modus:"
+msgstr "Hub til Leaf"
 
 #: cgnutellasettingspage;control;20
 msgid "Leaf to Hub"
-msgstr "Optimal|Leaf|Ultrapeer"
+msgstr "Leaf til Hub"
 
 #: cgnutellasettingspage;control;21
 msgid "Hub to Hub"
-msgstr "G_1-tilkoblinger:"
+msgstr "Hub til Hub"
 
 #: cgnutellasettingspage;control;23 cgnutellasettingspage;control;29
 msgid "Mode: "
-msgstr ""
+msgstr "Modus:"
 
 #: cgnutellasettingspage;control;24
 msgid "G_2 Connections:"
-msgstr ""
+msgstr "G_2-tilkoblinger:"
 
 #: cgnutellasettingspage;control;25
 msgid "Leaf to Hub:"
-msgstr "Ultrapeer til Leaf:"
+msgstr ""
 
 #: cgnutellasettingspage;control;26
 msgid "Hub to Leaf:"
@@ -8513,27 +8513,27 @@ msgstr ""
 
 #: cgnutellasettingspage;control;28
 msgid "Gnutella1 Network:"
-msgstr "Peer til Peer:"
+msgstr ""
 
 #: cgnutellasettingspage;control;30
 msgid "G_1 Connections:"
-msgstr ""
+msgstr "G_1-tilkoblinger:"
 
 #: cgnutellasettingspage;control;31
 msgid "Leaf to Ultrapeer:"
-msgstr "_Linkkompressjon:"
+msgstr ""
 
 #: cgnutellasettingspage;control;32
 msgid "Ultrapeer to Leaf:"
-msgstr "Hub til Leaf"
+msgstr "Ultrapeer til Leaf:"
 
 #: cgnutellasettingspage;control;33
 msgid "Peer to Peer:"
-msgstr "Leaf til Hub"
+msgstr "Peer til Peer:"
 
 #: cgnutellasettingspage;control;34
 msgid "_Link Compression:"
-msgstr "Hub til Hub"
+msgstr "_Linkkompressjon:"
 
 #: cdonkeysettingspage;control;1
 msgid "Always connect to eDonkey"
@@ -8841,7 +8841,7 @@ msgstr "Hvis du kjenner hastigheten på tilkoblingen din, velg den som passer be
 
 #: cwizardconnectionpage;control;3
 msgid "Dial up Modem|ISDN|ADSL (256K)|ADSL (512K)|ADSL (768K)|ADSL (1.5M)|ADSL (4.0M)|ADSL2 (8.0M)|ADSL2 (12.0M)|ADSL2+ (24.0M)|Cable Modem/SDSL|T1|T3|LAN|OC3"
-msgstr "| Oppringt modem| ISDN| ADSL (256K)| ADSL (512K)| ADSL (768K)| ADSL (1.5M)| ADSL (4.0M)| ADSL2 (8.0M)| ADSL2 (12.0M)| ADSL2+ (24.0M)| Kabelmodem/SDSL| T1| T3| LAN| OC3"
+msgstr "Oppringt modem|ISDN|ADSL (256K)|ADSL (512K)|ADSL (768K)|ADSL (1.5M)|ADSL (4.0M)|ADSL2 (8.0M)|ADSL2 (12.0M)|ADSL2+ (24.0M)|Kabelmodem/SDSL|T1|T3|LAN|OC3"
 
 #: cwizardconnectionpage;control;4
 msgid "Or choose the download speed:"
@@ -9042,7 +9042,7 @@ msgstr "_Info:"
 
 #: cidentityprofilepage;control;8
 msgid "Male|Female"
-msgstr "|Mann|Kvinne"
+msgstr "Mann|Kvinne"
 
 #: cidentityprofilepage;control;9
 msgid "Gender:"
@@ -9206,11 +9206,11 @@ msgstr "Velg språk"
 
 #: dialog;cconnecttodlg
 msgid "Connect To|Browse User|Chat to User"
-msgstr "Koble Til|Utforsk vert"
+msgstr "Koble Til|Utforsk vert|Snakk med bruker"
 
 #: cconnecttodlg;control;1
 msgid "Initiate a new connection to host or server:|Browse this user:|Chat to this user:"
-msgstr "Start en ny kobling til vert eller tjener:|Utforsk denne verten:"
+msgstr "Start en ny kobling til vert eller tjener:|Utforsk denne verten:|Snakk med bruker:"
 
 #: cconnecttodlg;control;4
 msgid "Network _Protocol:"
@@ -9594,19 +9594,19 @@ msgstr "Match alle"
 
 #: csecureruledlg;control;23
 msgid "Action:"
-msgstr "Ingen|Aksepter|Nekt"
+msgstr ""
 
 #: csecureruledlg;control;24
 msgid "None|Accept|Deny"
-msgstr "Går ut:"
+msgstr "Ingen|Aksepter|Nekt"
 
 #: csecureruledlg;control;25
 msgid "Expire:"
-msgstr "Aldri (ubestemt)|Ved avslutning av økten|Etter:"
+msgstr "Går ut:"
 
 #: csecureruledlg;control;26
 msgid "Never (Indefinite)|At End of Session|After:"
-msgstr ""
+msgstr "Aldri (ubestemt)|Ved avslutning av økten|Etter:"
 
 #: csecureruledlg;control;28
 msgid "d"
@@ -9674,7 +9674,7 @@ msgstr "Sett inn merke:"
 
 #: curlexportdlg;control;4
 msgid "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"
-msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|Filnavn|Filnavn (URI)|Base filnavn|Filetternavn|Filstørrelse|Filstørrelse (byte)|Katalog|Lokal vert|Lokal port"
+msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filnavn|Filnavn (URI)|Base filnavn|Filetternavn|Filstørrelse|Filstørrelse (byte)|Katalog|Lokal vert|Lokal port|Link|Link (URI)"
 
 #: curlexportdlg;control;5
 msgid "Select preset:"
@@ -9858,19 +9858,19 @@ msgstr "Shareaza kan huske denne filen og varsle deg om du skulle komme over den
 
 #: cdeletefiledlg;control;8
 msgid "Create a ghost file"
-msgstr "Ingen kommentar."
+msgstr ""
 
 #: cdeletefiledlg;control;9
 msgid "The reason for deleting:"
-msgstr "Denne filen har feil navn, og kan være misvisende."
+msgstr ""
 
 #: cdeletefiledlg;control;10
 msgid "Just deleting, keep my comments|This file is named incorrectly, and could be misleading|This file is of very poor quality|This file is a fake, or is corrupt or somehow unusable|Replace my comments with the new ones"
-msgstr "Denne filen har veldig lav kvalitet."
+msgstr ""
 
 #: cdeletefiledlg;control;11
 msgid "File rating:"
-msgstr "Denne filen er falsk, ødelagt eller ubrukelig."
+msgstr ""
 
 #: cdeletefiledlg;control;13
 msgid "You can type a short note describing why you are deleting the file:"
@@ -9882,7 +9882,7 @@ msgstr "Eksporter mappe"
 
 #: ccollectionexportdlg;control;1
 msgid "This feature is used to export the contents of a folder or playlist as a rich collection file.  Please select a template and press Next to continue.|Customize your collection by entering data below."
-msgstr "Dette verktøyet kan eksportere hele album mapper som en collection-fil."
+msgstr ""
 
 #: ccollectionexportdlg;control;3
 msgid "Template Information:"
@@ -9998,19 +9998,19 @@ msgstr "For å dele ferdige filer med BitTorrent må man spre. Når denne proses
 
 #: ctorrentgeneralpage;control;6
 msgid " As needed| When ratio over 100%| Only when requested| Never"
-msgstr "Av:"
+msgstr "Etter behov|Når delingsrate er over 100%|Kun ved forespørsel|Aldri"
 
 #: ctorrentgeneralpage;control;8
 msgid "Torrent _Information:"
-msgstr "Kommentar:"
+msgstr ""
 
 #: ctorrentgeneralpage;control;11
 msgid "By:"
-msgstr "Start nye nedlastinger:"
+msgstr "Av:"
 
 #: ctorrentgeneralpage;control;12
 msgid "Comments:"
-msgstr "Etter behov|Når delingsrate er over 100%|Kun ved forespørsel|Aldri"
+msgstr "Kommentar:"
 
 #: ctorrentgeneralpage;control;13
 msgid "Transfers:"
@@ -10018,11 +10018,11 @@ msgstr ""
 
 #: ctorrentgeneralpage;control;14
 msgid "Start new download transfers:"
-msgstr "Oppdater"
+msgstr "Start nye nedlastinger:"
 
 #: ctorrentgeneralpage;control;15
 msgid "Total Uploaded:"
-msgstr "Notes:"
+msgstr ""
 
 #: ctorrentgeneralpage;control;16
 msgid "Notes:"
@@ -10034,11 +10034,11 @@ msgstr "Trackers"
 
 #: ctorrenttrackerspage;control;4
 msgid "Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"
-msgstr "Tracker:"
+msgstr ""
 
 #: ctorrenttrackerspage;control;7
 msgid "Tracker:"
-msgstr "Komplette (delere):"
+msgstr "Tracker:"
 
 #: ctorrenttrackerspage;control;8
 msgid "_Current Tracker:"
@@ -10046,7 +10046,7 @@ msgstr ""
 
 #: ctorrenttrackerspage;control;9
 msgid "Completed (Seeds):"
-msgstr "Incomplete:"
+msgstr "Komplette (delere):"
 
 #: ctorrenttrackerspage;control;10
 msgid "Incomplete:"
@@ -10054,7 +10054,7 @@ msgstr ""
 
 #: ctorrenttrackerspage;control;11
 msgid "Tracker Mode:"
-msgstr "_Refresh"
+msgstr ""
 
 #: dialog;cdownloadgroupdlg
 msgid "Download Group Properties"

@@ -866,7 +866,7 @@ msgstr "Connetti a..."
 #: cmainwnd.tabbed;9;item;id_network_browse_to
 #: cmainwnd.windowed;18;item;id_network_browse_to
 msgid "_Browse User..."
-msgstr "Esplora host..."
+msgstr "Esplora utente..."
 
 #: cmainwnd.tabbed;9;item;id_network_chat_to
 #: cmainwnd.windowed;18;item;id_network_chat_to
@@ -2322,7 +2322,7 @@ msgstr "%i hub"
 
 #: chomeconnectionbox;text;8 chomeconnectionbox;text;14
 msgid "%i leaves"
-msgstr "%i permessi"
+msgstr "%i leaf"
 
 #: chomeconnectionbox;text;9
 msgid "Gnutella1:"
@@ -2330,11 +2330,11 @@ msgstr "Gnutella1:"
 
 #: chomeconnectionbox;text;13
 msgid "%i ultrapeers"
-msgstr "eDonkey:"
+msgstr "%i ultrapeer"
 
 #: chomeconnectionbox;text;15
 msgid "eDonkey:"
-msgstr "Connessione..."
+msgstr "eDonkey:"
 
 #: chomeconnectionbox;text;19
 msgid "DC++:"
@@ -2342,7 +2342,7 @@ msgstr "DC++:"
 
 #: chomeconnectionbox;text;23
 msgid "You have been connected for"
-msgstr "ore e"
+msgstr "Sei connesso da"
 
 #: chomeconnectionbox;text;24 chomeconnectionbox;text;26
 msgid "%i"
@@ -2350,11 +2350,11 @@ msgstr "%i"
 
 #: chomeconnectionbox;text;25
 msgid "hours and"
-msgstr "minuti."
+msgstr "ore e"
 
 #: chomeconnectionbox;text;27
 msgid "minutes."
-msgstr ""
+msgstr "minuti."
 
 #: document;chomeuploadsbox string;window_uploads string;8317
 #: dialog;cuploadssettingspage column;uploads
@@ -4958,7 +4958,7 @@ msgstr "Trovati:"
 
 #: string;8152
 msgid "%lu hubs, %lu leaves"
-msgstr "%lu hub, %lu permessi"
+msgstr "%lu hub, %lu leaf"
 
 #: string;8153
 msgid "Not currently searching"
@@ -4994,7 +4994,7 @@ msgstr "Connesso, richiesta della lista dei file in corso..."
 
 #: string;8163
 msgid "Downloading browse response (%2.f%%)..."
-msgstr "Trasferimento della lista dei file in corso..."
+msgstr "Trasferimento della lista dei file in corso (%2.f%%)..."
 
 #: string;8164
 msgid "Unable to connect to host to browse user."
@@ -5805,7 +5805,7 @@ msgstr "Desideri annullare \"%s\"?\\n\\nUna volta che il download è stato annul
 
 #: string;16282
 msgid "Aborting download of \"%s\" from %s (%s), network disabled."
-msgstr "Desideri eseguire il file scaricato \"%s\"?\\n\\nAlcuni file possono essere pericolosi per il tuo computer. Assicurati sulla natura del file prima di eseguirlo."
+msgstr "Download di \"%s\" da %s (%s) annullato, rete disabilitata."
 
 #: string;16283
 msgid "The file \"%s\" is already being downloaded, adding sources."
@@ -5841,11 +5841,11 @@ msgstr "L'host di download %s ha risposto con un differente, ma utile range (%I6
 
 #: string;16291
 msgid "Moved \"%s\" to \"%s\", download complete."
-msgstr "Spostato su \"%s\"."
+msgstr "Spostato \"%s\" su \"%s\", download completato."
 
 #: string;16292
 msgid "Couldn't move download \"%s\" to \"%s\". Check that the incomplete file is not in use, and that your downloads folder exists and is writable."
-msgstr "Non posso spostare il download su \"%s\". Verifica se il file incompleto non è in uso e che la tua cartella dei download esista e che vi si possa scrivere."
+msgstr "Non posso spostare il download \"%s\" su \"%s\". Verifica se il file incompleto non è in uso e che la tua cartella dei download esista e che vi si possa scrivere."
 
 #: string;16293
 msgid "Resolving \"%s\" to download \"%s\"..."
@@ -5869,7 +5869,7 @@ msgstr "ATTENZIONE: Verifica fallita per il download di \"%s\", potrebbe non ess
 
 #: string;16298
 msgid "Download host %s is busy, waiting in queue at position #%i of %i (\"%s\")."
-msgstr "L'host di download %s è occupato, attesa in coda alla posizione #%i di %i."
+msgstr "L'host di download %s è occupato, attesa in coda alla posizione #%i di %i (\"%s\")."
 
 #: string;16299
 msgid "Are you sure you want to clear all paused downloads? Once a download has been cleared from the Downloads window, it cannot be resumed."
@@ -8497,7 +8497,7 @@ msgstr "Ottimale|Leaf|Ultrapeer"
 
 #: cgnutellasettingspage;control;19
 msgid "Hub to Leaf"
-msgstr "Hub a Leaf:"
+msgstr "Hub a Leaf"
 
 #: cgnutellasettingspage;control;20
 msgid "Leaf to Hub"
@@ -9058,7 +9058,7 @@ msgstr "_Principali:"
 
 #: cidentityprofilepage;control;8
 msgid "Male|Female"
-msgstr "|Maschio|Femmina"
+msgstr "Maschio|Femmina"
 
 #: cidentityprofilepage;control;9
 msgid "Gender:"
@@ -9222,11 +9222,11 @@ msgstr "Seleziona lingua"
 
 #: dialog;cconnecttodlg
 msgid "Connect To|Browse User|Chat to User"
-msgstr "Connetti a|Esplora host"
+msgstr "Connetti a|Esplora utente|Chat con l'utente"
 
 #: cconnecttodlg;control;1
 msgid "Initiate a new connection to host or server:|Browse this user:|Chat to this user:"
-msgstr "Avvia una nuova connessione con l'host o il server:|Esplora questo host:"
+msgstr "Avvia una nuova connessione con l'host o il server:|Esplora questo utente:|Chatta con questo utente:"
 
 #: cconnecttodlg;control;4
 msgid "Network _Protocol:"
@@ -10050,7 +10050,7 @@ msgstr "Tracker"
 
 #: ctorrenttrackerspage;control;4
 msgid "Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"
-msgstr "Disabilitato|Personalizzato|Tracker singolo|Multi-tracker|Multi-tracker (bloccato)"
+msgstr "Disabilitato|Tracker singolo|Multi-tracker|Multi-tracker (bloccato)"
 
 #: ctorrenttrackerspage;control;7
 msgid "Tracker:"
@@ -10255,7 +10255,7 @@ msgstr "Flusso"
 
 #: column;leaves
 msgid "Leaves"
-msgstr "Permessi"
+msgstr "Leaf"
 
 #: column;mode
 msgid "Mode"

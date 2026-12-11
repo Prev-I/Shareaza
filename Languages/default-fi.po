@@ -2265,7 +2265,7 @@ msgstr ""
 
 #: chomelibrarybox;text;7
 msgid "Shareaza is scanning and processing"
-msgstr "%lu"
+msgstr ""
 
 #: chomelibrarybox;text;9
 msgid "files."
@@ -2273,11 +2273,11 @@ msgstr ""
 
 #: chomelibrarybox;link;10
 msgid "Click here to hash faster"
-msgstr "Klikkaa tähän käsitelläksesi hitaammin"
+msgstr ""
 
 #: chomelibrarybox;link;11
 msgid "Click here to hash slower"
-msgstr ""
+msgstr "Klikkaa tähän käsitelläksesi hitaammin"
 
 #: document;chomeconnectionbox dialog;cconnectionsettingspage
 msgid "Connection"
@@ -2324,11 +2324,11 @@ msgstr "Gnutella1:"
 
 #: chomeconnectionbox;text;13
 msgid "%i ultrapeers"
-msgstr "eDonkey:"
+msgstr ""
 
 #: chomeconnectionbox;text;15
 msgid "eDonkey:"
-msgstr "Yhdistetään..."
+msgstr "eDonkey:"
 
 #: chomeconnectionbox;text;19
 msgid "DC++:"
@@ -2336,7 +2336,7 @@ msgstr ""
 
 #: chomeconnectionbox;text;23
 msgid "You have been connected for"
-msgstr "tuntia ja"
+msgstr ""
 
 #: chomeconnectionbox;text;24 chomeconnectionbox;text;26
 msgid "%i"
@@ -2344,11 +2344,11 @@ msgstr "%i"
 
 #: chomeconnectionbox;text;25
 msgid "hours and"
-msgstr "minuuttia."
+msgstr "tuntia ja"
 
 #: chomeconnectionbox;text;27
 msgid "minutes."
-msgstr ""
+msgstr "minuuttia."
 
 #: document;chomeuploadsbox string;window_uploads string;8317
 #: dialog;cuploadssettingspage column;uploads

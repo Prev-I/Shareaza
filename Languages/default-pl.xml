@@ -4074,7 +4074,7 @@
 			<control/>
 			<control/>
 			<control caption="Płeć i wiek:"/>
-			<control caption="Male|Female"/>
+			<control caption="Mężczyzna|Kobieta"/>
 			<control caption="Płeć:"/>
 			<control/>
 			<control caption="Wiek:"/>
@@ -4150,8 +4150,8 @@
 		</dialog>
 		<dialog name="CLanguageDlg" cookie="" caption="Wybierz Język">
 		</dialog>
-		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Connect To|Browse User|Chat to User">
-			<control caption="Initiate a new connection to host or server:|Browse this user:|Chat to this user:"/>
+		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Połącz z|Przeglądaj Hosta|Czat z użytkownikiem">
+			<control caption="Inicjuj nowe połączenie z hostem lub serwerem:|Przeglądaj tego hosta:|Czat z użytkownikiem:"/>
 			<control/>
 			<control/>
 			<control caption="Protokół sieciowy:"/>

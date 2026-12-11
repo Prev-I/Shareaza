@@ -6491,11 +6491,11 @@ msgstr "Windows ondersteunt geen bestandslocatie met meer dan 256 karakters.\\nS
 
 #: string;16818
 msgid "The complete and incomplete folders should not be the same"
-msgstr "De incomplete map mag niet in de bibliotheek omdat dit de prestaties nadelig beïnvloed. Incomplete bestanden deel je rechtstreeks in het downloadvenster."
+msgstr ""
 
 #: string;16819
 msgid "The incomplete files folder should not be in the library, as it would reduce performance. Incomplete files may be shared directly from the transfers window."
-msgstr "Een submap van de geselecteerde map \"%s\" is al een onderdeel van de bibliotheek.\\nToevoegen van deze map resulteert in het opnieuw hashen van sommige bestanden.\\n\\nWil je doorgaan ?"
+msgstr "De incomplete map mag niet in de bibliotheek omdat dit de prestaties nadelig beïnvloed. Incomplete bestanden deel je rechtstreeks in het downloadvenster."
 
 #: string;16864
 msgid "Querying host discovery services..."
@@ -7195,7 +7195,7 @@ msgstr "Je hebt een %s hashwaarde ingevoerd, maar die is ongeldig. Controleer he
 
 #: string;18514
 msgid "You have provided an %s hash value which is different to the one currently associated with this download. Are you sure you want to change the %s hash now?"
-msgstr "Je hebt een SHA1 hashwaarde ingegeven die anders is als die nu met deze download is geassocieerd. Weet je zeker dat je de SHA1 hash wilt veranderen?"
+msgstr "Je hebt een %s hashwaarde ingegeven die anders is als die nu met deze download is geassocieerd. Weet je zeker dat je de %s hash wilt veranderen?"
 
 #: string;18515
 msgid "The selected download item currently has some Task attached, please wait and do it later."
@@ -8960,7 +8960,7 @@ msgstr "_Persoonlijke informatie:"
 
 #: cidentityprofilepage;control;8
 msgid "Male|Female"
-msgstr "|Man|Vrouw"
+msgstr "Man|Vrouw"
 
 #: cidentityprofilepage;control;9
 msgid "Gender:"
@@ -9592,7 +9592,7 @@ msgstr "Importeer:"
 
 #: curlexportdlg;control;4
 msgid "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"
-msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|Bestandsnaam|Bestandsnaam (URI)|Basis bestandsnaam|Bestandsextensie|Bestandsgrootte|Bestandsgrootte (bytes)|Pad naar map|Lokale gastheer (localhost)|Lokale poort"
+msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Bestandsnaam|Bestandsnaam (URI)|Basis bestandsnaam|Bestandsextensie|Bestandsgrootte|Bestandsgrootte (bytes)|Pad naar map|Lokale gastheer (localhost)|Lokale poort|Link|Link (URI)"
 
 #: curlexportdlg;control;5
 msgid "Select preset:"
@@ -9916,11 +9916,11 @@ msgstr "Om volledige bestanden te delen via BitTorrent moeten ze eerst worden ge
 
 #: ctorrentgeneralpage;control;6
 msgid " As needed| When ratio over 100%| Only when requested| Never"
-msgstr "Door:"
+msgstr ""
 
 #: ctorrentgeneralpage;control;8
 msgid "Torrent _Information:"
-msgstr "_Commentaar:"
+msgstr ""
 
 #: ctorrentgeneralpage;control;11
 msgid "By:"

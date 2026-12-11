@@ -1858,7 +1858,7 @@
 			<text group="15" align="middle" id="G1Leaves">%i leaves</text>
 			<newline group="10" gap="2"/>
 			<icon group="30" command="ID_NETWORK_ED2K"/><gap group="30" size="4"/>
-			<text group="30" align="middle" format="b">Connectant...</text>
+			<text group="30" align="middle" format="b">eDonkey:</text>
 			<text group="31" align="middle">Desconnectat</text>
 			<text group="32" align="middle">Connectant...</text>
 			<text group="33" align="middle">Connectat</text>
@@ -1872,12 +1872,12 @@
 			<group id="2">
 				<para align="center">
 					<newline gap="4"/>
-					<text>hores i</text>
+					<text>You have been connected for</text>
 					<newline gap="0"/>
 					<text id="ConnectedHours" format="b">%i</text>
-					<text>minuts.</text>
+					<text>hores i</text>
 					<text id="ConnectedMinutes" format="b">%i</text>
-					<text>minutes.</text>
+					<text>minuts.</text>
 				</para>
 			</group>
 		</document>
@@ -3002,7 +3002,7 @@
 		<string id="16264" value="Iniciant la connexió amb %s port %i per a descarregar %s..."/>
 		<string id="16265" value="Ha estat imposible connectarse amb %s."/>
 		<string id="16266" value="La connexió per a descàrrega ha estat establerta amb %s."/>
-		<string id="16267" value="Requesting download fragment (%I64u-%I64u) of &quot;%s&quot; from %s."/>
+		<string id="16267" value="Demanant el fragment (%I64u-%I64u) de %s a %s."/>
 		<string id="16268" value="No hi ha més fragments disponible per a aquest arxiu, tancant la connexió amb %s."/>
 		<string id="16269" value="Fragment tallat, tancant la connexió amb %s."/>
 		<string id="16270" value="La transferència amb %s no ha pogut ser iniciada, no s'ha pogut connectar."/>
@@ -3025,7 +3025,7 @@
 		<string id="16287" value="No s'han pogut cercar més fonts per a %s, no hi ha connexió a la xarxa."/>
 		<string id="16288" value="Cercant més fonts per a %s en %i connexió(ns)..."/>
 		<string id="16289" value="Enviant push per a iniciar la transferència de %s..."/>
-		<string id="16290" value="Download host %s responded with a different, but useful range (%I64i-%I64i) of &quot;%s&quot;."/>
+		<string id="16290" value="El veí %s ha respost amb un rang diferent, però aceptable (%I64i-%I64i) de %s."/>
 		<string id="16291" value="l'arxiu %s a %s ha estat mogut, transferència completada."/>
 		<string id="16292" value="ha estat imposible moure l'arxiu descarregat %s a %s.  Revisa que l'arxiu no està essent utilitzat, i que tingui Accès d'escriptura a la carpeta compartida."/>
 		<string id="16293" value="Resolent %s per a descarregar %s..."/>
@@ -3131,7 +3131,7 @@
 		<string id="16397" value="Estàs segur(a) de esborrar %i carpetes virtuals amb informació sobre àlbums?\n\nAixò no esborra els arxius físicament del disc dur, sols esborra la carpeta seleccionada de la col·lecció."/>
 		<string id="16398" value="Shareaza no ha pogut reanomenar:\n\n%s\na\n%s"/>
 		<string id="16399" value="Shareaza no ha pogut esborrar l'arxiu:\n\n%s"/>
-		<string id="16400" value="l'arxiu:n%s existeix.\n\nVols reescriu-re'l?"/>
+		<string id="16400" value="L'arxiu:\n\n%s\n\nexisteix.\n\nVols reescriu-re'l?"/>
 		<string id="16401" value="Mostra tots els tipus"/>
 		<string id="16402" value="Shareaza ha rebut un arxiu de col·lecció:\n\n&quot;%s&quot;\n\nAquest arxiu no sembla ser un arxiu de col·lecció vàlid."/>
 		<string id="16403" value="Shareaza ha afegit l'arxiu de col·lecció &quot;%s&quot; a la teva biblioteca."/>
@@ -3351,7 +3351,7 @@
 		<string id="17484" value="Ha hagut un error analitzant la informació del servei de BitTorrent."/>
 		<string id="17485" value="El servei de BitTorrent per a &quot;%s&quot;, ha afegit %i fonts noves."/>
 		<string id="17486" value="Iniciant la connexió de BitTorrent amb %s..."/>
-		<string id="17487" value="Established BitTorrent coupling with %s, handshaking..."/>
+		<string id="17487" value="La connexió BitTorrent amb %s ha estat establerta, negociant..."/>
 		<string id="17488" value="Ha canviat l'adreça del rastrejador d'aquest torrent. Estàs segur/a?\n\nIndicant un rastrejador invàlid pots fer que aquest arxiu no sigui descarregat."/>
 		<string id="17489" value="L'acoplament BitTorrent amb %s és un protocol extès, identificat &quot;%s&quot;."/>
 		<string id="17490" value="%i fonts de BitTorrent han estat rebudes de %s."/>
@@ -3804,12 +3804,12 @@
 			<control caption="Configura Gnutella"/>
 		</dialog>
 		<dialog name="CGnutellaSettingsPage" cookie="BuBuCoBuBuCoEdmsEdmsEdmsEdmsEdmsEdmsBuBuBuBuStBuStStStBuStBuStStStBu" caption="Gnutella">
-			<control caption="Xarxa Gnutella2:"/>
 			<control caption="Connecta sempre a Gnutella2"/>
-			<control caption="Optimal|Leaf|Hub"/>
-			<control caption="Mode:"/>
+			<control caption="Connecta a Gnutella 2 en aquesta sessió"/>
+			<control caption="Óptim|Leaf|Concentrador"/>
+			<control caption="Always connect to Gnutella1"/>
 			<control caption="Connect to Gnutella1 today"/>
-			<control caption="Optimal|Leaf|Ultrapeer"/>
+			<control caption="Óptim|Leaf|Ultrapeer"/>
 			<control/>
 			<control/>
 			<control/>
@@ -3822,22 +3822,22 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption="Mode:"/>
-			<control caption="Leaf to Hub"/>
-			<control caption="Connexions G_1:"/>
-			<control caption="Xarxa Gnutella2:"/>
-			<control caption="Mode: "/>
-			<control caption="G_2 Connections:"/>
-			<control caption="Ultrapeer a Leaf:"/>
-			<control caption="Hub to Leaf:"/>
-			<control caption="Hub to Hub:"/>
-			<control caption="Peer a Peer:"/>
-			<control caption="Mode: "/>
-			<control caption="G_1 Connections:"/>
-			<control caption="_Compresió d'enllaç:"/>
 			<control caption="Concentrador a Leaf"/>
 			<control caption="Leaf a Concentrador"/>
 			<control caption="Concentrador a Concentrador"/>
+			<control caption="Xarxa Gnutella2:"/>
+			<control caption="Mode:"/>
+			<control caption="Connexions G_2:"/>
+			<control caption="Leaf to Hub:"/>
+			<control caption="Hub to Leaf:"/>
+			<control caption="Hub to Hub:"/>
+			<control caption="Gnutella1 Network:"/>
+			<control caption="Mode:"/>
+			<control caption="Connexions G_1:"/>
+			<control caption="Leaf to Ultrapeer:"/>
+			<control caption="Ultrapeer a Leaf:"/>
+			<control caption="Peer a Peer:"/>
+			<control caption="_Compresió d'enllaç:"/>
 		</dialog>
 		<dialog name="CDonkeySettingsPage" cookie="BuBuBuEdmsBuEdmsBuBuBuStStBuStStBuSt" caption="eDonkey">
 			<control caption="Connecta a eDonkey per aquesta sessió"/>
@@ -4074,7 +4074,7 @@
 			<control/>
 			<control/>
 			<control caption="_Informació vital:"/>
-			<control caption="Male|Female"/>
+			<control caption="Home|Dona"/>
 			<control caption="Gènere:"/>
 			<control/>
 			<control caption="Edat:"/>
@@ -4150,7 +4150,7 @@
 		</dialog>
 		<dialog name="CLanguageDlg" cookie="" caption="Selecciona idioma">
 		</dialog>
-		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Connect To|Browse User|Chat to User">
+		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Connecta a|Explora usuari|Parlar amb Usuari">
 			<control caption="Initiate a new connection to host or server:|Browse this user:|Chat to this user:"/>
 			<control/>
 			<control/>
@@ -4431,7 +4431,7 @@
 			<control caption="Has seleccionat %lu arxius per a exportar com a referències d'URI per a Shareaza. Si us plau, selecciona el format i fes clic a &quot;Desa&quot;:"/>
 			<control/>
 			<control caption="Inserir camp:"/>
-			<control caption="Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"/>
+			<control caption="Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Nom d'arxiu|Arxiu (URI)|Nom d'arxiu base|Extensió|Mida d'arxiu|Mida d'arxiu (bytes)|Ruta de la carpeta|Adreça local|Port local|Link|Link (URI)"/>
 			<control caption="Predefinits:"/>
 			<control caption="Magnet|eDonkey|Magnet HTML|eDonkey HTML"/>
 			<control caption="_Copy"/>

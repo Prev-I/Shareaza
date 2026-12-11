@@ -1858,7 +1858,7 @@
 			<text group="15" align="middle" id="G1Leaves">%i φύλλα</text>
 			<newline group="10" gap="2"/>
 			<icon group="30" command="ID_NETWORK_ED2K"/><gap group="30" size="4"/>
-			<text group="30" align="middle" format="b">Σύνδεση...</text>
+			<text group="30" align="middle" format="b">ED2K:</text>
 			<text group="31" align="middle">Αποσυνδεμένο</text>
 			<text group="32" align="middle">Σύνδεση...</text>
 			<text group="33" align="middle">Ενωμένο</text>
@@ -1872,12 +1872,12 @@
 			<group id="2">
 				<para align="center">
 					<newline gap="4"/>
-					<text>ώρες και</text>
+					<text>You have been connected for</text>
 					<newline gap="0"/>
 					<text id="ConnectedHours" format="b">%i</text>
-					<text>λεπτά.</text>
+					<text>ώρες και</text>
 					<text id="ConnectedMinutes" format="b">%i</text>
-					<text>minutes.</text>
+					<text>λεπτά.</text>
 				</para>
 			</group>
 		</document>
@@ -3804,12 +3804,12 @@
 			<control caption="Παραμετροποίηση Gnutella"/>
 		</dialog>
 		<dialog name="CGnutellaSettingsPage" cookie="BuBuCoBuBuCoEdmsEdmsEdmsEdmsEdmsEdmsBuBuBuBuStBuStStStBuStBuStStStBu" caption="G2 &amp; G1">
-			<control caption="Δίκτυο Gnutella2:"/>
 			<control caption="Πάντα σύνδεση στο Gnutella2"/>
-			<control caption="Optimal|Leaf|Hub"/>
-			<control caption="Λειτουργία:"/>
+			<control caption="Σύνδεση στο Gnutella2 σήμερα"/>
+			<control caption="Βέλτιστη|Φύλλου|Κόμβου"/>
+			<control caption="Always connect to Gnutella1"/>
 			<control caption="Connect to Gnutella1 today"/>
-			<control caption="Optimal|Leaf|Ultrapeer"/>
+			<control caption="Βέλτιστη|Φύλλου|Ultrapeer"/>
 			<control/>
 			<control/>
 			<control/>
@@ -3822,22 +3822,22 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption="Λειτουργία:"/>
-			<control caption="Leaf to Hub"/>
-			<control caption="Όριο αριθμού συνδέσεων G_1:"/>
-			<control caption="Δίκτυο Gnutella2:"/>
-			<control caption="Mode: "/>
-			<control caption="G_2 Connections:"/>
-			<control caption="Ultrapeer σε Φύλλο:"/>
-			<control caption="Hub to Leaf:"/>
-			<control caption="Hub to Hub:"/>
-			<control caption="Peer σε Peer:"/>
-			<control caption="Mode: "/>
-			<control caption="G_1 Connections:"/>
-			<control caption="Συμπίεση _Επικοινωνίας:"/>
 			<control caption="Κόμβου σε Φύλλο"/>
 			<control caption="Φύλλου σε  Κόμβο"/>
 			<control caption="Κόμβου σε Κόμβο"/>
+			<control caption="Δίκτυο Gnutella2:"/>
+			<control caption="Λειτουργία:"/>
+			<control caption="Όριο αριθμού συνδέσεων G_2:"/>
+			<control caption="Leaf to Hub:"/>
+			<control caption="Hub to Leaf:"/>
+			<control caption="Hub to Hub:"/>
+			<control caption="Gnutella1 Network:"/>
+			<control caption="Λειτουργία:"/>
+			<control caption="Όριο αριθμού συνδέσεων G_1:"/>
+			<control caption="Leaf to Ultrapeer:"/>
+			<control caption="Ultrapeer σε Φύλλο:"/>
+			<control caption="Peer σε Peer:"/>
+			<control caption="Συμπίεση _Επικοινωνίας:"/>
 		</dialog>
 		<dialog name="CDonkeySettingsPage" cookie="BuBuBuEdmsBuEdmsBuBuBuStStBuStStBuSt" caption="ED2K">
 			<control caption="Πάντα σύνδεση στο ED2K"/>
@@ -4074,7 +4074,7 @@
 			<control/>
 			<control/>
 			<control caption="_Δημογραφικά:"/>
-			<control caption="Male|Female"/>
+			<control caption="Άνδρας|Γυναίκα"/>
 			<control caption="Φύλλο:"/>
 			<control/>
 			<control caption="Ηλικία:"/>
@@ -4150,7 +4150,7 @@
 		</dialog>
 		<dialog name="CLanguageDlg" cookie="" caption="Επιλογή Γλώσσας">
 		</dialog>
-		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Connect To|Browse User|Chat to User">
+		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Σύνδεση με|Περιήγηση Χρήστη|Συνομιλία με Χρήστη">
 			<control caption="Initiate a new connection to host or server:|Browse this user:|Chat to this user:"/>
 			<control/>
 			<control/>
@@ -4431,7 +4431,7 @@
 			<control caption="Επιλέξατε %lu αρχεία για εξαγωγή ως αναφορές URI. Παρακαλώ επιλέξτε τη μορφή των URIs και κάντε κλικ στο Αποθήκευση:"/>
 			<control/>
 			<control caption="Εισαγωγή Κουπονιού:"/>
-			<control caption="Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"/>
+			<control caption="Ρίζα Tiger|SHA1|MD5|ED2K (CMD4)|BitTorrent|Όνομα Αρχείου|Όνομα Αρχείου (URI)|Βασικό Όνομα Αρχείου|Τύπος Αρχείου|Μέγεθος Αρχείου|Μέγεθος Αρχείου (bytes)|Path Φακέλου|Τοπικός Host|Τοπική Θύρα|Link|Link (URI)"/>
 			<control caption="Επιλογή preset:"/>
 			<control caption="Magnet|eDonkey|Magnet HTML|eDonkey HTML"/>
 			<control caption="_Αντιγραφή"/>
@@ -4543,7 +4543,7 @@
 			<control caption="Περιγραφή:"/>
 			<control/>
 			<control caption="Διαγραφή|_Πίσω"/>
-			<control caption="_Next|_Export..."/>
+			<control caption="_Επόμενο|Εξαγωγή..."/>
 			<control caption="_Άκυρο"/>
 		</dialog>
 		<dialog name="CDownloadEditPage" cookie="EdEdEdEdBuEdBuEdBuEdBuEdBuStBuStStBuStStStStStSt" caption="Προχωρημένη Διόρθωση Λήψης">
@@ -4601,17 +4601,17 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption=" As needed| When ratio over 100%| Only when requested| Never"/>
+			<control caption=" Βάσει αναγκών| Όταν η αναλογία υπερβαίνει το 100%| Μόνο κατά απαίτηση| Ποτέ"/>
 			<control/>
-			<control caption="Σχόλια:"/>
+			<control caption="Torrent _Information:"/>
 			<control caption="Όνομα:"/>
 			<control caption="Δημιουργημένο:"/>
-			<control caption="Έναρξη νέων μεταφορών:"/>
-			<control caption="Comments:"/>
+			<control caption="Από:"/>
+			<control caption="Σχόλια:"/>
 			<control caption="Transfers:"/>
+			<control caption="Έναρξη νέων μεταφορών:"/>
 			<control caption="Σύνολο Απεσταλμένων:"/>
 			<control caption="Σημειώσεις:"/>
-			<control caption="Notes:"/>
 		</dialog>
 		<dialog name="CTorrentFilesPage" cookie="Sy" caption="Αρχεία">
 			<control/>
@@ -4623,11 +4623,11 @@
 			<control caption="Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"/>
 			<control caption="_Ανανέωση"/>
 			<control/>
-			<control caption="Ολοκληρωμένο (Seeds):"/>
+			<control caption="Tracker:"/>
 			<control caption="_Current Tracker:"/>
+			<control caption="Ολοκληρωμένο (Seeds):"/>
 			<control caption="Ημιτελές:"/>
-			<control caption="Incomplete:"/>
-			<control caption="_Ανανέωση"/>
+			<control caption="Tracker Mode:"/>
 			<control/>
 			<control/>
 			<control/>

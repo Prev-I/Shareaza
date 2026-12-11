@@ -1995,7 +1995,7 @@ msgstr ""
 
 #: imageviewer_context;item;imageviewer_refresh ctorrenttrackerspage;control;5
 msgid "_Refresh"
-msgstr ""
+msgstr "Osvježi"
 
 #: imageviewer_context;item;imageviewer_close
 #: circtabrclick;item;id_irc_closetab
@@ -2265,7 +2265,7 @@ msgstr ""
 
 #: chomelibrarybox;text;7
 msgid "Shareaza is scanning and processing"
-msgstr "%lu"
+msgstr ""
 
 #: chomelibrarybox;text;9
 msgid "files."
@@ -2273,7 +2273,7 @@ msgstr ""
 
 #: chomelibrarybox;link;10
 msgid "Click here to hash faster"
-msgstr "Click here to hash slower"
+msgstr ""
 
 #: chomelibrarybox;link;11
 msgid "Click here to hash slower"
@@ -2324,11 +2324,11 @@ msgstr "Gnutella1:"
 
 #: chomeconnectionbox;text;13
 msgid "%i ultrapeers"
-msgstr "eDonkey:"
+msgstr ""
 
 #: chomeconnectionbox;text;15
 msgid "eDonkey:"
-msgstr "Spajam..."
+msgstr "eDonkey:"
 
 #: chomeconnectionbox;text;19
 msgid "DC++:"
@@ -2336,7 +2336,7 @@ msgstr "DC++:"
 
 #: chomeconnectionbox;text;23
 msgid "You have been connected for"
-msgstr "sati i"
+msgstr ""
 
 #: chomeconnectionbox;text;24 chomeconnectionbox;text;26
 msgid "%i"
@@ -2344,11 +2344,11 @@ msgstr "%i"
 
 #: chomeconnectionbox;text;25
 msgid "hours and"
-msgstr "minuta."
+msgstr "sati i"
 
 #: chomeconnectionbox;text;27
 msgid "minutes."
-msgstr ""
+msgstr "minuta."
 
 #: document;chomeuploadsbox string;window_uploads string;8317
 #: dialog;cuploadssettingspage column;uploads
@@ -8457,51 +8457,51 @@ msgstr "Gnutella"
 
 #: cgnutellasettingspage;control;1
 msgid "Always connect to Gnutella2"
-msgstr "Gnutella2 Mreža:"
+msgstr "Uvijek se spoji na Gnutellu2"
 
 #: cgnutellasettingspage;control;2
 msgid "Connect to Gnutella2 today"
-msgstr "Uvijek se spoji na Gnutellu2"
+msgstr "Spoji se na Gnutellu2"
 
 #: cgnutellasettingspage;control;3
 msgid "Optimal|Leaf|Hub"
-msgstr "Spoji se na Gnutellu2"
+msgstr "Optimalno|Leaf|Hub"
 
 #: cgnutellasettingspage;control;4
 msgid "Always connect to Gnutella1"
-msgstr "Način Spajanja:"
+msgstr ""
 
 #: cgnutellasettingspage;control;5
 msgid "Connect to Gnutella1 today"
-msgstr "Optimalno|Leaf|Hub"
+msgstr ""
 
 #: cgnutellasettingspage;control;6
 msgid "Optimal|Leaf|Ultrapeer"
-msgstr "G_2 Veze:"
+msgstr "Optimalno|Leaf|Ultrapeer"
 
 #: cgnutellasettingspage;control;19
 msgid "Hub to Leaf"
-msgstr "Način Spajanja:"
+msgstr "Hub u Leaf"
 
 #: cgnutellasettingspage;control;20
 msgid "Leaf to Hub"
-msgstr "Optimalno|Leaf|Ultrapeer"
+msgstr "Leaf u Hub"
 
 #: cgnutellasettingspage;control;21
 msgid "Hub to Hub"
-msgstr "G_1 Veze:"
+msgstr "Hub u Hub"
 
 #: cgnutellasettingspage;control;23 cgnutellasettingspage;control;29
 msgid "Mode: "
-msgstr ""
+msgstr "Način Spajanja:"
 
 #: cgnutellasettingspage;control;24
 msgid "G_2 Connections:"
-msgstr ""
+msgstr "G_2 Veze:"
 
 #: cgnutellasettingspage;control;25
 msgid "Leaf to Hub:"
-msgstr "Ultrapeer u Leaf:"
+msgstr ""
 
 #: cgnutellasettingspage;control;26
 msgid "Hub to Leaf:"
@@ -8513,27 +8513,27 @@ msgstr ""
 
 #: cgnutellasettingspage;control;28
 msgid "Gnutella1 Network:"
-msgstr "Peer u Peer:"
+msgstr ""
 
 #: cgnutellasettingspage;control;30
 msgid "G_1 Connections:"
-msgstr ""
+msgstr "G_1 Veze:"
 
 #: cgnutellasettingspage;control;31
 msgid "Leaf to Ultrapeer:"
-msgstr "Kompresija _Linka:"
+msgstr ""
 
 #: cgnutellasettingspage;control;32
 msgid "Ultrapeer to Leaf:"
-msgstr "Hub u Leaf"
+msgstr "Ultrapeer u Leaf:"
 
 #: cgnutellasettingspage;control;33
 msgid "Peer to Peer:"
-msgstr "Leaf u Hub"
+msgstr "Peer u Peer:"
 
 #: cgnutellasettingspage;control;34
 msgid "_Link Compression:"
-msgstr "Hub u Hub"
+msgstr "Kompresija _Linka:"
 
 #: cdonkeysettingspage;control;1
 msgid "Always connect to eDonkey"
@@ -8837,23 +8837,23 @@ msgstr "Da bi ispravno radila, Shareaza treba znati nešto i o Vašoj vezi prema
 
 #: cwizardconnectionpage;control;2
 msgid "Choose the type of your Internet connection:"
-msgstr " ( odaberite )| Internet koristim za kućne potrebe| Internet koristim preko LAN-a na faxu| Internet koristim preko LAN-a u uredu| Internet koristim u hotelu ili aerodromu"
+msgstr ""
 
 #: cwizardconnectionpage;control;3
 msgid "Dial up Modem|ISDN|ADSL (256K)|ADSL (512K)|ADSL (768K)|ADSL (1.5M)|ADSL (4.0M)|ADSL2 (8.0M)|ADSL2 (12.0M)|ADSL2+ (24.0M)|Cable Modem/SDSL|T1|T3|LAN|OC3"
-msgstr "Da li je Vaša mreža zaštićena firewallom ili NAT routerom?"
+msgstr "Običan Modem (56K)|ISDN|ADSL (256K)|ADSL (512K)|ADSL (768K)|ADSL (1.5M)|ADSL (4.0M)|ADSL2 (8.0M)|ADSL2 (12.0M)|ADSL2+ (24.0M)|Kablovski Modem/SDSL|T1|T3|LAN|OC3"
 
 #: cwizardconnectionpage;control;4
 msgid "Or choose the download speed:"
-msgstr " Ne, MOGU primiti sve dolazne pozive| Da, ja NE MOGU primati dolazne pozive sa Interneta| Neznam, molim da Shareza OTKRIJE"
+msgstr ""
 
 #: cwizardconnectionpage;control;6
 msgid "and the upload speed:"
-msgstr " Ne, MOGU primiti sve dolazne pozive| Da, ali ću podesiti port-forwarding za Shareazu| Da, ja NE MOGU primati dolazne pozive sa Interneta| Neznam, molim da Shareza OTKRIJE"
+msgstr ""
 
 #: cwizardconnectionpage;control;8
 msgid "Do you want to automatically setup port-forwarding by using UPnP?"
-msgstr "| Običan Modem (56K)| ISDN| ADSL (256K)| ADSL (512K)| ADSL (768K)| ADSL (1.5M)| ADSL (4.0M)| ADSL2 (8.0M)| ADSL2 (12.0M)| ADSL2+ (24.0M)| Kablovski Modem/SDSL| T1| T3| LAN| OC3"
+msgstr ""
 
 #: dialog;cwizardsharepage
 msgid "Welcome to Shareaza (2/6)"
@@ -9042,7 +9042,7 @@ msgstr "Podaci o Spolu i Starosti:"
 
 #: cidentityprofilepage;control;8
 msgid "Male|Female"
-msgstr "|Muško|Žensko"
+msgstr "Muško|Žensko"
 
 #: cidentityprofilepage;control;9
 msgid "Gender:"
@@ -9206,11 +9206,11 @@ msgstr "Odaberite Jezik"
 
 #: dialog;cconnecttodlg
 msgid "Connect To|Browse User|Chat to User"
-msgstr "Spoji se|Pogledaj što ima"
+msgstr "Spoji se|Pogledaj što ima|Popričaj sa osobom"
 
 #: cconnecttodlg;control;1
 msgid "Initiate a new connection to host or server:|Browse this user:|Chat to this user:"
-msgstr "Započmi novu vezu sa hostom ili serverom:|Pogledaj što ima ovaj host:"
+msgstr "Započmi novu vezu sa hostom ili serverom:|Pogledaj što ima ovaj host:|Popričaj sa osobom:"
 
 #: cconnecttodlg;control;4
 msgid "Network _Protocol:"
@@ -9594,19 +9594,19 @@ msgstr "Sve Isto"
 
 #: csecureruledlg;control;23
 msgid "Action:"
-msgstr "Ništa|Prihvačam|Odbijam"
+msgstr ""
 
 #: csecureruledlg;control;24
 msgid "None|Accept|Deny"
-msgstr "Ističe:"
+msgstr "Ništa|Prihvačam|Odbijam"
 
 #: csecureruledlg;control;25
 msgid "Expire:"
-msgstr "Nikada (Beskonačno)|Na Kraju Rada|Poslije:"
+msgstr "Ističe:"
 
 #: csecureruledlg;control;26
 msgid "Never (Indefinite)|At End of Session|After:"
-msgstr ""
+msgstr "Nikada (Beskonačno)|Na Kraju Rada|Poslije:"
 
 #: csecureruledlg;control;28
 msgid "d"
@@ -9618,7 +9618,7 @@ msgstr ""
 
 #: csecureruledlg;control;32
 msgid "m"
-msgstr "OK"
+msgstr ""
 
 #: dialog;ciplistadddlg
 msgid "Add IP List"
@@ -9674,7 +9674,7 @@ msgstr "Insert Token:"
 
 #: curlexportdlg;control;4
 msgid "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"
-msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port"
+msgstr ""
 
 #: curlexportdlg;control;5
 msgid "Select preset:"
@@ -9858,19 +9858,19 @@ msgstr "Shareaza može zapamtiti ovu datoteku i upozoriti vas ako ponovno naiđe
 
 #: cdeletefiledlg;control;8
 msgid "Create a ghost file"
-msgstr "Ne želim reći razlog."
+msgstr ""
 
 #: cdeletefiledlg;control;9
 msgid "The reason for deleting:"
-msgstr "Datoteka ima krivo ime, i može zavesti korisnike."
+msgstr ""
 
 #: cdeletefiledlg;control;10
 msgid "Just deleting, keep my comments|This file is named incorrectly, and could be misleading|This file is of very poor quality|This file is a fake, or is corrupt or somehow unusable|Replace my comments with the new ones"
-msgstr "Jako je loše kvalitete."
+msgstr ""
 
 #: cdeletefiledlg;control;11
 msgid "File rating:"
-msgstr "Ova datoteka je lažnjak ili ima grešku, uglavnom nekorisna je."
+msgstr ""
 
 #: cdeletefiledlg;control;13
 msgid "You can type a short note describing why you are deleting the file:"
@@ -9998,19 +9998,19 @@ msgstr "To share complete files using BitTorrent they must first be seeded.Once 
 
 #: ctorrentgeneralpage;control;6
 msgid " As needed| When ratio over 100%| Only when requested| Never"
-msgstr "Napravio:"
+msgstr "Po potrebi|Kad omjer prijeđe 100%|Samo po zahtjevu|Nikada"
 
 #: ctorrentgeneralpage;control;8
 msgid "Torrent _Information:"
-msgstr "Komentari:"
+msgstr ""
 
 #: ctorrentgeneralpage;control;11
 msgid "By:"
-msgstr "Počni novo skidanje:"
+msgstr "Napravio:"
 
 #: ctorrentgeneralpage;control;12
 msgid "Comments:"
-msgstr "Po potrebi|Kad omjer prijeđe 100%|Samo po zahtjevu|Nikada"
+msgstr "Komentari:"
 
 #: ctorrentgeneralpage;control;13
 msgid "Transfers:"
@@ -10018,11 +10018,11 @@ msgstr ""
 
 #: ctorrentgeneralpage;control;14
 msgid "Start new download transfers:"
-msgstr "Osvježi"
+msgstr "Počni novo skidanje:"
 
 #: ctorrentgeneralpage;control;15
 msgid "Total Uploaded:"
-msgstr "Zatvori"
+msgstr ""
 
 #: ctorrentgeneralpage;control;16
 msgid "Notes:"
@@ -10034,11 +10034,11 @@ msgstr "Trackers"
 
 #: ctorrenttrackerspage;control;4
 msgid "Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"
-msgstr "Tracker:"
+msgstr ""
 
 #: ctorrenttrackerspage;control;7
 msgid "Tracker:"
-msgstr "Skinutim (Seeds):"
+msgstr "Tracker:"
 
 #: ctorrenttrackerspage;control;8
 msgid "_Current Tracker:"
@@ -10046,7 +10046,7 @@ msgstr ""
 
 #: ctorrenttrackerspage;control;9
 msgid "Completed (Seeds):"
-msgstr "Incomplete:"
+msgstr "Skinutim (Seeds):"
 
 #: ctorrenttrackerspage;control;10
 msgid "Incomplete:"
@@ -10054,7 +10054,7 @@ msgstr ""
 
 #: ctorrenttrackerspage;control;11
 msgid "Tracker Mode:"
-msgstr "_Refresh"
+msgstr ""
 
 #: dialog;cdownloadgroupdlg
 msgid "Download Group Properties"

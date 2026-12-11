@@ -1858,7 +1858,7 @@
 			<text group="15" align="middle" id="G1Leaves">%i ukončení</text>
 			<newline group="10" gap="2"/>
 			<icon group="30" command="ID_NETWORK_ED2K"/><gap group="30" size="4"/>
-			<text group="30" align="middle" format="b">Připojuji...</text>
+			<text group="30" align="middle" format="b">eDonkey:</text>
 			<text group="31" align="middle">Nepřipojeno</text>
 			<text group="32" align="middle">Připojuji...</text>
 			<text group="33" align="middle">Připojeno</text>
@@ -1872,12 +1872,12 @@
 			<group id="2">
 				<para align="center">
 					<newline gap="4"/>
-					<text>hodin a</text>
+					<text>You have been connected for</text>
 					<newline gap="0"/>
 					<text id="ConnectedHours" format="b">%i</text>
-					<text>minut.</text>
+					<text>hodin a</text>
 					<text id="ConnectedMinutes" format="b">%i</text>
-					<text>minutes.</text>
+					<text>minut.</text>
 				</para>
 			</group>
 		</document>
@@ -3144,7 +3144,7 @@
 		<string id="16408" value="Kopírovat &amp;URI"/>
 		<string id="16409" value="Export &amp;URIs..."/>
 		<string id="16410" value="A subfolder of the selected folder &quot;%s&quot; is already part of your library.\nAdding this folder will cause re-hashing of some files.\n\nDo you want to continue ?"/>
-		<string id="16411" value="Nelze přesunout soubor %s. Soubor možná používá jiná aplikace..\n\Chcete zkusit tento soubor zkopírovat?"/>
+		<string id="16411" value="Nelze přesunout soubor %s. Soubor možná používá jiná aplikace.\n\nChcete zkusit tento soubor zkopírovat?"/>
 		<string id="16412" value="Soubor s popisem"/>
 		<string id="16413" value="New Group"/>
 		<string id="16448" value="Připojeno k %s, přihlašuji se..."/>
@@ -3807,10 +3807,10 @@
 			<control caption="Konfigurovat Gnutella1"/>
 		</dialog>
 		<dialog name="CGnutellaSettingsPage" cookie="BuBuCoBuBuCoEdmsEdmsEdmsEdmsEdmsEdmsBuBuBuBuStBuStStStBuStBuStStStBu" caption="Gnutella">
-			<control caption="Síť Gnutella2:"/>
 			<control caption="Vždy připojit ke Gnutella2"/>
-			<control caption="Optimal|Leaf|Hub"/>
-			<control caption="Režim:"/>
+			<control caption="Připojit se teď ke Gnutella2"/>
+			<control caption="Optimální|Leaf|Uzel"/>
+			<control caption="Always connect to Gnutella1"/>
 			<control caption="Connect to Gnutella1 today"/>
 			<control caption="Optimal|Leaf|Ultrapeer"/>
 			<control/>
@@ -3825,22 +3825,22 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption="Režim:"/>
-			<control caption="Leaf to Hub"/>
-			<control caption="Připojení G_1:"/>
-			<control caption="Síť Gnutella2:"/>
-			<control caption="Mode: "/>
-			<control caption="G_2 Connections:"/>
-			<control caption="Ultrapeer to Leaf:"/>
-			<control caption="Hub to Leaf:"/>
-			<control caption="Hub to Hub:"/>
-			<control caption="Peer to Peer:"/>
-			<control caption="Mode: "/>
-			<control caption="G_1 Connections:"/>
-			<control caption="_Komprimace spojení:"/>
 			<control caption="Hub to Leaf"/>
 			<control caption="Leaf to Hub"/>
 			<control caption="Hub to Hub"/>
+			<control caption="Síť Gnutella2:"/>
+			<control caption="Režim:"/>
+			<control caption="Připojení G_2:"/>
+			<control caption="Leaf to Hub:"/>
+			<control caption="Hub to Leaf:"/>
+			<control caption="Hub to Hub:"/>
+			<control caption="Gnutella1 Network:"/>
+			<control caption="Režim:"/>
+			<control caption="Připojení G_1:"/>
+			<control caption="Leaf to Ultrapeer:"/>
+			<control caption="Ultrapeer to Leaf:"/>
+			<control caption="Peer to Peer:"/>
+			<control caption="_Komprimace spojení:"/>
 		</dialog>
 		<dialog name="CDonkeySettingsPage" cookie="BuBuBuEdmsBuEdmsBuBuBuStStBuStStBuSt" caption="eDonkey">
 			<control caption="Připojit se teď k eDonkey"/>
@@ -4077,7 +4077,7 @@
 			<control/>
 			<control/>
 			<control caption="_Zadejte:"/>
-			<control caption="Male|Female"/>
+			<control caption="Muž|Žena"/>
 			<control caption="Pohlaví:"/>
 			<control/>
 			<control caption="Věk:"/>
@@ -4153,8 +4153,8 @@
 		</dialog>
 		<dialog name="CLanguageDlg" cookie="" caption="Zvolte si jazyk">
 		</dialog>
-		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Connect To|Browse User|Chat to User">
-			<control caption="Initiate a new connection to host or server:|Browse this user:|Chat to this user:"/>
+		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Připojit k|Prohlížet počítač|Pokec s uživatelem">
+			<control caption="Otevřít nové připojení k uživateli nebo serveru:|Prohlížet tento počítač:|Pokec s uživatelem:"/>
 			<control/>
 			<control/>
 			<control caption="_Protokol sítě:"/>
@@ -4434,7 +4434,7 @@
 			<control caption="Vybrali jste %lu soubory pro export Shareaza-opatřené URI odkazy. Prosím vyberte formát pro URI, a klikněte na Uložit:"/>
 			<control/>
 			<control caption="Vložte znak:"/>
-			<control caption="Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"/>
+			<control caption="Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Základní název souboru|Přípona souboru|Velikost souboru|Velikost souboru (bajtů)|Cesta ke složce|Místní hostitel|Místní port|Link|Link (URI)"/>
 			<control caption="Select preset:"/>
 			<control caption="Magnet|eDonkey|Magnet HTML|eDonkey HTML"/>
 			<control caption="_Kopírovat"/>
@@ -4604,17 +4604,17 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption=" As needed| When ratio over 100%| Only when requested| Never"/>
+			<control caption=" Podle potřeby| Když je poměr větší něž 100%| Jen pokud požadováno| Nikdy"/>
 			<control/>
-			<control caption="KOmtenáře:"/>
+			<control caption="Torrent _Information:"/>
 			<control caption="Název:"/>
 			<control caption="Vytvořit:"/>
-			<control caption="Začít nové přenosy:"/>
-			<control caption="Comments:"/>
+			<control caption="Uživatelem:"/>
+			<control caption="Komentáře:"/>
 			<control caption="Transfers:"/>
+			<control caption="Začít nové přenosy:"/>
 			<control caption="Celkem odesláno:"/>
 			<control caption="Poznámky:"/>
-			<control caption="Notes:"/>
 		</dialog>
 		<dialog name="CTorrentFilesPage" cookie="Sy" caption="Soubory">
 			<control/>
@@ -4626,11 +4626,11 @@
 			<control caption="Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"/>
 			<control caption="O_bnovit"/>
 			<control/>
-			<control caption="Hotovo (Seeds):"/>
+			<control caption="Tracker:"/>
 			<control caption="_Current Tracker:"/>
+			<control caption="Hotovo (Seeds):"/>
 			<control caption="Nedokončeno:"/>
-			<control caption="Incomplete:"/>
-			<control caption="_Obnovit"/>
+			<control caption="Tracker Mode:"/>
 			<control/>
 			<control/>
 			<control/>

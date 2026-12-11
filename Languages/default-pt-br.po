@@ -8401,19 +8401,19 @@ msgstr "Conectar a Gnutella2 hoje"
 
 #: cgnutellasettingspage;control;3
 msgid "Optimal|Leaf|Hub"
-msgstr "Modo:"
+msgstr "Otimizado|Leaf|Hub"
 
 #: cgnutellasettingspage;control;4
 msgid "Always connect to Gnutella1"
-msgstr "Otimizado|Leaf|Hub"
+msgstr ""
 
 #: cgnutellasettingspage;control;5
 msgid "Connect to Gnutella1 today"
-msgstr "C_onexões G2:"
+msgstr ""
 
 #: cgnutellasettingspage;control;6
 msgid "Optimal|Leaf|Ultrapeer"
-msgstr "Leaf para Hub:"
+msgstr ""
 
 #: cgnutellasettingspage;control;19
 msgid "Hub to Leaf"

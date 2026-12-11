@@ -2330,11 +2330,11 @@ msgstr "Gnutella1:"
 
 #: chomeconnectionbox;text;13
 msgid "%i ultrapeers"
-msgstr "eDonkey:"
+msgstr ""
 
 #: chomeconnectionbox;text;15
 msgid "eDonkey:"
-msgstr "Připojuji..."
+msgstr "eDonkey:"
 
 #: chomeconnectionbox;text;19
 msgid "DC++:"
@@ -2342,7 +2342,7 @@ msgstr ""
 
 #: chomeconnectionbox;text;23
 msgid "You have been connected for"
-msgstr "hodin a"
+msgstr ""
 
 #: chomeconnectionbox;text;24 chomeconnectionbox;text;26
 msgid "%i"
@@ -2350,11 +2350,11 @@ msgstr "%i"
 
 #: chomeconnectionbox;text;25
 msgid "hours and"
-msgstr "minut."
+msgstr "hodin a"
 
 #: chomeconnectionbox;text;27
 msgid "minutes."
-msgstr ""
+msgstr "minut."
 
 #: document;chomeuploadsbox string;window_uploads string;8317
 #: dialog;cuploadssettingspage column;uploads
@@ -6291,11 +6291,11 @@ msgstr "Export &URIs..."
 
 #: string;16410
 msgid "A subfolder of the selected folder \"%s\" is already part of your library.\\nAdding this folder will cause re-hashing of some files.\\n\\nDo you want to continue ?"
-msgstr "Kompletní a neúplné složky by neměly být stejné"
+msgstr ""
 
 #: string;16411
 msgid "Unable to move the file %s. The file may be in use by another application.\\n\\nDo you wish to try to copy this file instead?"
-msgstr "Nelze přesunout soubor %s. Soubor možná používá jiná aplikace..\\n\\Chcete zkusit tento soubor zkopírovat?"
+msgstr "Nelze přesunout soubor %s. Soubor možná používá jiná aplikace.\\n\\nChcete zkusit tento soubor zkopírovat?"
 
 #: string;16412
 msgid "Ghost File"
@@ -6663,7 +6663,7 @@ msgstr "Prohlížím %s"
 
 #: string;16944
 msgid "Found %i shared files in %s's library."
-msgstr "Nalezeno %i sdílených souborů v knihovně."
+msgstr ""
 
 #: string;16991
 msgid "Shareaza Media Player"
@@ -8465,51 +8465,51 @@ msgstr "Gnutella"
 
 #: cgnutellasettingspage;control;1
 msgid "Always connect to Gnutella2"
-msgstr "Síť Gnutella2:"
+msgstr "Vždy připojit ke Gnutella2"
 
 #: cgnutellasettingspage;control;2
 msgid "Connect to Gnutella2 today"
-msgstr "Vždy připojit ke Gnutella2"
+msgstr "Připojit se teď ke Gnutella2"
 
 #: cgnutellasettingspage;control;3
 msgid "Optimal|Leaf|Hub"
-msgstr "Připojit se teď ke Gnutella2"
+msgstr "Optimální|Leaf|Uzel"
 
 #: cgnutellasettingspage;control;4
 msgid "Always connect to Gnutella1"
-msgstr "Režim:"
+msgstr ""
 
 #: cgnutellasettingspage;control;5
 msgid "Connect to Gnutella1 today"
-msgstr "Optimální|Leaf|Uzel"
+msgstr ""
 
 #: cgnutellasettingspage;control;6
 msgid "Optimal|Leaf|Ultrapeer"
-msgstr "Připojení G_2:"
+msgstr ""
 
 #: cgnutellasettingspage;control;19
 msgid "Hub to Leaf"
-msgstr "Režim:"
+msgstr ""
 
 #: cgnutellasettingspage;control;20
 msgid "Leaf to Hub"
-msgstr "Optimal|Leaf|Ultrapeer"
+msgstr ""
 
 #: cgnutellasettingspage;control;21
 msgid "Hub to Hub"
-msgstr "Připojení G_1:"
+msgstr ""
 
 #: cgnutellasettingspage;control;23 cgnutellasettingspage;control;29
 msgid "Mode: "
-msgstr ""
+msgstr "Režim:"
 
 #: cgnutellasettingspage;control;24
 msgid "G_2 Connections:"
-msgstr ""
+msgstr "Připojení G_2:"
 
 #: cgnutellasettingspage;control;25
 msgid "Leaf to Hub:"
-msgstr "Ultrapeer to Leaf:"
+msgstr ""
 
 #: cgnutellasettingspage;control;26
 msgid "Hub to Leaf:"
@@ -8521,27 +8521,27 @@ msgstr ""
 
 #: cgnutellasettingspage;control;28
 msgid "Gnutella1 Network:"
-msgstr "Peer to Peer:"
+msgstr ""
 
 #: cgnutellasettingspage;control;30
 msgid "G_1 Connections:"
-msgstr ""
+msgstr "Připojení G_1:"
 
 #: cgnutellasettingspage;control;31
 msgid "Leaf to Ultrapeer:"
-msgstr "_Komprimace spojení:"
+msgstr ""
 
 #: cgnutellasettingspage;control;32
 msgid "Ultrapeer to Leaf:"
-msgstr "Hub to Leaf"
+msgstr ""
 
 #: cgnutellasettingspage;control;33
 msgid "Peer to Peer:"
-msgstr "Leaf to Hub"
+msgstr ""
 
 #: cgnutellasettingspage;control;34
 msgid "_Link Compression:"
-msgstr "Hub to Hub"
+msgstr "_Komprimace spojení:"
 
 #: cdonkeysettingspage;control;1
 msgid "Always connect to eDonkey"
@@ -9050,7 +9050,7 @@ msgstr "_Zadejte:"
 
 #: cidentityprofilepage;control;8
 msgid "Male|Female"
-msgstr "|Muž|Žena"
+msgstr "Muž|Žena"
 
 #: cidentityprofilepage;control;9
 msgid "Gender:"
@@ -9214,11 +9214,11 @@ msgstr "Zvolte si jazyk"
 
 #: dialog;cconnecttodlg
 msgid "Connect To|Browse User|Chat to User"
-msgstr "Připojit k|Prohlížet počítač"
+msgstr "Připojit k|Prohlížet počítač|Pokec s uživatelem"
 
 #: cconnecttodlg;control;1
 msgid "Initiate a new connection to host or server:|Browse this user:|Chat to this user:"
-msgstr "Otevřít nové připojení k uživateli nebo serveru:|Prohlížet tento počítač:"
+msgstr "Otevřít nové připojení k uživateli nebo serveru:|Prohlížet tento počítač:|Pokec s uživatelem:"
 
 #: cconnecttodlg;control;4
 msgid "Network _Protocol:"
@@ -9682,7 +9682,7 @@ msgstr "Vložte znak:"
 
 #: curlexportdlg;control;4
 msgid "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"
-msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|Filename|Filename (URI)|Základní název souboru|Přípona souboru|Velikost souboru|Velikost souboru (bajtů)|Cesta ke složce|Místní hostitel|Místní port"
+msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Základní název souboru|Přípona souboru|Velikost souboru|Velikost souboru (bajtů)|Cesta ke složce|Místní hostitel|Místní port|Link|Link (URI)"
 
 #: curlexportdlg;control;5
 msgid "Select preset:"
@@ -10006,19 +10006,19 @@ msgstr "Před sdílením obsahu stažených BitTorrent souborů musí být nejpr
 
 #: ctorrentgeneralpage;control;6
 msgid " As needed| When ratio over 100%| Only when requested| Never"
-msgstr "Uživatelem:"
+msgstr " Podle potřeby| Když je poměr větší něž 100%| Jen pokud požadováno| Nikdy"
 
 #: ctorrentgeneralpage;control;8
 msgid "Torrent _Information:"
-msgstr "KOmtenáře:"
+msgstr ""
 
 #: ctorrentgeneralpage;control;11
 msgid "By:"
-msgstr "Začít nové přenosy:"
+msgstr "Uživatelem:"
 
 #: ctorrentgeneralpage;control;12
 msgid "Comments:"
-msgstr " Podle potřeby| Když je poměr větší něž 100%| Jen pokud požadováno| Nikdy"
+msgstr "Komentáře:"
 
 #: ctorrentgeneralpage;control;13
 msgid "Transfers:"
@@ -10026,15 +10026,15 @@ msgstr ""
 
 #: ctorrentgeneralpage;control;14
 msgid "Start new download transfers:"
-msgstr "Celkem odesláno:"
+msgstr "Začít nové přenosy:"
 
 #: ctorrentgeneralpage;control;15
 msgid "Total Uploaded:"
-msgstr "Poznámky:"
+msgstr "Celkem odesláno:"
 
 #: ctorrentgeneralpage;control;16
 msgid "Notes:"
-msgstr ""
+msgstr "Poznámky:"
 
 #: dialog;ctorrenttrackerspage
 msgid "Trackers"
@@ -10042,11 +10042,11 @@ msgstr "Trackery"
 
 #: ctorrenttrackerspage;control;4
 msgid "Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"
-msgstr "Tracker:"
+msgstr ""
 
 #: ctorrenttrackerspage;control;7
 msgid "Tracker:"
-msgstr "Hotovo (Seeds):"
+msgstr "Tracker:"
 
 #: ctorrenttrackerspage;control;8
 msgid "_Current Tracker:"
@@ -10054,15 +10054,15 @@ msgstr ""
 
 #: ctorrenttrackerspage;control;9
 msgid "Completed (Seeds):"
-msgstr "Nedokončeno:"
+msgstr "Hotovo (Seeds):"
 
 #: ctorrenttrackerspage;control;10
 msgid "Incomplete:"
-msgstr ""
+msgstr "Nedokončeno:"
 
 #: ctorrenttrackerspage;control;11
 msgid "Tracker Mode:"
-msgstr "_Obnovit"
+msgstr ""
 
 #: dialog;cdownloadgroupdlg
 msgid "Download Group Properties"
