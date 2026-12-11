@@ -1204,14 +1204,14 @@
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="Lêer _Eienskappe"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual.Basic">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Speel _Album"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="_Skrap"/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="Lêer _Eienskappe"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="_Album Eienskappe"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Speel _Album"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="_Skrap"/>
 			<separator/>
 			<item id="ID_LIBRARY_REBUILD" text="_Herbou"/>
@@ -1220,7 +1220,7 @@
 			<item id="ID_LIBRARY_FOLDER_NEW" text="_Nuwe Gids..."/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="Lêer _Eienskappe"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="_Album Eienskappe"/>
 		</menu>
 		<!-- LIBRARY VIEWS -->
 		<menu name="CLibraryTileView">
@@ -1299,7 +1299,7 @@
 		<menu name="CLibraryFileView.Virtual.Basic">
 			<item id="ID_LIBRARY_LAUNCH" text="_Open of Speel"/>
 			<item id="ID_LIBRARY_ENQUEUE" text="Voeg by _Medialys"/>
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Speel _Album"/>
 			<separator/>
 			<item id="ID_LIBRARY_SHARED_FILE" text="_Gedeel"/>
 			<separator/>
@@ -1715,8 +1715,8 @@
 				<icon res="252" width="32" height="32"/><gap size="8"/>
 				<heading align="middle">W A A R S K U W I N G   -   A G T E R   'N   N E T S K A N S</heading>
 				<newline gap="8" indent="42"/>
-				<text colour="FF0000">Shareaza has detected that you are behind a NAT router or firewall,
-				and are unable to receive connections from the Internet.  </text>
+				<text colour="FF0000">Shareaza het raakgesien dat jy agter 'n NAT roeteerder of netskans is
+			en nie inkomende konneksies van die Internet kan ontvang nie.  </text>
 				<text colour="FF0000" format="b">Dit mag swak aflaaiprestasie veroorsaak.</text>
 				<newline gap="6"/>
 				<link target="raza:command:ID_HELP_ROUTER">Kliek hier om uit te vind hoe om jou roeteerder of netskans reg in te stel</link>
@@ -1927,8 +1927,8 @@
 			</styles>
 			<text format="b">Welkom by die Shareaza Verstellingsbeheerder</text>
 			<newline gap="16"/>
-			<text>The Shareaza Settings Manager allows advanced users to completely customise how
-				Shareaza works. The settings in the</text>
+			<text>Die Shareaza Verstellingsbeheerder laat gevorderde gebruikers toe om die werking van Shareaza
+			heeltemal te verander. Die verstellings in die</text>
 			<text format="b">Algemeen</text>
 			<text>afdeling hou verband met die gebruikerskoppelvlak.</text>
 			<newline gap="16" indent="16"/>
@@ -1964,8 +1964,8 @@
 			</styles>
 			<text format="b">Welkom by die Shareaza Verstellingsbeheerder</text>
 			<newline gap="16"/>
-			<text>The Shareaza Settings Manager allows advanced users to completely customise 
-				how Shareaza works. The settings in the</text>
+			<text>Die Shareaza Verstellingsbeheerder laat gevorderde gebruikers toe om die werking van Shareaza
+			heeltemal te verander. Die verstellings in die</text>
 			<text format="b">Internet</text>
 			<text>afdeling beheer hoe Shareaza met ander nodusse binne verspreide persoon-tot-persoon	netwerke kommunikeer.</text>
 			<newline gap="16" indent="16"/>
@@ -2088,14 +2088,14 @@
 		<document name="DownloadHelp.Select">
 			<text format="b">Aflaaie Area</text>
 			<newline gap="8"/>
-			<text>This is where files currently being downloaded are displayed. You can view
-			individual sources by expanding each file with the small + on the left.</text>
+			<text>Lêers wat tans besig is om af te laai word in hier vertoon. Jy kan individuele
+		bronne vertoon deur elke lêer uit te brei met die klein + aan die linkerkant.</text>
 			<newline gap="8"/>
 			<text>Drag'n'Drop downloads higher in the list for priority, or onto Download Group 
 			tabs for better organisation (in Power Mode).</text>
 			<newline gap="16"/>
-			<text>You can also use this command to get help information on a specific download.
-			Simply select a download and choose this Help command again.</text>
+			<text>Jy kan ook hierdie opdrag gebruik om hulp oor 'n spesifieke aflaai te verkry.
+		Selekteer net eenvoudig 'n aflaai en kies hierdie opdrag weer.</text>
 		</document>
 		<document name="DownloadHelp.Seeding">
 			<text format="b">This Torrent is Seeding</text>
@@ -2106,98 +2106,97 @@
 		<document name="DownloadHelp.Completed">
 			<text format="b">Hierdie Aflaai het Voltooi</text>
 			<newline gap="8"/>
-			<text>Shareaza has finished downloading this file, and has verified that it
-			is 100% correct. It has also moved the file to your downloads folder.</text>
+			<text>Shareaza het die aflaai van hierdie lêer voltooi en het seker gemaak dat dit
+		100% korrek is. Die lêer is ook na jou aflaaie-gids verskuif.</text>
 		</document>
 		<document name="DownloadHelp.Moving">
 			<text format="b">Hierdie Aflaai is besig om te Skuif</text>
 			<newline gap="8"/>
-			<text>Shareaza has finished downloading this file, and has verified that
-			it is correct. It is currently being moved and/or unpacked to your downloads folder.</text>
+			<text>Shareaza het die aflaai van hierdie lêer voltooi en het seker gemaak dat dit
+		korrek is.  Dit is tans besig om geskuif en/of ontpak te word na jou aflaaie-gids.</text>
 		</document>
 		<document name="DownloadHelp.Paused">
 			<text format="b">Hierdie Aflaai is Gevries</text>
 			<newline gap="8"/>
-			<text>You have paused this download. If you want it to resume downloading, you
-			can click the '</text><text format="b">Hervat Aflaai</text><text>opdrag kliek.</text>
+			<text>Jy het hierdie aflaai gevries.  Indien jy die aflaai weer wil hervat, kan jy die</text><text format="b">Hervat Aflaai</text><text>opdrag kliek.</text>
 		</document>
 		<document name="DownloadHelp.DiskFull">
 			<text format="b">Die Skyf is Vol</text>
 			<newline gap="8"/>
-			<text>Shareaza has paused this download automatically because the hard disk
-			appears to be full, or the download file cannot be written to. If you wish
-			to continue downloading, please free some space on your hard disk and/or check
-			to make sure the incomplete file folder is accessible, and then resume the
-			download.</text>
+			<text>Shareaza het hierdie aflaai outomaties gevries, omdat die hardeskyf
+		vol is, of die aflaailêer nie na geskryf kan word nie.  As jy met die aflaai wil
+		voortgaan, maak asseblief van die skyfspasie skoon en/of maak seker dat
+		die 'incomplete'-gids toeganklik is, en hervat dan die aflaai.</text>
 		</document>
 		<document name="DownloadHelp.Verifying">
 			<text format="b">Hierdie Aflaai word Gekontroleer</text>
 			<newline gap="8"/>
-			<text>This download has finished, and Shareaza is now checking it to ensure
-			that it is exactly the same as the original file. If any damaged parts are
-			found, Shareaza will repair them automatically.</text>
+			<text>Hierdie aflaai is voltooi en Shareaza is nou besig om te kontroleer
+		dat dit presies dieselfde as die oorspronklike lêer is.  As enige beskadigde dele
+		gevind word, sal Shareaza hulle outomaties herstel.</text>
 		</document>
 		<document name="DownloadHelp.Downloading">
 			<text format="b">Hierdie Aflaai is Aktief!</text>
 			<newline gap="8"/>
-			<text>This download is currently in progress. If it is downloading too slowly,
-			you could try searching the network for more sources with the '</text><text format="b">Vind Meer Bronne</text><text>' command. If the speed does not 
-			improve it may be due to limited upload speeds of the users you are downloading 
-			from. Download speed usually increases over time.</text>
+			<text>Hierdie aflaai is tans aktief.  As dit te stadig aflaai,
+		kan jy probeer om die netwerk te deursoek vir meer bronne met die</text><text format="b">Vind Meer Bronne</text><text>opdrag.  As die spoed nie
+		verbeter nie, mag dit wees as gevolg van beperkte oplaai-badwydte van die gebruikers
+		waarvan jy aflaai.  Aflaaispoed vermeerder gewoonlik met tyd.</text>
 		</document>
 		<document name="DownloadHelp.Pending">
 			<text format="b">Hierdie Aflaai is Hangende</text>
 			<newline gap="8"/>
-			<text>This download is waiting for someone to start uploading.
-			Shareaza is ready to start downloading this file, but no-one is sending it at
-			the moment. You are probably waiting in other user's queues, and the download
-			may start transferring at any time. You can examine the individual sources to 
-			see each queue you are waiting in. If you are sharing files yourself, it may
-			improve the chances of a download transfer starting quickly.</text>
+			<text>Hierdie aflaai wag vir iemand om te begin oplaai.
+		Shareaza is gereed om hierdie lêer af te laai, maar niemand is tans besig om
+		dit te stuur nie. Jy is heel moontlik op ander gebruikers se waglyste, en die aflaai
+		mag dalk enige oomblik aktief raak. Jy kan die individuele bronne nagaan om
+		elke waglys te sien waarin jy wag. As jy self lêers deel, mag dit jou kanse
+		verbeter vir 'n aflaai om vinnig te begin.</text>
 		</document>
 		<document name="DownloadHelp.Queued">
 			<text format="b">Hierdie Aflaai is op 'n Waglys</text>
 			<newline gap="8"/>
-			<text>This download is waiting for some of your other downloads to complete.
-			Your download settings limit the number of downloads which may be active at
-			any given time, to ensure that each download gets a good share of the available
-			bandwidth. You can change these settings via Tools, Shareaza Settings.
-			Alternatively, you may manually start this download with the resume command.</text>
+			<text>Hierdie aflaai wag vir sommige van jou ander aflaaie om klaar te maak.
+		Jou aflaai instellings beperk die hoeveelheid aflaaie wat aktief mag wees op
+		enige stadium, om te verseker dat elke aflaai 'n redelike deel van die
+		beskikbare bandwydte kry. Jy kan hierdie instellings verander via Opsies,
+		Shareaza Verstellings. Alternatiewelik kan jy die aflaai met die hand begin
+		deur die hervat opdrag te gebruik.</text>
 		</document>
 		<document name="DownloadHelp.Searching">
 			<text format="b">Hierdie Aflaai is besig om te Soek</text>
 			<newline gap="8"/>
-			<text>There are no known sources for this download, so Shareaza is searching
-			all connected P2P networks for new sources. Once sources are found, the
-			download will start automatically. Shareaza searches for sources automatically,
-			however you can speed up the process using the</text>
+			<text>Daar is geen bekende bronne vir hierdie aflaai nie, so Shareaza is besig
+		om alle gekonnekteerde P2P netwerke te deursoek vir nuwe bronne.  Sodra bronne
+		gevind is, sal die aflaai outomaties begin. Alhoewel Shareaza outomaties vir bronne soek,
+		kan jy die proses versnel deur die</text>
 			<text format="b">Vind Meer Bronne</text><text>opdrag te gebruik.</text>
 			<newline gap="8"/>
-			<text>Unfortunately in many cases there may be no users online who have the
-			file you are looking for. The only course of action here is to wait for
-			someone to come online, or cancel it and try to find a similar file which is
-			more widely available.</text>
+			<text>Ongelukkig mag daar in baie gevalle geen gebruikers aanlyn wees
+		met die lêer wat jy soek nie. Die enigste opsies in so 'n geval is
+		om te wag dat iemand aanlyn kom, of om dit te kanselleer en te probeer om 'n
+		soortgelyke lêer af te laai wat meer vrylik beskikbaar is.</text>
 		</document>
 		<document name="DownloadHelp.Creating">
 			<text format="b">Hierdie Aflaai is besig om te Skep</text>
 			<newline gap="8"/>
-			<text>Shareaza is pre-allocating a file in which to store this download, to
-			save time later.</text>
+			<text>Shareaza is besig om 'n lêer te skep waarin hierdie aflaai gestoor
+		gaan word, om tyd later te bespaar.</text>
 		</document>
 		<document name="DownloadHelp.Tracker">
 			<text format="b">BitTorrent Verwyser Van Lyn Af</text>
 			<newline gap="8"/>
-			<text>The BitTorrent tracker server for this download appears to be
-			down or malfunctioning. Shareaza is unable to contact it to receive
-			a list of peers.</text>
+			<text>Die BitTorrent verwyser-bediener vir hierdie aflaai blyk van lyn af
+		of buite werking te wees.  Shareaza kan dit nie kontak om 'n lys van aflaai-kliënte
+		te verkry nie.</text>
 		</document>
 		<!-- Upload help documents -->
 		<document name="UploadHelp">
 			<text format="b">Oplaaie Area</text>
 			<newline gap="8"/>
-			<text>This is where queues and uploads are displayed. You can expand each queue
-			with the small + on the left, and filter what is displayed with the button on the
-			right of the window's toolbar.</text>
+			<text>Waglyste en oplaaie word in hierdie area vertoon. Jy kan elke waglys
+		uitbrei met die klein + aan die linkerkant, en filtreer wat vertoon word met die
+		knoppe aan die regterkant op die venster nutsbalk.</text>
 		</document>
 		<!-- General help documents -->
 		<document name="GeneralHelp.DiskSpace">
@@ -2205,47 +2204,49 @@
 			<newline gap="8"/>
 			<text>Die hoeveelheid vrye skyfspasie op een of meer hardeskywe wat Shareaza gebruik is laag.</text>
 			<newline gap="8"/>
-			<text>You should always attempt to keep a reasonable amount of disk space free. Programs 
-			can become unstable if the drives become full, and temporary files may be lost. You should 
-			run a disk clean-up, delete unwanted files, or uninstall software you no longer need.</text>
+			<text>Jy moet altyd probeer om 'n aanvaarbare hoeveelheid vrye skyfspasie te handhaaf.
+		Programme kan onstabiel raak as die skywe vol raak, en tydelike lêers mag dalk
+		verlore gaan. Jy kan 'n skyfskoonmaak-program hardloop, ongewenste lêers skrap,
+		of sagteware deïnstalleer wat jy nie meer nodig het nie.</text>
 		</document>
 		<document name="GeneralHelp.DiskWriteFail">
 			<text format="b">'n Benodigde Gids is Nie Skryfbaar</text>
 			<newline gap="8"/>
 			<text>'n Skyf of gids wat Shareaza benodig kan nie na geskryf word nie.</text>
 			<newline gap="8"/>
-			<text>A network drive may have been disconnected, or you may not have write permission 
-			to a selected directory. Please check directories and permissions, or change the
-			temporary files location.</text>
+			<text>'n Netwerk skyf mag dalk gediskonnekteer wees, of jy mag dalk nie
+		skryf regte tot 'n geselekteerde gids hê nie. Kontroleer asseblief die gidse en
+		regte, of verander die tydelike lêers-gids.</text>
 		</document>
 		<document name="GeneralHelp.ConnectionFail">
 			<text format="b">Internet Konneksie is Verloor</text>
 			<newline gap="8"/>
 			<text>Windows rapporteer dat daar geen internet konneksie beskikbaar is nie.</text>
 			<newline gap="8"/>
-			<text>It is likely that a modem or router has dropped, meaning the internet cannot
-			be accessed. You may need to manually re-connect or reset your connection.</text>
+			<text>Dit is waarskynlik dat 'n modem of roeteerder gediskonnekteer het, en die
+		internet as gevolg daarvan nie bereik kan word nie. Jy sal moontlik weer met die hand
+		moet konnekteer, of jou konneksie herstel.</text>
 			<newline gap="8"/>
 			<text>Shareaza het alle konneksies gestaak, sodat bekende gashere nie verlore gaan nie.</text>
 		</document>
 		<document name="GeneralHelp.AdultFilter">
 			<text format="b">Volwasse inhoud filter aangeskakel</text>
 			<newline gap="8"/>
-			<text>Please note that (as with any automated filter) it may not be 100% effective at
-			screening content. It is designed simply to filter out excess unwanted results, rather than 
-			as a 100% safe block.</text>
+			<text>Neem asseblief kennis dat (soos met enige outomatiese filter), dit dalk nie 100%
+		effektief mag wees met die uitken van inhoud nie. Dit is ontwerp om die meerderheid
+		ongewenste resultate uit te filtreer, en nie as 'n 100% veilige blok nie.</text>
 			<newline gap="8"/>
 			<text>Kinders se internet gebruik (insluitend P2P lêerdeling) moet altyd onder toesig plaasvind.</text>
 		</document>
 		<document name="GeneralHelp.BadTorrentEncoding">
 			<text format="b">Hierdie torrent blyk 'n enkoderings fout te hê</text>
 			<newline gap="8"/>
-			<text>Windows has reported a translation fault while decoding text in this torrent. It is
-			possible that the torrent is corrupt, or just incorrectly encoded. The torrent may
-			still download properly, although some file names could be incorrect.</text>
+			<text>Windows het 'n vertalingsfout gerapporteer met die dekodering van teks in hierdie
+		torrent. Dit is moontlik dat die torrent korrup is, of slegs verkeerdelik ge-enkodeer.
+		Die torrent mag steeds korrek aflaai, alhoewel sommige lêername dalk foutief kan wees.</text>
 			<newline gap="8"/>
-			<text>Most torrent creation programs should allow you to repair this torrent, which
-			will ensure it works properly in all BitTorrent applications.</text>
+			<text>Meeste programme wat torrents skep sal jou toelaat om hierdie torrent te
+		herstel, wat sal verseker dat dit reg werk in alle BitTorrent programme.</text>
 			<newline gap="8"/>
 			<link target="raza:command:ID_HELP_TORRENT">Kliek hier vir addisionele hulp</link>
 			<text>, of om sagteware af te laai om die torrent mee reg te maak.</text>
@@ -2253,72 +2254,74 @@
 		<document name="GeneralHelp.DonkeyServerList">
 			<text format="b">Jou eDonkey bedienerlys is leeg</text>
 			<newline gap="8"/>
-			<text>There are no servers in your eDonkey server list. You need to download an
-			up to date server list (met file) to connect to ED2K.</text>
+			<text>Daar is geen bedieners in jou eDonkey2000 bedienerlys nie. Jy sal 'n
+		nuwe bedienerlys (.met lêer) moet aflaai om aan ED2K te kan konnekteer.</text>
 			<newline gap="8"/>
-			<text>You can download a server list from the ed2k setting page, or the discovery
-			services window. (Press F9 to open the discovery services window)</text>
+			<text>Jy kan 'n bedienerlys van die ed2k verstellings bladsy aflaai, of vanaf die
+	ontdekkings dienste venster. (Druk F9 om die ontdekkings dienste venster oop te maak)</text>
 		</document>
 		<document name="GeneralHelp.UploadWarning">
 			<text format="b">Beperkde oplaaie mag aflaaie affekteer</text>
 			<newline gap="8"/>
-			<text>Several networks Shareaza connects to enforce ratios, limit uploads to
-			clients that do not share, or simply preference uploading to known sharers.</text>
+			<text>Verskeie netwerke waaraan Shareaza konnekteer pas verhoudings toe,
+		beperk oplaaie na kliënte wat nie deel nie, of gee eenvoudig oplaai prioriteit aan bekende delers.</text>
 			<newline/>
-			<text>Fortunately, broadband DSL connections are like a two-lane highway: you have
-			separate allocations for upload and download. If your client is properly configured, 
-			you should be able to upload at a good rate while retaining full download capacity.</text>
+			<text>Gelukkig is breëband DSL konneksies soos 'n twee-baan hoofweg: jy het
+		aparte hoeveelhede vir oplaai en aflaai. As jou program reg ingestel is,
+		behoort jy teen 'n goeie tempo te kan oplaai en nogsteeds volle aflaai kapasiteit behou.</text>
 			<newline gap="8"/>
-			<text>By default, your upload limit is set to about 85% of available upstream bandwidth,
-			while downloads are unlimited. That configuration should give you the fastest possible 
-			downloads that are available.</text>
+			<text>Normaalweg is jou oplaai limiet gestel na omtrent 85% van die beskikbare oplaai
+		bandwydte, terwyl aflaaie onbeperk is. Hierdie instelling behoort jou die vinnigste moontlike
+		aflaaispoed te verseker.</text>
 		</document>
 		<!-- Search help documents -->
 		<document name="SearchHelp.BadSearch1">
 			<text format="b">Herbewoord asseblief die soektog</text>
 			<newline gap="8"/>
-			<text>This search is poorly formatted, and may not function correctly. 
-			Searches should include several terms where possible, and should specify a schema 
-			(file type). Furthermore, searches must not be limited to numbers or negative
-			terms only, and you should avoid overly general queries.</text>
+			<text>Hierdie soektog is swak bewoord, en mag dalk nie korrek funksioneer nie.
+		Soektogte moet 'n paar terme insluit waar moontlik, asook 'n skema (lêertipe).
+		Verder moet soektogte nie slegs syfers of negatiewe terme bevat nie, en
+		jy moet oorveralgemeende soekterme vermy.</text>
 			<newline gap="8"/>
-			<text>Most clients on the network will ignore a search for all MP3 files, for example, 
-			because it is not specific enough, and would generate too many results.</text>
+			<text>Meeste kliënte op die netwerk sal byvoorbeeld 'n soektog vir
+		alle MP3 lêers ignoreer, omdat dit nie spesifiek genoeg is nie
+		en te veel resultate sal lewer.</text>
 		</document>
 		<document name="SearchHelp.BadSearch2">
 			<text format="b">Herbewoord asseblief die soektog</text>
 			<newline gap="8"/>
-			<text>This search does not contain enough terms to function properly. All searches need
-			a minimum number of valid, alphabetic characters to be able to start.</text>
+			<text>Hierdie soektog sluit nie genoeg terme in om korrek te funksioneer nie.
+		Alle soektogte benodig 'n minimum aantal korrekte, alfabetiese karakters om
+		te kan begin.</text>
 			<newline gap="8"/>
-			<text>While common file extensions (and numbers) can be searched for, you must enter
-			other terms as well when creating the search. Punctuation and wildcards are not used 
-			in searches, just the text you enter.</text>
+			<text>Alhoewel algemene lêeruitbreidings (en nommers) voor gesoek kan word,
+		moet jy ander terme ook intik wanneer jy die soektog begin. Punktuasie en
+		wisselkaarte word nie in soektogte gebruik nie, slegs die teks wat jy intik.</text>
 		</document>
 		<document name="SearchHelp.BadSearch3">
 			<text format="b">Herbewoord asseblief die soektog</text>
 			<newline gap="8"/>
-			<text>This search seems to contain only common file extensions, or no searchable
-			words.</text>
+			<text>Hierdie soektog bevat slegs algemene lêeruitbreidings, of geen woorde
+		waarvoor gesoek kan word nie.</text>
 			<newline gap="8"/>
-			<text>If you are having trouble creating searches, keep in mind that it's quite similar
-			to a web search. Specific terms or phrases are best- Unique names, titles and
-			keywords.</text>
+			<text>As jy sukkel om soektogte te begin, hou in gedagte dat dit baie soos 'n
+		web soektog is. Spesifieke terme of frases werk die beste - Unieke name, titels
+		en sleutelwoorde.</text>
 			<newline gap="8"/>
-			<text>General terms cannot be searched for efficiently and may result in poor
-			search performance, as well as high bandwidth use during searches.</text>
+			<text>Algemene terme kan nie effektief voor gesoek word nie en mag tot
+		slegte soek werkverrigting lei, asook hoë bandwydte gebruik tydens soektogte.</text>
 			<newline gap="8"/>
 			<text>Verdere hulp is beskikbaar op die Shareaza webblad.</text>
 		</document>
 		<document name="SearchHelp.AdultSearch">
 			<text format="b">Hierdie soektog kan nie begin word nie</text>
 			<newline gap="8"/>
-			<text>The specified search would probably return a large number of results with adult 
-			content, and this has been turned off in the settings. You should either re-phrase the 
-			search, or disable the filter.</text>
+			<text>Die gespesifiseerde soektog sal heel moontlik 'n groot aantal resultate met
+		volwasse inhoud oplewer, en dit is afgeskakel in die opsies. Jy sal die soektog
+		moet herbewoord, of die volwasse filter afskakel.</text>
 			<newline gap="8"/>
-			<text>To disable the filter, go into Tools &gt; Settings &gt; General and uncheck the
-			adult content filter.</text>
+			<text>Om die filter af te skakel, gaan na Opsies &gt; Verstellings &gt; Algemeen
+		en deselekteer die volwasse inhoudsfilter.</text>
 		</document>
 		<!-- Share help documents -->
 		<document name="ShareHelp.AlreadyShared">
@@ -2331,22 +2334,23 @@
 		<document name="ShareHelp.BadShare">
 			<text format="b">Hierdie gids moet nie gedeel word nie</text>
 			<newline gap="8"/>
-			<text>This folder is (or contains) a system folder. Sharing this folder is not
-			recommended, since most of the files in it are of no use to other people.</text>
+			<text>Hierdie gids is (of bevat) 'n sisteem-gids. Die deling van hierdie gids
+		word nie aanbeveel nie, aangesien meeste van die lêers wat dit bevat nie bruikbaar
+		is vir ander mense nie.</text>
 			<newline gap="8"/>
-			<text>Folders such as the Windows directory, Program Files, and similar folders
-			do not usually contain files suitable for sharing. Any files of interest would be in
-			sub-folders located</text><text format="i">binne</text><text>these folders.
-			Please share those instead.</text>
+			<text>Gidse soos die Windows-gids, Program Files, en soortgelyke gidse, bevat
+		normaalweg nie lêers wat gedeel behoort te word nie. Enige lêers van belang sal in
+		subgidse aangetref word,</text><text format="i">binne</text><text>hierdie
+		gidse. Deel hulle asseblief eerder.</text>
 			<newline gap="8"/>
-			<text>The Shareaza 'incomplete' folder should also not be shared through the
-			library, since attempting to hash downloads in progress may impact on performance.</text>
+			<text>Die Shareaza 'incomplete'-gids moet ook nie gedeel word deur die
+		biblioteek nie, omdat die prosessering van aktiewe aflaaie werkverrigting nadelig mag beïnvloed.</text>
 		</document>
 	</documents>
 	<!-- Localised Command Tip Text. The "message" is displayed in the status bar, while the "tip" is shown in a tooltip -->
 	<commandTips>
 		<tip id="AFX_IDS_APP_TITLE" message="Shareaza"/>
-		<tip id="AFX_IDS_IDLEMESSAGE" message="Ready"/>
+		<tip id="AFX_IDS_IDLEMESSAGE" message="Reg..."/>
 		<tip id="AFX_IDS_MDICHILD" message="Activate this window"/>
 		<tip id="AFX_IDS_PREVIEW_CLOSE" message="Close print preview mode" tip="Cancel Preview"/>
 		<tip id="AFX_IDS_SCCLOSE" message="Close the active window and prompts to save the documents"/>
@@ -2428,7 +2432,7 @@
 		<tip id="ID_DOWNLOADS_SHOW_SOURCES" message="Vertoon bronne wat nie tans gebruik word nie."/>
 		<tip id="ID_DOWNLOADS_SOURCES" message="Soek vir meer bronne vir die geselekteerde aflaai(e)."/>
 		<tip id="ID_DOWNLOADS_URL" message="Voeg 'n bron URL by die geselekteerde aflaai..."/>
-		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="View reviews for the selected download."/>
+		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="Vertoon resensies van die geselekteerde aflaai"/>
 		<tip id="ID_HELP_ABOUT" message="Vertoon inligting oor Shareaza..."/>
 		<tip id="ID_HELP_CODEC" message="Alles oor kodeks en video probleme."/>
 		<tip id="ID_HELP_FAQ" message="Besoek die Shareaza Algemene Vraelys."/>
@@ -2530,7 +2534,7 @@
 		<tip id="ID_MEDIA_PAUSE" message="Vries terugspeel van medialêer." tip="Vries"/>
 		<tip id="ID_MEDIA_PLAY" message="Begin die huidige medialêer speel." tip="Play"/>
 		<tip id="ID_MEDIA_PLAYLIST" message="Vertoon of verwyder die medialys redigeerder."/>
-		<tip id="ID_MEDIA_POSITION" message="Seek to a position in the media file." tip="Seek"/>
+		<tip id="ID_MEDIA_POSITION" message="Soek 'n posisie in die medialêer" tip="Seek"/>
 		<tip id="ID_MEDIA_PREVIOUS" message="Gaan terug na die vorige medialêer in die huidige medialys." tip="Vorige Lêer"/>
 		<tip id="ID_MEDIA_PROPERTIES" message="View and edit the properties of the selected files."/>
 		<tip id="ID_MEDIA_RANDOM" message="Aktiveer of deaktiveer die willekeurige speelmodus (shuffle)."/>
@@ -2545,11 +2549,11 @@
 		<tip id="ID_MEDIA_SIZE_ONE" message="Vertoon die video teen sy oorspronklike (natuurlike) grootte."/>
 		<tip id="ID_MEDIA_SIZE_THREE" message="Vertoon die video teen drie keer sy oorspronklike (natuurlike) grootte."/>
 		<tip id="ID_MEDIA_SIZE_TWO" message="Vertoon die video teen dubbel sy oorspronklike (natuurlike) grootte."/>
-		<tip id="ID_MEDIA_SPEED" message="Adjust the speed of the media file." tip="Spoed"/>
+		<tip id="ID_MEDIA_SPEED" message="Verander die spoed van die medialêer" tip="Spoed"/>
 		<tip id="ID_MEDIA_STATUS" message="Vertoon of verwyder die mediastatuslyn."/>
 		<tip id="ID_MEDIA_STOP" message="Stop die huidige medialêer." tip="Stop"/>
 		<tip id="ID_MEDIA_VIS" message="Selekteer 'n klankvisualiserings-inpropprogram..."/>
-		<tip id="ID_MEDIA_VOLUME" message="Adjust the audio volume." tip="Volume"/>
+		<tip id="ID_MEDIA_VOLUME" message="Verstel die volume" tip="Volume"/>
 		<tip id="ID_MEDIA_ZOOM" message="Verstel videovergroting en beeldverhouding."/>
 		<tip id="ID_MONITOR_CLOSE" message="Maak die monitor venster toe."/>
 		<tip id="ID_MUSICBRAINZ_ALBUMS" message="Look at all albums for this artist."/>
@@ -3064,7 +3068,7 @@
 		<string id="16326" value="Oplaaigasheer %s het &quot;%s&quot; aangevra, met 'n verskillende SHA1."/>
 		<string id="16327" value="Oplaai van &quot;%s&quot; na %s (%s) word geweier, beset en kliënt ondersteun nie waglyste nie."/>
 		<string id="16328" value="Druk konneksie na %s bewerkstellig, wag vir bladskud..."/>
-		<string id="16329" value="Can't open &quot;%s&quot; to upload to host %s due to disk or file error."/>
+		<string id="16329" value="Kan nie &quot;%s&quot; oopmaak om na gasheer %s op te laai nie, skyf/lêer foutief."/>
 		<string id="16330" value="Oplaai-inhoud areas %I64i-%I64i word van &quot;%s&quot; na gasheer %s (%s) gestuur."/>
 		<string id="16331" value="Oplaai van 'n deel van &quot;%s&quot; na %s is voltooi."/>
 		<string id="16332" value="Inkomende konneksie vanaf %s is 'n HTTP oplaai-navraag."/>
@@ -3115,7 +3119,7 @@
 		<string id="16377" value="HTTP Beskerming"/>
 		<string id="16378" value="Host &quot;%s&quot; sent a 416, without providing available ranges. Closing connection."/>
 		<string id="16379" value="Library Files"/>
-		<string id="16380" value="DC++ Guard"/>
+		<string id="16380" value="DC++ Beskerming"/>
 		<string id="16381" value="IP lists and security rules do not apply to the update download: connecting to %s."/>
 		<string id="16384" value="Is jy seker jy wil die lêer &quot;%s&quot; oopmaak ?\n\nSommige lêers mag dalk skadelik wees vir jou rekenaar.  Maak seker jy weet wat die lêer is voordat jy dit oopmaak."/>
 		<string id="16385" value="Jy is op pad om die metadata te verander van %i lêers, Is jy seker jy wil voortgaan?"/>
@@ -3387,15 +3391,15 @@
 		<string id="18510" value="Is jy seker jy wil aanneem dat hierdie aflaai voltooi is en dit herkontroleer? Die totale lêer sal oorweeg word, en Shareaza sal net dele aanvaar wat die kontrole deurkom, en die res weer aflaai."/>
 		<string id="18511" value="You have made changes to the file size. Are you sure you want to change the file size for this download?"/>
 		<string id="18512" value="Are you sure you want to cancel this download but save incomplete file(s)?"/>
-		<string id="18513" value="You have typed an %s hash value, however it is invalid. Please check it and try again."/>
-		<string id="18514" value="You have provided an %s hash value which is different to the one currently associated with this download. Are you sure you want to change the %s hash now?"/>
+		<string id="18513" value="Jy het 'n %s hash-waarde ingetik, maar dit is foutief. Kontroleer dit asseblief en probeer weer."/>
+		<string id="18514" value="Jy het 'n %s-hashwaarde verskaf wat verskil van die huidige een vir hierdie aflaai. Is jy seker jy wil die %s-hash verander?"/>
 		<string id="18515" value="The selected download item currently has some Task attached, please wait and do it later."/>
 		<string id="19000" value="Web toegang is afgeskakel."/>
 		<string id="19001" value="Jy moet 'n gebruikersnaam en wagwoord kies."/>
 		<string id="19002" value="Kan nie konneksies ontvang nie, URL nie beskikbaar."/>
 		<string id="19103" value="Welcome to Shareaza Chat!"/>
 		<string id="19104" value="Please respect others while using this service"/>
-		<string id="19105" value="Chat!"/>
+		<string id="19105" value="Chat"/>
 		<string id="20000" value="Geen URN beskikbaar"/>
 		<string id="20001" value="Close"/>
 		<string id="20002" value="van"/>
@@ -3722,7 +3726,7 @@
 			<control caption="Scan every completed file with AntiVirus"/>
 			<control caption="Select AntiVirus:"/>
 			<control/>
-			<control caption="Number of Downloads"/>
+			<control caption="Aantal Aflaaie"/>
 			<control caption="Maksimum Lêers:"/>
 			<control/>
 			<control/>
@@ -3732,7 +3736,7 @@
 			<control caption="Oordragte per Lêer:"/>
 			<control/>
 			<control/>
-			<control caption="Limits"/>
+			<control caption="Limiete"/>
 			<control caption="Totale Aflaai Bandwydte:"/>
 			<control/>
 			<control caption="Maksimum Waglysposisie:"/>
@@ -4696,7 +4700,7 @@
 			<control/>
 			<control caption="Gnutella1"/>
 			<control caption="Gnutella2"/>
-			<control caption="eDoonkey2K"/>
+			<control caption="eDonkey2000"/>
 			<control caption="DC++"/>
 			<control caption="BitTorrent"/>
 			<control caption="Select the event type:"/>

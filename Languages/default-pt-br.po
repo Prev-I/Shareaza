@@ -5200,9 +5200,8 @@ msgid "Untrusted"
 msgstr "Não confiável"
 
 #: string;8338
-#, fuzzy
 msgid "Free:"
-msgstr "Criado:"
+msgstr ""
 
 #: string;8339
 msgid "This source has a free slot"
@@ -5425,9 +5424,8 @@ msgid "Hub neighbour %s won't accept us as a hub, closing connection."
 msgstr "O Hub vizinho %s não nos aceitará como um hub, fechando conexão."
 
 #: string;16153
-#, fuzzy
 msgid "Accepted neighbour %s as a shielded leaf."
-msgstr "O Vizinho conectando %s está voltando ao modo de leaf node protegido."
+msgstr ""
 
 #: string;16154
 msgid "Hub connection established, closing peer connections."
@@ -6122,9 +6120,8 @@ msgid "Library Files"
 msgstr "Arquivos da Biblioteca"
 
 #: string;16380
-#, fuzzy
 msgid "DC++ Guard"
-msgstr "Proteção eDonkey"
+msgstr "Proteção DC++"
 
 #: string;16381
 msgid "IP lists and security rules do not apply to the update download: connecting to %s."
@@ -6356,14 +6353,12 @@ msgid "Gnutella Packets Lost"
 msgstr "Pacotes Gnutella Perdidos"
 
 #: string;16528
-#, fuzzy
 msgid "Gnutella Incoming Queries"
-msgstr "Pesquisas Locais Gnutella"
+msgstr ""
 
 #: string;16529
-#, fuzzy
 msgid "Gnutella Processed Queries"
-msgstr "Pesquisas Locais Gnutella"
+msgstr ""
 
 #: string;16532
 msgid "Total TCP Receive Bandwidth"
@@ -6872,9 +6867,8 @@ msgid "eDonkey (HighID)"
 msgstr "eDonkey (ID Alta)"
 
 #: string;17131
-#, fuzzy
 msgid "DC++ Hub Connection"
-msgstr "Conexão"
+msgstr ""
 
 #: string;17216
 msgid "Initiating connection to eDonkey server at %s..."
@@ -8173,14 +8167,12 @@ msgid "Scan every completed file with AntiVirus"
 msgstr ""
 
 #: cdownloadssettingspage;control;5
-#, fuzzy
 msgid "Select AntiVirus:"
-msgstr "Selecionar a config salva:"
+msgstr ""
 
 #: cdownloadssettingspage;control;7
-#, fuzzy
 msgid "Number of Downloads"
-msgstr "_Número de Downloads:"
+msgstr "Número de Downloads"
 
 #: cdownloadssettingspage;control;8
 msgid "Maximum Files:"
@@ -8195,9 +8187,8 @@ msgid "Transfers per File:"
 msgstr "Transfers por Arq:"
 
 #: cdownloadssettingspage;control;17
-#, fuzzy
 msgid "Limits"
-msgstr "_Limites:"
+msgstr "Limites"
 
 #: cdownloadssettingspage;control;18
 msgid "Total Download Bandwidth:"

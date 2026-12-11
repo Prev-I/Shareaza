@@ -1204,14 +1204,14 @@
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="_Filegenskaper"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual.Basic">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Spela upp _album"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="_Radera"/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="_Filegenskaper"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="_Albumegenskaper"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Spela upp _album"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="_Radera"/>
 			<separator/>
 			<item id="ID_LIBRARY_REBUILD" text="_Bygg upp igen"/>
@@ -1220,7 +1220,7 @@
 			<item id="ID_LIBRARY_FOLDER_NEW" text="_Ny mapp…"/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="_Filegenskaper"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="_Albumegenskaper"/>
 		</menu>
 		<!-- LIBRARY VIEWS -->
 		<menu name="CLibraryTileView">
@@ -1299,7 +1299,7 @@
 		<menu name="CLibraryFileView.Virtual.Basic">
 			<item id="ID_LIBRARY_LAUNCH" text="_Öppna eller spela upp"/>
 			<item id="ID_LIBRARY_ENQUEUE" text="_Lägg till i spellista"/>
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Spela upp _album"/>
 			<separator/>
 			<item id="ID_LIBRARY_SHARED_FILE" text="_Utdelad"/>
 			<separator/>
@@ -1715,8 +1715,8 @@
 				<icon res="252" width="32" height="32"/><gap size="8"/>
 				<heading align="middle">V A R N I N G   -   DU   ÄR   B A K O M   B R A N D V Ä G G</heading>
 				<newline gap="8" indent="42"/>
-				<text colour="FF0000">Shareaza has detected that you are behind a NAT router or firewall,
-				and are unable to receive connections from the Internet.  </text>
+				<text colour="FF0000">Shareaza har detekterat att du är bakom en NAT-router eller en brandvägg,
+				   och inte kan ta emot anslutningar från Internet.  </text>
 				<text colour="FF0000" format="b">Detta kan orsaka dålig nedladdningsprestanda.</text>
 				<newline gap="6"/>
 				<link target="raza:command:ID_HELP_ROUTER">Klicka här för att lära dig hur du anpassar din router eller brandvägg</link>
@@ -1726,8 +1726,8 @@
 				<icon res="252" width="32" height="32"/><gap size="8"/>
 				<heading align="middle">V A R N I N G   -   D I N   T C P   P O R T    R   B L O C K E R A D</heading>
 				<newline gap="8" indent="42"/>
-				<text colour="FF0000">Shareaza has detected that you are behind a NAT router or firewall,
-				and are unable to receive TCP connections from the Internet.  </text>
+				<text colour="FF0000">Shareaza har upptäckt att du sitter bakom en NAT router eller brandvägg,
+			och kan ej ta emot TCP anslutningar från Internet.  </text>
 				<text colour="FF0000" format="b">Detta kan leda till långsamma nedladdningar.</text>
 				<newline gap="6"/>
 				<link target="raza:command:ID_HELP_ROUTER">Klicka här för att lära dig hur du anpassar din router eller brandvägg</link>
@@ -1737,8 +1737,8 @@
 				<icon res="252" width="32" height="32"/><gap size="8"/>
 				<heading align="middle">V A R N I N G   -   D I N   U D P   P O R T   Ä R   B L O C K E R A D</heading>
 				<newline gap="8" indent="42"/>
-				<text colour="FF0000">Shareaza has detected that you are behind a NAT router or firewall,
-				and are unable to receive UDP messages from the Internet.  </text>
+				<text colour="FF0000">Shareaza har upptäckt att du sitter bakom en NAT router eller brandvägg,
+			och inte kan ta emot UDP meddelanden från Internet.  </text>
 				<text colour="FF0000" format="b">Detta kan orsaka långsamma nedladdningar.</text>
 				<newline gap="6"/>
 				<link target="raza:command:ID_HELP_ROUTER">Klicka här för att lära dig hur du anpassar din router eller brandvägg</link>
@@ -1927,8 +1927,8 @@
 			</styles>
 			<text format="b">Välkommen till Shareazas inställningshanterare</text>
 			<newline gap="16"/>
-			<text>The Shareaza Settings Manager allows advanced users to completely customise how
-				Shareaza works. The settings in the</text>
+			<text>Shareazas inställningshanterare tillåter avancerade användare att fullständigt anpassa hur
+		Shareaza ska fungera. Inställningarna i</text>
 			<text format="b">Generellt</text>
 			<text>sektionen relaterar till användarens upplevelse.</text>
 			<newline gap="16" indent="16"/>
@@ -1964,8 +1964,8 @@
 			</styles>
 			<text format="b">Välkommen till Shareazas inställningshanterare</text>
 			<newline gap="16"/>
-			<text>The Shareaza Settings Manager allows advanced users to completely customise 
-				how Shareaza works. The settings in the</text>
+			<text>Shareaza inställningshanterare tillåter avancerade användare att fullständigt anpassa hur
+			Shareaza fungerar. Inställningar inom</text>
 			<text format="b">Internet</text>
 			<text>sektionen styr hur Shareaza förhåller sig till andra noder inom fildelningsnätverk.</text>
 			<newline gap="16" indent="16"/>
@@ -2088,14 +2088,14 @@
 		<document name="DownloadHelp.Select">
 			<text format="b">Välj en nedladdning</text>
 			<newline gap="8"/>
-			<text>This is where files currently being downloaded are displayed. You can view
-			individual sources by expanding each file with the small + on the left.</text>
+			<text>Här visas filer som håller på att laddas ner. Du kan visa
+		källor för varje fil genom att klicka på plustecknet bredvid filens namn.</text>
 			<newline gap="8"/>
 			<text>Drag'n'Drop downloads higher in the list for priority, or onto Download Group 
 			tabs for better organisation (in Power Mode).</text>
 			<newline gap="16"/>
-			<text>You can also use this command to get help information on a specific download.
-			Simply select a download and choose this Help command again.</text>
+			<text>Du kan använda detta kommando för att få hjälp om en nedladdning. Välj helt enkelt
+	en nedladdning och klicka på detta kommando igen.</text>
 		</document>
 		<document name="DownloadHelp.Seeding">
 			<text format="b">This Torrent is Seeding</text>
@@ -2106,20 +2106,20 @@
 		<document name="DownloadHelp.Completed">
 			<text format="b">Denna nedladdning är fullständig</text>
 			<newline gap="8"/>
-			<text>Shareaza has finished downloading this file, and has verified that it
-			is 100% correct. It has also moved the file to your downloads folder.</text>
+			<text>Shareaza har laddat ned denna fil fullständigt och verifierat att den är
+	100% korrekt. Den har också flyttats till din nedladdningsmapp.</text>
 		</document>
 		<document name="DownloadHelp.Moving">
 			<text format="b">Denna nedladdning flyttas</text>
 			<newline gap="8"/>
-			<text>Shareaza has finished downloading this file, and has verified that
-			it is correct. It is currently being moved and/or unpacked to your downloads folder.</text>
+			<text>Shareaza har avslutad nedladdningen av denna fil och har verifierat att den
+	är korrekt. Den flyttas för tillfället och/eller packas upp till din nedladdningsmapp.</text>
 		</document>
 		<document name="DownloadHelp.Paused">
 			<text format="b">Denna nedladdning är pausad</text>
 			<newline gap="8"/>
-			<text>You have paused this download. If you want it to resume downloading, you
-			can click the '</text><text format="b">Återuppta nedladdning</text><text>skommandot.</text>
+			<text>Du har pausat denna nedladdning. Om du vill återuppta nedladdning
+	kan du klicka på</text><text format="b">Återuppta nedladdning</text><text>skommandot.</text>
 		</document>
 		<document name="DownloadHelp.DiskFull">
 			<text format="b">Diskutrymmet är slut</text>
@@ -2133,27 +2133,26 @@
 		<document name="DownloadHelp.Verifying">
 			<text format="b">Denna nedladdning verifieras</text>
 			<newline gap="8"/>
-			<text>This download has finished, and Shareaza is now checking it to ensure
-			that it is exactly the same as the original file. If any damaged parts are
-			found, Shareaza will repair them automatically.</text>
+			<text>Nedladdningen har avslutats och Shareaza kontrollerar nu innehållet för
+	att garantera att den är exakt som ursprungsfilen. Om felaktiga delar hittas
+	kommer Shareaza reparera dem automatiskt.</text>
 		</document>
 		<document name="DownloadHelp.Downloading">
 			<text format="b">Denna nedladdning är aktiv!</text>
 			<newline gap="8"/>
-			<text>This download is currently in progress. If it is downloading too slowly,
-			you could try searching the network for more sources with the '</text><text format="b">Sök efter fler källor</text><text>' command. If the speed does not 
-			improve it may be due to limited upload speeds of the users you are downloading 
-			from. Download speed usually increases over time.</text>
+			<text>Denna nedladdning är förnärvarande igång. Om den laddas ned för långsamt,
+	kan du söka på nätverket efter fler källor med</text><text format="b">Sök efter fler källor</text><text>-kommandot. Om hastigheten inte
+	ökar kan det bero på begränsning av uppladdningshastighet hos användarna du laddar ned från.
+	Nedladdningshastigheten ökar vanligtvis med tiden.</text>
 		</document>
 		<document name="DownloadHelp.Pending">
 			<text format="b">Denna nedladdning är i avvaktan</text>
 			<newline gap="8"/>
-			<text>This download is waiting for someone to start uploading.
-			Shareaza is ready to start downloading this file, but no-one is sending it at
-			the moment. You are probably waiting in other user's queues, and the download
-			may start transferring at any time. You can examine the individual sources to 
-			see each queue you are waiting in. If you are sharing files yourself, it may
-			improve the chances of a download transfer starting quickly.</text>
+			<text>Denna nedladdning väntar på att någon ska ladda upp filen.
+		Shareaza är redo att påbörja nedladdningen, men ingen skickar
+den just nu. Du står antagligen i kö och nedladdningen kan börja närsomhelst.
+Du kan undersöka varje källa för att se hur högt upp i kön du befinner dig.
+		Om du själv delar ut filer kan det förbättra dina chanser att starta nedladdningen snabbt.</text>
 		</document>
 		<document name="DownloadHelp.Queued">
 			<text format="b">Denna nedladdning är i avvaktan</text>
@@ -2167,37 +2166,35 @@
 		<document name="DownloadHelp.Searching">
 			<text format="b">Denna nedladdning söker</text>
 			<newline gap="8"/>
-			<text>There are no known sources for this download, so Shareaza is searching
-			all connected P2P networks for new sources. Once sources are found, the
-			download will start automatically. Shareaza searches for sources automatically,
-			however you can speed up the process using the</text>
+			<text>Det finns inga kända källor för denna nedladdning, så Shareaza söker
+	på alla ansluta fildelningsnätverk efter fler källor. När källor är funna kommer
+	nedladdningen att starta automatiskt. Shareaza söker efter källor automatiskt.
+	Du kan dock öka hastigheten på processen genom</text>
 			<text format="b">Sök efter fler källor</text><text>-kommandot.</text>
 			<newline gap="8"/>
-			<text>Unfortunately in many cases there may be no users online who have the
-			file you are looking for. The only course of action here is to wait for
-			someone to come online, or cancel it and try to find a similar file which is
-			more widely available.</text>
+			<text>Tyvärr är det ofta så att det inte finns några användare anslutna som har
+	filen du letar efter. Det enda du kan göra då är att vänta på att någon
+	ska ansluta eller avbryta nedladdningen och försöka hitta en liknande fil som är
+	tillgänglig i större skala.</text>
 		</document>
 		<document name="DownloadHelp.Creating">
 			<text format="b">Nedladdningen skapas</text>
 			<newline gap="8"/>
-			<text>Shareaza is pre-allocating a file in which to store this download, to
-			save time later.</text>
+			<text>Shareaza förallokerar utrymme för denna fil för att spara tid senare.</text>
 		</document>
 		<document name="DownloadHelp.Tracker">
 			<text format="b">BitTorrentspåraren nere</text>
 			<newline gap="8"/>
-			<text>The BitTorrent tracker server for this download appears to be
-			down or malfunctioning. Shareaza is unable to contact it to receive
-			a list of peers.</text>
+			<text>BitTorrentspåraren verkar vara nere eller ofungerande.
+	Shareaza kan inte ansluta för att ta emot en list över nedladdningskällor.</text>
 		</document>
 		<!-- Upload help documents -->
 		<document name="UploadHelp">
 			<text format="b">Upladdningar</text>
 			<newline gap="8"/>
-			<text>This is where queues and uploads are displayed. You can expand each queue
-			with the small + on the left, and filter what is displayed with the button on the
-			right of the window's toolbar.</text>
+			<text>Här visas köer och uppladdningar. Du kan visa mer information om varje kö
+		med hjälp av plustecknet till vänster och du kan filtrera resultatet med knappen
+		till höger om fönstrets verktygsfält.</text>
 		</document>
 		<!-- General help documents -->
 		<document name="GeneralHelp.DiskSpace">
@@ -2205,18 +2202,18 @@
 			<newline gap="8"/>
 			<text>Tillgänligt diskutrymme på en eller flera enheter som används av Shareaza är lågt.</text>
 			<newline gap="8"/>
-			<text>You should always attempt to keep a reasonable amount of disk space free. Programs 
-			can become unstable if the drives become full, and temporary files may be lost. You should 
-			run a disk clean-up, delete unwanted files, or uninstall software you no longer need.</text>
+			<text>Du bör alltid försöka hålla en resonlig mängd utrymme ledigt. Program
+		   kan bli instabila om diskutrymmet tar slut och tillfälliga filer kan förloras. Du bör
+		   köra en diskrensning, radera filera du inte vill ha eller avinstallera mjukvara som du inte längre behöver.</text>
 		</document>
 		<document name="GeneralHelp.DiskWriteFail">
 			<text format="b">En nödvändig mapp är skrivskyddad</text>
 			<newline gap="8"/>
 			<text>En disk eller en mapp som Shareaza behöver är skrivskyddad.</text>
 			<newline gap="8"/>
-			<text>A network drive may have been disconnected, or you may not have write permission 
-			to a selected directory. Please check directories and permissions, or change the
-			temporary files location.</text>
+			<text>En nätverksenhet kan ha blivit bortkopplad. Du kanske saknar skrivrättigheter 
+		till den valda mappen. Kolla att mappen finns och att du har skrivrättigheter till den 
+		eller ändra mappen för temporära filer.</text>
 		</document>
 		<document name="GeneralHelp.ConnectionFail">
 			<text format="b">Internetanslutningen har slutat fungera</text>
@@ -2231,21 +2228,21 @@
 		<document name="GeneralHelp.AdultFilter">
 			<text format="b">Filter för vuxeninnehåll aktiverat</text>
 			<newline gap="8"/>
-			<text>Please note that (as with any automated filter) it may not be 100% effective at
-			screening content. It is designed simply to filter out excess unwanted results, rather than 
-			as a 100% safe block.</text>
+			<text>Tänk på att (som med alla automatiserade filter) kan inte filtret vara 100% tillförlitligt.
+			Det är gjort för att på ett enkelt sätt filtrera ut överflödigt och oönskat resultat snarare än att vara ett 
+100% säkert filter.</text>
 			<newline gap="8"/>
 			<text>Barns Internetanvändande (inklusive användning av fildelningsprogram) ska alltid övervakas av en vuxen.</text>
 		</document>
 		<document name="GeneralHelp.BadTorrentEncoding">
 			<text format="b">Denna torrent verkar ha ett kodningsfel</text>
 			<newline gap="8"/>
-			<text>Windows has reported a translation fault while decoding text in this torrent. It is
-			possible that the torrent is corrupt, or just incorrectly encoded. The torrent may
-			still download properly, although some file names could be incorrect.</text>
+			<text>Windows har rapporterat ett översättningsfel under textavkodningen i denna torrent. Det är
+		möjligt att torrenten är skadad eller felaktigt kodad. Torrenten kan
+		fortfarande laddas ned korrekt, men vissa filnamn kan vara felaktiga.</text>
 			<newline gap="8"/>
-			<text>Most torrent creation programs should allow you to repair this torrent, which
-			will ensure it works properly in all BitTorrent applications.</text>
+			<text>De flesta program för skapande av torrent bör tillåta en reparation av torrenten, vilket
+		säkrar korrekt funktion i alla BitTorrent applikationer.</text>
 			<newline gap="8"/>
 			<link target="raza:command:ID_HELP_TORRENT">Klicka här för mer hjälp</link>
 			<text>eller för att ladda ner mjukvara som kan reparera torrentfilen.</text>
@@ -2253,11 +2250,11 @@
 		<document name="GeneralHelp.DonkeyServerList">
 			<text format="b">Din lista med Donkey servrar är tom</text>
 			<newline gap="8"/>
-			<text>There are no servers in your eDonkey server list. You need to download an
-			up to date server list (met file) to connect to ED2K.</text>
+			<text>Det finns inga servrar i din eDonkey server lista. Du behöver ladda ner
+		en uppdaterad serverlista (metfil) för att ansluta till ED2K.</text>
 			<newline gap="8"/>
-			<text>You can download a server list from the ed2k setting page, or the discovery
-			services window. (Press F9 to open the discovery services window)</text>
+			<text>Du kan ladda ner en server lista från sidan med ed2k inställningar eller 
+		fönstret med upptäckstjänster. (Tryck F9 för att öppna fönstret Upptäckstjänster)</text>
 		</document>
 		<document name="GeneralHelp.UploadWarning">
 			<text format="b">Att begränsa uppladdningar kan leda till långsammare nedladdningar</text>
@@ -2265,25 +2262,25 @@
 			<text>Several networks Shareaza connects to enforce ratios, limit uploads to
 			clients that do not share, or simply preference uploading to known sharers.</text>
 			<newline/>
-			<text>Fortunately, broadband DSL connections are like a two-lane highway: you have
-			separate allocations for upload and download. If your client is properly configured, 
-			you should be able to upload at a good rate while retaining full download capacity.</text>
+			<text>Lyckligtvis är bredbandsanslutningar som vägar med två körbanor: man har
+		separat utrymme för uppladdningar respektive nedladdningar. Om din klient är korrekt konfigurerad, 
+		bör du kunna ladda upp i god takt samtidigt som du behåller full nedladdningskapacitet.</text>
 			<newline gap="8"/>
-			<text>By default, your upload limit is set to about 85% of available upstream bandwidth,
-			while downloads are unlimited. That configuration should give you the fastest possible 
-			downloads that are available.</text>
+			<text>Standardinställningen begränsar din uppladdning till 85% av kapaciteten,
+		medan nedladdningar är obegränsade. Denna inställning bör generera optimal 
+		nedladdningshastighet.</text>
 		</document>
 		<!-- Search help documents -->
 		<document name="SearchHelp.BadSearch1">
 			<text format="b">Uttryck din sökning på ett annat sätt</text>
 			<newline gap="8"/>
-			<text>This search is poorly formatted, and may not function correctly. 
-			Searches should include several terms where possible, and should specify a schema 
-			(file type). Furthermore, searches must not be limited to numbers or negative
-			terms only, and you should avoid overly general queries.</text>
+			<text>Denna sökning är dåligt genomförd och kanske inte fungerar ordentligt.
+		 Sökningar bör inkludera flera villkor när det är möjligt och bör specifiera en filtyp.
+		 Vidare kan inte sökningar begränsas till nummer eller endast negativa
+		 villkor, och du bör undvika för generella nyckelord.</text>
 			<newline gap="8"/>
-			<text>Most clients on the network will ignore a search for all MP3 files, for example, 
-			because it is not specific enough, and would generate too many results.</text>
+			<text>De flesta klienter på nätverket ignorerar en sökning efter
+		 alla filer av en viss filtyp, eftersom det inte är tillräckligt specifikt och skulle generera för många resultat.</text>
 		</document>
 		<document name="SearchHelp.BadSearch2">
 			<text format="b">Uttryck din sökning på ett annat sätt</text>
@@ -2291,34 +2288,34 @@
 			<text>This search does not contain enough terms to function properly. All searches need
 			a minimum number of valid, alphabetic characters to be able to start.</text>
 			<newline gap="8"/>
-			<text>While common file extensions (and numbers) can be searched for, you must enter
-			other terms as well when creating the search. Punctuation and wildcards are not used 
-			in searches, just the text you enter.</text>
+			<text>Medan vanliga filändelser (och nummer) kan såkas, måste du inkludera andra
+		 termer i din sökning. Skiljetecken och jokertecken används inte 
+		i sökningen, endast text du skriver.</text>
 		</document>
 		<document name="SearchHelp.BadSearch3">
 			<text format="b">Uttryck din sökning på ett annat sätt</text>
 			<newline gap="8"/>
-			<text>This search seems to contain only common file extensions, or no searchable
-			words.</text>
+			<text>Denna sökning innehåller enbart vanliga filändelser eller saknar
+		sökbara ord.</text>
 			<newline gap="8"/>
-			<text>If you are having trouble creating searches, keep in mind that it's quite similar
-			to a web search. Specific terms or phrases are best- Unique names, titles and
-			keywords.</text>
+			<text>Om du finner det svårt att skriva bra sökningar, kom ihåg att det liknar
+		vanlig webbsökning. Specifika termer och fraser är bäst - unika namn, titlar och
+		nyckelord.</text>
 			<newline gap="8"/>
-			<text>General terms cannot be searched for efficiently and may result in poor
-			search performance, as well as high bandwidth use during searches.</text>
+			<text>Generella termer kan inte sökas effektivt och kan leda till dålig
+		sökprestanda och hög bandbreddsanvändning.</text>
 			<newline gap="8"/>
 			<text>Mer hjälp finns på Shareazas hemsida.</text>
 		</document>
 		<document name="SearchHelp.AdultSearch">
 			<text format="b">Denna sökning kan inte startas</text>
 			<newline gap="8"/>
-			<text>The specified search would probably return a large number of results with adult 
-			content, and this has been turned off in the settings. You should either re-phrase the 
-			search, or disable the filter.</text>
+			<text>Den valda sökningen skulle antagligen skapa ett stort resultat med vuxeninnehåll
+	och detta har blivit avstängt i inställningarna. Du bör antingen formulera om din söktext
+	eller stänga av filtret.</text>
 			<newline gap="8"/>
-			<text>To disable the filter, go into Tools &gt; Settings &gt; General and uncheck the
-			adult content filter.</text>
+			<text>För att stänga av filtret: Gå till Verktyg &gt; Inställningar &gt; Generellt och blocka av 
+"Filtrera vuxeninnehåll från sökningar".</text>
 		</document>
 		<!-- Share help documents -->
 		<document name="ShareHelp.AlreadyShared">
@@ -2331,22 +2328,22 @@
 		<document name="ShareHelp.BadShare">
 			<text format="b">Denna mapp bör inte delas ut</text>
 			<newline gap="8"/>
-			<text>This folder is (or contains) a system folder. Sharing this folder is not
-			recommended, since most of the files in it are of no use to other people.</text>
+			<text>Denna folder är en systemmapp (eller innehåller systemfiler). Utdelning av denna mapp
+		   rekommenderas inte, eftersom de flesta av filerna i den är oanvändbara för andra personer.</text>
 			<newline gap="8"/>
-			<text>Folders such as the Windows directory, Program Files, and similar folders
-			do not usually contain files suitable for sharing. Any files of interest would be in
-			sub-folders located</text><text format="i">innanför</text><text>these folders.
-			Please share those instead.</text>
+			<text>Mappar som Windowsmappen, Program/Program Files och liknande mappar
+		   innehåller vanligtvis inte filer lämpliga för utdelning. Filer som kan vara intressanta finns i
+		  undermappar som finns</text><text format="i">innanför</text><text>dessa
+		   mappar. Dela gärna ut dem istället.</text>
 			<newline gap="8"/>
-			<text>The Shareaza 'incomplete' folder should also not be shared through the
-			library, since attempting to hash downloads in progress may impact on performance.</text>
+			<text>Shareazas mapp för ofullständiga filer ska inte heller delas ut,
+		 eftersom granskning av filer som laddas ned kan påverka prestandan.</text>
 		</document>
 	</documents>
 	<!-- Localised Command Tip Text. The "message" is displayed in the status bar, while the "tip" is shown in a tooltip -->
 	<commandTips>
 		<tip id="AFX_IDS_APP_TITLE" message="Shareaza"/>
-		<tip id="AFX_IDS_IDLEMESSAGE" message="Ready"/>
+		<tip id="AFX_IDS_IDLEMESSAGE" message="Redo…"/>
 		<tip id="AFX_IDS_MDICHILD" message="Activate this window"/>
 		<tip id="AFX_IDS_PREVIEW_CLOSE" message="Close print preview mode" tip="Cancel Preview"/>
 		<tip id="AFX_IDS_SCCLOSE" message="Close the active window and prompts to save the documents"/>
@@ -2428,7 +2425,7 @@
 		<tip id="ID_DOWNLOADS_SHOW_SOURCES" message="Visa källor som inte används för närvarande."/>
 		<tip id="ID_DOWNLOADS_SOURCES" message="Sök efter fler källor av de valda filerna."/>
 		<tip id="ID_DOWNLOADS_URL" message="Lägg till en käll-URL till den valda nedladdningen…"/>
-		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="View reviews for the selected download."/>
+		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="Visa recensioner fr den valda nedladdningen"/>
 		<tip id="ID_HELP_ABOUT" message="Visar Shareazas omdialog…"/>
 		<tip id="ID_HELP_CODEC" message="Allt om codecs och videoproblem."/>
 		<tip id="ID_HELP_FAQ" message="Visa Shareazas FAQ."/>
@@ -2462,7 +2459,7 @@
 		<tip id="ID_HOSTCACHE_KAD_CACHE" message="Show Kademlia cached hosts."/>
 		<tip id="ID_HOSTCACHE_PRIORITY" message="Försök att ansluta till denna server före andra servrar."/>
 		<tip id="ID_HOSTCACHE_REMOVE" message="Raderar de valda värdarna från värdcachen."/>
-		<tip id="ID_IMPORT_DOWNLOADS" message="Import eMule partial downloads..."/>
+		<tip id="ID_IMPORT_DOWNLOADS" message="Importera oavslutade eMule nedladdningar..."/>
 		<tip id="ID_LIBRARY_ADD" message="Lägg till en mapp till ditt bibliotek…"/>
 		<tip id="ID_LIBRARY_ALBUM_DELETE" message="Radera de valda albummapparna."/>
 		<tip id="ID_LIBRARY_ALBUM_OPEN" message="Öppna de valda albummapparna."/>
@@ -2492,7 +2489,7 @@
 		<tip id="ID_LIBRARY_REBUILD" message="Bygg om metadata och granskning av de valda mapparna eller filerna."/>
 		<tip id="ID_LIBRARY_REBUILD_ANSI" message="Skapa om metadata med annat sprk."/>
 		<tip id="ID_LIBRARY_REFRESH" message="Uppdatera biblioteksvyn."/>
-		<tip id="ID_LIBRARY_REFRESH_METADATA" message="Refresh file metadata"/>
+		<tip id="ID_LIBRARY_REFRESH_METADATA" message="Uppdatera metadata"/>
 		<tip id="ID_LIBRARY_REMOVE" message="Radera de valda utdelade mapparna."/>
 		<tip id="ID_LIBRARY_RENAME" message="Byt namn på den valda filen på plats."/>
 		<tip id="ID_LIBRARY_SCAN" message="Granska de valda mapparna eller filerna efter förändringar."/>
@@ -2530,7 +2527,7 @@
 		<tip id="ID_MEDIA_PAUSE" message="Gör en paus i uppspelningen av mediafilen." tip="Paus"/>
 		<tip id="ID_MEDIA_PLAY" message="Starta uppspelning av den nuvarande mediafilen." tip="Spela upp"/>
 		<tip id="ID_MEDIA_PLAYLIST" message="Visa eller dölj spellistseditorn."/>
-		<tip id="ID_MEDIA_POSITION" message="Seek to a position in the media file." tip="Seek"/>
+		<tip id="ID_MEDIA_POSITION" message="Sök till en position i mediafilen" tip="Seek"/>
 		<tip id="ID_MEDIA_PREVIOUS" message="Byt till den föregående filen i spellistan." tip="Föregående fil"/>
 		<tip id="ID_MEDIA_PROPERTIES" message="Visa och redigera egenskaper fr de valda filerna."/>
 		<tip id="ID_MEDIA_RANDOM" message="Växla slumpläge för spellistan."/>
@@ -2545,11 +2542,11 @@
 		<tip id="ID_MEDIA_SIZE_ONE" message="Visa videon i sin ursprungsstorlek."/>
 		<tip id="ID_MEDIA_SIZE_THREE" message="Visa videon i tre gånger så stor storlek som dess ursprungsstorlek."/>
 		<tip id="ID_MEDIA_SIZE_TWO" message="Visa videon i dubbel så stor storlek som dess ursprungsstorlek."/>
-		<tip id="ID_MEDIA_SPEED" message="Adjust the speed of the media file." tip="Hastighet"/>
+		<tip id="ID_MEDIA_SPEED" message="Justera uppspelningshastigheten" tip="Hastighet"/>
 		<tip id="ID_MEDIA_STATUS" message="Visa eller dölj mediastatusraden."/>
 		<tip id="ID_MEDIA_STOP" message="Stoppa uppspelning av mediafilen." tip="Stopp"/>
 		<tip id="ID_MEDIA_VIS" message="Välj ett insticksprogram för ljudvisualisering."/>
-		<tip id="ID_MEDIA_VOLUME" message="Adjust the audio volume." tip="Volume"/>
+		<tip id="ID_MEDIA_VOLUME" message="Justera ljudvolymen" tip="Volume"/>
 		<tip id="ID_MEDIA_ZOOM" message="Justera videons zoomning och proportioner."/>
 		<tip id="ID_MONITOR_CLOSE" message="Stäng monitorfönstret."/>
 		<tip id="ID_MUSICBRAINZ_ALBUMS" message="Look at all albums for this artist."/>
@@ -3064,7 +3061,7 @@
 		<string id="16326" value="Uppladdningsvärd %s begärde &quot;%s&quot; med ett annat SHA1."/>
 		<string id="16327" value="Vägrar uppladdning av &quot;%s&quot; till %s (%s), upptagen och klienten stödjer inte köläggning."/>
 		<string id="16328" value="Anslutningsbegäran till %s upprättad, väntar på handskakning…"/>
-		<string id="16329" value="Can't open &quot;%s&quot; to upload to host %s due to disk or file error."/>
+		<string id="16329" value="Kan inte öppna &quot;%s&quot; för uppladdning till värd %s, disk- eller filfel."/>
 		<string id="16330" value="Skickar uppladdningsinnehåll med omfånget %I64i-%I64i från &quot;%s&quot; till värd %s (%s)."/>
 		<string id="16331" value="Slutförde uppladdning av del av &quot;%s&quot; till %s."/>
 		<string id="16332" value="Inkommande anslutning från %s är en HTTP-uppladdningsbegäran."/>
@@ -3115,7 +3112,7 @@
 		<string id="16377" value="HTTP Guard"/>
 		<string id="16378" value="Host &quot;%s&quot; sent a 416, without providing available ranges. Closing connection."/>
 		<string id="16379" value="Biblioteksfiler"/>
-		<string id="16380" value="DC++ Guard"/>
+		<string id="16380" value="DC++-vakt"/>
 		<string id="16381" value="IP lists and security rules do not apply to the update download: connecting to %s."/>
 		<string id="16384" value="Är du säker på att du vill köra filen &quot;%s&quot;?\n\nVissa filer kan skada din dator. Försäkra dig om vad det är för fil innan du kör den."/>
 		<string id="16385" value="Du är på väg att förändra metadatan för %i filer. Är du säker på att du vill fortsätta?"/>
@@ -3395,7 +3392,7 @@
 		<string id="19002" value="Kan inte acceptera anslutningar. URL otillgänlig."/>
 		<string id="19103" value="Welcome to Shareaza Chat!"/>
 		<string id="19104" value="Please respect others while using this service"/>
-		<string id="19105" value="Chat!"/>
+		<string id="19105" value="Chat"/>
 		<string id="20000" value="Ingen URN tillgänglig"/>
 		<string id="20001" value="Stäng"/>
 		<string id="20002" value="av"/>
@@ -3722,7 +3719,7 @@
 			<control caption="Scan every completed file with AntiVirus"/>
 			<control caption="Select AntiVirus:"/>
 			<control/>
-			<control caption="Number of Downloads"/>
+			<control caption="Antal nedladdningar"/>
 			<control caption="Max antal filer:"/>
 			<control/>
 			<control/>
@@ -3732,7 +3729,7 @@
 			<control caption="Överföringar per fil:"/>
 			<control/>
 			<control/>
-			<control caption="Limits"/>
+			<control caption="Begränsningar"/>
 			<control caption="Total nedladdningsbandbredd:"/>
 			<control/>
 			<control caption="Största köstorlek:"/>
@@ -4696,7 +4693,7 @@
 			<control/>
 			<control caption="Gnutella1"/>
 			<control caption="Gnutella2"/>
-			<control caption="eDoonkey2K"/>
+			<control caption="eDonkey"/>
 			<control caption="DC++"/>
 			<control caption="BitTorrent"/>
 			<control caption="Select the event type:"/>

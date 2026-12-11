@@ -1717,7 +1717,7 @@
 				<newline gap="8" indent="42"/>
 				<text colour="FF0000">Shareaza has detected that you are behind a NAT router or firewall,
 				and are unable to receive connections from the Internet.  </text>
-				<text colour="FF0000" format="b"> - Endre Shareaza's utseende</text>
+				<text colour="FF0000" format="b">This may cause poor download and search performance.</text>
 				<newline gap="6"/>
 				<link target="raza:command:ID_HELP_ROUTER">Innstillingsveiviser</link>
 				<newline gap="18" indent="0"/>
@@ -1771,7 +1771,7 @@
 				<icon res="128" width="32" height="32"/><gap size="8"/>
 				<heading align="middle">R E M O T E   A C C E S S   I S   E N A B L E D</heading>
 				<newline gap="8" indent="42"/>
-				<text>Shareaza Remote Access is enabled. Control Shareaza using your web browser at:</text>
+				<text>Shareaza Fjernkonsoll er skrudd på. Kjør og kontroller Shareaza med internettleseren din her:</text>
 				<newline gap="6"/>
 				<link id="RemoteAccessURL1"/>
 				<text> - or - </text>
@@ -2088,14 +2088,14 @@
 		<document name="DownloadHelp.Select">
 			<text format="b">Velg en nedlasting</text>
 			<newline gap="8"/>
-			<text>This is where files currently being downloaded are displayed. You can view
-			individual sources by expanding each file with the small + on the left.</text>
+			<text>Her vises de filene som blir lastet ned. Du kan se
+		individuelle kilder ved å utvide hver fil med den lille pluss'en til venstre.</text>
 			<newline gap="8"/>
 			<text>Drag'n'Drop downloads higher in the list for priority, or onto Download Group 
 			tabs for better organisation (in Power Mode).</text>
 			<newline gap="16"/>
-			<text>You can also use this command to get help information on a specific download.
-			Simply select a download and choose this Help command again.</text>
+			<text>Du kan også bruke denne kommandoen for å få informasjon om nedlastingen.
+		Velg en nedlasting og denne kommandoen en gang til.</text>
 		</document>
 		<document name="DownloadHelp.Seeding">
 			<text format="b">This Torrent is Seeding</text>
@@ -2106,98 +2106,96 @@
 		<document name="DownloadHelp.Completed">
 			<text format="b">Denne nedlastingen er ferdig.</text>
 			<newline gap="8"/>
-			<text>Shareaza has finished downloading this file, and has verified that it
-			is 100% correct. It has also moved the file to your downloads folder.</text>
+			<text>Shareaza er ferdig med denne filen og har kontollert at den
+		er 100% korrekt. Den er også flyttet til din nedlastingsmappe.</text>
 		</document>
 		<document name="DownloadHelp.Moving">
 			<text format="b">Denne filen flyttes</text>
 			<newline gap="8"/>
-			<text>Shareaza has finished downloading this file, and has verified that
-			it is correct. It is currently being moved and/or unpacked to your downloads folder.</text>
+			<text>Shareaza er ferdig med denne filen og har kontrollert at den er
+		korrekt. Den blir nå flyttet og/eller pakket ut i din nedlastingsmappe.</text>
 		</document>
 		<document name="DownloadHelp.Paused">
 			<text format="b">Denne filen er satt på pause</text>
 			<newline gap="8"/>
-			<text>You have paused this download. If you want it to resume downloading, you
-			can click the '</text><text format="b">Fortsett nedlasting</text><text>-kommandoen.</text>
+			<text>Du har pauset denne filen. Hvis du ønsker å fortsette den kan du klikke på</text><text format="b">Fortsett nedlasting</text><text>-kommandoen.</text>
 		</document>
 		<document name="DownloadHelp.DiskFull">
 			<text format="b">Harddisken er full</text>
 			<newline gap="8"/>
-			<text>Shareaza has paused this download automatically because the hard disk
-			appears to be full, or the download file cannot be written to. If you wish
-			to continue downloading, please free some space on your hard disk and/or check
-			to make sure the incomplete file folder is accessible, and then resume the
-			download.</text>
+			<text>Shareaza har pauset denne filen automatisk fordi det ser ut som at
+		harddisken er full, eller at filen ikke kan skrives til. Hvis du vil fortsette,
+		lag mer plass ved å rydde harddisken og/eller sjekk at Incomplete-mappen ikke
+		er skrivebeskyttet. Deretter kan du prøve å fortsette nedlastingen.</text>
 		</document>
 		<document name="DownloadHelp.Verifying">
 			<text format="b">Denne filen blir kontrollert</text>
 			<newline gap="8"/>
-			<text>This download has finished, and Shareaza is now checking it to ensure
-			that it is exactly the same as the original file. If any damaged parts are
-			found, Shareaza will repair them automatically.</text>
+			<text>Denne filen er ferdig, den blir nå kontrollert for å sjekke at den er
+		eksakt lik den orginale filen. Hvis det finnes noen ødelagte deler vil
+		Shareaza fikse det automatisk.</text>
 		</document>
 		<document name="DownloadHelp.Downloading">
 			<text format="b">Denne filen er aktiv!</text>
 			<newline gap="8"/>
-			<text>This download is currently in progress. If it is downloading too slowly,
-			you could try searching the network for more sources with the '</text><text format="b">Finn flere kilder</text><text>' command. If the speed does not 
-			improve it may be due to limited upload speeds of the users you are downloading 
-			from. Download speed usually increases over time.</text>
+			<text>Denne filen lastes ned. Hvis den har lav hastighet kan du søke etter
+		flere kilder med</text><text format="b">Finn flere kilder</text><text>-kommandoen. Hvis ikke dette
+		hjelper kan det komme av begrensninger hos brukeren du laster ned fra.
+		Hastigheten øker vanligvis etter hvert.</text>
 		</document>
 		<document name="DownloadHelp.Pending">
 			<text format="b">Denne filen venter</text>
 			<newline gap="8"/>
-			<text>This download is waiting for someone to start uploading.
-			Shareaza is ready to start downloading this file, but no-one is sending it at
-			the moment. You are probably waiting in other user's queues, and the download
-			may start transferring at any time. You can examine the individual sources to 
-			see each queue you are waiting in. If you are sharing files yourself, it may
-			improve the chances of a download transfer starting quickly.</text>
+			<text>Denne nedlastingen venter på at noen skal starte å laste opp.
+		Shareaza er klar til å laste ned denne filen, men ingen sender den
+		i øyeblikket. Du står trolig i andres køer, og nedlastingen
+		kan starte når som helst. Du kan undersøke de individuelle kildene for å
+		se de køene du venter i. Hvis du deler filer selv  kan det
+		øke mulighetene for at nedlasting starter raskere.</text>
 		</document>
 		<document name="DownloadHelp.Queued">
 			<text format="b">Denne nedlastingen er i kø</text>
 			<newline gap="8"/>
-			<text>This download is waiting for some of your other downloads to complete.
-			Your download settings limit the number of downloads which may be active at
-			any given time, to ensure that each download gets a good share of the available
-			bandwidth. You can change these settings via Tools, Shareaza Settings.
-			Alternatively, you may manually start this download with the resume command.</text>
+			<text>Denne filen venter på at en av dine andre filer skal bli ferdig.
+		Dine innstillinger begrenser antall aktive nedlastinger,
+		for å gi dine aktive filer mest mulig nytte av båndredden.
+		Du kan endre innstillingene via Verktøy, Innstillinger.
+		Alternativt kan du starte denne nedlastingen manuelt med fortsett-kommandoen.</text>
 		</document>
 		<document name="DownloadHelp.Searching">
 			<text format="b">Denne nedlastingen søker</text>
 			<newline gap="8"/>
-			<text>There are no known sources for this download, so Shareaza is searching
-			all connected P2P networks for new sources. Once sources are found, the
-			download will start automatically. Shareaza searches for sources automatically,
-			however you can speed up the process using the</text>
+			<text>Det er ingen kjente kilder til denne filen, så Shareaza søker alle
+		nettverkene etter nye kilder. Når en kilde blir funnet vil nedlastingen
+		automatisk starte.  Shareaza søker automatisk etter nye kilder.
+		Men du kan hjelpe prosessen ved å bruke</text>
 			<text format="b">Finn flere kilder</text><text>-kommandoen.</text>
 			<newline gap="8"/>
-			<text>Unfortunately in many cases there may be no users online who have the
-			file you are looking for. The only course of action here is to wait for
-			someone to come online, or cancel it and try to find a similar file which is
-			more widely available.</text>
+			<text>Uheldigvis kan det noen ganger være at ingen andre brukere
+		med filen du leter etter er online. Det eneste du da kan gjøre er å vente
+		til noen kommer online. Eller du kan avbryte filen for å finne en liknende
+		fil med flere kilder.</text>
 		</document>
 		<document name="DownloadHelp.Creating">
 			<text format="b">Denne filen forarbeides</text>
 			<newline gap="8"/>
-			<text>Shareaza is pre-allocating a file in which to store this download, to
-			save time later.</text>
+			<text>Shareaza arbeider med å lage lagringsplass til denne filen, dette
+		gjøres for å spare tid senere.</text>
 		</document>
 		<document name="DownloadHelp.Tracker">
 			<text format="b">BitTorrent tracker nede</text>
 			<newline gap="8"/>
-			<text>The BitTorrent tracker server for this download appears to be
-			down or malfunctioning. Shareaza is unable to contact it to receive
-			a list of peers.</text>
+			<text>BitTorrent-serveren for denne filen ser ut til å være
+		offline eller ødelagt. Shareaza klarer ikke å kontakte serveren
+		for å få en liste over kjente kilder.</text>
 		</document>
 		<!-- Upload help documents -->
 		<document name="UploadHelp">
 			<text format="b">Opplastingsområde</text>
 			<newline gap="8"/>
-			<text>This is where queues and uploads are displayed. You can expand each queue
-			with the small + on the left, and filter what is displayed with the button on the
-			right of the window's toolbar.</text>
+			<text>Her vises køer og opplastinger. Du kan utvide hver kø
+		med den lille pluss'en til venstre, og filtrere visningen med knappen til
+		høyre på verktøylinjen.</text>
 		</document>
 		<!-- General help documents -->
 		<document name="GeneralHelp.DiskSpace">
@@ -2214,38 +2212,38 @@
 			<newline gap="8"/>
 			<text>En stasjon eller et område Shareaza trenger, kan ikke skrives til.</text>
 			<newline gap="8"/>
-			<text>A network drive may have been disconnected, or you may not have write permission 
-			to a selected directory. Please check directories and permissions, or change the
-			temporary files location.</text>
+			<text>En nettverksstasjon kan være frakoblet, eller du har kanskje ikke skrivetillatelse
+		i det angitte området. Vennligst sjekk mapper og tillatelser, eller forandres
+		sted for midlertidige filer.</text>
 		</document>
 		<document name="GeneralHelp.ConnectionFail">
 			<text format="b">Internettforbindelsen er mistet</text>
 			<newline gap="8"/>
 			<text>Windows rapporterer at det ikke er noen internettforbindelse tilgjengelig.</text>
 			<newline gap="8"/>
-			<text>It is likely that a modem or router has dropped, meaning the internet cannot
-			be accessed. You may need to manually re-connect or reset your connection.</text>
+			<text>Det er sannsynlig at et modem eller en router har koblet fra, noe som innebærer at
+		internett ikke kan nås. Det er mulig du må koble til manuelt, eller nullstille din forbindelse.</text>
 			<newline gap="8"/>
 			<text>Shareaza has ceased connection attempts to avoid losing all cached hosts.</text>
 		</document>
 		<document name="GeneralHelp.AdultFilter">
 			<text format="b">Filter for voksent innhold skrudd på</text>
 			<newline gap="8"/>
-			<text>Please note that (as with any automated filter) it may not be 100% effective at
-			screening content. It is designed simply to filter out excess unwanted results, rather than 
-			as a 100% safe block.</text>
+			<text>Som med alle automatiserte filtre, vil ikke dette filteret være 100% effektivt
+		mot alt uønsket innhold. Filteret er designet for å luke ut mesteparten av uønsket
+		innhold, men ikke for å være 100% sikkert.</text>
 			<newline gap="8"/>
 			<text>Barns bruk av internett (inkludert P2P fildeling)  bør alltid være under foresattes oppsyn.</text>
 		</document>
 		<document name="GeneralHelp.BadTorrentEncoding">
 			<text format="b">Denne torrenten ser ut til å ha en kodingsfeil</text>
 			<newline gap="8"/>
-			<text>Windows has reported a translation fault while decoding text in this torrent. It is
-			possible that the torrent is corrupt, or just incorrectly encoded. The torrent may
-			still download properly, although some file names could be incorrect.</text>
+			<text>Windows har rapportert oversettelsesfeil under dekoding av tekst i denne torrenten. Det er
+		mulig at torrenten er korrupt, eller bare uriktig kodet. Torrenten kan muligens likevel lastes ned,
+		men noen filnavn kan være uriktige.</text>
 			<newline gap="8"/>
-			<text>Most torrent creation programs should allow you to repair this torrent, which
-			will ensure it works properly in all BitTorrent applications.</text>
+			<text>De fleste programmer for å lage torrenter vil la deg reparere denne torrenten, noe som vil
+		sørge for at den fungerer korrekt i alle BitTorrent-programmer.</text>
 			<newline gap="8"/>
 			<link target="raza:command:ID_HELP_TORRENT">Klikk her for mer hjelp</link>
 			<text>, eller for å laste ned programvare for å reparere torrenten.</text>
@@ -2253,72 +2251,72 @@
 		<document name="GeneralHelp.DonkeyServerList">
 			<text format="b">Din eDonkey serverliste er tom</text>
 			<newline gap="8"/>
-			<text>There are no servers in your eDonkey server list. You need to download an
-			up to date server list (met file) to connect to ED2K.</text>
+			<text>Det er ingen servere i din eDonkey2000 serverliste. Du må laste ned en
+		oppdatert serverliste (met-fil) for å koble til ED2K.</text>
 			<newline gap="8"/>
-			<text>You can download a server list from the ed2k setting page, or the discovery
-			services window. (Press F9 to open the discovery services window)</text>
+			<text>Du kan laste ned en serverliste i instillingene for ed2k, eller vinduet for
+		opppdagelsestjenester. (Trykk F9 for å åpne vinduet for oppdagelsestjenester)</text>
 		</document>
 		<document name="GeneralHelp.UploadWarning">
 			<text format="b">Begrensning av opplastinger kan sinke nedlastinger</text>
 			<newline gap="8"/>
-			<text>Several networks Shareaza connects to enforce ratios, limit uploads to
-			clients that do not share, or simply preference uploading to known sharers.</text>
+			<text>Flere nettverk Shareaza kobler til benytter ratesystemer, som begrenser opplastinger til
+		klienter som ikke deler, eller prioriterer opplasting til kjente delere.</text>
 			<newline/>
-			<text>Fortunately, broadband DSL connections are like a two-lane highway: you have
-			separate allocations for upload and download. If your client is properly configured, 
-			you should be able to upload at a good rate while retaining full download capacity.</text>
+			<text>Heldigvis er bredbåndskoblinger som en to felts vei: du har
+		separate kanaler for opp og nedlasting. Hvis din klient er riktig konfigurert,
+		skal du kunne laste opp med en god hastighet samtidig som du har full nedlastingskapasitet.</text>
 			<newline gap="8"/>
-			<text>By default, your upload limit is set to about 85% of available upstream bandwidth,
-			while downloads are unlimited. That configuration should give you the fastest possible 
-			downloads that are available.</text>
+			<text>Som standard er din opplastingshastighet begrenset til omtrent 85% av tilgjengelig opplastingsbåndbredde,
+		mens nedlastinger er ubegrenset. Den konfigurasjonen burde gi deg så høy nedlastingshastighet
+		som mulig.</text>
 		</document>
 		<!-- Search help documents -->
 		<document name="SearchHelp.BadSearch1">
 			<text format="b">Vennligst omformuler søket</text>
 			<newline gap="8"/>
-			<text>This search is poorly formatted, and may not function correctly. 
-			Searches should include several terms where possible, and should specify a schema 
-			(file type). Furthermore, searches must not be limited to numbers or negative
-			terms only, and you should avoid overly general queries.</text>
+			<text>Dette er et dårlig formulert søk, og vil muligens ikke gi noe bra resultat.
+		Søk bør inneholde flere uttrykk hvis mulig, og bør spesifiseres til en filtype
+		Søk bør ikke begrenses til kun tall eller negative uttrykk,
+		man bør også unngå generelle søk.</text>
 			<newline gap="8"/>
-			<text>Most clients on the network will ignore a search for all MP3 files, for example, 
-			because it is not specific enough, and would generate too many results.</text>
+			<text>De fleste programmene på nettverket vil ignorere søk etter alle MP3 filer, for eksempel,
+		fordi det ikke er spesifisert godt nok og man ville fått alt for mange resultat.</text>
 		</document>
 		<document name="SearchHelp.BadSearch2">
 			<text format="b">Vennligst omformuler søket</text>
 			<newline gap="8"/>
-			<text>This search does not contain enough terms to function properly. All searches need
-			a minimum number of valid, alphabetic characters to be able to start.</text>
+			<text>Dette søket inneholder ikke nok kriterier for å fungere skikkelig. Alle søk trenger
+		et minimum av gyldige, alfabetiske tegn for å kunne starte.</text>
 			<newline gap="8"/>
-			<text>While common file extensions (and numbers) can be searched for, you must enter
-			other terms as well when creating the search. Punctuation and wildcards are not used 
-			in searches, just the text you enter.</text>
+			<text>Selv om vanlige filetternavn (og nummere) kan søkes etter, må du angi
+		andre kriterier også, når du foretar et søk. Tegnsetting og jokertegn blir ikke brukt
+		i søk, kun teksten du skriver inn.</text>
 		</document>
 		<document name="SearchHelp.BadSearch3">
 			<text format="b">Vennligst omformuler søket</text>
 			<newline gap="8"/>
-			<text>This search seems to contain only common file extensions, or no searchable
-			words.</text>
+			<text>Dette søket ser ut til å kun inneholde vanlige filetternavn, eller ikke-søkbare
+		ord.</text>
 			<newline gap="8"/>
-			<text>If you are having trouble creating searches, keep in mind that it's quite similar
-			to a web search. Specific terms or phrases are best- Unique names, titles and
-			keywords.</text>
+			<text>Hvis du har problemer med å foreta søk, husk at det er nokså likt som
+		et nettsøk. Spesifikke uttrykk og kriterier er best- Unike navn, titler og
+		nøkkelord.</text>
 			<newline gap="8"/>
-			<text>General terms cannot be searched for efficiently and may result in poor
-			search performance, as well as high bandwidth use during searches.</text>
+			<text>Generelle uttrykk kan ikke bli søkt etter på en effektiv måte, og kan resultere
+		i dårlig søkeytelse og høyt bruk av båndbredde under søk.</text>
 			<newline gap="8"/>
 			<text>Mer hjelp er tilgjengelig på Shareaza sin nettside.</text>
 		</document>
 		<document name="SearchHelp.AdultSearch">
 			<text format="b">Dette søket kan ikke startes</text>
 			<newline gap="8"/>
-			<text>The specified search would probably return a large number of results with adult 
-			content, and this has been turned off in the settings. You should either re-phrase the 
-			search, or disable the filter.</text>
+			<text>Det spesifiserte søket vil sannsynligvis gi et stort antall resultater med innhold
+		ment kun for voksne. Dette forhindres av et filter for voksent innhold, som finnes under Innstilinger.
+		Forandre søketeksten eller skru av filteret for voksent innhold.</text>
 			<newline gap="8"/>
-			<text>To disable the filter, go into Tools &gt; Settings &gt; General and uncheck the
-			adult content filter.</text>
+			<text>For å skru av filteret, gå til Verktøy &gt; Innstillinger &gt; Generelt og fjern
+		haken for filteret.</text>
 		</document>
 		<!-- Share help documents -->
 		<document name="ShareHelp.AlreadyShared">
@@ -2331,13 +2329,12 @@
 		<document name="ShareHelp.BadShare">
 			<text format="b">Dene mappen bør ikke deles.</text>
 			<newline gap="8"/>
-			<text>This folder is (or contains) a system folder. Sharing this folder is not
-			recommended, since most of the files in it are of no use to other people.</text>
+			<text>Denne mappen er (eller inneholder) en systemmappe. Det anbeafales ikke
+		å dele systemmapper siden filene ikke kan brukes av andre personer.</text>
 			<newline gap="8"/>
-			<text>Folders such as the Windows directory, Program Files, and similar folders
-			do not usually contain files suitable for sharing. Any files of interest would be in
-			sub-folders located</text><text format="i">i</text><text>these folders.
-			Please share those instead.</text>
+			<text>Mapper som Windows, Programfiler, og lignende mapper
+		inneholder ikke filer som passer for å bli delt. Filer av interesse vil være i
+		undermapper lagret</text><text format="i">i</text><text>disse mappene. Vennligst del disse i stedet.</text>
 			<newline gap="8"/>
 			<text>The Shareaza 'incomplete' folder should also not be shared through the
 			library, since attempting to hash downloads in progress may impact on performance.</text>
@@ -2346,11 +2343,11 @@
 	<!-- Localised Command Tip Text. The "message" is displayed in the status bar, while the "tip" is shown in a tooltip -->
 	<commandTips>
 		<tip id="AFX_IDS_APP_TITLE" message="Shareaza"/>
-		<tip id="AFX_IDS_IDLEMESSAGE" message="Ready"/>
+		<tip id="AFX_IDS_IDLEMESSAGE" message="Klar..."/>
 		<tip id="AFX_IDS_MDICHILD" message="Activate this window"/>
 		<tip id="AFX_IDS_PREVIEW_CLOSE" message="Close print preview mode" tip="Cancel Preview"/>
 		<tip id="AFX_IDS_SCCLOSE" message="Close the active window and prompts to save the documents"/>
-		<tip id="AFX_IDS_SCMAXIMIZE" message="Enlarge the window to full size"/>
+		<tip id="AFX_IDS_SCMAXIMIZE" message="Maksimer det aktive vinduet."/>
 		<tip id="AFX_IDS_SCMINIMIZE" message="Reduce the window to an icon"/>
 		<tip id="AFX_IDS_SCMOVE" message="Change the window position"/>
 		<tip id="AFX_IDS_SCNEXTWINDOW" message="Switch to the next document window"/>
@@ -2428,7 +2425,7 @@
 		<tip id="ID_DOWNLOADS_SHOW_SOURCES" message="Vis kilder som for tiden ikke er i bruk."/>
 		<tip id="ID_DOWNLOADS_SOURCES" message="Søk etter flere kilder til valgte nedlasting."/>
 		<tip id="ID_DOWNLOADS_URL" message="Legg til en kilde URL til valgte nedlasting..."/>
-		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="View reviews for the selected download."/>
+		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="Se omtalene for den valgte nedlastingen"/>
 		<tip id="ID_HELP_ABOUT" message="Viser Shareazas om-dialog..."/>
 		<tip id="ID_HELP_CODEC" message="Alt om codec'er og videoproblemer."/>
 		<tip id="ID_HELP_FAQ" message="Besøk Shareazas FAQ."/>
@@ -2530,7 +2527,7 @@
 		<tip id="ID_MEDIA_PAUSE" message="Sett denne filen på pause." tip="Pause"/>
 		<tip id="ID_MEDIA_PLAY" message="Spill av denne filen." tip="Spill av"/>
 		<tip id="ID_MEDIA_PLAYLIST" message="Vis eller skjul spilleliste-vinduet."/>
-		<tip id="ID_MEDIA_POSITION" message="Seek to a position in the media file." tip="Seek"/>
+		<tip id="ID_MEDIA_POSITION" message="Søk til bestemt posisjon" tip="Seek"/>
 		<tip id="ID_MEDIA_PREVIOUS" message="Gå tilbake til forrige fil i denne spillelisten." tip="Tilbake"/>
 		<tip id="ID_MEDIA_PROPERTIES" message="View and edit the properties of the selected files."/>
 		<tip id="ID_MEDIA_RANDOM" message="Bruk tilfeldig (shuffle) modus i denne spillelisten."/>
@@ -2545,11 +2542,11 @@
 		<tip id="ID_MEDIA_SIZE_ONE" message="Vis videoen i dens orginale størrelse."/>
 		<tip id="ID_MEDIA_SIZE_THREE" message="Vis videoen i trippel størrelse av orginal."/>
 		<tip id="ID_MEDIA_SIZE_TWO" message="Vis videoen i dobbel størrelse av orginal."/>
-		<tip id="ID_MEDIA_SPEED" message="Adjust the speed of the media file." tip="Hastighet"/>
+		<tip id="ID_MEDIA_SPEED" message="Juster hastighet" tip="Hastighet"/>
 		<tip id="ID_MEDIA_STATUS" message="Vis eller skjul mediastatus linjen."/>
 		<tip id="ID_MEDIA_STOP" message="Stopp avspillingen. " tip="Stopp"/>
 		<tip id="ID_MEDIA_VIS" message="Velg hvilke effekter som skal vises."/>
-		<tip id="ID_MEDIA_VOLUME" message="Adjust the audio volume." tip="Volume"/>
+		<tip id="ID_MEDIA_VOLUME" message="Juster volum" tip="Volume"/>
 		<tip id="ID_MEDIA_ZOOM" message="Juster zoom- og aspektinnstillinger."/>
 		<tip id="ID_MONITOR_CLOSE" message="Lukk monitorvinduet."/>
 		<tip id="ID_MUSICBRAINZ_ALBUMS" message="Look at all albums for this artist."/>
@@ -3064,7 +3061,7 @@
 		<string id="16326" value="Opplastingsvert %s sendte forespørsel etter &quot;%s&quot; med ulik SHA1."/>
 		<string id="16327" value="Avviser opplasting av &quot;%s&quot; til %s (%s), opptatt og klienten støtter ikke kø."/>
 		<string id="16328" value="Push kobling til %s startet, venter på håndtrykk..."/>
-		<string id="16329" value="Can't open &quot;%s&quot; to upload to host %s due to disk or file error."/>
+		<string id="16329" value="Kan ikke åpne &quot;%s&quot; for å laste opp til vert %s, disk/fil feil."/>
 		<string id="16330" value="Sender innhold %I64i-%I64i fra &quot;%s&quot; til vert %s (%s)."/>
 		<string id="16331" value="Ferdig med å laste opp del av &quot;%s&quot; til %s."/>
 		<string id="16332" value="Innkommende kobling fra %s er en HTTP opplastings forespørsel."/>
@@ -3387,8 +3384,8 @@
 		<string id="18510" value="Er du sikker på at du vil gå ut i fra at denne filen er ferdig og reverifisere den? Hele filen vil betraktes, Shareaza vil godta deler som blit verifiserte og laste ned nye deler for de som feilet verifiseringen."/>
 		<string id="18511" value="You have made changes to the file size. Are you sure you want to change the file size for this download?"/>
 		<string id="18512" value="Are you sure you want to cancel this download but save incomplete file(s)?"/>
-		<string id="18513" value="You have typed an %s hash value, however it is invalid. Please check it and try again."/>
-		<string id="18514" value="You have provided an %s hash value which is different to the one currently associated with this download. Are you sure you want to change the %s hash now?"/>
+		<string id="18513" value="Du har skrevet inn en ugyldig %s hash-verdi. Vennligst sjekk verdien og prøv på nytt."/>
+		<string id="18514" value="Du har gitt en %s hash-verdi som er forskjellig fra den som er asossiert med denne nedlastingen. Er du sikker på at du vil endre %s hashen nå?"/>
 		<string id="18515" value="The selected download item currently has some Task attached, please wait and do it later."/>
 		<string id="19000" value="Fjern konsoll er AV."/>
 		<string id="19001" value="Du må velge et brukernavn og et passord."/>
@@ -3722,7 +3719,7 @@
 			<control caption="Scan every completed file with AntiVirus"/>
 			<control caption="Select AntiVirus:"/>
 			<control/>
-			<control caption="Number of Downloads"/>
+			<control caption="Antall nedlastinger"/>
 			<control caption="Maks filer:"/>
 			<control/>
 			<control/>
@@ -3732,7 +3729,7 @@
 			<control caption="Overføringer per fil:"/>
 			<control/>
 			<control/>
-			<control caption="Limits"/>
+			<control caption="Grenser"/>
 			<control caption="Nedlastingsbåndbredde:"/>
 			<control/>
 			<control caption="Maksimalt antall i kø:"/>
@@ -4696,7 +4693,7 @@
 			<control/>
 			<control caption="Gnutella1"/>
 			<control caption="Gnutella2"/>
-			<control caption="eDoonkey2K"/>
+			<control caption="eDonkey2000"/>
 			<control caption="DC++"/>
 			<control caption="BitTorrent"/>
 			<control caption="Select the event type:"/>

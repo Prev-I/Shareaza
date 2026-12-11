@@ -1524,9 +1524,8 @@ msgstr "Tiedoston _Ominaisuudet"
 #: clibrarytree.virtual.basic;item;id_library_folder_enqueue
 #: clibrarytree.virtual;item;id_library_folder_enqueue
 #: clibraryfileview.virtual.basic;item;id_library_folder_enqueue
-#, fuzzy
 msgid "Play _Album"
-msgstr "Toista Albumi"
+msgstr "Toista _Albumi"
 
 #: clibrarytree.virtual.basic;item;id_library_folder_delete
 #: clibrarytree.virtual;item;id_library_folder_delete
@@ -1541,9 +1540,8 @@ msgstr "_Poista"
 
 #: clibrarytree.virtual.basic;item;id_library_folder_properties
 #: clibrarytree.virtual;item;id_library_folder_properties
-#, fuzzy
 msgid "Album _Properties"
-msgstr "_Albumin Asetukset"
+msgstr ""
 
 #: clibrarytree.virtual;item;id_library_export_collection
 #: cmedialist;item;id_media_export_collection
@@ -2123,15 +2121,14 @@ msgid "W A R N I N G   -   Y O U   A R E   F I R E W A L L E D"
 msgstr "K U S T O M O I   S H A R E A Z A A"
 
 #: chomeviewctrl;text;5001
-#, fuzzy
 msgid ""
 "Shareaza has detected that you are behind a NAT router or firewall,\n"
 "\t\t\t\tand are unable to receive connections from the Internet.  "
-msgstr "To open the folder with your downloads"
+msgstr ""
 
 #: chomeviewctrl;text;5002
 msgid "This may cause poor download and search performance."
-msgstr " - Muuta Shareazan ulkonäköä"
+msgstr ""
 
 #: chomeviewctrl;link;5003 chomeviewctrl;link;6003 chomeviewctrl;link;7003
 msgid "Click here to learn how to configure your router or firewall"
@@ -2142,11 +2139,10 @@ msgid "W A R N I N G   -   Y O U R   T C P   P O R T   I S   F I R E W A L
 msgstr "O M A T   L A T A U K S E T"
 
 #: chomeviewctrl;text;6001
-#, fuzzy
 msgid ""
 "Shareaza has detected that you are behind a NAT router or firewall,\n"
 "\t\t\t\tand are unable to receive TCP connections from the Internet.  "
-msgstr "To open the folder with your downloads"
+msgstr ""
 
 #: chomeviewctrl;text;6002
 msgid "This may cause poor download performance."
@@ -2157,11 +2153,10 @@ msgid "W A R N I N G   -   Y O U R   U D P   P O R T   I S   F I R E W A L
 msgstr "K A U K O   O H J A U S   O N   K Ä Y T Ö S S Ä"
 
 #: chomeviewctrl;text;7001
-#, fuzzy
 msgid ""
 "Shareaza has detected that you are behind a NAT router or firewall,\n"
 "\t\t\t\tand are unable to receive UDP messages from the Internet.  "
-msgstr "Shareazan Kauko Ohjaus on päällä. Voit kontrolloida Shareazaa nettiselaimellasi osoitteessa:"
+msgstr ""
 
 #: chomeviewctrl;text;7002
 msgid "This may cause poor search performance."
@@ -2209,7 +2204,7 @@ msgstr ""
 
 #: chomeviewctrl;text;9001
 msgid "Shareaza Remote Access is enabled. Control Shareaza using your web browser at:"
-msgstr ""
+msgstr "Shareazan Kauko Ohjaus on päällä. Voit kontrolloida Shareazaa nettiselaimellasi osoitteessa:"
 
 #: chomeviewctrl;text;9003
 msgid " - or - "
@@ -2418,13 +2413,10 @@ msgid "Welcome to Shareaza's Settings Manager"
 msgstr "Tervetuloa Shareazan Asetus Manageriin"
 
 #: cgeneralsettingsgroup;text;2
-#, fuzzy
 msgid ""
 "The Shareaza Settings Manager allows advanced users to completely customise how\n"
 "\t\t\t\tShareaza works. The settings in the"
 msgstr ""
-"Shareaza Asetus Manageri antaa  käyttäjien kustomoida täysin kuinka\n"
-"\t\t\tShareaza toimii.  Asetukset"
 
 #: cgeneralsettingsgroup;text;4
 msgid "section relate to the user experience."
@@ -2484,13 +2476,10 @@ msgid "Internet"
 msgstr "Internet"
 
 #: cinternetsettingsgroup;text;2
-#, fuzzy
 msgid ""
 "The Shareaza Settings Manager allows advanced users to completely customise \n"
 "\t\t\t\thow Shareaza works. The settings in the"
 msgstr ""
-"Shareaza Asetus Manageri antaa  käyttäjien kustomoida täysin kuinka\n"
-"\t\t\tShareaza toimii.  Asetukset"
 
 #: cinternetsettingsgroup;text;4
 msgid "section control how Shareaza interacts with other nodes within distributed peer-to-peer networks."
@@ -2593,7 +2582,6 @@ msgid "Downloads Area"
 msgstr "Lataus Alue"
 
 #: downloadhelp.select;text;2
-#, fuzzy
 msgid ""
 "This is where files currently being downloaded are displayed. You can view\n"
 "\t\t\tindividual sources by expanding each file with the small + on the left."
@@ -2602,19 +2590,18 @@ msgstr ""
 "\t\tyksittäisiä lähteitä laajentamalla jokaisen tiedoston missä on vasemmalla puolella + merkki."
 
 #: downloadhelp.select;text;3
-#, fuzzy
 msgid ""
 "Drag'n'Drop downloads higher in the list for priority, or onto Download Group \n"
 "\t\t\ttabs for better organisation (in Power Mode)."
 msgstr ""
-"Sinä voit käyttää tätä komentoa saadaksesi tietoa tietystä latauksesta.\n"
-"\t\tValitse vain lataus ja valitse tämä komento uudelleen."
 
 #: downloadhelp.select;text;4
 msgid ""
 "You can also use this command to get help information on a specific download.\n"
 "\t\t\tSimply select a download and choose this Help command again."
 msgstr ""
+"Sinä voit käyttää tätä komentoa saadaksesi tietoa tietystä latauksesta.\n"
+"\t\tValitse vain lataus ja valitse tämä komento uudelleen."
 
 #: downloadhelp.seeding;text;1
 msgid "This Torrent is Seeding"
@@ -2631,39 +2618,30 @@ msgid "This Download has Completed"
 msgstr "Tämä lataus on valmis"
 
 #: downloadhelp.completed;text;2
-#, fuzzy
 msgid ""
 "Shareaza has finished downloading this file, and has verified that it\n"
 "\t\t\tis 100% correct. It has also moved the file to your downloads folder."
 msgstr ""
-"Shareaza on lopettanut tämän tiedoston lataamisen ja varmistanut, että\n"
-"\t\tse 100% ladattu.  Se on myös siirtänyt tiedoston sinun lataukset kansioon."
 
 #: downloadhelp.moving;text;1
 msgid "This Download is Moving"
 msgstr "Tätä latausta siirretään"
 
 #: downloadhelp.moving;text;2
-#, fuzzy
 msgid ""
 "Shareaza has finished downloading this file, and has verified that\n"
 "\t\t\tit is correct. It is currently being moved and/or unpacked to your downloads folder."
 msgstr ""
-"Shareaza on lopettanut tämän tiedoston lataamisen ja varmistanut, että\n"
-"\t\tse on ladattu kokonaan.  Sitä ollaan nyt siirtämässä ja/tai purkamassa lataukset kansioosi."
 
 #: downloadhelp.paused;text;1
 msgid "This Download is Paused"
 msgstr "Tämä lataus on pysäytetty"
 
 #: downloadhelp.paused;text;2
-#, fuzzy
 msgid ""
 "You have paused this download. If you want it to resume downloading, you\n"
 "\t\t\tcan click the '"
 msgstr ""
-"Sinä olet pysäyttänyt tämän latauksen. Jos haluat, että sitä aletaan taas lataamaan sinun\n"
-"\t\tklikata"
 
 #: downloadhelp.paused;text;4
 msgid "' command."
@@ -2674,7 +2652,6 @@ msgid "The Disk is Full"
 msgstr "Levy on täynnä"
 
 #: downloadhelp.diskfull;text;2
-#, fuzzy
 msgid ""
 "Shareaza has paused this download automatically because the hard disk\n"
 "\t\t\tappears to be full, or the download file cannot be written to. If you wish\n"
@@ -2693,7 +2670,6 @@ msgid "This Download is Verifying"
 msgstr "Tätä latausta ollaan varmistamassa"
 
 #: downloadhelp.verifying;text;2
-#, fuzzy
 msgid ""
 "This download has finished, and Shareaza is now checking it to ensure\n"
 "\t\t\tthat it is exactly the same as the original file. If any damaged parts are\n"
@@ -2708,7 +2684,6 @@ msgid "This Download is Active!"
 msgstr "Tämä lataus on aktiivinen!"
 
 #: downloadhelp.downloading;text;2
-#, fuzzy
 msgid ""
 "This download is currently in progress. If it is downloading too slowly,\n"
 "\t\t\tyou could try searching the network for more sources with the '"
@@ -2721,7 +2696,6 @@ msgid "Find More Sources"
 msgstr "Etsi Lisää Lähteitä"
 
 #: downloadhelp.downloading;text;4
-#, fuzzy
 msgid ""
 "' command. If the speed does not \n"
 "\t\t\timprove it may be due to limited upload speeds of the users you are downloading \n"
@@ -2736,7 +2710,6 @@ msgid "This Download is Pending"
 msgstr "Tämä lataus on Pyynnössä"
 
 #: downloadhelp.pending;text;2
-#, fuzzy
 msgid ""
 "This download is waiting for someone to start uploading.\n"
 "\t\t\tShareaza is ready to start downloading this file, but no-one is sending it at\n"
@@ -2745,19 +2718,12 @@ msgid ""
 "\t\t\tsee each queue you are waiting in. If you are sharing files yourself, it may\n"
 "\t\t\timprove the chances of a download transfer starting quickly."
 msgstr ""
-"Tämä lataus odottaa jotakuta alkamaan lähettämään sitä.\n"
-"\t\tShareaza on valmis aloittamaan latauksen, mutta kukaan ei ole lähettämässä sitä\n"
-"\t\ttällä hetkellä. Sinä olet varmaan odottamassa käyttäjän jonoissa, ja lataus\n"
-"\t\tvoi alkaa miloin tahansa. Sinä voit tarkastella yksittäisiä lähteitä\n"
-"\t\tnähdäksesi jokaisen jonossa olevan. Jos jaat tiedostoja itse, se saattaa\n"
-"\t\tparantaa mahdollisuuksia aloittaa lataus nopeasti."
 
 #: downloadhelp.queued;text;1
 msgid "This Download is Queued"
 msgstr "Tämä lataus on jonossa"
 
 #: downloadhelp.queued;text;2
-#, fuzzy
 msgid ""
 "This download is waiting for some of your other downloads to complete.\n"
 "\t\t\tYour download settings limit the number of downloads which may be active at\n"
@@ -2776,7 +2742,6 @@ msgid "This Download is Searching"
 msgstr "Tämä lataus on Hakee"
 
 #: downloadhelp.searching;text;2
-#, fuzzy
 msgid ""
 "There are no known sources for this download, so Shareaza is searching\n"
 "\t\t\tall connected P2P networks for new sources. Once sources are found, the\n"
@@ -2793,24 +2758,18 @@ msgid "command."
 msgstr "komennolla."
 
 #: downloadhelp.searching;text;5
-#, fuzzy
 msgid ""
 "Unfortunately in many cases there may be no users online who have the\n"
 "\t\t\tfile you are looking for. The only course of action here is to wait for\n"
 "\t\t\tsomeone to come online, or cancel it and try to find a similar file which is\n"
 "\t\t\tmore widely available."
 msgstr ""
-"Valitettavasti monissa tapauksissa kukaan käyttjäj ei ole online tilassa jolla olisi\n"
-"\t\ttiedosto jota etsit. Ainut toiminta on odottaa\n"
-"\t\tjonkun tulevan online tilaan, tai peruuttaa sen ja yrittää löytää smanlaisen tiedoston mikä on\n"
-"\t\tparemmin saatavilla."
 
 #: downloadhelp.creating;text;1
 msgid "This Download is Creating"
 msgstr "Tätä latausta luodaan"
 
 #: downloadhelp.creating;text;2
-#, fuzzy
 msgid ""
 "Shareaza is pre-allocating a file in which to store this download, to\n"
 "\t\t\tsave time later."
@@ -2823,7 +2782,6 @@ msgid "BitTorrent Tracker Down"
 msgstr "BitTorrent Jäjitin Alhaalla"
 
 #: downloadhelp.tracker;text;2
-#, fuzzy
 msgid ""
 "The BitTorrent tracker server for this download appears to be\n"
 "\t\t\tdown or malfunctioning. Shareaza is unable to contact it to receive\n"
@@ -2838,15 +2796,11 @@ msgid "Uploads Area"
 msgstr "Lähetykset Alue"
 
 #: uploadhelp;text;2
-#, fuzzy
 msgid ""
 "This is where queues and uploads are displayed. You can expand each queue\n"
 "\t\t\twith the small + on the left, and filter what is displayed with the button on the\n"
 "\t\t\tright of the window's toolbar."
 msgstr ""
-"Tämä on missä konot jalähetykset näkyvät. Sinä voit laajentaa jokaisen jonon\n"
-"\t\tmissä on pieni + vasemmalla puolella ja voit myös suodattaa mitä näytetään painikkeella\n"
-"\t\toikealla ikkunan työkalu palkissa."
 
 #: generalhelp.diskspace;text;1
 msgid "Disk Space is Low"
@@ -2857,15 +2811,11 @@ msgid "The amount of free space on one or more drives used by Shareaza is low."
 msgstr "Vapaa kovalevy tila yhdellä tai monella kovalevyllä joita Shareaza käyttää on vähissä."
 
 #: generalhelp.diskspace;text;3
-#, fuzzy
 msgid ""
 "You should always attempt to keep a reasonable amount of disk space free. Programs \n"
 "\t\t\tcan become unstable if the drives become full, and temporary files may be lost. You should \n"
 "\t\t\trun a disk clean-up, delete unwanted files, or uninstall software you no longer need."
 msgstr ""
-"You should always attempt to keep a reasonable amount of disk space free. Ohjelmat\n"
-"\t\tvoivat tulla epävakaiksi jos kovalevy tulee täyteen ja väliaikais tiedostot voivat hävitä. Sinun tulisi\n"
-"\t\tajaa levyn puhdistus, poistaa tiedostoja tai poistaa ohjelmat joita et tarvitse."
 
 #: generalhelp.diskwritefail;text;1
 msgid "A Required Directory is Non-writable"
@@ -2876,7 +2826,6 @@ msgid "A disk or directory Shareaza needs cannot be written to."
 msgstr "Levy tai kansio mitä Shareaza käyttää ei voida kirjoittaa."
 
 #: generalhelp.diskwritefail;text;3
-#, fuzzy
 msgid ""
 "A network drive may have been disconnected, or you may not have write permission \n"
 "\t\t\tto a selected directory. Please check directories and permissions, or change the\n"
@@ -2895,13 +2844,10 @@ msgid "Windows reports that there is no internet connection is available."
 msgstr "Windows raportoi ett internet yhteytt ei ole saatavilla."
 
 #: generalhelp.connectionfail;text;3
-#, fuzzy
 msgid ""
 "It is likely that a modem or router has dropped, meaning the internet cannot\n"
 "\t\t\tbe accessed. You may need to manually re-connect or reset your connection."
 msgstr ""
-"On todennkist ett modeemi tai reititin on pudonnut, tarkoittaen ett webi ei\n"
-"\t\tvoida kytt. Sinun tytyy manuaalisesti yhdist uudelleen tai resetoida yhteys."
 
 #: generalhelp.connectionfail;text;4
 msgid "Shareaza has ceased connection attempts to avoid losing all cached hosts."
@@ -2912,15 +2858,11 @@ msgid "Adult content filter enabled"
 msgstr "Aikuisviihde suodatus on pll"
 
 #: generalhelp.adultfilter;text;2
-#, fuzzy
 msgid ""
 "Please note that (as with any automated filter) it may not be 100% effective at\n"
 "\t\t\tscreening content. It is designed simply to filter out excess unwanted results, rather than \n"
 "\t\t\tas a 100% safe block."
 msgstr ""
-"Ota huomioon ett (kuin kaikissa muissa automatisoiduissa suodattimissa) varmaa 100% tehoa\n"
-"\t\tsislln suodatukseen. Se on vain tehty suodattamaan ei halutut tulokset kuin\n"
-"\t\t100% tysi blokkaus."
 
 #: generalhelp.adultfilter;text;3
 msgid "Children's Internet use (including P2P file sharing) should always be under parental supervision."
@@ -2931,24 +2873,17 @@ msgid "This torrent appears to have an encoding error"
 msgstr "Tm torrentti nytt sisltv koodaus virheen"
 
 #: generalhelp.badtorrentencoding;text;2
-#, fuzzy
 msgid ""
 "Windows has reported a translation fault while decoding text in this torrent. It is\n"
 "\t\t\tpossible that the torrent is corrupt, or just incorrectly encoded. The torrent may\n"
 "\t\t\tstill download properly, although some file names could be incorrect."
 msgstr ""
-"Windows on raportoinut kntvirheen koodattaessa teksti tss torrentissa. Se on\n"
-"\t\tmahdollista ett torrentti on virheelinen tai vain vrin koodattu. Tm torrentti voi\n"
-"\t\tkuitenkin latautua kunnolla mutta jotkut tiedosto nimet voivat olla vrin."
 
 #: generalhelp.badtorrentencoding;text;3
-#, fuzzy
 msgid ""
 "Most torrent creation programs should allow you to repair this torrent, which\n"
 "\t\t\twill ensure it works properly in all BitTorrent applications."
 msgstr ""
-"Suurin osa torrent teko ohjelmista antaa mahdollisuuden korjata tm torrentti, mik\n"
-"\t\tvarmistaa ett se toimii oikein kaikissa BitTorrent ohjemissa."
 
 #: generalhelp.badtorrentencoding;link;4
 msgid "Click here for additional help"
@@ -2963,57 +2898,40 @@ msgid "Your eDonkey server list is empty"
 msgstr "Sinun eDonkey palvelin lista on tyhj"
 
 #: generalhelp.donkeyserverlist;text;2
-#, fuzzy
 msgid ""
 "There are no servers in your eDonkey server list. You need to download an\n"
 "\t\t\tup to date server list (met file) to connect to ED2K."
 msgstr ""
-"Sinulla ei ole yhtn palvelinta eDonkey2000 palvelin listassa. Sinun tulee ladata\n"
-"\t\tpivitetty palvelin lista (met tiedosto) yhdistksesi ED2K."
 
 #: generalhelp.donkeyserverlist;text;3
-#, fuzzy
 msgid ""
 "You can download a server list from the ed2k setting page, or the discovery\n"
 "\t\t\tservices window. (Press F9 to open the discovery services window)"
 msgstr ""
-"Sin voit ladata palvelin listan ed2k asetukset sivulla tai discovery\n"
-"\t\tpalvelu ikkunassa. (Paina F9 avataksesi discovery palvelut ikkunan)"
 
 #: generalhelp.uploadwarning;text;1
 msgid "Limiting uploads may slow downloads"
 msgstr "Rajoitetut letys paikat saattavat hidastaa latauksia"
 
 #: generalhelp.uploadwarning;text;2
-#, fuzzy
 msgid ""
 "Several networks Shareaza connects to enforce ratios, limit uploads to\n"
 "\t\t\tclients that do not share, or simply preference uploading to known sharers."
 msgstr ""
-"Moni verkko mihink Shareaza yhdist vaati tietyt lhetys paikat\n"
-"\t\tkyttjille jotka eivtjaa tai eivt vain halua ladata tunnetuille jakajille."
 
 #: generalhelp.uploadwarning;text;3
-#, fuzzy
 msgid ""
 "Fortunately, broadband DSL connections are like a two-lane highway: you have\n"
 "\t\t\tseparate allocations for upload and download. If your client is properly configured, \n"
 "\t\t\tyou should be able to upload at a good rate while retaining full download capacity."
 msgstr ""
-"Valitettavasti laajakaista DSL yhteydet ovat kuin kaksi kaistainen moottorite: sinulla tytyy olla\n"
-"\t\teri rajoitukse lhetyksile ja latauksille. Jos sinun ohjelmasi on oikein konfiguroitu\n"
-"\t\tsinun tulisi lhett hyvll nopeudella samalla piten tyden lataus tehon."
 
 #: generalhelp.uploadwarning;text;4
-#, fuzzy
 msgid ""
 "By default, your upload limit is set to about 85% of available upstream bandwidth,\n"
 "\t\t\twhile downloads are unlimited. That configuration should give you the fastest possible \n"
 "\t\t\tdownloads that are available."
 msgstr ""
-"Oletuksena sinun lhetys rajoitukset ovat noin 85% lhetys kaistasta\n"
-"\t\tkun lataukset ovat rajoittamattomat. Tuon konfiguraation  tulisi antaa sinulle mahdollisimman nopean\n"
-"\t\tlataus nopuden kuin mahdollista."
 
 #: searchhelp.badsearch1;text;1 searchhelp.badsearch2;text;1
 #: searchhelp.badsearch3;text;1
@@ -3021,46 +2939,31 @@ msgid "Please re-phrase the search"
 msgstr "Ole hyv ja jrjest hakusi uudelleen"
 
 #: searchhelp.badsearch1;text;2
-#, fuzzy
 msgid ""
 "This search is poorly formatted, and may not function correctly. \n"
 "\t\t\tSearches should include several terms where possible, and should specify a schema \n"
 "\t\t\t(file type). Furthermore, searches must not be limited to numbers or negative\n"
 "\t\t\tterms only, and you should avoid overly general queries."
 msgstr ""
-"Tm haku on huonosti formatoitu ja ei saata tomia oikein\n"
-"\t\tHaut tulisivat sislt niin monta termi kuin mahdollista ja sinun tulisi aina valita\n"
-"\t\ttiedosto tyyppi. Haut eivt saa olla rajoitettu vain numeroihin tai negatiivisiin\n"
-"\t\ttermeihein ja sinun tulisi vltt erittin yleisi hakuja."
 
 #: searchhelp.badsearch1;text;3
-#, fuzzy
 msgid ""
 "Most clients on the network will ignore a search for all MP3 files, for example, \n"
 "\t\t\tbecause it is not specific enough, and would generate too many results."
 msgstr ""
-"Suurin osa p2p ohjelmista hylk MP3 tiedosto haun esimerkiksi\n"
-"\t\tkoska se ei ole liian tarkka ja tuottaisi liian monta tulosta."
 
 #: searchhelp.badsearch2;text;2
-#, fuzzy
 msgid ""
 "This search does not contain enough terms to function properly. All searches need\n"
 "\t\t\ta minimum number of valid, alphabetic characters to be able to start."
 msgstr ""
-"Tm haku ei sisll tarpeeksi termej toimiakseen kunnollisesti. Kaikki haut tarvitsevat\n"
-"\t\tvhimmis mrn numeroita tai aakkosellisia kirjaimia aloittaakseen."
 
 #: searchhelp.badsearch2;text;3
-#, fuzzy
 msgid ""
 "While common file extensions (and numbers) can be searched for, you must enter\n"
 "\t\t\tother terms as well when creating the search. Punctuation and wildcards are not used \n"
 "\t\t\tin searches, just the text you enter."
 msgstr ""
-"Kun taas yleisi tiedosto ptteit (ja numeroita) voi etsi, sinun tulee laittaa\n"
-"\t\ttoisia termej aloittaessasi hakua. Pilkutuksia ja jokerimerkkej ei kytet\n"
-"\t\thauissa joten vain se teksti mink annat."
 
 #: searchhelp.badsearch3;text;2
 msgid ""
@@ -3160,9 +3063,8 @@ msgid "Close print preview mode"
 msgstr ""
 
 #: tip;afx_ids_preview_close
-#, fuzzy
 msgid "Cancel Preview"
-msgstr "R_emote Preview"
+msgstr ""
 
 #: message;afx_ids_scclose
 msgid "Close the active window and prompts to save the documents"
@@ -3546,9 +3448,8 @@ msgid "Search the network for the selected term."
 msgstr ""
 
 #: message;id_hostcache_bt_cache
-#, fuzzy
 msgid "Show BitTorrent cached hosts."
-msgstr "Näytä BitTorrent"
+msgstr ""
 
 #: message;id_hostcache_connect
 msgid "Connect to the selected host(s)."
@@ -3707,9 +3608,8 @@ msgid "Refresh the library view."
 msgstr ""
 
 #: message;id_library_refresh_metadata
-#, fuzzy
 msgid "Refresh file metadata"
-msgstr "_Refresh Metadata"
+msgstr ""
 
 #: message;id_library_remove
 msgid "Remove the selected shared folders."
@@ -3892,7 +3792,6 @@ msgid "Show or hide the playlist editor."
 msgstr ""
 
 #: message;id_media_position
-#, fuzzy
 msgid "Seek to a position in the media file."
 msgstr "Hae kohtaan media tiedostossa"
 
@@ -3961,7 +3860,6 @@ msgid "Show the video at double its original (natural) size."
 msgstr ""
 
 #: message;id_media_speed
-#, fuzzy
 msgid "Adjust the speed of the media file."
 msgstr "Säädä mediatiedoston toisto nopeutta"
 
@@ -3982,7 +3880,6 @@ msgid "Select an audio visualisation plugin..."
 msgstr ""
 
 #: message;id_media_volume
-#, fuzzy
 msgid "Adjust the audio volume."
 msgstr "Säädä äänen voimakkuuta"
 
@@ -4092,9 +3989,8 @@ msgid "Switch to the next window pane"
 msgstr ""
 
 #: tip;id_next_pane
-#, fuzzy
 msgid "Next Pane"
-msgstr "Seuraava"
+msgstr ""
 
 #: message;id_open_downloads_folder
 msgid "Open my folder of completed Downloads"
@@ -4105,9 +4001,8 @@ msgid "Switch back to the previous window pane"
 msgstr ""
 
 #: tip;id_prev_pane
-#, fuzzy
 msgid "Previous Pane"
-msgstr "Edellinen"
+msgstr ""
 
 #: message;id_path_copy
 msgid "Copy this path to clipboard."
@@ -5054,9 +4949,8 @@ msgid "Shareaza is checking the download for errors:"
 msgstr ""
 
 #: string;8243
-#, fuzzy
 msgid "Upload ratio:"
-msgstr "Lähetykset Alue"
+msgstr ""
 
 #: string;8244
 msgid "Number of reviews:"
@@ -5215,9 +5109,8 @@ msgid "Untrusted"
 msgstr ""
 
 #: string;8338
-#, fuzzy
 msgid "Free:"
-msgstr "Hae:"
+msgstr ""
 
 #: string;8339
 msgid "This source has a free slot"
@@ -6136,9 +6029,8 @@ msgid "Library Files"
 msgstr ""
 
 #: string;16380
-#, fuzzy
 msgid "DC++ Guard"
-msgstr "DC++ Cache"
+msgstr ""
 
 #: string;16381
 msgid "IP lists and security rules do not apply to the update download: connecting to %s."
@@ -6879,9 +6771,8 @@ msgid "eDonkey (HighID)"
 msgstr ""
 
 #: string;17131
-#, fuzzy
 msgid "DC++ Hub Connection"
-msgstr "Yhteys"
+msgstr ""
 
 #: string;17216
 msgid "Initiating connection to eDonkey server at %s..."
@@ -7236,9 +7127,8 @@ msgid "Unable to accept connections, URL unavailable."
 msgstr ""
 
 #: string;19105
-#, fuzzy
 msgid "Chat!"
-msgstr "IRC:"
+msgstr ""
 
 #: string;20000
 msgid "No URN available"
@@ -7558,9 +7448,8 @@ msgid "Low"
 msgstr ""
 
 #: string;20251
-#, fuzzy
 msgid "Normal"
-msgstr "_Normaali Tila"
+msgstr ""
 
 #: string;20252
 msgid "High"
@@ -7579,9 +7468,8 @@ msgid "Are you sure you want to remove all scheduled tasks? This cannot be undon
 msgstr ""
 
 #: string;20256
-#, fuzzy
 msgid "System: Start Shareaza"
-msgstr "Tervetuloa Shareazaan!  Sinä et ole tällä hetkellä yhteydessä mihinkään p2p verkkoon.  "
+msgstr ""
 
 #: string;20257
 msgid "Bandwidth: Full Speed"
@@ -8187,9 +8075,8 @@ msgid "Select AntiVirus:"
 msgstr ""
 
 #: cdownloadssettingspage;control;7
-#, fuzzy
 msgid "Number of Downloads"
-msgstr "Palaa Lataukseen"
+msgstr ""
 
 #: cdownloadssettingspage;control;8
 msgid "Maximum Files:"
@@ -10089,7 +9976,6 @@ msgid "Action"
 msgstr ""
 
 #: cscheduletaskpage;control;10
-#, fuzzy
 msgid "eDoonkey2K"
 msgstr "eDonkey"
 
@@ -10334,9 +10220,8 @@ msgid "Trigger"
 msgstr ""
 
 #: column;nextrun
-#, fuzzy
 msgid "NextRun"
-msgstr "Seuraava"
+msgstr ""
 
 #~ msgid "View _Bitzi Ticket"
 #~ msgstr "Näytä _Bitzi Ticket"

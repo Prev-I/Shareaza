@@ -1524,9 +1524,8 @@ msgstr "_Ιδιότητες Αρχείου"
 #: clibrarytree.virtual.basic;item;id_library_folder_enqueue
 #: clibrarytree.virtual;item;id_library_folder_enqueue
 #: clibraryfileview.virtual.basic;item;id_library_folder_enqueue
-#, fuzzy
 msgid "Play _Album"
-msgstr "Αναπαραγωγή Album"
+msgstr "Αναπαραγωγή _Album"
 
 #: clibrarytree.virtual.basic;item;id_library_folder_delete
 #: clibrarytree.virtual;item;id_library_folder_delete
@@ -1541,9 +1540,8 @@ msgstr "_Διαγραφή"
 
 #: clibrarytree.virtual.basic;item;id_library_folder_properties
 #: clibrarytree.virtual;item;id_library_folder_properties
-#, fuzzy
 msgid "Album _Properties"
-msgstr "Ιδιότητες _Φακέλου"
+msgstr ""
 
 #: clibrarytree.virtual;item;id_library_export_collection
 #: cmedialist;item;id_media_export_collection
@@ -2123,7 +2121,6 @@ msgid "W A R N I N G   -   Y O U   A R E   F I R E W A L L E D"
 msgstr "Π Ρ Ο Ε Ι Δ Ο Π Ο Ι Η Σ Η   -   Ε Ν Ο Χ Λ Η Τ Ι Κ Ο   F I R E W A L L"
 
 #: chomeviewctrl;text;5001
-#, fuzzy
 msgid ""
 "Shareaza has detected that you are behind a NAT router or firewall,\n"
 "\t\t\t\tand are unable to receive connections from the Internet.  "
@@ -2144,7 +2141,6 @@ msgid "W A R N I N G   -   Y O U R   T C P   P O R T   I S   F I R E W A L
 msgstr "Π Ρ Ο Ε Ι Δ Ο Π Ο Ι Η Σ Η   -   Η   T C P   Θ Υ Ρ Α   Σ Α Σ   Κ Ο Β Ε Τ Α Ι   Α Π Ο   F I R E W A L L"
 
 #: chomeviewctrl;text;6001
-#, fuzzy
 msgid ""
 "Shareaza has detected that you are behind a NAT router or firewall,\n"
 "\t\t\t\tand are unable to receive TCP connections from the Internet.  "
@@ -2161,7 +2157,6 @@ msgid "W A R N I N G   -   Y O U R   U D P   P O R T   I S   F I R E W A L
 msgstr "Π Ρ Ο Ε Ι Δ Ο Π Ο Ι Η Σ Η   -   Η   U D P   Θ Υ Ρ Α   Σ Α Σ   Κ Ο Β Ε Τ Α Ι   Α Π Ο   F I R E W A L L"
 
 #: chomeviewctrl;text;7001
-#, fuzzy
 msgid ""
 "Shareaza has detected that you are behind a NAT router or firewall,\n"
 "\t\t\t\tand are unable to receive UDP messages from the Internet.  "
@@ -2424,7 +2419,6 @@ msgid "Welcome to Shareaza's Settings Manager"
 msgstr "Καλώς ήρθατε στον Διαχειριστή Ρυθμίσεων του Shareaza"
 
 #: cgeneralsettingsgroup;text;2
-#, fuzzy
 msgid ""
 "The Shareaza Settings Manager allows advanced users to completely customise how\n"
 "\t\t\t\tShareaza works. The settings in the"
@@ -2490,7 +2484,6 @@ msgid "Internet"
 msgstr "Διαδίκτυο"
 
 #: cinternetsettingsgroup;text;2
-#, fuzzy
 msgid ""
 "The Shareaza Settings Manager allows advanced users to completely customise \n"
 "\t\t\t\thow Shareaza works. The settings in the"
@@ -2599,7 +2592,6 @@ msgid "Downloads Area"
 msgstr "Περιοχή Ληφθέντων"
 
 #: downloadhelp.select;text;2
-#, fuzzy
 msgid ""
 "This is where files currently being downloaded are displayed. You can view\n"
 "\t\t\tindividual sources by expanding each file with the small + on the left."
@@ -2608,7 +2600,6 @@ msgstr ""
 "\t\tξεχωριστές πηγές επεκτείνοντας κάθε αρχείο με το μικρό + στα αριστερά."
 
 #: downloadhelp.select;text;3
-#, fuzzy
 msgid ""
 "Drag'n'Drop downloads higher in the list for priority, or onto Download Group \n"
 "\t\t\ttabs for better organisation (in Power Mode)."
@@ -2617,7 +2608,6 @@ msgstr ""
 "\t\tγια καλύτερη οργάνωση (στην Ενισχυμένη Μορφή)."
 
 #: downloadhelp.select;text;4
-#, fuzzy
 msgid ""
 "You can also use this command to get help information on a specific download.\n"
 "\t\t\tSimply select a download and choose this Help command again."
@@ -2630,20 +2620,16 @@ msgid "This Torrent is Seeding"
 msgstr "This Torrent is Seeding"
 
 #: downloadhelp.seeding;text;2
-#, fuzzy
 msgid ""
 "Shareaza has verified this complete download, and is actively sharing it\n"
 "\t\t\twith other downloaders through BitTorrent. Please share at least 100%."
 msgstr ""
-"Shareaza has verified this complete download, and is actively sharing it\n"
-"\t\twith other downloaders through BitTorrent. Please share at least 100%."
 
 #: downloadhelp.completed;text;1
 msgid "This Download has Completed"
 msgstr "Αυτή η Λήψη Ολοκληρώθηκε"
 
 #: downloadhelp.completed;text;2
-#, fuzzy
 msgid ""
 "Shareaza has finished downloading this file, and has verified that it\n"
 "\t\t\tis 100% correct. It has also moved the file to your downloads folder."
@@ -2656,7 +2642,6 @@ msgid "This Download is Moving"
 msgstr "Αυτό το Αρχείο Μετακινείται"
 
 #: downloadhelp.moving;text;2
-#, fuzzy
 msgid ""
 "Shareaza has finished downloading this file, and has verified that\n"
 "\t\t\tit is correct. It is currently being moved and/or unpacked to your downloads folder."
@@ -2669,7 +2654,6 @@ msgid "This Download is Paused"
 msgstr "Αυτή η Λήψη έχει Διακοπεί"
 
 #: downloadhelp.paused;text;2
-#, fuzzy
 msgid ""
 "You have paused this download. If you want it to resume downloading, you\n"
 "\t\t\tcan click the '"
@@ -2686,7 +2670,6 @@ msgid "The Disk is Full"
 msgstr "Ο Δίσκος είναι Γεμάτος"
 
 #: downloadhelp.diskfull;text;2
-#, fuzzy
 msgid ""
 "Shareaza has paused this download automatically because the hard disk\n"
 "\t\t\tappears to be full, or the download file cannot be written to. If you wish\n"
@@ -2705,7 +2688,6 @@ msgid "This Download is Verifying"
 msgstr "Αυτή η Λήψη Επαληθεύεται"
 
 #: downloadhelp.verifying;text;2
-#, fuzzy
 msgid ""
 "This download has finished, and Shareaza is now checking it to ensure\n"
 "\t\t\tthat it is exactly the same as the original file. If any damaged parts are\n"
@@ -2720,7 +2702,6 @@ msgid "This Download is Active!"
 msgstr "Αυτή η Λήψη είναι Ενεργή!"
 
 #: downloadhelp.downloading;text;2
-#, fuzzy
 msgid ""
 "This download is currently in progress. If it is downloading too slowly,\n"
 "\t\t\tyou could try searching the network for more sources with the '"
@@ -2733,7 +2714,6 @@ msgid "Find More Sources"
 msgstr "Εύρεση Επιπλέον Πηγών"
 
 #: downloadhelp.downloading;text;4
-#, fuzzy
 msgid ""
 "' command. If the speed does not \n"
 "\t\t\timprove it may be due to limited upload speeds of the users you are downloading \n"
@@ -2748,7 +2728,6 @@ msgid "This Download is Pending"
 msgstr "Αυτή η Λήψη Εκκρεμεί"
 
 #: downloadhelp.pending;text;2
-#, fuzzy
 msgid ""
 "This download is waiting for someone to start uploading.\n"
 "\t\t\tShareaza is ready to start downloading this file, but no-one is sending it at\n"
@@ -2769,7 +2748,6 @@ msgid "This Download is Queued"
 msgstr "Αυτή η Λήψη βρίσκεται στην Ουρά"
 
 #: downloadhelp.queued;text;2
-#, fuzzy
 msgid ""
 "This download is waiting for some of your other downloads to complete.\n"
 "\t\t\tYour download settings limit the number of downloads which may be active at\n"
@@ -2788,7 +2766,6 @@ msgid "This Download is Searching"
 msgstr "Αυτή η Λήψη Αναζητά"
 
 #: downloadhelp.searching;text;2
-#, fuzzy
 msgid ""
 "There are no known sources for this download, so Shareaza is searching\n"
 "\t\t\tall connected P2P networks for new sources. Once sources are found, the\n"
@@ -2805,7 +2782,6 @@ msgid "command."
 msgstr "."
 
 #: downloadhelp.searching;text;5
-#, fuzzy
 msgid ""
 "Unfortunately in many cases there may be no users online who have the\n"
 "\t\t\tfile you are looking for. The only course of action here is to wait for\n"
@@ -2822,7 +2798,6 @@ msgid "This Download is Creating"
 msgstr "Αυτή η Λήψη Δεσμεύει"
 
 #: downloadhelp.creating;text;2
-#, fuzzy
 msgid ""
 "Shareaza is pre-allocating a file in which to store this download, to\n"
 "\t\t\tsave time later."
@@ -2835,7 +2810,6 @@ msgid "BitTorrent Tracker Down"
 msgstr "Πεσμένος BitTorrent Tracker"
 
 #: downloadhelp.tracker;text;2
-#, fuzzy
 msgid ""
 "The BitTorrent tracker server for this download appears to be\n"
 "\t\t\tdown or malfunctioning. Shareaza is unable to contact it to receive\n"
@@ -2850,7 +2824,6 @@ msgid "Uploads Area"
 msgstr "Χώρος Αποστολών"
 
 #: uploadhelp;text;2
-#, fuzzy
 msgid ""
 "This is where queues and uploads are displayed. You can expand each queue\n"
 "\t\t\twith the small + on the left, and filter what is displayed with the button on the\n"
@@ -2869,7 +2842,6 @@ msgid "The amount of free space on one or more drives used by Shareaza is low."
 msgstr "Το ποσοστό του ελεύθερου χώρου σε έναν ή περισσότερους δίσκους που χρησιμοποιούνται από το Shareaza είναι λίγος."
 
 #: generalhelp.diskspace;text;3
-#, fuzzy
 msgid ""
 "You should always attempt to keep a reasonable amount of disk space free. Programs \n"
 "\t\t\tcan become unstable if the drives become full, and temporary files may be lost. You should \n"
@@ -2888,7 +2860,6 @@ msgid "A disk or directory Shareaza needs cannot be written to."
 msgstr "Ένας δίσκος ή κατάλογος αναγκαίος στο Shareaza δεν μπορεί να γραφτεί."
 
 #: generalhelp.diskwritefail;text;3
-#, fuzzy
 msgid ""
 "A network drive may have been disconnected, or you may not have write permission \n"
 "\t\t\tto a selected directory. Please check directories and permissions, or change the\n"
@@ -2907,7 +2878,6 @@ msgid "Windows reports that there is no internet connection is available."
 msgstr "Τα Windows αναφέρουν ότι δεν υπάρχει σύνδεση με το Διαδίκτυο."
 
 #: generalhelp.connectionfail;text;3
-#, fuzzy
 msgid ""
 "It is likely that a modem or router has dropped, meaning the internet cannot\n"
 "\t\t\tbe accessed. You may need to manually re-connect or reset your connection."
@@ -2924,7 +2894,6 @@ msgid "Adult content filter enabled"
 msgstr "Ενεργό φίλτρο περιεχομένου για ενήλικες"
 
 #: generalhelp.adultfilter;text;2
-#, fuzzy
 msgid ""
 "Please note that (as with any automated filter) it may not be 100% effective at\n"
 "\t\t\tscreening content. It is designed simply to filter out excess unwanted results, rather than \n"
@@ -2943,7 +2912,6 @@ msgid "This torrent appears to have an encoding error"
 msgstr "Αυτό το torrent φαίνεται να έχει ένα σφάλμα κωδικοποίησης"
 
 #: generalhelp.badtorrentencoding;text;2
-#, fuzzy
 msgid ""
 "Windows has reported a translation fault while decoding text in this torrent. It is\n"
 "\t\t\tpossible that the torrent is corrupt, or just incorrectly encoded. The torrent may\n"
@@ -2954,7 +2922,6 @@ msgstr ""
 "\t\tεντούτοις ληφθεί φυσιολογικά, παρόλο που κάποια ονόματα αρχέιων μπορεί να είναι εσφαλμένα."
 
 #: generalhelp.badtorrentencoding;text;3
-#, fuzzy
 msgid ""
 "Most torrent creation programs should allow you to repair this torrent, which\n"
 "\t\t\twill ensure it works properly in all BitTorrent applications."
@@ -2975,7 +2942,6 @@ msgid "Your eDonkey server list is empty"
 msgstr "Η λίστα των ED2K servers σας είναι άδεια"
 
 #: generalhelp.donkeyserverlist;text;2
-#, fuzzy
 msgid ""
 "There are no servers in your eDonkey server list. You need to download an\n"
 "\t\t\tup to date server list (met file) to connect to ED2K."
@@ -2984,7 +2950,6 @@ msgstr ""
 "\t\tενημερωμένη λίστα servers (αρχείο met) για να συνδεθείτε στο ED2K."
 
 #: generalhelp.donkeyserverlist;text;3
-#, fuzzy
 msgid ""
 "You can download a server list from the ed2k setting page, or the discovery\n"
 "\t\t\tservices window. (Press F9 to open the discovery services window)"
@@ -2997,7 +2962,6 @@ msgid "Limiting uploads may slow downloads"
 msgstr "Ο περιορισμός των αποστολών ίσως επιβραδύνει τις λήψεις"
 
 #: generalhelp.uploadwarning;text;2
-#, fuzzy
 msgid ""
 "Several networks Shareaza connects to enforce ratios, limit uploads to\n"
 "\t\t\tclients that do not share, or simply preference uploading to known sharers."
@@ -3006,7 +2970,6 @@ msgstr ""
 "\t\tχρήστες που δεν μοιράζουν ή απλά προτιμούν να αποστέλουν σε γνωστούς κοινοποιητές."
 
 #: generalhelp.uploadwarning;text;3
-#, fuzzy
 msgid ""
 "Fortunately, broadband DSL connections are like a two-lane highway: you have\n"
 "\t\t\tseparate allocations for upload and download. If your client is properly configured, \n"
@@ -3017,7 +2980,6 @@ msgstr ""
 "\t\tθα μπορείτε να αποστέλετε με έναν καλό ρυθμό, ενώ διατηρείτε πλήρη χωρητικότητα λήψης."
 
 #: generalhelp.uploadwarning;text;4
-#, fuzzy
 msgid ""
 "By default, your upload limit is set to about 85% of available upstream bandwidth,\n"
 "\t\t\twhile downloads are unlimited. That configuration should give you the fastest possible \n"
@@ -3033,7 +2995,6 @@ msgid "Please re-phrase the search"
 msgstr "Παρακαλώ επαναδιατυπώστε την αναζήτηση"
 
 #: searchhelp.badsearch1;text;2
-#, fuzzy
 msgid ""
 "This search is poorly formatted, and may not function correctly. \n"
 "\t\t\tSearches should include several terms where possible, and should specify a schema \n"
@@ -3046,7 +3007,6 @@ msgstr ""
 "\t\tκαι, αν είναι δυνατόν, να καθορίζουν τον τύπο του αρχείου."
 
 #: searchhelp.badsearch1;text;3
-#, fuzzy
 msgid ""
 "Most clients on the network will ignore a search for all MP3 files, for example, \n"
 "\t\t\tbecause it is not specific enough, and would generate too many results."
@@ -3055,7 +3015,6 @@ msgstr ""
 "\t\tεπειδή δεν είναι αρκετά ειδική και θα δημιουργούσε πάρα πολλά αποτελέσματα."
 
 #: searchhelp.badsearch2;text;2
-#, fuzzy
 msgid ""
 "This search does not contain enough terms to function properly. All searches need\n"
 "\t\t\ta minimum number of valid, alphabetic characters to be able to start."
@@ -3064,7 +3023,6 @@ msgstr ""
 "\t\tέναν ελάχιστο αριθμό έγκυρων αλφαβητικών χαρακτήρων, για να μπορέσουν να ξεκινήσουν."
 
 #: searchhelp.badsearch2;text;3
-#, fuzzy
 msgid ""
 "While common file extensions (and numbers) can be searched for, you must enter\n"
 "\t\t\tother terms as well when creating the search. Punctuation and wildcards are not used \n"
@@ -3075,7 +3033,6 @@ msgstr ""
 "\t\tδεν χρησιμοποιούνται στις αναζητήσεις. Μόνο το κείμενο που εισάγετε."
 
 #: searchhelp.badsearch3;text;2
-#, fuzzy
 msgid ""
 "This search seems to contain only common file extensions, or no searchable\n"
 "\t\t\twords."
@@ -3084,7 +3041,6 @@ msgstr ""
 "\t\tλέξεις."
 
 #: searchhelp.badsearch3;text;3
-#, fuzzy
 msgid ""
 "If you are having trouble creating searches, keep in mind that it's quite similar\n"
 "\t\t\tto a web search. Specific terms or phrases are best- Unique names, titles and\n"
@@ -3095,7 +3051,6 @@ msgstr ""
 "\t\t(μοναδικά ονόματα, τίτλοι και λέξεις κλειδιά)."
 
 #: searchhelp.badsearch3;text;4
-#, fuzzy
 msgid ""
 "General terms cannot be searched for efficiently and may result in poor\n"
 "\t\t\tsearch performance, as well as high bandwidth use during searches."
@@ -3112,7 +3067,6 @@ msgid "This search cannot be started"
 msgstr "Αυτή η αναζήτηση δεν μπορεί να ξεκινήσει"
 
 #: searchhelp.adultsearch;text;2
-#, fuzzy
 msgid ""
 "The specified search would probably return a large number of results with adult \n"
 "\t\t\tcontent, and this has been turned off in the settings. You should either re-phrase the \n"
@@ -3123,7 +3077,6 @@ msgstr ""
 "\t\tαναζήτηση ή να απενεργοποιήσετε το φίλτρο."
 
 #: searchhelp.adultsearch;text;3
-#, fuzzy
 msgid ""
 "To disable the filter, go into Tools > Settings > General and uncheck the\n"
 "\t\t\tadult content filter."
@@ -3144,7 +3097,6 @@ msgid "This folder should not be shared"
 msgstr "Αυτός ο φάκελος δεν θα έπρεπε να κοινοποιηθεί"
 
 #: sharehelp.badshare;text;2
-#, fuzzy
 msgid ""
 "This folder is (or contains) a system folder. Sharing this folder is not\n"
 "\t\t\trecommended, since most of the files in it are of no use to other people."
@@ -3153,7 +3105,6 @@ msgstr ""
 "\t\tσυνίσταται, επειδή τα περισσότερα αρχεία εκεί είναι άχρηστα στους άλλους χρήστες."
 
 #: sharehelp.badshare;text;3
-#, fuzzy
 msgid ""
 "Folders such as the Windows directory, Program Files, and similar folders\n"
 "\t\t\tdo not usually contain files suitable for sharing. Any files of interest would be in\n"
@@ -3168,14 +3119,12 @@ msgid "inside"
 msgstr "εντός"
 
 #: sharehelp.badshare;text;5
-#, fuzzy
 msgid ""
 "these folders.\n"
 "\t\t\tPlease share those instead."
 msgstr "αυτών των φακέλων. Παρακαλώ κοινοποιείστε μάλλον αυτούς τους υποφακέλους."
 
 #: sharehelp.badshare;text;6
-#, fuzzy
 msgid ""
 "The Shareaza 'incomplete' folder should also not be shared through the\n"
 "\t\t\tlibrary, since attempting to hash downloads in progress may impact on performance."
@@ -3188,7 +3137,6 @@ msgid "Shareaza"
 msgstr "Shareaza"
 
 #: message;afx_ids_idlemessage
-#, fuzzy
 msgid "Ready"
 msgstr "Έτοιμο"
 
@@ -3201,17 +3149,14 @@ msgid "Close print preview mode"
 msgstr ""
 
 #: tip;afx_ids_preview_close
-#, fuzzy
 msgid "Cancel Preview"
-msgstr "Αποθήκευση Προεπισκόπησης"
+msgstr ""
 
 #: message;afx_ids_scclose
-#, fuzzy
 msgid "Close the active window and prompts to save the documents"
-msgstr "Μεγιστοποίηση ενεργού παραθύρου."
+msgstr ""
 
 #: message;afx_ids_scmaximize
-#, fuzzy
 msgid "Enlarge the window to full size"
 msgstr "Μεγιστοποίηση ενεργού παραθύρου."
 
@@ -3332,9 +3277,8 @@ msgid "Advertise the selected GWebCache service to a random existing GWebCache."
 msgstr "Διαφήμιση επιλεγμένης υπηρεσίας GWebCache σε ένα τυχαίο ήδη υπάρχον GWebCache."
 
 #: message;id_discovery_blocked
-#, fuzzy
 msgid "Show blocked services in the Discovery window."
-msgstr "Προβολή υπηρεσιών GWebCache στο παράθυρο ανακάλυψης."
+msgstr ""
 
 #: message;id_discovery_browse
 msgid "Browse statistics for the selected GWebCache service on the Web."
@@ -3525,7 +3469,6 @@ msgid "Add a source URL to the selected download..."
 msgstr "Προσθήκη URL πηγής στην επιλεγμένη λήψη..."
 
 #: message;id_downloads_view_reviews
-#, fuzzy
 msgid "View reviews for the selected download."
 msgstr "Προβολή κριτικών για την επιλεγμένη λήψη."
 
@@ -3591,9 +3534,8 @@ msgid "Search the network for the selected term."
 msgstr "Αναζήτηση στο δίκτυο για τον επιλεγμένο όρο."
 
 #: message;id_hostcache_bt_cache
-#, fuzzy
 msgid "Show BitTorrent cached hosts."
-msgstr "Προβολή αποστολών τύπου torrent."
+msgstr ""
 
 #: message;id_hostcache_connect
 msgid "Connect to the selected host(s)."
@@ -3632,9 +3574,8 @@ msgid "Import a list of known hosts, such as a \"server.met\" file..."
 msgstr "Εισαγωγή μιας λίστας γνωστών hosts, όπως ένα \"server.met\" αρχείο..."
 
 #: message;id_hostcache_kad_cache
-#, fuzzy
 msgid "Show Kademlia cached hosts."
-msgstr "Προβολή cached hosts του Gnutella."
+msgstr ""
 
 #: message;id_hostcache_priority
 msgid "Try to connect to this server before other servers."
@@ -3645,9 +3586,8 @@ msgid "Remove the selected hosts from the host cache."
 msgstr "Αφαίρεση επιλεγμένων hosts από τη host cache."
 
 #: message;id_import_downloads
-#, fuzzy
 msgid "Import eMule partial downloads..."
-msgstr "Εισαγωγή _ημιτελών αρχείων του eMule..."
+msgstr "Εισαγωγή ημιτελών αρχείων του eMule..."
 
 #: message;id_library_add
 msgid "Add a new folder to your library..."
@@ -3754,9 +3694,8 @@ msgid "Refresh the library view."
 msgstr "Ανανέωση προβολής Βιβλιοθήκης."
 
 #: message;id_library_refresh_metadata
-#, fuzzy
 msgid "Refresh file metadata"
-msgstr "_Ανανέωση Metadata"
+msgstr "Ανανέωση Metadata"
 
 #: message;id_library_remove
 msgid "Remove the selected shared folders."
@@ -3939,7 +3878,6 @@ msgid "Show or hide the playlist editor."
 msgstr "Εναλλαγή προβολής Λίστας Αναπαραγωγής."
 
 #: message;id_media_position
-#, fuzzy
 msgid "Seek to a position in the media file."
 msgstr "Επιλογή σημείου αναπαραγωγής"
 
@@ -4008,7 +3946,6 @@ msgid "Show the video at double its original (natural) size."
 msgstr "Προβολή video σε μέγεθος διπλάσιο του αρχικού."
 
 #: message;id_media_speed
-#, fuzzy
 msgid "Adjust the speed of the media file."
 msgstr "Αυξομείωση της ταχύτητας αναπαραγωγής"
 
@@ -4029,7 +3966,6 @@ msgid "Select an audio visualisation plugin..."
 msgstr "Επιλογή plugin ηχητικής απεικόνισης..."
 
 #: message;id_media_volume
-#, fuzzy
 msgid "Adjust the audio volume."
 msgstr "Αυξομείωση έντασης ήχου"
 
@@ -4050,9 +3986,8 @@ msgid "Look at all albums for this artist."
 msgstr ""
 
 #: message;id_musicbrainz_matches
-#, fuzzy
 msgid "Search for albums matching the selected file."
-msgstr "Αναζήτηση επιλεγμένου αρχείου."
+msgstr ""
 
 #: message;id_neighbours_chat message;id_search_chat message;id_transfers_chat
 #: message;id_uploads_chat
@@ -4140,23 +4075,20 @@ msgid "Switch to the next window pane"
 msgstr ""
 
 #: tip;id_next_pane
-#, fuzzy
 msgid "Next Pane"
-msgstr "Επόμενο στη Σειρά"
+msgstr ""
 
 #: message;id_open_downloads_folder
 msgid "Open my folder of completed Downloads"
 msgstr ""
 
 #: message;id_prev_pane
-#, fuzzy
 msgid "Switch back to the previous window pane"
-msgstr "Μετάβαση στο προηγούμενο αρχείο στη Λίστα Αναπαραγωγής."
+msgstr ""
 
 #: tip;id_prev_pane
-#, fuzzy
 msgid "Previous Pane"
-msgstr "Προηγούμενο Αρχείο"
+msgstr ""
 
 #: message;id_path_copy
 msgid "Copy this path to clipboard."
@@ -4167,28 +4099,24 @@ msgid "Explore this path."
 msgstr ""
 
 #: message;id_scheduler_activate
-#, fuzzy
 msgid "Activates selected task(s) from the list."
-msgstr "Αφαίρεση των επιλεγμένων αποστολών από τη λίστα."
+msgstr ""
 
 #: message;id_scheduler_add
 msgid "Adds a new task to scheduler list."
 msgstr ""
 
 #: message;id_scheduler_deactivate
-#, fuzzy
 msgid "Deactivates selected tasks."
-msgstr "Σύνδεση στα επιλεγμένα δίκτυα."
+msgstr ""
 
 #: message;id_scheduler_edit
-#, fuzzy
 msgid "Edit the selected task..."
-msgstr "Επεξεργασία επιλεγμένου κανόνα ασφαλείας..."
+msgstr ""
 
 #: message;id_scheduler_remove
-#, fuzzy
 msgid "Removes selected task(s) from the list."
-msgstr "Απόσυρση επιλεγμένων λήψεων."
+msgstr ""
 
 #: message;id_scheduler_remove_all
 msgid "Removes all scheduled tasks."
@@ -4335,28 +4263,24 @@ msgid "Display a detailed system activity log."
 msgstr "Εμφάνιση λεπτομερούς ιστορικού δραστηριότητας συστήματος."
 
 #: message;id_system_verbose_debug
-#, fuzzy
 msgid "Display all."
-msgstr "Εμφάνιση λεζάντας."
+msgstr ""
 
 #: message;id_system_verbose_error
-#, fuzzy
 msgid "Display errors only."
-msgstr "Εμφάνιση λεζάντας."
+msgstr ""
 
 #: message;id_system_verbose_info
-#, fuzzy
 msgid "Display infos and above."
-msgstr "Εμφάνιση γραμμών πλέγματος."
+msgstr ""
 
 #: message;id_system_verbose_notice
 msgid "Display notices and above."
 msgstr ""
 
 #: message;id_system_verbose_warning
-#, fuzzy
 msgid "Display warnings and above."
-msgstr "Εμφάνιση γραμμών πλέγματος."
+msgstr ""
 
 #: message;id_tab_connect
 msgid "Connect or disconnect from the network."
@@ -4547,9 +4471,8 @@ msgid "Show or hide the HIT MONITOR window."
 msgstr "Εναλλαγή παραθύρου Εποπτείας Ευρέσεων."
 
 #: message;id_view_scheduler
-#, fuzzy
 msgid "Show or hide SCHEDULER window."
-msgstr "Εναλλαγή παραθύρου Ασφαλείας."
+msgstr ""
 
 #: message;id_view_search_monitor
 msgid "Show or hide the SEARCH MONITOR window."
@@ -4584,9 +4507,8 @@ msgid "Choose the web service to get more information about the selected file."
 msgstr "Επιλέξτε μια υπηρεσία ιστού από την οποία να λάβετε πληροφορίες για το επιλεγμένο αρχείο."
 
 #: message;id_webservices_musicbrainz
-#, fuzzy
 msgid "Search for the same artist songs using MusicBrainz service."
-msgstr "Αναζήτηση πληροφοριών για το αρχείο χρησιμοποιώντας την υπηρεσία ShareMonkey."
+msgstr ""
 
 #: message;id_window_arrange
 msgid "Arrange icons at the bottom of the window"
@@ -5113,9 +5035,8 @@ msgid "Shareaza is checking the download for errors:"
 msgstr "Το Shareaza ελέγχει το αρχείο για σφάλματα:"
 
 #: string;8243
-#, fuzzy
 msgid "Upload ratio:"
-msgstr "Χώρος Αποστολών"
+msgstr ""
 
 #: string;8244
 msgid "Number of reviews:"
@@ -5274,9 +5195,8 @@ msgid "Untrusted"
 msgstr "Αφερέγγυο"
 
 #: string;8338
-#, fuzzy
 msgid "Free:"
-msgstr "Δημιουργημένο:"
+msgstr ""
 
 #: string;8339
 msgid "This source has a free slot"
@@ -5395,9 +5315,8 @@ msgid "Are you sure you want to disconnect?"
 msgstr "Θέλετε σίγουρα να αποσυνδεθείτε;"
 
 #: string;16080
-#, fuzzy
 msgid "Would you like to always connect to this network?"
-msgstr "Δεν είστε ενωμένοι στο δίκτυο."
+msgstr ""
 
 #: string;16081
 msgid "Sending query for \"%s\" to %s."
@@ -5500,9 +5419,8 @@ msgid "Hub neighbour %s won't accept us as a hub, closing connection."
 msgstr "Κλείσιμο σύνδεσης με γειτονικό κόμβο %s, επειδή δεν μας αποδέχεται ως κόμβο."
 
 #: string;16153
-#, fuzzy
 msgid "Accepted neighbour %s as a shielded leaf."
-msgstr "Υπαναχώρηση σε θωρακισμένο του συνδεόμενου κόμβου %s."
+msgstr ""
 
 #: string;16154
 msgid "Hub connection established, closing peer connections."
@@ -5993,7 +5911,6 @@ msgid "Push connection to %s established, waiting for handshake..."
 msgstr "Σύναψη σύνδεσης προώθησης με %s, αναμονή για χειραψία..."
 
 #: string;16329
-#, fuzzy
 msgid "Can't open \"%s\" to upload to host %s due to disk or file error."
 msgstr "Αδυναμία ανοίγματος του \"%s\" για αποστολή στον host %s, λόγω σφάλματος δίσκου/αρχείου."
 
@@ -6198,9 +6115,8 @@ msgid "Library Files"
 msgstr "Αρχεία Βιβλιοθήκης"
 
 #: string;16380
-#, fuzzy
 msgid "DC++ Guard"
-msgstr "ED2K Φρουρός"
+msgstr "DC++ Φρουρός"
 
 #: string;16381
 msgid "IP lists and security rules do not apply to the update download: connecting to %s."
@@ -6427,14 +6343,12 @@ msgid "Gnutella Packets Lost"
 msgstr "Χαμένα Πακέτα Gnutella"
 
 #: string;16528
-#, fuzzy
 msgid "Gnutella Incoming Queries"
-msgstr "Τοπικές Ερωτήσεις Gnutella"
+msgstr ""
 
 #: string;16529
-#, fuzzy
 msgid "Gnutella Processed Queries"
-msgstr "Τοπικές Ερωτήσεις Gnutella"
+msgstr ""
 
 #: string;16532
 msgid "Total TCP Receive Bandwidth"
@@ -6943,9 +6857,8 @@ msgid "eDonkey (HighID)"
 msgstr "ED2K (HighID)"
 
 #: string;17131
-#, fuzzy
 msgid "DC++ Hub Connection"
-msgstr "Σύνδεση"
+msgstr ""
 
 #: string;17216
 msgid "Initiating connection to eDonkey server at %s..."
@@ -7108,9 +7021,8 @@ msgid "BitTorrent coupling with %s established for \"%s\"."
 msgstr "Σύναψη σύζευξης BitTorrent με %s για \"%s\"."
 
 #: string;17480
-#, fuzzy
 msgid "BitTorrent coupling with %s requested an inactive file."
-msgstr "Αίτηση άγνωστου αρχείου από σύζευξη BitTorrent με %s."
+msgstr ""
 
 #: string;17481
 msgid "Received BitTorrent descriptor file: \"%s\""
@@ -7165,9 +7077,8 @@ msgid "Unable to create BitTorrent share file \"%s\"."
 msgstr "Αδυναμία δημιουργίας BitTorrent share αρχείου \"%s\"."
 
 #: string;17494
-#, fuzzy
 msgid "This torrent includes the file \"%s\", but Shareaza cannot find this file in your library. If possible, move the file to a shared folder and try again."
-msgstr "Αδυναμία εύρεσης στη Βιβλιοθήκη του αρχείο \"%s\" που περιλαμβάνεται σε αυτό το torrent. Μετακινήστε το αρχείο στον ίδιο φάκελο με το torrent και ξαναπροσπαθείστε."
+msgstr ""
 
 #: string;17495
 msgid "This torrent includes the file \"%s\" which should be %s, however your version of the file is %s."
@@ -7190,9 +7101,8 @@ msgid "Unable to communicate with tracker"
 msgstr "Αδυναμία επικοινωνίας με τον tracker"
 
 #: string;17503
-#, fuzzy
 msgid "Trying next tracker (%i of %i)"
-msgstr "Αποτυχία tracker, προσπάθεια με τον επόμενο (%i από %i)"
+msgstr ""
 
 #: string;17505
 msgid "BitTorrent connection to %s was dropped."
@@ -7275,19 +7185,16 @@ msgid "You have made changes to the file size. Are you sure you want to change t
 msgstr "Αλλάξατε το μέγεθος του αρχείου. Είστε σίγουροι;"
 
 #: string;18512
-#, fuzzy
 msgid "Are you sure you want to cancel this download but save incomplete file(s)?"
-msgstr "Θέλετε σίγουρα να διαγράψετε όλες τις λήψεις σε αυτήν την ομάδα;"
+msgstr ""
 
 #: string;18513
-#, fuzzy
 msgid "You have typed an %s hash value, however it is invalid. Please check it and try again."
-msgstr "Εισάγατε μη έγκυρο ED2K hash. Παρακαλώ ελέγξτε το και ξαναπροσπαθήστε."
+msgstr "Εισάγατε μη έγκυρο %s hash. Παρακαλώ ελέγξτε το και ξαναπροσπαθήστε."
 
 #: string;18514
-#, fuzzy
 msgid "You have provided an %s hash value which is different to the one currently associated with this download. Are you sure you want to change the %s hash now?"
-msgstr "Εισάγατε ένα SHA1 διαφορετικό από το τρέχον της λήψης! Θέλετε σίγουρα να το αλλάξετε τώρα;"
+msgstr ""
 
 #: string;18515
 msgid "The selected download item currently has some Task attached, please wait and do it later."
@@ -7306,9 +7213,8 @@ msgid "Unable to accept connections, URL unavailable."
 msgstr "Αδυναμία υποδοχής συνδέσεων, μη διαθέσιμο URL."
 
 #: string;19105
-#, fuzzy
 msgid "Chat!"
-msgstr "Συνομιλία"
+msgstr "Συνομιλία!"
 
 #: string;20000
 msgid "No URN available"
@@ -7616,9 +7522,8 @@ msgid "Failed to load metadata schemas. Please reinstall application."
 msgstr ""
 
 #: string;20248
-#, fuzzy
 msgid "You selected %u files. Are you sure?"
-msgstr "Δεν καθορίσατε φακέλους για κοινοποίηση. Είστε σίγουροι;"
+msgstr ""
 
 #: string;20249
 msgid "Off"
@@ -7629,9 +7534,8 @@ msgid "Low"
 msgstr ""
 
 #: string;20251
-#, fuzzy
 msgid "Normal"
-msgstr "_Βασική Προβολή"
+msgstr ""
 
 #: string;20252
 msgid "High"
@@ -7650,9 +7554,8 @@ msgid "Are you sure you want to remove all scheduled tasks? This cannot be undon
 msgstr ""
 
 #: string;20256
-#, fuzzy
 msgid "System: Start Shareaza"
-msgstr "Αναζήτηση στο Shareaza"
+msgstr ""
 
 #: string;20257
 msgid "Bandwidth: Full Speed"
@@ -8254,14 +8157,12 @@ msgid "Scan every completed file with AntiVirus"
 msgstr ""
 
 #: cdownloadssettingspage;control;5
-#, fuzzy
 msgid "Select AntiVirus:"
-msgstr "Επιλογή preset:"
+msgstr ""
 
 #: cdownloadssettingspage;control;7
-#, fuzzy
 msgid "Number of Downloads"
-msgstr "_Μέγιστοι Αριθμοί Παράλληλων Λήψεων:"
+msgstr ""
 
 #: cdownloadssettingspage;control;8
 msgid "Maximum Files:"
@@ -8276,9 +8177,8 @@ msgid "Transfers per File:"
 msgstr "Πηγές ανά αρχείο:"
 
 #: cdownloadssettingspage;control;17
-#, fuzzy
 msgid "Limits"
-msgstr "_Όρια:"
+msgstr "Όρια"
 
 #: cdownloadssettingspage;control;18
 msgid "Total Download Bandwidth:"
@@ -10162,7 +10062,6 @@ msgid "Action"
 msgstr "Ενέργεια"
 
 #: cscheduletaskpage;control;10
-#, fuzzy
 msgid "eDoonkey2K"
 msgstr "ED2K"
 
@@ -10403,14 +10302,12 @@ msgid "User"
 msgstr "Χρήστης"
 
 #: column;trigger
-#, fuzzy
 msgid "Trigger"
-msgstr "TigerTree"
+msgstr ""
 
 #: column;nextrun
-#, fuzzy
 msgid "NextRun"
-msgstr "Επόμενο"
+msgstr ""
 
 #~ msgid "Network (IP) Address|Content Filter"
 #~ msgstr "Διεύθυνση Δικτύου (IP)|Φίλτρο Περιεχομένου"

@@ -1524,9 +1524,8 @@ msgstr "Failo _ypatybės"
 #: clibrarytree.virtual.basic;item;id_library_folder_enqueue
 #: clibrarytree.virtual;item;id_library_folder_enqueue
 #: clibraryfileview.virtual.basic;item;id_library_folder_enqueue
-#, fuzzy
 msgid "Play _Album"
-msgstr "Atverti albumą"
+msgstr ""
 
 #: clibrarytree.virtual.basic;item;id_library_folder_delete
 #: clibrarytree.virtual;item;id_library_folder_delete
@@ -1541,7 +1540,6 @@ msgstr "_Trinti"
 
 #: clibrarytree.virtual.basic;item;id_library_folder_properties
 #: clibrarytree.virtual;item;id_library_folder_properties
-#, fuzzy
 msgid "Album _Properties"
 msgstr "Alb_umo ypatybės"
 
@@ -2123,7 +2121,6 @@ msgid "W A R N I N G   -   Y O U   A R E   F I R E W A L L E D"
 msgstr "Į S P Ė J I M A S   -   J Ū S   E S A T E   U Ž   U Ž K A R D O S"
 
 #: chomeviewctrl;text;5001
-#, fuzzy
 msgid ""
 "Shareaza has detected that you are behind a NAT router or firewall,\n"
 "\t\t\t\tand are unable to receive connections from the Internet.  "
@@ -2144,7 +2141,6 @@ msgid "W A R N I N G   -   Y O U R   T C P   P O R T   I S   F I R E W A L
 msgstr "Į S P Ė J I M A S   -   J Ū S Ų   T C P   P R I E V A D A S   N E P A S I E K I A M A S"
 
 #: chomeviewctrl;text;6001
-#, fuzzy
 msgid ""
 "Shareaza has detected that you are behind a NAT router or firewall,\n"
 "\t\t\t\tand are unable to receive TCP connections from the Internet.  "
@@ -2161,7 +2157,6 @@ msgid "W A R N I N G   -   Y O U R   U D P   P O R T   I S   F I R E W A L
 msgstr "Į S P Ė J I M A S   -   J Ū S Ų   U D P   P R I E V A D A S   N E P A S I E K I A M A S"
 
 #: chomeviewctrl;text;7001
-#, fuzzy
 msgid ""
 "Shareaza has detected that you are behind a NAT router or firewall,\n"
 "\t\t\t\tand are unable to receive UDP messages from the Internet.  "
@@ -2424,13 +2419,10 @@ msgid "Welcome to Shareaza's Settings Manager"
 msgstr "Sveiki. Čia „Shareaza“ nuostatų tvarkytuvė"
 
 #: cgeneralsettingsgroup;text;2
-#, fuzzy
 msgid ""
 "The Shareaza Settings Manager allows advanced users to completely customise how\n"
 "\t\t\t\tShareaza works. The settings in the"
 msgstr ""
-"„Shareaza“ nuostatų tvarkytuvė leidžia patyrusiems naudotojams pilnai priderinti\n"
-"\t\t\t„Shareaza“ darbą prie savęs. Nuostatoms keisti skyriuje"
 
 #: cgeneralsettingsgroup;text;4
 msgid "section relate to the user experience."
@@ -2490,7 +2482,6 @@ msgid "Internet"
 msgstr "Internetas"
 
 #: cinternetsettingsgroup;text;2
-#, fuzzy
 msgid ""
 "The Shareaza Settings Manager allows advanced users to completely customise \n"
 "\t\t\t\thow Shareaza works. The settings in the"
@@ -2601,7 +2592,6 @@ msgid "Downloads Area"
 msgstr "Atsisiuntimų sritis"
 
 #: downloadhelp.select;text;2
-#, fuzzy
 msgid ""
 "This is where files currently being downloaded are displayed. You can view\n"
 "\t\t\tindividual sources by expanding each file with the small + on the left."
@@ -2610,7 +2600,6 @@ msgstr ""
 "\t\tatskirus šaltinius, išskleidę kiekvieno failo medį (paspaudę ant „+“ ženklelio iš kairės)."
 
 #: downloadhelp.select;text;3
-#, fuzzy
 msgid ""
 "Drag'n'Drop downloads higher in the list for priority, or onto Download Group \n"
 "\t\t\ttabs for better organisation (in Power Mode)."
@@ -2619,7 +2608,6 @@ msgstr ""
 "\t\tantraščių, jei norite patogiau organizuoti failus (Eksperto veiksenoje)."
 
 #: downloadhelp.select;text;4
-#, fuzzy
 msgid ""
 "You can also use this command to get help information on a specific download.\n"
 "\t\t\tSimply select a download and choose this Help command again."
@@ -2632,7 +2620,6 @@ msgid "This Torrent is Seeding"
 msgstr "Šis torrent failas skleidžiamas"
 
 #: downloadhelp.seeding;text;2
-#, fuzzy
 msgid ""
 "Shareaza has verified this complete download, and is actively sharing it\n"
 "\t\t\twith other downloaders through BitTorrent. Please share at least 100%."
@@ -2645,7 +2632,6 @@ msgid "This Download has Completed"
 msgstr "Failo parsisiuntimas baigtas"
 
 #: downloadhelp.completed;text;2
-#, fuzzy
 msgid ""
 "Shareaza has finished downloading this file, and has verified that it\n"
 "\t\t\tis 100% correct. It has also moved the file to your downloads folder."
@@ -2658,7 +2644,6 @@ msgid "This Download is Moving"
 msgstr "Šis failas yra perkeliamas"
 
 #: downloadhelp.moving;text;2
-#, fuzzy
 msgid ""
 "Shareaza has finished downloading this file, and has verified that\n"
 "\t\t\tit is correct. It is currently being moved and/or unpacked to your downloads folder."
@@ -2671,7 +2656,6 @@ msgid "This Download is Paused"
 msgstr "Šio failo parsisiuntimas sustabdytas"
 
 #: downloadhelp.paused;text;2
-#, fuzzy
 msgid ""
 "You have paused this download. If you want it to resume downloading, you\n"
 "\t\t\tcan click the '"
@@ -2688,7 +2672,6 @@ msgid "The Disk is Full"
 msgstr "Diskas yra perpildytas"
 
 #: downloadhelp.diskfull;text;2
-#, fuzzy
 msgid ""
 "Shareaza has paused this download automatically because the hard disk\n"
 "\t\t\tappears to be full, or the download file cannot be written to. If you wish\n"
@@ -2707,7 +2690,6 @@ msgid "This Download is Verifying"
 msgstr "Parsisiųsto failo patikra"
 
 #: downloadhelp.verifying;text;2
-#, fuzzy
 msgid ""
 "This download has finished, and Shareaza is now checking it to ensure\n"
 "\t\t\tthat it is exactly the same as the original file. If any damaged parts are\n"
@@ -2722,7 +2704,6 @@ msgid "This Download is Active!"
 msgstr "Parsisiuntimas aktyvus!"
 
 #: downloadhelp.downloading;text;2
-#, fuzzy
 msgid ""
 "This download is currently in progress. If it is downloading too slowly,\n"
 "\t\t\tyou could try searching the network for more sources with the '"
@@ -2735,7 +2716,6 @@ msgid "Find More Sources"
 msgstr "„Rasti daugiau šaltinių“"
 
 #: downloadhelp.downloading;text;4
-#, fuzzy
 msgid ""
 "' command. If the speed does not \n"
 "\t\t\timprove it may be due to limited upload speeds of the users you are downloading \n"
@@ -2750,7 +2730,6 @@ msgid "This Download is Pending"
 msgstr "Laukiama veiksmo"
 
 #: downloadhelp.pending;text;2
-#, fuzzy
 msgid ""
 "This download is waiting for someone to start uploading.\n"
 "\t\t\tShareaza is ready to start downloading this file, but no-one is sending it at\n"
@@ -2771,7 +2750,6 @@ msgid "This Download is Queued"
 msgstr "Laukiama eilėje"
 
 #: downloadhelp.queued;text;2
-#, fuzzy
 msgid ""
 "This download is waiting for some of your other downloads to complete.\n"
 "\t\t\tYour download settings limit the number of downloads which may be active at\n"
@@ -2790,7 +2768,6 @@ msgid "This Download is Searching"
 msgstr "Ieškoma šaltinių"
 
 #: downloadhelp.searching;text;2
-#, fuzzy
 msgid ""
 "There are no known sources for this download, so Shareaza is searching\n"
 "\t\t\tall connected P2P networks for new sources. Once sources are found, the\n"
@@ -2807,7 +2784,6 @@ msgid "command."
 msgstr "."
 
 #: downloadhelp.searching;text;5
-#, fuzzy
 msgid ""
 "Unfortunately in many cases there may be no users online who have the\n"
 "\t\t\tfile you are looking for. The only course of action here is to wait for\n"
@@ -2823,7 +2799,6 @@ msgid "This Download is Creating"
 msgstr "Kuriamas failas parsisiuntimui"
 
 #: downloadhelp.creating;text;2
-#, fuzzy
 msgid ""
 "Shareaza is pre-allocating a file in which to store this download, to\n"
 "\t\t\tsave time later."
@@ -2836,7 +2811,6 @@ msgid "BitTorrent Tracker Down"
 msgstr "BitTorrent seklys yra atsijungęs"
 
 #: downloadhelp.tracker;text;2
-#, fuzzy
 msgid ""
 "The BitTorrent tracker server for this download appears to be\n"
 "\t\t\tdown or malfunctioning. Shareaza is unable to contact it to receive\n"
@@ -2851,7 +2825,6 @@ msgid "Uploads Area"
 msgstr "Išsiuntimų sritis"
 
 #: uploadhelp;text;2
-#, fuzzy
 msgid ""
 "This is where queues and uploads are displayed. You can expand each queue\n"
 "\t\t\twith the small + on the left, and filter what is displayed with the button on the\n"
@@ -2870,7 +2843,6 @@ msgid "The amount of free space on one or more drives used by Shareaza is low."
 msgstr "Viename ar keliuose diskiniuose kaupikliuose, kuriuos naudoja „Shareaza“, trūksta laisvos vietos."
 
 #: generalhelp.diskspace;text;3
-#, fuzzy
 msgid ""
 "You should always attempt to keep a reasonable amount of disk space free. Programs \n"
 "\t\t\tcan become unstable if the drives become full, and temporary files may be lost. You should \n"
@@ -2890,7 +2862,6 @@ msgid "A disk or directory Shareaza needs cannot be written to."
 msgstr "Į diską ar katalogą, kurį naudoja „Shareaza“, neįmanoma įrašyti."
 
 #: generalhelp.diskwritefail;text;3
-#, fuzzy
 msgid ""
 "A network drive may have been disconnected, or you may not have write permission \n"
 "\t\t\tto a selected directory. Please check directories and permissions, or change the\n"
@@ -2908,7 +2879,6 @@ msgid "Windows reports that there is no internet connection is available."
 msgstr "Windows pranešė, kad nėra ryšio su internetu."
 
 #: generalhelp.connectionfail;text;3
-#, fuzzy
 msgid ""
 "It is likely that a modem or router has dropped, meaning the internet cannot\n"
 "\t\t\tbe accessed. You may need to manually re-connect or reset your connection."
@@ -2925,14 +2895,11 @@ msgid "Adult content filter enabled"
 msgstr "Turinio suaugusiems filtras yra įgalintas"
 
 #: generalhelp.adultfilter;text;2
-#, fuzzy
 msgid ""
 "Please note that (as with any automated filter) it may not be 100% effective at\n"
 "\t\t\tscreening content. It is designed simply to filter out excess unwanted results, rather than \n"
 "\t\t\tas a 100% safe block."
 msgstr ""
-"Įsidėmėkite, kad, kaip ir visi automatiniai filtrai, šis filtras nėra 100%-inis skenuojant\n"
-"\t\tturinį. Jis buvo sukurtas tiesiog tam, kad būtų nufiltruotas nenorimų radinių perteklius, o ne tam, kad pilnai, saugiai tokius radinius blokuotų."
 
 #: generalhelp.adultfilter;text;3
 msgid "Children's Internet use (including P2P file sharing) should always be under parental supervision."
@@ -2943,7 +2910,6 @@ msgid "This torrent appears to have an encoding error"
 msgstr "Šis torrent failas turi koduotės klaidų"
 
 #: generalhelp.badtorrentencoding;text;2
-#, fuzzy
 msgid ""
 "Windows has reported a translation fault while decoding text in this torrent. It is\n"
 "\t\t\tpossible that the torrent is corrupt, or just incorrectly encoded. The torrent may\n"
@@ -2954,7 +2920,6 @@ msgstr ""
 "\t\tbet kai kurie failų vardai gali būti neteisingi."
 
 #: generalhelp.badtorrentencoding;text;3
-#, fuzzy
 msgid ""
 "Most torrent creation programs should allow you to repair this torrent, which\n"
 "\t\t\twill ensure it works properly in all BitTorrent applications."
@@ -2975,7 +2940,6 @@ msgid "Your eDonkey server list is empty"
 msgstr "eDonkey serverių sąrašas tuščias"
 
 #: generalhelp.donkeyserverlist;text;2
-#, fuzzy
 msgid ""
 "There are no servers in your eDonkey server list. You need to download an\n"
 "\t\t\tup to date server list (met file) to connect to ED2K."
@@ -2984,7 +2948,6 @@ msgstr ""
 "\t\tnaują serverių sąrašą (met failą), kad galėtumėte prisijungti prie ED2K."
 
 #: generalhelp.donkeyserverlist;text;3
-#, fuzzy
 msgid ""
 "You can download a server list from the ed2k setting page, or the discovery\n"
 "\t\t\tservices window. (Press F9 to open the discovery services window)"
@@ -2997,7 +2960,6 @@ msgid "Limiting uploads may slow downloads"
 msgstr "Išsiuntimų ribojimas gali sulėtinti atsisiuntimus"
 
 #: generalhelp.uploadwarning;text;2
-#, fuzzy
 msgid ""
 "Several networks Shareaza connects to enforce ratios, limit uploads to\n"
 "\t\t\tclients that do not share, or simply preference uploading to known sharers."
@@ -3006,7 +2968,6 @@ msgstr ""
 "\t\tribojamas išsiuntimas tiems, kurie nieko nebendrina arba, tiesiog, teikiama išsiuntimo pirmenybė tiems, kurie dalinasi failais."
 
 #: generalhelp.uploadwarning;text;3
-#, fuzzy
 msgid ""
 "Fortunately, broadband DSL connections are like a two-lane highway: you have\n"
 "\t\t\tseparate allocations for upload and download. If your client is properly configured, \n"
@@ -3017,7 +2978,6 @@ msgstr ""
 "\t\tJūs išlaikysite pilną atsisiuntimo spartą, nenukenčiant išsiuntimo spartai."
 
 #: generalhelp.uploadwarning;text;4
-#, fuzzy
 msgid ""
 "By default, your upload limit is set to about 85% of available upstream bandwidth,\n"
 "\t\t\twhile downloads are unlimited. That configuration should give you the fastest possible \n"
@@ -3032,7 +2992,6 @@ msgid "Please re-phrase the search"
 msgstr "Perfrazuokite ieškinį"
 
 #: searchhelp.badsearch1;text;2
-#, fuzzy
 msgid ""
 "This search is poorly formatted, and may not function correctly. \n"
 "\t\t\tSearches should include several terms where possible, and should specify a schema \n"
@@ -3045,7 +3004,6 @@ msgstr ""
 "\t\t(su minusu priekyje), taip pat jūs turėtumėte vengti per daug ilgų bendrinių užklausų."
 
 #: searchhelp.badsearch1;text;3
-#, fuzzy
 msgid ""
 "Most clients on the network will ignore a search for all MP3 files, for example, \n"
 "\t\t\tbecause it is not specific enough, and would generate too many results."
@@ -3054,33 +3012,25 @@ msgstr ""
 "\t\tnes ji butų nepakankamai konkreti ir grąžintų per daug radinių."
 
 #: searchhelp.badsearch2;text;2
-#, fuzzy
 msgid ""
 "This search does not contain enough terms to function properly. All searches need\n"
 "\t\t\ta minimum number of valid, alphabetic characters to be able to start."
 msgstr ""
-"Šis ieškinys yra prastai suformatuotas ir gali veikti neteisingai. Ieškiniuose turėtų būti\n"
-"\t\tminimalus skaičius teisingų raidžių/ženklų, kad būtų galima pradėti paiešką."
 
 #: searchhelp.badsearch2;text;3
-#, fuzzy
 msgid ""
 "While common file extensions (and numbers) can be searched for, you must enter\n"
 "\t\t\tother terms as well when creating the search. Punctuation and wildcards are not used \n"
 "\t\t\tin searches, just the text you enter."
 msgstr ""
-"Jei atliekate paiešką pagal failų plėtinius ar naudojate skaičius, Jūs privalote užklausoje nurodyti\n"
-"\t\ttaip pat ir papildomas sąlygas."
 
 #: searchhelp.badsearch3;text;2
-#, fuzzy
 msgid ""
 "This search seems to contain only common file extensions, or no searchable\n"
 "\t\t\twords."
 msgstr "Šiame ieškinyje, rodos, yra tik bendri failų plėtiniai arba jame nėra žodžių."
 
 #: searchhelp.badsearch3;text;3
-#, fuzzy
 msgid ""
 "If you are having trouble creating searches, keep in mind that it's quite similar\n"
 "\t\t\tto a web search. Specific terms or phrases are best- Unique names, titles and\n"
@@ -3090,7 +3040,6 @@ msgstr ""
 "\t\tGeriausi yra specifiniai terminai ir frazės: unikalūs pavadinimai, vardai ir raktažodžiai."
 
 #: searchhelp.badsearch3;text;4
-#, fuzzy
 msgid ""
 "General terms cannot be searched for efficiently and may result in poor\n"
 "\t\t\tsearch performance, as well as high bandwidth use during searches."
@@ -3107,7 +3056,6 @@ msgid "This search cannot be started"
 msgstr "Šios paieškos neįmanoma pradėti"
 
 #: searchhelp.adultsearch;text;2
-#, fuzzy
 msgid ""
 "The specified search would probably return a large number of results with adult \n"
 "\t\t\tcontent, and this has been turned off in the settings. You should either re-phrase the \n"
@@ -3118,7 +3066,6 @@ msgstr ""
 "\t\tarba atjungti filtrą."
 
 #: searchhelp.adultsearch;text;3
-#, fuzzy
 msgid ""
 "To disable the filter, go into Tools > Settings > General and uncheck the\n"
 "\t\t\tadult content filter."
@@ -3137,7 +3084,6 @@ msgid "This folder should not be shared"
 msgstr "Šio aplanko nereikėtų bendrinti"
 
 #: sharehelp.badshare;text;2
-#, fuzzy
 msgid ""
 "This folder is (or contains) a system folder. Sharing this folder is not\n"
 "\t\t\trecommended, since most of the files in it are of no use to other people."
@@ -3146,7 +3092,6 @@ msgstr ""
 "\t\tnepatariama, nes failai, esantys jame, daugumai žmonių bus nenaudingi."
 
 #: sharehelp.badshare;text;3
-#, fuzzy
 msgid ""
 "Folders such as the Windows directory, Program Files, and similar folders\n"
 "\t\t\tdo not usually contain files suitable for sharing. Any files of interest would be in\n"
@@ -3160,14 +3105,12 @@ msgid "inside"
 msgstr "poaplankiuose"
 
 #: sharehelp.badshare;text;5
-#, fuzzy
 msgid ""
 "these folders.\n"
 "\t\t\tPlease share those instead."
 msgstr "yra dominančių failų. Taigi, bendrinkite poaplankius."
 
 #: sharehelp.badshare;text;6
-#, fuzzy
 msgid ""
 "The Shareaza 'incomplete' folder should also not be shared through the\n"
 "\t\t\tlibrary, since attempting to hash downloads in progress may impact on performance."
@@ -3180,7 +3123,6 @@ msgid "Shareaza"
 msgstr "Shareaza"
 
 #: message;afx_ids_idlemessage
-#, fuzzy
 msgid "Ready"
 msgstr "Pasiruošta..."
 
@@ -3193,17 +3135,14 @@ msgid "Close print preview mode"
 msgstr ""
 
 #: tip;afx_ids_preview_close
-#, fuzzy
 msgid "Cancel Preview"
-msgstr "Išsaugoti paveikslą"
+msgstr ""
 
 #: message;afx_ids_scclose
-#, fuzzy
 msgid "Close the active window and prompts to save the documents"
-msgstr "Išdidinti aktyvų langą iki maksimalių matmenų."
+msgstr ""
 
 #: message;afx_ids_scmaximize
-#, fuzzy
 msgid "Enlarge the window to full size"
 msgstr "Išdidinti aktyvų langą iki maksimalių matmenų."
 
@@ -3324,9 +3263,8 @@ msgid "Advertise the selected GWebCache service to a random existing GWebCache."
 msgstr "Anonsuoti pasirinktą GWebCache tarnybą atsitiktinei egzistuojančiai GWebCache tarnybai."
 
 #: message;id_discovery_blocked
-#, fuzzy
 msgid "Show blocked services in the Discovery window."
-msgstr "Rodyti GWebCache tarnybas paslaugų radimo tarnybų lange."
+msgstr ""
 
 #: message;id_discovery_browse
 msgid "Browse statistics for the selected GWebCache service on the Web."
@@ -3517,7 +3455,6 @@ msgid "Add a source URL to the selected download..."
 msgstr "Pridėti šaltinio adresą prie pasirinkto failo..."
 
 #: message;id_downloads_view_reviews
-#, fuzzy
 msgid "View reviews for the selected download."
 msgstr "Peržvelgti pasirinkto failo įvertinimus."
 
@@ -3583,9 +3520,8 @@ msgid "Search the network for the selected term."
 msgstr "Ieškoti tinkle pasirinkto termino."
 
 #: message;id_hostcache_bt_cache
-#, fuzzy
 msgid "Show BitTorrent cached hosts."
-msgstr "Rodyti BitTorrent išsiuntimus."
+msgstr ""
 
 #: message;id_hostcache_connect
 msgid "Connect to the selected host(s)."
@@ -3624,9 +3560,8 @@ msgid "Import a list of known hosts, such as a \"server.met\" file..."
 msgstr "Importuoti žinomų adresatų sąrašą iš tokio failo, kaip kad „server.met“ failas..."
 
 #: message;id_hostcache_kad_cache
-#, fuzzy
 msgid "Show Kademlia cached hosts."
-msgstr "Rodyti Gnutella1 tinklo adresatus, esančius laikinoje talpykloje."
+msgstr "Rodyti Kademlia tinklo adresatus, esančius laikinoje talpykloje."
 
 #: message;id_hostcache_priority
 msgid "Try to connect to this server before other servers."
@@ -3637,9 +3572,8 @@ msgid "Remove the selected hosts from the host cache."
 msgstr "Šalinti pasirinktus adresatus iš adresatų talpyklos."
 
 #: message;id_import_downloads
-#, fuzzy
 msgid "Import eMule partial downloads..."
-msgstr "_Importuoti eMule dalinius failus..."
+msgstr "Importuoti eMule dalinius failus..."
 
 #: message;id_library_add
 msgid "Add a new folder to your library..."
@@ -3746,9 +3680,8 @@ msgid "Refresh the library view."
 msgstr "Atnaujinti kolekcijos rodinį."
 
 #: message;id_library_refresh_metadata
-#, fuzzy
 msgid "Refresh file metadata"
-msgstr "At_naujinti meta duomenis"
+msgstr "Atnaujinti meta duomenis"
 
 #: message;id_library_remove
 msgid "Remove the selected shared folders."
@@ -3931,7 +3864,6 @@ msgid "Show or hide the playlist editor."
 msgstr "Rodyti ar paslėpti grojaraščio redaktorių."
 
 #: message;id_media_position
-#, fuzzy
 msgid "Seek to a position in the media file."
 msgstr "Nueiti į grotuvo failo tam tikrą vietą"
 
@@ -4000,7 +3932,6 @@ msgid "Show the video at double its original (natural) size."
 msgstr "Rodyti vaizdą padvigubinant nurodytus faile matmenis."
 
 #: message;id_media_speed
-#, fuzzy
 msgid "Adjust the speed of the media file."
 msgstr "Derinti grotuvo failo atlikimo spartą"
 
@@ -4021,7 +3952,6 @@ msgid "Select an audio visualisation plugin..."
 msgstr "Pasirinkti muzikos vaizdo papildinį..."
 
 #: message;id_media_volume
-#, fuzzy
 msgid "Adjust the audio volume."
 msgstr "Derinti garsumą"
 
@@ -4042,9 +3972,8 @@ msgid "Look at all albums for this artist."
 msgstr ""
 
 #: message;id_musicbrainz_matches
-#, fuzzy
 msgid "Search for albums matching the selected file."
-msgstr "Ieškoti kitų pasirinkto failo kopijų."
+msgstr ""
 
 #: message;id_neighbours_chat message;id_search_chat message;id_transfers_chat
 #: message;id_uploads_chat
@@ -4132,23 +4061,20 @@ msgid "Switch to the next window pane"
 msgstr ""
 
 #: tip;id_next_pane
-#, fuzzy
 msgid "Next Pane"
-msgstr "Sekantis eilėje"
+msgstr ""
 
 #: message;id_open_downloads_folder
 msgid "Open my folder of completed Downloads"
 msgstr ""
 
 #: message;id_prev_pane
-#, fuzzy
 msgid "Switch back to the previous window pane"
-msgstr "Pereiti prie ankstesnio failo veikiančiame grojaraštyje."
+msgstr ""
 
 #: tip;id_prev_pane
-#, fuzzy
 msgid "Previous Pane"
-msgstr "Ankstesnis"
+msgstr ""
 
 #: message;id_path_copy
 msgid "Copy this path to clipboard."
@@ -4159,28 +4085,24 @@ msgid "Explore this path."
 msgstr ""
 
 #: message;id_scheduler_activate
-#, fuzzy
 msgid "Activates selected task(s) from the list."
-msgstr "Pašalinti iš išsiunčiamų failų sąrašo pasirinktą failą(-us)."
+msgstr ""
 
 #: message;id_scheduler_add
 msgid "Adds a new task to scheduler list."
 msgstr ""
 
 #: message;id_scheduler_deactivate
-#, fuzzy
 msgid "Deactivates selected tasks."
-msgstr "Jungtis prie pasirinktų tinklų."
+msgstr ""
 
 #: message;id_scheduler_edit
-#, fuzzy
 msgid "Edit the selected task..."
-msgstr "Taisyti pasirinktą saugos taisyklę..."
+msgstr ""
 
 #: message;id_scheduler_remove
-#, fuzzy
 msgid "Removes selected task(s) from the list."
-msgstr "Pašalinti pasirinktą failą(-us) iš sąrašo."
+msgstr ""
 
 #: message;id_scheduler_remove_all
 msgid "Removes all scheduled tasks."
@@ -4327,28 +4249,24 @@ msgid "Display a detailed system activity log."
 msgstr "Rodyti išsamų sistemos aktyvumo žurnalą."
 
 #: message;id_system_verbose_debug
-#, fuzzy
 msgid "Display all."
-msgstr "Rodyti legendą."
+msgstr ""
 
 #: message;id_system_verbose_error
-#, fuzzy
 msgid "Display errors only."
-msgstr "Rodyti legendą."
+msgstr ""
 
 #: message;id_system_verbose_info
-#, fuzzy
 msgid "Display infos and above."
-msgstr "Rodyti tinklelį."
+msgstr ""
 
 #: message;id_system_verbose_notice
 msgid "Display notices and above."
 msgstr ""
 
 #: message;id_system_verbose_warning
-#, fuzzy
 msgid "Display warnings and above."
-msgstr "Rodyti tinklelį."
+msgstr ""
 
 #: message;id_tab_connect
 msgid "Connect or disconnect from the network."
@@ -4539,9 +4457,8 @@ msgid "Show or hide the HIT MONITOR window."
 msgstr "Rodyti arba paslėpti „KREIPINIŲ MONITORIAUS“ langą."
 
 #: message;id_view_scheduler
-#, fuzzy
 msgid "Show or hide SCHEDULER window."
-msgstr "Rodyti ar paslėpti „APSAUGOS“ langą."
+msgstr ""
 
 #: message;id_view_search_monitor
 msgid "Show or hide the SEARCH MONITOR window."
@@ -4576,9 +4493,8 @@ msgid "Choose the web service to get more information about the selected file."
 msgstr "Pasirinkite paslaugą internete ir gaukite daugiau informacijos apie pasirinktą failą."
 
 #: message;id_webservices_musicbrainz
-#, fuzzy
 msgid "Search for the same artist songs using MusicBrainz service."
-msgstr "Ieškokite failo informacijos naudodamiesi ShareMonkey tarnyba."
+msgstr ""
 
 #: message;id_window_arrange
 msgid "Arrange icons at the bottom of the window"
@@ -5105,9 +5021,8 @@ msgid "Shareaza is checking the download for errors:"
 msgstr "„Shareaza“ ieško klaidų parsisiųstame faile:"
 
 #: string;8243
-#, fuzzy
 msgid "Upload ratio:"
-msgstr "Išsiuntimų sritis"
+msgstr ""
 
 #: string;8244
 msgid "Number of reviews:"
@@ -5266,9 +5181,8 @@ msgid "Untrusted"
 msgstr "Patikimas"
 
 #: string;8338
-#, fuzzy
 msgid "Free:"
-msgstr "Sukurtas:"
+msgstr ""
 
 #: string;8339
 msgid "This source has a free slot"
@@ -5387,9 +5301,8 @@ msgid "Are you sure you want to disconnect?"
 msgstr "Ar tikrai norite atsijungti?"
 
 #: string;16080
-#, fuzzy
 msgid "Would you like to always connect to this network?"
-msgstr "Jūsų kompiuteris nėra prijungtas prie tinklo."
+msgstr ""
 
 #: string;16081
 msgid "Sending query for \"%s\" to %s."
@@ -5492,9 +5405,8 @@ msgid "Hub neighbour %s won't accept us as a hub, closing connection."
 msgstr "Kaimynas-mazgas adresu %s nepriims mūsų kaip mazgo, nutraukiamas ryšys."
 
 #: string;16153
-#, fuzzy
 msgid "Accepted neighbour %s as a shielded leaf."
-msgstr "Kaimynas adresu %s ryšio užmezgimo metu grįžo į apsaugotos atšakos veikseną."
+msgstr ""
 
 #: string;16154
 msgid "Hub connection established, closing peer connections."
@@ -5985,7 +5897,6 @@ msgid "Push connection to %s established, waiting for handshake..."
 msgstr "Įstūmiantysis ryšys su %s užmegztas, laukiama patvirtinimo..."
 
 #: string;16329
-#, fuzzy
 msgid "Can't open \"%s\" to upload to host %s due to disk or file error."
 msgstr "Neįmanoma atverti „%s“ išsiuntimui adresu %s, disko/failo klaida."
 
@@ -6190,9 +6101,8 @@ msgid "Library Files"
 msgstr "Kolekcijos failai"
 
 #: string;16380
-#, fuzzy
 msgid "DC++ Guard"
-msgstr "eDonkey saugančioji"
+msgstr "DC++ saugančioji"
 
 #: string;16381
 msgid "IP lists and security rules do not apply to the update download: connecting to %s."
@@ -6419,14 +6329,12 @@ msgid "Gnutella Packets Lost"
 msgstr "Gnutella prarasti paketai"
 
 #: string;16528
-#, fuzzy
 msgid "Gnutella Incoming Queries"
-msgstr "Gnutella vietinės užklausos"
+msgstr ""
 
 #: string;16529
-#, fuzzy
 msgid "Gnutella Processed Queries"
-msgstr "Gnutella vietinės užklausos"
+msgstr ""
 
 #: string;16532
 msgid "Total TCP Receive Bandwidth"
@@ -6935,9 +6843,8 @@ msgid "eDonkey (HighID)"
 msgstr "eDonkey (aukštas ID)"
 
 #: string;17131
-#, fuzzy
 msgid "DC++ Hub Connection"
-msgstr "Susijungimai"
+msgstr ""
 
 #: string;17216
 msgid "Initiating connection to eDonkey server at %s..."
@@ -7100,9 +7007,8 @@ msgid "BitTorrent coupling with %s established for \"%s\"."
 msgstr "BitTorrent ryšys su adresatu %s užmegztas failui „%s“ siųstis."
 
 #: string;17480
-#, fuzzy
 msgid "BitTorrent coupling with %s requested an inactive file."
-msgstr "BitTorrent adresatas %s užklausė nežinomo failo."
+msgstr ""
 
 #: string;17481
 msgid "Received BitTorrent descriptor file: \"%s\""
@@ -7157,7 +7063,6 @@ msgid "Unable to create BitTorrent share file \"%s\"."
 msgstr "Neįmanoma sukurti BitTorrent bendrinto failo „%s“."
 
 #: string;17494
-#, fuzzy
 msgid "This torrent includes the file \"%s\", but Shareaza cannot find this file in your library. If possible, move the file to a shared folder and try again."
 msgstr "Šiam torrent failui priklauso failas „%s“, bet „Shareaza“ negali surasti šio failo Jūsų kolekcijoje. Jei įmanoma, perkelkite šį failą į bendrintus aplankus ir bandykite dar kartą."
 
@@ -7182,9 +7087,8 @@ msgid "Unable to communicate with tracker"
 msgstr "Neįmanoma susisiekti su sekliu."
 
 #: string;17503
-#, fuzzy
 msgid "Trying next tracker (%i of %i)"
-msgstr "Nesėkmingas bandymas — Bandomas kitas seklys (%i iš %i)"
+msgstr ""
 
 #: string;17505
 msgid "BitTorrent connection to %s was dropped."
@@ -7267,19 +7171,16 @@ msgid "You have made changes to the file size. Are you sure you want to change t
 msgstr "Jūs pakeitėte failo dydį. Ar tikrai norite jį pakeisti šiam parsisiunčiamam failui?"
 
 #: string;18512
-#, fuzzy
 msgid "Are you sure you want to cancel this download but save incomplete file(s)?"
-msgstr "Atšaukti siuntimą bet išsaugoti dalinį failą(-us)"
+msgstr ""
 
 #: string;18513
-#, fuzzy
 msgid "You have typed an %s hash value, however it is invalid. Please check it and try again."
-msgstr "Jūs įrašėte eDonkey maišos reikšmę, tačiau ji yra neteisinga. Pasitikrinkite ir mėginkite dar kartą."
+msgstr "Jūs įrašėte %s maišos reikšmę, tačiau ji yra neteisinga. Pasitikrinkite ir mėginkite dar kartą."
 
 #: string;18514
-#, fuzzy
 msgid "You have provided an %s hash value which is different to the one currently associated with this download. Are you sure you want to change the %s hash now?"
-msgstr "Jūs pateikėte SHA1 maišos reikšmę, kuri skiriasi nuo reikšmės, priskirtos šiam parsisiunčiamam failui. Ar tikrai įsitikinę, kad norite pakeisti SHA1 maišą?"
+msgstr "Jūs pateikėte %s maišos reikšmę, kuri skiriasi nuo reikšmės, priskirtos šiam parsisiunčiamam failui. Ar tikrai įsitikinę, kad norite pakeisti %s maišą?"
 
 #: string;18515
 msgid "The selected download item currently has some Task attached, please wait and do it later."
@@ -7298,7 +7199,6 @@ msgid "Unable to accept connections, URL unavailable."
 msgstr "Neįmanoma priimti susijungimų, nuoroda nepasiekiama."
 
 #: string;19105
-#, fuzzy
 msgid "Chat!"
 msgstr "Pokalbiai"
 
@@ -7608,9 +7508,8 @@ msgid "Failed to load metadata schemas. Please reinstall application."
 msgstr ""
 
 #: string;20248
-#, fuzzy
 msgid "You selected %u files. Are you sure?"
-msgstr "Jūs nenurodėte, kokius aplankus bendrinti. Ar tikrai tęsti?"
+msgstr ""
 
 #: string;20249
 msgid "Off"
@@ -7621,9 +7520,8 @@ msgid "Low"
 msgstr ""
 
 #: string;20251
-#, fuzzy
 msgid "Normal"
-msgstr "Įprastinė _veiksena"
+msgstr ""
 
 #: string;20252
 msgid "High"
@@ -7642,9 +7540,8 @@ msgid "Are you sure you want to remove all scheduled tasks? This cannot be undon
 msgstr ""
 
 #: string;20256
-#, fuzzy
 msgid "System: Start Shareaza"
-msgstr "Ieškoti P2P tinkle"
+msgstr ""
 
 #: string;20257
 msgid "Bandwidth: Full Speed"
@@ -8246,14 +8143,12 @@ msgid "Scan every completed file with AntiVirus"
 msgstr ""
 
 #: cdownloadssettingspage;control;5
-#, fuzzy
 msgid "Select AntiVirus:"
-msgstr "Šablonai:"
+msgstr ""
 
 #: cdownloadssettingspage;control;7
-#, fuzzy
 msgid "Number of Downloads"
-msgstr "Parsisiuntimų _skaičius:"
+msgstr "Parsisiuntimų _skaičius"
 
 #: cdownloadssettingspage;control;8
 msgid "Maximum Files:"
@@ -8268,9 +8163,8 @@ msgid "Transfers per File:"
 msgstr "Siuntimų failui:"
 
 #: cdownloadssettingspage;control;17
-#, fuzzy
 msgid "Limits"
-msgstr "Limitai:"
+msgstr "Limitai"
 
 #: cdownloadssettingspage;control;18
 msgid "Total Download Bandwidth:"
@@ -10154,7 +10048,6 @@ msgid "Action"
 msgstr "Veiksmas"
 
 #: cscheduletaskpage;control;10
-#, fuzzy
 msgid "eDoonkey2K"
 msgstr "eDonkey"
 
@@ -10395,14 +10288,12 @@ msgid "User"
 msgstr "Naudotojas"
 
 #: column;trigger
-#, fuzzy
 msgid "Trigger"
-msgstr "Dryžinė maiša"
+msgstr ""
 
 #: column;nextrun
-#, fuzzy
 msgid "NextRun"
-msgstr "Tolesnis"
+msgstr ""
 
 #~ msgid "Network (IP) Address|Content Filter"
 #~ msgstr "Tinklo (IP) adresas|Turinio filtras"

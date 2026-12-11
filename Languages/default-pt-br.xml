@@ -3115,7 +3115,7 @@ t		Alternativamente, você pode manualmente iniciar este download com o comando 
 		<string id="16377" value="Proteção HTTP"/>
 		<string id="16378" value="Host &quot;%s&quot; enviou um 416, sem fornecer alcances disponíveis. Fechando conexão."/>
 		<string id="16379" value="Arquivos da Biblioteca"/>
-		<string id="16380" value="DC++ Guard"/>
+		<string id="16380" value="Proteção DC++"/>
 		<string id="16381" value="Listas de IP e regras de segurança não se aplicam ao download da atualização: conectando a %s."/>
 		<string id="16384" value="Você tem certeza que você quer abrir o arquivo &quot;%s&quot; ?\n\nAlguns arquivos podem danificar seu computador. Certifique-se que você saiba o que o arquivo é antes de executá-lo."/>
 		<string id="16385" value="Você está prestes a modificar a metadata de %i arquivos. Você tem certeza que você quer continuar?"/>
@@ -3726,7 +3726,7 @@ pasta dos arquivos baixados a sua biblioteca agora?"/>
 			<control caption="Scan every completed file with AntiVirus"/>
 			<control caption="Select AntiVirus:"/>
 			<control/>
-			<control caption="Number of Downloads"/>
+			<control caption="Número de Downloads"/>
 			<control caption="Máximo de Arquivos:"/>
 			<control/>
 			<control/>
@@ -3736,7 +3736,7 @@ pasta dos arquivos baixados a sua biblioteca agora?"/>
 			<control caption="Transfers por Arq:"/>
 			<control/>
 			<control/>
-			<control caption="Limits"/>
+			<control caption="Limites"/>
 			<control caption="Total da Banda de Download:"/>
 			<control/>
 			<control caption="Tamanho Máximo da Fila:"/>

@@ -1204,14 +1204,14 @@
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="ファイルプロパティ(_P)"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual.Basic">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="アルバムを再生"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="削除(_D)"/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="ファイルプロパティ(_P)"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="アルバムプロパティ(_P)"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual">
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="アルバムを再生"/>
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="削除(_D)"/>
 			<separator/>
 			<item id="ID_LIBRARY_REBUILD" text="再構成(_B)"/>
@@ -1220,7 +1220,7 @@
 			<item id="ID_LIBRARY_FOLDER_NEW" text="新規フォルダ(_N)..."/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="ファイルプロパティ(_P)"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="アルバムプロパティ(_P)"/>
 		</menu>
 		<!-- LIBRARY VIEWS -->
 		<menu name="CLibraryTileView">
@@ -1299,7 +1299,7 @@
 		<menu name="CLibraryFileView.Virtual.Basic">
 			<item id="ID_LIBRARY_LAUNCH" text="開く・再生(_O)"/>
 			<item id="ID_LIBRARY_ENQUEUE" text="再生リストに追加(_Y)"/>
-			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
+			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="アルバムを再生"/>
 			<separator/>
 			<item id="ID_LIBRARY_SHARED_FILE" text="共有(_S)"/>
 			<separator/>
@@ -1715,8 +1715,8 @@
 				<icon res="252" width="32" height="32"/><gap size="8"/>
 				<heading align="middle">警 告   -   あ な た は フ ァ イ アー ウ ォ ー ル の 中 に い ま す</heading>
 				<newline gap="8" indent="42"/>
-				<text colour="FF0000">Shareaza has detected that you are behind a NAT router or firewall,
-				and are unable to receive connections from the Internet.  </text>
+				<text colour="FF0000">ShareazaはあなたがNATまたはファイアーウォールの背後に隠れていて、
+			  インターネットからの接続を受け付けることができないことを検出しました。 </text>
 				<text colour="FF0000" format="b">これはダウンロード性能やサーチ性能の著しい低下を意味します。</text>
 				<newline gap="6"/>
 				<link target="raza:command:ID_HELP_ROUTER">ここをクリックすればルータやファイアーウォールの設定法について知ることができます</link>
@@ -1726,8 +1726,8 @@
 				<icon res="252" width="32" height="32"/><gap size="8"/>
 				<heading align="middle">警 告   -   あ な た の Ｔ Ｃ Ｐ ポ ー ト は フ ァ イ アー ウ ォ ー ル に よ っ て 遮 断 さ れ て い ま す</heading>
 				<newline gap="8" indent="42"/>
-				<text colour="FF0000">Shareaza has detected that you are behind a NAT router or firewall,
-				and are unable to receive TCP connections from the Internet.  </text>
+				<text colour="FF0000">ShareazaはあなたがNATまたはファイアーウォールの背後に隠れていて、
+			  インターネットからのTCP接続を受け付けることができないことを検出しました。 </text>
 				<text colour="FF0000" format="b">これはダウンロード性能の著しい低下を意味します。</text>
 				<newline gap="6"/>
 				<link target="raza:command:ID_HELP_ROUTER">ここをクリックすればルータやファイアーウォールの設定法について知ることができます</link>
@@ -1737,8 +1737,8 @@
 				<icon res="252" width="32" height="32"/><gap size="8"/>
 				<heading align="middle">警 告   -   あ な た の Ｕ Ｄ Ｐ ポ ー ト は フ ァ イ アー ウ ォ ー ル に よ っ て 遮 断 さ れ て い ま す</heading>
 				<newline gap="8" indent="42"/>
-				<text colour="FF0000">Shareaza has detected that you are behind a NAT router or firewall,
-				and are unable to receive UDP messages from the Internet.  </text>
+				<text colour="FF0000">ShareazaはあなたがNATまたはファイアーウォールの背後に隠れていて、
+			  インターネットからのUDPメッセージを受け付けることができないことを検出しました。 </text>
 				<text colour="FF0000" format="b">これはサーチ性能の著しい低下を意味します。</text>
 				<newline gap="6"/>
 				<link target="raza:command:ID_HELP_ROUTER">ここをクリックすればルータやファイアーウォールの設定法について知ることができます</link>
@@ -1964,8 +1964,8 @@
 			</styles>
 			<text format="b">Shareaza設定マネージャへようこそ</text>
 			<newline gap="16"/>
-			<text>The Shareaza Settings Manager allows advanced users to completely customise 
-				how Shareaza works. The settings in the</text>
+			<text>Shareaza設定マネージャでは熟練したユーザがShareazaの挙動を思い通りに
+			カスタマイズすることが出来ます。</text>
 			<text format="b">インターネット</text>
 			<text>セクションの設定ではShareazaが分散型ピア・ツー・ピアネットワーク内で 他のユーザーとどのように対話するかの制御を行います。</text>
 			<newline gap="16" indent="16"/>
@@ -2088,14 +2088,14 @@
 		<document name="DownloadHelp.Select">
 			<text format="b">ダウンロード領域</text>
 			<newline gap="8"/>
-			<text>This is where files currently being downloaded are displayed. You can view
-			individual sources by expanding each file with the small + on the left.</text>
+			<text>ここは現在ダウンロード中のファイルが表示されるところです。左側にある+マークを
+		クリックすることで、それぞれのファイルのソースを確認することができます。</text>
 			<newline gap="8"/>
 			<text>Drag'n'Drop downloads higher in the list for priority, or onto Download Group 
 			tabs for better organisation (in Power Mode).</text>
 			<newline gap="16"/>
-			<text>You can also use this command to get help information on a specific download.
-			Simply select a download and choose this Help command again.</text>
+			<text>ダウンロードに関するヘルプ情報を得る為にこのコマンドを使用することが出来ます。
+		ダウンロードを選択した後で再びこのコマンドを実行して下さい。</text>
 		</document>
 		<document name="DownloadHelp.Seeding">
 			<text format="b">This Torrent is Seeding</text>
@@ -2106,36 +2106,35 @@
 		<document name="DownloadHelp.Completed">
 			<text format="b">このダウンロードは完了しました</text>
 			<newline gap="8"/>
-			<text>Shareaza has finished downloading this file, and has verified that it
-			is 100% correct. It has also moved the file to your downloads folder.</text>
+			<text>Shareazaはこのファイルのダウンロードを終了し、それが100%正常なもので
+		あることを確認しました。ファイルはダウンロードフォルダに移動しています。</text>
 		</document>
 		<document name="DownloadHelp.Moving">
 			<text format="b">このダウンロードは移動中です</text>
 			<newline gap="8"/>
-			<text>Shareaza has finished downloading this file, and has verified that
-			it is correct. It is currently being moved and/or unpacked to your downloads folder.</text>
+			<text>Shareazaはこのファイルのダウンロードを終了し、それが正常なものである
+		ことを確認しました。現在このファイルはダウンロードフォルダに移動/解凍中です。</text>
 		</document>
 		<document name="DownloadHelp.Paused">
 			<text format="b">このダウンロードは一時停止しています</text>
 			<newline gap="8"/>
-			<text>You have paused this download. If you want it to resume downloading, you
-			can click the '</text><text format="b">再開</text><text>'コマンドをクリックして下さい。</text>
+			<text>このダウンロードを一時停止しています。もし再びダウンロードを再開したい
+		場合は'</text><text format="b">再開</text><text>'コマンドをクリックして下さい。</text>
 		</document>
 		<document name="DownloadHelp.DiskFull">
 			<text format="b">ディスクの空き容量が足りません</text>
 			<newline gap="8"/>
-			<text>Shareaza has paused this download automatically because the hard disk
-			appears to be full, or the download file cannot be written to. If you wish
-			to continue downloading, please free some space on your hard disk and/or check
-			to make sure the incomplete file folder is accessible, and then resume the
-			download.</text>
+			<text>ハードディスクに空き容量がないか、ファイルに書き込めなかった為Shareaza
+		は自動的にダウンロードを中止しました。ダウンロードを続けたいのであれば、ハード
+		ディスク上の適当なファイルを削除して十分な空き容量を確保するか、未完了ファイル
+		が確実にアクセス可能になるように設定してからダウンロードを再開して下さい。</text>
 		</document>
 		<document name="DownloadHelp.Verifying">
 			<text format="b">このダウンロードは検査中です</text>
 			<newline gap="8"/>
-			<text>This download has finished, and Shareaza is now checking it to ensure
-			that it is exactly the same as the original file. If any damaged parts are
-			found, Shareaza will repair them automatically.</text>
+			<text>このダウンロードは終了しました。Shareazaは現在そのファイルをチェックして
+		オリジナルのファイルと同一のものであるか検査しています。何らかの破損部分を発見
+		した場合、Shareazaは自動的にそれを修復します。</text>
 		</document>
 		<document name="DownloadHelp.Downloading">
 			<text format="b">このダウンロードはアクティブです!</text>
@@ -2148,57 +2147,56 @@
 		<document name="DownloadHelp.Pending">
 			<text format="b">このダウンロードは保留中です</text>
 			<newline gap="8"/>
-			<text>This download is waiting for someone to start uploading.
-			Shareaza is ready to start downloading this file, but no-one is sending it at
-			the moment. You are probably waiting in other user's queues, and the download
-			may start transferring at any time. You can examine the individual sources to 
-			see each queue you are waiting in. If you are sharing files yourself, it may
-			improve the chances of a download transfer starting quickly.</text>
+			<text>このダウンロードはアップロードが始まるのを待機しています。
+		Shareazaはこのファイルをダウンロードする準備が出来ていますが、現状では誰も
+		データを送信していません。恐らくキュー内で順番待ちをしていて、適時ダウンロードが
+		開始されるでしょう。順番待ちしているキューを確認するにはここのソースを参照して下さい。
+		あなた自身も何らかのファイルを共有しているなら、ダウンロードの転送が開始される機会が
+		増える可能性があります。</text>
 		</document>
 		<document name="DownloadHelp.Queued">
 			<text format="b">このダウンロードはキュー(順番待ち)状態です</text>
 			<newline gap="8"/>
-			<text>This download is waiting for some of your other downloads to complete.
-			Your download settings limit the number of downloads which may be active at
-			any given time, to ensure that each download gets a good share of the available
-			bandwidth. You can change these settings via Tools, Shareaza Settings.
-			Alternatively, you may manually start this download with the resume command.</text>
+			<text>このダウンロードは現在進行中の他のダウンロードが完了するのを待機しています。
+		ダウンロード設定によっては、それぞれのダウンロードがよりよい帯域を得ることを保証する
+		為に、随時アクティブなダウンロード数が制限される可能性があります。
+		Shareaza設定のツールを利用してこれらの設定を変更することが出来ます。
+		或いは再開コマンドでこのダウンロードを手動で開始することも出来ます。</text>
 		</document>
 		<document name="DownloadHelp.Searching">
 			<text format="b">このダウンロードは検索中です</text>
 			<newline gap="8"/>
-			<text>There are no known sources for this download, so Shareaza is searching
-			all connected P2P networks for new sources. Once sources are found, the
-			download will start automatically. Shareaza searches for sources automatically,
-			however you can speed up the process using the</text>
+			<text>このダウンロード用の既知のソースが見つからない為、Shareazaは新しいソースを
+		得る為に接続している全てのP2Pネットワークを検索しています。ソースを見つけることが
+		出来ればダウンロードは自動的に再開されます。Shareazaは自動的にソースを検索しますが、</text>
 			<text format="b">追加ソースを検索</text><text>コマンドを使用することで
 		そのプロセスを迅速にすることが出来ます。</text>
 			<newline gap="8"/>
-			<text>Unfortunately in many cases there may be no users online who have the
-			file you are looking for. The only course of action here is to wait for
-			someone to come online, or cancel it and try to find a similar file which is
-			more widely available.</text>
+			<text>しかしながら、多くの場合探しているファイルを所有するユーザがオンライン上に
+		いないことが多いでしょう。このような場合に行える唯一のやり方は、誰かがそのファイルを
+		共有してオンラインになるのを待つか、よりダウンロード可能なユーザが多い、似たような
+		ファイルを探すことしかありません。</text>
 		</document>
 		<document name="DownloadHelp.Creating">
 			<text format="b">このダウンロードは作成中です</text>
 			<newline gap="8"/>
-			<text>Shareaza is pre-allocating a file in which to store this download, to
-			save time later.</text>
+			<text>Shareazaは時間を節約する為に、このダウンロードを格納するためのファイル領域を
+		事前割り当てしています。</text>
 		</document>
 		<document name="DownloadHelp.Tracker">
 			<text format="b">BitTorrentトラッカーがダウンしています</text>
 			<newline gap="8"/>
-			<text>The BitTorrent tracker server for this download appears to be
-			down or malfunctioning. Shareaza is unable to contact it to receive
-			a list of peers.</text>
+			<text>このダウンロード用のBitTorrentトラッカーサーバがダウンしているか、誤動作
+		している可能性があります。Shareazaはダウンロード中のピアのリストを受信する為に
+		BitTorrentトラッカーと接続することが出来ません。</text>
 		</document>
 		<!-- Upload help documents -->
 		<document name="UploadHelp">
 			<text format="b">アップロード領域</text>
 			<newline gap="8"/>
-			<text>This is where queues and uploads are displayed. You can expand each queue
-			with the small + on the left, and filter what is displayed with the button on the
-			right of the window's toolbar.</text>
+			<text>ここはキュー(順番待ち)とアップロードが表示されるところです。左側にある+マークを
+		クリックすることでそれぞれのキューを確認したり、ウィンドウツールバー上の右側にあるボタンで
+		フィルタリングしたり出来ます。</text>
 		</document>
 		<!-- General help documents -->
 		<document name="GeneralHelp.DiskSpace">
@@ -2206,47 +2204,46 @@
 			<newline gap="8"/>
 			<text>Shareazaが使用するディスクの残り容量が少なくなっています。</text>
 			<newline gap="8"/>
-			<text>You should always attempt to keep a reasonable amount of disk space free. Programs 
-			can become unstable if the drives become full, and temporary files may be lost. You should 
-			run a disk clean-up, delete unwanted files, or uninstall software you no longer need.</text>
+			<text>ダウンロードに十分なディスク容量を常時確保しておくべきです。ドライブが一杯になれば
+		プログラムが不安定になり、一時ファイルが失われる可能性があります。ディスククリーンアップを行ったり、
+		不必要なファイルの削除や使用しないソフトウェアをアンインストールする等して空き容量を確保して下さい。</text>
 		</document>
 		<document name="GeneralHelp.DiskWriteFail">
 			<text format="b">指定されたディレクトリに書き込めません</text>
 			<newline gap="8"/>
 			<text>Shareazaが指定されたディスク又はディレクトリに書き込むことが出来ませんでした。</text>
 			<newline gap="8"/>
-			<text>A network drive may have been disconnected, or you may not have write permission 
-			to a selected directory. Please check directories and permissions, or change the
-			temporary files location.</text>
+			<text>ネットワークドライブが切断されていたり、指定されたディレクトリが読み込み専用になっている
+		可能性があります。ディレクトリのパーミッションを確認するか、一時ファイルの保存場所を変更して下さい。</text>
 		</document>
 		<document name="GeneralHelp.ConnectionFail">
 			<text format="b">インターネット接続が失われました</text>
 			<newline gap="8"/>
 			<text>Windowsから利用可能なインターネット接続が無いという報告を受けました。</text>
 			<newline gap="8"/>
-			<text>It is likely that a modem or router has dropped, meaning the internet cannot
-			be accessed. You may need to manually re-connect or reset your connection.</text>
+			<text>考えられる原因はルータやモデムが落ちていてインターネットにアクセスできないことです。
+		手動で再接続するか、接続をリセットする必要があります。</text>
 			<newline gap="8"/>
 			<text>Shareazaは全てのキャッシュ済みホストの損失を避ける為、接続試行を中止しています。</text>
 		</document>
 		<document name="GeneralHelp.AdultFilter">
 			<text format="b">18禁フィルタが有効になっています</text>
 			<newline gap="8"/>
-			<text>Please note that (as with any automated filter) it may not be 100% effective at
-			screening content. It is designed simply to filter out excess unwanted results, rather than 
-			as a 100% safe block.</text>
+			<text>(他の全ての自動フィルタと同じように)このフィルタはアダルトな内容を100%フィルタリングする
+		とは限りません。100%安全にブロックするというよりも、むしろ単に必要でない検索結果をフィルタに
+		かけるように設計されています。</text>
 			<newline gap="8"/>
 			<text>(P2Pファイル共有を含む)子供達のインターネットの使用は保護者の監視下で行われるべきです。</text>
 		</document>
 		<document name="GeneralHelp.BadTorrentEncoding">
 			<text format="b">このTorrentにはエンコードエラーが存在します</text>
 			<newline gap="8"/>
-			<text>Windows has reported a translation fault while decoding text in this torrent. It is
-			possible that the torrent is corrupt, or just incorrectly encoded. The torrent may
-			still download properly, although some file names could be incorrect.</text>
+			<text>WindowsがこのTorrent内のテキストのデコード中にトランスレーションを失敗しました。
+		考えられる原因はTorrentが破損しているか、正常にエンコードされていないことです。
+		ファイル名は正常でないものの、Torrentは適切にダウンロードされる可能性があります。</text>
 			<newline gap="8"/>
-			<text>Most torrent creation programs should allow you to repair this torrent, which
-			will ensure it works properly in all BitTorrent applications.</text>
+			<text>全てのBitTorrentアプリケーションで適切に動作するのを確実にするには、
+		Torrent生成アプリケーションでこのTorrentを修復するべきです。</text>
 			<newline gap="8"/>
 			<link target="raza:command:ID_HELP_TORRENT">ここで追加のヘルプを参照</link>
 			<text>するか、Torrentを修復するソフトウェアをダウンロードして下さい。</text>
@@ -2254,11 +2251,11 @@
 		<document name="GeneralHelp.DonkeyServerList">
 			<text format="b">eDonkeyサーバーリストが空です</text>
 			<newline gap="8"/>
-			<text>There are no servers in your eDonkey server list. You need to download an
-			up to date server list (met file) to connect to ED2K.</text>
+			<text>eDonkey2000サーバーリスト内にサーバーがありません。eD2Kに接続するには最新の
+		サーバーリスト(metファイル)をダウンロードする必要があります。</text>
 			<newline gap="8"/>
-			<text>You can download a server list from the ed2k setting page, or the discovery
-			services window. (Press F9 to open the discovery services window)</text>
+			<text>eD2K設定ページかディスカバリサービスウィンドウでサーバーリストをダウンロードすることが出来ます。
+		(F9を押せばディスカバリサービスウィンドウを開けます)</text>
 		</document>
 		<document name="GeneralHelp.UploadWarning">
 			<text format="b">アップロードを制限すればダウンロード速度が遅くなる可能性があります</text>
@@ -2266,25 +2263,24 @@
 			<text>Several networks Shareaza connects to enforce ratios, limit uploads to
 			clients that do not share, or simply preference uploading to known sharers.</text>
 			<newline/>
-			<text>Fortunately, broadband DSL connections are like a two-lane highway: you have
-			separate allocations for upload and download. If your client is properly configured, 
-			you should be able to upload at a good rate while retaining full download capacity.</text>
+			<text>ブロードバンドのDSL接続は2車線の高速道路に似ていて、アップロード用とダウンロード用で別々に
+		帯域を割り当てることができます。クライアントが適切に設定されていれば、完全なダウンロード速度を確保しつつ、
+		より良いアップロード速度が得られます。</text>
 			<newline gap="8"/>
-			<text>By default, your upload limit is set to about 85% of available upstream bandwidth,
-			while downloads are unlimited. That configuration should give you the fastest possible 
-			downloads that are available.</text>
+			<text>デフォルトではダウンロードは無制限で、アップロード速度は利用可能なアップロード帯域の85%に設定されています。
+		この設定で可能な限り高速なダウンロード速度を得ることができるでしょう。</text>
 		</document>
 		<!-- Search help documents -->
 		<document name="SearchHelp.BadSearch1">
 			<text format="b">別の検索文字列を入力して下さい</text>
 			<newline gap="8"/>
-			<text>This search is poorly formatted, and may not function correctly. 
-			Searches should include several terms where possible, and should specify a schema 
-			(file type). Furthermore, searches must not be limited to numbers or negative
-			terms only, and you should avoid overly general queries.</text>
+			<text>この検索文字列は不十分で、正しく検索できない可能性があります。
+		検索キーワードは可能であれば複数入力し、ファイルの種類を指定しておくべきです。
+		さらに、キーワードは数字は否定キーワードのみであってはなりません。そして非常に
+		一般的なキーワードを避けるべきです。</text>
 			<newline gap="8"/>
-			<text>Most clients on the network will ignore a search for all MP3 files, for example, 
-			because it is not specific enough, and would generate too many results.</text>
+			<text>例えば、非常に多くの検索結果が発生するため、ネットワーク上の殆どのクライアントは
+		MP3ファイルを全て検索するような検索指定を無視します。</text>
 		</document>
 		<document name="SearchHelp.BadSearch2">
 			<text format="b">別の検索文字列を入力して下さい</text>
@@ -2292,9 +2288,8 @@
 			<text>This search does not contain enough terms to function properly. All searches need
 			a minimum number of valid, alphabetic characters to be able to start.</text>
 			<newline gap="8"/>
-			<text>While common file extensions (and numbers) can be searched for, you must enter
-			other terms as well when creating the search. Punctuation and wildcards are not used 
-			in searches, just the text you enter.</text>
+			<text>検索時には一般的なファイル拡張子(と数字)だけでなく、他の検索キーワードも
+		入力しなければなりません。句読点とワイルドカードは検索文字列内では使用されません。</text>
 		</document>
 		<document name="SearchHelp.BadSearch3">
 			<text format="b">別の検索文字列を入力して下さい</text>
@@ -2302,24 +2297,22 @@
 			<text>This search seems to contain only common file extensions, or no searchable
 			words.</text>
 			<newline gap="8"/>
-			<text>If you are having trouble creating searches, keep in mind that it's quite similar
-			to a web search. Specific terms or phrases are best- Unique names, titles and
-			keywords.</text>
+			<text>検索キーワードの指定に何か問題がありましたら、それがウェブ検索と全く同じであることを
+		思い出してください。あなたが欲しいファイルを特定できるような単語やフレーズを指定して下さい。</text>
 			<newline gap="8"/>
-			<text>General terms cannot be searched for efficiently and may result in poor
-			search performance, as well as high bandwidth use during searches.</text>
+			<text>一般的すぎるキーワードは効果的に検索できず、検索効率も悪くなり、検索時に大きな
+		帯域幅を使用することになります。</text>
 			<newline gap="8"/>
 			<text>追加詳細はShareazaウェブサイトを参照して下さい。</text>
 		</document>
 		<document name="SearchHelp.AdultSearch">
 			<text format="b">この検索は出来ません</text>
 			<newline gap="8"/>
-			<text>The specified search would probably return a large number of results with adult 
-			content, and this has been turned off in the settings. You should either re-phrase the 
-			search, or disable the filter.</text>
+			<text>指定された検索は成人向けの内容を含む検索結果になる可能性があるため、設定により
+		キャンセルされました。別の検索文字列を指定するか、フィルタを無効にして下さい。</text>
 			<newline gap="8"/>
-			<text>To disable the filter, go into Tools &gt; Settings &gt; General and uncheck the
-			adult content filter.</text>
+			<text>フィルタを無効にするにはツール &gt; Shareaza設定 &gt; 一般で18禁フィルタの
+		チェックを外して下さい。</text>
 		</document>
 		<!-- Share help documents -->
 		<document name="ShareHelp.AlreadyShared">
@@ -2332,26 +2325,26 @@
 		<document name="ShareHelp.BadShare">
 			<text format="b">このフォルダは共有すべきではありません</text>
 			<newline gap="8"/>
-			<text>This folder is (or contains) a system folder. Sharing this folder is not
-			recommended, since most of the files in it are of no use to other people.</text>
+			<text>このフォルダ(又はこのフォルダに含まれるフォルダ)はシステムフォルダです。
+		他の殆どの人にとってそれらに含まれるファイルの大部分が無駄である為、 このフォルダを共有すべきではありません。</text>
 			<newline gap="8"/>
-			<text>Folders such as the Windows directory, Program Files, and similar folders
-			do not usually contain files suitable for sharing. Any files of interest would be in
-			sub-folders located</text><text format="i">内部に</text><text>these folders.
-			Please share those instead.</text>
+			<text>WindowsディレクトリやProgram Filesディレクトリ、そしてそれと同じようなシステムフォルダは共有するのに
+		適当なファイルを含んでいません。
+		恐らく共有に値するような全てのファイルは、これらのフォルダの</text><text format="i">内部に</text><text>位置するサブフォルダに存在するはずです。
+		替わりにそれらを共有するようにして下さい。</text>
 			<newline gap="8"/>
-			<text>The Shareaza 'incomplete' folder should also not be shared through the
-			library, since attempting to hash downloads in progress may impact on performance.</text>
+			<text>進行中のダウンロードをハッシュしようとしてパフォーマンスに重大な影響を与える可能性があるため、
+		Shareazaの"incomplete"フォルダもまたライブラリを通して共有すべきではありません。</text>
 		</document>
 	</documents>
 	<!-- Localised Command Tip Text. The "message" is displayed in the status bar, while the "tip" is shown in a tooltip -->
 	<commandTips>
 		<tip id="AFX_IDS_APP_TITLE" message="Shareaza"/>
-		<tip id="AFX_IDS_IDLEMESSAGE" message="Ready"/>
+		<tip id="AFX_IDS_IDLEMESSAGE" message="準備完了"/>
 		<tip id="AFX_IDS_MDICHILD" message="Activate this window"/>
 		<tip id="AFX_IDS_PREVIEW_CLOSE" message="Close print preview mode" tip="Cancel Preview"/>
 		<tip id="AFX_IDS_SCCLOSE" message="Close the active window and prompts to save the documents"/>
-		<tip id="AFX_IDS_SCMAXIMIZE" message="Enlarge the window to full size"/>
+		<tip id="AFX_IDS_SCMAXIMIZE" message="アクティブウィンドウを最大化します"/>
 		<tip id="AFX_IDS_SCMINIMIZE" message="Reduce the window to an icon"/>
 		<tip id="AFX_IDS_SCMOVE" message="Change the window position"/>
 		<tip id="AFX_IDS_SCNEXTWINDOW" message="Switch to the next document window"/>
@@ -2429,7 +2422,7 @@
 		<tip id="ID_DOWNLOADS_SHOW_SOURCES" message="現在使用されていないソースを表示します"/>
 		<tip id="ID_DOWNLOADS_SOURCES" message="選択したダウンロード用のソースを更に検索します"/>
 		<tip id="ID_DOWNLOADS_URL" message="選択したダウンロードへURLソースを追加します..."/>
-		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="View reviews for the selected download."/>
+		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="選択したダウンロードのレビューを表示します"/>
 		<tip id="ID_HELP_ABOUT" message="Shareazaのアバウトダイアログを表示します..."/>
 		<tip id="ID_HELP_CODEC" message="コーデックとビデオの諸問題について"/>
 		<tip id="ID_HELP_FAQ" message="Shareaza FAQを表示します"/>
@@ -2460,7 +2453,7 @@
 		<tip id="ID_HOSTCACHE_G2_CACHE" message="Gnutella2キャッシュホストを表示します"/>
 		<tip id="ID_HOSTCACHE_G2_HORIZON" message="Gnutella2水平ハブを表示します"/>
 		<tip id="ID_HOSTCACHE_IMPORT" message="&quot;server.met&quot; ファイルのような既知ホストのリストをインポートします..."/>
-		<tip id="ID_HOSTCACHE_KAD_CACHE" message="Show Kademlia cached hosts."/>
+		<tip id="ID_HOSTCACHE_KAD_CACHE" message="Kademliaキャッシュホストを表示します"/>
 		<tip id="ID_HOSTCACHE_PRIORITY" message="他のサーバの前にこのサーバへの接続を試行します"/>
 		<tip id="ID_HOSTCACHE_REMOVE" message="ホストキャッシュから選択したホストを削除します"/>
 		<tip id="ID_IMPORT_DOWNLOADS" message="Import eMule partial downloads..."/>
@@ -2531,7 +2524,7 @@
 		<tip id="ID_MEDIA_PAUSE" message="メディアファイルの再生を一時停止します" tip="一時停止"/>
 		<tip id="ID_MEDIA_PLAY" message="現在のメディアファイルを再生します" tip="再生"/>
 		<tip id="ID_MEDIA_PLAYLIST" message="再生リストエディタを表示・非表示します"/>
-		<tip id="ID_MEDIA_POSITION" message="Seek to a position in the media file." tip="Seek"/>
+		<tip id="ID_MEDIA_POSITION" message="メディアファイル内の指定した位置に移動します" tip="Seek"/>
 		<tip id="ID_MEDIA_PREVIOUS" message="現在の再生リスト内の前のファイルに戻ります" tip="前のファイル"/>
 		<tip id="ID_MEDIA_PROPERTIES" message="View and edit the properties of the selected files."/>
 		<tip id="ID_MEDIA_RANDOM" message="現在の再生リストをランダム(シャッフル)モードに切り替えます"/>
@@ -2546,11 +2539,11 @@
 		<tip id="ID_MEDIA_SIZE_ONE" message="ビデオ画像をオリジナルサイズで表示します"/>
 		<tip id="ID_MEDIA_SIZE_THREE" message="ビデオ画像をオリジナルサイズの3倍に拡大して表示します"/>
 		<tip id="ID_MEDIA_SIZE_TWO" message="ビデオ画像をオリジナルサイズの2倍に拡大して表示します"/>
-		<tip id="ID_MEDIA_SPEED" message="Adjust the speed of the media file." tip="速度"/>
+		<tip id="ID_MEDIA_SPEED" message="メディアファイルの再生速度を調節します" tip="速度"/>
 		<tip id="ID_MEDIA_STATUS" message="メディアステータスラインを表示・非表示します"/>
 		<tip id="ID_MEDIA_STOP" message="再生中のメディアファイルを停止します" tip="停止"/>
 		<tip id="ID_MEDIA_VIS" message="オーディオの視覚化プラグインを選択します..."/>
-		<tip id="ID_MEDIA_VOLUME" message="Adjust the audio volume." tip="Volume"/>
+		<tip id="ID_MEDIA_VOLUME" message="オーディオ音声を調節します" tip="Volume"/>
 		<tip id="ID_MEDIA_ZOOM" message="ズームとアスペクト比設定を調整します"/>
 		<tip id="ID_MONITOR_CLOSE" message="モニタウィンドウを閉じます"/>
 		<tip id="ID_MUSICBRAINZ_ALBUMS" message="Look at all albums for this artist."/>
@@ -3065,7 +3058,7 @@
 		<string id="16326" value="アップロードホスト %s は異なるSHA1の &quot;%s&quot; を要求しました"/>
 		<string id="16327" value="ビジー状態でクライアントがキューをサポートしていない為、&quot;%s&quot; の%sへのアップロードを拒否しています(%s)"/>
 		<string id="16328" value="%s へのプッシュ接続が確立されました。ハンドシェイクを待機しています..."/>
-		<string id="16329" value="Can't open &quot;%s&quot; to upload to host %s due to disk or file error."/>
+		<string id="16329" value="&quot;%s&quot; をホスト %sへアップロードする為に開くことが出来ませんでした。ディスク/ファイルエラーです"/>
 		<string id="16330" value="アップロード範囲 %I64i-%I64i (&quot;%s&quot;) をホスト %sへ送信中です(%s)"/>
 		<string id="16331" value="&quot;%s&quot; の部品を %s へアップロード終了しました"/>
 		<string id="16332" value="%s からの入力接続はHTTPアップロード要求です"/>
@@ -3116,7 +3109,7 @@
 		<string id="16377" value="HTTPガード"/>
 		<string id="16378" value="Host &quot;%s&quot; sent a 416, without providing available ranges. Closing connection."/>
 		<string id="16379" value="ライブラリファイル"/>
-		<string id="16380" value="DC++ Guard"/>
+		<string id="16380" value="DC++ガード"/>
 		<string id="16381" value="IPリストとセキュリティ規則はアップデートのダウンロードには適用されません: %s に接続しています"/>
 		<string id="16384" value="ファイル &quot;%s&quot; を開いてよろしいですか?\n\nファイルがコンピュータに有害であることもあります。  ファイルを開く前に安全であるか確認して下さい"/>
 		<string id="16385" value="%i ファイルのメタデータを改変しようとしています。 続けて宜しいですか?"/>
@@ -3388,8 +3381,8 @@
 		<string id="18510" value="このダウンロードを完了済みとして再検証しますか?　ファイル全体が考慮され、Shareazaは検証に成功する部分を受け付け、検証に失敗する部分を再ダウンロードします"/>
 		<string id="18511" value="ファイルサイズの変更が行われました。 本当にこのダウンロードのファイルサイズを変更して宜しいですか?"/>
 		<string id="18512" value="Are you sure you want to cancel this download but save incomplete file(s)?"/>
-		<string id="18513" value="You have typed an %s hash value, however it is invalid. Please check it and try again."/>
-		<string id="18514" value="You have provided an %s hash value which is different to the one currently associated with this download. Are you sure you want to change the %s hash now?"/>
+		<string id="18513" value="%sハッシュ値を入力しましたが、この値は無効です。正確な値かどうか確認して再試行して下さい"/>
+		<string id="18514" value="現在このダウンロードと関連づけられているものとは異なる%sハッシュ値を与えました。 本当に%sハッシュを変更して宜しいですか?"/>
 		<string id="18515" value="The selected download item currently has some Task attached, please wait and do it later."/>
 		<string id="19000" value="リモートアクセスが無効になりました"/>
 		<string id="19001" value="ユーザー名とパスワードを入力しなければなりません"/>
@@ -3723,7 +3716,7 @@
 			<control caption="Scan every completed file with AntiVirus"/>
 			<control caption="Select AntiVirus:"/>
 			<control/>
-			<control caption="Number of Downloads"/>
+			<control caption="ダウンロード数(_N)"/>
 			<control caption="最大ファイル数:"/>
 			<control/>
 			<control/>
@@ -3733,7 +3726,7 @@
 			<control caption="転送/ファイル:"/>
 			<control/>
 			<control/>
-			<control caption="Limits"/>
+			<control caption="制限(_L)"/>
 			<control caption="総ダウンロード帯域幅:"/>
 			<control/>
 			<control caption="最大キュー数:"/>
@@ -4697,7 +4690,7 @@
 			<control/>
 			<control caption="Gnutella1"/>
 			<control caption="Gnutella2"/>
-			<control caption="eDoonkey2K"/>
+			<control caption="eDonkey2000"/>
 			<control caption="DC++"/>
 			<control caption="BitTorrent"/>
 			<control caption="Select the event type:"/>

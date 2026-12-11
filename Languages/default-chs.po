@@ -5172,9 +5172,8 @@ msgid "Untrusted"
 msgstr "未受信任"
 
 #: string;8338
-#, fuzzy
 msgid "Free:"
-msgstr "已经创建:"
+msgstr ""
 
 #: string;8339
 msgid "This source has a free slot"
@@ -5397,9 +5396,8 @@ msgid "Hub neighbour %s won't accept us as a hub, closing connection."
 msgstr "集端网络的 %s 主机不认可我们为集端，正在关闭连接。"
 
 #: string;16153
-#, fuzzy
 msgid "Accepted neighbour %s as a shielded leaf."
-msgstr "到邻居 %s 主机的连接失败使得退回到屏蔽子端模式。"
+msgstr ""
 
 #: string;16154
 msgid "Hub connection established, closing peer connections."
@@ -6094,9 +6092,8 @@ msgid "Library Files"
 msgstr "库文件"
 
 #: string;16380
-#, fuzzy
 msgid "DC++ Guard"
-msgstr "eDonkey 保护"
+msgstr "DC++ 保护"
 
 #: string;16381
 msgid "IP lists and security rules do not apply to the update download: connecting to %s."
@@ -6323,14 +6320,12 @@ msgid "Gnutella Packets Lost"
 msgstr "丢失的 Gnutella 数据包"
 
 #: string;16528
-#, fuzzy
 msgid "Gnutella Incoming Queries"
-msgstr "Gnutella 本地查询"
+msgstr ""
 
 #: string;16529
-#, fuzzy
 msgid "Gnutella Processed Queries"
-msgstr "Gnutella 本地查询"
+msgstr ""
 
 #: string;16532
 msgid "Total TCP Receive Bandwidth"
@@ -6839,9 +6834,8 @@ msgid "eDonkey (HighID)"
 msgstr "edonkey (HighID)"
 
 #: string;17131
-#, fuzzy
 msgid "DC++ Hub Connection"
-msgstr "连接"
+msgstr ""
 
 #: string;17216
 msgid "Initiating connection to eDonkey server at %s..."

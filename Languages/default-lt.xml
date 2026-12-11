@@ -1208,7 +1208,7 @@
 			<item id="ID_LIBRARY_FOLDER_DELETE" text="_Trinti"/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="Failo _ypatybės"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Alb_umo ypatybės"/>
 		</menu>
 		<menu name="CLibraryTree.Virtual">
 			<item id="ID_LIBRARY_FOLDER_ENQUEUE" text="Play _Album"/>
@@ -1220,7 +1220,7 @@
 			<item id="ID_LIBRARY_FOLDER_NEW" text="_Naujas katalogas..."/>
 			<separator/>
 			<item id="ID_LIBRARY_FOLDER_FILE_PROPERTIES" text="Failo _ypatybės"/>
-			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Album _Properties"/>
+			<item id="ID_LIBRARY_FOLDER_PROPERTIES" text="Alb_umo ypatybės"/>
 		</menu>
 		<!-- LIBRARY VIEWS -->
 		<menu name="CLibraryTileView">
@@ -1715,8 +1715,8 @@
 				<icon res="252" width="32" height="32"/><gap size="8"/>
 				<heading align="middle">Į S P Ė J I M A S   -   J Ū S   E S A T E   U Ž   U Ž K A R D O S</heading>
 				<newline gap="8" indent="42"/>
-				<text colour="FF0000">Shareaza has detected that you are behind a NAT router or firewall,
-				and are unable to receive connections from the Internet.  </text>
+				<text colour="FF0000">„Shareaza“ nustatė, kad jūs esate už NAT maršrutizatoriaus ar užkardos,
+			ir negali priimti susijungimų iš Interneto.  </text>
 				<text colour="FF0000" format="b">Tai gali sumažinti atsisiuntimų našumą.</text>
 				<newline gap="6"/>
 				<link target="raza:command:ID_HELP_ROUTER">Paspauskite čia, jei norite sužinoti, kaip suderinti savo maršrutizatorių ar užkardą</link>
@@ -1726,8 +1726,8 @@
 				<icon res="252" width="32" height="32"/><gap size="8"/>
 				<heading align="middle">Į S P Ė J I M A S   -   J Ū S Ų   T C P   P R I E V A D A S   N E P A S I E K I A M A S</heading>
 				<newline gap="8" indent="42"/>
-				<text colour="FF0000">Shareaza has detected that you are behind a NAT router or firewall,
-				and are unable to receive TCP connections from the Internet.  </text>
+				<text colour="FF0000">„Shareaza“ nustatė, kad jūs esate už NAT maršrutizatoriaus ar užkardos,
+			ir negali priimti TCP susijungimų iš Interneto.  </text>
 				<text colour="FF0000" format="b">Tai gali sumažinti atsisiuntimų našumą.</text>
 				<newline gap="6"/>
 				<link target="raza:command:ID_HELP_ROUTER">Paspauskite čia, jei norite sužinoti, kaip suderinti savo maršrutizatorių ar užkardą</link>
@@ -1737,8 +1737,8 @@
 				<icon res="252" width="32" height="32"/><gap size="8"/>
 				<heading align="middle">Į S P Ė J I M A S   -   J Ū S Ų   U D P   P R I E V A D A S   N E P A S I E K I A M A S</heading>
 				<newline gap="8" indent="42"/>
-				<text colour="FF0000">Shareaza has detected that you are behind a NAT router or firewall,
-				and are unable to receive UDP messages from the Internet.  </text>
+				<text colour="FF0000">„Shareaza“ nustatė, kad jūs esate už NAT maršrutizatoriaus ar užkardos,
+			ir negali priimti UDP susijungimų iš Interneto.  </text>
 				<text colour="FF0000" format="b">Tai gali sumažinti atsisiuntimų našumą.</text>
 				<newline gap="6"/>
 				<link target="raza:command:ID_HELP_ROUTER">Paspauskite čia, jei norite sužinoti, kaip suderinti savo maršrutizatorių ar užkardą</link>
@@ -1964,8 +1964,8 @@
 			</styles>
 			<text format="b">Sveiki. Čia „Shareaza“ nuostatų tvarkytuvė</text>
 			<newline gap="16"/>
-			<text>The Shareaza Settings Manager allows advanced users to completely customise 
-				how Shareaza works. The settings in the</text>
+			<text>„Shareaza“ nuostatų tvarkytuvė leidžia patyrusiems naudotojams pilnai priderinti
+			„Shareaza“ darbą prie savęs. Nuostatų skyrius</text>
 			<text format="b">Internetas</text>
 			<text>leidžia kontroliuoti, kaip „Shareaza“ sąveikauja su kitais adresatais lygiaverčio susijungimo
 			tinkluose.</text>
@@ -2089,116 +2089,115 @@
 		<document name="DownloadHelp.Select">
 			<text format="b">Atsisiuntimų sritis</text>
 			<newline gap="8"/>
-			<text>This is where files currently being downloaded are displayed. You can view
-			individual sources by expanding each file with the small + on the left.</text>
+			<text>Čia rodomi šiuo metu parsisiunčiami failai. Jūs galite peržiūrėti
+		atskirus šaltinius, išskleidę kiekvieno failo medį (paspaudę ant „+“ ženklelio iš kairės).</text>
 			<newline gap="8"/>
-			<text>Drag'n'Drop downloads higher in the list for priority, or onto Download Group 
-			tabs for better organisation (in Power Mode).</text>
+			<text>Tempkite failą pele aukštyn, jei norite padidinti prioritetą, arba ant atsisiuntimo grupių
+		antraščių, jei norite patogiau organizuoti failus (Eksperto veiksenoje).</text>
 			<newline gap="16"/>
-			<text>You can also use this command to get help information on a specific download.
-			Simply select a download and choose this Help command again.</text>
+			<text>Naudokitės šia komanda, ir kai norėsite gauti daugiau informacijos apie parsisiunčiamą failą. Tiesiog
+		pasirinkite failą ir pakartokite šią komandą dar kartą.</text>
 		</document>
 		<document name="DownloadHelp.Seeding">
 			<text format="b">Šis torrent failas skleidžiamas</text>
 			<newline gap="8"/>
-			<text>Shareaza has verified this complete download, and is actively sharing it
-			with other downloaders through BitTorrent. Please share at least 100%.</text>
+			<text>„Shareaza“ yra patikrinusi pilnai atsisiųstą failą(-us) ir dalijasi turimais failais
+		su kitais BitTorrent tinklo siuntėjais. Dalinkitės mažiausiai 100% santykiu.</text>
 		</document>
 		<document name="DownloadHelp.Completed">
 			<text format="b">Failo parsisiuntimas baigtas</text>
 			<newline gap="8"/>
-			<text>Shareaza has finished downloading this file, and has verified that it
-			is 100% correct. It has also moved the file to your downloads folder.</text>
+			<text>„Shareaza“ baigė siųsti šį failą ir įsitikino, jog jis
+		yra 100% teisingas. Failas buvo perkeltas į Jūsų parsisiučiamų failų aplanką.</text>
 		</document>
 		<document name="DownloadHelp.Moving">
 			<text format="b">Šis failas yra perkeliamas</text>
 			<newline gap="8"/>
-			<text>Shareaza has finished downloading this file, and has verified that
-			it is correct. It is currently being moved and/or unpacked to your downloads folder.</text>
+			<text>„Shareaza“ baigė siųsti šį failą ir įsitikino, jog jis yra teisingas.
+		Jis šiuo metu yra perkeliamas ir/arba išpakuojamas į Jūsų parsisiunčiamų failų aplanką.</text>
 		</document>
 		<document name="DownloadHelp.Paused">
 			<text format="b">Šio failo parsisiuntimas sustabdytas</text>
 			<newline gap="8"/>
-			<text>You have paused this download. If you want it to resume downloading, you
-			can click the '</text><text format="b">Tęsti siuntimą</text><text>.</text>
+			<text>Jūs esate sustabdę parsisiuntimą. Jei norite tęsti jos parsisiuntimą,
+		vykdykite komandą</text><text format="b">Tęsti siuntimą</text><text>.</text>
 		</document>
 		<document name="DownloadHelp.DiskFull">
 			<text format="b">Diskas yra perpildytas</text>
 			<newline gap="8"/>
-			<text>Shareaza has paused this download automatically because the hard disk
-			appears to be full, or the download file cannot be written to. If you wish
-			to continue downloading, please free some space on your hard disk and/or check
-			to make sure the incomplete file folder is accessible, and then resume the
-			download.</text>
+			<text>„Shareaza“ automatiškai sustabdė šio failo siuntimą, nes diske neliko
+		vietos arba failo neįmanoma į jį įrašyti. Jei norite
+		tęsti parsisiuntimą, atlaisvinkite vietą diske ir/arba patikrinkite, ar
+		laikinų failų aplankas yra pasiekiamas, o tada atnaujinkite
+		siuntimą.</text>
 		</document>
 		<document name="DownloadHelp.Verifying">
 			<text format="b">Parsisiųsto failo patikra</text>
 			<newline gap="8"/>
-			<text>This download has finished, and Shareaza is now checking it to ensure
-			that it is exactly the same as the original file. If any damaged parts are
-			found, Shareaza will repair them automatically.</text>
+			<text>Šis failas atsiųstas, ir „Shareaza“ dabar tikrina, ar tai iš tikro
+		tas pats failas, kaip originalas. Jei bus aptikta, kad yra sugadintų dalių,
+		„Shareaza“ automatiškai pagydys jas.</text>
 		</document>
 		<document name="DownloadHelp.Downloading">
 			<text format="b">Parsisiuntimas aktyvus!</text>
 			<newline gap="8"/>
-			<text>This download is currently in progress. If it is downloading too slowly,
-			you could try searching the network for more sources with the '</text><text format="b">„Rasti daugiau šaltinių“</text><text>' command. If the speed does not 
-			improve it may be due to limited upload speeds of the users you are downloading 
-			from. Download speed usually increases over time.</text>
+			<text>Šiuo metu failas yra siunčiamas. Jei parsisiuntimas vyksta per lėtai,
+		galite pamėginti paieškoti tinkle daugiau šaltinių įvykdę komandą</text><text format="b">„Rasti daugiau šaltinių“</text><text>. Jei sparta nepagerės,
+		tai galėtų reikšti, jog naudotojai, iš kurių siunčiamasi, yra apriboję
+		išsiuntimo spartą. Parsisiuntimo sparta paprastai su laiku didėja.</text>
 		</document>
 		<document name="DownloadHelp.Pending">
 			<text format="b">Laukiama veiksmo</text>
 			<newline gap="8"/>
-			<text>This download is waiting for someone to start uploading.
-			Shareaza is ready to start downloading this file, but no-one is sending it at
-			the moment. You are probably waiting in other user's queues, and the download
-			may start transferring at any time. You can examine the individual sources to 
-			see each queue you are waiting in. If you are sharing files yourself, it may
-			improve the chances of a download transfer starting quickly.</text>
+			<text>Laukiama, kol kas nors pradės siųsti.
+		„Shareaza“ pasiruošusi siųstis failą, bet niekas šiuo metu jos nesiunčia.
+		Jūs tikriausiai laukiate kitų naudotojų eilėse, taigi failo siuntimas gali
+		prasidėti bet kuriuo metu. Galite panagrinėti atskirus šaltinius ir pažiūrėti,
+		kokį numerį turite kiekvieno eilėje. Jei Jūs irgi dalinatės failais, tada šansai,
+		kad failo parsisiuntimas prasidės greičiau, bus didesni.</text>
 		</document>
 		<document name="DownloadHelp.Queued">
 			<text format="b">Laukiama eilėje</text>
 			<newline gap="8"/>
-			<text>This download is waiting for some of your other downloads to complete.
-			Your download settings limit the number of downloads which may be active at
-			any given time, to ensure that each download gets a good share of the available
-			bandwidth. You can change these settings via Tools, Shareaza Settings.
-			Alternatively, you may manually start this download with the resume command.</text>
+			<text>Laukiama, kol kitų Jūsų failų parsisiuntimas bus baigtas.
+		Parsisiuntimų, aktyvių bet kuriuo metu, skaičius yra ribojamas parsisiuntimo
+		nuostatomis, tam kad kiekvienam failui parsisiųsti būtų pilnai išnaudojama
+		greitaveika. Jūs galite pakeisti šias nuostatas per „Įrankiai“, „‚Shareaza‘ nuostatos“.
+		Dar Jūs galite rankiniu būdu pradėti siuntimą pasirinkę komandą „Tęsti“</text>
 		</document>
 		<document name="DownloadHelp.Searching">
 			<text format="b">Ieškoma šaltinių</text>
 			<newline gap="8"/>
-			<text>There are no known sources for this download, so Shareaza is searching
-			all connected P2P networks for new sources. Once sources are found, the
-			download will start automatically. Shareaza searches for sources automatically,
-			however you can speed up the process using the</text>
+			<text>Šio failai šaltiniai nežinomi, todėl „Shareaza“ ieško
+		visuose prisijungtuose P2P tinkluose naujų šaltinių. Kai šaltiniai bus rasti,
+		siuntimas bus pradėtas automatiškai. „Shareaza“ pati ieško šaltinių laikas nuo laiko,
+		tačiau Jūs galite paspartinti procesą įvykdę komandą</text>
 			<text format="b">„Rasti daugiau šaltinių“</text><text>.</text>
 			<newline gap="8"/>
-			<text>Unfortunately in many cases there may be no users online who have the
-			file you are looking for. The only course of action here is to wait for
-			someone to come online, or cancel it and try to find a similar file which is
-			more widely available.</text>
+			<text>Deja, daugeliu atvejų naudotojai, kurie turi šį failą, gali būti
+		atsijungę. Jums belieka tik laukti, kol kas nors prisijungs, arba galite atšaukti
+		parsisiuntimą ir pamėginti surasti panašų, labiau paplitusį failą.</text>
 		</document>
 		<document name="DownloadHelp.Creating">
 			<text format="b">Kuriamas failas parsisiuntimui</text>
 			<newline gap="8"/>
-			<text>Shareaza is pre-allocating a file in which to store this download, to
-			save time later.</text>
+			<text>„Shareaza“ rezervuoja vietą šio failo parsisiuntimui, kad nereikėtų
+		to daryti vėliau.</text>
 		</document>
 		<document name="DownloadHelp.Tracker">
 			<text format="b">BitTorrent seklys yra atsijungęs</text>
 			<newline gap="8"/>
-			<text>The BitTorrent tracker server for this download appears to be
-			down or malfunctioning. Shareaza is unable to contact it to receive
-			a list of peers.</text>
+			<text>BitTorrent serveris-seklys yra atsijungęs arba jo darbas yra sutrikęs.
+		„Shareaza“ negali susisiekti suo juo ir gauti is jo lygiaverčių susijungimo
+		partnerių sąrašo.</text>
 		</document>
 		<!-- Upload help documents -->
 		<document name="UploadHelp">
 			<text format="b">Išsiuntimų sritis</text>
 			<newline gap="8"/>
-			<text>This is where queues and uploads are displayed. You can expand each queue
-			with the small + on the left, and filter what is displayed with the button on the
-			right of the window's toolbar.</text>
+			<text>Čia rodomos eilės ir išsiuntimai. Jūs galite išskleisti kiekvienos eilės medį,
+		paspaudę „+“ ženklelį iš kairės, ir galite filtruoti sąrašą, naudodamiesi įrankių juostos
+		mygtuku, esančiu dešinėje pusėje.</text>
 		</document>
 		<!-- General help documents -->
 		<document name="GeneralHelp.DiskSpace">
@@ -2206,26 +2205,26 @@
 			<newline gap="8"/>
 			<text>Viename ar keliuose diskiniuose kaupikliuose, kuriuos naudoja „Shareaza“, trūksta laisvos vietos.</text>
 			<newline gap="8"/>
-			<text>You should always attempt to keep a reasonable amount of disk space free. Programs 
-			can become unstable if the drives become full, and temporary files may be lost. You should 
-			run a disk clean-up, delete unwanted files, or uninstall software you no longer need.</text>
+			<text>Jūs turėtumėte prižiūrėti, kad diskuose būtų pakankamai laisvos vietos.
+		Jei diskiniai kaupikliai užsipildys, programos gali imti dirbti nestabiliai, o laikinieji failai gali būti
+		prarasti. Jums reikėtų atlikti disko valymą, ištrinti nereikalingus failus ar pašalinti programinę
+		įrangą, kuri jums daugiau nereikalinga.</text>
 		</document>
 		<document name="GeneralHelp.DiskWriteFail">
 			<text format="b">Reikalingas katalogas nėra įrašomas</text>
 			<newline gap="8"/>
 			<text>Į diską ar katalogą, kurį naudoja „Shareaza“, neįmanoma įrašyti.</text>
 			<newline gap="8"/>
-			<text>A network drive may have been disconnected, or you may not have write permission 
-			to a selected directory. Please check directories and permissions, or change the
-			temporary files location.</text>
+			<text>Tinklo diskas buvo atjungtas arba Jūs neturite rašymo į pasirinktą katalogą teisių.
+		Patikrinkite katalogus ir jų teises arba pakeiskite laikinųjų failų aplanko būvimo vietą.</text>
 		</document>
 		<document name="GeneralHelp.ConnectionFail">
 			<text format="b">Interneto ryšys nutrūko</text>
 			<newline gap="8"/>
 			<text>Windows pranešė, kad nėra ryšio su internetu.</text>
 			<newline gap="8"/>
-			<text>It is likely that a modem or router has dropped, meaning the internet cannot
-			be accessed. You may need to manually re-connect or reset your connection.</text>
+			<text>Greičiausiai Jūsų modemas ar maršrutizatorius atsijungė, ir internetas tapo nepasiekiamas.
+		Jums reikėtų susijungti rankiniu būdu arba išjungti ir įjungti įrangą iš naujo.</text>
 			<newline gap="8"/>
 			<text>„Shareaza“ liovėsi bandžiusi jungtis, tam kad nebūtų prarasta adresatų talpykla.</text>
 		</document>
@@ -2241,12 +2240,12 @@
 		<document name="GeneralHelp.BadTorrentEncoding">
 			<text format="b">Šis torrent failas turi koduotės klaidų</text>
 			<newline gap="8"/>
-			<text>Windows has reported a translation fault while decoding text in this torrent. It is
-			possible that the torrent is corrupt, or just incorrectly encoded. The torrent may
-			still download properly, although some file names could be incorrect.</text>
+			<text>Windows pranešė, jog iškoduojant šio torrent failo tekstą, aptikta vertimo klaida. Gali būti, kad
+		šis failas sugadintas arba tiesiog neteisingai užkoduotas. Torrent parsisiuntimas greičiausiai nenukentės,
+		bet kai kurie failų vardai gali būti neteisingi.</text>
 			<newline gap="8"/>
-			<text>Most torrent creation programs should allow you to repair this torrent, which
-			will ensure it works properly in all BitTorrent applications.</text>
+			<text>Dauguma torrent failų kūrimo programų turėtų leisti pataisyti šį torrent failą. Pataisymas garantuotų,
+		kad jis deramai dirbs visose BitTorrent programose.</text>
 			<newline gap="8"/>
 			<link target="raza:command:ID_HELP_TORRENT">Spauskite čia, jei reikalinga pagalba</link>
 			<text> arba jei norite parsisiųsti torrent failų taisymo programų.</text>
@@ -2254,37 +2253,36 @@
 		<document name="GeneralHelp.DonkeyServerList">
 			<text format="b">eDonkey serverių sąrašas tuščias</text>
 			<newline gap="8"/>
-			<text>There are no servers in your eDonkey server list. You need to download an
-			up to date server list (met file) to connect to ED2K.</text>
+			<text>eDonkey serverių sąraše nėra nė vieno serverio. Jums reikėtų parsisiųsti
+		naują serverių sąrašą (met failą), kad galėtumėte prisijungti prie ED2K.</text>
 			<newline gap="8"/>
-			<text>You can download a server list from the ed2k setting page, or the discovery
-			services window. (Press F9 to open the discovery services window)</text>
+			<text>Jūs galite parsisiųsti šį sąrašą iš edonkey nuostatų puslapio arba iš
+		paslaugų radimo tarnybų lango. (Paspauskite F9, jei norite atverti šį langą)</text>
 		</document>
 		<document name="GeneralHelp.UploadWarning">
 			<text format="b">Išsiuntimų ribojimas gali sulėtinti atsisiuntimus</text>
 			<newline gap="8"/>
-			<text>Several networks Shareaza connects to enforce ratios, limit uploads to
-			clients that do not share, or simply preference uploading to known sharers.</text>
+			<text>Kai kuriuose tinkluose, prie kurių jungiasi „Shareaza“, yra naudojami iš-/atsisiuntimų santykiai,
+		ribojamas išsiuntimas tiems, kurie nieko nebendrina arba, tiesiog, teikiama išsiuntimo pirmenybė tiems, kurie dalinasi failais.</text>
 			<newline/>
-			<text>Fortunately, broadband DSL connections are like a two-lane highway: you have
-			separate allocations for upload and download. If your client is properly configured, 
-			you should be able to upload at a good rate while retaining full download capacity.</text>
+			<text>Laimei, plačiajuostis DSL ryšys yra kaip dviejų juostų greitkelis: išsiuntimai ir
+		atsisiuntimai turi atskirus kanalus. Jei Jūsų klientas yra deramai sukonfigūruotas,
+		Jūs išlaikysite pilną atsisiuntimo spartą, nenukenčiant išsiuntimo spartai.</text>
 			<newline gap="8"/>
-			<text>By default, your upload limit is set to about 85% of available upstream bandwidth,
-			while downloads are unlimited. That configuration should give you the fastest possible 
-			downloads that are available.</text>
+			<text>Pagal nutylėjimą išsiuntimo limitas yra nustatomas 85-iems % esamos išeinančios greitaveikos,
+		to tarpu atsisiuntimai nėra ribojami. Tokios nuostatos turėtų Jums garantuoti sparčiausią įmanomą atsisiuntimą.</text>
 		</document>
 		<!-- Search help documents -->
 		<document name="SearchHelp.BadSearch1">
 			<text format="b">Perfrazuokite ieškinį</text>
 			<newline gap="8"/>
-			<text>This search is poorly formatted, and may not function correctly. 
-			Searches should include several terms where possible, and should specify a schema 
-			(file type). Furthermore, searches must not be limited to numbers or negative
-			terms only, and you should avoid overly general queries.</text>
+			<text>Šis ieškinys yra prastai suformatuotas ir gali veikti neteisingai.
+		Ieškiniuose turėtų būti keli žodžiai, jei tai įmanoma, ir turėtų būti nurodyta schema
+		(failo plėtinys). Be to, ieškiniuose neturėtų būti vien tik skaičiai arba neigimo žodžiai
+		(su minusu priekyje), taip pat jūs turėtumėte vengti per daug ilgų bendrinių užklausų.</text>
 			<newline gap="8"/>
-			<text>Most clients on the network will ignore a search for all MP3 files, for example, 
-			because it is not specific enough, and would generate too many results.</text>
+			<text>Pavyzdžiui, dauguma tinklo klientų ignoruos visų MP3 failų paieškos užklausą,
+		nes ji butų nepakankamai konkreti ir grąžintų per daug radinių.</text>
 		</document>
 		<document name="SearchHelp.BadSearch2">
 			<text format="b">Perfrazuokite ieškinį</text>
@@ -2299,27 +2297,24 @@
 		<document name="SearchHelp.BadSearch3">
 			<text format="b">Perfrazuokite ieškinį</text>
 			<newline gap="8"/>
-			<text>This search seems to contain only common file extensions, or no searchable
-			words.</text>
+			<text>Šiame ieškinyje, rodos, yra tik bendri failų plėtiniai arba jame nėra žodžių.</text>
 			<newline gap="8"/>
-			<text>If you are having trouble creating searches, keep in mind that it's quite similar
-			to a web search. Specific terms or phrases are best- Unique names, titles and
-			keywords.</text>
+			<text>Jei susidūriate su sunkumais formuluodami užklausą, įsidėmėkite, kad ji panaši į paiešką žiniatinklyje.
+		Geriausi yra specifiniai terminai ir frazės: unikalūs pavadinimai, vardai ir raktažodžiai.</text>
 			<newline gap="8"/>
-			<text>General terms cannot be searched for efficiently and may result in poor
-			search performance, as well as high bandwidth use during searches.</text>
+			<text>Bendrinių terminų paieškos būna neefektyvios, blogai ieškomos ir gali sukelti duomenų srauto padidėjimą
+		tokių paieškų metu.</text>
 			<newline gap="8"/>
 			<text>Išsamesnę informaciją rasite Shareaza svetainėje.</text>
 		</document>
 		<document name="SearchHelp.AdultSearch">
 			<text format="b">Šios paieškos neįmanoma pradėti</text>
 			<newline gap="8"/>
-			<text>The specified search would probably return a large number of results with adult 
-			content, and this has been turned off in the settings. You should either re-phrase the 
-			search, or disable the filter.</text>
+			<text>Ši paieška greičiausiai grąžins didelį kiekį radinių su turiniu suaugusiems,
+		o toks turinys yra uždraustas nuostatose. Jums reikėtų perfrazuoti savo paiešką
+		arba atjungti filtrą.</text>
 			<newline gap="8"/>
-			<text>To disable the filter, go into Tools &gt; Settings &gt; General and uncheck the
-			adult content filter.</text>
+			<text>Tam, kad atjungtumėte filtrą, nueikite Įrankiai &gt; Nuostatos &gt; Bendra ir atžymėkite turinio suaugusiems filtravimą.</text>
 		</document>
 		<!-- Share help documents -->
 		<document name="ShareHelp.AlreadyShared">
@@ -2332,26 +2327,24 @@
 		<document name="ShareHelp.BadShare">
 			<text format="b">Šio aplanko nereikėtų bendrinti</text>
 			<newline gap="8"/>
-			<text>This folder is (or contains) a system folder. Sharing this folder is not
-			recommended, since most of the files in it are of no use to other people.</text>
+			<text>Šis aplankas yra sisteminis ar turi savyje tokį aplanką. Bendrinti šį aplanką
+		nepatariama, nes failai, esantys jame, daugumai žmonių bus nenaudingi.</text>
 			<newline gap="8"/>
-			<text>Folders such as the Windows directory, Program Files, and similar folders
-			do not usually contain files suitable for sharing. Any files of interest would be in
-			sub-folders located</text><text format="i">poaplankiuose</text><text>these folders.
-			Please share those instead.</text>
+			<text>Tokie aplankai, kaip „Windows“ katalogas, „Program Files“ ir panašūs aplankai,
+		paprastai neturi tinkamų bendrinimui failų. Tik šių aplankų</text><text format="i">poaplankiuose</text><text>yra dominančių failų. Taigi, bendrinkite poaplankius.</text>
 			<newline gap="8"/>
-			<text>The Shareaza 'incomplete' folder should also not be shared through the
-			library, since attempting to hash downloads in progress may impact on performance.</text>
+			<text>„Shareaza“ programos „incomplete“ aplanko irgi nereikėtų bendrinti savo
+		kolekcijoje, nes bandymai skaičiuoti parsisiunčiamų failų maišas gali pakenkti našumui.</text>
 		</document>
 	</documents>
 	<!-- Localised Command Tip Text. The "message" is displayed in the status bar, while the "tip" is shown in a tooltip -->
 	<commandTips>
 		<tip id="AFX_IDS_APP_TITLE" message="Shareaza"/>
-		<tip id="AFX_IDS_IDLEMESSAGE" message="Ready"/>
+		<tip id="AFX_IDS_IDLEMESSAGE" message="Pasiruošta..."/>
 		<tip id="AFX_IDS_MDICHILD" message="Activate this window"/>
 		<tip id="AFX_IDS_PREVIEW_CLOSE" message="Close print preview mode" tip="Cancel Preview"/>
 		<tip id="AFX_IDS_SCCLOSE" message="Close the active window and prompts to save the documents"/>
-		<tip id="AFX_IDS_SCMAXIMIZE" message="Enlarge the window to full size"/>
+		<tip id="AFX_IDS_SCMAXIMIZE" message="Išdidinti aktyvų langą iki maksimalių matmenų."/>
 		<tip id="AFX_IDS_SCMINIMIZE" message="Reduce the window to an icon"/>
 		<tip id="AFX_IDS_SCMOVE" message="Change the window position"/>
 		<tip id="AFX_IDS_SCNEXTWINDOW" message="Switch to the next document window"/>
@@ -2429,7 +2422,7 @@
 		<tip id="ID_DOWNLOADS_SHOW_SOURCES" message="Rodyti šaltinius, kurie šiuo metu nenaudojami."/>
 		<tip id="ID_DOWNLOADS_SOURCES" message="Ieškoti daugiau šaltinių pasirinktam siunčiamam failui(-ams)."/>
 		<tip id="ID_DOWNLOADS_URL" message="Pridėti šaltinio adresą prie pasirinkto failo..."/>
-		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="View reviews for the selected download."/>
+		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="Peržvelgti pasirinkto failo įvertinimus."/>
 		<tip id="ID_HELP_ABOUT" message="Rodyti „Apie ‚Shareaza‘“ dialogo langą..."/>
 		<tip id="ID_HELP_CODEC" message="Viskas apie kodekus ir video problemas."/>
 		<tip id="ID_HELP_FAQ" message="Atverti naršyklėje „Shareaza“ DUK puslapį."/>
@@ -2460,10 +2453,10 @@
 		<tip id="ID_HOSTCACHE_G2_CACHE" message="Rodyti Gnutella2 tinklo adresatus, esančius laikinoje talpykloje."/>
 		<tip id="ID_HOSTCACHE_G2_HORIZON" message="Rodyti Gnutella2 tinklo kertinius mazgus."/>
 		<tip id="ID_HOSTCACHE_IMPORT" message="Importuoti žinomų adresatų sąrašą iš tokio failo, kaip kad „server.met“ failas..."/>
-		<tip id="ID_HOSTCACHE_KAD_CACHE" message="Show Kademlia cached hosts."/>
+		<tip id="ID_HOSTCACHE_KAD_CACHE" message="Rodyti Kademlia tinklo adresatus, esančius laikinoje talpykloje."/>
 		<tip id="ID_HOSTCACHE_PRIORITY" message="Mėginti jungtis prie šito serverio, prieš jungiantis prie kitų."/>
 		<tip id="ID_HOSTCACHE_REMOVE" message="Šalinti pasirinktus adresatus iš adresatų talpyklos."/>
-		<tip id="ID_IMPORT_DOWNLOADS" message="Import eMule partial downloads..."/>
+		<tip id="ID_IMPORT_DOWNLOADS" message="Importuoti eMule dalinius failus..."/>
 		<tip id="ID_LIBRARY_ADD" message="Pridėti naują aplanką prie savo kolekcijos..."/>
 		<tip id="ID_LIBRARY_ALBUM_DELETE" message="Pašalinti pasirinktą albumo katalogą."/>
 		<tip id="ID_LIBRARY_ALBUM_OPEN" message="Atverti pasirinktą albumo katalogą."/>
@@ -2493,7 +2486,7 @@
 		<tip id="ID_LIBRARY_REBUILD" message="Perdaryti iš naujo pasirinktų katalogų ar failų meta duomenis ir maišas."/>
 		<tip id="ID_LIBRARY_REBUILD_ANSI" message="Perdaryti meta duomenis kita kalba."/>
 		<tip id="ID_LIBRARY_REFRESH" message="Atnaujinti kolekcijos rodinį."/>
-		<tip id="ID_LIBRARY_REFRESH_METADATA" message="Refresh file metadata"/>
+		<tip id="ID_LIBRARY_REFRESH_METADATA" message="Atnaujinti meta duomenis"/>
 		<tip id="ID_LIBRARY_REMOVE" message="Pašalinti pasirinktus bendrintus aplankus."/>
 		<tip id="ID_LIBRARY_RENAME" message="Pervardinti pasirinktą failą."/>
 		<tip id="ID_LIBRARY_SCAN" message="Skenuoti pokyčius pasirinktuose failuose ar aplankuose."/>
@@ -2531,7 +2524,7 @@
 		<tip id="ID_MEDIA_PAUSE" message="Pristabdyti grotuvo failo grojimą." tip="Pristabdyti"/>
 		<tip id="ID_MEDIA_PLAY" message="Groti pažymėtą grotuvo failą." tip="Play"/>
 		<tip id="ID_MEDIA_PLAYLIST" message="Rodyti ar paslėpti grojaraščio redaktorių."/>
-		<tip id="ID_MEDIA_POSITION" message="Seek to a position in the media file." tip="Seek"/>
+		<tip id="ID_MEDIA_POSITION" message="Nueiti į grotuvo failo tam tikrą vietą" tip="Seek"/>
 		<tip id="ID_MEDIA_PREVIOUS" message="Pereiti prie ankstesnio failo veikiančiame grojaraštyje." tip="Previous File"/>
 		<tip id="ID_MEDIA_PROPERTIES" message="Peržvelgti ir redaguoti pasirinktų failų ypatybes."/>
 		<tip id="ID_MEDIA_RANDOM" message="Į-/Išjungti atsitiktinį failų pasirinkimą iš veikiančio grojaraščio."/>
@@ -2546,11 +2539,11 @@
 		<tip id="ID_MEDIA_SIZE_ONE" message="Rodyti vaizdą tokiais matmenimis, kaip nurodyta faile."/>
 		<tip id="ID_MEDIA_SIZE_THREE" message="Rodyti vaizdą patrigubinant nurodytus faile matmenis."/>
 		<tip id="ID_MEDIA_SIZE_TWO" message="Rodyti vaizdą padvigubinant nurodytus faile matmenis."/>
-		<tip id="ID_MEDIA_SPEED" message="Adjust the speed of the media file." tip="Sparta"/>
+		<tip id="ID_MEDIA_SPEED" message="Derinti grotuvo failo atlikimo spartą" tip="Sparta"/>
 		<tip id="ID_MEDIA_STATUS" message="Rodyti ar paslėpti grotuvo būklės juostelę."/>
 		<tip id="ID_MEDIA_STOP" message="Sustabdyti grotuvo failo grojimą." tip="Stabdyti"/>
 		<tip id="ID_MEDIA_VIS" message="Pasirinkti muzikos vaizdo papildinį..."/>
-		<tip id="ID_MEDIA_VOLUME" message="Adjust the audio volume." tip="Volume"/>
+		<tip id="ID_MEDIA_VOLUME" message="Derinti garsumą" tip="Volume"/>
 		<tip id="ID_MEDIA_ZOOM" message="Derinti vaizdo mastelį ir matmenų santykį."/>
 		<tip id="ID_MONITOR_CLOSE" message="Užverti monitoriaus langą."/>
 		<tip id="ID_MUSICBRAINZ_ALBUMS" message="Look at all albums for this artist."/>
@@ -3065,7 +3058,7 @@
 		<string id="16326" value="Adresatas %s užklausė išsiųsti „%s“ su skirtingu SHA1."/>
 		<string id="16327" value="Atsakyta išsiųsti „%s“ adresatui %s (%s), užimtas, o klientas nepalaiko eilių."/>
 		<string id="16328" value="Įstūmiantysis ryšys su %s užmegztas, laukiama patvirtinimo..."/>
-		<string id="16329" value="Can't open &quot;%s&quot; to upload to host %s due to disk or file error."/>
+		<string id="16329" value="Neįmanoma atverti „%s“ išsiuntimui adresu %s, disko/failo klaida."/>
 		<string id="16330" value="Išsiunčiama atkarpa %I64i-%I64i, priklausanti failui „%s“, adresatui %s (%s)."/>
 		<string id="16331" value="Baigta siųsti failo „%s“ dalis adresatui %s."/>
 		<string id="16332" value="Įeinantis ryšys su %s yra HTTP išsiuntimo užklausa."/>
@@ -3116,7 +3109,7 @@
 		<string id="16377" value="HTTP saugančioji"/>
 		<string id="16378" value="Host &quot;%s&quot; sent a 416, without providing available ranges. Closing connection."/>
 		<string id="16379" value="Kolekcijos failai"/>
-		<string id="16380" value="DC++ Guard"/>
+		<string id="16380" value="DC++ saugančioji"/>
 		<string id="16381" value="IP lists and security rules do not apply to the update download: connecting to %s."/>
 		<string id="16384" value="Ar tikrai norite vykdyti failą „%s“ ?\n\nKai kurie failai gali pakenkti Jūsų kompiuteriui. Įsitikinkite, kas tai per failas, prieš vykdydami jį."/>
 		<string id="16385" value="Jūs ruošiatės pakeisti %i failų(-os) meta duomenis. Ar tikrai norite tęsti?"/>
@@ -3359,7 +3352,7 @@
 		<string id="17491" value="Torrent failas „%s“ jau yra parsisiunčiamų failų sąraše ir pradėti ją skleisti negalima."/>
 		<string id="17492" value="Klaida įkeliant torrent failą „%s“. Tikriausiai tai blogas torrent failas."/>
 		<string id="17493" value="Neįmanoma sukurti BitTorrent bendrinto failo „%s“."/>
-		<string id="17494" value="This torrent includes the file &quot;%s&quot;, but Shareaza cannot find this file in your library. If possible, move the file to a shared folder and try again."/>
+		<string id="17494" value="Šiam torrent failui priklauso failas „%s“, bet „Shareaza“ negali surasti šio failo Jūsų kolekcijoje. Jei įmanoma, perkelkite šį failą į bendrintus aplankus ir bandykite dar kartą."/>
 		<string id="17495" value="Šiam torrent failui priklauso failas „%s“, kurio versija turėtų būti %s, tačiau esamo failo versija yra %s."/>
 		<string id="17496" value="Įvyko klaida kopijuojant „%s“ į BitTorrent bendrintą failą."/>
 		<string id="17497" value="Įvyko nežinoma klaida mėginant skleisti failą „%s“."/>
@@ -3388,15 +3381,15 @@
 		<string id="18510" value="Ar tikrai norite nustatyti, kad šio failo parsisiuntimas baigtas ir atlikti jos patikrą? Bus peržiūrimas visas failas, ir „Shareaza“ priims tas dalis, kurios praeis patikrą, o tas dalis, kurios nepraeis patikros, atsiųs iš naujo."/>
 		<string id="18511" value="Jūs pakeitėte failo dydį. Ar tikrai norite jį pakeisti šiam parsisiunčiamam failui?"/>
 		<string id="18512" value="Are you sure you want to cancel this download but save incomplete file(s)?"/>
-		<string id="18513" value="You have typed an %s hash value, however it is invalid. Please check it and try again."/>
-		<string id="18514" value="You have provided an %s hash value which is different to the one currently associated with this download. Are you sure you want to change the %s hash now?"/>
+		<string id="18513" value="Jūs įrašėte %s maišos reikšmę, tačiau ji yra neteisinga. Pasitikrinkite ir mėginkite dar kartą."/>
+		<string id="18514" value="Jūs pateikėte %s maišos reikšmę, kuri skiriasi nuo reikšmės, priskirtos šiam parsisiunčiamam failui. Ar tikrai įsitikinę, kad norite pakeisti %s maišą?"/>
 		<string id="18515" value="The selected download item currently has some Task attached, please wait and do it later."/>
 		<string id="19000" value="Nuotolinė prieiga neįgalinta."/>
 		<string id="19001" value="Jūs privalote įrašyti naudotojo vardą ir slaptažodį."/>
 		<string id="19002" value="Neįmanoma priimti susijungimų, nuoroda nepasiekiama."/>
 		<string id="19103" value="Sveiki! Čia Shareaza pokalbiai!"/>
 		<string id="19104" value="Gerbkite kitus naudodamiesi šia paslauga"/>
-		<string id="19105" value="Chat!"/>
+		<string id="19105" value="Pokalbiai"/>
 		<string id="20000" value="Nėra universalių šaltinių vardų."/>
 		<string id="20001" value="Užverti"/>
 		<string id="20002" value="iš"/>
@@ -3723,7 +3716,7 @@
 			<control caption="Scan every completed file with AntiVirus"/>
 			<control caption="Select AntiVirus:"/>
 			<control/>
-			<control caption="Number of Downloads"/>
+			<control caption="Parsisiuntimų _skaičius"/>
 			<control caption="Daugiausiai failų:"/>
 			<control/>
 			<control/>
@@ -3733,7 +3726,7 @@
 			<control caption="Siuntimų failui:"/>
 			<control/>
 			<control/>
-			<control caption="Limits"/>
+			<control caption="Limitai"/>
 			<control caption="Visuminė parsisiuntimų greitaveika:"/>
 			<control/>
 			<control caption="Maksimalus eilės dydis:"/>
@@ -4697,7 +4690,7 @@
 			<control/>
 			<control caption="Gnutella1"/>
 			<control caption="Gnutella2"/>
-			<control caption="eDoonkey2K"/>
+			<control caption="eDonkey"/>
 			<control caption="DC++"/>
 			<control caption="BitTorrent"/>
 			<control caption="Select the event type:"/>

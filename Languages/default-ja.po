@@ -1524,7 +1524,6 @@ msgstr "ファイルプロパティ(_P)"
 #: clibrarytree.virtual.basic;item;id_library_folder_enqueue
 #: clibrarytree.virtual;item;id_library_folder_enqueue
 #: clibraryfileview.virtual.basic;item;id_library_folder_enqueue
-#, fuzzy
 msgid "Play _Album"
 msgstr "アルバムを再生"
 
@@ -1541,9 +1540,8 @@ msgstr "削除(_D)"
 
 #: clibrarytree.virtual.basic;item;id_library_folder_properties
 #: clibrarytree.virtual;item;id_library_folder_properties
-#, fuzzy
 msgid "Album _Properties"
-msgstr "アルバムプロパティ(_A)"
+msgstr "アルバムプロパティ(_P)"
 
 #: clibrarytree.virtual;item;id_library_export_collection
 #: cmedialist;item;id_media_export_collection
@@ -2123,7 +2121,6 @@ msgid "W A R N I N G   -   Y O U   A R E   F I R E W A L L E D"
 msgstr "警 告   -   あ な た は フ ァ イ アー ウ ォ ー ル の 中 に い ま す"
 
 #: chomeviewctrl;text;5001
-#, fuzzy
 msgid ""
 "Shareaza has detected that you are behind a NAT router or firewall,\n"
 "\t\t\t\tand are unable to receive connections from the Internet.  "
@@ -2144,13 +2141,12 @@ msgid "W A R N I N G   -   Y O U R   T C P   P O R T   I S   F I R E W A L
 msgstr "警 告   -   あ な た の Ｔ Ｃ Ｐ ポ ー ト は フ ァ イ アー ウ ォ ー ル に よ っ て 遮 断 さ れ て い ま す"
 
 #: chomeviewctrl;text;6001
-#, fuzzy
 msgid ""
 "Shareaza has detected that you are behind a NAT router or firewall,\n"
 "\t\t\t\tand are unable to receive TCP connections from the Internet.  "
 msgstr ""
 "ShareazaはあなたがNATまたはファイアーウォールの背後に隠れていて、\n"
-"\t\t\t  インターネットからの接続を受け付けることができないことを検出しました。 "
+"\t\t\t  インターネットからのTCP接続を受け付けることができないことを検出しました。 "
 
 #: chomeviewctrl;text;6002
 msgid "This may cause poor download performance."
@@ -2161,13 +2157,12 @@ msgid "W A R N I N G   -   Y O U R   U D P   P O R T   I S   F I R E W A L
 msgstr "警 告   -   あ な た の Ｕ Ｄ Ｐ ポ ー ト は フ ァ イ アー ウ ォ ー ル に よ っ て 遮 断 さ れ て い ま す"
 
 #: chomeviewctrl;text;7001
-#, fuzzy
 msgid ""
 "Shareaza has detected that you are behind a NAT router or firewall,\n"
 "\t\t\t\tand are unable to receive UDP messages from the Internet.  "
 msgstr ""
 "ShareazaはあなたがNATまたはファイアーウォールの背後に隠れていて、\n"
-"\t\t\t  インターネットからのメッセージを受け付けることができないことを検出しました。 "
+"\t\t\t  インターネットからのUDPメッセージを受け付けることができないことを検出しました。 "
 
 #: chomeviewctrl;text;7002
 msgid "This may cause poor search performance."
@@ -2424,13 +2419,10 @@ msgid "Welcome to Shareaza's Settings Manager"
 msgstr "Shareaza設定マネージャへようこそ"
 
 #: cgeneralsettingsgroup;text;2
-#, fuzzy
 msgid ""
 "The Shareaza Settings Manager allows advanced users to completely customise how\n"
 "\t\t\t\tShareaza works. The settings in the"
 msgstr ""
-"Shareaza設定マネージャでは熟練したユーザがShareazaの挙動を思い通りに\n"
-"\t\t\tカスタマイズすることが出来ます。"
 
 #: cgeneralsettingsgroup;text;4
 msgid "section relate to the user experience."
@@ -2490,7 +2482,6 @@ msgid "Internet"
 msgstr "インターネット"
 
 #: cinternetsettingsgroup;text;2
-#, fuzzy
 msgid ""
 "The Shareaza Settings Manager allows advanced users to completely customise \n"
 "\t\t\t\thow Shareaza works. The settings in the"
@@ -2599,7 +2590,6 @@ msgid "Downloads Area"
 msgstr "ダウンロード領域"
 
 #: downloadhelp.select;text;2
-#, fuzzy
 msgid ""
 "This is where files currently being downloaded are displayed. You can view\n"
 "\t\t\tindividual sources by expanding each file with the small + on the left."
@@ -2608,19 +2598,18 @@ msgstr ""
 "\t\tクリックすることで、それぞれのファイルのソースを確認することができます。"
 
 #: downloadhelp.select;text;3
-#, fuzzy
 msgid ""
 "Drag'n'Drop downloads higher in the list for priority, or onto Download Group \n"
 "\t\t\ttabs for better organisation (in Power Mode)."
 msgstr ""
-"ダウンロードに関するヘルプ情報を得る為にこのコマンドを使用することが出来ます。\n"
-"\t\tダウンロードを選択した後で再びこのコマンドを実行して下さい。"
 
 #: downloadhelp.select;text;4
 msgid ""
 "You can also use this command to get help information on a specific download.\n"
 "\t\t\tSimply select a download and choose this Help command again."
 msgstr ""
+"ダウンロードに関するヘルプ情報を得る為にこのコマンドを使用することが出来ます。\n"
+"\t\tダウンロードを選択した後で再びこのコマンドを実行して下さい。"
 
 #: downloadhelp.seeding;text;1
 msgid "This Torrent is Seeding"
@@ -2637,7 +2626,6 @@ msgid "This Download has Completed"
 msgstr "このダウンロードは完了しました"
 
 #: downloadhelp.completed;text;2
-#, fuzzy
 msgid ""
 "Shareaza has finished downloading this file, and has verified that it\n"
 "\t\t\tis 100% correct. It has also moved the file to your downloads folder."
@@ -2650,7 +2638,6 @@ msgid "This Download is Moving"
 msgstr "このダウンロードは移動中です"
 
 #: downloadhelp.moving;text;2
-#, fuzzy
 msgid ""
 "Shareaza has finished downloading this file, and has verified that\n"
 "\t\t\tit is correct. It is currently being moved and/or unpacked to your downloads folder."
@@ -2663,7 +2650,6 @@ msgid "This Download is Paused"
 msgstr "このダウンロードは一時停止しています"
 
 #: downloadhelp.paused;text;2
-#, fuzzy
 msgid ""
 "You have paused this download. If you want it to resume downloading, you\n"
 "\t\t\tcan click the '"
@@ -2680,7 +2666,6 @@ msgid "The Disk is Full"
 msgstr "ディスクの空き容量が足りません"
 
 #: downloadhelp.diskfull;text;2
-#, fuzzy
 msgid ""
 "Shareaza has paused this download automatically because the hard disk\n"
 "\t\t\tappears to be full, or the download file cannot be written to. If you wish\n"
@@ -2698,7 +2683,6 @@ msgid "This Download is Verifying"
 msgstr "このダウンロードは検査中です"
 
 #: downloadhelp.verifying;text;2
-#, fuzzy
 msgid ""
 "This download has finished, and Shareaza is now checking it to ensure\n"
 "\t\t\tthat it is exactly the same as the original file. If any damaged parts are\n"
@@ -2713,35 +2697,27 @@ msgid "This Download is Active!"
 msgstr "このダウンロードはアクティブです!"
 
 #: downloadhelp.downloading;text;2
-#, fuzzy
 msgid ""
 "This download is currently in progress. If it is downloading too slowly,\n"
 "\t\t\tyou could try searching the network for more sources with the '"
 msgstr ""
-"このダウンロードは現在進行中です。\n"
-"\t\tもしそのダウンロードが遅すぎる場合は'"
 
 #: downloadhelp.downloading;text;3 downloadhelp.searching;text;3
 msgid "Find More Sources"
 msgstr "追加ソースを検索"
 
 #: downloadhelp.downloading;text;4
-#, fuzzy
 msgid ""
 "' command. If the speed does not \n"
 "\t\t\timprove it may be due to limited upload speeds of the users you are downloading \n"
 "\t\t\tfrom. Download speed usually increases over time."
 msgstr ""
-"'コマンドでネットワーク内に更に多くの\n"
-"\t\tソースがないか検索してみて下さい。それでも速度が改善されない場合はダウンロード\n"
-"\t\tしているユーザがアップロード速度を絞っているのかも知れません。"
 
 #: downloadhelp.pending;text;1
 msgid "This Download is Pending"
 msgstr "このダウンロードは保留中です"
 
 #: downloadhelp.pending;text;2
-#, fuzzy
 msgid ""
 "This download is waiting for someone to start uploading.\n"
 "\t\t\tShareaza is ready to start downloading this file, but no-one is sending it at\n"
@@ -2762,7 +2738,6 @@ msgid "This Download is Queued"
 msgstr "このダウンロードはキュー(順番待ち)状態です"
 
 #: downloadhelp.queued;text;2
-#, fuzzy
 msgid ""
 "This download is waiting for some of your other downloads to complete.\n"
 "\t\t\tYour download settings limit the number of downloads which may be active at\n"
@@ -2781,7 +2756,6 @@ msgid "This Download is Searching"
 msgstr "このダウンロードは検索中です"
 
 #: downloadhelp.searching;text;2
-#, fuzzy
 msgid ""
 "There are no known sources for this download, so Shareaza is searching\n"
 "\t\t\tall connected P2P networks for new sources. Once sources are found, the\n"
@@ -2799,7 +2773,6 @@ msgstr ""
 "\t\tそのプロセスを迅速にすることが出来ます。"
 
 #: downloadhelp.searching;text;5
-#, fuzzy
 msgid ""
 "Unfortunately in many cases there may be no users online who have the\n"
 "\t\t\tfile you are looking for. The only course of action here is to wait for\n"
@@ -2816,7 +2789,6 @@ msgid "This Download is Creating"
 msgstr "このダウンロードは作成中です"
 
 #: downloadhelp.creating;text;2
-#, fuzzy
 msgid ""
 "Shareaza is pre-allocating a file in which to store this download, to\n"
 "\t\t\tsave time later."
@@ -2829,7 +2801,6 @@ msgid "BitTorrent Tracker Down"
 msgstr "BitTorrentトラッカーがダウンしています"
 
 #: downloadhelp.tracker;text;2
-#, fuzzy
 msgid ""
 "The BitTorrent tracker server for this download appears to be\n"
 "\t\t\tdown or malfunctioning. Shareaza is unable to contact it to receive\n"
@@ -2844,7 +2815,6 @@ msgid "Uploads Area"
 msgstr "アップロード領域"
 
 #: uploadhelp;text;2
-#, fuzzy
 msgid ""
 "This is where queues and uploads are displayed. You can expand each queue\n"
 "\t\t\twith the small + on the left, and filter what is displayed with the button on the\n"
@@ -2863,7 +2833,6 @@ msgid "The amount of free space on one or more drives used by Shareaza is low."
 msgstr "Shareazaが使用するディスクの残り容量が少なくなっています。"
 
 #: generalhelp.diskspace;text;3
-#, fuzzy
 msgid ""
 "You should always attempt to keep a reasonable amount of disk space free. Programs \n"
 "\t\t\tcan become unstable if the drives become full, and temporary files may be lost. You should \n"
@@ -2882,7 +2851,6 @@ msgid "A disk or directory Shareaza needs cannot be written to."
 msgstr "Shareazaが指定されたディスク又はディレクトリに書き込むことが出来ませんでした。"
 
 #: generalhelp.diskwritefail;text;3
-#, fuzzy
 msgid ""
 "A network drive may have been disconnected, or you may not have write permission \n"
 "\t\t\tto a selected directory. Please check directories and permissions, or change the\n"
@@ -2900,7 +2868,6 @@ msgid "Windows reports that there is no internet connection is available."
 msgstr "Windowsから利用可能なインターネット接続が無いという報告を受けました。"
 
 #: generalhelp.connectionfail;text;3
-#, fuzzy
 msgid ""
 "It is likely that a modem or router has dropped, meaning the internet cannot\n"
 "\t\t\tbe accessed. You may need to manually re-connect or reset your connection."
@@ -2917,7 +2884,6 @@ msgid "Adult content filter enabled"
 msgstr "18禁フィルタが有効になっています"
 
 #: generalhelp.adultfilter;text;2
-#, fuzzy
 msgid ""
 "Please note that (as with any automated filter) it may not be 100% effective at\n"
 "\t\t\tscreening content. It is designed simply to filter out excess unwanted results, rather than \n"
@@ -2936,7 +2902,6 @@ msgid "This torrent appears to have an encoding error"
 msgstr "このTorrentにはエンコードエラーが存在します"
 
 #: generalhelp.badtorrentencoding;text;2
-#, fuzzy
 msgid ""
 "Windows has reported a translation fault while decoding text in this torrent. It is\n"
 "\t\t\tpossible that the torrent is corrupt, or just incorrectly encoded. The torrent may\n"
@@ -2947,7 +2912,6 @@ msgstr ""
 "\t\tファイル名は正常でないものの、Torrentは適切にダウンロードされる可能性があります。"
 
 #: generalhelp.badtorrentencoding;text;3
-#, fuzzy
 msgid ""
 "Most torrent creation programs should allow you to repair this torrent, which\n"
 "\t\t\twill ensure it works properly in all BitTorrent applications."
@@ -2968,7 +2932,6 @@ msgid "Your eDonkey server list is empty"
 msgstr "eDonkeyサーバーリストが空です"
 
 #: generalhelp.donkeyserverlist;text;2
-#, fuzzy
 msgid ""
 "There are no servers in your eDonkey server list. You need to download an\n"
 "\t\t\tup to date server list (met file) to connect to ED2K."
@@ -2977,7 +2940,6 @@ msgstr ""
 "\t\tサーバーリスト(metファイル)をダウンロードする必要があります。"
 
 #: generalhelp.donkeyserverlist;text;3
-#, fuzzy
 msgid ""
 "You can download a server list from the ed2k setting page, or the discovery\n"
 "\t\t\tservices window. (Press F9 to open the discovery services window)"
@@ -2990,16 +2952,12 @@ msgid "Limiting uploads may slow downloads"
 msgstr "アップロードを制限すればダウンロード速度が遅くなる可能性があります"
 
 #: generalhelp.uploadwarning;text;2
-#, fuzzy
 msgid ""
 "Several networks Shareaza connects to enforce ratios, limit uploads to\n"
 "\t\t\tclients that do not share, or simply preference uploading to known sharers."
 msgstr ""
-"Shareazaが接続するネットワークの中には、共有していないクライアントへのアップロードを制限したり、\n"
-"\t\t過去にアップロードしてくれたクライアントを優先する機能が存在します。"
 
 #: generalhelp.uploadwarning;text;3
-#, fuzzy
 msgid ""
 "Fortunately, broadband DSL connections are like a two-lane highway: you have\n"
 "\t\t\tseparate allocations for upload and download. If your client is properly configured, \n"
@@ -3010,7 +2968,6 @@ msgstr ""
 "\t\tより良いアップロード速度が得られます。"
 
 #: generalhelp.uploadwarning;text;4
-#, fuzzy
 msgid ""
 "By default, your upload limit is set to about 85% of available upstream bandwidth,\n"
 "\t\t\twhile downloads are unlimited. That configuration should give you the fastest possible \n"
@@ -3025,7 +2982,6 @@ msgid "Please re-phrase the search"
 msgstr "別の検索文字列を入力して下さい"
 
 #: searchhelp.badsearch1;text;2
-#, fuzzy
 msgid ""
 "This search is poorly formatted, and may not function correctly. \n"
 "\t\t\tSearches should include several terms where possible, and should specify a schema \n"
@@ -3038,7 +2994,6 @@ msgstr ""
 "\t\t一般的なキーワードを避けるべきです。"
 
 #: searchhelp.badsearch1;text;3
-#, fuzzy
 msgid ""
 "Most clients on the network will ignore a search for all MP3 files, for example, \n"
 "\t\t\tbecause it is not specific enough, and would generate too many results."
@@ -3047,16 +3002,12 @@ msgstr ""
 "\t\tMP3ファイルを全て検索するような検索指定を無視します。"
 
 #: searchhelp.badsearch2;text;2
-#, fuzzy
 msgid ""
 "This search does not contain enough terms to function properly. All searches need\n"
 "\t\t\ta minimum number of valid, alphabetic characters to be able to start."
 msgstr ""
-"この検索文字列には適切に検索が行われるだけのキーワードが含まれていません。\n"
-"\t\t検索を開始することが出来る最低文字数が必要になります。"
 
 #: searchhelp.badsearch2;text;3
-#, fuzzy
 msgid ""
 "While common file extensions (and numbers) can be searched for, you must enter\n"
 "\t\t\tother terms as well when creating the search. Punctuation and wildcards are not used \n"
@@ -3066,14 +3017,12 @@ msgstr ""
 "\t\t入力しなければなりません。句読点とワイルドカードは検索文字列内では使用されません。"
 
 #: searchhelp.badsearch3;text;2
-#, fuzzy
 msgid ""
 "This search seems to contain only common file extensions, or no searchable\n"
 "\t\t\twords."
-msgstr "この検索文字列は一般的なファイル拡張子だけしか指定されていない可能性があります。"
+msgstr ""
 
 #: searchhelp.badsearch3;text;3
-#, fuzzy
 msgid ""
 "If you are having trouble creating searches, keep in mind that it's quite similar\n"
 "\t\t\tto a web search. Specific terms or phrases are best- Unique names, titles and\n"
@@ -3083,7 +3032,6 @@ msgstr ""
 "\t\t思い出してください。あなたが欲しいファイルを特定できるような単語やフレーズを指定して下さい。"
 
 #: searchhelp.badsearch3;text;4
-#, fuzzy
 msgid ""
 "General terms cannot be searched for efficiently and may result in poor\n"
 "\t\t\tsearch performance, as well as high bandwidth use during searches."
@@ -3100,7 +3048,6 @@ msgid "This search cannot be started"
 msgstr "この検索は出来ません"
 
 #: searchhelp.adultsearch;text;2
-#, fuzzy
 msgid ""
 "The specified search would probably return a large number of results with adult \n"
 "\t\t\tcontent, and this has been turned off in the settings. You should either re-phrase the \n"
@@ -3110,12 +3057,11 @@ msgstr ""
 "\t\tキャンセルされました。別の検索文字列を指定するか、フィルタを無効にして下さい。"
 
 #: searchhelp.adultsearch;text;3
-#, fuzzy
 msgid ""
 "To disable the filter, go into Tools > Settings > General and uncheck the\n"
 "\t\t\tadult content filter."
 msgstr ""
-"フィルタを無効にするにはツール → > Shareaza設定 > → 一般で18禁フィルタの\n"
+"フィルタを無効にするにはツール > Shareaza設定 > 一般で18禁フィルタの\n"
 "\t\tチェックを外して下さい。"
 
 #: sharehelp.alreadyshared;text;1
@@ -3131,7 +3077,6 @@ msgid "This folder should not be shared"
 msgstr "このフォルダは共有すべきではありません"
 
 #: sharehelp.badshare;text;2
-#, fuzzy
 msgid ""
 "This folder is (or contains) a system folder. Sharing this folder is not\n"
 "\t\t\trecommended, since most of the files in it are of no use to other people."
@@ -3140,7 +3085,6 @@ msgstr ""
 "\t\t他の殆どの人にとってそれらに含まれるファイルの大部分が無駄である為、 このフォルダを共有すべきではありません。"
 
 #: sharehelp.badshare;text;3
-#, fuzzy
 msgid ""
 "Folders such as the Windows directory, Program Files, and similar folders\n"
 "\t\t\tdo not usually contain files suitable for sharing. Any files of interest would be in\n"
@@ -3155,7 +3099,6 @@ msgid "inside"
 msgstr "内部に"
 
 #: sharehelp.badshare;text;5
-#, fuzzy
 msgid ""
 "these folders.\n"
 "\t\t\tPlease share those instead."
@@ -3164,7 +3107,6 @@ msgstr ""
 "\t\t替わりにそれらを共有するようにして下さい。"
 
 #: sharehelp.badshare;text;6
-#, fuzzy
 msgid ""
 "The Shareaza 'incomplete' folder should also not be shared through the\n"
 "\t\t\tlibrary, since attempting to hash downloads in progress may impact on performance."
@@ -3177,9 +3119,8 @@ msgid "Shareaza"
 msgstr "Shareaza"
 
 #: message;afx_ids_idlemessage
-#, fuzzy
 msgid "Ready"
-msgstr "準備完了..."
+msgstr "準備完了"
 
 #: message;afx_ids_mdichild
 msgid "Activate this window"
@@ -3190,17 +3131,14 @@ msgid "Close print preview mode"
 msgstr ""
 
 #: tip;afx_ids_preview_close
-#, fuzzy
 msgid "Cancel Preview"
-msgstr "プレビュー"
+msgstr ""
 
 #: message;afx_ids_scclose
-#, fuzzy
 msgid "Close the active window and prompts to save the documents"
-msgstr "アクティブウィンドウを最大化します"
+msgstr ""
 
 #: message;afx_ids_scmaximize
-#, fuzzy
 msgid "Enlarge the window to full size"
 msgstr "アクティブウィンドウを最大化します"
 
@@ -3321,9 +3259,8 @@ msgid "Advertise the selected GWebCache service to a random existing GWebCache."
 msgstr "ランダムで既存GWebCasheへGWebCasheサービスの宣伝をします"
 
 #: message;id_discovery_blocked
-#, fuzzy
 msgid "Show blocked services in the Discovery window."
-msgstr "ディスカバリウィンドウ内のGWebCacheサービスを表示します"
+msgstr ""
 
 #: message;id_discovery_browse
 msgid "Browse statistics for the selected GWebCache service on the Web."
@@ -3514,7 +3451,6 @@ msgid "Add a source URL to the selected download..."
 msgstr "選択したダウンロードへURLソースを追加します..."
 
 #: message;id_downloads_view_reviews
-#, fuzzy
 msgid "View reviews for the selected download."
 msgstr "選択したダウンロードのレビューを表示します"
 
@@ -3580,9 +3516,8 @@ msgid "Search the network for the selected term."
 msgstr "ネットワークで選択した項目を検索します"
 
 #: message;id_hostcache_bt_cache
-#, fuzzy
 msgid "Show BitTorrent cached hosts."
-msgstr "BitTorrentアップロードを表示します"
+msgstr ""
 
 #: message;id_hostcache_connect
 msgid "Connect to the selected host(s)."
@@ -3621,9 +3556,8 @@ msgid "Import a list of known hosts, such as a \"server.met\" file..."
 msgstr "\"server.met\" ファイルのような既知ホストのリストをインポートします..."
 
 #: message;id_hostcache_kad_cache
-#, fuzzy
 msgid "Show Kademlia cached hosts."
-msgstr "Gnutella1キャッシュホストを表示します"
+msgstr "Kademliaキャッシュホストを表示します"
 
 #: message;id_hostcache_priority
 msgid "Try to connect to this server before other servers."
@@ -3634,9 +3568,8 @@ msgid "Remove the selected hosts from the host cache."
 msgstr "ホストキャッシュから選択したホストを削除します"
 
 #: message;id_import_downloads
-#, fuzzy
 msgid "Import eMule partial downloads..."
-msgstr "_Import eMule partial downloads..."
+msgstr ""
 
 #: message;id_library_add
 msgid "Add a new folder to your library..."
@@ -3743,9 +3676,8 @@ msgid "Refresh the library view."
 msgstr "ライブラリの表示を更新します"
 
 #: message;id_library_refresh_metadata
-#, fuzzy
 msgid "Refresh file metadata"
-msgstr "_Refresh Metadata"
+msgstr ""
 
 #: message;id_library_remove
 msgid "Remove the selected shared folders."
@@ -3928,7 +3860,6 @@ msgid "Show or hide the playlist editor."
 msgstr "再生リストエディタを表示・非表示します"
 
 #: message;id_media_position
-#, fuzzy
 msgid "Seek to a position in the media file."
 msgstr "メディアファイル内の指定した位置に移動します"
 
@@ -3997,7 +3928,6 @@ msgid "Show the video at double its original (natural) size."
 msgstr "ビデオ画像をオリジナルサイズの2倍に拡大して表示します"
 
 #: message;id_media_speed
-#, fuzzy
 msgid "Adjust the speed of the media file."
 msgstr "メディアファイルの再生速度を調節します"
 
@@ -4018,7 +3948,6 @@ msgid "Select an audio visualisation plugin..."
 msgstr "オーディオの視覚化プラグインを選択します..."
 
 #: message;id_media_volume
-#, fuzzy
 msgid "Adjust the audio volume."
 msgstr "オーディオ音声を調節します"
 
@@ -4039,9 +3968,8 @@ msgid "Look at all albums for this artist."
 msgstr ""
 
 #: message;id_musicbrainz_matches
-#, fuzzy
 msgid "Search for albums matching the selected file."
-msgstr "選択したファイルの他のコピーを検索します"
+msgstr ""
 
 #: message;id_neighbours_chat message;id_search_chat message;id_transfers_chat
 #: message;id_uploads_chat
@@ -4129,23 +4057,20 @@ msgid "Switch to the next window pane"
 msgstr ""
 
 #: tip;id_next_pane
-#, fuzzy
 msgid "Next Pane"
-msgstr "次の行"
+msgstr ""
 
 #: message;id_open_downloads_folder
 msgid "Open my folder of completed Downloads"
 msgstr ""
 
 #: message;id_prev_pane
-#, fuzzy
 msgid "Switch back to the previous window pane"
-msgstr "現在の再生リスト内の前のファイルに戻ります"
+msgstr ""
 
 #: tip;id_prev_pane
-#, fuzzy
 msgid "Previous Pane"
-msgstr "前のファイル"
+msgstr ""
 
 #: message;id_path_copy
 msgid "Copy this path to clipboard."
@@ -4156,28 +4081,24 @@ msgid "Explore this path."
 msgstr ""
 
 #: message;id_scheduler_activate
-#, fuzzy
 msgid "Activates selected task(s) from the list."
-msgstr "選択したアップロードをリストからクリアします"
+msgstr ""
 
 #: message;id_scheduler_add
 msgid "Adds a new task to scheduler list."
 msgstr ""
 
 #: message;id_scheduler_deactivate
-#, fuzzy
 msgid "Deactivates selected tasks."
-msgstr "ネットワークに接続します"
+msgstr ""
 
 #: message;id_scheduler_edit
-#, fuzzy
 msgid "Edit the selected task..."
-msgstr "選択したセキュリィティ規則を編集します..."
+msgstr ""
 
 #: message;id_scheduler_remove
-#, fuzzy
 msgid "Removes selected task(s) from the list."
-msgstr "選択したダウンロードをリストから取り除きます"
+msgstr ""
 
 #: message;id_scheduler_remove_all
 msgid "Removes all scheduled tasks."
@@ -4324,28 +4245,24 @@ msgid "Display a detailed system activity log."
 msgstr "詳細なシステム稼働ログを表示します"
 
 #: message;id_system_verbose_debug
-#, fuzzy
 msgid "Display all."
-msgstr "履歴を表示します"
+msgstr ""
 
 #: message;id_system_verbose_error
-#, fuzzy
 msgid "Display errors only."
-msgstr "履歴を表示します"
+msgstr ""
 
 #: message;id_system_verbose_info
-#, fuzzy
 msgid "Display infos and above."
-msgstr "グリッド線を表示します"
+msgstr ""
 
 #: message;id_system_verbose_notice
 msgid "Display notices and above."
 msgstr ""
 
 #: message;id_system_verbose_warning
-#, fuzzy
 msgid "Display warnings and above."
-msgstr "グリッド線を表示します"
+msgstr ""
 
 #: message;id_tab_connect
 msgid "Connect or disconnect from the network."
@@ -4536,9 +4453,8 @@ msgid "Show or hide the HIT MONITOR window."
 msgstr "ヒットモニタウィンドウを表示/非表示します"
 
 #: message;id_view_scheduler
-#, fuzzy
 msgid "Show or hide SCHEDULER window."
-msgstr "セキュリティウィンドウを表示・非表示します"
+msgstr ""
 
 #: message;id_view_search_monitor
 msgid "Show or hide the SEARCH MONITOR window."
@@ -5101,9 +5017,8 @@ msgid "Shareaza is checking the download for errors:"
 msgstr "Shareazaはダウンロードエラーをチェック中です:"
 
 #: string;8243
-#, fuzzy
 msgid "Upload ratio:"
-msgstr "アップロード領域"
+msgstr ""
 
 #: string;8244
 msgid "Number of reviews:"
@@ -5262,9 +5177,8 @@ msgid "Untrusted"
 msgstr "未検証"
 
 #: string;8338
-#, fuzzy
 msgid "Free:"
-msgstr "作成:"
+msgstr ""
 
 #: string;8339
 msgid "This source has a free slot"
@@ -5383,9 +5297,8 @@ msgid "Are you sure you want to disconnect?"
 msgstr "本当に切断してよろしいですか?"
 
 #: string;16080
-#, fuzzy
 msgid "Would you like to always connect to this network?"
-msgstr "ネットワーク未接続です"
+msgstr ""
 
 #: string;16081
 msgid "Sending query for \"%s\" to %s."
@@ -5488,9 +5401,8 @@ msgid "Hub neighbour %s won't accept us as a hub, closing connection."
 msgstr "ハブ近隣 %s がハブとして受け付けない為接続を閉じています"
 
 #: string;16153
-#, fuzzy
 msgid "Accepted neighbour %s as a shielded leaf."
-msgstr "保護されたリーフノードへ退行している近隣 %s へ接続中です"
+msgstr ""
 
 #: string;16154
 msgid "Hub connection established, closing peer connections."
@@ -5981,7 +5893,6 @@ msgid "Push connection to %s established, waiting for handshake..."
 msgstr "%s へのプッシュ接続が確立されました。ハンドシェイクを待機しています..."
 
 #: string;16329
-#, fuzzy
 msgid "Can't open \"%s\" to upload to host %s due to disk or file error."
 msgstr "\"%s\" をホスト %sへアップロードする為に開くことが出来ませんでした。ディスク/ファイルエラーです"
 
@@ -6186,9 +6097,8 @@ msgid "Library Files"
 msgstr "ライブラリファイル"
 
 #: string;16380
-#, fuzzy
 msgid "DC++ Guard"
-msgstr "eDonkeyガード"
+msgstr "DC++ガード"
 
 #: string;16381
 msgid "IP lists and security rules do not apply to the update download: connecting to %s."
@@ -6415,14 +6325,12 @@ msgid "Gnutella Packets Lost"
 msgstr "Gnutellaパケット損失"
 
 #: string;16528
-#, fuzzy
 msgid "Gnutella Incoming Queries"
-msgstr "Gnutellaローカル問い合わせ"
+msgstr ""
 
 #: string;16529
-#, fuzzy
 msgid "Gnutella Processed Queries"
-msgstr "Gnutellaローカル問い合わせ"
+msgstr ""
 
 #: string;16532
 msgid "Total TCP Receive Bandwidth"
@@ -6931,9 +6839,8 @@ msgid "eDonkey (HighID)"
 msgstr "eDonkey2000(HighID)"
 
 #: string;17131
-#, fuzzy
 msgid "DC++ Hub Connection"
-msgstr "接続"
+msgstr ""
 
 #: string;17216
 msgid "Initiating connection to eDonkey server at %s..."
@@ -7096,9 +7003,8 @@ msgid "BitTorrent coupling with %s established for \"%s\"."
 msgstr "%s とのBitTorrentカップリングが確立しました(\"%s\")"
 
 #: string;17480
-#, fuzzy
 msgid "BitTorrent coupling with %s requested an inactive file."
-msgstr "%s とのBitTorrentカップリングは不明のファイルを要求しました"
+msgstr ""
 
 #: string;17481
 msgid "Received BitTorrent descriptor file: \"%s\""
@@ -7153,9 +7059,8 @@ msgid "Unable to create BitTorrent share file \"%s\"."
 msgstr "BitTorrent共有ファイル \"%s\" を作成できません"
 
 #: string;17494
-#, fuzzy
 msgid "This torrent includes the file \"%s\", but Shareaza cannot find this file in your library. If possible, move the file to a shared folder and try again."
-msgstr "このtorrentはファイル \"%s\" を含んでいますが、Shareazaはこのファイルをライブラリ内で見つけることができませんでした。 可能なら該当するファイルをtorrentと同じフォルダに移動させ、再試行して下さい"
+msgstr ""
 
 #: string;17495
 msgid "This torrent includes the file \"%s\" which should be %s, however your version of the file is %s."
@@ -7178,9 +7083,8 @@ msgid "Unable to communicate with tracker"
 msgstr "トラッカーと通信できませんでした"
 
 #: string;17503
-#, fuzzy
 msgid "Trying next tracker (%i of %i)"
-msgstr "トラッカー接続失敗 - 次のトラッカーに接続します (%i / %i)"
+msgstr ""
 
 #: string;17505
 msgid "BitTorrent connection to %s was dropped."
@@ -7263,19 +7167,16 @@ msgid "You have made changes to the file size. Are you sure you want to change t
 msgstr "ファイルサイズの変更が行われました。 本当にこのダウンロードのファイルサイズを変更して宜しいですか?"
 
 #: string;18512
-#, fuzzy
 msgid "Are you sure you want to cancel this download but save incomplete file(s)?"
-msgstr "このグループの全てのダウンロードをキャンセル/中止してよろしいですか?"
+msgstr ""
 
 #: string;18513
-#, fuzzy
 msgid "You have typed an %s hash value, however it is invalid. Please check it and try again."
-msgstr "eDonkey2000ハッシュ値を入力しましたが、この値は無効です。正確な値かどうか確認して再試行して下さい"
+msgstr "%sハッシュ値を入力しましたが、この値は無効です。正確な値かどうか確認して再試行して下さい"
 
 #: string;18514
-#, fuzzy
 msgid "You have provided an %s hash value which is different to the one currently associated with this download. Are you sure you want to change the %s hash now?"
-msgstr "現在このダウンロードと関連づけられているものとは異なるSHA1ハッシュ値を与えました。 本当にSHA1ハッシュを変更して宜しいですか?"
+msgstr "現在このダウンロードと関連づけられているものとは異なる%sハッシュ値を与えました。 本当に%sハッシュを変更して宜しいですか?"
 
 #: string;18515
 msgid "The selected download item currently has some Task attached, please wait and do it later."
@@ -7294,9 +7195,8 @@ msgid "Unable to accept connections, URL unavailable."
 msgstr "接続を受け付けることができません。URLが利用不能です"
 
 #: string;19105
-#, fuzzy
 msgid "Chat!"
-msgstr "IRC"
+msgstr ""
 
 #: string;20000
 msgid "No URN available"
@@ -7604,9 +7504,8 @@ msgid "Failed to load metadata schemas. Please reinstall application."
 msgstr ""
 
 #: string;20248
-#, fuzzy
 msgid "You selected %u files. Are you sure?"
-msgstr "共有フォルダが指定されていません。宜しいですかですか?"
+msgstr ""
 
 #: string;20249
 msgid "Off"
@@ -7617,9 +7516,8 @@ msgid "Low"
 msgstr ""
 
 #: string;20251
-#, fuzzy
 msgid "Normal"
-msgstr "標準モード(_O)"
+msgstr ""
 
 #: string;20252
 msgid "High"
@@ -7638,9 +7536,8 @@ msgid "Are you sure you want to remove all scheduled tasks? This cannot be undon
 msgstr ""
 
 #: string;20256
-#, fuzzy
 msgid "System: Start Shareaza"
-msgstr "Shareaza検索"
+msgstr ""
 
 #: string;20257
 msgid "Bandwidth: Full Speed"
@@ -8242,14 +8139,12 @@ msgid "Scan every completed file with AntiVirus"
 msgstr ""
 
 #: cdownloadssettingspage;control;5
-#, fuzzy
 msgid "Select AntiVirus:"
-msgstr "プリセット選択:"
+msgstr ""
 
 #: cdownloadssettingspage;control;7
-#, fuzzy
 msgid "Number of Downloads"
-msgstr "ダウンロード数(_N):"
+msgstr "ダウンロード数(_N)"
 
 #: cdownloadssettingspage;control;8
 msgid "Maximum Files:"
@@ -8264,9 +8159,8 @@ msgid "Transfers per File:"
 msgstr "転送/ファイル:"
 
 #: cdownloadssettingspage;control;17
-#, fuzzy
 msgid "Limits"
-msgstr "制限(_L):"
+msgstr "制限(_L)"
 
 #: cdownloadssettingspage;control;18
 msgid "Total Download Bandwidth:"
@@ -10150,7 +10044,6 @@ msgid "Action"
 msgstr "動作"
 
 #: cscheduletaskpage;control;10
-#, fuzzy
 msgid "eDoonkey2K"
 msgstr "eDonkey2000"
 
@@ -10391,14 +10284,12 @@ msgid "User"
 msgstr "ユーザー"
 
 #: column;trigger
-#, fuzzy
 msgid "Trigger"
-msgstr "TigerTree"
+msgstr ""
 
 #: column;nextrun
-#, fuzzy
 msgid "NextRun"
-msgstr "次へ"
+msgstr ""
 
 #~ msgid "Network (IP) Address|Content Filter"
 #~ msgstr "ネットワーク(IP) アドレス|内容フィルタ"
