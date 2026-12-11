@@ -4,6 +4,7 @@
 # Batch files keep CRLF whatever core.autocrlf says: cmd.exe can fail to find
 # labels in a script with LF line ends
 *.cmd    text eol=crlf
+*.bat    text eol=crlf
 
 # Shell scripts keep LF: a Windows runner with core.autocrlf=true would check
 # them out with CRLF, and Git Bash cannot run those
