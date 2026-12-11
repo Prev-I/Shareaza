@@ -26,10 +26,35 @@ make	intent		0
 # MakeKeywords: minus words and hyphens count only in expression mode
 make	intent	foo -bar	1	foo -bar
 make	intent	foo -bar	0	foo bar
-# Expected by reading, not documented: a hyphen inside a word is kept in expression mode, "wi-fi".
-# The code has a branch that drops such a hyphen and joins the halves: "wifi".
-make	pinned	wi-fi	1	wifi
+# A hyphen inside a word separates two words in both modes, as it does when a file name is split
+# into the words of the query hash table (issue #113). A hyphen at a word start still marks a minus
+# word in expression mode.
+make	intent	wi-fi	1	wi fi
 make	intent	wi-fi	0	wi fi
+make	intent	spider-man	1	spider man
+make	intent	x-men	1	x men
+# The second hyphen sets MakeKeywords' minus flag, so one hyphen is kept; BuildWordTable and
+# WordMatch still read it as two words, wi and fi.
+make	pinned	wi--fi	1	wi-fi
+make	intent	wi-fi -guide	1	wi fi -guide
+# Inside a minus word the hyphen joins the halves, so the minus covers both, as the comment in
+# MakeKeywords says. Split, "-wi fi" would require "fi"; "-wi -fi" would exclude every name that
+# holds "wi" or "fi" anywhere. Names spelled with the hyphen are not excluded.
+make	intent	-wi-fi guide	1	-wifi guide
+make	intent	a-b-c	1	a b c
+make	intent	mp3-player	1	mp3 player
+# Punctuation after a hyphen is a separator, not part of the next word.
+make	intent	foo-?	1	foo
+make	intent	foo-, bar	1	foo bar
+# A hyphen after an Asian run gives one space, as a space does.
+make	intent	日本-語	1	日本 語
+# The minus flag ends only at a space, so after a minus word and another separator a hyphenated
+# word is still joined. Recorded as the code gives it.
+make	pinned	-foo,wi-fi	1	-foo wifi
+# A hyphen inside a quoted phrase splits it as outside. WordMatch matches the phrase as one literal
+# substring, so "wi fi guide" finds neither Wi-Fi Guide nor WiFi Guide, as "wifi guide" did not
+# find Wi-Fi Guide before.
+make	pinned	"wi-fi guide"	1	"wi fi guide"
 # MakeKeywords: quoted phrases
 make	intent	"hello world" foo	1	"hello world" foo
 make	intent	"hello world" foo	0	hello world foo
