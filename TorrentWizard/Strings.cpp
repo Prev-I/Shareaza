@@ -46,24 +46,6 @@ CStringA UTF8Encode(__in_bcount(nInput) LPCWSTR psInput, __in int nInput)
 	return strUTF8;
 }
 
-bool atoin(__in_bcount(nLen) const char* pszString, __in size_t nLen, __int64& nNum)
-{
-	bool bNeg = false;
-	nNum = 0;
-	for ( size_t i = 0; i < nLen; ++i )
-	{
-		if ( pszString[ i ] >= '0' && pszString[ i ] <= '9' )
-			nNum = nNum * 10 + ( pszString[ i ] - '0' );
-		else if ( i == 0 && nLen > 1 && pszString[ i ] == '-' )
-			bNeg = true;
-		else
-			return false;
-	}
-	if ( bNeg )
-		nNum = - nNum;
-	return true;
-}
-
 BOOL StartsWith(const CString& sInput, LPCTSTR pszText, size_t nLen)
 {
 	return ( (size_t)sInput.GetLength() >= nLen ) &&
