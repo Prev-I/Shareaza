@@ -192,6 +192,12 @@ inline CString MakeKeywords(const CString& strPhrase, bool bExpression = true)
 				{
 					if ( *pszPtr != _T(' ') && strPhrase.GetAt( nPos - 2 ) != _T(' ') )
 					{
+						// A hyphen inside a word separates two words, as it does when a file
+						// name is split for the query hash table. While the minus flag is set,
+						// which lasts until the next space, it joins the halves, so the minus
+						// covers both; names spelled with the hyphen are not excluded.
+						if ( ! bNegative && str.GetAt( str.GetLength() - 1 ) != _T(' ') )
+							str += _T(' ');
 						nPrevWord += nDistance + 1;
 						continue;
 					}
