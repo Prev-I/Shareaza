@@ -2330,11 +2330,11 @@ msgstr "Gnutella1:"
 
 #: chomeconnectionbox;text;13
 msgid "%i ultrapeers"
-msgstr "eDonkey:"
+msgstr ""
 
 #: chomeconnectionbox;text;15
 msgid "eDonkey:"
-msgstr "Konnekteer nou..."
+msgstr "eDonkey:"
 
 #: chomeconnectionbox;text;19
 msgid "DC++:"
@@ -2342,7 +2342,7 @@ msgstr "DC++:"
 
 #: chomeconnectionbox;text;23
 msgid "You have been connected for"
-msgstr "ure en"
+msgstr ""
 
 #: chomeconnectionbox;text;24 chomeconnectionbox;text;26
 msgid "%i"
@@ -2350,11 +2350,11 @@ msgstr "%i"
 
 #: chomeconnectionbox;text;25
 msgid "hours and"
-msgstr "minute."
+msgstr "ure en"
 
 #: chomeconnectionbox;text;27
 msgid "minutes."
-msgstr ""
+msgstr "minute."
 
 #: document;chomeuploadsbox string;window_uploads string;8317
 #: dialog;cuploadssettingspage column;uploads
@@ -7020,7 +7020,7 @@ msgstr "Wagtyd verstreke terwyl probeer bladskud met eDonkey2000 kliënt %s."
 
 #: string;17234
 msgid "Refusing eDonkey client link from %s because eDonkey is disabled."
-msgstr "eDonkey2000 kliënt-skakeling word geweier, want eDonkey2000 is afgeskakel."
+msgstr ""
 
 #: string;17248
 msgid "Starting eDonkey partial download import process..."
@@ -8473,51 +8473,51 @@ msgstr "Gnutella"
 
 #: cgnutellasettingspage;control;1
 msgid "Always connect to Gnutella2"
-msgstr "Gnutella2 Netwerk:"
+msgstr "Konnekteer altyd aan Gnutella2"
 
 #: cgnutellasettingspage;control;2
 msgid "Connect to Gnutella2 today"
-msgstr "Konnekteer altyd aan Gnutella2"
+msgstr "Konnekteer vandag aan Gnutella2"
 
 #: cgnutellasettingspage;control;3
 msgid "Optimal|Leaf|Hub"
-msgstr "Konnekteer vandag aan Gnutella2"
+msgstr "Optimaal|Leaf|Hub"
 
 #: cgnutellasettingspage;control;4
 msgid "Always connect to Gnutella1"
-msgstr "Modus:"
+msgstr ""
 
 #: cgnutellasettingspage;control;5
 msgid "Connect to Gnutella1 today"
-msgstr "Optimaal|Leaf|Hub"
+msgstr ""
 
 #: cgnutellasettingspage;control;6
 msgid "Optimal|Leaf|Ultrapeer"
-msgstr "G_2 Konneksies:"
+msgstr "Optimaal|Leaf|Ultrapeer"
 
 #: cgnutellasettingspage;control;19
 msgid "Hub to Leaf"
-msgstr "Modus:"
+msgstr "Hub na Leaf"
 
 #: cgnutellasettingspage;control;20
 msgid "Leaf to Hub"
-msgstr "Optimaal|Leaf|Ultrapeer"
+msgstr "Leaf na Hub"
 
 #: cgnutellasettingspage;control;21
 msgid "Hub to Hub"
-msgstr "G_1 Konneksies:"
+msgstr "Hub na Hub"
 
 #: cgnutellasettingspage;control;23 cgnutellasettingspage;control;29
 msgid "Mode: "
-msgstr ""
+msgstr "Modus:"
 
 #: cgnutellasettingspage;control;24
 msgid "G_2 Connections:"
-msgstr ""
+msgstr "G_2 Konneksies:"
 
 #: cgnutellasettingspage;control;25
 msgid "Leaf to Hub:"
-msgstr "Ultrapeer na Leaf:"
+msgstr ""
 
 #: cgnutellasettingspage;control;26
 msgid "Hub to Leaf:"
@@ -8529,27 +8529,27 @@ msgstr ""
 
 #: cgnutellasettingspage;control;28
 msgid "Gnutella1 Network:"
-msgstr "Peer na Peer:"
+msgstr ""
 
 #: cgnutellasettingspage;control;30
 msgid "G_1 Connections:"
-msgstr ""
+msgstr "G_1 Konneksies:"
 
 #: cgnutellasettingspage;control;31
 msgid "Leaf to Ultrapeer:"
-msgstr "_Koppeling Kompressie:"
+msgstr ""
 
 #: cgnutellasettingspage;control;32
 msgid "Ultrapeer to Leaf:"
-msgstr "Hub na Leaf"
+msgstr "Ultrapeer na Leaf:"
 
 #: cgnutellasettingspage;control;33
 msgid "Peer to Peer:"
-msgstr "Leaf na Hub"
+msgstr "Peer na Peer:"
 
 #: cgnutellasettingspage;control;34
 msgid "_Link Compression:"
-msgstr "Hub na Hub"
+msgstr "_Koppeling Kompressie:"
 
 #: cdonkeysettingspage;control;1
 msgid "Always connect to eDonkey"
@@ -8853,7 +8853,7 @@ msgstr "Vir optimale werksverrigting, benodig Shareaza inligting oor jou interne
 
 #: cwizardconnectionpage;control;2
 msgid "Choose the type of your Internet connection:"
-msgstr " ( selekteer asseblief )| Ek gebruik nou die Internet by die huis| Ek gebruik nou die Internet vanaf 'n kampus LAN| Ek gebruik nou die Internet vanaf 'n kantoor LAN| Ek gebruik nou die Internet by 'n hotel of lughawe"
+msgstr ""
 
 #: cwizardconnectionpage;control;3
 msgid "Dial up Modem|ISDN|ADSL (256K)|ADSL (512K)|ADSL (768K)|ADSL (1.5M)|ADSL (4.0M)|ADSL2 (8.0M)|ADSL2 (12.0M)|ADSL2+ (24.0M)|Cable Modem/SDSL|T1|T3|LAN|OC3"
@@ -9058,7 +9058,7 @@ msgstr "_Persoonsbesonderhede:"
 
 #: cidentityprofilepage;control;8
 msgid "Male|Female"
-msgstr "|Manlik|Vroulik"
+msgstr "Manlik|Vroulik"
 
 #: cidentityprofilepage;control;9
 msgid "Gender:"
@@ -9222,11 +9222,11 @@ msgstr "Selekteer Taal"
 
 #: dialog;cconnecttodlg
 msgid "Connect To|Browse User|Chat to User"
-msgstr "Konnekteer Aan|Blaai deur Gebruikersinligting"
+msgstr "Konnekteer Aan|Blaai deur Gebruikersinligting|Gesels met Gebruiker"
 
 #: cconnecttodlg;control;1
 msgid "Initiate a new connection to host or server:|Browse this user:|Chat to this user:"
-msgstr "Maak 'n nuwe konneksie na 'n gasheer of bediener:|Blaai deur hierdie kliënt se profiel en gedeelde lêers:"
+msgstr "Maak 'n nuwe konneksie na 'n gasheer of bediener:|Blaai deur hierdie kliënt se profiel en gedeelde lêers:|Gesels met Gebruiker:"
 
 #: cconnecttodlg;control;4
 msgid "Network _Protocol:"
@@ -9690,7 +9690,7 @@ msgstr "Voeg Teken By:"
 
 #: curlexportdlg;control;4
 msgid "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"
-msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|Lêernaam|Lêernaam (URI)|Lêernaam Basis|Lêeruitbreiding|Lêer Grootte|Lêer Grootte (bytes)|Gids Pad|Lokale Gasheer|Lokale Poort"
+msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Lêernaam|Lêernaam (URI)|Lêernaam Basis|Lêeruitbreiding|Lêer Grootte|Lêer Grootte (bytes)|Gids Pad|Lokale Gasheer|Lokale Poort|Link|Link (URI)"
 
 #: curlexportdlg;control;5
 msgid "Select preset:"
@@ -9878,15 +9878,15 @@ msgstr "Create a ghost file"
 
 #: cdeletefiledlg;control;9
 msgid "The reason for deleting:"
-msgstr "Ek wil nie kommentaar byvoeg nie."
+msgstr ""
 
 #: cdeletefiledlg;control;10
 msgid "Just deleting, keep my comments|This file is named incorrectly, and could be misleading|This file is of very poor quality|This file is a fake, or is corrupt or somehow unusable|Replace my comments with the new ones"
-msgstr "Hierdie lêer is verkeerdelik genoem en kan misleidend wees."
+msgstr ""
 
 #: cdeletefiledlg;control;11
 msgid "File rating:"
-msgstr "Hierdie lêer is van swak gehalte."
+msgstr ""
 
 #: cdeletefiledlg;control;13
 msgid "You can type a short note describing why you are deleting the file:"
@@ -9898,7 +9898,7 @@ msgstr "Voer Gids Uit"
 
 #: ccollectionexportdlg;control;1
 msgid "This feature is used to export the contents of a folder or playlist as a rich collection file.  Please select a template and press Next to continue.|Customize your collection by entering data below."
-msgstr "Hierdie funksie word gebruik om die inhoud van 'n albumgids uit te voer as 'n ryk versamelingslêer."
+msgstr ""
 
 #: ccollectionexportdlg;control;3
 msgid "Template Information:"
@@ -10014,19 +10014,19 @@ msgstr "Om voltooide lêers te deel met BitTorrent, moet hulle eers gesaai word.
 
 #: ctorrentgeneralpage;control;6
 msgid " As needed| When ratio over 100%| Only when requested| Never"
-msgstr "Deur:"
+msgstr ""
 
 #: ctorrentgeneralpage;control;8
 msgid "Torrent _Information:"
-msgstr "Kommentaar:"
+msgstr ""
 
 #: ctorrentgeneralpage;control;11
 msgid "By:"
-msgstr "Begin nuwe aflaai oordragte:"
+msgstr "Deur:"
 
 #: ctorrentgeneralpage;control;12
 msgid "Comments:"
-msgstr " As needed| When ratio over 100%| Only when requested| Never"
+msgstr "Kommentaar:"
 
 #: ctorrentgeneralpage;control;13
 msgid "Transfers:"
@@ -10034,11 +10034,11 @@ msgstr ""
 
 #: ctorrentgeneralpage;control;14
 msgid "Start new download transfers:"
-msgstr "Total Uploaded:"
+msgstr "Begin nuwe aflaai oordragte:"
 
 #: ctorrentgeneralpage;control;15
 msgid "Total Uploaded:"
-msgstr "Notes:"
+msgstr ""
 
 #: ctorrentgeneralpage;control;16
 msgid "Notes:"
@@ -10050,11 +10050,11 @@ msgstr "Trackers"
 
 #: ctorrenttrackerspage;control;4
 msgid "Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"
-msgstr "Tracker:"
+msgstr ""
 
 #: ctorrenttrackerspage;control;7
 msgid "Tracker:"
-msgstr "Completed (Seeds):"
+msgstr "Tracker:"
 
 #: ctorrenttrackerspage;control;8
 msgid "_Current Tracker:"
@@ -10062,7 +10062,7 @@ msgstr ""
 
 #: ctorrenttrackerspage;control;9
 msgid "Completed (Seeds):"
-msgstr "Incomplete:"
+msgstr ""
 
 #: ctorrenttrackerspage;control;10
 msgid "Incomplete:"
@@ -10070,7 +10070,7 @@ msgstr ""
 
 #: ctorrenttrackerspage;control;11
 msgid "Tracker Mode:"
-msgstr "_Refresh"
+msgstr ""
 
 #: dialog;cdownloadgroupdlg
 msgid "Download Group Properties"

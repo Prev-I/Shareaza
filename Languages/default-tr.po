@@ -2625,7 +2625,7 @@ msgid ""
 "\t\t\twith other downloaders through BitTorrent. Please share at least 100%."
 msgstr ""
 "Shareaza bu tamamlanmış indirmeyi kontrol etmiş ve BitTorrent üzerinde\n"
-"\t\t\tbaşkalarıyla etkin bir şekilde paylaşmaktadır. Asgari %100 oranında paylaşınız."
+"\t\t\tbaşkalarıyla etkin bir şekilde paylaşmaktadır. Asgari yüzde 100 oranında paylaşınız."
 
 #: downloadhelp.completed;text;1
 msgid "This Download has Completed"
@@ -2891,7 +2891,7 @@ msgid ""
 msgstr ""
 "Lütfen dikkat, filtre (herhangi bir otomatik filtre gibi) 100% etkili olmayabilir.\n"
 "\t\t\tBu, fazla istenmeyen sonuçları süzmek için basit bir şekilde taslaktır, \n"
-"\t\t\t%100 güvenli değildir."
+"\t\t\tyüzde 100 güvenli değildir."
 
 #: generalhelp.adultfilter;text;3
 msgid "Children's Internet use (including P2P file sharing) should always be under parental supervision."
@@ -2974,8 +2974,9 @@ msgid ""
 "\t\t\twhile downloads are unlimited. That configuration should give you the fastest possible \n"
 "\t\t\tdownloads that are available."
 msgstr ""
-"Varsayılan, indirmeler limitsiz olduğunda aktarım limitiniz mevcut bant genişliğinin %85 'idir.\n"
-"\t\t\tBu yapılandırma mümkün olan en hızlı indirmeleri sunabilecektir."
+"Varsayılan, indirmeler limitsiz olduğunda aktarım limitiniz mevcut bant genişliğinin yüzde 85'idir.\n"
+"\t\t\tBu yapılandırma mümkün olan en hızlı\n"
+"\t\t\tindirmeleri sunabilecektir."
 
 #: searchhelp.badsearch1;text;1 searchhelp.badsearch2;text;1
 #: searchhelp.badsearch3;text;1
@@ -9853,7 +9854,7 @@ msgstr "Güncel denetleme durumunu unut ve yeniden denetle"
 
 #: cdownloadactionspage;control;2
 msgid "Assume file is 100% complete and reverify"
-msgstr "Dosyanın %100 tamamlandığını farz et ve yeniden denetle"
+msgstr "Dosyanın yüzde 100 tamamlandığını farz et ve yeniden denetle"
 
 #: cdownloadactionspage;control;3
 msgid "Forget all known sources"
@@ -9905,7 +9906,7 @@ msgstr "BitTorrent ile tamamlanmış dosyaları paylaşmak için ilk önce onlar
 
 #: ctorrentgeneralpage;control;6
 msgid " As needed| When ratio over 100%| Only when requested| Never"
-msgstr "Gerektiğince|Oran %100'ü aşınca|Sadece talep olduğunda|Asla"
+msgstr "Gerektiğince|Oran yüzde 100'ü aşınca|Sadece talep olduğunda|Asla"
 
 #: ctorrentgeneralpage;control;8
 msgid "Torrent _Information:"

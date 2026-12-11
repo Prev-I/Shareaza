@@ -1624,7 +1624,7 @@
 			<item id="ImageViewer_BestFit" text="_Best Fit"/>
 			<item id="ImageViewer_ActualSize" text="_Actual Size"/>
 			<separator/>
-			<item id="ImageViewer_Refresh" text="_Refresh"/>
+			<item id="ImageViewer_Refresh" text="_Frissít"/>
 			<separator/>
 			<item id="ImageViewer_Close" text="_Bezárás"/>
 		</menu>
@@ -1858,7 +1858,7 @@
 			<text group="15" align="middle" id="G1Leaves">%i leaf</text>
 			<newline group="10" gap="2"/>
 			<icon group="30" command="ID_NETWORK_ED2K"/><gap group="30" size="4"/>
-			<text group="30" align="middle" format="b">Kapcsolódás...</text>
+			<text group="30" align="middle" format="b">eDonkey:</text>
 			<text group="31" align="middle">Nincs kapcsolat</text>
 			<text group="32" align="middle">Kapcsolódás...</text>
 			<text group="33" align="middle">Kapcsolódva</text>
@@ -1872,12 +1872,12 @@
 			<group id="2">
 				<para align="center">
 					<newline gap="4"/>
-					<text>órája és</text>
+					<text>You have been connected for</text>
 					<newline gap="0"/>
 					<text id="ConnectedHours" format="b">%i</text>
-					<text>perce van kapcsolat.</text>
+					<text>órája és</text>
 					<text id="ConnectedMinutes" format="b">%i</text>
-					<text>minutes.</text>
+					<text>perce van kapcsolat.</text>
 				</para>
 			</group>
 		</document>
@@ -2764,8 +2764,8 @@
 		<string id="8064" value="Kapcsolódva %lu szomszéddal.  %s a megosztás mérete."/>
 		<string id="8065" value="Kapcsolódás..."/>
 		<string id="8066" value="Nincs kapcsolat."/>
-		<string id="8067" value="%s in : %s out [D:%I64i/U:%I64i]"/>
-		<string id="8068" value="[H:%I64i] %s in : %s out [D:%I64i/U:%I64i]"/>
+		<string id="8067" value="Le: %s / Fel: %s  [D:%I64i/U:%I64i]"/>
+		<string id="8068" value="[H:%I64i]  Le: %s / Fel: %s  [D:%I64i/U:%I64i]"/>
 		<string id="8069" value="Kapcsolódás"/>
 		<string id="8070" value="Kapcsolódás..."/>
 		<string id="8071" value="Kapcsolódva"/>
@@ -3129,7 +3129,7 @@
 		<string id="16395" value="A letöltési mappa &quot;%s&quot;, nincs a könyvtárban.\n\nHa belerakja, könnyebb lesz rendezni a letöltéseit és kihasználhatja a Shareaza lehetőségeit, mint: a letöltés-ellenőrzés és az automata frissítés. A Könyvtárban lévő letöltött fájlok nem feltétlenül megosztottak: kiválaszthatja, hogy melyiket akarja megosztani vagy sem.\n\nHozzá akarja adni a letöltési mappát a Könyvtárhoz?"/>
 		<string id="16396" value="A letöltési mappa hozzá lett adva a könyvárhoz. Meg is akarja osztani?"/>
 		<string id="16397" value="Biztos akarja törölni akarja az albummappá(k)at (%i db)?\n\nEz nem fogja törölni az albumban lévő fájlokat csak magát az albumot."/>
-		<string id="16398" value="Nem lehet átnevezni: \n\n%s\ erre: \n%s"/>
+		<string id="16398" value="Nem lehet átnevezni: \n\n%s\nerre:\n%s"/>
 		<string id="16399" value="Nem lehet törölni:\n\n%s"/>
 		<string id="16400" value="Ez a fájl már létezik:\n\n%s\n\nFelülírod?"/>
 		<string id="16401" value="Minden fájltípus megjelenítése"/>
@@ -3140,7 +3140,7 @@
 		<string id="16407" value="Meg akarja-e akadályozni, hogy minden fájl előtt kérdezzen?"/>
 		<string id="16408" value="URI másolása"/>
 		<string id="16409" value="URI exportálása..."/>
-		<string id="16410" value="A subfolder of the selected folder &quot;%s&quot; is already part of your library.\nAdding this folder will cause re-hashing of some files.\n\nDo you want to continue ?"/>
+		<string id="16410" value="A kiválasztott mappa &quot;%s&quot; egy másik mappa almappájaként már meg van osztva.\nEz újbóli hashelést okozhat.\n\nBiztos folytatni akarja?"/>
 		<string id="16411" value="Nem tudom mozgatni: %s. Talán egy másik program használja.\n\nInkább másolni akarja?"/>
 		<string id="16412" value="Szellemfájl"/>
 		<string id="16413" value="Új csoport"/>
@@ -3209,8 +3209,8 @@
 		<string id="16815" value="Az UPnP szolgáltatás nem fut. Ez a szolgáltatás szükséges a beállításokhoz.\nÁllítsa be, hogy automatikusan el tudjon indulni."/>
 		<string id="16816" value="Az eDonkey hálózaton sokáig kell sorbanállni és várakozni egy fájlért. Ha csökkenti a sorok maximális számát, valószínűleg nem fognak elidulni a letöltések. \nBiztos csökkenteni akarja a számodra kirendelt sorszámot?"/>
 		<string id="16817" value="A Windows nem kezeli a 256 karakternél hosszabb elérési utakat.\nVálasszon egy rövidebb elérési utat."/>
-		<string id="16818" value="A félkész fájlok ne kerüljenek be a Könyvtárba, mert esetleg csökkenthetik a teljesítményt. A félkész fájlokat a Forgalom ablakban lehet megosztani."/>
-		<string id="16819" value="The incomplete files folder should not be in the library, as it would reduce performance. Incomplete files may be shared directly from the transfers window."/>
+		<string id="16818" value="A kész és a félkész fájlok ne legyenek azonos mappában!"/>
+		<string id="16819" value="A félkész fájlok ne kerüljenek be a Könyvtárba, mert esetleg csökkenthetik a teljesítményt. A félkész fájlokat a Forgalom ablakban lehet megosztani."/>
 		<string id="16864" value="Szerverkereső szolgáltatás keresése..."/>
 		<string id="16865" value="Szerverkereső szolgáltatás keresése &quot;%s&quot;..."/>
 		<string id="16866" value="GWebCache tranzakció sikeres (&quot;%s&quot;)."/>
@@ -3790,7 +3790,7 @@
 		</dialog>
 		<dialog name="CNetworksSettingsPage" cookie="StBuStBuStBuStBuStBuStBuSt" caption="Hálózatok">
 			<control caption="A Shareaza egy fájlmegosztó program, amely egyszerre több p2p hálózathoz is tud csatlakozni. Ezen az oldalon beállíthatja, hogy melyik hálózathoz akar kapcsolódni."/>
-			<control caption="Gnutella2"/>
+			<control caption="Gnutella2 hálózat"/>
 			<control caption="A Gnutella2 a Shareaza fő hálózata, p2p rendszerű. Rengeteg szolgáltatás és nagy sebesség jellemzi. Erősen ajánlott!"/>
 			<control caption="Kapcsolódás a Gnutella2-höz (G2)"/>
 			<control caption="Részletes beállítás"/>
@@ -3804,12 +3804,12 @@
 			<control caption="Részletes beállítás"/>
 		</dialog>
 		<dialog name="CGnutellaSettingsPage" cookie="BuBuCoBuBuCoEdmsEdmsEdmsEdmsEdmsEdmsBuBuBuBuStBuStStStBuStBuStStStBu" caption="Gnutella">
-			<control caption="Gnutella2 hálózat"/>
 			<control caption="Mindig kapcsolódjon a G2-höz"/>
-			<control caption="Optimal|Leaf|Hub"/>
-			<control caption="Mód:"/>
+			<control caption="Connect to Gnutella2 today"/>
+			<control caption="Optimális|Leaf|Hub"/>
+			<control caption="Always connect to Gnutella1"/>
 			<control caption="Connect to Gnutella1 today"/>
-			<control caption="Optimal|Leaf|Ultrapeer"/>
+			<control caption="Optimális|Leaf|Ultrapeer"/>
 			<control/>
 			<control/>
 			<control/>
@@ -3822,22 +3822,22 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption="Mód:"/>
-			<control caption="Leaf to Hub"/>
-			<control caption="G_1 kapcsolódások száma"/>
-			<control caption="Gnutella2"/>
-			<control caption="Mode: "/>
-			<control caption="G_2 Connections:"/>
-			<control caption="Ultrapeer a Leafhez:"/>
-			<control caption="Hub to Leaf:"/>
-			<control caption="Hub to Hub:"/>
-			<control caption="Peer a Peerhez:"/>
-			<control caption="Mode: "/>
-			<control caption="G_1 Connections:"/>
-			<control caption="_Forgalom tömörítése"/>
 			<control caption="Hub a Leafhez"/>
 			<control caption="Leaf a Hubhoz"/>
 			<control caption="Hub a Hubhoz"/>
+			<control caption="Gnutella2 hálózat"/>
+			<control caption="Mód:"/>
+			<control caption="G_2 kapcsolódások száma"/>
+			<control caption="Leaf to Hub:"/>
+			<control caption="Hub to Leaf:"/>
+			<control caption="Hub to Hub:"/>
+			<control caption="Gnutella1 Network:"/>
+			<control caption="Mód:"/>
+			<control caption="G_1 kapcsolódások száma"/>
+			<control caption="Leaf to Ultrapeer:"/>
+			<control caption="Ultrapeer a Leafhez:"/>
+			<control caption="Peer a Peerhez:"/>
+			<control caption="_Forgalom tömörítése"/>
 		</dialog>
 		<dialog name="CDonkeySettingsPage" cookie="BuBuBuEdmsBuEdmsBuBuBuStStBuStStBuSt" caption="eDonkey">
 			<control caption="Egyszer kapcsolódjon az eD2k-hez"/>
@@ -4074,7 +4074,7 @@
 			<control/>
 			<control/>
 			<control caption="_Személyes"/>
-			<control caption="Male|Female"/>
+			<control caption="Férfi|Nő"/>
 			<control caption="Nem:"/>
 			<control/>
 			<control caption="Kor:"/>
@@ -4431,7 +4431,7 @@
 			<control caption="%lu fájlt választott ki URI exportálásra. Válasza ki a megfelelő formátumot és kattintson a Mentés gombra."/>
 			<control/>
 			<control caption="Adatok:"/>
-			<control caption="Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"/>
+			<control caption="Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Fájlnév|Fájlnév (URI)|Alap fájlnév|Fájl kiterjesztése|Fájl mérete|Fájl mérete (bájlt)|Mappa útvonal|Helyi hálózati kiszolgáló|Helyi hálózati port|Link|Link (URI)"/>
 			<control caption="Link típusa:"/>
 			<control caption="Magnet|eDonkey|Magnet HTML|eDonkey HTML"/>
 			<control caption="_Másolás"/>
@@ -4565,19 +4565,19 @@
 			<control caption="Fájlnév:"/>
 			<control caption="File size (Byte):"/>
 			<control caption="_URNs:"/>
-			<control caption="_Eszközök"/>
-			<control caption="Újraellenőrzés"/>
+			<control caption="Trusted"/>
+			<control caption="SHA1:"/>
 			<control caption="Tiger-Root:"/>
-			<control caption="Minden ismert forrás elfelejtése"/>
-			<control caption="Helyi letöltött fájllal való egyesítés és újraellenőrzés"/>
-			<control caption="Letöltés leállítása, de mentse a félkész fájlt"/>
+			<control caption="ED2K:"/>
+			<control caption="MD5:"/>
+			<control caption="BitTorrent:"/>
 		</dialog>
 		<dialog name="CDownloadActionsPage" cookie="StStStStStEdEdBuBuBuStStSt" caption="Actions">
 			<control caption="Forget current verification status and reverify"/>
-			<control caption="Assume file is 100% complete and reverify"/>
-			<control caption="Forget all known sources"/>
-			<control caption="Merge with local file and verify"/>
-			<control caption="Cancel download but save incomplete file(s)"/>
+			<control caption="Fájl 100 százalékosnak vétele, és így újraellenőrzése"/>
+			<control caption="Minden ismert forrás elfelejtése"/>
+			<control caption="Helyi letöltött fájllal való egyesítés és újraellenőrzés"/>
+			<control caption="Letöltés leállítása, de mentse a félkész fájlt"/>
 			<control/>
 			<control/>
 			<control caption="Erase"/>
@@ -4601,17 +4601,17 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption=" As needed| When ratio over 100%| Only when requested| Never"/>
+			<control caption=" Ha szükséges| Ha az arány több, mint 100%| Ha kérik| Soha"/>
 			<control/>
-			<control caption="Megjegyzés:"/>
+			<control caption="Torrent _Information:"/>
 			<control caption="Név:"/>
 			<control caption="Készült:"/>
-			<control caption="Új letöltés indítása:"/>
-			<control caption="Comments:"/>
+			<control caption="Készítő:"/>
+			<control caption="Megjegyzés:"/>
 			<control caption="Transfers:"/>
+			<control caption="Új letöltés indítása:"/>
 			<control caption="Teljes feltöltés:"/>
 			<control caption="Megjegyzés:"/>
-			<control caption="Notes:"/>
 		</dialog>
 		<dialog name="CTorrentFilesPage" cookie="Sy" caption="Fájlok">
 			<control/>
@@ -4621,13 +4621,13 @@
 			<control/>
 			<control/>
 			<control caption="Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"/>
-			<control caption="_Refresh"/>
-			<control/>
-			<control caption="Kész (Seedek):"/>
-			<control caption="_Current Tracker:"/>
-			<control caption="Félkész:"/>
-			<control caption="Incomplete:"/>
 			<control caption="_Frissít"/>
+			<control/>
+			<control caption="Tracker:"/>
+			<control caption="_Current Tracker:"/>
+			<control caption="Kész (Seedek):"/>
+			<control caption="Félkész:"/>
+			<control caption="Tracker Mode:"/>
 			<control/>
 			<control/>
 			<control/>

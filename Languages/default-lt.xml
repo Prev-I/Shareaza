@@ -1810,9 +1810,9 @@
 				<text>files,</text>
 				<text id="LibraryVolume" format="b">%s</text>
 				<newline gap="4"/>
-				<link format="bu" target="raza:command:ID_VIEW_LIBRARY">Go to My Library</link>
+				<link format="bu" target="raza:command:ID_VIEW_LIBRARY">Eiti į savo kolekciją</link>
 				<newline gap="4"/>
-				<link format="bu" target="raza:shell:downloads">Eiti į savo kolekciją</link>
+				<link format="bu" target="raza:shell:downloads">Open my Downloads folder</link>
 				<group id="1">
 					<newline gap="8"/>
 					<text>Shareaza is scanning and processing</text>
@@ -1821,10 +1821,10 @@
 					<newline gap="8"/>
 				</group>
 				<group id="3">
-					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Click here to hash faster</link>
+					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Skaičiuoti maišas sparčiau</link>
 				</group>
 				<group id="4">
-					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Skaičiuoti maišas sparčiau</link>
+					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Click here to hash slower</link>
 				</group>
 			</para>
 		</document>
@@ -4075,7 +4075,7 @@
 			<control/>
 			<control/>
 			<control caption="_Demografiniai duomenys:"/>
-			<control caption="Male|Female"/>
+			<control caption="Vyras|Moteris"/>
 			<control caption="Lytis:"/>
 			<control/>
 			<control caption="Amžius:"/>

@@ -4074,7 +4074,7 @@
 			<control/>
 			<control/>
 			<control caption="_Jetësore:"/>
-			<control caption="Male|Female"/>
+			<control caption="Mashkull|Femër"/>
 			<control caption="Gjinia:"/>
 			<control/>
 			<control caption="Mosha:"/>
@@ -4150,7 +4150,7 @@
 		</dialog>
 		<dialog name="CLanguageDlg" cookie="" caption="Zgjidheni Gjuhën">
 		</dialog>
-		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Connect To|Browse User|Chat to User">
+		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Lidhuni Te|Shfleto Përdoruesin|Bisedo me Përdoruesin">
 			<control caption="Initiate a new connection to host or server:|Browse this user:|Chat to this user:"/>
 			<control/>
 			<control/>

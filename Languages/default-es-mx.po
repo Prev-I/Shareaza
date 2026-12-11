@@ -1794,7 +1794,7 @@ msgstr "Estampar _hora"
 #: csystemwnd;item;id_system_copy path.menu;item;id_path_copy
 #: curlexportdlg;control;7
 msgid "_Copy"
-msgstr "Cancelar"
+msgstr ""
 
 #: csystemwnd;item;id_system_clear
 #: csearchmonitorwnd;item;id_searchmonitor_clear
@@ -1995,7 +1995,7 @@ msgstr ""
 
 #: imageviewer_context;item;imageviewer_refresh ctorrenttrackerspage;control;5
 msgid "_Refresh"
-msgstr ""
+msgstr "_Actualizar"
 
 #: imageviewer_context;item;imageviewer_close
 #: circtabrclick;item;id_irc_closetab
@@ -2265,7 +2265,7 @@ msgstr ""
 
 #: chomelibrarybox;text;7
 msgid "Shareaza is scanning and processing"
-msgstr "%lu"
+msgstr ""
 
 #: chomelibrarybox;text;9
 msgid "files."
@@ -2273,11 +2273,11 @@ msgstr ""
 
 #: chomelibrarybox;link;10
 msgid "Click here to hash faster"
-msgstr "Haz click aquí para procesar los hash más lento"
+msgstr ""
 
 #: chomelibrarybox;link;11
 msgid "Click here to hash slower"
-msgstr ""
+msgstr "Haz click aquí para procesar los hash más lento"
 
 #: document;chomeconnectionbox dialog;cconnectionsettingspage
 msgid "Connection"
@@ -2324,11 +2324,11 @@ msgstr "Gnutella1:"
 
 #: chomeconnectionbox;text;13
 msgid "%i ultrapeers"
-msgstr "eDonkey:"
+msgstr ""
 
 #: chomeconnectionbox;text;15
 msgid "eDonkey:"
-msgstr "Conectando..."
+msgstr "eDonkey:"
 
 #: chomeconnectionbox;text;19
 msgid "DC++:"
@@ -2336,7 +2336,7 @@ msgstr ""
 
 #: chomeconnectionbox;text;23
 msgid "You have been connected for"
-msgstr "horas y"
+msgstr ""
 
 #: chomeconnectionbox;text;24 chomeconnectionbox;text;26
 msgid "%i"
@@ -2344,11 +2344,11 @@ msgstr "%i"
 
 #: chomeconnectionbox;text;25
 msgid "hours and"
-msgstr "minutos."
+msgstr "horas y"
 
 #: chomeconnectionbox;text;27
 msgid "minutes."
-msgstr ""
+msgstr "minutos."
 
 #: document;chomeuploadsbox string;window_uploads string;8317
 #: dialog;cuploadssettingspage column;uploads
@@ -5575,7 +5575,7 @@ msgstr "Se ignoró una respuesta de búsqueda UDP de %s: su dirección de nodo %
 
 #: string;16208
 msgid "Receiving an unexpected query routing table update from neighbour %s."
-msgstr "El vecino %s envió un QRT incorrecto. %s."
+msgstr ""
 
 #: string;16209
 msgid "Neighbour %s sent an invalid query routing table update, dropping connection."
@@ -5731,7 +5731,7 @@ msgstr "Conexión para descarga fué establecida con %s."
 
 #: string;16267
 msgid "Requesting download fragment (%I64u-%I64u) of \"%s\" from %s."
-msgstr "Pidiendo el fragmento (%lu-%lu) de %s a %s."
+msgstr "Pidiendo el fragmento (%I64u-%I64u) de %s a %s."
 
 #: string;16268
 msgid "No more download fragments, closing connection to %s."
@@ -5823,7 +5823,7 @@ msgstr "Enviando push para iniciar la transferencia de %s..."
 
 #: string;16290
 msgid "Download host %s responded with a different, but useful range (%I64i-%I64i) of \"%s\"."
-msgstr "El vecino %s respondió con un rango distinto, pero aceptable (%lu-%lu) de %s."
+msgstr "El vecino %s respondió con un rango distinto, pero aceptable (%I64i-%I64i) de %s."
 
 #: string;16291
 msgid "Moved \"%s\" to \"%s\", download complete."
@@ -6193,7 +6193,7 @@ msgstr "Las listas de IP y las reglas de seguridad no se aplican a la descarga d
 
 #: string;16384
 msgid "Are you sure you want to launch the file \"%s\" ?\\n\\nSome files can be harmful to your computer. Ensure you know what the file is before launching it."
-msgstr "Estás seguro(a) que quieres ejecutar el archivo %s?{n}nAlgunos archivos pueden ser peligrosos para la computadora, y es recomendado tener el antivirus funcionando y actualizado."
+msgstr "Estás seguro(a) que quieres ejecutar el archivo %s?\\n\\nAlgunos archivos pueden ser peligrosos para la computadora, y es recomendado tener el antivirus funcionando y actualizado."
 
 #: string;16385
 msgid "You are about to modify the metadata of %i files, are you sure you want to continue?"
@@ -6249,7 +6249,7 @@ msgstr "Shareaza no pudo eliminar:\\n\\n%s"
 
 #: string;16400
 msgid "Target file exists:\\n\\n%s\\n\\nWould you like to overwrite it?"
-msgstr "El archivo:n%s Existe/n/¿Deseas reescribirlo?"
+msgstr "El archivo:\\n\\n%s\\n\\nExiste. ¿Deseas reescribirlo?"
 
 #: string;16401
 msgid "Show All File Types"
@@ -6285,7 +6285,7 @@ msgstr "Exportar &URIs..."
 
 #: string;16410
 msgid "A subfolder of the selected folder \"%s\" is already part of your library.\\nAdding this folder will cause re-hashing of some files.\\n\\nDo you want to continue ?"
-msgstr "Las carpetas Completas e Incompletas deben de no ser las mismas"
+msgstr ""
 
 #: string;16411
 msgid "Unable to move the file %s. The file may be in use by another application.\\n\\nDo you wish to try to copy this file instead?"
@@ -6561,11 +6561,11 @@ msgstr "Windows no soporta nomres ms grandes que 256 caracteres.\\nPlor favor se
 
 #: string;16818
 msgid "The complete and incomplete folders should not be the same"
-msgstr "La carpeta de archivos incompletos no debe de estar en la librera, porque reduce velocidad. Archivos incompletos pueden ser compartidos directamente de la ventana de transferencias."
+msgstr "Las carpetas Completas e Incompletas deben de no ser las mismas"
 
 #: string;16819
 msgid "The incomplete files folder should not be in the library, as it would reduce performance. Incomplete files may be shared directly from the transfers window."
-msgstr "Una subcarpeta de la carpeta seleccionada \"%s\" ya es parte de tu librera. \\n\\nDeseas agregar la carpeta seleccionada a tu librera ?\\n\\n La carpeta existente va a ser un subfolder de la nueva carpeta. Esto va a causar re-hashing re-hashing de todos los archivos en esta carpeta."
+msgstr "La carpeta de archivos incompletos no debe de estar en la librera, porque reduce velocidad. Archivos incompletos pueden ser compartidos directamente de la ventana de transferencias."
 
 #: string;16864
 msgid "Querying host discovery services..."
@@ -8459,51 +8459,51 @@ msgstr "Gnutella"
 
 #: cgnutellasettingspage;control;1
 msgid "Always connect to Gnutella2"
-msgstr " Red Gnutella2:"
+msgstr "Siempre conectar a Gnutella2"
 
 #: cgnutellasettingspage;control;2
 msgid "Connect to Gnutella2 today"
-msgstr "Siempre conectar a Gnutella2"
+msgstr "Conectar a Gnutella 2 en esta sesión"
 
 #: cgnutellasettingspage;control;3
 msgid "Optimal|Leaf|Hub"
-msgstr "Conectar a Gnutella 2 en esta sesión"
+msgstr "Optimo|Leaf|Hub"
 
 #: cgnutellasettingspage;control;4
 msgid "Always connect to Gnutella1"
-msgstr "Modo:"
+msgstr ""
 
 #: cgnutellasettingspage;control;5
 msgid "Connect to Gnutella1 today"
-msgstr "Optimo|Leaf|Hub"
+msgstr ""
 
 #: cgnutellasettingspage;control;6
 msgid "Optimal|Leaf|Ultrapeer"
-msgstr "Conexiones G_2:"
+msgstr "Optimo|Leaf|Ultrapeer"
 
 #: cgnutellasettingspage;control;19
 msgid "Hub to Leaf"
-msgstr "Modo:"
+msgstr "Hub a Leaf"
 
 #: cgnutellasettingspage;control;20
 msgid "Leaf to Hub"
-msgstr "Optimo|Leaf|Ultrapeer"
+msgstr "Leaf a Hub"
 
 #: cgnutellasettingspage;control;21
 msgid "Hub to Hub"
-msgstr "Conexiones G_1:"
+msgstr "Hub a Hub"
 
 #: cgnutellasettingspage;control;23 cgnutellasettingspage;control;29
 msgid "Mode: "
-msgstr ""
+msgstr "Modo:"
 
 #: cgnutellasettingspage;control;24
 msgid "G_2 Connections:"
-msgstr ""
+msgstr "Conexiones G_2:"
 
 #: cgnutellasettingspage;control;25
 msgid "Leaf to Hub:"
-msgstr "Ultrapeer a Leaf:"
+msgstr ""
 
 #: cgnutellasettingspage;control;26
 msgid "Hub to Leaf:"
@@ -8515,27 +8515,27 @@ msgstr ""
 
 #: cgnutellasettingspage;control;28
 msgid "Gnutella1 Network:"
-msgstr "Peer a Peer:"
+msgstr ""
 
 #: cgnutellasettingspage;control;30
 msgid "G_1 Connections:"
-msgstr ""
+msgstr "Conexiones G_1:"
 
 #: cgnutellasettingspage;control;31
 msgid "Leaf to Ultrapeer:"
-msgstr "_Compresión de Enlace:"
+msgstr ""
 
 #: cgnutellasettingspage;control;32
 msgid "Ultrapeer to Leaf:"
-msgstr "Hub a Leaf"
+msgstr "Ultrapeer a Leaf:"
 
 #: cgnutellasettingspage;control;33
 msgid "Peer to Peer:"
-msgstr "Leaf a Hub"
+msgstr "Peer a Peer:"
 
 #: cgnutellasettingspage;control;34
 msgid "_Link Compression:"
-msgstr "Hub a Hub"
+msgstr "_Compresión de Enlace:"
 
 #: cdonkeysettingspage;control;1
 msgid "Always connect to eDonkey"
@@ -9044,7 +9044,7 @@ msgstr "_Vitales:"
 
 #: cidentityprofilepage;control;8
 msgid "Male|Female"
-msgstr "|Hombre|Mujer"
+msgstr "Hombre|Mujer"
 
 #: cidentityprofilepage;control;9
 msgid "Gender:"
@@ -9208,11 +9208,11 @@ msgstr "Select Language"
 
 #: dialog;cconnecttodlg
 msgid "Connect To|Browse User|Chat to User"
-msgstr "Conectar A|Explorar Usuarios"
+msgstr "Conectar A|Explorar Usuario|Platicar con Usuario"
 
 #: cconnecttodlg;control;1
 msgid "Initiate a new connection to host or server:|Browse this user:|Chat to this user:"
-msgstr "Initiate a new connection to host or server:|Browse this host:"
+msgstr ""
 
 #: cconnecttodlg;control;4
 msgid "Network _Protocol:"
@@ -9676,7 +9676,7 @@ msgstr "Insertar campo:"
 
 #: curlexportdlg;control;4
 msgid "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"
-msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|Nombre de Archivo|Archivo (URI)|Nombre de Archivo Base|Extensión de Archivo|Tamaño de Archivo|Tamaño de Archivo (bytes)|Ruta de carpeta|Host Local|Puerto Local"
+msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Nombre de Archivo|Archivo (URI)|Nombre de Archivo Base|Extensión de Archivo|Tamaño de Archivo|Tamaño de Archivo (bytes)|Ruta de carpeta|Host Local|Puerto Local|Link|Link (URI)"
 
 #: curlexportdlg;control;5
 msgid "Select preset:"
@@ -9884,11 +9884,11 @@ msgstr "Exportar Carpeta"
 
 #: ccollectionexportdlg;control;1
 msgid "This feature is used to export the contents of a folder or playlist as a rich collection file.  Please select a template and press Next to continue.|Customize your collection by entering data below."
-msgstr "Esto le ayuda a exportar el contenido de un album o carpeta a una colección de Shareaza."
+msgstr ""
 
 #: ccollectionexportdlg;control;3
 msgid "Template Information:"
-msgstr "Autor:"
+msgstr ""
 
 #: ccollectionexportdlg;control;10
 msgid "Delete|_Back"
@@ -10000,19 +10000,19 @@ msgstr "Para compartir archivos completados usando BitTorrent deben estar seeded
 
 #: ctorrentgeneralpage;control;6
 msgid " As needed| When ratio over 100%| Only when requested| Never"
-msgstr "Por:"
+msgstr ""
 
 #: ctorrentgeneralpage;control;8
 msgid "Torrent _Information:"
-msgstr "Comentarios:"
+msgstr ""
 
 #: ctorrentgeneralpage;control;11
 msgid "By:"
-msgstr "Iniciar nuevas descargas:"
+msgstr "Por:"
 
 #: ctorrentgeneralpage;control;12
 msgid "Comments:"
-msgstr " Cuando sea necesario| Cuando el ratio es ms de 100%| Cuando sea necesario| Nunca"
+msgstr "Comentarios:"
 
 #: ctorrentgeneralpage;control;13
 msgid "Transfers:"
@@ -10020,15 +10020,15 @@ msgstr ""
 
 #: ctorrentgeneralpage;control;14
 msgid "Start new download transfers:"
-msgstr "Subida total:"
+msgstr "Iniciar nuevas descargas:"
 
 #: ctorrentgeneralpage;control;15
 msgid "Total Uploaded:"
-msgstr "Notas:"
+msgstr "Subida total:"
 
 #: ctorrentgeneralpage;control;16
 msgid "Notes:"
-msgstr ""
+msgstr "Notas:"
 
 #: dialog;ctorrenttrackerspage
 msgid "Trackers"
@@ -10036,11 +10036,11 @@ msgstr "Trackers"
 
 #: ctorrenttrackerspage;control;4
 msgid "Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"
-msgstr "Tracker:"
+msgstr ""
 
 #: ctorrenttrackerspage;control;7
 msgid "Tracker:"
-msgstr "Completados (Seeds):"
+msgstr "Tracker:"
 
 #: ctorrenttrackerspage;control;8
 msgid "_Current Tracker:"
@@ -10048,15 +10048,15 @@ msgstr ""
 
 #: ctorrenttrackerspage;control;9
 msgid "Completed (Seeds):"
-msgstr "Incompleto:"
+msgstr "Completados (Seeds):"
 
 #: ctorrenttrackerspage;control;10
 msgid "Incomplete:"
-msgstr ""
+msgstr "Incompleto:"
 
 #: ctorrenttrackerspage;control;11
 msgid "Tracker Mode:"
-msgstr "_Actualizar"
+msgstr ""
 
 #: dialog;cdownloadgroupdlg
 msgid "Download Group Properties"

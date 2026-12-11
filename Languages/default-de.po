@@ -2894,9 +2894,9 @@ msgid ""
 "\t\t\tscreening content. It is designed simply to filter out excess unwanted results, rather than \n"
 "\t\t\tas a 100% safe block."
 msgstr ""
-"Bitte beachten Sie, dass dieser Filter (wie jeder automatische Filter) nicht mit 100%iger Genauigkeit arbeiten kann.\n"
+"Bitte beachten Sie, dass dieser Filter (wie jeder automatische Filter) nicht mit 100-prozentiger Genauigkeit arbeiten kann.\n"
 "\t\tEr wurde entwickelt, um übermäßige, ungewollte Spam-Suchergebnisse herauszufiltern und nicht als eine\n"
-"\t\t100%ig sichere Blockade."
+"\t\t100-prozentig sichere Blockade."
 
 #: generalhelp.adultfilter;text;3
 msgid "Children's Internet use (including P2P file sharing) should always be under parental supervision."
@@ -2999,7 +2999,7 @@ msgstr ""
 "Diese Suche ist schlecht formuliert und wird nicht richtig funktionieren.\n"
 "\t\tDie Suche sollte, falls möglich, mehrere Wörter und/oder ein Schema beinhalten.\n"
 "\t\tAuch sollten sie nicht nur aus ausgeschlossenen Wörtern oder Zahlen bestehen \n"
-"\t\\oder zu Allgemein sein. Auch zu kurze Suchanfragen können nicht behandelt werden."
+"\t\toder zu Allgemein sein. Auch zu kurze Suchanfragen können nicht behandelt werden."
 
 #: searchhelp.badsearch1;text;3
 msgid ""
@@ -6487,11 +6487,11 @@ msgstr "Windows unterstützt keine Dateipfade länger als 256 Zeichen.\\nBitte w
 
 #: string;16818
 msgid "The complete and incomplete folders should not be the same"
-msgstr "Das Verzeichnis für unvollständige Dateien darf sich nicht im Downloadverzeichnis befinden."
+msgstr ""
 
 #: string;16819
 msgid "The incomplete files folder should not be in the library, as it would reduce performance. Incomplete files may be shared directly from the transfers window."
-msgstr "Ein Unterordner des gewählten Ordners \"%s\" ist schon in ihrer Bibliothek.\\nBeim Hinzufügen des Ordners müssen einige Dateien neu verifiziert werden.\\n\\nWollen Sie fortfahren ?"
+msgstr ""
 
 #: string;16864
 msgid "Querying host discovery services..."
@@ -7187,11 +7187,11 @@ msgstr "Download abbrechen aber unvollstaendige Datei(en) behalten"
 
 #: string;18513
 msgid "You have typed an %s hash value, however it is invalid. Please check it and try again."
-msgstr "Sie haben einen ungültigen eD2k-Hash angegeben. Bitte überprüfen Sie Ihre Eingabe und versuchen Sie es erneut."
+msgstr "Sie haben einen ungültigen %s-Hash angegeben. Bitte überprüfen Sie Ihre Eingabe und versuchen Sie es erneut."
 
 #: string;18514
 msgid "You have provided an %s hash value which is different to the one currently associated with this download. Are you sure you want to change the %s hash now?"
-msgstr "Sie haben einen SHA1-Hash eingegeben, der sich von dem unterscheidet, der zur Zeit mit diesem Download verknüpft ist. Sind Sie sicher, dass Sie den SHA1-Hash jetzt ändern wollen?"
+msgstr "Sie haben einen %s-Hash eingegeben, der sich von dem unterscheidet, der zur Zeit mit diesem Download verknüpft ist. Sind Sie sicher, dass Sie den %s-Hash jetzt ändern wollen?"
 
 #: string;18515
 msgid "The selected download item currently has some Task attached, please wait and do it later."
@@ -9656,7 +9656,7 @@ msgstr "Shareaza respektiert seine Benutzer"
 
 #: cwarningsdlg;control;1
 msgid "Did you know Shareaza is a 100% free product?"
-msgstr "Wussten Sie, dass Shareaza 100%ig kostenlose Software ist?"
+msgstr "Wussten Sie, dass Shareaza 100-prozentig kostenlose Software ist?"
 
 #: cwarningsdlg;control;2
 msgid "Shareaza does NOT contain ANY \"spyware\", \"adware\" or other bundled software. It does NOT display any advertisements or \"popups\", ever.{n}{n}If you ever see advertising or \"popups\" while using Shareaza, be assured that they are NOT coming from this program."

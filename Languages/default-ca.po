@@ -2330,11 +2330,11 @@ msgstr "Gnutella1:"
 
 #: chomeconnectionbox;text;13
 msgid "%i ultrapeers"
-msgstr "e2dk:"
+msgstr ""
 
 #: chomeconnectionbox;text;15
 msgid "eDonkey:"
-msgstr "Connectant..."
+msgstr ""
 
 #: chomeconnectionbox;text;19
 msgid "DC++:"
@@ -2342,7 +2342,7 @@ msgstr ""
 
 #: chomeconnectionbox;text;23
 msgid "You have been connected for"
-msgstr "hores i"
+msgstr ""
 
 #: chomeconnectionbox;text;24 chomeconnectionbox;text;26
 msgid "%i"
@@ -2350,11 +2350,11 @@ msgstr "%i"
 
 #: chomeconnectionbox;text;25
 msgid "hours and"
-msgstr "minuts."
+msgstr "hores i"
 
 #: chomeconnectionbox;text;27
 msgid "minutes."
-msgstr ""
+msgstr "minuts."
 
 #: document;chomeuploadsbox string;window_uploads string;8317
 #: dialog;cuploadssettingspage column;uploads
@@ -5578,7 +5578,7 @@ msgstr ""
 
 #: string;16208
 msgid "Receiving an unexpected query routing table update from neighbour %s."
-msgstr "El veí %s ha enviat un QRT incorrecte. %s."
+msgstr ""
 
 #: string;16209
 msgid "Neighbour %s sent an invalid query routing table update, dropping connection."
@@ -5734,7 +5734,7 @@ msgstr "La connexió per a descàrrega ha estat establerta amb %s."
 
 #: string;16267
 msgid "Requesting download fragment (%I64u-%I64u) of \"%s\" from %s."
-msgstr "Demanant el fragment (%lu-%lu) de %s a %s."
+msgstr "Demanant el fragment (%I64u-%I64u) de %s a %s."
 
 #: string;16268
 msgid "No more download fragments, closing connection to %s."
@@ -5826,7 +5826,7 @@ msgstr "Enviant push per a iniciar la transferència de %s..."
 
 #: string;16290
 msgid "Download host %s responded with a different, but useful range (%I64i-%I64i) of \"%s\"."
-msgstr "El veí %s ha respost amb un rang diferent, però aceptable (%lu-%lu) de %s."
+msgstr "El veí %s ha respost amb un rang diferent, però aceptable (%I64i-%I64i) de %s."
 
 #: string;16291
 msgid "Moved \"%s\" to \"%s\", download complete."
@@ -6252,7 +6252,7 @@ msgstr "Shareaza no ha pogut esborrar l'arxiu:\\n\\n%s"
 
 #: string;16400
 msgid "Target file exists:\\n\\n%s\\n\\nWould you like to overwrite it?"
-msgstr "l'arxiu:n%s existeix.\\n\\nVols reescriu-re'l?"
+msgstr "L'arxiu:\\n\\n%s\\n\\nexisteix.\\n\\nVols reescriu-re'l?"
 
 #: string;16401
 msgid "Show All File Types"
@@ -7126,7 +7126,7 @@ msgstr "Iniciant la connexió de BitTorrent amb %s..."
 
 #: string;17487
 msgid "Established BitTorrent coupling with %s, handshaking..."
-msgstr "La connexió BitTorrent amb %s ha estat establerta %s, negociant..."
+msgstr "La connexió BitTorrent amb %s ha estat establerta, negociant..."
 
 #: string;17488
 msgid "You have changed the tracker URL for this torrent. Are you sure you want to save this change?\\n\\nAn invalid tracker URL may prevent further downloading."
@@ -8462,51 +8462,51 @@ msgstr "Gnutella"
 
 #: cgnutellasettingspage;control;1
 msgid "Always connect to Gnutella2"
-msgstr "Xarxa Gnutella2:"
+msgstr "Connecta sempre a Gnutella2"
 
 #: cgnutellasettingspage;control;2
 msgid "Connect to Gnutella2 today"
-msgstr "Connecta sempre a Gnutella2"
+msgstr "Connecta a Gnutella 2 en aquesta sessió"
 
 #: cgnutellasettingspage;control;3
 msgid "Optimal|Leaf|Hub"
-msgstr "Connecta a Gnutella 2 en aquesta sessió"
+msgstr "Óptim|Leaf|Concentrador"
 
 #: cgnutellasettingspage;control;4
 msgid "Always connect to Gnutella1"
-msgstr "Mode:"
+msgstr ""
 
 #: cgnutellasettingspage;control;5
 msgid "Connect to Gnutella1 today"
-msgstr "Óptim|Leaf|Concentrador"
+msgstr ""
 
 #: cgnutellasettingspage;control;6
 msgid "Optimal|Leaf|Ultrapeer"
-msgstr "Connexions G_2:"
+msgstr "Óptim|Leaf|Ultrapeer"
 
 #: cgnutellasettingspage;control;19
 msgid "Hub to Leaf"
-msgstr "Mode:"
+msgstr "Concentrador a Leaf"
 
 #: cgnutellasettingspage;control;20
 msgid "Leaf to Hub"
-msgstr "Óptim|Leaf|Ultrapeer"
+msgstr "Leaf a Concentrador"
 
 #: cgnutellasettingspage;control;21
 msgid "Hub to Hub"
-msgstr "Connexions G_1:"
+msgstr "Concentrador a Concentrador"
 
 #: cgnutellasettingspage;control;23 cgnutellasettingspage;control;29
 msgid "Mode: "
-msgstr ""
+msgstr "Mode:"
 
 #: cgnutellasettingspage;control;24
 msgid "G_2 Connections:"
-msgstr ""
+msgstr "Connexions G_2:"
 
 #: cgnutellasettingspage;control;25
 msgid "Leaf to Hub:"
-msgstr "Ultrapeer a Leaf:"
+msgstr ""
 
 #: cgnutellasettingspage;control;26
 msgid "Hub to Leaf:"
@@ -8518,27 +8518,27 @@ msgstr ""
 
 #: cgnutellasettingspage;control;28
 msgid "Gnutella1 Network:"
-msgstr "Peer a Peer:"
+msgstr ""
 
 #: cgnutellasettingspage;control;30
 msgid "G_1 Connections:"
-msgstr ""
+msgstr "Connexions G_1:"
 
 #: cgnutellasettingspage;control;31
 msgid "Leaf to Ultrapeer:"
-msgstr "_Compresió d'enllaç:"
+msgstr ""
 
 #: cgnutellasettingspage;control;32
 msgid "Ultrapeer to Leaf:"
-msgstr "Concentrador a Leaf"
+msgstr "Ultrapeer a Leaf:"
 
 #: cgnutellasettingspage;control;33
 msgid "Peer to Peer:"
-msgstr "Leaf a Concentrador"
+msgstr "Peer a Peer:"
 
 #: cgnutellasettingspage;control;34
 msgid "_Link Compression:"
-msgstr "Concentrador a Concentrador"
+msgstr "_Compresió d'enllaç:"
 
 #: cdonkeysettingspage;control;1
 msgid "Always connect to eDonkey"
@@ -9047,7 +9047,7 @@ msgstr "_Informació vital:"
 
 #: cidentityprofilepage;control;8
 msgid "Male|Female"
-msgstr "|Home|Dona"
+msgstr "Home|Dona"
 
 #: cidentityprofilepage;control;9
 msgid "Gender:"
@@ -9211,11 +9211,11 @@ msgstr "Selecciona idioma"
 
 #: dialog;cconnecttodlg
 msgid "Connect To|Browse User|Chat to User"
-msgstr "Connecta a|Explora servidor"
+msgstr "Connecta a|Explora usuari|Parlar amb Usuari"
 
 #: cconnecttodlg;control;1
 msgid "Initiate a new connection to host or server:|Browse this user:|Chat to this user:"
-msgstr "Inicia una nova connexió al servidor:|Explora aquest servidor:"
+msgstr ""
 
 #: cconnecttodlg;control;4
 msgid "Network _Protocol:"
@@ -9679,7 +9679,7 @@ msgstr "Inserir camp:"
 
 #: curlexportdlg;control;4
 msgid "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"
-msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|Nom d'arxiu|Arxiu (URI)|Nom d'arxiu base|Extensió|Mida d'arxiu|Mida d'arxiu (bytes)|Ruta de la carpeta|Adreça local|Port local"
+msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Nom d'arxiu|Arxiu (URI)|Nom d'arxiu base|Extensió|Mida d'arxiu|Mida d'arxiu (bytes)|Ruta de la carpeta|Adreça local|Port local|Link|Link (URI)"
 
 #: curlexportdlg;control;5
 msgid "Select preset:"

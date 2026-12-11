@@ -1821,10 +1821,10 @@
 					<newline gap="8"/>
 				</group>
 				<group id="3">
-					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Klikni ovde za sporiji hash</link>
+					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Click here to hash faster</link>
 				</group>
 				<group id="4">
-					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Click here to hash slower</link>
+					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Klikni ovde za sporiji hash</link>
 				</group>
 			</para>
 		</document>
@@ -1858,7 +1858,7 @@
 			<text group="15" align="middle" id="G1Leaves">%i leavesa</text>
 			<newline group="10" gap="2"/>
 			<icon group="30" command="ID_NETWORK_ED2K"/><gap group="30" size="4"/>
-			<text group="30" align="middle" format="b">Spajam...</text>
+			<text group="30" align="middle" format="b">eDonkey:</text>
 			<text group="31" align="middle">Isključeno</text>
 			<text group="32" align="middle">Spajam...</text>
 			<text group="33" align="middle">Spojeno</text>
@@ -1872,12 +1872,12 @@
 			<group id="2">
 				<para align="center">
 					<newline gap="4"/>
-					<text>sati i</text>
+					<text>You have been connected for</text>
 					<newline gap="0"/>
 					<text id="ConnectedHours" format="b">%i</text>
-					<text>minuta.</text>
+					<text>sati i</text>
 					<text id="ConnectedMinutes" format="b">%i</text>
-					<text>minutes.</text>
+					<text>minuta.</text>
 				</para>
 			</group>
 		</document>
@@ -2823,7 +2823,7 @@
 		<string id="8179" value="(Očisti predjašnje potrage)"/>
 		<string id="8180" value="Veličina datoteke mora biti"/>
 		<string id="8181" value=" to (size from xx TO xx)"/>
-		<string id="8208" value="Shareaza is creating hashes for %Iu file(s):"/>
+		<string id="8208" value="Shareaza stvara hashes za %Iu datoteka:"/>
 		<string id="8223" value="%i dana i %i sati"/>
 		<string id="8224" value="Shareaza skida:"/>
 		<string id="8225" value="Ovo skidanje je pauzirano"/>
@@ -3804,12 +3804,12 @@
 			<control caption="Podesi Gnutellu1"/>
 		</dialog>
 		<dialog name="CGnutellaSettingsPage" cookie="BuBuCoBuBuCoEdmsEdmsEdmsEdmsEdmsEdmsBuBuBuBuStBuStStStBuStBuStStStBu" caption="Gnutella">
-			<control caption="Gnutella2 Mreža:"/>
 			<control caption="Uvek se spoji na Gnutellu2"/>
-			<control caption="Optimal|Leaf|Hub"/>
-			<control caption="Način Spajanja:"/>
+			<control caption="Spoji se na Gnutellu2"/>
+			<control caption="Optimalno|Leaf|Hub"/>
+			<control caption="Always connect to Gnutella1"/>
 			<control caption="Connect to Gnutella1 today"/>
-			<control caption="Optimal|Leaf|Ultrapeer"/>
+			<control caption="Optimalno|Leaf|Ultrapeer"/>
 			<control/>
 			<control/>
 			<control/>
@@ -3822,22 +3822,22 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption="Način Spajanja:"/>
-			<control caption="Leaf to Hub"/>
-			<control caption="G_1 Veze:"/>
-			<control caption="Gnutella2 Mreža:"/>
-			<control caption="Mode: "/>
-			<control caption="G_2 Connections:"/>
-			<control caption="Ultrapeer u Leaf:"/>
-			<control caption="Hub to Leaf:"/>
-			<control caption="Hub to Hub:"/>
-			<control caption="Peer u Peer:"/>
-			<control caption="Mode: "/>
-			<control caption="G_1 Connections:"/>
-			<control caption="Kompresija _Linka:"/>
 			<control caption="Hub u Leaf"/>
 			<control caption="Leaf u Hub"/>
 			<control caption="Hub u Hub"/>
+			<control caption="Gnutella2 Mreža:"/>
+			<control caption="Način Spajanja:"/>
+			<control caption="G_2 Veze:"/>
+			<control caption="Leaf to Hub:"/>
+			<control caption="Hub to Leaf:"/>
+			<control caption="Hub to Hub:"/>
+			<control caption="Gnutella1 Network:"/>
+			<control caption="Način Spajanja:"/>
+			<control caption="G_1 Veze:"/>
+			<control caption="Leaf to Ultrapeer:"/>
+			<control caption="Ultrapeer u Leaf:"/>
+			<control caption="Peer u Peer:"/>
+			<control caption="Kompresija _Linka:"/>
 		</dialog>
 		<dialog name="CDonkeySettingsPage" cookie="BuBuBuEdmsBuEdmsBuBuBuStStBuStStBuSt" caption="eDonkey2000">
 			<control caption="Spoji se na eDonkey2000"/>
@@ -3985,7 +3985,7 @@
 		<dialog name="CWizardConnectionPage" cookie="StStCoStCoStCoStCoStms" caption="Dobrodošli u Shareazu (1/6)">
 			<control caption="Da bi ispravno radila, Shareaza treba znati nešto i o Vašoj vezi prema internetu."/>
 			<control caption="Ako znate brzinu vaše veze na Internet molim da odaberete najbolju opciju:"/>
-			<control caption="Dial up Modem|ISDN|ADSL (256K)|ADSL (512K)|ADSL (768K)|ADSL (1.5M)|ADSL (4.0M)|ADSL2 (8.0M)|ADSL2 (12.0M)|ADSL2+ (24.0M)|Cable Modem/SDSL|T1|T3|LAN|OC3"/>
+			<control caption="Običan Modem (56K)|ISDN|ADSL (256K)|ADSL (512K)|ADSL (768K)|ADSL (1.5M)|ADSL (4.0M)|ADSL2 (8.0M)|ADSL2 (12.0M)|ADSL2+ (24.0M)|Kablovski Modem/SDSL|T1|T3|LAN|OC3"/>
 			<control caption="Or choose the download speed:"/>
 			<control/>
 			<control caption="and the upload speed:"/>
@@ -4074,7 +4074,7 @@
 			<control/>
 			<control/>
 			<control caption="Podaci o Polu i Starosti:"/>
-			<control caption="Male|Female"/>
+			<control caption="Muško|Žensko"/>
 			<control caption="Pol:"/>
 			<control/>
 			<control caption="Starost:"/>
@@ -4150,8 +4150,8 @@
 		</dialog>
 		<dialog name="CLanguageDlg" cookie="" caption="Odaberite Jezik">
 		</dialog>
-		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Connect To|Browse User|Chat to User">
-			<control caption="Initiate a new connection to host or server:|Browse this user:|Chat to this user:"/>
+		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Spoji se|Pogledaj šta ima|Ћаскај са корисником">
+			<control caption="Započmi novu vezu sa hostom ili serverom:|Pogledaj šta ima ovaj host:|Ћаскај са корисником:"/>
 			<control/>
 			<control/>
 			<control caption="Mrežni _Protokol:"/>
@@ -4603,14 +4603,14 @@
 			<control/>
 			<control caption=" As needed| When ratio over 100%| Only when requested| Never"/>
 			<control/>
-			<control caption="Komentari:"/>
+			<control caption="Torrent _Information:"/>
 			<control caption="Ime:"/>
 			<control caption="Created:"/>
-			<control caption="Start new download transfers:"/>
-			<control caption="Comments:"/>
+			<control caption="Napravio:"/>
+			<control caption="Komentari:"/>
 			<control caption="Transfers:"/>
-			<control caption="_Downloaders:"/>
-			<control caption="Završeni(celi) (Seeds):"/>
+			<control caption="Start new download transfers:"/>
+			<control caption="Total Uploaded:"/>
 			<control caption="Notes:"/>
 		</dialog>
 		<dialog name="CTorrentFilesPage" cookie="Sy" caption="Datoteke">
@@ -4623,11 +4623,11 @@
 			<control caption="Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"/>
 			<control caption="_Refresh"/>
 			<control/>
-			<control caption="Completed (Seeds):"/>
+			<control caption="Tracker:"/>
 			<control caption="_Current Tracker:"/>
+			<control caption="Završeni(celi) (Seeds):"/>
 			<control caption="Incomplete:"/>
-			<control caption="Incomplete:"/>
-			<control caption="_Refresh"/>
+			<control caption="Tracker Mode:"/>
 			<control/>
 			<control/>
 			<control/>

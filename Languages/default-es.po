@@ -2325,11 +2325,11 @@ msgstr "Gnutella1:"
 
 #: chomeconnectionbox;text;13
 msgid "%i ultrapeers"
-msgstr "eDonkey:"
+msgstr ""
 
 #: chomeconnectionbox;text;15
 msgid "eDonkey:"
-msgstr "Conectando..."
+msgstr "eDonkey:"
 
 #: chomeconnectionbox;text;19
 msgid "DC++:"
@@ -2337,7 +2337,7 @@ msgstr "DC++:"
 
 #: chomeconnectionbox;text;23
 msgid "You have been connected for"
-msgstr "horas y"
+msgstr ""
 
 #: chomeconnectionbox;text;24 chomeconnectionbox;text;26
 msgid "%i"
@@ -2345,11 +2345,11 @@ msgstr "%i"
 
 #: chomeconnectionbox;text;25
 msgid "hours and"
-msgstr "minutos."
+msgstr "horas y"
 
 #: chomeconnectionbox;text;27
 msgid "minutes."
-msgstr "minutes."
+msgstr "minutos."
 
 #: document;chomeuploadsbox string;window_uploads string;8317
 #: dialog;cuploadssettingspage column;uploads
@@ -6181,7 +6181,7 @@ msgstr "Shareaza no pudo eliminar:\\n\\n%s"
 
 #: string;16400
 msgid "Target file exists:\\n\\n%s\\n\\nWould you like to overwrite it?"
-msgstr "El archivo:n%s Existe\\n\\¿Deseas reescribirlo?"
+msgstr "El archivo:\\n\\n%s\\n\\nExiste. ¿Deseas reescribirlo?"
 
 #: string;16401
 msgid "Show All File Types"
@@ -6491,11 +6491,11 @@ msgstr "Windows no soporta nombres más grandes que 256 caracteres.\\nPor favor,
 
 #: string;16818
 msgid "The complete and incomplete folders should not be the same"
-msgstr "La carpeta de archivos incompletos no debe de estar en Mi Colección, porque reduce velocidad. Archivos incompletos pueden ser compartidos directamente de la ventana de transferencias."
+msgstr ""
 
 #: string;16819
 msgid "The incomplete files folder should not be in the library, as it would reduce performance. Incomplete files may be shared directly from the transfers window."
-msgstr "Una subcarpeta de la carpeta seleccionada \"%s\" ya es parte de Mi Colección. \\n\\nDeseas agregar la carpeta seleccionada a Mi colección?\\n\\n La carpeta existente va a ser una subcarpeta de la nueva carpeta. Esto va a causar refusión de todos los archivos en esta carpeta."
+msgstr "La carpeta de archivos incompletos no debe de estar en Mi Colección, porque reduce velocidad. Archivos incompletos pueden ser compartidos directamente de la ventana de transferencias."
 
 #: string;16864
 msgid "Querying host discovery services..."
@@ -7191,11 +7191,11 @@ msgstr "¿Estás seguro que deseas cancelar/abortar todas las descargas en este 
 
 #: string;18513
 msgid "You have typed an %s hash value, however it is invalid. Please check it and try again."
-msgstr "El valor del hash de eDonkey asignado no es válido. Por favor, revíselo e intentelo de nuevo."
+msgstr "El valor del hash de %s asignado no es válido. Por favor, revíselo e intentelo de nuevo."
 
 #: string;18514
 msgid "You have provided an %s hash value which is different to the one currently associated with this download. Are you sure you want to change the %s hash now?"
-msgstr "¿Estás seguro de cambiar el SHA1?"
+msgstr ""
 
 #: string;18515
 msgid "The selected download item currently has some Task attached, please wait and do it later."
@@ -8960,7 +8960,7 @@ msgstr "_Acerca de ti:"
 
 #: cidentityprofilepage;control;8
 msgid "Male|Female"
-msgstr "|Hombre|Mujer"
+msgstr "Hombre|Mujer"
 
 #: cidentityprofilepage;control;9
 msgid "Gender:"

@@ -2266,7 +2266,7 @@ msgstr "打开我的下载文件夹"
 
 #: chomelibrarybox;text;7
 msgid "Shareaza is scanning and processing"
-msgstr "%lu"
+msgstr ""
 
 #: chomelibrarybox;text;9
 msgid "files."
@@ -5282,7 +5282,7 @@ msgstr "安全管理器禁止连接 %s 主机。"
 
 #: string;16077
 msgid "The address %s is already blocked by your security rules."
-msgstr "您的安全策略已经屏蔽了该地址。"
+msgstr "您的安全策略已经屏蔽了地址 %s。"
 
 #: string;16078
 msgid "Added a security rule to block %s."
@@ -5382,7 +5382,7 @@ msgstr "按照主机意图，关闭到 %s 主机的剩余连接 (%s 主机的 %i
 
 #: string;16148
 msgid "Connection to %s rejected (%s)."
-msgstr "到 %s 主机的连接被拒绝。"
+msgstr "到 %s 主机的连接被拒绝 (%s)。"
 
 #: string;16150
 msgid "Closing surplus connection from %s."
@@ -5675,11 +5675,11 @@ msgstr "下载主机 %s 响应时伴随 %s (%s)。"
 
 #: string;16275
 msgid "Download host %s's version of \"%s\" has a different URN, aborting."
-msgstr "下载主机的 \"%s\" 版本有不同的 URN，正在终止。"
+msgstr "下载主机 %s 的 \"%s\" 版本有不同的 URN，正在终止。"
 
 #: string;16276
 msgid "Download host %s's version of \"%s\" has a different length, aborting."
-msgstr "下载主机的 \"%s\" 版本有着不同的长度，正在终止。"
+msgstr "下载主机 %s 的 \"%s\" 版本有着不同的长度，正在终止。"
 
 #: string;16277
 msgid "Download host %s responded with a useless byte range of \"%s\", pending."
@@ -5727,7 +5727,7 @@ msgstr "不能获取到 \"%s\" 更多的下载资源，因为现在没有网络�
 
 #: string;16288
 msgid "Querying for more sources for download \"%s\" on %i connection(s)..."
-msgstr "在 %i 个连接中为下载 \"%s\" 查询更多资源..."
+msgstr "为下载 \"%s\" 在 %i 个连接中查询更多资源..."
 
 #: string;16289
 msgid "Sending push request for download \"%s\"..."
@@ -6140,7 +6140,7 @@ msgstr "确定要移除 \"可能不安全\" 的文件吗？"
 
 #: string;16395
 msgid "Your downloaded files folder \"%s\" is not yet in your library.\\n\\nIncluding your downloaded files folder in your library makes it easier to view and organise new downloads, and lets you take advantage of advanced Shareaza features such as download verification and automatic upgrading. Placing downloaded files in your library does not necessarily require you to share them: you can choose whether or not to share files independently.\\n\\nWould you like to add your downloaded files folder to your library now?"
-msgstr "您的下载完成文件夹不在收藏中。\\n\\n将下载完成文件夹包括在收藏中，查看和管理将更加容易，还可以使用 Shareaza 的验证功能和自动更新。共享放在收藏中下载文件是不必要的。您可以单独选择是否共享文件。\\n\\n确定马上把下载文件加入收藏中吗？"
+msgstr "您的下载完成文件夹 \"%s\" 不在收藏中。\\n\\n将下载完成文件夹包括在收藏中，查看和管理将更加容易，还可以使用 Shareaza 的验证功能和自动更新。共享放在收藏中下载文件是不必要的。您可以单独选择是否共享文件。\\n\\n确定马上把下载文件加入收藏中吗？"
 
 #: string;16396
 msgid "Your downloads folder has been added to your library. Would you like to share it too?"
@@ -6168,7 +6168,7 @@ msgstr "显示所有文件类型"
 
 #: string;16402
 msgid "Shareaza received a collection file:\\n\\n\"%s\"\\n\\nThis file does not appear to be a valid collection file."
-msgstr "Shareaza 已经收到一个收集文件:\\r\\n\\r\\n\"%s\"\\r\\n\\r\\n此文件可能不是一个有效的收集文件。"
+msgstr "Shareaza 已经收到一个收集文件:\\n\\n\"%s\"\\n\\n此文件可能不是一个有效的收集文件。"
 
 #: string;16403
 msgid "Shareaza has added the collection file \"%s\" to your library."
@@ -6180,7 +6180,7 @@ msgstr "Shareaza 不能安装收集文件 \"%s\" 通过复制它到文件夹 \"%
 
 #: string;16406
 msgid "Would you like to download all files in this collection?\\n\\nChoose Cancel to stop any further prompts."
-msgstr "您要下载此收集中的所有文件吗？\\r\\n\\r\\n选择取消以停止任何进一步的提示。"
+msgstr "您要下载此收集中的所有文件吗？\\n\\n选择取消以停止任何进一步的提示。"
 
 #: string;16407
 msgid "Would you like to prevent this collection from prompting you to download anything else?"
@@ -7165,7 +7165,7 @@ msgstr "您确定要假设此下载已完成并验证？ 整个文件将会被�
 
 #: string;18511
 msgid "You have made changes to the file size. Are you sure you want to change the file size for this download?"
-msgstr "BitTorrent 与 %s 的连合未被接受，达到最大连接数。"
+msgstr ""
 
 #: string;18512
 msgid "Are you sure you want to cancel this download but save incomplete file(s)?"
@@ -8737,23 +8737,23 @@ msgstr "为获得最佳效果，Shareaza 必须知道您的互联网连接。"
 
 #: cwizardconnectionpage;control;2
 msgid "Choose the type of your Internet connection:"
-msgstr " (请选择)| 我在家中使用互联网| 我通过大学的局域网连接到互联网| 我通过办公室中的局域网连接到互联网| 我在旅馆或机场使用互联网"
+msgstr ""
 
 #: cwizardconnectionpage;control;3
 msgid "Dial up Modem|ISDN|ADSL (256K)|ADSL (512K)|ADSL (768K)|ADSL (1.5M)|ADSL (4.0M)|ADSL2 (8.0M)|ADSL2 (12.0M)|ADSL2+ (24.0M)|Cable Modem/SDSL|T1|T3|LAN|OC3"
-msgstr "您的网络是否被防火墙保护，或者使用了 NAT 路由？"
+msgstr "调制解调器拨号|ISDN|ADSL (256K)|ADSL (512K)|ADSL (768K)|ADSL (1.5M)|ADSL (4.0M)|ADSL2 (8.0M)|ADSL2 (12.0M)|ADSL2+ (24.0M)|Cable Modem/SDSL|T1|T3|LAN|OC3"
 
 #: cwizardconnectionpage;control;4
 msgid "Or choose the download speed:"
-msgstr " 是，我可以接受所有传入连接| 不，我无法从互联网上接受传入连接| 我不知道，请自动选择防火墙状态"
+msgstr ""
 
 #: cwizardconnectionpage;control;6
 msgid "and the upload speed:"
-msgstr " 是，我可以完全访问互联网| 不，但我将为 Shareaza 设置端口映射| 不，所以我无法从互联网接受传入连接| 我不知道，请自动选择防火墙状态"
+msgstr ""
 
 #: cwizardconnectionpage;control;8
 msgid "Do you want to automatically setup port-forwarding by using UPnP?"
-msgstr "| 调制解调器拨号| ISDN| ADSL (256K)| ADSL (512K)| ADSL (768K)| ADSL (1.5M)| ADSL (4.0M)| ADSL2 (8.0M)| ADSL2 (12.0M)| ADSL2+ (24.0M)| Cable Modem/SDSL| T1| T3| LAN| OC3"
+msgstr ""
 
 #: dialog;cwizardsharepage
 msgid "Welcome to Shareaza (2/6)"
@@ -8886,7 +8886,7 @@ msgstr "Shareaza 检测到您已安装了其他的电驴程序〉您是否要导
 
 #: cdonkeyimportdlg;control;3
 msgid "No|Cancel"
-msgstr "是"
+msgstr "否|取消"
 
 #: dialog;cwizardfinishedpage
 msgid "Welcome to Shareaza (6/6)"
@@ -8942,7 +8942,7 @@ msgstr "基本信息(_V):"
 
 #: cidentityprofilepage;control;8
 msgid "Male|Female"
-msgstr "|男|女"
+msgstr "男|女"
 
 #: cidentityprofilepage;control;9
 msgid "Gender:"
@@ -9106,11 +9106,11 @@ msgstr "选择语言"
 
 #: dialog;cconnecttodlg
 msgid "Connect To|Browse User|Chat to User"
-msgstr "连接到|浏览用户"
+msgstr "连接到|浏览用户|与用户聊天"
 
 #: cconnecttodlg;control;1
 msgid "Initiate a new connection to host or server:|Browse this user:|Chat to this user:"
-msgstr "初始化新的连接到主机或服务器:|浏览该用户:"
+msgstr "初始化新的连接到主机或服务器:|浏览该用户:|与用户聊天:"
 
 #: cconnecttodlg;control;4
 msgid "Network _Protocol:"
@@ -9574,19 +9574,19 @@ msgstr "插入标记:"
 
 #: curlexportdlg;control;4
 msgid "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"
-msgstr "插入标记:"
+msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|文件名|文件名 (URI)|基础文件名|文件扩展名|文件大小|文件大小 (字节)|文件夹路径|本地主机|本地端口|Link|Link (URI)"
 
 #: curlexportdlg;control;5
 msgid "Select preset:"
-msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|文件名|文件名 (URI)|基础文件名|文件扩展名|文件大小|文件大小 (字节)|文件夹路径|本地主机|本地端口"
+msgstr "选择预设:"
 
 #: curlexportdlg;control;6
 msgid "Magnet|eDonkey|Magnet HTML|eDonkey HTML"
-msgstr "选择预设:"
+msgstr "Magnet|eDonkey|Magnet HTML|eDonkey HTML"
 
 #: curlexportdlg;control;8
 msgid "_Save..."
-msgstr "复制(_C)"
+msgstr ""
 
 #: dialog;curlactiondlg
 msgid "Shareaza URI Manager"
@@ -9758,19 +9758,19 @@ msgstr "Shareaza 能够记住此文件，当您再次搜索到它时将会给予
 
 #: cdeletefiledlg;control;8
 msgid "Create a ghost file"
-msgstr "我不想添加注释。"
+msgstr ""
 
 #: cdeletefiledlg;control;9
 msgid "The reason for deleting:"
-msgstr "这个文件名不正确，可能会产生误导。"
+msgstr ""
 
 #: cdeletefiledlg;control;10
 msgid "Just deleting, keep my comments|This file is named incorrectly, and could be misleading|This file is of very poor quality|This file is a fake, or is corrupt or somehow unusable|Replace my comments with the new ones"
-msgstr "这个文件的质量太差。"
+msgstr ""
 
 #: cdeletefiledlg;control;11
 msgid "File rating:"
-msgstr "这个文件是假的，损坏或者不可用。"
+msgstr ""
 
 #: cdeletefiledlg;control;13
 msgid "You can type a short note describing why you are deleting the file:"

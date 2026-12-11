@@ -1858,7 +1858,7 @@
 			<text group="15" align="middle" id="G1Leaves">%i リーフ</text>
 			<newline group="10" gap="2"/>
 			<icon group="30" command="ID_NETWORK_ED2K"/><gap group="30" size="4"/>
-			<text group="30" align="middle" format="b">接続中...</text>
+			<text group="30" align="middle" format="b">eDonkey:</text>
 			<text group="31" align="middle">切断</text>
 			<text group="32" align="middle">接続中...</text>
 			<text group="33" align="middle">接続済</text>
@@ -1872,12 +1872,12 @@
 			<group id="2">
 				<para align="center">
 					<newline gap="4"/>
-					<text>時間</text>
+					<text>You have been connected for</text>
 					<newline gap="0"/>
 					<text id="ConnectedHours" format="b">%i</text>
-					<text>分</text>
+					<text>時間</text>
 					<text id="ConnectedMinutes" format="b">%i</text>
-					<text>minutes.</text>
+					<text>分</text>
 				</para>
 			</group>
 		</document>
@@ -3121,7 +3121,7 @@
 		<string id="16384" value="ファイル &quot;%s&quot; を開いてよろしいですか?\n\nファイルがコンピュータに有害であることもあります。  ファイルを開く前に安全であるか確認して下さい"/>
 		<string id="16385" value="%i ファイルのメタデータを改変しようとしています。 続けて宜しいですか?"/>
 		<string id="16386" value="%i ファイルのメタデータを編集中です"/>
-		<string id="16389" value="Are you sure you want to permanently delete the %i selected file(s) ?\n\nThe files will be moved to your &quot;recycle bin&quot; if it is enabled."/>
+		<string id="16389" value="選択した %i ファイルを完全に削除して本当に宜しいですか?\n\n設定次第では削除したファイルが&quot;ごみ箱&quot;に移動される可能性があります"/>
 		<string id="16390" value="まだ選択したファイルを再生するメディアプレーヤーを設定していません(例:Nullsoft WinAmp)。 今すぐプレーヤーを選択しますか?\n\nShareazaは &quot;/ADD&quot; 引数でファイル名を選択したプログラムに渡します"/>
 		<string id="16391" value="ネットワーク未接続です"/>
 		<string id="16392" value="開始するには接続ボタンをクリックして下さい"/>
@@ -3383,7 +3383,7 @@
 		<string id="18505" value="消去する有効な範囲を入力して下さい。 &quot;開始&quot; フィールドには消去する最初のバイト、&quot;終了&quot; フィールドには消去する最後のバイトを入力します"/>
 		<string id="18506" value="指定された範囲のデータが存在しない為、ダウンロードから指定範囲を消去できませんでした"/>
 		<string id="18507" value="ダウンロードから %I64i バイトを消去しました"/>
-		<string id="18508" value="Dropping download source %s for &quot;%s&quot; because queue position %i is too high."/>
+		<string id="18508" value="ダウンロードソース %s (&quot;%s&quot;) はキューの順番待ち位置 %i が高すぎる為、破棄されました"/>
 		<string id="18509" value="tiger-treeボリュームやeDonkeyハッシュセット、BitTorrentハッシュセットといった、どのような部分検証データもない為、このダウンロードを完了・再検証できません。 検証情報が無ければダウンロードを再検証できません"/>
 		<string id="18510" value="このダウンロードを完了済みとして再検証しますか?　ファイル全体が考慮され、Shareazaは検証に成功する部分を受け付け、検証に失敗する部分を再ダウンロードします"/>
 		<string id="18511" value="ファイルサイズの変更が行われました。 本当にこのダウンロードのファイルサイズを変更して宜しいですか?"/>
@@ -3805,12 +3805,12 @@
 			<control caption="Gnutella1設定"/>
 		</dialog>
 		<dialog name="CGnutellaSettingsPage" cookie="BuBuCoBuBuCoEdmsEdmsEdmsEdmsEdmsEdmsBuBuBuBuStBuStStStBuStBuStStStBu" caption="Gnutella">
-			<control caption="Gnutella2ネットワーク:"/>
 			<control caption="常時Gnutella2に接続する"/>
-			<control caption="Optimal|Leaf|Hub"/>
-			<control caption="モード:"/>
+			<control caption="今回Gnutella2に接続する"/>
+			<control caption="自動|リーフ|ハブ"/>
+			<control caption="Always connect to Gnutella1"/>
 			<control caption="Connect to Gnutella1 today"/>
-			<control caption="Optimal|Leaf|Ultrapeer"/>
+			<control caption="自動|リーフ|ウルトラピア"/>
 			<control/>
 			<control/>
 			<control/>
@@ -3823,22 +3823,22 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption="モード:"/>
-			<control caption="Leaf to Hub"/>
-			<control caption="G1接続(_1):"/>
-			<control caption="Gnutella2ネットワーク:"/>
-			<control caption="Mode: "/>
-			<control caption="G_2 Connections:"/>
-			<control caption="ウルトラピア → リーフ:"/>
-			<control caption="Hub to Leaf:"/>
-			<control caption="Hub to Hub:"/>
-			<control caption="ピア → ピア:"/>
-			<control caption="Mode: "/>
-			<control caption="G_1 Connections:"/>
-			<control caption="リンク圧縮(_L):"/>
 			<control caption="ハブ → リーフ"/>
 			<control caption="リーフ → ハブ"/>
 			<control caption="ハブ → ハブ"/>
+			<control caption="Gnutella2ネットワーク:"/>
+			<control caption="モード:"/>
+			<control caption="G2接続(_2):"/>
+			<control caption="Leaf to Hub:"/>
+			<control caption="Hub to Leaf:"/>
+			<control caption="Hub to Hub:"/>
+			<control caption="Gnutella1 Network:"/>
+			<control caption="モード:"/>
+			<control caption="G1接続(_1):"/>
+			<control caption="Leaf to Ultrapeer:"/>
+			<control caption="ウルトラピア → リーフ:"/>
+			<control caption="ピア → ピア:"/>
+			<control caption="リンク圧縮(_L):"/>
 		</dialog>
 		<dialog name="CDonkeySettingsPage" cookie="BuBuBuEdmsBuEdmsBuBuBuStStBuStStBuSt" caption="eDonkey2000">
 			<control caption="今回eDonkey2000に接続"/>
@@ -4075,7 +4075,7 @@
 			<control/>
 			<control/>
 			<control caption="身体(_V):"/>
-			<control caption="Male|Female"/>
+			<control caption="男性|女性"/>
 			<control caption="性別:"/>
 			<control/>
 			<control caption="年齢:"/>
@@ -4151,8 +4151,8 @@
 		</dialog>
 		<dialog name="CLanguageDlg" cookie="" caption="使用言語を選択">
 		</dialog>
-		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Connect To|Browse User|Chat to User">
-			<control caption="Initiate a new connection to host or server:|Browse this user:|Chat to this user:"/>
+		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="接続|ホスト参照|チャット">
+			<control caption="ホスト又はサーバへの新規接続を開始:|このホストを参照:|チャット:"/>
 			<control/>
 			<control/>
 			<control caption="ネットワークプロトコル(_P):"/>
@@ -4432,7 +4432,7 @@
 			<control caption="選択した %lu ファイルをShareazaのURI参照としてエクスポートします。 URIの形式を選択し、保存をクリックして下さい:"/>
 			<control/>
 			<control caption="トークン挿入:"/>
-			<control caption="Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"/>
+			<control caption="Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|ファイル名|ファイル名(URI)|基本ファイル名|ファイル拡張子|ファイルサイズ|ファイルサイズ(バイト)|フォルダパス|ローカルホスト|ローカルポート|Link|Link (URI)"/>
 			<control caption="プリセット選択:"/>
 			<control caption="Magnet|eDonkey|Magnet HTML|eDonkey HTML"/>
 			<control caption="_Copy"/>
@@ -4602,17 +4602,17 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption=" As needed| When ratio over 100%| Only when requested| Never"/>
+			<control caption=" 必要に応じて行う| 割合が100%を超えた時| 要求された場合のみ| 決して行わない"/>
 			<control/>
-			<control caption="コメント:"/>
+			<control caption="Torrent _Information:"/>
 			<control caption="名前:"/>
 			<control caption="作成:"/>
-			<control caption="新規ダウンロード転送の開始時期:"/>
-			<control caption="Comments:"/>
+			<control caption="作成者:"/>
+			<control caption="コメント:"/>
 			<control caption="Transfers:"/>
+			<control caption="新規ダウンロード転送の開始時期:"/>
 			<control caption="アップロード合計:"/>
 			<control caption="注記:"/>
-			<control caption="Notes:"/>
 		</dialog>
 		<dialog name="CTorrentFilesPage" cookie="Sy" caption="ファイル">
 			<control/>
@@ -4624,11 +4624,11 @@
 			<control caption="Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"/>
 			<control caption="更新(_R)"/>
 			<control/>
-			<control caption="完了済み (シード):"/>
+			<control caption="トラッカー:"/>
 			<control caption="_Current Tracker:"/>
+			<control caption="完了済み (シード):"/>
 			<control caption="未完了:"/>
-			<control caption="Incomplete:"/>
-			<control caption="更新(_R)"/>
+			<control caption="Tracker Mode:"/>
 			<control/>
 			<control/>
 			<control/>

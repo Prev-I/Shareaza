@@ -2235,11 +2235,11 @@ msgstr "اذهب الى مكتبة الملفات"
 
 #: chomedownloadsbox;link;3;downloadsone
 msgid "Go to Download (1)"
-msgstr "اذهب الى مكتبة الملفات (%i)"
+msgstr "اذهب الى مكتبة الملفات (1)"
 
 #: chomedownloadsbox;link;4;downloadsmany
 msgid "Go to Downloads (%i)"
-msgstr ""
+msgstr "اذهب الى مكتبة الملفات (%i)"
 
 #: document;chomelibrarybox
 msgid "My Library"
@@ -2330,11 +2330,11 @@ msgstr "Gnutella1:"
 
 #: chomeconnectionbox;text;13
 msgid "%i ultrapeers"
-msgstr "eDonkey:"
+msgstr ""
 
 #: chomeconnectionbox;text;15
 msgid "eDonkey:"
-msgstr "إتصال..."
+msgstr "eDonkey:"
 
 #: chomeconnectionbox;text;19
 msgid "DC++:"
@@ -2342,7 +2342,7 @@ msgstr ""
 
 #: chomeconnectionbox;text;23
 msgid "You have been connected for"
-msgstr "ساعة و"
+msgstr ""
 
 #: chomeconnectionbox;text;24 chomeconnectionbox;text;26
 msgid "%i"
@@ -2350,11 +2350,11 @@ msgstr "%i"
 
 #: chomeconnectionbox;text;25
 msgid "hours and"
-msgstr "دقيقة"
+msgstr "ساعة و"
 
 #: chomeconnectionbox;text;27
 msgid "minutes."
-msgstr ""
+msgstr "دقيقة"
 
 #: document;chomeuploadsbox string;window_uploads string;8317
 #: dialog;cuploadssettingspage column;uploads
@@ -8471,51 +8471,51 @@ msgstr "Gnutella"
 
 #: cgnutellasettingspage;control;1
 msgid "Always connect to Gnutella2"
-msgstr ":Gnutella2 شبكة"
+msgstr "Gnutella2 الإتصال دائما بـ"
 
 #: cgnutellasettingspage;control;2
 msgid "Connect to Gnutella2 today"
-msgstr "Gnutella2 الإتصال دائما بـ"
+msgstr "Gnutella2 الإتصال اليوم بـ"
 
 #: cgnutellasettingspage;control;3
 msgid "Optimal|Leaf|Hub"
-msgstr "Gnutella2 الإتصال اليوم بـ"
+msgstr "مثالي|طرفي|محوري"
 
 #: cgnutellasettingspage;control;4
 msgid "Always connect to Gnutella1"
-msgstr "النمط:"
+msgstr ""
 
 #: cgnutellasettingspage;control;5
 msgid "Connect to Gnutella1 today"
-msgstr "مثالي|طرفي|محوري"
+msgstr ""
 
 #: cgnutellasettingspage;control;6
 msgid "Optimal|Leaf|Ultrapeer"
-msgstr "إتصلات G_2 :"
+msgstr "مثالي|طرفي|نظير-فائق"
 
 #: cgnutellasettingspage;control;19
 msgid "Hub to Leaf"
-msgstr "النمط:"
+msgstr "محوري إلى طرفي"
 
 #: cgnutellasettingspage;control;20
 msgid "Leaf to Hub"
-msgstr "مثالي|طرفي|نظير-فائق"
+msgstr "طرفي إلى محوري"
 
 #: cgnutellasettingspage;control;21
 msgid "Hub to Hub"
-msgstr ":G_1 إتصالات"
+msgstr "محوري إلى محوري"
 
 #: cgnutellasettingspage;control;23 cgnutellasettingspage;control;29
 msgid "Mode: "
-msgstr ""
+msgstr "النمط:"
 
 #: cgnutellasettingspage;control;24
 msgid "G_2 Connections:"
-msgstr ""
+msgstr "إتصلات G_2 :"
 
 #: cgnutellasettingspage;control;25
 msgid "Leaf to Hub:"
-msgstr ":نظير-فائق إلى طرفي"
+msgstr ""
 
 #: cgnutellasettingspage;control;26
 msgid "Hub to Leaf:"
@@ -8527,27 +8527,27 @@ msgstr ""
 
 #: cgnutellasettingspage;control;28
 msgid "Gnutella1 Network:"
-msgstr ":نظير إلى نظير"
+msgstr ""
 
 #: cgnutellasettingspage;control;30
 msgid "G_1 Connections:"
-msgstr ""
+msgstr ":G_1 إتصالات"
 
 #: cgnutellasettingspage;control;31
 msgid "Leaf to Ultrapeer:"
-msgstr "_ :ضغط الرابط"
+msgstr ""
 
 #: cgnutellasettingspage;control;32
 msgid "Ultrapeer to Leaf:"
-msgstr "محوري إلى طرفي"
+msgstr ":نظير-فائق إلى طرفي"
 
 #: cgnutellasettingspage;control;33
 msgid "Peer to Peer:"
-msgstr "طرفي إلى محوري"
+msgstr ":نظير إلى نظير"
 
 #: cgnutellasettingspage;control;34
 msgid "_Link Compression:"
-msgstr "محوري إلى محوري"
+msgstr "_ :ضغط الرابط"
 
 #: cdonkeysettingspage;control;1
 msgid "Always connect to eDonkey"
@@ -9056,7 +9056,7 @@ msgstr ":ت_فاصيل أخرى"
 
 #: cidentityprofilepage;control;8
 msgid "Male|Female"
-msgstr "|ذكر|أنثى"
+msgstr "ذكر|أنثى"
 
 #: cidentityprofilepage;control;9
 msgid "Gender:"
@@ -9220,11 +9220,11 @@ msgstr "تحديد اللغة"
 
 #: dialog;cconnecttodlg
 msgid "Connect To|Browse User|Chat to User"
-msgstr "الإتصال بـ|استعرض المستضيف"
+msgstr "الإتصال بـ|استعرض المستضيف|محادثة المستخدم"
 
 #: cconnecttodlg;control;1
 msgid "Initiate a new connection to host or server:|Browse this user:|Chat to this user:"
-msgstr ":تحضير إتصال جديد إلى مضيف أو ملقم|:تصفح هذا المضيف"
+msgstr ":تحضير إتصال جديد إلى مضيف أو ملقم|:تصفح هذا المضيف|:محادثة المستخدم"
 
 #: cconnecttodlg;control;4
 msgid "Network _Protocol:"
@@ -9688,7 +9688,7 @@ msgstr "إدراج علامة :"
 
 #: curlexportdlg;control;4
 msgid "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"
-msgstr "جذر نمر|SHA1|MD5|ED2K (CMD4)|BitTorrent|إسم الملف|(إسم ملف (رابط|إسم ملف قاعدة|إمتداد الملف|حجم الملف|(حجم الملف (بايت|مسار المجلد|المضيف المحلي|المنفذ المحلي"
+msgstr ""
 
 #: curlexportdlg;control;5
 msgid "Select preset:"
@@ -9876,15 +9876,15 @@ msgstr "Create a ghost file"
 
 #: cdeletefiledlg;control;9
 msgid "The reason for deleting:"
-msgstr "لا اريد إضافة اي تعليق."
+msgstr ""
 
 #: cdeletefiledlg;control;10
 msgid "Just deleting, keep my comments|This file is named incorrectly, and could be misleading|This file is of very poor quality|This file is a fake, or is corrupt or somehow unusable|Replace my comments with the new ones"
-msgstr "هذا الملف يسمى باسم خطاء . ويمكن ان يكون مظلل."
+msgstr ""
 
 #: cdeletefiledlg;control;11
 msgid "File rating:"
-msgstr "هذا الملف من النوعية الرديئة جدا."
+msgstr ""
 
 #: cdeletefiledlg;control;13
 msgid "You can type a short note describing why you are deleting the file:"
@@ -10012,19 +10012,19 @@ msgstr "للمشاركة بالملفات المكتملة باستعمال BitT
 
 #: ctorrentgeneralpage;control;6
 msgid " As needed| When ratio over 100%| Only when requested| Never"
-msgstr "بواسطة:"
+msgstr " حسب الحاجة| عندما يكون المعدل أكثر من 100%| فقط عند الطلب| بدون"
 
 #: ctorrentgeneralpage;control;8
 msgid "Torrent _Information:"
-msgstr "التعليقات:"
+msgstr ""
 
 #: ctorrentgeneralpage;control;11
 msgid "By:"
-msgstr "بدء عمليات نقل تحميل جديدة :"
+msgstr "بواسطة:"
 
 #: ctorrentgeneralpage;control;12
 msgid "Comments:"
-msgstr " حسب الحاجة| عندما يكون المعدل أكثر من 100%| فقط عند الطلب| بدون"
+msgstr "التعليقات:"
 
 #: ctorrentgeneralpage;control;13
 msgid "Transfers:"
@@ -10032,15 +10032,15 @@ msgstr ""
 
 #: ctorrentgeneralpage;control;14
 msgid "Start new download transfers:"
-msgstr "إجمالي المرفوعات:"
+msgstr "بدء عمليات نقل تحميل جديدة :"
 
 #: ctorrentgeneralpage;control;15
 msgid "Total Uploaded:"
-msgstr "ملاحظات:"
+msgstr "إجمالي المرفوعات:"
 
 #: ctorrentgeneralpage;control;16
 msgid "Notes:"
-msgstr ""
+msgstr "ملاحظات:"
 
 #: dialog;ctorrenttrackerspage
 msgid "Trackers"
@@ -10048,11 +10048,11 @@ msgstr "المتتبعات"
 
 #: ctorrenttrackerspage;control;4
 msgid "Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"
-msgstr "المتتبعات:"
+msgstr ""
 
 #: ctorrenttrackerspage;control;7
 msgid "Tracker:"
-msgstr "(المكتلمة (تلقيمات:"
+msgstr "المتتبعات:"
 
 #: ctorrenttrackerspage;control;8
 msgid "_Current Tracker:"
@@ -10060,15 +10060,15 @@ msgstr ""
 
 #: ctorrenttrackerspage;control;9
 msgid "Completed (Seeds):"
-msgstr "الغير مكتملة:"
+msgstr "(المكتلمة (تلقيمات:"
 
 #: ctorrenttrackerspage;control;10
 msgid "Incomplete:"
-msgstr ""
+msgstr "الغير مكتملة:"
 
 #: ctorrenttrackerspage;control;11
 msgid "Tracker Mode:"
-msgstr "ت_حديث"
+msgstr ""
 
 #: dialog;cdownloadgroupdlg
 msgid "Download Group Properties"
@@ -10140,7 +10140,7 @@ msgstr "الرجاء تحديد طريقة إعادة الترميز :"
 
 #: cdecodemetadatadlg;control;2
 msgid "Arabic|Baltic|Central European|Chinese Simplified|Chinese Traditional|Cyrillic|Greek|Hebrew|Japanese|Korean|Thai|Turkish|Vietnamese"
-msgstr "العربية|البلطيقية|الأوروبية الوسطى|الصينية البسيطةاالصينية التقليدية|السريلية|اليونانية|العبرية|اليابانية|الكورية|التايلاندية|التركية|الفيتنامية"
+msgstr "العربية|البلطيقية|الأوروبية الوسطى|الصينية البسيطة|الصينية التقليدية|السريلية|اليونانية|العبرية|اليابانية|الكورية|التايلاندية|التركية|الفيتنامية"
 
 #: cdecodemetadatadlg;control;3
 msgid "Preview:"

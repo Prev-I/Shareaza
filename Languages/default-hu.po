@@ -1995,7 +1995,7 @@ msgstr ""
 
 #: imageviewer_context;item;imageviewer_refresh ctorrenttrackerspage;control;5
 msgid "_Refresh"
-msgstr ""
+msgstr "_Frissít"
 
 #: imageviewer_context;item;imageviewer_close
 #: circtabrclick;item;id_irc_closetab
@@ -2330,11 +2330,11 @@ msgstr "Gnutella1:"
 
 #: chomeconnectionbox;text;13
 msgid "%i ultrapeers"
-msgstr "eDonkey:"
+msgstr ""
 
 #: chomeconnectionbox;text;15
 msgid "eDonkey:"
-msgstr "Kapcsolódás..."
+msgstr "eDonkey:"
 
 #: chomeconnectionbox;text;19
 msgid "DC++:"
@@ -2342,7 +2342,7 @@ msgstr "DC++:"
 
 #: chomeconnectionbox;text;23
 msgid "You have been connected for"
-msgstr "órája és"
+msgstr ""
 
 #: chomeconnectionbox;text;24 chomeconnectionbox;text;26
 msgid "%i"
@@ -2350,11 +2350,11 @@ msgstr "%i"
 
 #: chomeconnectionbox;text;25
 msgid "hours and"
-msgstr "perce van kapcsolat."
+msgstr "órája és"
 
 #: chomeconnectionbox;text;27
 msgid "minutes."
-msgstr ""
+msgstr "perce van kapcsolat."
 
 #: document;chomeuploadsbox string;window_uploads string;8317
 #: dialog;cuploadssettingspage column;uploads
@@ -4795,11 +4795,11 @@ msgstr "Nincs kapcsolat."
 
 #: string;8067
 msgid "%s in : %s out [D:%I64i/U:%I64i]"
-msgstr "Le: %s | Fel: %s  [D:%I64i/U:%I64i]"
+msgstr "Le: %s / Fel: %s  [D:%I64i/U:%I64i]"
 
 #: string;8068
 msgid "[H:%I64i] %s in : %s out [D:%I64i/U:%I64i]"
-msgstr "[H:%I64i]  Le: %s | Fel: %s  [D:%I64i/U:%I64i]"
+msgstr "[H:%I64i]  Le: %s / Fel: %s  [D:%I64i/U:%I64i]"
 
 #: string;8096
 msgid "This area shows more information about files you select."
@@ -6217,7 +6217,7 @@ msgstr "Biztos akarja törölni akarja az albummappá(k)at (%i db)?\\n\\nEz nem 
 
 #: string;16398
 msgid "Shareaza could not rename:\\n\\n%s\\nto\\n%s"
-msgstr "Nem lehet átnevezni: \\n\\n%s\\ erre: \\n%s"
+msgstr "Nem lehet átnevezni: \\n\\n%s\\nerre:\\n%s"
 
 #: string;16399
 msgid "Shareaza could not delete the file:\\n\\n%s"
@@ -6261,7 +6261,7 @@ msgstr "URI exportálása..."
 
 #: string;16410
 msgid "A subfolder of the selected folder \"%s\" is already part of your library.\\nAdding this folder will cause re-hashing of some files.\\n\\nDo you want to continue ?"
-msgstr "A kész és a félkész fájlok ne legyenek azonos mappában!"
+msgstr "A kiválasztott mappa \"%s\" egy másik mappa almappájaként már meg van osztva.\\nEz újbóli hashelést okozhat.\\n\\nBiztos folytatni akarja?"
 
 #: string;16411
 msgid "Unable to move the file %s. The file may be in use by another application.\\n\\nDo you wish to try to copy this file instead?"
@@ -6537,11 +6537,11 @@ msgstr "A Windows nem kezeli a 256 karakternél hosszabb elérési utakat.\\nVá
 
 #: string;16818
 msgid "The complete and incomplete folders should not be the same"
-msgstr "A félkész fájlok ne kerüljenek be a Könyvtárba, mert esetleg csökkenthetik a teljesítményt. A félkész fájlokat a Forgalom ablakban lehet megosztani."
+msgstr "A kész és a félkész fájlok ne legyenek azonos mappában!"
 
 #: string;16819
 msgid "The incomplete files folder should not be in the library, as it would reduce performance. Incomplete files may be shared directly from the transfers window."
-msgstr "A kiválasztott mappa \"%s\" egy másik mappa almappájaként már meg van osztva.\\nEz újbóli hashelést okozhat.\\n\\nBiztos folytatni akarja?"
+msgstr "A félkész fájlok ne kerüljenek be a Könyvtárba, mert esetleg csökkenthetik a teljesítményt. A félkész fájlokat a Forgalom ablakban lehet megosztani."
 
 #: string;16864
 msgid "Querying host discovery services..."
@@ -7233,7 +7233,7 @@ msgstr "Késznek veszis a letöltést és úgy ellenőrzi? A fájl újra lesz ha
 
 #: string;18511
 msgid "You have made changes to the file size. Are you sure you want to change the file size for this download?"
-msgstr "BitTorrent kapcsolódás visszautasítva: %s, több kapcsolat már nem hozható létre."
+msgstr ""
 
 #: string;18512
 #, fuzzy
@@ -8383,7 +8383,7 @@ msgstr "A Shareaza egy fájlmegosztó program, amely egyszerre több p2p hálóz
 
 #: cnetworkssettingspage;control;2 cgnutellasettingspage;control;22
 msgid "Gnutella2 Network:"
-msgstr "Gnutella2"
+msgstr "Gnutella2 hálózat"
 
 #: cnetworkssettingspage;control;3
 msgid "The Gnutella2 network is Shareaza's premiere network, offering more features and performance than any other P2P net.  Highly recommended."
@@ -8435,51 +8435,51 @@ msgstr "Gnutella"
 
 #: cgnutellasettingspage;control;1
 msgid "Always connect to Gnutella2"
-msgstr "Gnutella2 hálózat"
+msgstr "Mindig kapcsolódjon a G2-höz"
 
 #: cgnutellasettingspage;control;2
 msgid "Connect to Gnutella2 today"
-msgstr "Mindig kapcsolódjon a G2-höz"
+msgstr ""
 
 #: cgnutellasettingspage;control;3
 msgid "Optimal|Leaf|Hub"
-msgstr "Kapcsolódás a G2-höz"
+msgstr "Optimális|Leaf|Hub"
 
 #: cgnutellasettingspage;control;4
 msgid "Always connect to Gnutella1"
-msgstr "Mód:"
+msgstr ""
 
 #: cgnutellasettingspage;control;5
 msgid "Connect to Gnutella1 today"
-msgstr "Optimális|Leaf|Hub"
+msgstr ""
 
 #: cgnutellasettingspage;control;6
 msgid "Optimal|Leaf|Ultrapeer"
-msgstr "G_2 kapcsolódások száma"
+msgstr "Optimális|Leaf|Ultrapeer"
 
 #: cgnutellasettingspage;control;19
 msgid "Hub to Leaf"
-msgstr "Mód:"
+msgstr "Hub a Leafhez"
 
 #: cgnutellasettingspage;control;20
 msgid "Leaf to Hub"
-msgstr "Optimális|Leaf|Ultrapeer"
+msgstr "Leaf a Hubhoz"
 
 #: cgnutellasettingspage;control;21
 msgid "Hub to Hub"
-msgstr "G_1 kapcsolódások száma"
+msgstr "Hub a Hubhoz"
 
 #: cgnutellasettingspage;control;23 cgnutellasettingspage;control;29
 msgid "Mode: "
-msgstr ""
+msgstr "Mód:"
 
 #: cgnutellasettingspage;control;24
 msgid "G_2 Connections:"
-msgstr ""
+msgstr "G_2 kapcsolódások száma"
 
 #: cgnutellasettingspage;control;25
 msgid "Leaf to Hub:"
-msgstr "Ultrapeer a Leafhez:"
+msgstr ""
 
 #: cgnutellasettingspage;control;26
 msgid "Hub to Leaf:"
@@ -8491,27 +8491,27 @@ msgstr ""
 
 #: cgnutellasettingspage;control;28
 msgid "Gnutella1 Network:"
-msgstr "Peer a Peerhez:"
+msgstr ""
 
 #: cgnutellasettingspage;control;30
 msgid "G_1 Connections:"
-msgstr ""
+msgstr "G_1 kapcsolódások száma"
 
 #: cgnutellasettingspage;control;31
 msgid "Leaf to Ultrapeer:"
-msgstr "_Forgalom tömörítése"
+msgstr ""
 
 #: cgnutellasettingspage;control;32
 msgid "Ultrapeer to Leaf:"
-msgstr "Hub a Leafhez"
+msgstr "Ultrapeer a Leafhez:"
 
 #: cgnutellasettingspage;control;33
 msgid "Peer to Peer:"
-msgstr "Leaf a Hubhoz"
+msgstr "Peer a Peerhez:"
 
 #: cgnutellasettingspage;control;34
 msgid "_Link Compression:"
-msgstr "Hub a Hubhoz"
+msgstr "_Forgalom tömörítése"
 
 #: cdonkeysettingspage;control;1
 msgid "Always connect to eDonkey"
@@ -9020,7 +9020,7 @@ msgstr "_Személyes"
 
 #: cidentityprofilepage;control;8
 msgid "Male|Female"
-msgstr "|Férfi|Nő"
+msgstr "Férfi|Nő"
 
 #: cidentityprofilepage;control;9
 msgid "Gender:"
@@ -9184,11 +9184,11 @@ msgstr "Nyelv kiválasztása"
 
 #: dialog;cconnecttodlg
 msgid "Connect To|Browse User|Chat to User"
-msgstr "Manuális kapcsolódás|Fájllista és adatlap"
+msgstr ""
 
 #: cconnecttodlg;control;1
 msgid "Initiate a new connection to host or server:|Browse this user:|Chat to this user:"
-msgstr "Kapcsolódás ehhez|Fájllista és adatlap"
+msgstr ""
 
 #: cconnecttodlg;control;4
 msgid "Network _Protocol:"
@@ -9652,7 +9652,7 @@ msgstr "Adatok:"
 
 #: curlexportdlg;control;4
 msgid "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"
-msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|Fájlnév|Fájlnév (URI)|Alap fájlnév|Fájl kiterjesztése|Fájl mérete|Fájl mérete (bájlt)|Mappa útvonal|Helyi hálózati kiszolgáló|Helyi hálózati port"
+msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Fájlnév|Fájlnév (URI)|Alap fájlnév|Fájl kiterjesztése|Fájl mérete|Fájl mérete (bájlt)|Mappa útvonal|Helyi hálózati kiszolgáló|Helyi hálózati port|Link|Link (URI)"
 
 #: curlexportdlg;control;5
 msgid "Select preset:"
@@ -9896,27 +9896,27 @@ msgstr ""
 
 #: cdownloadeditpage;control;19
 msgid "Trusted"
-msgstr "_Eszközök"
+msgstr ""
 
 #: cdownloadeditpage;control;20
 msgid "SHA1:"
-msgstr "Újraellenőrzés"
+msgstr ""
 
 #: cdownloadeditpage;control;21
 msgid "Tiger-Root:"
-msgstr "Fájl 100%-osnak vétele, és így újraellenőrzése"
+msgstr ""
 
 #: cdownloadeditpage;control;22
 msgid "ED2K:"
-msgstr "Minden ismert forrás elfelejtése"
+msgstr ""
 
 #: cdownloadeditpage;control;23
 msgid "MD5:"
-msgstr "Helyi letöltött fájllal való egyesítés és újraellenőrzés"
+msgstr ""
 
 #: cdownloadeditpage;control;24
 msgid "BitTorrent:"
-msgstr "Letöltés leállítása, de mentse a félkész fájlt"
+msgstr ""
 
 #: cdownloadactionspage;control;1
 msgid "Forget current verification status and reverify"
@@ -9924,19 +9924,19 @@ msgstr ""
 
 #: cdownloadactionspage;control;2
 msgid "Assume file is 100% complete and reverify"
-msgstr ""
+msgstr "Fájl 100 százalékosnak vétele, és így újraellenőrzése"
 
 #: cdownloadactionspage;control;3
 msgid "Forget all known sources"
-msgstr ""
+msgstr "Minden ismert forrás elfelejtése"
 
 #: cdownloadactionspage;control;4
 msgid "Merge with local file and verify"
-msgstr ""
+msgstr "Helyi letöltött fájllal való egyesítés és újraellenőrzés"
 
 #: cdownloadactionspage;control;5
 msgid "Cancel download but save incomplete file(s)"
-msgstr ""
+msgstr "Letöltés leállítása, de mentse a félkész fájlt"
 
 #: cdownloadactionspage;control;8
 msgid "Erase"
@@ -9976,19 +9976,19 @@ msgstr "Ha egy kész fájlt akar megosztani a BitTorrent hálózaton, előbb see
 
 #: ctorrentgeneralpage;control;6
 msgid " As needed| When ratio over 100%| Only when requested| Never"
-msgstr "Készítő:"
+msgstr " Ha szükséges| Ha az arány több, mint 100%| Ha kérik| Soha"
 
 #: ctorrentgeneralpage;control;8
 msgid "Torrent _Information:"
-msgstr "Megjegyzés:"
+msgstr ""
 
 #: ctorrentgeneralpage;control;11
 msgid "By:"
-msgstr "Új letöltés indítása:"
+msgstr "Készítő:"
 
 #: ctorrentgeneralpage;control;12
 msgid "Comments:"
-msgstr " Ha szükséges| Ha az arány több, mint 100%| Ha kérik| Soha"
+msgstr "Megjegyzés:"
 
 #: ctorrentgeneralpage;control;13
 msgid "Transfers:"
@@ -9996,15 +9996,15 @@ msgstr ""
 
 #: ctorrentgeneralpage;control;14
 msgid "Start new download transfers:"
-msgstr "Teljes feltöltés:"
+msgstr "Új letöltés indítása:"
 
 #: ctorrentgeneralpage;control;15
 msgid "Total Uploaded:"
-msgstr "Megjegyzés:"
+msgstr "Teljes feltöltés:"
 
 #: ctorrentgeneralpage;control;16
 msgid "Notes:"
-msgstr ""
+msgstr "Megjegyzés:"
 
 #: dialog;ctorrenttrackerspage
 msgid "Trackers"
@@ -10012,11 +10012,11 @@ msgstr "Trackerek"
 
 #: ctorrenttrackerspage;control;4
 msgid "Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"
-msgstr "Tracker:"
+msgstr ""
 
 #: ctorrenttrackerspage;control;7
 msgid "Tracker:"
-msgstr "Kész (Seedek):"
+msgstr "Tracker:"
 
 #: ctorrenttrackerspage;control;8
 msgid "_Current Tracker:"
@@ -10024,15 +10024,15 @@ msgstr ""
 
 #: ctorrenttrackerspage;control;9
 msgid "Completed (Seeds):"
-msgstr "Félkész:"
+msgstr "Kész (Seedek):"
 
 #: ctorrenttrackerspage;control;10
 msgid "Incomplete:"
-msgstr ""
+msgstr "Félkész:"
 
 #: ctorrenttrackerspage;control;11
 msgid "Tracker Mode:"
-msgstr "_Frissít"
+msgstr ""
 
 #: dialog;cdownloadgroupdlg
 msgid "Download Group Properties"

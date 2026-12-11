@@ -1858,7 +1858,7 @@
 			<text group="15" align="middle" id="G1Leaves">%i leaves</text>
 			<newline group="10" gap="2"/>
 			<icon group="30" command="ID_NETWORK_ED2K"/><gap group="30" size="4"/>
-			<text group="30" align="middle" format="b">Conectando...</text>
+			<text group="30" align="middle" format="b">eDonkey:</text>
 			<text group="31" align="middle">Desconectado</text>
 			<text group="32" align="middle">Conectando...</text>
 			<text group="33" align="middle">Conectado</text>
@@ -1872,12 +1872,12 @@
 			<group id="2">
 				<para align="center">
 					<newline gap="4"/>
-					<text>horas y</text>
+					<text>You have been connected for</text>
 					<newline gap="0"/>
 					<text id="ConnectedHours" format="b">%i</text>
-					<text>minutos.</text>
+					<text>horas y</text>
 					<text id="ConnectedMinutes" format="b">%i</text>
-					<text>minutes.</text>
+					<text>minutos.</text>
 				</para>
 			</group>
 		</document>
@@ -3127,7 +3127,7 @@ puede comenzar a transferir en cualquier momento.</text>
 		<string id="16397" value="¿Estás seguro(a) de eliminar %i carpetas(s) virtuales con información sobre albums?\n\nEsto no elimina los archivos fisicamente del disco duro, solo elimina la carpeta seleccionada de Mi Colección."/>
 		<string id="16398" value="Shareaza no pudo renombrar:\n\n%s\nto\n%s"/>
 		<string id="16399" value="Shareaza no pudo eliminar:\n\n%s"/>
-		<string id="16400" value="El archivo:n%s Existe\n\¿Deseas reescribirlo?"/>
+		<string id="16400" value="El archivo:\n\n%s\n\nExiste. ¿Deseas reescribirlo?"/>
 		<string id="16401" value="Mostrar todos los tipos de archivo"/>
 		<string id="16402" value="Shareaza ha recibido un archivo de colección:\n\n&quot;%s&quot;\n\nEste archivo no parece ser un archivo de colección válido."/>
 		<string id="16403" value="Shareaza ha agregado el archivo de colección &quot;%s&quot; a tu librería(Colección)."/>
@@ -3205,8 +3205,8 @@ puede comenzar a transferir en cualquier momento.</text>
 		<string id="16815" value="El servicio de red para Dispositivo UPnP no está ejecutado. Este servicio es requerido completar la configuración.\nNecesitas completar el inicio del servicio como automático."/>
 		<string id="16816" value="La red eDonkey utiliza largas colas con tiempos largos de espera. Limitando la posición máxima de cola de espera,puede que te de problemas para iniciar las descargas.\nEstas seguro que deseas limitar las posiciones de cola que vas a aceptar?"/>
 		<string id="16817" value="Windows no soporta nombres más grandes que 256 caracteres.\nPor favor, selecciona un nombre con un tamaño más pequeño."/>
-		<string id="16818" value="La carpeta de archivos incompletos no debe de estar en Mi Colección, porque reduce velocidad. Archivos incompletos pueden ser compartidos directamente de la ventana de transferencias."/>
-		<string id="16819" value="The incomplete files folder should not be in the library, as it would reduce performance. Incomplete files may be shared directly from the transfers window."/>
+		<string id="16818" value="The complete and incomplete folders should not be the same"/>
+		<string id="16819" value="La carpeta de archivos incompletos no debe de estar en Mi Colección, porque reduce velocidad. Archivos incompletos pueden ser compartidos directamente de la ventana de transferencias."/>
 		<string id="16864" value="Pidiendo informacion a servicios de descubrimiento..."/>
 		<string id="16865" value="Pidiendo informacion al servicio de descubrimiento &quot;%s&quot;..."/>
 		<string id="16866" value="Transacción con el GWebCache (&quot;%s&quot;) fué completada."/>
@@ -3383,7 +3383,7 @@ puede comenzar a transferir en cualquier momento.</text>
 		<string id="18510" value="¿Estás seguro de asumir esta descarga como completa y reverificarla? Shareaza reverificará el archivo, y aceptará las partes correctas, y descarga de nuevo aquellas incorrectas."/>
 		<string id="18511" value="Has hecho cambios en el tamaño del archivo.  Estas seguro que quieres cambiar el tamaño de esta descarga?"/>
 		<string id="18512" value="¿Estás seguro que deseas cancelar/abortar todas las descargas en este grupo?"/>
-		<string id="18513" value="You have typed an %s hash value, however it is invalid. Please check it and try again."/>
+		<string id="18513" value="El valor del hash de %s asignado no es válido. Por favor, revíselo e intentelo de nuevo."/>
 		<string id="18514" value="You have provided an %s hash value which is different to the one currently associated with this download. Are you sure you want to change the %s hash now?"/>
 		<string id="18515" value="El elemento de descarga seleccionado tiene alguna tarea adjunta. Por favor, espera e intentalo mas tarde."/>
 		<string id="19000" value="El Acceso Remoto esta deshabilitado."/>
@@ -4070,7 +4070,7 @@ puede comenzar a transferir en cualquier momento.</text>
 			<control/>
 			<control/>
 			<control caption="_Acerca de ti:"/>
-			<control caption="Male|Female"/>
+			<control caption="Hombre|Mujer"/>
 			<control caption="Sexo:"/>
 			<control/>
 			<control caption="Edad:"/>

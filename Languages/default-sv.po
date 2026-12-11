@@ -1995,7 +1995,7 @@ msgstr ""
 
 #: imageviewer_context;item;imageviewer_refresh ctorrenttrackerspage;control;5
 msgid "_Refresh"
-msgstr ""
+msgstr "_Uppdatera"
 
 #: imageviewer_context;item;imageviewer_close
 #: circtabrclick;item;id_irc_closetab
@@ -2330,11 +2330,11 @@ msgstr "Gnutella1:"
 
 #: chomeconnectionbox;text;13
 msgid "%i ultrapeers"
-msgstr "eDonkey:"
+msgstr ""
 
 #: chomeconnectionbox;text;15
 msgid "eDonkey:"
-msgstr "Ansluter…"
+msgstr "eDonkey:"
 
 #: chomeconnectionbox;text;19
 msgid "DC++:"
@@ -2342,7 +2342,7 @@ msgstr "DC++:"
 
 #: chomeconnectionbox;text;23
 msgid "You have been connected for"
-msgstr "timmar och"
+msgstr ""
 
 #: chomeconnectionbox;text;24 chomeconnectionbox;text;26
 msgid "%i"
@@ -2350,11 +2350,11 @@ msgstr "%i"
 
 #: chomeconnectionbox;text;25
 msgid "hours and"
-msgstr "minuter."
+msgstr "timmar och"
 
 #: chomeconnectionbox;text;27
 msgid "minutes."
-msgstr ""
+msgstr "minuter."
 
 #: document;chomeuploadsbox string;window_uploads string;8317
 #: dialog;cuploadssettingspage column;uploads
@@ -2403,7 +2403,7 @@ msgstr "%i sådda torrents"
 
 #: chometorrentsbox;link;4;reseedtorrent
 msgid "Re-seed %s"
-msgstr "Återså"
+msgstr "Återså %s"
 
 #: chometorrentsbox;link;5;seedtorrent
 msgid "Seed another torrent"
@@ -8464,51 +8464,51 @@ msgstr "Gnutella"
 
 #: cgnutellasettingspage;control;1
 msgid "Always connect to Gnutella2"
-msgstr "Gnutella2-nätverk:"
+msgstr ""
 
 #: cgnutellasettingspage;control;2
 msgid "Connect to Gnutella2 today"
-msgstr "(G2 rekommenderad)"
+msgstr "Anslut till Gnutella2 idag"
 
 #: cgnutellasettingspage;control;3
 msgid "Optimal|Leaf|Hub"
-msgstr "Anslut till Gnutella2 idag"
+msgstr "Optimal|Löv|Nav"
 
 #: cgnutellasettingspage;control;4
 msgid "Always connect to Gnutella1"
-msgstr "Läge:"
+msgstr ""
 
 #: cgnutellasettingspage;control;5
 msgid "Connect to Gnutella1 today"
-msgstr "Optimal|Löv|Nav"
+msgstr ""
 
 #: cgnutellasettingspage;control;6
 msgid "Optimal|Leaf|Ultrapeer"
-msgstr "G_2-anslutningar:"
+msgstr ""
 
 #: cgnutellasettingspage;control;19
 msgid "Hub to Leaf"
-msgstr "Läge:"
+msgstr "Nav till löv"
 
 #: cgnutellasettingspage;control;20
 msgid "Leaf to Hub"
-msgstr "Optimal|Löv|Nav"
+msgstr "Löv till nav"
 
 #: cgnutellasettingspage;control;21
 msgid "Hub to Hub"
-msgstr "G_1-anslutningar:"
+msgstr "Nav till nav"
 
 #: cgnutellasettingspage;control;23 cgnutellasettingspage;control;29
 msgid "Mode: "
-msgstr ""
+msgstr "Läge:"
 
 #: cgnutellasettingspage;control;24
 msgid "G_2 Connections:"
-msgstr ""
+msgstr "G_2-anslutningar:"
 
 #: cgnutellasettingspage;control;25
 msgid "Leaf to Hub:"
-msgstr "Ultralike to löv:"
+msgstr ""
 
 #: cgnutellasettingspage;control;26
 msgid "Hub to Leaf:"
@@ -8520,27 +8520,27 @@ msgstr ""
 
 #: cgnutellasettingspage;control;28
 msgid "Gnutella1 Network:"
-msgstr "Like till like:"
+msgstr ""
 
 #: cgnutellasettingspage;control;30
 msgid "G_1 Connections:"
-msgstr ""
+msgstr "G_1-anslutningar:"
 
 #: cgnutellasettingspage;control;31
 msgid "Leaf to Ultrapeer:"
-msgstr "_Länkkomprimering:"
+msgstr ""
 
 #: cgnutellasettingspage;control;32
 msgid "Ultrapeer to Leaf:"
-msgstr "Nav till löv"
+msgstr "Ultralike till löv:"
 
 #: cgnutellasettingspage;control;33
 msgid "Peer to Peer:"
-msgstr "Löv till nav"
+msgstr "Like till like:"
 
 #: cgnutellasettingspage;control;34
 msgid "_Link Compression:"
-msgstr "Nav till nav"
+msgstr "_Länkkomprimering:"
 
 #: cdonkeysettingspage;control;1
 msgid "Always connect to eDonkey"
@@ -9049,7 +9049,7 @@ msgstr "_Livuppgifter:"
 
 #: cidentityprofilepage;control;8
 msgid "Male|Female"
-msgstr "|Man|Kvinna"
+msgstr "Man|Kvinna"
 
 #: cidentityprofilepage;control;9
 msgid "Gender:"
@@ -9213,11 +9213,11 @@ msgstr "Välj språk"
 
 #: dialog;cconnecttodlg
 msgid "Connect To|Browse User|Chat to User"
-msgstr "Anslut till|Visa värdens filer"
+msgstr "Anslut till|Visa värdens filer|Chatta med användare"
 
 #: cconnecttodlg;control;1
 msgid "Initiate a new connection to host or server:|Browse this user:|Chat to this user:"
-msgstr "Skapa en ny anslutning till värden eller servern:|Visa värdens filer"
+msgstr "Skapa en ny anslutning till värden eller servern:|Visa värdens filer|Chatta med användare:"
 
 #: cconnecttodlg;control;4
 msgid "Network _Protocol:"
@@ -9681,7 +9681,7 @@ msgstr "Infoga symbol:"
 
 #: curlexportdlg;control;4
 msgid "Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"
-msgstr "Tiger Root|SHA1|MD5|ED2K (CMD4)|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port"
+msgstr ""
 
 #: curlexportdlg;control;5
 msgid "Select preset:"
@@ -10005,19 +10005,19 @@ msgstr "För att dela ut kompletta filer med BitTorrent måste de sås. När den
 
 #: ctorrentgeneralpage;control;6
 msgid " As needed| When ratio over 100%| Only when requested| Never"
-msgstr "Av:"
+msgstr " Efter behov| När proportionen är över 100%| Enbart vid förfrågan| Aldrig"
 
 #: ctorrentgeneralpage;control;8
 msgid "Torrent _Information:"
-msgstr "Kommentarer:"
+msgstr ""
 
 #: ctorrentgeneralpage;control;11
 msgid "By:"
-msgstr "Påbörja ny överföring:"
+msgstr "Av:"
 
 #: ctorrentgeneralpage;control;12
 msgid "Comments:"
-msgstr " Efter behov| När proportionen är över 100%| Enbart vid förfrågan| Aldrig"
+msgstr "Kommentarer:"
 
 #: ctorrentgeneralpage;control;13
 msgid "Transfers:"
@@ -10025,15 +10025,15 @@ msgstr ""
 
 #: ctorrentgeneralpage;control;14
 msgid "Start new download transfers:"
-msgstr "Totalt uppladdade:"
+msgstr "Påbörja ny överföring:"
 
 #: ctorrentgeneralpage;control;15
 msgid "Total Uploaded:"
-msgstr "Anteckningar:"
+msgstr "Totalt uppladdade:"
 
 #: ctorrentgeneralpage;control;16
 msgid "Notes:"
-msgstr ""
+msgstr "Anteckningar:"
 
 #: dialog;ctorrenttrackerspage
 msgid "Trackers"
@@ -10041,11 +10041,11 @@ msgstr "Trackers"
 
 #: ctorrenttrackerspage;control;4
 msgid "Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"
-msgstr "Tracker:"
+msgstr ""
 
 #: ctorrenttrackerspage;control;7
 msgid "Tracker:"
-msgstr "Färdiga (Seeds):"
+msgstr "Tracker:"
 
 #: ctorrenttrackerspage;control;8
 msgid "_Current Tracker:"
@@ -10053,15 +10053,15 @@ msgstr ""
 
 #: ctorrenttrackerspage;control;9
 msgid "Completed (Seeds):"
-msgstr "Ofullständiga:"
+msgstr "Färdiga (Seeds):"
 
 #: ctorrenttrackerspage;control;10
 msgid "Incomplete:"
-msgstr ""
+msgstr "Ofullständiga:"
 
 #: ctorrenttrackerspage;control;11
 msgid "Tracker Mode:"
-msgstr "_Uppdatera"
+msgstr ""
 
 #: dialog;cdownloadgroupdlg
 msgid "Download Group Properties"

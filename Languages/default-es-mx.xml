@@ -1484,7 +1484,7 @@
 			</menu>
 			<item id="ID_SYSTEM_TIMESTAMP" text="Estampar _hora"/>
 			<separator/>
-			<item id="ID_SYSTEM_COPY" text="Cancelar" shortcut="Ctrl+C"/>
+			<item id="ID_SYSTEM_COPY" text="_Copy" shortcut="Ctrl+C"/>
 			<separator/>
 			<item id="ID_SYSTEM_CLEAR" text="Limpiar _Buffer"/>
 		</menu>
@@ -1624,7 +1624,7 @@
 			<item id="ImageViewer_BestFit" text="_Best Fit"/>
 			<item id="ImageViewer_ActualSize" text="_Actual Size"/>
 			<separator/>
-			<item id="ImageViewer_Refresh" text="_Refresh"/>
+			<item id="ImageViewer_Refresh" text="_Actualizar"/>
 			<separator/>
 			<item id="ImageViewer_Close" text="_Close"/>
 		</menu>
@@ -1662,7 +1662,7 @@
 		</menu>
 		<menu name="Path.Menu">
 			<item id="ID_PATH_EXPLORE" text="_Explorar"/>
-			<item id="ID_PATH_COPY" text="Cancelar"/>
+			<item id="ID_PATH_COPY" text="_Copy"/>
 		</menu>
 	</menus>
 	<!-- Documents -->
@@ -1821,10 +1821,10 @@
 					<newline gap="8"/>
 				</group>
 				<group id="3">
-					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Haz click aquí para procesar los hash más lento</link>
+					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Click here to hash faster</link>
 				</group>
 				<group id="4">
-					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Click here to hash slower</link>
+					<link target="raza:command:ID_LIBRARY_HASH_PRIORITY">Haz click aquí para procesar los hash más lento</link>
 				</group>
 			</para>
 		</document>
@@ -1858,7 +1858,7 @@
 			<text group="15" align="middle" id="G1Leaves">%i leaves</text>
 			<newline group="10" gap="2"/>
 			<icon group="30" command="ID_NETWORK_ED2K"/><gap group="30" size="4"/>
-			<text group="30" align="middle" format="b">Conectando...</text>
+			<text group="30" align="middle" format="b">eDonkey:</text>
 			<text group="31" align="middle">Desconectado</text>
 			<text group="32" align="middle">Conectando...</text>
 			<text group="33" align="middle">Conectado</text>
@@ -1872,12 +1872,12 @@
 			<group id="2">
 				<para align="center">
 					<newline gap="4"/>
-					<text>horas y</text>
+					<text>You have been connected for</text>
 					<newline gap="0"/>
 					<text id="ConnectedHours" format="b">%i</text>
-					<text>minutos.</text>
+					<text>horas y</text>
 					<text id="ConnectedMinutes" format="b">%i</text>
-					<text>minutes.</text>
+					<text>minutos.</text>
 				</para>
 			</group>
 		</document>
@@ -3002,7 +3002,7 @@
 		<string id="16264" value="Iniciando conexión con %s puerto %i para descargar %s..."/>
 		<string id="16265" value="Fué imposible conectarse con %s."/>
 		<string id="16266" value="Conexión para descarga fué establecida con %s."/>
-		<string id="16267" value="Requesting download fragment (%I64u-%I64u) of &quot;%s&quot; from %s."/>
+		<string id="16267" value="Pidiendo el fragmento (%I64u-%I64u) de %s a %s."/>
 		<string id="16268" value="No hay más fragmentos disponible para este archivo, cerrando la conexión con %s."/>
 		<string id="16269" value="Fragmento corto, cerrando %s."/>
 		<string id="16270" value="La transferencia con %s no pudo ser iniciada, no se pudo conectar."/>
@@ -3025,7 +3025,7 @@
 		<string id="16287" value="No se pudieron buscar más fuentes para %s, no hay conexión a la red."/>
 		<string id="16288" value="Buscando más fuentes para %s en %i connexión(es)..."/>
 		<string id="16289" value="Enviando push para iniciar la transferencia de %s..."/>
-		<string id="16290" value="Download host %s responded with a different, but useful range (%I64i-%I64i) of &quot;%s&quot;."/>
+		<string id="16290" value="El vecino %s respondió con un rango distinto, pero aceptable (%I64i-%I64i) de %s."/>
 		<string id="16291" value="El archivo %s a %s fué movido, transferencia completada."/>
 		<string id="16292" value="Fué imposible mover el archivo descargado %s a %s.  Revise que el archivo no este siendo utilizado, y que tenga acceso de escritura a la carpeta compartida."/>
 		<string id="16293" value="Resolviendo %s para descargar %s..."/>
@@ -3117,7 +3117,7 @@
 		<string id="16379" value="Archivos de librera"/>
 		<string id="16380" value="DC++ Guard"/>
 		<string id="16381" value="Las listas de IP y las reglas de seguridad no se aplican a la descarga de la actualización: conectando a %s."/>
-		<string id="16384" value="Estás seguro(a) que quieres ejecutar el archivo %s?{n}nAlgunos archivos pueden ser peligrosos para la computadora, y es recomendado tener el antivirus funcionando y actualizado."/>
+		<string id="16384" value="Estás seguro(a) que quieres ejecutar el archivo %s?\n\nAlgunos archivos pueden ser peligrosos para la computadora, y es recomendado tener el antivirus funcionando y actualizado."/>
 		<string id="16385" value="Estas a punto de modificar la metadata de %i archivos. ¿Estás seguro(a) en continuar?"/>
 		<string id="16386" value="Editando metadata de %i archivos."/>
 		<string id="16389" value="¿Estás seguro(a) de eliminar los %i archivo(s) seleccionados de forma permanente ?\n\nEllos van a ser movidos a la Papelera de reciclaje si esta esta activada."/>
@@ -3131,7 +3131,7 @@
 		<string id="16397" value="¿Estás seguro(a) de eliminar %i carpetas(s) virtuales con información sobre albums?\n\nEsto no elimina los archivos fisicamente del disco duro, solo elimina la carpeta seleccionada de Mi Colección."/>
 		<string id="16398" value="Shareaza no pudo renombrar:\n\n%s\na\n%s"/>
 		<string id="16399" value="Shareaza no pudo eliminar:\n\n%s"/>
-		<string id="16400" value="El archivo:n%s Existe/n/¿Deseas reescribirlo?"/>
+		<string id="16400" value="El archivo:\n\n%s\n\nExiste. ¿Deseas reescribirlo?"/>
 		<string id="16401" value="Mostrar todos los tipos"/>
 		<string id="16402" value="Shareaza ha recibido un archivo de colección:\n\n&quot;%s&quot;\n\nEste archivo no parece ser un archivo de colección valido."/>
 		<string id="16403" value="Shareaza ha agregado el archivo de colección &quot;%s&quot; a tu librería."/>
@@ -3209,8 +3209,8 @@
 		<string id="16815" value="UPnP Device Host Service is not running. This service is required to perform the setup.\nYou need to set the startup type of the service to automatic."/>
 		<string id="16816" value="La red eDonkey utiliza largas colas con tiempos largos de espera. Limitando tu máxima cola de posición puede que te de problemas para iniciar las descargas.\nEstas seguro que deseas limitar las posiciones de cola que vas a aceptar?"/>
 		<string id="16817" value="Windows no soporta nomres ms grandes que 256 caracteres.\nPlor favor selecciona un nombre con un tamao ms pequeo."/>
-		<string id="16818" value="La carpeta de archivos incompletos no debe de estar en la librera, porque reduce velocidad. Archivos incompletos pueden ser compartidos directamente de la ventana de transferencias."/>
-		<string id="16819" value="The incomplete files folder should not be in the library, as it would reduce performance. Incomplete files may be shared directly from the transfers window."/>
+		<string id="16818" value="Las carpetas Completas e Incompletas deben de no ser las mismas"/>
+		<string id="16819" value="La carpeta de archivos incompletos no debe de estar en la librera, porque reduce velocidad. Archivos incompletos pueden ser compartidos directamente de la ventana de transferencias."/>
 		<string id="16864" value="Accesando servicios de descubrimiento..."/>
 		<string id="16865" value="Accesando el servicio de descubrimiento en &quot;%s&quot;..."/>
 		<string id="16866" value="Transacción con el GWebCache (&quot;%s&quot;) fué completada."/>
@@ -3804,12 +3804,12 @@
 			<control caption="Configurar Gnutella"/>
 		</dialog>
 		<dialog name="CGnutellaSettingsPage" cookie="BuBuCoBuBuCoEdmsEdmsEdmsEdmsEdmsEdmsBuBuBuBuStBuStStStBuStBuStStStBu" caption="Gnutella">
-			<control caption=" Red Gnutella2:"/>
 			<control caption="Siempre conectar a Gnutella2"/>
-			<control caption="Optimal|Leaf|Hub"/>
-			<control caption="Modo:"/>
+			<control caption="Conectar a Gnutella 2 en esta sesión"/>
+			<control caption="Optimo|Leaf|Hub"/>
+			<control caption="Always connect to Gnutella1"/>
 			<control caption="Connect to Gnutella1 today"/>
-			<control caption="Optimal|Leaf|Ultrapeer"/>
+			<control caption="Optimo|Leaf|Ultrapeer"/>
 			<control/>
 			<control/>
 			<control/>
@@ -3822,22 +3822,22 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption="Modo:"/>
-			<control caption="Leaf to Hub"/>
-			<control caption="Conexiones G_1:"/>
-			<control caption="Red Gnutella2:"/>
-			<control caption="Mode: "/>
-			<control caption="G_2 Connections:"/>
-			<control caption="Ultrapeer a Leaf:"/>
-			<control caption="Hub to Leaf:"/>
-			<control caption="Hub to Hub:"/>
-			<control caption="Peer a Peer:"/>
-			<control caption="Mode: "/>
-			<control caption="G_1 Connections:"/>
-			<control caption="_Compresión de Enlace:"/>
 			<control caption="Hub a Leaf"/>
 			<control caption="Leaf a Hub"/>
 			<control caption="Hub a Hub"/>
+			<control caption="Red Gnutella2:"/>
+			<control caption="Modo:"/>
+			<control caption="Conexiones G_2:"/>
+			<control caption="Leaf to Hub:"/>
+			<control caption="Hub to Leaf:"/>
+			<control caption="Hub to Hub:"/>
+			<control caption="Gnutella1 Network:"/>
+			<control caption="Modo:"/>
+			<control caption="Conexiones G_1:"/>
+			<control caption="Leaf to Ultrapeer:"/>
+			<control caption="Ultrapeer a Leaf:"/>
+			<control caption="Peer a Peer:"/>
+			<control caption="_Compresión de Enlace:"/>
 		</dialog>
 		<dialog name="CDonkeySettingsPage" cookie="BuBuBuEdmsBuEdmsBuBuBuStStBuStStBuSt" caption="eDonkey2000">
 			<control caption="Conectar solo por esta sesión"/>
@@ -4074,7 +4074,7 @@
 			<control/>
 			<control/>
 			<control caption="_Vitales:"/>
-			<control caption="Male|Female"/>
+			<control caption="Hombre|Mujer"/>
 			<control caption="Sexo:"/>
 			<control/>
 			<control caption="Edad:"/>
@@ -4150,7 +4150,7 @@
 		</dialog>
 		<dialog name="CLanguageDlg" cookie="" caption="Select Language">
 		</dialog>
-		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Connect To|Browse User|Chat to User">
+		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Conectar A|Explorar Usuario|Platicar con Usuario">
 			<control caption="Initiate a new connection to host or server:|Browse this user:|Chat to this user:"/>
 			<control/>
 			<control/>
@@ -4431,10 +4431,10 @@
 			<control caption="Ha seleccionado %lu archivos para exportar como referencias de URI para Shareaza.  Por favor seleccione el formato, y haz click en Guardar:"/>
 			<control/>
 			<control caption="Insertar campo:"/>
-			<control caption="Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"/>
+			<control caption="Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Nombre de Archivo|Archivo (URI)|Nombre de Archivo Base|Extensión de Archivo|Tamaño de Archivo|Tamaño de Archivo (bytes)|Ruta de carpeta|Host Local|Puerto Local|Link|Link (URI)"/>
 			<control caption="Predefinidos:"/>
 			<control caption="Magnet|eDonkey|Magnet HTML|eDonkey HTML"/>
-			<control caption="Cancelar"/>
+			<control caption="_Copy"/>
 			<control caption="Guardar..."/>
 			<control/>
 			<control caption="Cancelar"/>
@@ -4535,7 +4535,7 @@
 		<dialog name="CCollectionExportDlg" cookie="StSyBuStStStStStEdBuBuBu" caption="Exportar Carpeta">
 			<control caption="This feature is used to export the contents of a folder or playlist as a rich collection file.  Please select a template and press Next to continue.|Customize your collection by entering data below."/>
 			<control/>
-			<control caption="Autor:"/>
+			<control caption="Template Information:"/>
 			<control caption="Nombre:"/>
 			<control caption="..."/>
 			<control caption="Autor:"/>
@@ -4603,15 +4603,15 @@
 			<control/>
 			<control caption=" As needed| When ratio over 100%| Only when requested| Never"/>
 			<control/>
-			<control caption="Comentarios:"/>
+			<control caption="Torrent _Information:"/>
 			<control caption="Nombre:"/>
 			<control caption="Creado:"/>
-			<control caption="Iniciar nuevas descargas:"/>
-			<control caption="Comments:"/>
+			<control caption="Por:"/>
+			<control caption="Comentarios:"/>
 			<control caption="Transfers:"/>
+			<control caption="Iniciar nuevas descargas:"/>
 			<control caption="Subida total:"/>
 			<control caption="Notas:"/>
-			<control caption="Notes:"/>
 		</dialog>
 		<dialog name="CTorrentFilesPage" cookie="Sy" caption="Archivos">
 			<control/>
@@ -4621,13 +4621,13 @@
 			<control/>
 			<control/>
 			<control caption="Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"/>
-			<control caption="_Refresh"/>
-			<control/>
-			<control caption="Completados (Seeds):"/>
-			<control caption="_Current Tracker:"/>
-			<control caption="Incompleto:"/>
-			<control caption="Incomplete:"/>
 			<control caption="_Actualizar"/>
+			<control/>
+			<control caption="Tracker:"/>
+			<control caption="_Current Tracker:"/>
+			<control caption="Completados (Seeds):"/>
+			<control caption="Incompleto:"/>
+			<control caption="Tracker Mode:"/>
 			<control/>
 			<control/>
 			<control/>

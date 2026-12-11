@@ -1791,8 +1791,8 @@
 					<newline gap="4"/>
 				</group>
 				<link id="DownloadsNone" format="bu" target="raza:command:ID_VIEW_DOWNLOADS">اذهب الى مكتبة الملفات</link>
-				<link id="DownloadsOne" format="bu" target="raza:command:ID_VIEW_DOWNLOADS">Go to Download (1)</link>
-				<link id="DownloadsMany" format="bu" target="raza:command:ID_VIEW_DOWNLOADS">Go to Downloads (%i)</link>
+				<link id="DownloadsOne" format="bu" target="raza:command:ID_VIEW_DOWNLOADS">اذهب الى مكتبة الملفات (1)</link>
+				<link id="DownloadsMany" format="bu" target="raza:command:ID_VIEW_DOWNLOADS">اذهب الى مكتبة الملفات (%i)</link>
 			</para>
 		</document>
 		<document name="CHomeLibraryBox" title="مكتبتي الخاصة" leftMargin="6" topMargin="6">
@@ -1858,7 +1858,7 @@
 			<text group="15" align="middle" id="G1Leaves">%i فرع</text>
 			<newline group="10" gap="2"/>
 			<icon group="30" command="ID_NETWORK_ED2K"/><gap group="30" size="4"/>
-			<text group="30" align="middle" format="b">إتصال...</text>
+			<text group="30" align="middle" format="b">eDonkey:</text>
 			<text group="31" align="middle">غير متصل</text>
 			<text group="32" align="middle">إتصال...</text>
 			<text group="33" align="middle">متصل</text>
@@ -1872,12 +1872,12 @@
 			<group id="2">
 				<para align="center">
 					<newline gap="4"/>
-					<text>ساعة و</text>
+					<text>You have been connected for</text>
 					<newline gap="0"/>
 					<text id="ConnectedHours" format="b">%i</text>
-					<text>دقيقة</text>
+					<text>ساعة و</text>
 					<text id="ConnectedMinutes" format="b">%i</text>
-					<text>minutes.</text>
+					<text>دقيقة</text>
 				</para>
 			</group>
 		</document>
@@ -3804,12 +3804,12 @@
 			<control caption="Gnutella تكوين"/>
 		</dialog>
 		<dialog name="CGnutellaSettingsPage" cookie="BuBuCoBuBuCoEdmsEdmsEdmsEdmsEdmsEdmsBuBuBuBuStBuStStStBuStBuStStStBu" caption="Gnutella">
-			<control caption=":Gnutella2 شبكة"/>
 			<control caption="Gnutella2 الإتصال دائما بـ"/>
-			<control caption="Optimal|Leaf|Hub"/>
-			<control caption="النمط:"/>
+			<control caption="Gnutella2 الإتصال اليوم بـ"/>
+			<control caption="مثالي|طرفي|محوري"/>
+			<control caption="Always connect to Gnutella1"/>
 			<control caption="Connect to Gnutella1 today"/>
-			<control caption="Optimal|Leaf|Ultrapeer"/>
+			<control caption="مثالي|طرفي|نظير-فائق"/>
 			<control/>
 			<control/>
 			<control/>
@@ -3822,22 +3822,22 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption="النمط:"/>
-			<control caption="Leaf to Hub"/>
-			<control caption=":G_1 إتصالات"/>
-			<control caption=":Gnutella2 شبكة"/>
-			<control caption="Mode: "/>
-			<control caption="G_2 Connections:"/>
-			<control caption=":نظير-فائق إلى طرفي"/>
-			<control caption="Hub to Leaf:"/>
-			<control caption="Hub to Hub:"/>
-			<control caption=":نظير إلى نظير"/>
-			<control caption="Mode: "/>
-			<control caption="G_1 Connections:"/>
-			<control caption="_ :ضغط الرابط"/>
 			<control caption="محوري إلى طرفي"/>
 			<control caption="طرفي إلى محوري"/>
 			<control caption="محوري إلى محوري"/>
+			<control caption=":Gnutella2 شبكة"/>
+			<control caption="النمط:"/>
+			<control caption="إتصلات G_2 :"/>
+			<control caption="Leaf to Hub:"/>
+			<control caption="Hub to Leaf:"/>
+			<control caption="Hub to Hub:"/>
+			<control caption="Gnutella1 Network:"/>
+			<control caption="النمط:"/>
+			<control caption=":G_1 إتصالات"/>
+			<control caption="Leaf to Ultrapeer:"/>
+			<control caption=":نظير-فائق إلى طرفي"/>
+			<control caption=":نظير إلى نظير"/>
+			<control caption="_ :ضغط الرابط"/>
 		</dialog>
 		<dialog name="CDonkeySettingsPage" cookie="BuBuBuEdmsBuEdmsBuBuBuStStBuStStBuSt" caption="eDonkey">
 			<control caption="eDonkey الإتصال دائما بـ"/>
@@ -4074,7 +4074,7 @@
 			<control/>
 			<control/>
 			<control caption=":ت_فاصيل أخرى"/>
-			<control caption="Male|Female"/>
+			<control caption="ذكر|أنثى"/>
 			<control caption=":الجنس"/>
 			<control/>
 			<control caption=":العمر"/>
@@ -4150,8 +4150,8 @@
 		</dialog>
 		<dialog name="CLanguageDlg" cookie="" caption="تحديد اللغة">
 		</dialog>
-		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="Connect To|Browse User|Chat to User">
-			<control caption="Initiate a new connection to host or server:|Browse this user:|Chat to this user:"/>
+		<dialog name="CConnectToDlg" cookie="BuCoEdBuCoBuBuBu" caption="الإتصال بـ|استعرض المستضيف|محادثة المستخدم">
+			<control caption=":تحضير إتصال جديد إلى مضيف أو ملقم|:تصفح هذا المضيف|:محادثة المستخدم"/>
 			<control/>
 			<control/>
 			<control caption=":بر_وتوكول الشبكة"/>
@@ -4525,9 +4525,9 @@
 			<control/>
 			<control caption="يمكن للاشيرازا ان يتذكر هذا الملف ويحذرك اذا صادفة في البحث مرة اخرى . رجاء تحديد سبب لحذف هذا الملف:"/>
 			<control caption="Create a ghost file"/>
-			<control caption="لا اريد إضافة اي تعليق."/>
+			<control caption="The reason for deleting:"/>
 			<control caption="Just deleting, keep my comments|This file is named incorrectly, and could be misleading|This file is of very poor quality|This file is a fake, or is corrupt or somehow unusable|Replace my comments with the new ones"/>
-			<control caption="هذا الملف من النوعية الرديئة جدا."/>
+			<control caption="File rating:"/>
 			<control caption="(بدون تصنيق)|زائف/تالف/محتال|سيئ|معتدل|جيد|جيد جدا|ممتاز"/>
 			<control caption="بامكانك كتابة ملاحظة صغيرة تصف لماذا الملف سيئ:"/>
 			<control/>
@@ -4601,17 +4601,17 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption=" As needed| When ratio over 100%| Only when requested| Never"/>
+			<control caption=" حسب الحاجة| عندما يكون المعدل أكثر من 100%| فقط عند الطلب| بدون"/>
 			<control/>
-			<control caption="التعليقات:"/>
+			<control caption="Torrent _Information:"/>
 			<control caption=":الاسم"/>
 			<control caption=":إنشاء"/>
-			<control caption="بدء عمليات نقل تحميل جديدة :"/>
-			<control caption="Comments:"/>
+			<control caption="بواسطة:"/>
+			<control caption="التعليقات:"/>
 			<control caption="Transfers:"/>
+			<control caption="بدء عمليات نقل تحميل جديدة :"/>
 			<control caption="إجمالي المرفوعات:"/>
 			<control caption="ملاحظات:"/>
-			<control caption="Notes:"/>
 		</dialog>
 		<dialog name="CTorrentFilesPage" cookie="Sy" caption="الملفات">
 			<control/>
@@ -4623,11 +4623,11 @@
 			<control caption="Disabled|Single Tracker|Multi-tracker|Multi-tracker (locked)"/>
 			<control caption="ت_حديث"/>
 			<control/>
-			<control caption="(المكتلمة (تلقيمات:"/>
+			<control caption="المتتبعات:"/>
 			<control caption="_Current Tracker:"/>
+			<control caption="(المكتلمة (تلقيمات:"/>
 			<control caption="الغير مكتملة:"/>
-			<control caption="Incomplete:"/>
-			<control caption="ت_حديث"/>
+			<control caption="Tracker Mode:"/>
 			<control/>
 			<control/>
 			<control/>
@@ -4671,7 +4671,7 @@
 		</dialog>
 		<dialog name="CDecodeMetadataDlg" cookie="StCoBuBuBuStStBuBu" caption="ترجمة بيانات التعريف">
 			<control caption="الرجاء تحديد طريقة إعادة الترميز :"/>
-			<control caption="Arabic|Baltic|Central European|Chinese Simplified|Chinese Traditional|Cyrillic|Greek|Hebrew|Japanese|Korean|Thai|Turkish|Vietnamese"/>
+			<control caption="العربية|البلطيقية|الأوروبية الوسطى|الصينية البسيطة|الصينية التقليدية|السريلية|اليونانية|العبرية|اليابانية|الكورية|التايلاندية|التركية|الفيتنامية"/>
 			<control caption="المعاينة:"/>
 			<control/>
 			<control/>

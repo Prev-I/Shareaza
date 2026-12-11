@@ -3205,8 +3205,8 @@
 		<string id="16815" value="De UPnP Device Host Service loopt niet. Deze dienst is nodig om de setup te kunnen doen.\nJe moet het opstarttype van de service op automatisch zetten."/>
 		<string id="16816" value="Het eDonkey netwerk gebruikt grote wachtrijen met grote wachttijden. Door de maximum rijpositie te beperken zal je mogelijk problemen ondervinden om downloads te laten beginnen.\nWeet je zeker dat je de maximale rijpositie wilt beperken?"/>
 		<string id="16817" value="Windows ondersteunt geen bestandslocatie met meer dan 256 karakters.\nSelecteer een map met een kortere bestandslocatie."/>
-		<string id="16818" value="De incomplete map mag niet in de bibliotheek omdat dit de prestaties nadelig beïnvloed. Incomplete bestanden deel je rechtstreeks in het downloadvenster."/>
-		<string id="16819" value="The incomplete files folder should not be in the library, as it would reduce performance. Incomplete files may be shared directly from the transfers window."/>
+		<string id="16818" value="The complete and incomplete folders should not be the same"/>
+		<string id="16819" value="De incomplete map mag niet in de bibliotheek omdat dit de prestaties nadelig beïnvloed. Incomplete bestanden deel je rechtstreeks in het downloadvenster."/>
 		<string id="16864" value="Bezig met het opvragen van gastheer discovery services..."/>
 		<string id="16865" value="Bezig met het opvragen van discovery service &quot;%s&quot;..."/>
 		<string id="16866" value="GWebCache transactie gelukt (&quot;%s&quot;)."/>
@@ -3384,7 +3384,7 @@
 		<string id="18511" value="Je hebt de bestandsgrootte gewijzigd. Weet je zeker dat je dit wilt doen voor deze download? "/>
 		<string id="18512" value="Weet je zeker dat je de download wilt annuleren, maar de incomplete bestand(en) wilt bewaren?"/>
 		<string id="18513" value="Je hebt een %s hashwaarde ingevoerd, maar die is ongeldig. Controleer het en probeer het nog een keer."/>
-		<string id="18514" value="You have provided an %s hash value which is different to the one currently associated with this download. Are you sure you want to change the %s hash now?"/>
+		<string id="18514" value="Je hebt een %s hashwaarde ingegeven die anders is als die nu met deze download is geassocieerd. Weet je zeker dat je de %s hash wilt veranderen?"/>
 		<string id="18515" value="Er is een taak bezig met het geselecteerde bestand, probeer het later opnieuw."/>
 		<string id="19000" value="Toegang met afstandsbediening is uitgeschakeld."/>
 		<string id="19001" value="Je moet een gebruikersnaam en wachtwoord kiezen."/>
@@ -4070,7 +4070,7 @@
 			<control/>
 			<control/>
 			<control caption="_Persoonlijke informatie:"/>
-			<control caption="Male|Female"/>
+			<control caption="Man|Vrouw"/>
 			<control caption="Geslacht:"/>
 			<control/>
 			<control caption="Leeftijd:"/>
@@ -4427,7 +4427,7 @@
 			<control caption="Je hebt %lu bestanden geselecteerd om te exporteren als Shareaza-gestuurde URI referenties. Selecteer het formaat voor de URIs, en klik op Opslaan:"/>
 			<control/>
 			<control caption="Importeer:"/>
-			<control caption="Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Filename|Filename (URI)|Base Filename|File Extension|File Size|File Size (bytes)|Folder Path|Local Host|Local Port|Link|Link (URI)"/>
+			<control caption="Tiger Root|SHA1|MD5|ED2K (CMD4)|BitTorrent|Bestandsnaam|Bestandsnaam (URI)|Basis bestandsnaam|Bestandsextensie|Bestandsgrootte|Bestandsgrootte (bytes)|Pad naar map|Lokale gastheer (localhost)|Lokale poort|Link|Link (URI)"/>
 			<control caption="Selecteer voorinstelling:"/>
 			<control caption="Magnet|eDonkey|Magnet HTML|eDonkey HTML"/>
 			<control caption="_Kopieer"/>
@@ -4599,7 +4599,7 @@
 			<control/>
 			<control caption=" As needed| When ratio over 100%| Only when requested| Never"/>
 			<control/>
-			<control caption="_Commentaar:"/>
+			<control caption="Torrent _Information:"/>
 			<control caption="Naam:"/>
 			<control caption="Aangemaakt:"/>
 			<control caption="Door:"/>
