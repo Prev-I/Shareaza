@@ -1421,7 +1421,7 @@
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
-    <Import Project="..\vc143\packages\boost.1.84.0\build\boost.targets" Condition="Exists('..\vc143\packages\boost.1.84.0\build\boost.targets')" />
+    <Import Project="..\vc143\packages\boost.1.87.0\build\boost.targets" Condition="Exists('..\vc143\packages\boost.1.87.0\build\boost.targets')" />
   </ImportGroup>
   <ProjectExtensions>
     <VisualStudio>
@@ -1432,6 +1432,6 @@
     <PropertyGroup>
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
     </PropertyGroup>
-    <Error Condition="!Exists('..\vc143\packages\boost.1.84.0\build\boost.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\vc143\packages\boost.1.84.0\build\boost.targets'))" />
+    <Error Condition="!Exists('..\vc143\packages\boost.1.87.0\build\boost.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\vc143\packages\boost.1.87.0\build\boost.targets'))" />
   </Target>
 </Project>
