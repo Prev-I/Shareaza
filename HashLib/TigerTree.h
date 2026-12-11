@@ -92,11 +92,15 @@ private:
 	uint32		m_nBlockPos;
 	CTigerNode*	m_pStackBase;
 	CTigerNode*	m_pStackTop;
+	uchar*		m_pLeaf;		// Bytes of a leaf that is not complete yet
+	uint32		m_nLeaf;
 
 	mutable CRITICAL_SECTION	m_pSection;
 
 	// Check hash tree integrity (rebuilding missed hashes if needed)
 	BOOL	CheckIntegrity() const;
+	void	AddLeaves(const void* pInput, uint32 nLength, bool bToNodes);
+	void	AddLeaf(const void* pInput, uint32 nLength);
 	void	Collapse();
 	void	BlocksToNode();
 	static void	Tiger(LPCVOID pInput, uint64 nInput, uint64* pOutput, uint64* pInput1 = NULL, uint64* pInput2 = NULL);
