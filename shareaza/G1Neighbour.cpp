@@ -773,9 +773,10 @@ BOOL CG1Neighbour::OnPong(CG1Packet* pPacket)
 	}
 
 	// Tell the neighbours object about this pong packet (do)
-	BYTE nHops = (BYTE)min( pPacket->m_nHops + 1, PONG_NEEDED_BUFFER - 1 );
+	// Stays below PONG_NEEDED_BUFFER: OnNewPong uses it as an index into m_nPongNeeded
+	const BYTE nHops = (BYTE)min( pPacket->m_nHops + 2, PONG_NEEDED_BUFFER - 1 );
 	if ( ! bLocal )
-		Neighbours.OnG1Pong( this, (IN_ADDR*)&nAddress, nPort, nHops + 1, nFiles, nVolume );
+		Neighbours.OnG1Pong( this, (IN_ADDR*)&nAddress, nPort, nHops, nFiles, nVolume );
 
 	return TRUE;
 }
