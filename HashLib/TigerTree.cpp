@@ -1486,6 +1486,9 @@ void CTigerTree::AddLeaves(LPCVOID pInput, uint32 nLength, bool bToNodes)
 
 void CTigerTree::AddLeaf(const void* pInput, uint32 nLength)
 {
+	// Collapse() writes the slot above the top, so that slot must exist too.
+	if ( m_pStackTop + 1 >= m_pStackBase + STACK_SIZE ) return;
+
 	Tiger( pInput, (uint64)nLength, m_pStackTop->value );
 	m_pStackTop ++;
 
@@ -1519,12 +1522,17 @@ void CTigerTree::BlocksToNode()
 
 	while ( m_pStackTop - 1 > m_pStackBase ) Collapse();
 
-	CTigerNode* pNode = m_pNode + m_nNodeCount - m_nNodeBase + m_nNodePos++;
+	// A node past the base level is counted but not stored; FinishFile() fails on it.
+	if ( m_nNodePos < m_nNodeBase )
+	{
+		CTigerNode* pNode = m_pNode + m_nNodeCount - m_nNodeBase + m_nNodePos;
 
-	pNode->value[ 0 ]		= m_pStackBase->value[ 0 ];
-	pNode->value[ 1 ]		= m_pStackBase->value[ 1 ];
-	pNode->value[ 2 ]		= m_pStackBase->value[ 2 ];
-	pNode->bValid	= true;
+		pNode->value[ 0 ]		= m_pStackBase->value[ 0 ];
+		pNode->value[ 1 ]		= m_pStackBase->value[ 1 ];
+		pNode->value[ 2 ]		= m_pStackBase->value[ 2 ];
+		pNode->bValid	= true;
+	}
+	m_nNodePos++;
 
 	m_nBlockPos		= 0;
 	m_pStackTop		= m_pStackBase;
