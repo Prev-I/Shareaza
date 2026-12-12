@@ -829,6 +829,7 @@
     <ClInclude Include="G1Neighbour.h" />
     <ClInclude Include="G1Packet.h" />
     <ClInclude Include="G1Trace.h" />
+    <ClInclude Include="G1UdpIntake.h" />
     <ClInclude Include="G2Neighbour.h" />
     <ClInclude Include="G2Packet.h" />
     <ClInclude Include="GGEP.h" />

@@ -1380,6 +1380,9 @@
     <ClInclude Include="G1Trace.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="G1UdpIntake.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="G2Neighbour.h">
       <Filter>Header Files</Filter>
     </ClInclude>
