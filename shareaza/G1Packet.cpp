@@ -901,17 +901,20 @@ BOOL CG1Packet::OnCommonHit(const SOCKADDR_IN* pHost)
 		return TRUE;
 	}
 
+	bool bSolicited = false;
 	if ( ! pHits->m_bBogus )
 	{
 		// Don't route exceeded hits
-		if ( nHops <= (int)Settings.Gnutella1.MaximumTTL &&
-			SearchManager.OnQueryHits( pHits ) )
+		if ( nHops <= (int)Settings.Gnutella1.MaximumTTL )
 		{
-			Network.RouteHits( pHits, this );
+			if ( SearchManager.OnQueryHits( pHits ) )
+				Network.RouteHits( pHits, this );
+			else
+				bSolicited = true;	// Hits of a search of this client
 		}
 	}
 
-	Network.OnQueryHits( pHits );
+	Network.OnQueryHits( pHits, bSolicited );
 
 	return TRUE;
 }

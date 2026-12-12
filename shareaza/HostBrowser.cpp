@@ -274,7 +274,7 @@ void CHostBrowser::OnQueryHits(CQueryHit* pHits)
 	if ( m_pNotify != NULL )
 		m_pNotify->OnQueryHits( pHits );
 
-	Network.OnQueryHits( pHits );
+	Network.OnQueryHits( pHits, true );
 }
 
 //////////////////////////////////////////////////////////////////////
