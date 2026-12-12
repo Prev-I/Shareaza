@@ -332,7 +332,7 @@ network sees.
 | `ShakeNeighbour.cpp:1582` | When a G1 connection succeeds with `m_nGuessVersion` set, call `SearchManager.OnGuessHost`. |
 | `G1Neighbour.cpp:668-708`, `752-759`, `765-768` | Read `GUE` in the TCP pong. In the branch for a hops-0 pong naming the neighbour itself (`752-759`), call `SearchManager.OnGuessHost`. In the other branch (`765-768`), call `SearchManager.OnGuessHint`. |
 | `G1Packet.cpp:688` | Before the named-address check, while `EnableGuess` and `EnableGGEP` are on, call a new `CG1Packet::OnGuessPong`. It decodes the GGEP block, fills `PongItems` and calls `SearchManager.OnGuessPong`. GUESS discards a pong whose block fails to decode. `OnPong` then continues unchanged. |
-| `G1Packet.cpp:849-854` | While `EnableGuess` is on, call `SearchManager.CheckGuessHit( m_oGUID, pHost->sin_addr )` before the TTL check. `Reject` drops the hit, `Accept` skips the TTL check and sets a local `bGuessHit`, `NotGuess` keeps the TTL check. |
+| `G1Packet.cpp:849-854` | While `EnableGuess` is on, call `SearchManager.CheckGuessHit( m_oGUID, pHost->sin_addr )` before the other checks. `Reject` drops the hit, `Accept` sets a local `bGuessHit`, passed to `G1UdpIntake::AcceptUdpHit`, and skips the TTL check, `NotGuess` keeps the other checks. |
 | `G1Packet.cpp:880-884` | Call `Network.RouteHits` only when `bGuessHit` is false. |
 | `G1Packet.cpp`, beside `OnPing` | New `static CG1Packet* NewGuessKeyPing(const Hashes::Guid& oGUID)`. |
 | `QuerySearch.h:121`, `QuerySearch.cpp:105-300` | New `ToG1GuessPacket(const Hashes::Guid& oGUID, const G1Guess::QueryKey& oKey) const`, sharing the body of `ToG1Packet` through a private helper. It sets GUID `oGUID` and TTL 1, forces `bOOB` off (line 112), and writes `QK` and `SCP` at the `QK` TODO (line 214). |
@@ -374,16 +374,17 @@ holds for a user with a reachable UDP port as for a firewalled one. The gate is
 1. **Hit binding.** GUESS accepts a UDP hit that carries a GUESS GUID, at any TTL, only when the
    phase queried its source IP in the last 300 s and that IP has used fewer than 50 hit datagrams
    in the phase. A search that leaves `SearchManager`'s list has its GUESS GUID forgotten, and a
-   later hit with that GUID keeps the TTL check. A UDP hit above TTL 1 with another GUID keeps
-   the current drop. Core and code.
+   later hit with that GUID, like a hit with any other GUID, goes through the other checks of
+   `CG1Packet::OnCommonHit`. Core and code.
 2. **Never routed.** A hit accepted through rule 1 never reaches `Network.RouteHits`. The verdict
    travels with the hit to the routing call, so a search that stops in between cannot change it.
    Code.
 3. **Hit lock.** `CheckGuessHit` takes only `m_pGuessHitSection`, and waits for it without a
    timeout: its holders do one bounded map operation and take no lock under it. Lock contention
-   rejects no UDP hit, and a hit with any other GUID keeps today's path. After the verdict,
-   `SearchManager::OnQueryHits` keeps its `Lock( 100 )`: on a timeout it returns `FALSE`, and
-   `Network.OnQueryHits` still delivers the hit to the windows (`G1Packet.cpp:887`). Code.
+   rejects no UDP hit, and a hit with any other GUID goes through the other checks of
+   `CG1Packet::OnCommonHit`. After the verdict, `SearchManager::OnQueryHits` keeps its
+   `Lock( 100 )`: on a timeout it returns `FALSE`, and `Network.OnQueryHits` still queues the hit
+   for the windows, within the limits of the job queue. Code.
 4. **Pending RPC.** A UDP pong changes GUESS state only when its GUID and source IP match a
    pending RPC that is under 35 s old on arrival. A key is stored only from a pong that matches a
    pending key ping, or from a bad-key reply to a pending query, under the RPC's destination
@@ -436,7 +437,7 @@ holds for a user with a reachable UDP port as for a firewalled one. The gate is
 `tests/g1-guess/test_g1_guess.cpp`, built with the min/max trap:
 
 ```bash
-g++ -std=c++14 -Wall -Wextra -Werror -include tests/ip-lists/minmax_trap.h -I shareaza -o /tmp/g1-guess-test tests/g1-guess/test_g1_guess.cpp && /tmp/g1-guess-test
+g++ -std=c++14 -Wall -Wextra -Werror -include tests/common/minmax_trap.h -I shareaza -o /tmp/g1-guess-test tests/g1-guess/test_g1_guess.cpp && /tmp/g1-guess-test
 ```
 
 Stub hooks give a deny list and a `NewGuid` that can repeat. Each core rule has a case. The
@@ -482,9 +483,9 @@ same check on Shareaza's own packets.
 ### CI
 
 `.github/workflows/g1-guess-test.yml` is a copy of `receive-budget-test.yml`, with
-`-include tests/ip-lists/minmax_trap.h`. It runs on pull requests and on pushes to `main`, for
+`-include tests/common/minmax_trap.h`. It runs on pull requests and on pushes to `main`, for
 the paths `shareaza/G1Guess.h`, `shareaza/ReservedAddresses.h`, `tests/g1-guess/**`,
-`tests/ip-lists/minmax_trap.h` and the workflow file.
+`tests/common/minmax_trap.h` and the workflow file.
 
 ### Short live probe
 
@@ -543,8 +544,8 @@ settings need no `SmartUpgrade` block; if a release ships between them, PR 5 add
    `NewGuid` hook, `EndGuess` and `ExecuteG1Guess`. Check: the build passes, a trace with the
    setting off has no GUESS packet, and the fixture passes the packet check. With it on, the short
    probe's trace holds at least one key pong with `QK`, one ack and one accepted GUESS-GUID hit,
-   and no hit accepted from an unqueried IP. A UDP pong from an ultrapeer still enters the G1
-   host cache.
+   and no hit accepted from an unqueried IP. A UDP pong adds hosts to the G1 host cache under
+   `G1UdpIntake::HarvestUdpPong`, which GUESS does not change.
 5. **PR 5, `feat(g1): enable GUESS by default`.** The default becomes true, and
    `docs/g1-bench/<date>-guess.md` records the results. Check: the live verification.
 
