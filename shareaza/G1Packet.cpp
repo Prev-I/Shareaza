@@ -431,6 +431,10 @@ bool CG1Packet::ReadXML(CSchemaPtr& pSchema, CXMLElement*& pXML)
 	DWORD len = G1Extension::Length( p, rem );
 	Seek( len, seekCurrent );
 
+	if ( pXML )
+		// pXML owns its element: never overwrite it
+		return false;
+
 	auto_array< BYTE > pTmp;
 	if ( len >= 9 && memcmp( p, "{deflate}", 9 ) == 0 )
 	{
