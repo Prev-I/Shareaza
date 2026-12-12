@@ -131,9 +131,9 @@ inline bool operator!=(const QueryKey& a, const QueryKey& b)
 	return ! ( a == b );
 }
 
-// The parsers read an item that is present. A present item may have no bytes, and then its
-// pointer may be null: presence is the PongItem flag, never the pointer. A null pointer carries
-// no bytes, whatever its length says.
+// The parsers read an item that is present, and presence is the PongItem flag, never the
+// pointer. A present item may have no bytes. A null pointer carries no bytes, whatever its
+// length says.
 
 // A `QK` item outside 4 to 16 bytes is no key.
 inline bool ParseQK(const uint8_t* pData, size_t nLength, QueryKey* pOut)

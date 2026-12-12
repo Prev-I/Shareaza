@@ -139,7 +139,7 @@ struct ItemSet
 			AppendIpp( &pIPP, Ep( 30, 0, uint8_t( i >> 8 ), uint8_t( i + 1 ), uint16_t( 2000 + i ) ) );
 	}
 
-	// An empty item is present with a null pointer and no bytes.
+	// An empty item is present with no bytes; the test passes it with a null pointer.
 	static PongItem Raw( bool bPresent, const std::vector< uint8_t >& pBytes )
 	{
 		PongItem oItem;

@@ -121,7 +121,7 @@ struct Hooks {
 class QueryKey;										// 4 to 16 bytes; only ParseQK creates one
 
 struct PongItem {									// one GGEP item's raw payload
-	bool			bPresent = false;					// an empty item may have a null pointer
+	bool			bPresent = false;					// an empty item is present with no bytes
 	const uint8_t*	pData = nullptr;
 	size_t			nLength = 0;
 };
