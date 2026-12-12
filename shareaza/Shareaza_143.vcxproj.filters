@@ -1464,6 +1464,9 @@
     <ClInclude Include="ShippedRules.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="JobQueueLimits.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="Kademlia.h">
       <Filter>Header Files</Filter>
     </ClInclude>
