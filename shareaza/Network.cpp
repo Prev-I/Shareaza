@@ -1739,41 +1739,43 @@ void CNetwork::OnQuerySearch(CLocalSearch* pSearch)
 		delete pSearch;
 
 		static Diag::RateLimiter oDropLimiter;
-		LogJobDrop( oDropLimiter, _T("search"), nQueued );
+		LogJobDrop( oDropLimiter, _T("search"), nQueued, _T("search jobs") );
 	}
 }
 
+// Bytes a string holds, with its header and terminator; none when empty.
+static uint64_t StringBytes(const CString& str)
+{
+	const int nLength = str.GetLength();
+	return nLength ? sizeof( CStringData ) + sizeof( TCHAR ) * ( (uint64_t)nLength + 1 ) : 0;
+}
+
 // The data a list of hits holds, in units of 1 KiB and at least 1 per hit.
-// The same estimate for every hit, whatever network it came from.
 static DWORD EstimateHitsCost(const CQueryHit* pHits)
 {
-	static const size_t nStringBytes = sizeof( TCHAR );
 	uint64_t nUnits = 0;
+	CList< const CXMLElement* > pPending;
 
 	for ( ; pHits ; pHits = pHits->m_pNext )
 	{
 		uint64_t nBytes = sizeof( CQueryHit )
-			+ nStringBytes * (
-				(uint64_t)pHits->m_sName.GetLength() + pHits->m_sPath.GetLength() + pHits->m_sURL.GetLength() +
-				pHits->m_sCountry.GetLength() + pHits->m_sSpeed.GetLength() + pHits->m_sNick.GetLength() +
-				pHits->m_sPreview.GetLength() + pHits->m_sComments.GetLength() );
+			+ StringBytes( pHits->m_sName ) + StringBytes( pHits->m_sPath ) + StringBytes( pHits->m_sURL )
+			+ StringBytes( pHits->m_sCountry ) + StringBytes( pHits->m_sSpeed ) + StringBytes( pHits->m_sNick )
+			+ StringBytes( pHits->m_sPreview ) + StringBytes( pHits->m_sComments );
 
 		// Each element and attribute of m_pXML
-		CList< const CXMLElement* > pPending;
 		if ( pHits->m_pXML )
 			pPending.AddTail( pHits->m_pXML );
 		while ( ! pPending.IsEmpty() )
 		{
 			const CXMLElement* pElement = pPending.RemoveHead();
 
-			nBytes += sizeof( CXMLElement )
-				+ nStringBytes * ( (uint64_t)pElement->GetName().GetLength() + pElement->GetValue().GetLength() );
+			nBytes += sizeof( CXMLElement ) + StringBytes( pElement->GetName() ) + StringBytes( pElement->GetValue() );
 
 			for ( POSITION pos = pElement->GetAttributeIterator() ; pos ; )
 			{
 				const CXMLAttribute* pAttribute = pElement->GetNextAttribute( pos );
-				nBytes += sizeof( CXMLAttribute )
-					+ nStringBytes * ( (uint64_t)pAttribute->GetName().GetLength() + pAttribute->GetValue().GetLength() );
+				nBytes += sizeof( CXMLAttribute ) + StringBytes( pAttribute->GetName() ) + StringBytes( pAttribute->GetValue() );
 			}
 
 			for ( POSITION pos = pElement->GetElementIterator() ; pos ; )
@@ -1808,9 +1810,9 @@ void CNetwork::OnQueryHits(CQueryHit* pHits, bool bSolicited)
 
 		static Diag::RateLimiter oSolicitedLimiter, oUnsolicitedLimiter;
 		if ( bSolicited )
-			LogJobDrop( oSolicitedLimiter, _T("solicited hit"), nQueued );
+			LogJobDrop( oSolicitedLimiter, _T("solicited hit"), nQueued, _T("KiB of hits") );
 		else
-			LogJobDrop( oUnsolicitedLimiter, _T("unsolicited hit"), nQueued );
+			LogJobDrop( oUnsolicitedLimiter, _T("unsolicited hit"), nQueued, _T("KiB of hits") );
 	}
 }
 
@@ -1831,15 +1833,33 @@ void CNetwork::ReleaseJob(const CNetwork::CJob& oJob)
 	}
 }
 
-void CNetwork::LogJobDrop(Diag::RateLimiter& oLimiter, LPCTSTR pszKind, DWORD nQueued)
+void CNetwork::LogJobDrop(Diag::RateLimiter& oLimiter, LPCTSTR pszKind, DWORD nQueued, LPCTSTR pszUnit)
 {
 	if ( theApp.IsLogDisabled( MSG_DEBUG ) )
 		return;
 
 	uint32_t nSuppressed = 0;
 	if ( oLimiter.Allow( GetTickCount64(), nSuppressed ) )
-		theApp.Message( MSG_DEBUG, _T("Network job queue full: dropped %u %s job(s) since the last report, %u queued"),
-			nSuppressed + 1, pszKind, nQueued );
+		theApp.Message( MSG_DEBUG, _T("Network job queue full: dropped %u %s job(s) since the last report, %u %s queued"),
+			nSuppressed + 1, pszKind, nQueued, pszUnit );
+}
+
+void CNetwork::LogJobPeaks()
+{
+	static DWORD nLoggedCost = 0, nLoggedSearches = 0;
+	const DWORD nCost = m_oJobLimits.GetCostPeak();
+	const DWORD nSearches = m_oJobLimits.GetSearchesPeak();
+	if ( ( nCost == nLoggedCost && nSearches == nLoggedSearches ) || theApp.IsLogDisabled( MSG_DEBUG ) )
+		return;
+
+	static Diag::RateLimiter oPeakLimiter;
+	uint32_t nSuppressed = 0;
+	if ( oPeakLimiter.Allow( GetTickCount64(), nSuppressed ) )
+	{
+		nLoggedCost = nCost;
+		nLoggedSearches = nSearches;
+		theApp.Message( MSG_DEBUG, _T("Network job queue peak: %u KiB of hits, %u search jobs"), nCost, nSearches );
+	}
 }
 
 void CNetwork::LogLockTimeout(Diag::RateLimiter& oLimiter, LPCTSTR pszSite)
@@ -1858,6 +1878,8 @@ void CNetwork::RunJobs()
 	DWORD nStop = GetTickCount() + 250;
 
 	CSingleLock oJobLock( &m_pJobSection, TRUE );
+
+	LogJobPeaks();
 
 	while ( ! m_oJobs.IsEmpty() && GetTickCount() < nStop )
 	{

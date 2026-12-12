@@ -37,6 +37,7 @@ public:
 	static const uint32_t kSoftCost		= 16384;	// 16 MiB: the limit for unsolicited hit jobs
 	static const uint32_t kHardCost		= 32768;	// 32 MiB: the limit for solicited hit jobs
 	static const uint32_t kMaxSearches	= 256;		// search jobs queued
+	static_assert( kSoftCost <= kHardCost, "unsolicited hit jobs get less room than solicited ones" );
 
 	Limits()
 		: m_nSoft( kSoftCost ), m_nHard( kHardCost ), m_nMaxSearches( kMaxSearches )

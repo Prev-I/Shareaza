@@ -246,7 +246,8 @@ public:
 	BOOL		AcquireLocalAddress(const IN6_ADDR& pAddress, WORD nPort = 0, const IN6_ADDR* pFromAddress = NULL);
 	// Debug-level, rate-limited note that a timed lock on m_pSection was given up (one limiter per site)
 	static void	LogLockTimeout(Diag::RateLimiter& oLimiter, LPCTSTR pszSite);
-	static void	LogJobDrop(Diag::RateLimiter& oLimiter, LPCTSTR pszKind, DWORD nQueued);
+	static void	LogJobDrop(Diag::RateLimiter& oLimiter, LPCTSTR pszKind, DWORD nQueued, LPCTSTR pszUnit);
+	void		LogJobPeaks();	// Debug line when the queue reaches a new high-water mark, at most once a minute
 	static BOOL	Resolve(LPCTSTR pszHost, int nPort, SOCKADDR_IN* pHost, BOOL bNames = TRUE);
 	BOOL		AsyncResolve(LPCTSTR pszAddress, WORD nPort, PROTOCOLID nProtocol, BYTE nCommand);
 	// Pending network name resolves queue size
