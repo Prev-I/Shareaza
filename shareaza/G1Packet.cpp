@@ -263,7 +263,7 @@ int CG1Packet::GGEPReadCachedHosts(const CGGEPBlock& pGGEP)
 	if ( pIPPs && ( pIPPs->m_nLength - pIPPs->m_nPosition ) % 6 == 0 )
 	{
 		nCount = 0;
-		while ( pIPPs->m_nPosition != pIPPs->m_nLength )
+		for ( size_t nLeft = G1UdpIntake::CappedEntries( pIPPs->m_nLength - pIPPs->m_nPosition ) ; nLeft ; --nLeft )
 		{
 			DWORD nAddress = 0;
 			WORD nPort = 0;
@@ -285,7 +285,7 @@ int CG1Packet::GGEPReadCachedHosts(const CGGEPBlock& pGGEP)
 		if ( pGDNAs && ( pGDNAs->m_nLength - pGDNAs->m_nPosition ) % 6 == 0 )
 		{
 			if ( nCount == -1 ) nCount = 0;
-			while ( pGDNAs->m_nPosition != pGDNAs->m_nLength )
+			for ( size_t nLeft = G1UdpIntake::CappedEntries( pGDNAs->m_nLength - pGDNAs->m_nPosition ) ; nLeft ; --nLeft )
 			{
 				DWORD nAddress = 0;
 				WORD nPort = 0;
@@ -705,6 +705,7 @@ BOOL CG1Packet::OnPong(const SOCKADDR_IN* pHost)
 	DWORD nUptime = 0;
 	bool bUltrapeer = false;
 	bool bGDNA = false;
+	bool bHarvest = false;
 	int nCachedHostsCount = -1;
 
 	if ( m_nLength > 14 && Settings.Gnutella1.EnableGGEP )
@@ -712,6 +713,13 @@ BOOL CG1Packet::OnPong(const SOCKADDR_IN* pHost)
 		CGGEPBlock pGGEP;
 		if ( pGGEP.ReadFromPacket( this ) )
 		{
+			// Whether the hosts this pong lists are taken: G1UdpIntake::HarvestUdpPong.
+			const bool bFromLan = Network.IsOwnSubnet( &pHost->sin_addr );
+			const CDiscoveryService* pCache = bFromLan ? NULL : DiscoveryServices.GetByAddress(
+				&(pHost->sin_addr), ntohs( pHost->sin_port ), CDiscoveryService::dsGnutellaUDPHC );
+			bHarvest = G1UdpIntake::HarvestUdpPong( bFromLan, pCache != NULL,
+				static_cast< uint32_t >( time( NULL ) ), pCache ? pCache->m_tAccessed : 0, G1UdpIntake::kCacheWindow );
+
 			// Read vendor code
 			if ( CGGEPItem* pVC = pGGEP.Find( GGEP_HEADER_VENDOR_INFO, 4 ) )
 			{
@@ -742,11 +750,12 @@ BOOL CG1Packet::OnPong(const SOCKADDR_IN* pHost)
 				bGDNA = true;
 			}
 
-			nCachedHostsCount = GGEPReadCachedHosts( pGGEP );
+			if ( bHarvest )
+				nCachedHostsCount = GGEPReadCachedHosts( pGGEP );
 		}
 	}
 
-	if ( bUltrapeer )
+	if ( bUltrapeer && bHarvest )
 	{
 		HostCache.Gnutella1.Add( (IN_ADDR*)&nAddress, nPort, &pHost->sin_addr, 0, strVendorCode, nUptime );
 
