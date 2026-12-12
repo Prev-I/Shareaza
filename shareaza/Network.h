@@ -25,6 +25,7 @@
 #include "Settings.h"
 #include "HangDetector.h"
 #include "G1UdpIntake.h"
+#include "JobQueueLimits.h"
 
 #pragma comment(lib, "ws2_32.lib")
 
@@ -123,10 +124,11 @@ protected:
 	public:
 		enum JobType { Null, Hit, Search };
 
-		CJob(JobType nType = Null, void* pData = NULL, int nStage = 0)
+		CJob(JobType nType = Null, void* pData = NULL, int nStage = 0, DWORD nCost = 0)
 			: m_nType( nType )
 			, m_pData( pData )
 			, m_nStage( nStage )
+			, m_nCost( nCost )
 		{
 		}
 
@@ -134,6 +136,7 @@ protected:
 			: m_nType( oJob.m_nType )
 			, m_pData( oJob.m_pData )
 			, m_nStage( oJob.m_nStage )
+			, m_nCost( oJob.m_nCost )
 		{
 		}
 
@@ -142,6 +145,7 @@ protected:
 			m_nType = oJob.m_nType;
 			m_pData = oJob.m_pData;
 			m_nStage = oJob.m_nStage;
+			m_nCost = oJob.m_nCost;
 			return *this;
 		}
 
@@ -165,17 +169,28 @@ protected:
 			return m_nStage;
 		}
 
+		// What the job was charged in m_oJobLimits when it was queued
+		DWORD GetCost() const
+		{
+			return m_nCost;
+		}
+
 	protected:
 		JobType	m_nType;
 		void*	m_pData;
 		int		m_nStage;
+		DWORD	m_nCost;
 	};
-	CCriticalSection	m_pJobSection;	// m_oJobs synchronization
+	CCriticalSection	m_pJobSection;	// m_oJobs and m_oJobLimits synchronization
 	CList< CJob >		m_oJobs;
+	Jobs::Limits		m_oJobLimits;	// Admission of new jobs: the cost of the jobs in m_oJobs and the one RunJobs holds
 
 	// Process asynchronous jobs (hits, searches, etc.)
 	void		RunJobs();
 	void		ClearJobs();
+
+	// Give back the capacity of a job that is gone for good; call with m_pJobSection held
+	void		ReleaseJob(const CJob& oJob);
 
 	// Handle and destroy query searches
 	bool		ProcessQuerySearch(CNetwork::CJob& oJob);
@@ -231,6 +246,7 @@ public:
 	BOOL		AcquireLocalAddress(const IN6_ADDR& pAddress, WORD nPort = 0, const IN6_ADDR* pFromAddress = NULL);
 	// Debug-level, rate-limited note that a timed lock on m_pSection was given up (one limiter per site)
 	static void	LogLockTimeout(Diag::RateLimiter& oLimiter, LPCTSTR pszSite);
+	static void	LogJobDrop(Diag::RateLimiter& oLimiter, LPCTSTR pszKind, DWORD nQueued);
 	static BOOL	Resolve(LPCTSTR pszHost, int nPort, SOCKADDR_IN* pHost, BOOL bNames = TRUE);
 	BOOL		AsyncResolve(LPCTSTR pszAddress, WORD nPort, PROTOCOLID nProtocol, BYTE nCommand);
 	// Pending network name resolves queue size
@@ -265,7 +281,9 @@ public:
 	void		OnQuerySearch(CLocalSearch* pSearch);
 
 	// Add query hit to queue
-	void		OnQueryHits(CQueryHit* pHits);
+	// Both take ownership of their argument: a job that is not admitted is deleted here.
+	// bSolicited: the hits answer a search of this client or a host browse.
+	void		OnQueryHits(CQueryHit* pHits, bool bSolicited = false);
 
 	// Safe way to accept socket
 	static SOCKET AcceptSocket(SOCKET hSocket, SOCKADDR_IN* addr, LPCONDITIONPROC lpfnCondition, DWORD_PTR dwCallbackData = 0);
