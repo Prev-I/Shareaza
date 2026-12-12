@@ -2279,7 +2279,13 @@ void CDiscoveryServices::OnResolve(PROTOCOLID nProtocol, LPCTSTR szAddress, cons
 
 			if (nProtocol == PROTOCOL_G1 )
 			{
-				if ( CG1Packet* pPing = CG1Packet::New( G1_PACKET_PING, 1, Hashes::Guid( MyProfile.oGUID ) ) )
+				// A fresh GUID for each ping: only a pong that carries it answers this ping
+				Hashes::Guid oGUID;
+				Network.CreateID( oGUID );
+				if ( pService != NULL )
+					pService->m_oPingGUID = oGUID;
+
+				if ( CG1Packet* pPing = CG1Packet::New( G1_PACKET_PING, 1, oGUID ) )
 				{
 					CGGEPBlock pBlock;
 					if ( CGGEPItem* pItem = pBlock.Add( GGEP_HEADER_SUPPORT_CACHE_PONGS ) )

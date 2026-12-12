@@ -43,12 +43,12 @@ inline bool AcceptUdpHit(bool bGuessAccepted, bool bFromLan, bool bOwnSearch)
 	return bGuessAccepted || ( bFromLan && bOwnSearch );
 }
 
-// The hosts a UDP pong lists are taken when it comes from the local network, or from a G1 UDP
-// host cache that the client contacted at most nWindow seconds before tNow. Times are seconds
-// on a clock that may wrap.
-inline bool HarvestUdpPong(bool bFromLan, bool bKnownCache, uint32_t tNow, uint32_t tAccessed, uint32_t nWindow)
+// The hosts a UDP pong lists are taken when it comes from the local network, or when it answers
+// the last ping sent to a G1 UDP host cache that the client contacted at most nWindow seconds
+// before tNow. Times are seconds on a clock that may wrap.
+inline bool HarvestUdpPong(bool bFromLan, bool bAnswersPing, uint32_t tNow, uint32_t tAccessed, uint32_t nWindow)
 {
-	return bFromLan || ( bKnownCache && uint32_t( tNow - tAccessed ) <= nWindow );
+	return bFromLan || ( bAnswersPing && uint32_t( tNow - tAccessed ) <= nWindow );
 }
 
 // How many entries to read from an IPP or DIPP item of nItemLength bytes: none when the length

@@ -717,7 +717,8 @@ BOOL CG1Packet::OnPong(const SOCKADDR_IN* pHost)
 			const bool bFromLan = Network.IsOwnSubnet( &pHost->sin_addr );
 			const CDiscoveryService* pCache = bFromLan ? NULL : DiscoveryServices.GetByAddress(
 				&(pHost->sin_addr), ntohs( pHost->sin_port ), CDiscoveryService::dsGnutellaUDPHC );
-			bHarvest = G1UdpIntake::HarvestUdpPong( bFromLan, pCache != NULL,
+			const bool bAnswersPing = pCache != NULL && validAndEqual( pCache->m_oPingGUID, m_oGUID );
+			bHarvest = G1UdpIntake::HarvestUdpPong( bFromLan, bAnswersPing,
 				static_cast< uint32_t >( time( NULL ) ), pCache ? pCache->m_tAccessed : 0, G1UdpIntake::kCacheWindow );
 
 			// Read vendor code

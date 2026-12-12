@@ -77,6 +77,7 @@ public:
 	SubType		m_nSubType;
 	IN_ADDR		m_pAddress;
 	WORD		m_nPort;
+	Hashes::Guid	m_oPingGUID;		// GUID of the last ping sent to this G1 UDP host cache
 	CString		m_sPong;
 
 	void		Remove(BOOL bCheck = TRUE);
