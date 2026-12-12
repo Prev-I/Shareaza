@@ -46,6 +46,7 @@
 #include "VendorCache.h"
 #include "XML.h"
 #include "InflateBound.h"
+#include "G1UdpIntake.h"
 #ifdef SHAREAZA_G1_TRACE
 #include "G1Trace.h"
 #endif
@@ -848,6 +849,14 @@ BOOL CG1Packet::OnCommonHit(const SOCKADDR_IN* pHost)
 		theApp.Message( MSG_ERROR, IDS_PROTOCOL_BAD_HIT, (LPCTSTR)HostToString( pHost ) );
 		Statistics.Current.Gnutella1.Dropped++;
 		return FALSE;
+	}
+
+	const bool bFromLan = Network.IsOwnSubnet( &pHost->sin_addr );
+	if ( ! G1UdpIntake::AcceptUdpHit( false, bFromLan, bFromLan && SearchManager.IsLocalSearch( m_oGUID ) ) )
+	{
+		theApp.Message( MSG_DEBUG, _T("Ignored a G1 UDP query hit from %s."), (LPCTSTR)HostToString( pHost ) );
+		Statistics.Current.Gnutella1.Dropped++;
+		return TRUE;
 	}
 
 	// if TTL is wrong
