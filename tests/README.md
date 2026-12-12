@@ -43,6 +43,7 @@ Most tests are one C++ file that compiles client headers with g++ and runs.
 | `cobs` | C++14 | yes | | `cobs-test.yml` |
 | `diagnostics` | C++14 | no | one binary per `tests/diagnostics/test_*.cpp` | `diagnostics-test.yml` |
 | `discovery-count` | C++14 | yes | reads the shipped `Data/DefaultServices.dat` | `discovery-count-test.yml` |
+| `g1-extension` | C++14 | yes | built with ASan and UBSan | `g1-extension-test.yml` |
 | `g1-guess` | C++14 | yes | | `g1-guess-test.yml` |
 | `g1-trace` | C++14 | no | | `g1-trace-test.yml` |
 | `g1-udp-intake` | C++14 | yes | | `g1-udp-intake-test.yml` |

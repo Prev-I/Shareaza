@@ -969,6 +969,7 @@
     <ClInclude Include="XMLCOM.h" />
     <ClInclude Include="ZIPFile.h" />
     <ClInclude Include="ZLibWarp.h" />
+    <ClInclude Include="G1Extension.h" />
     <ClInclude Include="InflateBound.h" />
     <ClInclude Include="CtrlBrowseFrame.h" />
     <ClInclude Include="CtrlBrowseHeader.h" />

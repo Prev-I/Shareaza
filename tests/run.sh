@@ -14,7 +14,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 TESTS=(
-	cobs diagnostics discovery-count g1-guess g1-trace g1-udp-intake ggep-read inflate-bound ip-lists
+	cobs diagnostics discovery-count g1-extension g1-guess g1-trace g1-udp-intake ggep-read inflate-bound ip-lists
 	query-hash receive-budget release-notes string-search version-check geoip encoding lang-po packaging g1-bench registry
 )
 
@@ -37,6 +37,11 @@ cxx() {
 test_cobs()           { cxx c++14 trap tests/cobs/test_cobs.cpp; }
 # Reads Data/DefaultServices.dat from the repository root, where this script runs.
 test_discovery-count() { cxx c++14 trap tests/discovery-count/test_discovery_count.cpp; }
+# Built with ASan and UBSan, which report a read past the end of the extension.
+test_g1-extension() {
+	cxx c++14 trap tests/g1-extension/test_g1_extension.cpp \
+		-fsanitize=address,undefined -fno-sanitize-recover=all -g
+}
 test_g1-guess()       { cxx c++14 trap tests/g1-guess/test_g1_guess.cpp; }
 test_g1-trace()       { cxx c++14 plain tests/g1-trace/test_g1_trace.cpp; }
 test_g1-udp-intake()  { cxx c++14 trap tests/g1-udp-intake/test_g1_udp_intake.cpp; }

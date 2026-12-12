@@ -47,9 +47,12 @@
 #include "XML.h"
 #include "InflateBound.h"
 #include "G1UdpIntake.h"
+#include "G1Extension.h"
 #ifdef SHAREAZA_G1_TRACE
 #include "G1Trace.h"
 #endif
+
+static_assert( G1_PACKET_HIT_SEP == G1Extension::kSeparator, "one separator ends HUGE and XML extensions" );
 
 #ifdef _DEBUG
 #undef THIS_FILE
@@ -377,10 +380,7 @@ bool CG1Packet::ReadHUGE(CShareazaFile* pFile)
 	ASSERT( *p == 'u' );
 
 	// Find length of extension (till packet end, G1_PACKET_HIT_SEP or null bytes)
-	DWORD len = 0;
-	for ( ; *p != G1_PACKET_HIT_SEP && *p && len < rem; ++p, ++len );
-
-	p = GetCurrent();
+	const DWORD len = G1Extension::Length( p, rem );
 	Seek( len, seekCurrent );
 
 	if ( len < 4 || memcmp( p, "urn:", 4 ) != 0 )
@@ -428,10 +428,7 @@ bool CG1Packet::ReadXML(CSchemaPtr& pSchema, CXMLElement*& pXML)
 	ASSERT( *p == '<' || *p == '{' );
 
 	// Find length of extension (till packet end, G1_PACKET_HIT_SEP or null bytes)
-	DWORD len = 0;
-	for ( ; *p != G1_PACKET_HIT_SEP && *p && len < rem; ++p, ++len );
-
-	p = GetCurrent();
+	DWORD len = G1Extension::Length( p, rem );
 	Seek( len, seekCurrent );
 
 	auto_array< BYTE > pTmp;
