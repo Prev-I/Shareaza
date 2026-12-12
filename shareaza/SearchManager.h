@@ -41,6 +41,7 @@ public:
 	void			OnGuessHost(const IN_ADDR& oAddress, WORD nPort, BYTE nVersion);
 	void			OnGuessHint(const IN_ADDR& oAddress, WORD nPort);
 	void			OnGuessPong(const Hashes::Guid& oGUID, const IN_ADDR& oFrom, const G1Guess::PongItems& oItems);
+	G1Guess::HitVerdict	CheckGuessHit(const Hashes::Guid& oGUID, const IN_ADDR& oFrom);
 	bool			IsLocalSearch(const Hashes::Guid& oGUID);
 
 protected:

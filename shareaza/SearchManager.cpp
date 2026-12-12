@@ -489,6 +489,16 @@ void CSearchManager::OnGuessPong(const Hashes::Guid& oGUID, const IN_ADDR& oFrom
 	}
 }
 
+// Takes m_pGuessHitSection alone and waits for it, so lock contention rejects no hit. Its holders
+// do one bounded map operation and take no lock under it.
+G1Guess::HitVerdict CSearchManager::CheckGuessHit(const Hashes::Guid& oGUID, const IN_ADDR& oFrom)
+{
+	const G1Guess::Correlator oGuid = GuessCorrelator( oGUID );
+
+	CSingleLock oLock( &m_pGuessHitSection, TRUE );
+	return m_oGuessHits.OnHit( oGuid, oFrom.S_un.S_addr, GetTickCount64() );
+}
+
 // Logs the host counts when they changed, at most once a minute.
 void CSearchManager::LogGuessHosts()
 {

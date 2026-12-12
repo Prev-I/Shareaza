@@ -918,8 +918,28 @@ BOOL CG1Packet::OnCommonHit(const SOCKADDR_IN* pHost)
 		return FALSE;
 	}
 
-	const bool bFromLan = Network.IsOwnSubnet( &pHost->sin_addr );
-	if ( ! G1UdpIntake::AcceptUdpHit( false, bFromLan, bFromLan && SearchManager.IsLocalSearch( m_oGUID ) ) )
+	// GUESS accepts a hit with a GUESS GUID, at any TTL, only from an IP that its phase queried.
+	// Such a hit is never routed.
+	bool bGuessHit = false;
+	if ( Settings.Gnutella1.EnableGuess )
+	{
+		switch ( SearchManager.CheckGuessHit( m_oGUID, pHost->sin_addr ) )
+		{
+		case G1Guess::HitVerdict::Reject:
+			theApp.Message( MSG_DEBUG, _T("Ignored a GUESS query hit from %s: the search did not query that address, or its hit budget is spent."),
+				(LPCTSTR)HostToString( pHost ) );
+			Statistics.Current.Gnutella1.Dropped++;
+			return TRUE;
+		case G1Guess::HitVerdict::Accept:
+			bGuessHit = true;
+			break;
+		case G1Guess::HitVerdict::NotGuess:
+			break;
+		}
+	}
+
+	const bool bFromLan = ! bGuessHit && Network.IsOwnSubnet( &pHost->sin_addr );
+	if ( ! G1UdpIntake::AcceptUdpHit( bGuessHit, bFromLan, bFromLan && SearchManager.IsLocalSearch( m_oGUID ) ) )
 	{
 		theApp.Message( MSG_DEBUG, _T("Ignored a G1 UDP query hit from %s."), (LPCTSTR)HostToString( pHost ) );
 		Statistics.Current.Gnutella1.Dropped++;
@@ -927,7 +947,7 @@ BOOL CG1Packet::OnCommonHit(const SOCKADDR_IN* pHost)
 	}
 
 	// if TTL is wrong
-	if ( m_nTTL > 1 )
+	if ( m_nTTL > 1 && ! bGuessHit )
 	{
 		theApp.Message( MSG_ERROR, IDS_PROTOCOL_HIGH_TTL, (LPCTSTR)HostToString( pHost ), m_nTTL, m_nHops );
 		Statistics.Current.Gnutella1.Dropped++;
@@ -963,10 +983,10 @@ BOOL CG1Packet::OnCommonHit(const SOCKADDR_IN* pHost)
 		// Don't route exceeded hits
 		if ( nHops <= (int)Settings.Gnutella1.MaximumTTL )
 		{
-			if ( SearchManager.OnQueryHits( pHits ) )
-				Network.RouteHits( pHits, this );
-			else
+			if ( ! SearchManager.OnQueryHits( pHits ) )
 				bSolicited = true;	// Hits of a search of this client
+			else if ( ! bGuessHit )
+				Network.RouteHits( pHits, this );
 		}
 	}
 
