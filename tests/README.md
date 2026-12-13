@@ -56,12 +56,13 @@ The sources are in `tests/<name>/`. `tests/common/minmax_trap.h` defines `min`
 and `max` as macros, the way `windows.h` leaves them in the client build, so a
 header that only compiles without them fails here too.
 
-Two tests run as scripts:
+Three tests run as scripts:
 
 | Name | What it runs | Workflow |
 |---|---|---|
 | `geoip` | `tests/geoip/run_all.sh`; the workflow first installs `debian-archive-keyring` | `geoip-test.yml` |
 | `lang-po` | `python3 -I -m unittest discover -s tests/lang-po`, then `python3 -I tests/lang-po/check_po.py`, which checks every translated, non-fuzzy entry of `Languages/default-*.po` against its English text: the `%` specifiers in order with their conversion letter and the number of `|` separators (SkinTranslate drops a translation that differs), the backslashes (a string-table text may differ in its `\n` line breaks), and the tab of a menu item | `lang-po-test.yml` |
+| `registry` | `python3 -I -m unittest discover -s tests/registry`, then `python3 -I tests/registry/check_registry.py`, which checks that every suite is registered: see *Registering a test* below | `registry-test.yml` |
 
 ## Windows tests
 
@@ -88,9 +89,9 @@ or a file without rows ends the program with exit code 2.
 One script check runs on the Windows build runner, as a step of `msbuild.yml`.
 `tests/run.sh` also runs it, by the name `encoding`:
 
-| Location | Command |
-|---|---|
-| `tests/encoding/` | `python tests/encoding/check-cp1252.py shareaza/Shareaza.rc setup/scripts/main.iss` |
+| Name | Location | Command |
+|---|---|---|
+| `encoding` | `tests/encoding/` | `python tests/encoding/check-cp1252.py shareaza/Shareaza.rc setup/scripts/main.iss` |
 
 ## Tests kept beside their tool
 
@@ -101,3 +102,40 @@ Python `unittest` suites. `tests/run.sh` runs them by the names `packaging` and
 |---|---|---|---|
 | `packaging` | `packaging/test_render.py` | `python3 -I -m unittest discover -v -s packaging` | `packaging-test.yml`, whose Windows jobs install a rendered release |
 | `g1-bench` | `tools/g1-bench/tests/` | `python3 -m unittest discover -s tools/g1-bench/tests -t tools/g1-bench` | `g1-bench-test.yml` |
+
+## Registering a test
+
+A new test is registered in each place that applies to it:
+
+| Kind | `tests/run.sh` | Its own workflow | `all-tests.yml` | `tests/README.md` |
+|---|---|---|---|---|
+| Linux test | its name in `TESTS` and a function `test_<name>` | `<name>-test.yml` runs `tests/run.sh <name>` and lists `tests/run.sh` and itself in its `paths:` | through `tests/run.sh all` | its name and its workflow |
+| Windows test | | `<area>-test.yml`, with `workflow_call:` | a job with `uses:` | its project and its workflow |
+
+`tests/registry/check_registry.py` checks, from the files alone:
+
+- every name in `TESTS` has a function `test_<name>` in `tests/run.sh`, and the
+  reverse;
+- every `*-test.yml` that runs a `tests/run.sh` test names a test in `TESTS`,
+  lists `tests/run.sh` and itself in its `paths:`, and every test in `TESTS` has
+  such a workflow;
+- every other `*-test.yml` has `workflow_call:` and is called by `all-tests.yml`,
+  which also runs `tests/run.sh all`;
+- the first cell of a table row here is `` `<name>` `` for each test in `TESTS`,
+  and a table cell names each `*-test.yml` in backticks; no backticked
+  `*-test.yml` here is missing from the workflows;
+- every directory under `tests/` is mentioned as `tests/<directory>/` in
+  `tests/run.sh` or in a workflow.
+
+Comments in the script and the workflows count for nothing. Each problem it
+prints starts with the file to fix, and names the suite where one is involved. The `registry` test
+runs it.
+
+It has two exceptions, written in the script. It checks that each still holds,
+and reports it as stale when it does not:
+
+- `encoding` has no test workflow: `msbuild.yml` runs its check as a step. The
+  exception is stale once a `*-test.yml` runs `tests/run.sh encoding`.
+- `packaging-test.yml` leaves `tests/run.sh` out of its `paths:`, so that a
+  change to the script does not start its install jobs. It still lists itself.
+  The exception is stale once it lists `tests/run.sh`.
