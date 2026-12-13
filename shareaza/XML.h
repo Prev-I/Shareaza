@@ -104,7 +104,9 @@ public:
 	void			DeleteAttribute(LPCTSTR pszName);
 	void			DeleteAllAttributes();
 	CString			ToString(BOOL bHeader = FALSE, BOOL bNewline = FALSE, BOOL bEncoding = FALSE, TRISTATE bSnadalone = TRI_UNKNOWN) const;
-	BOOL			ParseString(LPCTSTR& strXML);
+	// Parses one element; nDepth is how deeply it nests, and parsing fails at MaxDepth
+	BOOL			ParseString(LPCTSTR& strXML, int nDepth = 0);
+	static const int MaxDepth = 256;
 	BOOL			Equals(const CXMLElement* pXML) const;
 	// Add missing elements and attributes from pInput, preserve or overwrite existing
 	BOOL			Merge(const CXMLElement* pInput, BOOL bOverwrite = FALSE);

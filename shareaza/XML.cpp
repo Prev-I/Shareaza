@@ -437,8 +437,11 @@ CXMLElement* CXMLElement::FromString(LPCTSTR pszXML, BOOL bHeader, CString* pEnc
 	return pElement;
 }
 
-BOOL CXMLElement::ParseString(LPCTSTR& strXML)
+BOOL CXMLElement::ParseString(LPCTSTR& strXML, int nDepth)
 {
+	if ( nDepth >= MaxDepth )
+		return FALSE;
+
 	if ( !ParseMatch( strXML, _T("<") ) )
 		return FALSE;
 
@@ -523,7 +526,7 @@ BOOL CXMLElement::ParseString(LPCTSTR& strXML)
 		{
 			CXMLElement* pElement = new CXMLElement( this );
 
-			if ( pElement->ParseString( strXML ) )
+			if ( pElement->ParseString( strXML, nDepth + 1 ) )
 			{
 				m_pElements.AddTail( pElement );
 			}
