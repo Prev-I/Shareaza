@@ -1,0 +1,36 @@
+name: Discovery count test
+
+on:
+    pull_request:
+      paths:
+        - shareaza/DiscoveryCount.h
+        - Data/DefaultServices.dat
+        - tests/discovery-count/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/discovery-count-test.yml
+    push:
+      branches:
+        - main
+      paths:
+        - shareaza/DiscoveryCount.h
+        - Data/DefaultServices.dat
+        - tests/discovery-count/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/discovery-count-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    discovery-count:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Build and run the discovery-count test
+            run: bash tests/run.sh discovery-count

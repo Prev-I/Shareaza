@@ -1,0 +1,144 @@
+//
+// DiscoveryCount.h
+//
+// Copyright (c) Shareaza Development Team, 2026.
+// This file is part of SHAREAZA (shareaza.sourceforge.net)
+//
+// Shareaza is free software; you can redistribute it
+// and/or modify it under the terms of the GNU General Public License
+// as published by the Free Software Foundation; either version 2
+// of the License, or (at your option) any later version.
+//
+// Shareaza is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Shareaza; if not, write to the Free Software
+// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+//
+
+// Whether the discovery service list holds enough services, or the default list must be added.
+// Header-only and free of MFC, so tests/discovery-count/ can build it with any compiler.
+
+#pragma once
+
+#include <cstddef>
+#include <vector>
+
+namespace DiscoveryCount
+{
+
+// Services in the list, by type and by protocol.
+struct Counts
+{
+	int nWebCache;		// Web caches, any protocol
+	int nServerMet;		// eDonkey server.met files
+	int nDCHubList;		// DC++ hub lists
+	int nG1;			// Web caches marked for G1, and G1 UDP host caches
+	int nG2;			// Web caches marked for G2, and G2 UDP known hub lists
+};
+
+// G1 services the list wants when G1 is on. The default list may hold fewer.
+const int G1_WANTED = 3;
+
+// G1 services the list must hold: none with G1 off, and never more than the default list
+// holds, or the defaults would be added again at every check.
+inline int G1Required(bool bG1Enabled, int nDefaultG1)
+{
+	if ( ! bG1Enabled )
+		return 0;
+	return nDefaultG1 < G1_WANTED ? nDefaultG1 : G1_WANTED;
+}
+
+inline bool Enough(const Counts& oCounts, int nG1Required)
+{
+	return oCounts.nWebCache  >= 1 &&
+		   oCounts.nG2        >= 5 &&
+		   oCounts.nG1        >= nG1Required &&
+		   oCounts.nServerMet >= 2 &&
+		   oCounts.nDCHubList >= 1;
+}
+
+namespace Detail
+{
+
+inline bool IsBlank(char c)
+{
+	return c == ' ' || c == '\t' || c == '\r' || c == '\n';
+}
+
+inline char Lower(char c)
+{
+	return ( c >= 'A' && c <= 'Z' ) ? static_cast< char >( c - 'A' + 'a' ) : c;
+}
+
+inline bool EqualNoCase(const char* pA, const char* pB, size_t nLength)
+{
+	for ( size_t i = 0 ; i < nLength ; ++i )
+	{
+		if ( Lower( pA[ i ] ) != Lower( pB[ i ] ) )
+			return false;
+	}
+	return true;
+}
+
+struct Range
+{
+	const char* pText;
+	size_t nLength;
+};
+
+} // namespace Detail
+
+// G1 services that CDiscoveryServices::AddDefaults() adds from the default list: "1" and "M"
+// web caches, and "U" lines that name a uhc: host cache. Lines are read as CBuffer::ReadLine()
+// reads them, so a last line with no newline is not read. An address is counted once. Every
+// address is assumed valid and not banned; the test of the shipped list pins the count.
+inline int CountDefaultG1(const char* pText, size_t nLength)
+{
+	std::vector< Detail::Range > oSeen;
+
+	size_t nLine = 0;
+	for ( size_t nEnd = 0 ; nEnd < nLength ; ++nEnd )
+	{
+		if ( pText[ nEnd ] != '\n' )
+			continue;
+
+		size_t nFirst = nLine, nLast = nEnd;
+		nLine = nEnd + 1;
+		while ( nFirst < nLast && Detail::IsBlank( pText[ nFirst ] ) ) ++nFirst;
+		while ( nLast > nFirst && Detail::IsBlank( pText[ nLast - 1 ] ) ) --nLast;
+		if ( nLast - nFirst < 3 )
+			// Blank, or a code with no address
+			continue;
+
+		// AddDefaults() takes the address from the third character on, and Add() trims it
+		const char cCode = pText[ nFirst ];
+		size_t nAddress = nFirst + 2;
+		while ( nAddress < nLast && Detail::IsBlank( pText[ nAddress ] ) ) ++nAddress;
+		const Detail::Range oAddress = { pText + nAddress, nLast - nAddress };
+		if ( oAddress.nLength == 0 )
+			continue;
+
+		bool bG1 = false;
+		if ( cCode == '1' || cCode == 'M' )
+			bG1 = true;
+		else if ( cCode == 'U' )
+			bG1 = oAddress.nLength >= 4 && Detail::EqualNoCase( oAddress.pText, "uhc:", 4 );
+		if ( ! bG1 )
+			continue;
+
+		bool bListed = false;
+		for ( size_t i = 0 ; i < oSeen.size() && ! bListed ; ++i )
+			bListed = oSeen[ i ].nLength == oAddress.nLength &&
+				Detail::EqualNoCase( oSeen[ i ].pText, oAddress.pText, oAddress.nLength );
+		if ( ! bListed )
+			oSeen.push_back( oAddress );
+	}
+
+	return static_cast< int >( oSeen.size() );
+}
+
+} // namespace DiscoveryCount
