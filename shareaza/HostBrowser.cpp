@@ -23,6 +23,7 @@
 #include "Shareaza.h"
 #include "Settings.h"
 #include "Buffer.h"
+#include "BZipBound.h"
 #include "Download.h"
 #include "Downloads.h"
 #include "EDClient.h"
@@ -474,10 +475,16 @@ BOOL CHostBrowser::LoadDC(LPCTSTR pszFile, CQueryHit*& pHits)
 		// File open error
 		return FALSE;
 
-	UINT nInSize = (UINT)pFile.GetLength();
-	if ( ! nInSize )
+	const ULONGLONG nFileSize = pFile.GetLength();
+	if ( ! nFileSize )
 		// Empty file
 		return FALSE;
+	if ( nFileSize > BZipBound::kDCFileList )
+	{
+		theApp.Message( MSG_DEBUG, _T("DC file list is too large: %s"), pszFile );
+		return FALSE;
+	}
+	const UINT nInSize = (UINT)nFileSize;
 
 	CBuffer pBuffer;
 	if ( ! pBuffer.EnsureBuffer( nInSize ) )
@@ -489,9 +496,11 @@ BOOL CHostBrowser::LoadDC(LPCTSTR pszFile, CQueryHit*& pHits)
 		return FALSE;
 	pBuffer.m_nLength = nInSize;
 
-	if ( ! pBuffer.UnBZip() )
-		// Decompression error
+	if ( ! pBuffer.UnBZip( BZipBound::kDCFileList ) )
+	{
+		theApp.Message( MSG_DEBUG, _T("DC file list could not be uncompressed: %s"), pszFile );
 		return FALSE;
+	}
 
 	auto_ptr< CXMLElement > pXML ( CXMLElement::FromString( pBuffer.ReadString( pBuffer.m_nLength, CP_UTF8 ), TRUE ) );
 	if ( ! pXML.get() )

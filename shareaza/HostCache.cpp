@@ -22,6 +22,7 @@
 #include "StdAfx.h"
 #include "Shareaza.h"
 #include "Buffer.h"
+#include "BZipBound.h"
 #include "DiscoveryServices.h"
 #include "EDPacket.h"
 #include "HostCache.h"
@@ -1085,7 +1086,13 @@ int CHostCache::Import(LPCTSTR pszFile, BOOL bFreshOnly)
 
 int CHostCache::ImportHubList(CFile* pFile)
 {
-	DWORD nSize = (DWORD)pFile->GetLength();
+	const ULONGLONG nFileSize = pFile->GetLength();
+	if ( nFileSize > BZipBound::kDCHubList )
+	{
+		theApp.Message( MSG_DEBUG, _T("DC hub list is too large") );
+		return 0;
+	}
+	const DWORD nSize = (DWORD)nFileSize;
 
 	CBuffer pBuffer;
 	if ( ! pBuffer.EnsureBuffer( nSize ) )
@@ -1097,9 +1104,11 @@ int CHostCache::ImportHubList(CFile* pFile)
 		return 0;
 	pBuffer.m_nLength = nSize;
 
-	if ( ! pBuffer.UnBZip() )
-		// Decompression error
+	if ( ! pBuffer.UnBZip( BZipBound::kDCHubList ) )
+	{
+		theApp.Message( MSG_DEBUG, _T("DC hub list could not be uncompressed") );
 		return 0;
+	}
 
 	CString strEncoding;
 	auto_ptr< CXMLElement > pHublist ( CXMLElement::FromString(
