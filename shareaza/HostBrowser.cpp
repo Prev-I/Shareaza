@@ -33,6 +33,7 @@
 #include "G2Packet.h"
 #include "GProfile.h"
 #include "HostBrowser.h"
+#include "InflateBound.h"
 #include "Neighbours.h"
 #include "Network.h"
 #include "QueryHit.h"
@@ -756,50 +757,76 @@ BOOL CHostBrowser::ReadContent()
 {
 	CQuickLock oTransfersLock( Transfers.m_pSection );
 
-	if ( m_nProtocol != PROTOCOL_ED2K && m_nProtocol != PROTOCOL_DC )
+	// Compressed content is decompressed a step at a time, and each step is processed,
+	// until a step decompresses nothing
+	for ( BOOL bInflated = TRUE ; bInflated ; )
 	{
-		if ( m_nReceived < m_nLength )
+		bInflated = FALSE;
+
+		if ( m_nProtocol != PROTOCOL_ED2K && m_nProtocol != PROTOCOL_DC )
 		{
 			CLockedBuffer pInput( GetInput() );
 
-			DWORD nVolume = min( m_nLength - m_nReceived, pInput->m_nLength );
-			m_nReceived += nVolume;
-
 			if ( m_bDeflate )
 			{
-				// Try to decompress the stream
-				if( !pInput->InflateStreamTo( *m_pBuffer, m_pInflate ) )
+				// Decompress while content is due, or the stream may still hold output
+				if ( m_nReceived < m_nLength || m_pInflate )
 				{
-					Stop();			// Clean up
-					return FALSE;	// Report failure
+					const DWORD nInput = pInput->m_nLength;
+					const DWORD nOutput = m_pBuffer->m_nLength;
+
+					// Try to decompress the stream
+					if ( ! pInput->InflateStreamTo( *m_pBuffer, m_pInflate, NULL, InflateBound::kBrowseStep ) )
+					{
+						Stop();			// Clean up
+						return FALSE;	// Report failure
+					}
+
+					// Count the compressed bytes consumed, which leave the input buffer
+					const QWORD nConsumed = nInput - pInput->m_nLength;
+					if ( m_nReceived < m_nLength )
+						m_nReceived += static_cast< DWORD >( min( m_nLength - m_nReceived, nConsumed ) );
+
+					bInflated = ( m_pBuffer->m_nLength != nOutput );
 				}
 			}
-			else
+			else if ( m_nReceived < m_nLength )
 			{
+				DWORD nVolume = (DWORD)min( m_nLength - m_nReceived, (QWORD)pInput->m_nLength );
+				m_nReceived += nVolume;
+
 				m_pBuffer->AddBuffer( pInput, nVolume );
 			}
 		}
-	}
 
-	switch ( m_nProtocol )
-	{
-	case PROTOCOL_NULL:
-		if ( ! StreamHTML() ) return FALSE;
-		break;
-	case PROTOCOL_G1:
-		if ( ! StreamPacketsG1() ) return FALSE;
-		break;
-	case PROTOCOL_G2:
-		if ( ! StreamPacketsG2() ) return FALSE;
-		break;
-	case PROTOCOL_ED2K:
-		// Skip
-		break;
-	case PROTOCOL_DC:
-		// Skip
-		break;
-	default:
-		;
+		switch ( m_nProtocol )
+		{
+		case PROTOCOL_NULL:
+			if ( ! StreamHTML() ) return FALSE;
+			break;
+		case PROTOCOL_G1:
+			if ( ! StreamPacketsG1() ) return FALSE;
+			break;
+		case PROTOCOL_G2:
+			if ( ! StreamPacketsG2() ) return FALSE;
+			break;
+		case PROTOCOL_ED2K:
+			// Skip
+			break;
+		case PROTOCOL_DC:
+			// Skip
+			break;
+		default:
+			;
+		}
+
+		// The content left over is too large
+		if ( m_bDeflate && m_pBuffer->m_nLength >= InflateBound::kBrowseStall )
+		{
+			theApp.Message( MSG_ERROR, IDS_BROWSE_PACKET_ERROR, (LPCTSTR)m_sAddress );
+			Stop();
+			return FALSE;
+		}
 	}
 
 	if ( m_nReceived < m_nLength ) return TRUE;
