@@ -1976,6 +1976,8 @@
 #define ID_TOOLS_RESEEDTORRENT          33118
 #define ID_HELP_FORUMS                  33120
 #define ID_HELP_UPDATE                  33121
+#define ID_HELP_ISSUES                  33122
+#define ID_HELP_DIAGNOSTICS             33123
 #define ID_HELP_ROUTER                  33124
 #define ID_HELP_SECURITY                33125
 #define ID_HELP_CODEC                   33126

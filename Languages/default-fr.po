@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shareaza\n"
 "Report-Msgid-Bugs-To: shareaza <shareaza@cherubicsoft.com>\n"
-"POT-Creation-Date: 2026-12-10 21:50+0000\n"
+"POT-Creation-Date: 2026-12-13 19:59+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: Shareaza Development Team\n"
@@ -815,6 +815,12 @@ msgstr "Aide sur la sé_curité"
 msgid "_Codec Help"
 msgstr "Aide _codec"
 
+#: cmainwnd.basic;6;7;item;id_help_diagnostics
+#: cmainwnd.tabbed;15;16;item;id_help_diagnostics
+#: cmainwnd.windowed;23;24;item;id_help_diagnostics
+msgid "_Diagnostics guide (this fork)"
+msgstr ""
+
 #: cmainwnd.basic;6;8 cmainwnd.tabbed;15;17 cmainwnd.windowed;23;25
 msgid "_Websites"
 msgstr "Sites _Web"
@@ -822,8 +828,20 @@ msgstr "Sites _Web"
 #: cmainwnd.basic;6;8;item;id_help_homepage
 #: cmainwnd.tabbed;15;17;item;id_help_homepage
 #: cmainwnd.windowed;23;25;item;id_help_homepage
-msgid "_Shareaza site"
-msgstr "_Site de Shareaza"
+msgid "_Home page (this fork)"
+msgstr ""
+
+#: cmainwnd.basic;6;8;item;id_help_update
+#: cmainwnd.tabbed;15;17;item;id_help_update
+#: cmainwnd.windowed;23;25;item;id_help_update
+msgid "_Releases (this fork)"
+msgstr ""
+
+#: cmainwnd.basic;6;8;item;id_help_issues
+#: cmainwnd.tabbed;15;17;item;id_help_issues
+#: cmainwnd.windowed;23;25;item;id_help_issues
+msgid "Report a _problem (this fork's issue tracker)"
+msgstr ""
 
 #: cmainwnd.basic;6;8;item;id_help_forums
 #: cmainwnd.tabbed;15;17;item;id_help_forums
@@ -3483,6 +3501,10 @@ msgstr "Affiche le dialogue « À propos de Shareaza »..."
 msgid "All about codecs and video problems."
 msgstr "Tout sur les codecs et les problèmes vidéo."
 
+#: message;id_help_diagnostics
+msgid "Open this fork's guide to the local crash and hang diagnostics."
+msgstr ""
+
 #: message;id_help_faq
 msgid "View the Shareaza FAQ."
 msgstr "Visiter la FAQ Shareaza."
@@ -3496,8 +3518,12 @@ msgid "Visit the Shareaza Users Guide."
 msgstr "Visiter le guide utilisateurs Shareaza."
 
 #: message;id_help_homepage
-msgid "Visit the Shareaza web site."
-msgstr "Visiter le site web Shareaza.Sourceforge.net."
+msgid "Visit this fork's home page on GitHub."
+msgstr ""
+
+#: message;id_help_issues
+msgid "Report a problem or ask for a feature in this fork's issue tracker on GitHub."
+msgstr ""
 
 #: message;id_help_router
 msgid "Get help configuring your router or firewall."
@@ -3512,8 +3538,8 @@ msgid "Run the connection test."
 msgstr "Effectuer le test de connexion."
 
 #: message;id_help_update
-msgid "Check for news and updates."
-msgstr "Vérifier le présence d'informations et de mises à jour."
+msgid "Open this fork's releases page on GitHub."
+msgstr ""
 
 #: message;id_help_version_check
 msgid "Check for new version"
@@ -10311,6 +10337,15 @@ msgstr "Déclencheur"
 #: column;nextrun
 msgid "NextRun"
 msgstr "Prochaine Exécution"
+
+#~ msgid "_Shareaza site"
+#~ msgstr "_Site de Shareaza"
+
+#~ msgid "Visit the Shareaza web site."
+#~ msgstr "Visiter le site web Shareaza.Sourceforge.net."
+
+#~ msgid "Check for news and updates."
+#~ msgstr "Vérifier le présence d'informations et de mises à jour."
 
 #~ msgid "Network (IP) Address|Content Filter"
 #~ msgstr "Adresse (IP) réseau|Filtre de contenu"

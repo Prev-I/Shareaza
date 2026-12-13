@@ -463,6 +463,8 @@ __int64 GetRandomNum<__int64>(const __int64& min, const __int64& max);
 #define ORIGINAL_SITE_T		_T("https://shareaza.sourceforge.net/")
 #define ORIGINAL_WIKI_T		ORIGINAL_SITE_T _T("mediawiki/")
 #define FORK_HOME_T			_T("https://github.com/Prev-I/Shareaza")
+#define FORK_ISSUES_T		FORK_HOME_T _T("/issues")
+#define FORK_DIAGNOSTICS_T	FORK_HOME_T _T("/blob/main/docs/DIAGNOSTICS.md")
 #define CONNECTION_SITE_T	ORIGINAL_SITE_T _T("help/test/")
 
 // URLs used by Shareaza
@@ -478,13 +480,15 @@ __int64 GetRandomNum<__int64>(const __int64& min, const __int64& max);
 // ID_HELP_SECURITY	ORIGINAL_WIKI_T FAQ.Security
 // ID_HELP_CODEC	ORIGINAL_WIKI_T Troubleshoot.VideoCodec
 // ID_HELP_TORRENT	ORIGINAL_WIKI_T BitTorrent				Torrent Encoding Help
+// ID_HELP_DIAGNOSTICS	FORK_DIAGNOSTICS_T (this fork's docs/DIAGNOSTICS.md)
 // ID_HELP_TEST		CONNECTION_SITE_T ?port=..&lang=..&Version=..
 //
 // Help/Websites
 //
 // ID_HELP_HOMEPAGE	FORK_HOME_T
 // ID_HELP_FORUMS	ORIGINAL_SITE_T phpbb/
-// ID_HELP_UPDATE	WEB_SITE_T (this fork's releases)		Latest news
+// ID_HELP_UPDATE	WEB_SITE_T (this fork's releases)
+// ID_HELP_ISSUES	FORK_ISSUES_T (this fork's issue tracker)
 // ID_HELP_WEB_6	DeviantArt search for Shareaza skins	Skin Site
 // -				ORIGINAL_SITE_T ?id=addon&Version=..	add-ons, from Settings
 // -				URI_UPDATE							CVersionChecker
