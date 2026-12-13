@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shareaza\n"
 "Report-Msgid-Bugs-To: shareaza <shareaza@cherubicsoft.com>\n"
-"POT-Creation-Date: 2026-12-10 21:50+0000\n"
+"POT-Creation-Date: 2026-12-13 19:59+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: HanV <hanv@sourceforge.net>\n"
 "Language-Team: Shareaza Development Team\n"
@@ -814,6 +814,12 @@ msgstr "_Beveiligingshulp"
 msgid "_Codec Help"
 msgstr "_Codechulp"
 
+#: cmainwnd.basic;6;7;item;id_help_diagnostics
+#: cmainwnd.tabbed;15;16;item;id_help_diagnostics
+#: cmainwnd.windowed;23;24;item;id_help_diagnostics
+msgid "_Diagnostics guide (this fork)"
+msgstr ""
+
 #: cmainwnd.basic;6;8 cmainwnd.tabbed;15;17 cmainwnd.windowed;23;25
 msgid "_Websites"
 msgstr "_Websites"
@@ -821,8 +827,20 @@ msgstr "_Websites"
 #: cmainwnd.basic;6;8;item;id_help_homepage
 #: cmainwnd.tabbed;15;17;item;id_help_homepage
 #: cmainwnd.windowed;23;25;item;id_help_homepage
-msgid "_Shareaza site"
-msgstr "_Shareaza site"
+msgid "_Home page (this fork)"
+msgstr ""
+
+#: cmainwnd.basic;6;8;item;id_help_update
+#: cmainwnd.tabbed;15;17;item;id_help_update
+#: cmainwnd.windowed;23;25;item;id_help_update
+msgid "_Releases (this fork)"
+msgstr ""
+
+#: cmainwnd.basic;6;8;item;id_help_issues
+#: cmainwnd.tabbed;15;17;item;id_help_issues
+#: cmainwnd.windowed;23;25;item;id_help_issues
+msgid "Report a _problem (this fork's issue tracker)"
+msgstr ""
 
 #: cmainwnd.basic;6;8;item;id_help_forums
 #: cmainwnd.tabbed;15;17;item;id_help_forums
@@ -3480,6 +3498,10 @@ msgstr "Open het Over Shareaza... venster..."
 msgid "All about codecs and video problems."
 msgstr "Alles over codec en video problemen."
 
+#: message;id_help_diagnostics
+msgid "Open this fork's guide to the local crash and hang diagnostics."
+msgstr ""
+
 #: message;id_help_faq
 msgid "View the Shareaza FAQ."
 msgstr "Bezoek de Shareaza gebruikershandleiding en FAQ."
@@ -3493,8 +3515,12 @@ msgid "Visit the Shareaza Users Guide."
 msgstr "Bezoek de Shareaza gebruikershandleiding."
 
 #: message;id_help_homepage
-msgid "Visit the Shareaza web site."
-msgstr "Bezoek de Shareaza website."
+msgid "Visit this fork's home page on GitHub."
+msgstr ""
+
+#: message;id_help_issues
+msgid "Report a problem or ask for a feature in this fork's issue tracker on GitHub."
+msgstr ""
 
 #: message;id_help_router
 msgid "Get help configuring your router or firewall."
@@ -3509,8 +3535,8 @@ msgid "Run the connection test."
 msgstr "Voer de verbindingstest uit."
 
 #: message;id_help_update
-msgid "Check for news and updates."
-msgstr "Controleer op nieuws of updates."
+msgid "Open this fork's releases page on GitHub."
+msgstr ""
 
 #: message;id_help_version_check
 msgid "Check for new version"
@@ -10308,6 +10334,15 @@ msgstr "Trigger"
 #: column;nextrun
 msgid "NextRun"
 msgstr "Volgende uitvoering"
+
+#~ msgid "_Shareaza site"
+#~ msgstr "_Shareaza site"
+
+#~ msgid "Visit the Shareaza web site."
+#~ msgstr "Bezoek de Shareaza website."
+
+#~ msgid "Check for news and updates."
+#~ msgstr "Controleer op nieuws of updates."
 
 #~ msgid "Network (IP) Address|Content Filter"
 #~ msgstr "Netwerk (IP) adres|Inhoudfilter"

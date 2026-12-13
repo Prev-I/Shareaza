@@ -1,0 +1,75 @@
+name: Bug report
+description: Something in this fork of Shareaza does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is the tracker of the Prev-I fork of Shareaza, not of the original project.
+        A security problem is reported as [SECURITY.md](https://github.com/Prev-I/Shareaza/security/policy) describes, never in an issue.
+        Do not paste raw logs, IP addresses, file names from your library or other personal data:
+        quote only the lines that show the problem.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Copy the version line from Help > About Shareaza, for example "Shareaza 2.7.11.9 Release 64-bit (commit ...)", or name the release you installed, for example 2.7.11.9-previ.14.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows 11
+        - Windows 10
+        - Wine
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: platform-details
+    attributes:
+      label: Platform details
+      description: The Windows build, the Wine version, or which other system.
+  - type: dropdown
+    id: network
+    attributes:
+      label: Network or area
+      multiple: true
+      options:
+        - Gnutella (G1)
+        - Gnutella2 (G2)
+        - eDonkey2000 / Kad
+        - BitTorrent
+        - Direct Connect
+        - Search
+        - Downloads or uploads
+        - Library
+        - Interface or translation
+        - Installer or update
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: What happened instead. Quote the few log lines that matter, with addresses removed.
+    validations:
+      required: true

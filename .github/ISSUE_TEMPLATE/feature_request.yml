@@ -1,0 +1,32 @@
+name: Feature request
+description: Describe what you want to achieve with this fork of Shareaza.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the outcome you need, not only the change you have in mind.
+        Do not include personal data or raw logs.
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: What are you trying to do, and what stops you today?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Intended outcome
+      description: How would you know the feature works?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version you use
+      description: The version line from Help > About Shareaza, or the release you installed.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

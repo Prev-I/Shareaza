@@ -407,6 +407,8 @@
 	<resource code="33118" id="ID_TOOLS_RESEEDTORRENT"/>
 	<resource code="33120" id="ID_HELP_FORUMS"/>
 	<resource code="33121" id="ID_HELP_UPDATE"/>
+	<resource code="33122" id="ID_HELP_ISSUES"/>
+	<resource code="33123" id="ID_HELP_DIAGNOSTICS"/>
 	<resource code="33124" id="ID_HELP_ROUTER"/>
 	<resource code="33125" id="ID_HELP_SECURITY"/>
 	<resource code="33126" id="ID_HELP_CODEC"/>
