@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem privately
+    url: https://github.com/Prev-I/Shareaza/security/policy
+    about: Do not open an issue for a vulnerability. SECURITY.md says how to report it privately.
+  - name: Diagnostics guide
+    url: https://github.com/Prev-I/Shareaza/blob/main/docs/DIAGNOSTICS.md
+    about: How to turn on crash and hang dumps. A dump holds personal data, so never attach one to an issue.
