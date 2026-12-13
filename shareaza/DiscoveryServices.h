@@ -124,6 +124,7 @@ protected:
 	DWORD				m_tExecute;					// Time the Execute() function was last run
 	DWORD				m_tQueried;					// Time a webcache/MET was last queried
 	BOOL				m_bBeyondCap;				// AddDefaults() in progress: Add() skips the CacheCount cap
+	int					m_nDefaultG1;				// G1 services in DefaultServices.dat, -1 until the file is read
 
 public:
 	POSITION			GetIterator() const;
@@ -162,7 +163,8 @@ protected:
 	BOOL				RunWebCacheUpdate();
 	BOOL				RunWebCacheFile();
 	BOOL				SendWebCacheRequest(const CString& strURL);
-	BOOL				EnoughServices() const;
+	BOOL				EnoughServices();
+	int					DefaultG1Count();
 	BOOL				AddDefaults(BOOL bBeyondCap = FALSE);
 	BOOL				MergeNewDefaults();
 	void				MergeURLs();

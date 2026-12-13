@@ -791,6 +791,7 @@
     <ClInclude Include="DCPacket.h" />
     <ClInclude Include="DDEServer.h" />
     <ClInclude Include="Diagnostics.h" />
+    <ClInclude Include="DiscoveryCount.h" />
     <ClInclude Include="DiscoveryServices.h" />
     <ClInclude Include="DlgHex.h" />
     <ClInclude Include="Download.h" />

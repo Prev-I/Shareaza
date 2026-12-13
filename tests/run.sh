@@ -14,7 +14,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 TESTS=(
-	cobs diagnostics g1-guess g1-trace ggep-read inflate-bound ip-lists
+	cobs diagnostics discovery-count g1-guess g1-trace ggep-read inflate-bound ip-lists
 	query-hash receive-budget release-notes string-search geoip encoding lang-po packaging g1-bench
 )
 
@@ -35,6 +35,8 @@ cxx() {
 }
 
 test_cobs()           { cxx c++14 trap tests/cobs/test_cobs.cpp; }
+# Reads Data/DefaultServices.dat from the repository root, where this script runs.
+test_discovery-count() { cxx c++14 trap tests/discovery-count/test_discovery_count.cpp; }
 test_g1-guess()       { cxx c++14 trap tests/g1-guess/test_g1_guess.cpp; }
 test_g1-trace()       { cxx c++14 plain tests/g1-trace/test_g1_trace.cpp; }
 test_ggep-read()      { cxx c++14 trap tests/ggep-read/test_ggep_read.cpp; }
