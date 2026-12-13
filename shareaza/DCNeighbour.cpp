@@ -965,7 +965,10 @@ BOOL CDCNeighbour::OnZOn()
 	// ZLib stream compression enabled
 	// $ZOn|
 
-	ASSERT( m_pZInput == NULL );
+	// A zlib input buffer in use stays as it is
+	if ( m_pZInput )
+		return TRUE;
+
 	m_pZInput  = new CBuffer();
 
 	return TRUE;
