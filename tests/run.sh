@@ -14,7 +14,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 TESTS=(
-	cobs diagnostics discovery-count g1-extension g1-guess g1-trace g1-udp-intake ggep-read inflate-bound ip-lists job-queue
+	bzip-bound cobs diagnostics discovery-count g1-extension g1-guess g1-trace g1-udp-intake ggep-read inflate-bound ip-lists job-queue
 	query-hash receive-budget release-notes string-search version-check geoip encoding lang-po packaging g1-bench registry
 )
 
@@ -74,6 +74,18 @@ test_inflate-bound() {
 	done
 	cxx c++14 trap tests/inflate-bound/test_inflate_bound.cpp -I zlibwapi/zlib \
 		"$BIN"/zlib/*.o "${sanitize[@]}" -fno-sanitize-recover=all
+}
+
+# The bundled bzip2 is built with ASan and UBSan, and the test is linked to it.
+# Only the test needs zlib's header, for the status codes.
+test_bzip-bound() {
+	local f sanitize=(-fsanitize=address,undefined)
+	mkdir -p "$BIN/bzlib"
+	for f in blocksort bzlib compress crctable decompress huffman randtable; do
+		gcc -O1 -g -D_fdopen=fdopen "${sanitize[@]}" -c "bzlib/$f.c" -o "$BIN/bzlib/$f.o"
+	done
+	cxx c++14 trap tests/bzip-bound/test_bzip_bound.cpp -I zlibwapi/zlib \
+		"$BIN"/bzlib/*.o "${sanitize[@]}" -fno-sanitize-recover=all
 }
 
 # check_shipped_guids.py reads the git history and needs a full clone.
