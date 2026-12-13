@@ -357,7 +357,7 @@ void CXMLElement::ToString(CString& strXML, BOOL bNewline) const
 //////////////////////////////////////////////////////////////////////
 // CXMLElement from string
 
-CXMLElement* CXMLElement::FromString(LPCTSTR pszXML, BOOL bHeader, CString* pEncoding)
+CXMLElement* CXMLElement::FromString(LPCTSTR pszXML, BOOL bHeader, CString* pEncoding, LPCTSTR* ppszEnd)
 {
 	CXMLElement* pElement	= NULL;
 	LPCTSTR pszElement		= NULL;
@@ -425,6 +425,10 @@ CXMLElement* CXMLElement::FromString(LPCTSTR pszXML, BOOL bHeader, CString* pEnc
 		{
 			delete pElement;
 			pElement = NULL;
+		}
+		else if ( ppszEnd )
+		{
+			*ppszEnd = pszXML;
 		}
 	}
 	catch ( CException* pException )

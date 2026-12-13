@@ -113,7 +113,8 @@ public:
 	CString			GetRecursiveWords() const;
 	void			Serialize(CArchive& ar);
 
-	static CXMLElement*	FromString(LPCTSTR pszXML, BOOL bHeader = FALSE, CString* pEncoding = NULL);
+	// On success, *ppszEnd (if given) is set to the first character after the element
+	static CXMLElement*	FromString(LPCTSTR pszXML, BOOL bHeader = FALSE, CString* pEncoding = NULL, LPCTSTR* ppszEnd = NULL);
 	static CXMLElement* FromBytes(BYTE* pByte, DWORD nByte, BOOL bHeader = FALSE);
 	static CXMLElement* FromFile(LPCTSTR pszPath, BOOL bHeader = FALSE);
 	static CXMLElement* FromFile(HANDLE hFile, BOOL bHeader = FALSE);
