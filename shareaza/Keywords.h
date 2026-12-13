@@ -158,9 +158,11 @@ inline CString MakeKeywords(const CString& strPhrase, bool bExpression = true)
 		bool bCharacter = ( boundary[ 1 ] & sRegular ) ||
 			bExpression && ( *pszPtr == _T('-') || *pszPtr == _T('"') );
 
+		// The minus flag lasts while the minus word or quoted phrase does: a hyphen inside it
+		// and a quote keep the flag, any other separator ends it.
 		if ( !( boundary[ 0 ] & sRegular ) && *pszPtr == _T('-') )
 			bNegative = TRUE;
-		else if ( *pszPtr == _T(' ') )
+		else if ( !( boundary[ 1 ] & sRegular ) && *pszPtr != _T('-') && *pszPtr != _T('"') )
 			bNegative = FALSE;
 
 		int nDistance = !bCharacter ? 1 : 0;
@@ -194,7 +196,7 @@ inline CString MakeKeywords(const CString& strPhrase, bool bExpression = true)
 					{
 						// A hyphen inside a word separates two words, as it does when a file
 						// name is split for the query hash table. While the minus flag is set,
-						// which lasts until the next space, it joins the halves, so the minus
+						// which lasts until the minus word ends, it joins the halves, so the minus
 						// covers both; names spelled with the hyphen are not excluded.
 						if ( ! bNegative && str.GetAt( str.GetLength() - 1 ) != _T(' ') )
 							str += _T(' ');

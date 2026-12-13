@@ -48,13 +48,21 @@ make	intent	foo-?	1	foo
 make	intent	foo-, bar	1	foo bar
 # A hyphen after an Asian run gives one space, as a space does.
 make	intent	日本-語	1	日本 語
-# The minus flag ends only at a space, so after a minus word and another separator a hyphenated
-# word is still joined. Recorded as the code gives it.
-make	pinned	-foo,wi-fi	1	-foo wifi
-# A hyphen inside a quoted phrase splits it as outside. WordMatch matches the phrase as one literal
-# substring, so "wi fi guide" finds neither Wi-Fi Guide nor WiFi Guide, as "wifi guide" did not
-# find Wi-Fi Guide before.
-make	pinned	"wi-fi guide"	1	"wi fi guide"
+# The minus flag ends at any separator other than a hyphen inside the minus word (issue #128),
+# so a hyphenated word after a minus word and a comma is split and not negative.
+make	intent	-foo,wi-fi	1	-foo wi fi
+make	intent	-wi-fi,wi-fi	1	-wifi wi fi
+make	intent	-wi-fi;wi-fi	1	-wifi wi fi
+# The ideographic space, which an IME types, ends a minus word as a space does.
+make	intent	-wi-fi　wi-fi	1	-wifi wi fi
+# A quote keeps the minus flag, so a negative quoted phrase keeps its hyphenated words joined, as a
+# minus word does, and a negative quoted Asian phrase stays one phrase.
+make	intent	-"wi-fi guide"	1	-"wifi guide"
+make	intent	-"日本語ひらがな"	1	-"日本語ひらがな"
+# A hyphen inside a quoted phrase splits it as outside (issue #128). WordMatch matches the phrase
+# as one literal substring, so "wi fi guide" finds neither Wi-Fi Guide nor WiFi Guide, as
+# "wifi guide" did not find Wi-Fi Guide before.
+make	intent	"wi-fi guide"	1	"wi fi guide"
 # MakeKeywords: quoted phrases
 make	intent	"hello world" foo	1	"hello world" foo
 make	intent	"hello world" foo	0	hello world foo
