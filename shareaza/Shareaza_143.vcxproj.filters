@@ -1749,6 +1749,9 @@
     <ClInclude Include="VersionChecker.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="VersionCompare.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="WindowManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
