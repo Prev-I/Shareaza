@@ -94,8 +94,10 @@ X https://gwc-ale5000.rhcloud.com/skulls.php
 #
 # Make sure the different lists are kept sorted in alphabetical order.
 #
-# Be sure to have at least one link to a .met file and four gwebcache links
-# or else they'll keep getting added every time they're removed
+# The list must hold at least one web cache, five G2 services, two .met
+# links and one DC++ hub list, or else they'll keep getting added every time
+# one is removed. G1 services count only while G1 is on, and then the list
+# needs as many as this file holds, up to three.
 #
 # A letter and space must precede each link to indicate the type of service:
 # D = eDonkey server.met file

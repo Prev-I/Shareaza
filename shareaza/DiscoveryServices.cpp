@@ -24,6 +24,7 @@
 #include "Settings.h"
 #include "Buffer.h"
 #include "Datagrams.h"
+#include "DiscoveryCount.h"
 #include "DiscoveryServices.h"
 #include "G1Packet.h"
 #include "G2Packet.h"
@@ -59,7 +60,8 @@ CDiscoveryServices::CDiscoveryServices() :
 	m_bFirstTime	( TRUE ),
 	m_tExecute		( 0 ),
 	m_tQueried		( 0 ),
-	m_bBeyondCap	( FALSE )
+	m_bBeyondCap	( FALSE ),
+	m_nDefaultG1	( -1 )
 {
 }
 
@@ -671,10 +673,9 @@ void CDiscoveryServices::Serialize(CArchive& ar)
 // CDiscoveryServices Check we have the minimum number of services
 // Returns TRUE if there are enough services, or FALSE if there are not.
 
-BOOL CDiscoveryServices::EnoughServices() const
+BOOL CDiscoveryServices::EnoughServices()
 {
-	int nWebCacheCount = 0, nServerMetCount = 0, nDCHubList = 0;	// Types of services
-	int nG1Count = 0, nG2Count = 0;					// Protocols
+	DiscoveryCount::Counts oCounts = {};
 
 	CSingleLock pLock( &Network.m_pSection, FALSE );
 	if ( ! pLock.Lock( 250 ) )
@@ -689,31 +690,62 @@ BOOL CDiscoveryServices::EnoughServices() const
 		CDiscoveryService* pService = m_pList.GetNext( pos );
 		if ( pService->m_nType == CDiscoveryService::dsWebCache )
 		{
-			nWebCacheCount++;
+			oCounts.nWebCache++;
 
-			if ( pService->m_bGnutella1 ) nG1Count++;
-			if ( pService->m_bGnutella2 ) nG2Count++;
+			if ( pService->m_bGnutella1 ) oCounts.nG1++;
+			if ( pService->m_bGnutella2 ) oCounts.nG2++;
 		}
 		else if ( pService->m_nType == CDiscoveryService::dsServerMet )
 		{
-			nServerMetCount++;
+			oCounts.nServerMet++;
 		}
 		else if ( pService->m_nType == CDiscoveryService::dsDCHubList )
 		{
-			nDCHubList++;
+			oCounts.nDCHubList++;
 		}
 		else if ( pService->m_nType == CDiscoveryService::dsGnutella )
 		{
-			if ( pService->m_nSubType == CDiscoveryService::dsGnutellaUDPHC ) nG1Count++;
-			if ( pService->m_nSubType == CDiscoveryService::dsGnutella2UDPKHL ) nG2Count++;
+			if ( pService->m_nSubType == CDiscoveryService::dsGnutellaUDPHC ) oCounts.nG1++;
+			if ( pService->m_nSubType == CDiscoveryService::dsGnutella2UDPKHL ) oCounts.nG2++;
 		}
 	}
 
-	return ( ( nWebCacheCount   >= 1 ) &&	// At least 1 webcache
-			 ( nG2Count			>= 5 ) &&	// At least 5 G2 services
-			 ( nG1Count			>= 3 ) &&	// At least 3 G1 services
-			 ( nServerMetCount  >= 2 ) &&	// At least 2 server.met
-			 ( nDCHubList		>= 1 ) );	// At least 1 DC++ hub list
+	// G1 counts when it is on now or at the next start: Settings.Load() copies EnableAlways
+	// into EnableToday before Load() runs, but on Remove() the two can differ.
+	const bool bG1Enabled = Settings.Gnutella1.EnableAlways || Settings.Gnutella1.EnableToday;
+
+	return DiscoveryCount::Enough( oCounts,
+		DiscoveryCount::G1Required( bG1Enabled, bG1Enabled ? DefaultG1Count() : 0 ) ) ? TRUE : FALSE;
+}
+
+// G1 services that DefaultServices.dat lists. The file is read once per run: it is part of the
+// installation, and an update restarts the client. A file that cannot be read counts as none,
+// since AddDefaults() could not add its services either, and is tried again next time.
+int CDiscoveryServices::DefaultG1Count()
+{
+	ASSUME_LOCK( Network.m_pSection );
+
+	if ( m_nDefaultG1 < 0 )
+	{
+		CFile pFile;
+		if ( pFile.Open( Settings.General.Path + _T("\\Data\\DefaultServices.dat"), CFile::modeRead ) )
+		{
+			try
+			{
+				CBuffer pBuffer;
+				pBuffer.EnsureBuffer( (DWORD)pFile.GetLength() );
+				pBuffer.m_nLength = pFile.Read( pBuffer.m_pBuffer, (UINT)pFile.GetLength() );
+				m_nDefaultG1 = DiscoveryCount::CountDefaultG1( (const char*)pBuffer.m_pBuffer, pBuffer.m_nLength );
+			}
+			catch ( CException* pException )
+			{
+				pFile.Abort();
+				pException->Delete();
+			}
+		}
+	}
+
+	return m_nDefaultG1 < 0 ? 0 : m_nDefaultG1;
 }
 
 //////////////////////////////////////////////////////////////////////
