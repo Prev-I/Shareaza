@@ -104,6 +104,9 @@ reaches new installs only. When existing installs must get the new value too:
    		}
    ```
 
+If the setting is one of those `packaging/upgrade-checks.ps1` writes and
+classifies after an upgrade, add the migration to that script too.
+
 A migration overrides a value the user may have chosen. If the owner has not
 said which installs the change should reach, ask the owner before adding one.
 
