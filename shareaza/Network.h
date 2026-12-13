@@ -191,6 +191,7 @@ protected:
 
 	// Give back the capacity of a job that is gone for good; call with m_pJobSection held
 	void		ReleaseJob(const CJob& oJob);
+	void		LogJobPeaks();	// Debug line when the queue reaches a new high-water mark, at most once a minute; call with m_pJobSection held
 
 	// Handle and destroy query searches
 	bool		ProcessQuerySearch(CNetwork::CJob& oJob);
@@ -247,7 +248,6 @@ public:
 	// Debug-level, rate-limited note that a timed lock on m_pSection was given up (one limiter per site)
 	static void	LogLockTimeout(Diag::RateLimiter& oLimiter, LPCTSTR pszSite);
 	static void	LogJobDrop(Diag::RateLimiter& oLimiter, LPCTSTR pszKind, DWORD nQueued, LPCTSTR pszUnit);
-	void		LogJobPeaks();	// Debug line when the queue reaches a new high-water mark, at most once a minute
 	static BOOL	Resolve(LPCTSTR pszHost, int nPort, SOCKADDR_IN* pHost, BOOL bNames = TRUE);
 	BOOL		AsyncResolve(LPCTSTR pszAddress, WORD nPort, PROTOCOLID nProtocol, BYTE nCommand);
 	// Pending network name resolves queue size
