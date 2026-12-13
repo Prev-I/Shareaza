@@ -4,6 +4,7 @@ on:
     pull_request:
       paths:
         - Languages/*.po
+        - Languages/default-en.pot
         - tests/lang-po/**
         - tests/run.sh
         - .github/workflows/lang-po-test.yml
@@ -12,6 +13,7 @@ on:
         - main
       paths:
         - Languages/*.po
+        - Languages/default-en.pot
         - tests/lang-po/**
         - tests/run.sh
         - .github/workflows/lang-po-test.yml
@@ -27,6 +29,27 @@ jobs:
             uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
             with:
                 persist-credentials: false
+                fetch-depth: 0
 
         -   name: Check the translations in the language catalogues
             run: bash tests/run.sh lang-po
+
+        # A report for translators, not a gate: a regression (exit 3) is a warning, so a
+        # deliberate removal or a re-merge does not block a pull request. Any other
+        # failure (exit 2: bad base, git error, crash) fails the job.
+        -   name: Report translation coverage against the base
+            env:
+                BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+            run: |
+                if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+                    BASE=HEAD~1   # a new branch or a force push has no usable "before"
+                    echo "::notice::No usable base commit; comparing with HEAD~1."
+                fi
+                rc=0
+                python3 -I tests/lang-po/po_coverage.py --base "$BASE" --fail-on-regression \
+                    >> "$GITHUB_STEP_SUMMARY" || rc=$?
+                if [ "$rc" -eq 3 ]; then
+                    echo "::warning::A catalogue lost translated entries since $BASE; see the job summary."
+                elif [ "$rc" -ne 0 ]; then
+                    exit "$rc"
+                fi

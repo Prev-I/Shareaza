@@ -111,3 +111,24 @@ on a translated entry that is not marked fuzzy when:
 
 Run it on a catalogue after editing it:
 `python3 -I tests/lang-po/check_po.py Languages/default-it.po`.
+
+## Translation coverage
+
+`check_po.py` checks the translations that exist. For the work that remains,
+`python3 -I tests/lang-po/po_coverage.py` prints, for each catalogue, the
+translated, fuzzy and untranslated counts and the coverage, counted over the
+msgids of `default-en.pot` (the `manifest-*` entries are counted too; the
+header and obsolete `#~` entries are not). The coverage is truncated to one
+decimal, so 99.96% shows as 99.9%. A msgid only in the `.po` is *stale* and
+reported apart. With `--base <rev>` it also compares with the catalogues at that
+git revision and reports, per language, the regressions (translated at `<rev>`,
+now fuzzy, untranslated or missing, with the msgid still in `default-en.pot`),
+the new source strings apart from older untranslated ones, and the removed
+source strings. A `default-*.po` that exists at `<rev>` and is gone is a
+*removed catalogue* row and counts as a regression. `--json` prints JSON;
+`--fail-on-regression` exits 3 on a regression. Any error (a base that is not a
+commit, a git failure, a crash) exits 2.
+`lang-po-test.yml` writes the report to the job summary against the pull
+request's base (on a push, the commit before the push, or `HEAD~1` when that is
+not available) and warns on a regression without failing the job: a report for
+translators, not a gate.

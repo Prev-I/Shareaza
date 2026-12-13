@@ -43,46 +43,51 @@ def unquote(text):
 
 
 def read_po(path):
-    """Yield (line, refs, flags, msgid, msgstr) for each live entry."""
+    """Yield a dict (line, refs, flags, msgid, msgstr) for each live entry of a file."""
+    with open(path, encoding="utf-8") as po:
+        yield from parse_entries(po, path)
+
+
+def parse_entries(lines, name):
+    """Yield the live entries of an iterable of .po lines; name is for error messages."""
     entry, field = None, None
 
     def done(entry):
         return entry and entry["msgid"] is not None and not entry["obsolete"]
 
-    with open(path, encoding="utf-8") as po:
-        for number, raw in enumerate(po, 1):
-            line = raw.rstrip("\n")
-            if not line.strip():
-                if done(entry):
-                    yield entry
-                entry, field = None, None
-                continue
-            # An entry ends at a blank line; a comment or msgid right after a
-            # msgstr starts the next one, as SkinTranslate reads it.
-            if entry is not None and entry["msgstr"] is not None and (
-                    line.startswith("#") or line.startswith("msgid ")):
-                if done(entry):
-                    yield entry
-                entry, field = None, None
-            if entry is None:
-                entry = {"line": number, "refs": [], "flags": [], "obsolete": False,
-                         "msgid": None, "msgstr": None}
-            if line.startswith("#~"):
-                entry["obsolete"] = True
-            elif line.startswith("#:"):
-                entry["refs"] += line[2:].split()
-            elif line.startswith("#,"):
-                entry["flags"] += [f.strip() for f in line[2:].split(",")]
-            elif line.startswith("#"):
-                pass
-            elif line.startswith("msgid "):
-                field, entry["msgid"] = "msgid", unquote(line[6:])
-            elif line.startswith("msgstr "):
-                field, entry["msgstr"] = "msgstr", unquote(line[7:])
-            elif line.startswith('"') and field:
-                entry[field] += unquote(line)
-            else:
-                raise ValueError(f"{path}:{number}: unexpected line: {line}")
+    for number, raw in enumerate(lines, 1):
+        line = raw.rstrip("\r\n")
+        if not line.strip():
+            if done(entry):
+                yield entry
+            entry, field = None, None
+            continue
+        # An entry ends at a blank line; a comment or msgid right after a
+        # msgstr starts the next one, as SkinTranslate reads it.
+        if entry is not None and entry["msgstr"] is not None and (
+                line.startswith("#") or line.startswith("msgid ")):
+            if done(entry):
+                yield entry
+            entry, field = None, None
+        if entry is None:
+            entry = {"line": number, "refs": [], "flags": [], "obsolete": False,
+                     "msgid": None, "msgstr": None}
+        if line.startswith("#~"):
+            entry["obsolete"] = True
+        elif line.startswith("#:"):
+            entry["refs"] += line[2:].split()
+        elif line.startswith("#,"):
+            entry["flags"] += [f.strip() for f in line[2:].split(",")]
+        elif line.startswith("#"):
+            pass
+        elif line.startswith("msgid "):
+            field, entry["msgid"] = "msgid", unquote(line[6:])
+        elif line.startswith("msgstr "):
+            field, entry["msgstr"] = "msgstr", unquote(line[7:])
+        elif line.startswith('"') and field:
+            entry[field] += unquote(line)
+        else:
+            raise ValueError(f"{name}:{number}: unexpected line: {line}")
     if done(entry):
         yield entry
 
