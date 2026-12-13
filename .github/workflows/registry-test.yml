@@ -1,0 +1,36 @@
+name: Test registration check
+
+on:
+    pull_request:
+      paths:
+        - tests/**
+        - .github/workflows/**
+        # tests/run.sh and this file are also named, because the check wants every
+        # test workflow to list both.
+        - tests/run.sh
+        - .github/workflows/registry-test.yml
+    push:
+      branches:
+        - main
+      paths:
+        - tests/**
+        - .github/workflows/**
+        # tests/run.sh and this file are also named, because the check wants every
+        # test workflow to list both.
+        - tests/run.sh
+        - .github/workflows/registry-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    registry:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Check that every test is registered
+            run: bash tests/run.sh registry

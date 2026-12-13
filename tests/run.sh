@@ -15,7 +15,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 TESTS=(
 	cobs diagnostics g1-guess g1-trace ggep-read inflate-bound ip-lists
-	query-hash receive-budget release-notes string-search geoip encoding lang-po packaging g1-bench
+	query-hash receive-budget release-notes string-search geoip encoding lang-po packaging g1-bench registry
 )
 
 BIN="$(mktemp -d)"
@@ -81,6 +81,7 @@ test_encoding()  { python3 -I tests/encoding/check-cp1252.py shareaza/Shareaza.r
 test_lang-po()   { python3 -I -m unittest discover -s tests/lang-po && python3 -I tests/lang-po/check_po.py; }
 test_packaging() { python3 -I -m unittest discover -v -s packaging; }
 test_g1-bench()  { python3 -m unittest discover -s tools/g1-bench/tests -t tools/g1-bench; }
+test_registry()  { python3 -I -m unittest discover -s tests/registry && python3 -I tests/registry/check_registry.py; }
 
 is_test() {
 	local t
