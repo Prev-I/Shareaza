@@ -352,33 +352,32 @@ void CNeighbour::OnDropped()
 //////////////////////////////////////////////////////////////////////
 // CNeighbour compressed read and write handlerss
 
-// Read data waiting in the socket into the input buffer, and decompress it into the zlib input buffer
+// Read data waiting in the socket into the input buffer, decompress it into the zlib input buffer, and process the packets
 // Return false if error
 BOOL CNeighbour::OnRead()
 {
 	// Read the bytes waiting in our end of the socket into the input buffer
-	if ( ! CConnection::OnRead() )
-		return FALSE;
+	if ( CConnection::OnRead() )
+	{
+		CLockedBuffer pInput( GetInput() );
 
-	CLockedBuffer pInput( GetInput() );
+		// If compression is on, the bytes we read into the input buffer are compressed, and we have to decompress them
+		if ( m_pZInput != NULL && pInput->m_nLength != 0 )
+		{
+			// Store original buffer size
+			DWORD nLength = m_pZInput->m_nLength;
 
-	// If compression is off, we're done, return true now
-	// Otherwise, compression is on, the bytes we read into the input buffer are compressed, and we have to decompress them
-	if ( m_pZInput == NULL || pInput->m_nLength == 0 )
-		return TRUE;
+			// Try to decompress the stream
+			m_bZInputEOS = FALSE;
+			pInput->InflateStreamTo( *m_pZInput, m_pZSInput, &m_bZInputEOS );
 
-	// Store original buffer size
-	DWORD nLength = m_pZInput->m_nLength;
+			// Calculate how much was decompressed
+			m_nZInput += m_pZInput->m_nLength - nLength;
+		}
+	}
 
-	// Try to decompress the stream
-	m_bZInputEOS = FALSE;
-	bool bSuccess = pInput->InflateStreamTo( *m_pZInput, m_pZSInput, &m_bZInputEOS );
-
-	// Calculate how much was decompressed
-	m_nZInput += m_pZInput->m_nLength - nLength;
-
-	// Report success
-	return bSuccess ? TRUE : FALSE;
+	// Look at the packets we got, and return the result
+	return ProcessPackets();
 }
 
 // Compress data and send it to the connected computer

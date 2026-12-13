@@ -64,7 +64,6 @@ protected:
 
 	virtual BOOL	OnConnected();
 	virtual void	OnDropped();
-	virtual BOOL	OnRead();
 
 	// Process packets from internal input buffer
 	virtual BOOL	ProcessPackets();

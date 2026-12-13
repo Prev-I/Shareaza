@@ -135,17 +135,6 @@ CG1Neighbour::~CG1Neighbour()
 //////////////////////////////////////////////////////////////////////
 // CG1Neighbour read and write events
 
-// Process the packets the remote computer sent us
-// Returns false if the remote computer sent us a bad packet
-BOOL CG1Neighbour::OnRead()
-{
-	// Read in data the remote computer sent, and decompress it
-	CNeighbour::OnRead(); // Call CNeighbour's OnRead, which calls CConnection's OnRead
-
-	// Have ProcessPackets look at the packets we got, and return the result it returns
-	return ProcessPackets();
-}
-
 // Sends all the packets in the outbound packet buffer to the remote computer
 // Always returns true
 BOOL CG1Neighbour::OnWrite()

@@ -87,7 +87,6 @@ public:
 protected:
 
 	// Send and recieve packets
-	virtual BOOL OnRead();  // Read in data from the socket, decompress it, and call ProcessPackets
 	virtual BOOL OnWrite(); // Sends all the packets from the outbound packet buffer to the remote computer
 	virtual BOOL OnRun();   // Makes sure the remote computer hasn't been silent too long, and sends a ping every so often
 

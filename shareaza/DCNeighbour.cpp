@@ -180,13 +180,6 @@ BOOL CDCNeighbour::ConnectTo(const IN6_ADDR* pAddress, WORD nPort, BOOL bAutomat
 }
 
 
-BOOL CDCNeighbour::OnRead()
-{
-	CNeighbour::OnRead();
-
-	return ProcessPackets();
-}
-
 BOOL CDCNeighbour::ProcessPackets()
 {
 	CLockedBuffer pInputLocked( GetInput() );

@@ -113,13 +113,6 @@ CG2Neighbour::~CG2Neighbour()
 //////////////////////////////////////////////////////////////////////
 // CG2Neighbour read and write events
 
-BOOL CG2Neighbour::OnRead()
-{
-	CNeighbour::OnRead();
-
-	return ProcessPackets();
-}
-
 BOOL CG2Neighbour::OnWrite()
 {
 	CLockedBuffer pOutputLocked( GetOutput() );

@@ -83,5 +83,4 @@ protected:
 	virtual BOOL	OnRun();
 	virtual BOOL	OnConnected();
 	virtual void	OnDropped();
-	virtual BOOL	OnRead();
 };
