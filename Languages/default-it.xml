@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <skin xmlns="http://www.shareaza.com/schemas/Skin.xsd" version="1.0">
 	<!-- Manifest -->
-	<manifest name="Italian" author="Salvatore Scirè, Francesco Gabrielli, ale5000" updatedBy="J.F." description="Shareaza Default Italian Skin File" link="http://shareaza.sourceforge.net/" email="(author e-mail)" version="2.4.0.2" type="Language" language="it" prompt="Clicca qui per selezionare l'Italiano come lingua predefinita." dir="ltr"/>
+	<manifest name="Italian" author="Salvatore Scirè, Francesco Gabrielli, ale5000" updatedBy="J.F." description="Shareaza Default Italian Skin File" link="http://shareaza.sourceforge.net/" email="(e-mail dell'autore)" version="2.4.0.2" type="Language" language="it" prompt="Clicca qui per selezionare l'Italiano come lingua predefinita." dir="ltr"/>
 	<!-- Toolbar Definitions -->
 	<toolbars>
 		<!-- MAIN WINDOW -->
@@ -343,7 +343,7 @@
 			<button id="ID_IRC_CONNECT" text="Connetti" tip="Connetti a IRC"/>
 			<button id="ID_IRC_DISCONNECT" text="Disconnetti" tip="Disconnetti da IRC"/>
 			<rightAlign/>
-			<button id="ID_IRC_SETTINGS" text="Settings" tip="Configura le impostazioni IRC"/>
+			<button id="ID_IRC_SETTINGS" text="Impostazioni" tip="Configura le impostazioni IRC"/>
 		</toolbar>
 		<!-- NEIGHBOURS WINDOW -->
 		<toolbar name="CNeighboursWnd.Basic">
@@ -356,7 +356,7 @@
 			<button id="ID_NETWORK_DC" text="DC++"/>
 			<button id="ID_NETWORK_BT" text="BitTorrent"/>
 			<separator/>
-			<button id="ID_NEIGHBOURS_SETTINGS" text="Settings"/>
+			<button id="ID_NEIGHBOURS_SETTINGS" text="Impostazioni"/>
 		</toolbar>
 		<toolbar name="CNeighboursWnd">
 			<button id="ID_NETWORK_CONNECT_TO" text="Connetti a"/>
@@ -372,7 +372,7 @@
 			<button id="ID_NETWORK_DC" text="DC++"/>
 			<button id="ID_NETWORK_BT" text="BitTorrent"/>
 			<separator/>
-			<button id="ID_NEIGHBOURS_SETTINGS" text="Settings"/>
+			<button id="ID_NEIGHBOURS_SETTINGS" text="Impostazioni"/>
 		</toolbar>
 		<!-- SECURITY WINDOW -->
 		<toolbar name="CSecurityWnd">
@@ -393,15 +393,15 @@
 		</toolbar>
 		<!-- SCHEDULER WINDOW -->
 		<toolbar name="CSchedulerWnd">
-			<button id="ID_SCHEDULER_EDIT" text="Edit Task"/>
+			<button id="ID_SCHEDULER_EDIT" text="Modifica attività"/>
 			<separator/>
-			<button id="ID_SCHEDULER_ACTIVATE" text="Activate"/>
-			<button id="ID_SCHEDULER_DEACTIVATE" text="Deactivate"/>
+			<button id="ID_SCHEDULER_ACTIVATE" text="Attiva"/>
+			<button id="ID_SCHEDULER_DEACTIVATE" text="Disattiva"/>
 			<separator/>
-			<button id="ID_SCHEDULER_ADD" text="Add Task"/>
-			<button id="ID_SCHEDULER_REMOVE" text="Remove Task"/>
+			<button id="ID_SCHEDULER_ADD" text="Aggiungi attività"/>
+			<button id="ID_SCHEDULER_REMOVE" text="Rimuovi attività"/>
 			<separator/>
-			<button id="ID_SCHEDULER_REMOVE_ALL" text="Remove All"/>
+			<button id="ID_SCHEDULER_REMOVE_ALL" text="Rimuovi tutte"/>
 		</toolbar>
 		<!-- HIT MONITOR WINDOW -->
 		<toolbar name="CHitMonitorWnd">
@@ -488,8 +488,8 @@
 					<item id="ID_NETWORK_G2" text="Connetti a _Gnutella2"/>
 					<item id="ID_NETWORK_G1" text="Connetti a Gnutella_1"/>
 					<item id="ID_NETWORK_ED2K" text="Connetti a _eDonkey"/>
-					<item id="ID_NETWORK_DC" text="Connect to _DC++"/>
-					<item id="ID_NETWORK_BT" text="Connect to _BitTorrent"/>
+					<item id="ID_NETWORK_DC" text="Connetti a _DC++"/>
+					<item id="ID_NETWORK_BT" text="Connetti a _BitTorrent"/>
 				</menu>
 				<separator/>
 				<item id="ID_NETWORK_AUTO_CLOSE" text="Esci al termine dei trasferimenti"/>
@@ -511,7 +511,7 @@
 					<item id="ID_VIEW_SECURITY" text="_Sicurezza"/>
 					<item id="ID_VIEW_HOSTS" text="_Cache host"/>
 					<item id="ID_VIEW_DISCOVERY" text="Servizi di connessione"/>
-					<item id="ID_VIEW_SCHEDULER" text="Sch_eduler"/>
+					<item id="ID_VIEW_SCHEDULER" text="Pianifica_zione"/>
 				</menu>
 				<separator/>
 				<item id="ID_VIEW_BASIC" text="Modalità _normale"/>
@@ -538,13 +538,13 @@
 					<item id="ID_HELP_ROUTER" text="Guida per _router"/>
 					<item id="ID_HELP_SECURITY" text="Aiuto per _sicurezza"/>
 					<item id="ID_HELP_CODEC" text="Guida per _codec"/>
-					<item id="ID_HELP_DIAGNOSTICS" text="_Diagnostics guide (this fork)"/>
+					<item id="ID_HELP_DIAGNOSTICS" text="Guida alla _diagnostica (questo fork)"/>
 				</menu>
 				<separator/>
 				<menu text="_Siti web">
-					<item id="ID_HELP_HOMEPAGE" text="_Home page (this fork)"/>
-					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
-					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
+					<item id="ID_HELP_HOMEPAGE" text="_Sito web (questo fork)"/>
+					<item id="ID_HELP_UPDATE" text="_Versioni (questo fork)"/>
+					<item id="ID_HELP_ISSUES" text="Segnala un _problema (issue tracker di questo fork)"/>
 					<separator/>
 					<item id="ID_HELP_FORUMS" text="_Forum di Shareaza"/>
 					<item id="ID_HELP_WEB_6" text="Sito di s_kin per Shareaza"/>
@@ -568,13 +568,13 @@
 					<item id="ID_NETWORK_G2" text="Connetti a _Gnutella2"/>
 					<item id="ID_NETWORK_G1" text="Connetti a Gnutella_1"/>
 					<item id="ID_NETWORK_ED2K" text="Connetti a _eDonkey"/>
-					<item id="ID_NETWORK_DC" text="Connect to _DC++"/>
-					<item id="ID_NETWORK_BT" text="Connect to _BitTorrent"/>
+					<item id="ID_NETWORK_DC" text="Connetti a _DC++"/>
+					<item id="ID_NETWORK_BT" text="Connetti a _BitTorrent"/>
 				</menu>
 				<separator/>
 				<item id="ID_NETWORK_CONNECT_TO" text="Connetti a..." shortcut="Ctrl+T"/>
 				<item id="ID_NETWORK_BROWSE_TO" text="Esplora utente..."/>
-				<item id="ID_NETWORK_CHAT_TO" text="Chat to _User..."/>
+				<item id="ID_NETWORK_CHAT_TO" text="Chatta con un _utente..."/>
 				<separator/>
 				<item id="ID_NETWORK_AUTO_CLOSE" text="Esci al termine dei trasferimenti"/>
 				<item id="ID_NETWORK_EXIT" text="Esci"/>
@@ -590,7 +590,7 @@
 				<separator/>
 				<item id="ID_VIEW_SECURITY" text="_Sicurezza"/>
 				<item id="ID_VIEW_HOSTS" text="_Cache host"/>
-				<item id="ID_VIEW_SCHEDULER" text="Sch_eduler"/>
+				<item id="ID_VIEW_SCHEDULER" text="Pianifica_zione"/>
 				<separator/>
 				<menu text="A_vanzate">
 					<item id="ID_VIEW_SYSTEM" text="Sis_tema" shortcut="F11"/>
@@ -599,13 +599,13 @@
 					<item id="ID_VIEW_UPLOADS" text="_Upload" shortcut="F4"/>
 					<item id="ID_VIEW_LIBRARY" text="_Libreria" shortcut="F5"/>
 					<item id="ID_VIEW_MEDIA" text="_Media player" shortcut="F6"/>
-					<item id="ID_TAB_IRC" text="IR_C" shortcut="F12"/>
+					<item id="ID_TAB_IRC" text="Ch_at IRC" shortcut="F12"/>
 					<separator/>
 					<item id="ID_VIEW_SECURITY" text="_Sicurezza" shortcut="F7"/>
 					<item id="ID_VIEW_HOSTS" text="_Cache host" shortcut="F8"/>
 					<item id="ID_VIEW_DISCOVERY" text="Servizi di connessione" shortcut="F9"/>
 					<item id="ID_VIEW_TRAFFIC" text="_Grafico" shortcut="Ctrl+F10"/>
-					<item id="ID_VIEW_SCHEDULER" text="Sch_eduler" shortcut="Ctrl+Shift+F11"/>
+					<item id="ID_VIEW_SCHEDULER" text="Pianifica_zione" shortcut="Ctrl+Shift+F11"/>
 					<separator/>
 					<item id="ID_VIEW_PACKETS" text="Trasferimento _pacchetti" shortcut="Ctrl+F1"/>
 					<item id="ID_VIEW_SEARCH_MONITOR" text="Monitor di _ricerca" shortcut="Ctrl+F2"/>
@@ -647,13 +647,13 @@
 					<item id="ID_HELP_ROUTER" text="Guida per _router"/>
 					<item id="ID_HELP_SECURITY" text="Aiuto per _sicurezza"/>
 					<item id="ID_HELP_CODEC" text="Guida per _codec"/>
-					<item id="ID_HELP_DIAGNOSTICS" text="_Diagnostics guide (this fork)"/>
+					<item id="ID_HELP_DIAGNOSTICS" text="Guida alla _diagnostica (questo fork)"/>
 				</menu>
 				<separator/>
 				<menu text="_Siti web">
-					<item id="ID_HELP_HOMEPAGE" text="_Home page (this fork)"/>
-					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
-					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
+					<item id="ID_HELP_HOMEPAGE" text="_Sito web (questo fork)"/>
+					<item id="ID_HELP_UPDATE" text="_Versioni (questo fork)"/>
+					<item id="ID_HELP_ISSUES" text="Segnala un _problema (issue tracker di questo fork)"/>
 					<separator/>
 					<item id="ID_HELP_FORUMS" text="_Forum di Shareaza"/>
 					<item id="ID_HELP_WEB_6" text="Sito di s_kin per Shareaza"/>
@@ -677,14 +677,14 @@
 				<separator/>
 				<item id="ID_NETWORK_CONNECT_TO" text="Connetti a..." shortcut="Ctrl+T"/>
 				<item id="ID_NETWORK_BROWSE_TO" text="Esplora utente..."/>
-				<item id="ID_NETWORK_CHAT_TO" text="Chat to _User..."/>
+				<item id="ID_NETWORK_CHAT_TO" text="Chatta con un _utente..."/>
 				<separator/>
 				<menu text="Scegli le _reti">
 					<item id="ID_NETWORK_G2" text="Connetti a _Gnutella2"/>
 					<item id="ID_NETWORK_G1" text="Connetti a Gnutella_1"/>
 					<item id="ID_NETWORK_ED2K" text="Connetti a _eDonkey"/>
-					<item id="ID_NETWORK_DC" text="Connect to _DC++"/>
-					<item id="ID_NETWORK_BT" text="Connect to _BitTorrent"/>
+					<item id="ID_NETWORK_DC" text="Connetti a _DC++"/>
+					<item id="ID_NETWORK_BT" text="Connetti a _BitTorrent"/>
 				</menu>
 				<separator/>
 				<item id="ID_NETWORK_AUTO_CLOSE" text="Esci al termine dei trasferimenti"/>
@@ -703,7 +703,7 @@
 				<item id="ID_VIEW_HOSTS" text="_Cache host" shortcut="F8"/>
 				<item id="ID_VIEW_DISCOVERY" text="Servizi di connessione" shortcut="F9"/>
 				<item id="ID_VIEW_TRAFFIC" text="_Grafico" shortcut="Ctrl+F10"/>
-				<item id="ID_VIEW_SCHEDULER" text="Sch_eduler" shortcut="Ctrl+Shift+F11"/>
+				<item id="ID_VIEW_SCHEDULER" text="Pianifica_zione" shortcut="Ctrl+Shift+F11"/>
 				<separator/>
 				<item id="ID_VIEW_PACKETS" text="Trasferimento _pacchetti" shortcut="Ctrl+F1"/>
 				<item id="ID_VIEW_SEARCH_MONITOR" text="Monitor di _ricerca" shortcut="Ctrl+F2"/>
@@ -748,13 +748,13 @@
 					<item id="ID_HELP_ROUTER" text="Guida per _router"/>
 					<item id="ID_HELP_SECURITY" text="Aiuto per _sicurezza"/>
 					<item id="ID_HELP_CODEC" text="Guida per _codec"/>
-					<item id="ID_HELP_DIAGNOSTICS" text="_Diagnostics guide (this fork)"/>
+					<item id="ID_HELP_DIAGNOSTICS" text="Guida alla _diagnostica (questo fork)"/>
 				</menu>
 				<separator/>
 				<menu text="_Siti web">
-					<item id="ID_HELP_HOMEPAGE" text="_Home page (this fork)"/>
-					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
-					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
+					<item id="ID_HELP_HOMEPAGE" text="_Sito web (questo fork)"/>
+					<item id="ID_HELP_UPDATE" text="_Versioni (questo fork)"/>
+					<item id="ID_HELP_ISSUES" text="Segnala un _problema (issue tracker di questo fork)"/>
 					<separator/>
 					<item id="ID_HELP_FORUMS" text="_Forum di Shareaza"/>
 					<item id="ID_HELP_WEB_6" text="Sito di s_kin per Shareaza"/>
@@ -782,7 +782,7 @@
 				<item id="ID_VIEW_UPLOADS" text="_Upload"/>
 				<item id="ID_VIEW_SECURITY" text="_Sicurezza"/>
 				<item id="ID_VIEW_HOSTS" text="_Cache host"/>
-				<item id="ID_VIEW_SCHEDULER" text="Sch_eduler"/>
+				<item id="ID_VIEW_SCHEDULER" text="Pianifica_zione"/>
 			</menu>
 		</menu>
 		<menu name="CMainWnd.View.Tabbed">
@@ -798,7 +798,7 @@
 			<item id="ID_VIEW_HOSTS" text="_Cache host"/>
 			<item id="ID_VIEW_DISCOVERY" text="Servizi di connessione"/>
 			<item id="ID_VIEW_TRAFFIC" text="_Grafico"/>
-			<item id="ID_VIEW_SCHEDULER" text="Sch_eduler"/>
+			<item id="ID_VIEW_SCHEDULER" text="Pianifica_zione"/>
 			<separator/>
 			<item id="ID_VIEW_PACKETS" text="Trasferimento _pacchetti"/>
 			<item id="ID_VIEW_SEARCH_MONITOR" text="Monitor di _ricerca"/>
@@ -818,7 +818,7 @@
 			<item id="ID_VIEW_HOSTS" text="_Cache host"/>
 			<item id="ID_VIEW_DISCOVERY" text="Servizi di connessione"/>
 			<item id="ID_VIEW_TRAFFIC" text="_Grafico"/>
-			<item id="ID_VIEW_SCHEDULER" text="Sch_eduler"/>
+			<item id="ID_VIEW_SCHEDULER" text="Pianifica_zione"/>
 			<separator/>
 			<item id="ID_VIEW_PACKETS" text="Trasferimento _pacchetti"/>
 			<item id="ID_VIEW_SEARCH_MONITOR" text="Monitor di _ricerca"/>
@@ -871,7 +871,7 @@
 				<item id="ID_VIEW_UPLOADS" text="_Upload"/>
 				<item id="ID_VIEW_SECURITY" text="_Sicurezza"/>
 				<item id="ID_VIEW_HOSTS" text="_Cache host"/>
-				<item id="ID_VIEW_SCHEDULER" text="Sch_eduler"/>
+				<item id="ID_VIEW_SCHEDULER" text="Pianifica_zione"/>
 			</menu>
 		</menu>
 		<menu name="CHomeWnd.Tabbed">
@@ -887,7 +887,7 @@
 			<item id="ID_VIEW_HOSTS" text="_Cache host"/>
 			<item id="ID_VIEW_DISCOVERY" text="Servizi di connessione"/>
 			<item id="ID_VIEW_TRAFFIC" text="_Grafico"/>
-			<item id="ID_VIEW_SCHEDULER" text="Sch_eduler"/>
+			<item id="ID_VIEW_SCHEDULER" text="Pianifica_zione"/>
 			<separator/>
 			<item id="ID_VIEW_PACKETS" text="Trasferimento _pacchetti"/>
 			<item id="ID_VIEW_SEARCH_MONITOR" text="Monitor di _ricerca"/>
@@ -1032,7 +1032,7 @@
 		<menu name="CDownloadsWnd.Download.Basic">
 			<item id="ID_DOWNLOADS_LAUNCH_COPY" text="Anteprima"/>
 			<item id="ID_DOWNLOADS_REMOTE_PREVIEW" text="Anteprima r_emota"/>
-			<item id="ID_DOWNLOADS_VIEW_REVIEWS" text="_Visualizza revisioni"/>
+			<item id="ID_DOWNLOADS_VIEW_REVIEWS" text="Visualizza _recensioni"/>
 			<separator/>
 			<item id="ID_DOWNLOADS_RESUME" text="Riprendi"/>
 			<item id="ID_DOWNLOADS_PAUSE" text="Pausa"/>
@@ -1051,7 +1051,7 @@
 			<item id="ID_DOWNLOADS_LAUNCH" text="Anteprima File Parziale"/>
 			<item id="ID_DOWNLOADS_REMOTE_PREVIEW" text="Anteprima r_emota"/>
 			<item id="ID_DOWNLOADS_ENQUEUE" text="Aggiungi alla playlist"/>
-			<item id="ID_DOWNLOADS_VIEW_REVIEWS" text="_Visualizza revisioni"/>
+			<item id="ID_DOWNLOADS_VIEW_REVIEWS" text="Visualizza _recensioni"/>
 			<separator/>
 			<item id="ID_DOWNLOADS_RESUME" text="Riprendi"/>
 			<item id="ID_DOWNLOADS_PAUSE" text="Pausa"/>
@@ -1580,15 +1580,15 @@
 		</menu>
 		<!-- SCHEDULER WINDOW -->
 		<menu name="CSchedulerWnd">
-			<item id="ID_SCHEDULER_ADD" text="_Add Scheduled Task"/>
+			<item id="ID_SCHEDULER_ADD" text="_Aggiungi attività pianificata"/>
 			<separator/>
-			<item id="ID_SCHEDULER_ACTIVATE" text="A_ctivate"/>
-			<item id="ID_SCHEDULER_DEACTIVATE" text="_Deactivate"/>
+			<item id="ID_SCHEDULER_ACTIVATE" text="Atti_va"/>
+			<item id="ID_SCHEDULER_DEACTIVATE" text="_Disattiva"/>
 			<separator/>
 			<item id="ID_SCHEDULER_REMOVE" text="_Rimuovi"/>
-			<item id="ID_SCHEDULER_EDIT" text="_Edit"/>
+			<item id="ID_SCHEDULER_EDIT" text="_Modifica"/>
 			<separator/>
-			<item id="ID_SCHEDULER_REMOVE_ALL" text="Remove Al_l"/>
+			<item id="ID_SCHEDULER_REMOVE_ALL" text="Rimuovi _tutte"/>
 		</menu>
 		<!-- DISCOVERY SERVICES WINDOW -->
 		<menu name="CDiscoveryWnd">
@@ -1645,7 +1645,7 @@
 			<menu text="Azioni">
 				<item id="ID_IRC_TIME" text="_Data/Ora"/>
 				<item id="ID_IRC_VERSION" text="_Versione"/>
-				<item id="ID_IRC_BROWSE" text="_Browse"/>
+				<item id="ID_IRC_BROWSE" text="_Esplora"/>
 			</menu>
 			<separator/>
 			<menu text="Controllo">
@@ -2352,17 +2352,17 @@
 	<commandTips>
 		<tip id="AFX_IDS_APP_TITLE" message="Shareaza"/>
 		<tip id="AFX_IDS_IDLEMESSAGE" message="Pronto"/>
-		<tip id="AFX_IDS_MDICHILD" message="Activate this window"/>
-		<tip id="AFX_IDS_PREVIEW_CLOSE" message="Close print preview mode" tip="Annulla anteprima"/>
+		<tip id="AFX_IDS_MDICHILD" message="Attiva questa finestra"/>
+		<tip id="AFX_IDS_PREVIEW_CLOSE" message="Chiude la modalità di anteprima di stampa" tip="Annulla anteprima"/>
 		<tip id="AFX_IDS_SCCLOSE" message="Chiude la finestra attiva e chiede di salvare i documenti"/>
 		<tip id="AFX_IDS_SCMAXIMIZE" message="Ingrandisce la finestra a schermo intero"/>
-		<tip id="AFX_IDS_SCMINIMIZE" message="Reduce the window to an icon"/>
-		<tip id="AFX_IDS_SCMOVE" message="Change the window position"/>
-		<tip id="AFX_IDS_SCNEXTWINDOW" message="Switch to the next document window"/>
-		<tip id="AFX_IDS_SCPREVWINDOW" message="Switch to the previous document window"/>
-		<tip id="AFX_IDS_SCRESTORE" message="Restore the window to normal size"/>
-		<tip id="AFX_IDS_SCSIZE" message="Change the window size"/>
-		<tip id="AFX_IDS_SCTASKLIST" message="Activate Task List"/>
+		<tip id="AFX_IDS_SCMINIMIZE" message="Riduce la finestra a icona"/>
+		<tip id="AFX_IDS_SCMOVE" message="Modifica la posizione della finestra"/>
+		<tip id="AFX_IDS_SCNEXTWINDOW" message="Passa alla finestra di documento successiva"/>
+		<tip id="AFX_IDS_SCPREVWINDOW" message="Passa alla finestra di documento precedente"/>
+		<tip id="AFX_IDS_SCRESTORE" message="Ripristina le dimensioni normali della finestra"/>
+		<tip id="AFX_IDS_SCSIZE" message="Modifica le dimensioni della finestra"/>
+		<tip id="AFX_IDS_SCTASKLIST" message="Attiva l'elenco delle attività"/>
 		<tip id="ID_BROWSE_FILES" message="Visualizza i file condivisi dall'utente."/>
 		<tip id="ID_BROWSE_LAUNCH" message="Esplora il profilo e i file condivisi dell'utente selezionato."/>
 		<tip id="ID_BROWSE_PROFILE" message="Esplora il profilo dell'utente."/>
@@ -2433,20 +2433,20 @@
 		<tip id="ID_DOWNLOADS_SHOW_SOURCES" message="Mostra le fonti che non sono correntemente attive."/>
 		<tip id="ID_DOWNLOADS_SOURCES" message="Cerca altre fonti per i download selezionati."/>
 		<tip id="ID_DOWNLOADS_URL" message="Aggiungi una fonte URL al download selezionato..."/>
-		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="Visualizza le revisioni del download selezionato."/>
+		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="Visualizza le recensioni del download selezionato."/>
 		<tip id="ID_HELP_ABOUT" message="Mostra la finestra delle informazioni..."/>
 		<tip id="ID_HELP_CODEC" message="Informazioni sui codec e sui problemi video."/>
-		<tip id="ID_HELP_DIAGNOSTICS" message="Open this fork's guide to the local crash and hang diagnostics."/>
+		<tip id="ID_HELP_DIAGNOSTICS" message="Apri la guida di questo fork alla diagnostica locale di crash e blocchi."/>
 		<tip id="ID_HELP_FAQ" message="Visualizza le FAQ di Shareaza."/>
 		<tip id="ID_HELP_FORUMS" message="Visita il forum di discussioni di Shareaza."/>
 		<tip id="ID_HELP_GUIDE" message="Visita la guida per utenti di Shareaza."/>
-		<tip id="ID_HELP_HOMEPAGE" message="Visit this fork's home page on GitHub."/>
-		<tip id="ID_HELP_ISSUES" message="Report a problem or ask for a feature in this fork's issue tracker on GitHub."/>
+		<tip id="ID_HELP_HOMEPAGE" message="Visita il sito web di questo fork su GitHub."/>
+		<tip id="ID_HELP_ISSUES" message="Segnala un problema o chiedi una nuova funzione nell'issue tracker di questo fork su GitHub."/>
 		<tip id="ID_HELP_ROUTER" message="Visualizza la guida per configurare il tuo router o firewall."/>
 		<tip id="ID_HELP_SECURITY" message="Aiuta il tuo sistema a proteggersi da programmi pericolosi."/>
 		<tip id="ID_HELP_TEST" message="Lancia il test della connessione."/>
-		<tip id="ID_HELP_UPDATE" message="Open this fork's releases page on GitHub."/>
-		<tip id="ID_HELP_VERSION_CHECK" message="Check for new version"/>
+		<tip id="ID_HELP_UPDATE" message="Apri la pagina delle versioni di questo fork su GitHub."/>
+		<tip id="ID_HELP_VERSION_CHECK" message="Controlla la presenza di aggiornamenti"/>
 		<tip id="ID_HELP_WEB_1" message="Visita questo sito web"/>
 		<tip id="ID_HELP_WEB_2" message="Visita questo sito web"/>
 		<tip id="ID_HELP_WEB_3" message="Visita questo sito web"/>
@@ -2458,7 +2458,7 @@
 		<tip id="ID_HITMONITOR_SEARCH" message="Cerca nella rete le parole selezionate."/>
 		<tip id="ID_HOSTCACHE_BT_CACHE" message="Mostra cache host di BitTorrent."/>
 		<tip id="ID_HOSTCACHE_CONNECT" message="Connetti all'host selezionato."/>
-		<tip id="ID_HOSTCACHE_DC_CACHE" message="Show DC++ cached hubs."/>
+		<tip id="ID_HOSTCACHE_DC_CACHE" message="Mostra gli hub DC++ nella cache."/>
 		<tip id="ID_HOSTCACHE_DISCONNECT" message="Disconnetti l'host selezionato."/>
 		<tip id="ID_HOSTCACHE_ED2K_CACHE" message="Mostra i server eDonkey."/>
 		<tip id="ID_HOSTCACHE_ED2K_DOWNLOAD" message="Scarica un file &quot;server.met&quot; di eDonkey..."/>
@@ -2481,7 +2481,7 @@
 		<tip id="ID_LIBRARY_ENQUEUE" message="Aggiungi i file selezionati alla playlist."/>
 		<tip id="ID_LIBRARY_EXPLORE" message="Apri le cartelle selezionate."/>
 		<tip id="ID_LIBRARY_EXPORT_COLLECTION" message="Esporta la cartella album selezionata a file di collezione..."/>
-		<tip id="ID_LIBRARY_FILE_REBUILD" message="Rebuild metadata and hashes for the selected file(s)."/>
+		<tip id="ID_LIBRARY_FILE_REBUILD" message="Ricostruisci i metadata e gli hash dei file selezionati."/>
 		<tip id="ID_LIBRARY_FOLDER_DELETE" message="Elimina la cartella album selezionata."/>
 		<tip id="ID_LIBRARY_FOLDER_DOWNLOAD" message="Scarica tutti i file nella collezione selezionata."/>
 		<tip id="ID_LIBRARY_FOLDER_ENQUEUE" message="Aggiungi ogni file della cartella selezionata nella playlist."/>
@@ -2537,7 +2537,7 @@
 		<tip id="ID_MEDIA_PAUSE" message="Sospendi il file multimediale." tip="Pausa"/>
 		<tip id="ID_MEDIA_PLAY" message="Avvia l'esecuzione del file multimediale." tip="Play"/>
 		<tip id="ID_MEDIA_PLAYLIST" message="Mostra o nascondi l'editor della playlist."/>
-		<tip id="ID_MEDIA_POSITION" message="Vai a una posizione nel file multimediale." tip="Seek"/>
+		<tip id="ID_MEDIA_POSITION" message="Vai a una posizione nel file multimediale." tip="Posizione"/>
 		<tip id="ID_MEDIA_PREVIOUS" message="Passa al file precedente nella playlist corrente." tip="File precedente"/>
 		<tip id="ID_MEDIA_PROPERTIES" message="Visualizza e modifica le proprietà dei file selezionati."/>
 		<tip id="ID_MEDIA_RANDOM" message="Attiva la modalità di riproduzione casuale nella playlist corrente."/>
@@ -2559,7 +2559,7 @@
 		<tip id="ID_MEDIA_VOLUME" message="Regola il volume audio." tip="Volume"/>
 		<tip id="ID_MEDIA_ZOOM" message="Regola le proporzioni e lo zoom del video."/>
 		<tip id="ID_MONITOR_CLOSE" message="Chiudi la finestra monitor."/>
-		<tip id="ID_MUSICBRAINZ_ALBUMS" message="Look at all albums for this artist."/>
+		<tip id="ID_MUSICBRAINZ_ALBUMS" message="Visualizza tutti gli album di questo artista."/>
 		<tip id="ID_MUSICBRAINZ_MATCHES" message="Cerca album corrispondenti al file selezionato."/>
 		<tip id="ID_NEIGHBOURS_CHAT" message="Avvia una sessione di chat con l'utente selezionato."/>
 		<tip id="ID_NEIGHBOURS_COPY" message="Copia un URI per accedere all'host selezionato."/>
@@ -2570,28 +2570,28 @@
 		<tip id="ID_NEIGHBOURS_VIEW_OUTGOING" message="Apri una nuova finestra di monitoraggio dei trasferimenti pacchetti in uscita di questo host."/>
 		<tip id="ID_NETWORK_AUTO_CLOSE" message="Chiudi automaticamente Shareaza quando i trasferimenti sono stati completati."/>
 		<tip id="ID_NETWORK_BROWSE_TO" message="Esplora un utente, mostrando il suo profilo e i file condivisi..."/>
-		<tip id="ID_NETWORK_BT" message="Connect to the BitTorrent network."/>
-		<tip id="ID_NETWORK_CHAT_TO" message="Open a chat session with a user..."/>
+		<tip id="ID_NETWORK_BT" message="Connetti alla rete BitTorrent."/>
+		<tip id="ID_NETWORK_CHAT_TO" message="Apri una sessione di chat con un utente..."/>
 		<tip id="ID_NETWORK_CONNECT" message="Connetti alle reti selezionate."/>
 		<tip id="ID_NETWORK_CONNECT_TO" message="Connetti manualmente ad un host..."/>
-		<tip id="ID_NETWORK_DC" message="Connect to the DC++ network."/>
+		<tip id="ID_NETWORK_DC" message="Connetti alla rete DC++."/>
 		<tip id="ID_NETWORK_DISCONNECT" message="Disconnetti da tutte le reti, ciò fermerà anche tutti i download e gli upload."/>
 		<tip id="ID_NETWORK_ED2K" message="Connetti alla rete eDonkey."/>
 		<tip id="ID_NETWORK_EXIT" message="Esci da Shareaza"/>
 		<tip id="ID_NETWORK_G1" message="Connetti alla rete Gnutella originale."/>
 		<tip id="ID_NETWORK_G2" message="Connetti alla rete Gnutella2 (consigliato)."/>
 		<tip id="ID_NETWORK_SEARCH" message="Inizia una nuova ricerca nella rete..."/>
-		<tip id="ID_NEXT_PANE" message="Switch to the next window pane" tip="Riquadro successivo"/>
-		<tip id="ID_OPEN_DOWNLOADS_FOLDER" message="Open my folder of completed Downloads"/>
+		<tip id="ID_NEXT_PANE" message="Passa al riquadro successivo della finestra" tip="Riquadro successivo"/>
+		<tip id="ID_OPEN_DOWNLOADS_FOLDER" message="Apri la cartella dei download completati"/>
 		<tip id="ID_PREV_PANE" message="Torna al riquadro precedente della finestra" tip="Riquadro precedente"/>
-		<tip id="ID_PATH_COPY" message="Copy this path to clipboard."/>
-		<tip id="ID_PATH_EXPLORE" message="Explore this path."/>
+		<tip id="ID_PATH_COPY" message="Copia questo percorso negli appunti."/>
+		<tip id="ID_PATH_EXPLORE" message="Esplora questo percorso."/>
 		<tip id="ID_SCHEDULER_ACTIVATE" message="Attiva le attività selezionate nella lista."/>
-		<tip id="ID_SCHEDULER_ADD" message="Adds a new task to scheduler list."/>
+		<tip id="ID_SCHEDULER_ADD" message="Aggiunge una nuova attività alla lista."/>
 		<tip id="ID_SCHEDULER_DEACTIVATE" message="Disattiva le attività selezionate."/>
 		<tip id="ID_SCHEDULER_EDIT" message="Modifica l'attività selezionata..."/>
 		<tip id="ID_SCHEDULER_REMOVE" message="Rimuove le attività selezionate dalla lista."/>
-		<tip id="ID_SCHEDULER_REMOVE_ALL" message="Removes all scheduled tasks."/>
+		<tip id="ID_SCHEDULER_REMOVE_ALL" message="Rimuove tutte le attività pianificate."/>
 		<tip id="ID_SEARCH_CHAT" message="Avvia una sessione di chat con l'utente selezionato."/>
 		<tip id="ID_SEARCH_CLEAR" message="Cancella i risultati della ricerca."/>
 		<tip id="ID_SEARCH_COLUMNS" message="Seleziona le colonne metadata da mostrare..."/>
@@ -2628,13 +2628,13 @@
 		<tip id="ID_SECURITY_RESET" message="Azzera il conteggio delle richieste nelle regole selezionate."/>
 		<tip id="ID_SECURITY_UPDATE_LISTS" message="Scarica ora le liste IP selezionate, o tutte quelle attive se nessuna è selezionata."/>
 		<tip id="ID_SYSTEM_CLEAR" message="Azzera il log di stato."/>
-		<tip id="ID_SYSTEM_COPY" message="Copy selected line(s) of status log."/>
+		<tip id="ID_SYSTEM_COPY" message="Copia le righe selezionate del log di stato."/>
 		<tip id="ID_SYSTEM_TIMESTAMP" message="Registra un orario per ciascuna linea."/>
 		<tip id="ID_SYSTEM_VERBOSE" message="Mostra il log dettagliato delle attività di sistema."/>
 		<tip id="ID_SYSTEM_VERBOSE_DEBUG" message="Mostra tutto."/>
 		<tip id="ID_SYSTEM_VERBOSE_ERROR" message="Mostra solo gli errori."/>
 		<tip id="ID_SYSTEM_VERBOSE_INFO" message="Mostra i messaggi informativi e di livello superiore."/>
-		<tip id="ID_SYSTEM_VERBOSE_NOTICE" message="Display notices and above."/>
+		<tip id="ID_SYSTEM_VERBOSE_NOTICE" message="Mostra le notifiche e i messaggi di livello superiore."/>
 		<tip id="ID_SYSTEM_VERBOSE_WARNING" message="Mostra gli avvisi e i messaggi di livello superiore."/>
 		<tip id="ID_TAB_CONNECT" message="Connetti o disconnetti dalla rete."/>
 		<tip id="ID_TAB_HOME" message="Vai alla pagina iniziale di Shareaza"/>
@@ -2696,7 +2696,7 @@
 		<tip id="ID_VIEW_WINDOWED" message="Utilizza Shareaza nella modalità a finestre."/>
 		<tip id="ID_WEBSERVICES_LIST" message="Scegli il servizio web per avere maggiori informazioni sul file selezionato."/>
 		<tip id="ID_WEBSERVICES_MUSICBRAINZ" message="Cerca brani dello stesso artista utilizzando il servizio MusicBrainz."/>
-		<tip id="ID_WINDOW_ARRANGE" message="Arrange icons at the bottom of the window" tip="Arrange Icons"/>
+		<tip id="ID_WINDOW_ARRANGE" message="Disponi le icone nella parte inferiore della finestra" tip="Disponi icone"/>
 		<tip id="ID_WINDOW_CASCADE" message="Espandi tutte le finestre aperte fino a riempire lo schermo."/>
 		<tip id="ID_WINDOW_MONITOR" message="Mostra o nascondi il monitor di banda."/>
 		<tip id="ID_WINDOW_NAVBAR" message="Mostra o nascondi la barra di navigazione."/>
@@ -2740,7 +2740,7 @@
 		<string id="WINDOW_SEARCHPAD" value="Cerca"/>
 		<string id="WINDOW_HELP" value="Aiuto di Shareaza"/>
 		<string id="WINDOW_IRC" value="Chat di Shareaza"/>
-		<string id="WINDOW_SCHEDULER" value="Scheduler"/>
+		<string id="WINDOW_SCHEDULER" value="Pianificazione"/>
 		<string id="7000" value="Sei sicuro di voler cancellare questo filtro ?"/>
 		<string id="7001" value="&amp;Schemi"/>
 		<string id="7002" value="Valori multipli"/>
@@ -2780,8 +2780,8 @@
 		<string id="8096" value="Quest'area mostra ulteriori informazioni sui file selezionati."/>
 		<string id="8097" value="È disponibile una sola fonte (%s)."/>
 		<string id="8098" value="Sono disponibili %i fonti (%s)."/>
-		<string id="8099" value="C'è una revisione."/>
-		<string id="8100" value="Ci sono %i revisioni."/>
+		<string id="8099" value="C'è una recensione."/>
+		<string id="8100" value="Ci sono %i recensioni."/>
 		<string id="8101" value="%s scrive:"/>
 		<string id="8102" value="%s valutazioni su questo file:"/>
 		<string id="8103" value="Clicca per avere un'anteprima"/>
@@ -2829,7 +2829,7 @@
 		<string id="8178" value="Che tipo di file è?"/>
 		<string id="8179" value="(Cancella parole ricercate)"/>
 		<string id="8180" value="La dimens. del file deve essere"/>
-		<string id="8181" value=" to (size from xx TO xx)"/>
+		<string id="8181" value=" a"/>
 		<string id="8208" value="Shareaza sta calcolando l'hash per %Iu file:"/>
 		<string id="8223" value="%i giorni e %i ore"/>
 		<string id="8224" value="Shareaza sta scaricando:"/>
@@ -2850,7 +2850,7 @@
 		<string id="8240" value="Shareaza sta spostando il download:"/>
 		<string id="8241" value="Shareaza sta verificando il download alla ricerca di eventuali errori:"/>
 		<string id="8243" value="Rapporto di upload:"/>
-		<string id="8244" value="Numero di revisioni:"/>
+		<string id="8244" value="Numero di recensioni:"/>
 		<string id="8288" value="Libreria di Shareaza"/>
 		<string id="8289" value="Esplorazione "/>
 		<string id="8290" value="Esplorazione del contenuto di %i cartelle"/>
@@ -2902,7 +2902,7 @@
 		<string id="8345" value="Questa fonte offre un'anteprima"/>
 		<string id="8346" value="Almeno una fonte di questo file offre un'anteprima"/>
 		<string id="8347" value="Puoi esplorare i file di questa fonte"/>
-		<string id="12999" value="Client %s has a prohibited user agent &quot;%s&quot;, banning."/>
+		<string id="12999" value="Il client %s ha uno user agent vietato &quot;%s&quot;, ban in corso."/>
 		<string id="13000" value="Sei sicuro di voler cancellare le regole di sicurezza selezionate?  Ciò non può essere annullato."/>
 		<string id="13001" value="File condivisi su internet"/>
 		<string id="16063" value="La mappatura delle porta UPnP è fallita dopo 10 tentativi."/>
@@ -3120,7 +3120,7 @@
 		<string id="16375" value="Parziali"/>
 		<string id="16376" value="Tutti i file"/>
 		<string id="16377" value="Guardia HTTP"/>
-		<string id="16378" value="Host &quot;%s&quot; sent a 416, without providing available ranges. Closing connection."/>
+		<string id="16378" value="L'host &quot;%s&quot; ha inviato un 416 senza indicare gli intervalli disponibili. Chiusura della connessione."/>
 		<string id="16379" value="File della libreria"/>
 		<string id="16380" value="Guardia DC++"/>
 		<string id="16381" value="Le liste IP e le regole di sicurezza non si applicano al download dell'aggiornamento: connessione a %s."/>
@@ -3276,9 +3276,9 @@
 		<string id="17041" value="Impossibile inviare un messaggio, la connessione non è stata ancora stabilita."/>
 		<string id="17042" value="Non hai ancora compilato il tuo profilo utente. Devi provvedere a compilarlo prima di iniziare una sessione di chat con gli altri utenti.\n\nDesideri compilare il tuo profilo ora?"/>
 		<string id="17043" value="Concessa priorità in upload all'host %s."/>
-		<string id="17044" value="Solve this CAPTCHA please:"/>
-		<string id="17045" value="Wrong CAPTCHA."/>
-		<string id="17046" value="CAPTCHA accepted."/>
+		<string id="17044" value="Risolvi questo CAPTCHA:"/>
+		<string id="17045" value="CAPTCHA errato."/>
+		<string id="17046" value="CAPTCHA accettato."/>
 		<string id="17100" value="Gnutella: Connessione Peer-a-Peer"/>
 		<string id="17101" value="Gnutella: Connessione Leaf-a-Ultrapeer"/>
 		<string id="17102" value="Gnutella: Connessione Ultrapeer-a-Leaf"/>
@@ -3396,7 +3396,7 @@
 		<string id="18512" value="Sei sicuro di voler annullare questo download conservando i file incompleti?"/>
 		<string id="18513" value="Hai inserito un valore hash %s, ma non è valido. Controllalo e riprova."/>
 		<string id="18514" value="Hai inserito un valore hash %s diverso da quello attualmente associato a questo download. Sei sicuro di voler modificare l'hash %s ora?"/>
-		<string id="18515" value="The selected download item currently has some Task attached, please wait and do it later."/>
+		<string id="18515" value="Il download selezionato ha un'operazione in corso. Attendi e riprova più tardi."/>
 		<string id="19000" value="Accesso remoto è disabilitato."/>
 		<string id="19001" value="Devi scegliere un nome utente e password."/>
 		<string id="19002" value="Impossibile accettare connessioni, URL non disponibile."/>
@@ -3406,7 +3406,7 @@
 		<string id="20000" value="Nessuna URN disponibile"/>
 		<string id="20001" value="Chiudi"/>
 		<string id="20002" value="di"/>
-		<string id="20003" value="Changing language requires application restart.\nRestart now?"/>
+		<string id="20003" value="Il cambio di lingua richiede il riavvio dell'applicazione.\nRiavviare ora?"/>
 		<string id="20005" value="No"/>
 		<string id="20006" value="Sì"/>
 		<string id="20007" value="Auto"/>
@@ -3478,29 +3478,29 @@
 		<string id="20242" value="Riprova"/>
 		<string id="20243" value="Continua"/>
 		<string id="20244" value="&amp;Ricorda le mie impostazioni la prossima volta"/>
-		<string id="20245" value="New Folder"/>
-		<string id="20246" value="Command-line options:\n\n-tray : Disable startup splash screen and send application to tray\n-nosplash : Disable startup splash screen\n-nowarn : Disable alpha (daily builds) version warning dialog\n-wait : Wait for other application instance exit\n\nInterface modes:\n\n-basic : Start application in Basic interface mode\n-tabbed : Start application in Tabbed interface mode\n-windowed : Start application in Windowed interface mode\n\nSystem options:\n\n-RegServer : Register internal components for everyone\n-UnRegServer : Un-register internal components for everyone\n-RegServerPerUser : Register internal components for current user\n-UnRegServerPerUser : Un-register internal components for current user"/>
-		<string id="20247" value="Failed to load metadata schemas. Please reinstall application."/>
+		<string id="20245" value="Nuova cartella"/>
+		<string id="20246" value="Opzioni della riga di comando:\n\n-tray : Non mostra la schermata iniziale e avvia l'applicazione nell'area di notifica\n-nosplash : Non mostra la schermata iniziale\n-nowarn : Non mostra l'avviso per le versioni alpha (build giornaliere)\n-wait : Attende la chiusura di un'altra istanza dell'applicazione\n\nModalità di interfaccia:\n\n-basic : Avvia l'applicazione in modalità normale\n-tabbed : Avvia l'applicazione in modalità a tabelle\n-windowed : Avvia l'applicazione in modalità a finestre\n\nOpzioni di sistema:\n\n-RegServer : Registra i componenti interni per tutti gli utenti\n-UnRegServer : Annulla la registrazione dei componenti interni per tutti gli utenti\n-RegServerPerUser : Registra i componenti interni per l'utente corrente\n-UnRegServerPerUser : Annulla la registrazione dei componenti interni per l'utente corrente"/>
+		<string id="20247" value="Impossibile caricare gli schemi dei metadata. Reinstalla l'applicazione."/>
 		<string id="20248" value="Hai selezionato %u file. Sei sicuro?"/>
-		<string id="20249" value="Off"/>
-		<string id="20250" value="Low"/>
+		<string id="20249" value="Non scaricare"/>
+		<string id="20250" value="Bassa"/>
 		<string id="20251" value="Normale"/>
-		<string id="20252" value="High"/>
-		<string id="20253" value="Skin load error: %s. Element: %s"/>
-		<string id="20254" value="Loading skin: %s"/>
-		<string id="20255" value="Are you sure you want to remove all scheduled tasks? This cannot be undone."/>
+		<string id="20252" value="Alta"/>
+		<string id="20253" value="Errore nel caricamento della skin: %s. Elemento: %s"/>
+		<string id="20254" value="Caricamento della skin: %s"/>
+		<string id="20255" value="Sei sicuro di voler rimuovere tutte le attività pianificate? L'operazione non può essere annullata."/>
 		<string id="20256" value="Sistema: avvia Shareaza"/>
-		<string id="20257" value="Bandwidth: Full Speed"/>
-		<string id="20258" value="Bandwidth: Reduced Speed"/>
-		<string id="20259" value="Bandwidth: Stop"/>
-		<string id="20260" value="System: Exit Shareaza"/>
-		<string id="20261" value="System: Disconnect Dial-up Connection"/>
-		<string id="20262" value="System: Turn Off the Computer"/>
+		<string id="20257" value="Banda: velocità massima"/>
+		<string id="20258" value="Banda: velocità ridotta"/>
+		<string id="20259" value="Banda: ferma i trasferimenti"/>
+		<string id="20260" value="Sistema: chiudi Shareaza"/>
+		<string id="20261" value="Sistema: chiudi la connessione remota"/>
+		<string id="20262" value="Sistema: spegni il computer"/>
 		<string id="20263" value="Attivo"/>
 		<string id="20264" value="Inattivo"/>
-		<string id="20265" value="Done"/>
-		<string id="20266" value="Waiting..."/>
-		<string id="20267" value="No Tasks Currently Scheduled"/>
+		<string id="20265" value="Completato"/>
+		<string id="20266" value="In attesa..."/>
+		<string id="20267" value="Nessuna attività pianificata"/>
 		<string id="20268" value="Cartella dei file completati"/>
 		<string id="20269" value="Cartella dei file incompleti temporanei"/>
 		<string id="20270" value="Salva torrent qui"/>
@@ -3726,7 +3726,7 @@
 			<control caption="Cartella dei file completati"/>
 			<control/>
 			<control/>
-			<control caption="Scan every completed file with AntiVirus"/>
+			<control caption="Controlla ogni file completato con l'antivirus"/>
 			<control caption="Seleziona antivirus:"/>
 			<control/>
 			<control caption="Numero di download"/>
@@ -3867,9 +3867,9 @@
 			<control caption="Scarica la lista dei server eDonkey dal web:"/>
 		</dialog>
 		<dialog name="CBitTorrentSettingsPage" cookie="BuBuBuEdmsEdmsBuEdmsBuBuCoBuEdBuEdBuBuBuStStStStBu" caption="BitTorrent">
-			<control caption="Always connect to BitTorrent"/>
-			<control caption="Connect to BitTorrent today"/>
-			<control caption="Enable BitTorrent DHT"/>
+			<control caption="Connetti sempre a BitTorrent"/>
+			<control caption="Connetti a BitTorrent oggi"/>
+			<control caption="Abilita la DHT di BitTorrent"/>
 			<control/>
 			<control/>
 			<control/>
@@ -3884,7 +3884,7 @@
 			<control/>
 			<control/>
 			<control/>
-			<control caption="_BitTorrent Network:"/>
+			<control caption="Rete _BitTorrent:"/>
 			<control caption="_Connessioni di download:"/>
 			<control caption="Salva torrent qui"/>
 			<control caption="Torrent in contemporanea"/>
@@ -4273,11 +4273,11 @@
 			<control/>
 			<control/>
 		</dialog>
-		<dialog name="CFileCommentsPage" cookie="StStCoStEdEd" caption="La mia revisione">
+		<dialog name="CFileCommentsPage" cookie="StStCoStEdEd" caption="La mia recensione">
 			<control caption="Le mia valutazione"/>
 			<control caption="Valuto questo file:"/>
 			<control caption="(Nessuna valutazione)|Falso/Corrotto/Fuorviante|Scarso|Medio|Buono|Molto buono|Eccellente"/>
-			<control caption="Le mie osservazioni e commenti"/>
+			<control caption="La mia recensione e i miei commenti"/>
 			<control/>
 			<control/>
 		</dialog>
@@ -4671,7 +4671,7 @@
 			<control caption="Rimanda i controlli di 31 giorni"/>
 			<control caption="Non aggiornare"/>
 		</dialog>
-		<dialog name="CDownloadReviewDlg" cookie="BuSyEd" caption="Revisioni download">
+		<dialog name="CDownloadReviewDlg" cookie="BuSyEd" caption="Recensioni del download">
 			<control caption="OK"/>
 			<control/>
 			<control/>
@@ -4706,9 +4706,9 @@
 			<control caption="eDonkey"/>
 			<control caption="DC++"/>
 			<control caption="BitTorrent"/>
-			<control caption="Select the event type:"/>
-			<control caption="% of _download under limit"/>
-			<control caption="% of _upload under limit"/>
+			<control caption="Seleziona il tipo di evento:"/>
+			<control caption="% del _download sotto il limite"/>
+			<control caption="% dell'_upload sotto il limite"/>
 			<control caption="Reti"/>
 			<control caption="Banda"/>
 		</dialog>
@@ -4844,7 +4844,7 @@
 			<column from="Filename" to="Nome file"/>
 			<column from="Size" to="Dim."/>
 			<column from="Status" to="Stato"/>
-			<column from="Priority" to="Priority"/>
+			<column from="Priority" to="Priorità"/>
 		</list>
 		<list name="CTorrentTrackerList">
 			<column from="Tracker" to="Tracker"/>

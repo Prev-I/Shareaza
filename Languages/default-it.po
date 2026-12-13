@@ -35,7 +35,7 @@ msgstr "http://shareaza.sourceforge.net/"
 
 #: manifest-email
 msgid "(author e-mail)"
-msgstr ""
+msgstr "(e-mail dell'autore)"
 
 #: manifest-version
 msgid "(shareaza version)"
@@ -348,7 +348,7 @@ msgstr "Disconnetti da IRC"
 
 #: button;id_irc_settings button;id_neighbours_settings
 msgid "Settings"
-msgstr "Settings"
+msgstr "Impostazioni"
 
 #: tip;id_irc_settings
 msgid "Configure IRC Settings"
@@ -423,27 +423,27 @@ msgstr "Esporta Lista"
 
 #: button;id_scheduler_edit
 msgid "Edit Task"
-msgstr ""
+msgstr "Modifica attività"
 
 #: button;id_scheduler_activate
 msgid "Activate"
-msgstr ""
+msgstr "Attiva"
 
 #: button;id_scheduler_deactivate
 msgid "Deactivate"
-msgstr ""
+msgstr "Disattiva"
 
 #: button;id_scheduler_add
 msgid "Add Task"
-msgstr ""
+msgstr "Aggiungi attività"
 
 #: button;id_scheduler_remove
 msgid "Remove Task"
-msgstr ""
+msgstr "Rimuovi attività"
 
 #: button;id_scheduler_remove_all
 msgid "Remove All"
-msgstr ""
+msgstr "Rimuovi tutte"
 
 #: button;id_hitmonitor_search
 msgid "Requery"
@@ -576,13 +576,13 @@ msgstr "Connetti a _eDonkey"
 #: cmainwnd.tabbed;9;10;item;id_network_dc
 #: cmainwnd.windowed;18;19;item;id_network_dc
 msgid "Connect to _DC++"
-msgstr "Connect to _DC++"
+msgstr "Connetti a _DC++"
 
 #: cmainwnd.basic;1;2;item;id_network_bt
 #: cmainwnd.tabbed;9;10;item;id_network_bt
 #: cmainwnd.windowed;18;19;item;id_network_bt
 msgid "Connect to _BitTorrent"
-msgstr ""
+msgstr "Connetti a _BitTorrent"
 
 #: cmainwnd.basic;1;item;id_network_auto_close
 #: cmainwnd.tabbed;9;item;id_network_auto_close
@@ -715,7 +715,7 @@ msgstr "Servizi di connessione"
 #: chomewnd.basic;27;item;id_view_scheduler
 #: chomewnd.tabbed;item;id_view_scheduler
 msgid "Sch_eduler"
-msgstr ""
+msgstr "Pianifica_zione"
 
 #: cmainwnd.basic;3;item;id_view_basic cmainwnd.windowed;20;item;id_view_basic
 msgid "_Basic Mode"
@@ -818,7 +818,7 @@ msgstr "Guida per _codec"
 #: cmainwnd.tabbed;15;16;item;id_help_diagnostics
 #: cmainwnd.windowed;23;24;item;id_help_diagnostics
 msgid "_Diagnostics guide (this fork)"
-msgstr ""
+msgstr "Guida alla _diagnostica (questo fork)"
 
 #: cmainwnd.basic;6;8 cmainwnd.tabbed;15;17 cmainwnd.windowed;23;25
 msgid "_Websites"
@@ -828,19 +828,19 @@ msgstr "_Siti web"
 #: cmainwnd.tabbed;15;17;item;id_help_homepage
 #: cmainwnd.windowed;23;25;item;id_help_homepage
 msgid "_Home page (this fork)"
-msgstr ""
+msgstr "_Sito web (questo fork)"
 
 #: cmainwnd.basic;6;8;item;id_help_update
 #: cmainwnd.tabbed;15;17;item;id_help_update
 #: cmainwnd.windowed;23;25;item;id_help_update
 msgid "_Releases (this fork)"
-msgstr ""
+msgstr "_Versioni (questo fork)"
 
 #: cmainwnd.basic;6;8;item;id_help_issues
 #: cmainwnd.tabbed;15;17;item;id_help_issues
 #: cmainwnd.windowed;23;25;item;id_help_issues
 msgid "Report a _problem (this fork's issue tracker)"
-msgstr ""
+msgstr "Segnala un _problema (issue tracker di questo fork)"
 
 #: cmainwnd.basic;6;8;item;id_help_forums
 #: cmainwnd.tabbed;15;17;item;id_help_forums
@@ -889,7 +889,7 @@ msgstr "Esplora utente..."
 #: cmainwnd.tabbed;9;item;id_network_chat_to
 #: cmainwnd.windowed;18;item;id_network_chat_to
 msgid "Chat to _User..."
-msgstr ""
+msgstr "Chatta con un _utente..."
 
 #: cmainwnd.tabbed;11;item;id_tab_transfers
 #: cmainwnd.view.tabbed;item;id_tab_transfers
@@ -905,7 +905,7 @@ msgstr "Sis_tema"
 
 #: cmainwnd.tabbed;11;12;item;id_tab_irc
 msgid "IR_C"
-msgstr ""
+msgstr "Ch_at IRC"
 
 #: cmainwnd.tabbed;11;12;item;id_view_traffic
 #: cmainwnd.windowed;20;item;id_view_traffic
@@ -1269,7 +1269,7 @@ msgstr "Anteprima r_emota"
 #: cdownloadswnd.download.basic;item;id_downloads_view_reviews
 #: cdownloadswnd.download;item;id_downloads_view_reviews
 msgid "_View Reviews"
-msgstr "_Visualizza revisioni"
+msgstr "Visualizza _recensioni"
 
 #: cdownloadswnd.download.basic;item;id_downloads_resume
 #: cdownloadswnd.download;item;id_downloads_resume
@@ -1839,7 +1839,7 @@ msgstr "_DC++"
 
 #: cneighbourswnd;59;item;id_network_bt
 msgid "_BitTorrent"
-msgstr ""
+msgstr "_BitTorrent"
 
 #: cneighbourswnd;60
 msgid "_Monitor"
@@ -1923,23 +1923,23 @@ msgstr "A_ttiva"
 
 #: cschedulerwnd;item;id_scheduler_add
 msgid "_Add Scheduled Task"
-msgstr ""
+msgstr "_Aggiungi attività pianificata"
 
 #: cschedulerwnd;item;id_scheduler_activate
 msgid "A_ctivate"
-msgstr ""
+msgstr "Atti_va"
 
 #: cschedulerwnd;item;id_scheduler_deactivate
 msgid "_Deactivate"
-msgstr ""
+msgstr "_Disattiva"
 
 #: cschedulerwnd;item;id_scheduler_edit
 msgid "_Edit"
-msgstr ""
+msgstr "_Modifica"
 
 #: cschedulerwnd;item;id_scheduler_remove_all
 msgid "Remove Al_l"
-msgstr ""
+msgstr "Rimuovi _tutte"
 
 #: cdiscoverywnd;item;id_discovery_query
 msgid "_Query Now"
@@ -2040,7 +2040,7 @@ msgstr "_Versione"
 
 #: circuserlist;63;item;id_irc_browse
 msgid "_Browse"
-msgstr ""
+msgstr "_Esplora"
 
 #: circuserlist;64
 msgid "Control"
@@ -3162,11 +3162,11 @@ msgstr "Pronto"
 
 #: message;afx_ids_mdichild
 msgid "Activate this window"
-msgstr ""
+msgstr "Attiva questa finestra"
 
 #: message;afx_ids_preview_close
 msgid "Close print preview mode"
-msgstr ""
+msgstr "Chiude la modalità di anteprima di stampa"
 
 #: tip;afx_ids_preview_close
 msgid "Cancel Preview"
@@ -3182,31 +3182,31 @@ msgstr "Ingrandisce la finestra a schermo intero"
 
 #: message;afx_ids_scminimize
 msgid "Reduce the window to an icon"
-msgstr ""
+msgstr "Riduce la finestra a icona"
 
 #: message;afx_ids_scmove
 msgid "Change the window position"
-msgstr ""
+msgstr "Modifica la posizione della finestra"
 
 #: message;afx_ids_scnextwindow
 msgid "Switch to the next document window"
-msgstr ""
+msgstr "Passa alla finestra di documento successiva"
 
 #: message;afx_ids_scprevwindow
 msgid "Switch to the previous document window"
-msgstr ""
+msgstr "Passa alla finestra di documento precedente"
 
 #: message;afx_ids_screstore
 msgid "Restore the window to normal size"
-msgstr ""
+msgstr "Ripristina le dimensioni normali della finestra"
 
 #: message;afx_ids_scsize
 msgid "Change the window size"
-msgstr ""
+msgstr "Modifica le dimensioni della finestra"
 
 #: message;afx_ids_sctasklist
 msgid "Activate Task List"
-msgstr ""
+msgstr "Attiva l'elenco delle attività"
 
 #: message;id_browse_files
 msgid "View the user's shared files"
@@ -3490,7 +3490,7 @@ msgstr "Aggiungi una fonte URL al download selezionato..."
 
 #: message;id_downloads_view_reviews
 msgid "View reviews for the selected download."
-msgstr "Visualizza le revisioni del download selezionato."
+msgstr "Visualizza le recensioni del download selezionato."
 
 #: message;id_help_about
 msgid "Display the Shareaza about dialog..."
@@ -3502,7 +3502,7 @@ msgstr "Informazioni sui codec e sui problemi video."
 
 #: message;id_help_diagnostics
 msgid "Open this fork's guide to the local crash and hang diagnostics."
-msgstr ""
+msgstr "Apri la guida di questo fork alla diagnostica locale di crash e blocchi."
 
 #: message;id_help_faq
 msgid "View the Shareaza FAQ."
@@ -3518,11 +3518,11 @@ msgstr "Visita la guida per utenti di Shareaza."
 
 #: message;id_help_homepage
 msgid "Visit this fork's home page on GitHub."
-msgstr ""
+msgstr "Visita il sito web di questo fork su GitHub."
 
 #: message;id_help_issues
 msgid "Report a problem or ask for a feature in this fork's issue tracker on GitHub."
-msgstr ""
+msgstr "Segnala un problema o chiedi una nuova funzione nell'issue tracker di questo fork su GitHub."
 
 #: message;id_help_router
 msgid "Get help configuring your router or firewall."
@@ -3538,11 +3538,11 @@ msgstr "Lancia il test della connessione."
 
 #: message;id_help_update
 msgid "Open this fork's releases page on GitHub."
-msgstr ""
+msgstr "Apri la pagina delle versioni di questo fork su GitHub."
 
 #: message;id_help_version_check
 msgid "Check for new version"
-msgstr ""
+msgstr "Controlla la presenza di aggiornamenti"
 
 #: message;id_help_web_1 message;id_help_web_2 message;id_help_web_3
 #: message;id_help_web_4 message;id_help_web_5 message;id_help_web_6
@@ -3571,7 +3571,7 @@ msgstr "Connetti all'host selezionato."
 
 #: message;id_hostcache_dc_cache
 msgid "Show DC++ cached hubs."
-msgstr "Show DC++ cached hubs."
+msgstr "Mostra gli hub DC++ nella cache."
 
 #: message;id_hostcache_disconnect
 msgid "Disconnect from the selected neighbour(s)."
@@ -3663,7 +3663,7 @@ msgstr "Esporta la cartella album selezionata a file di collezione..."
 
 #: message;id_library_file_rebuild
 msgid "Rebuild metadata and hashes for the selected file(s)."
-msgstr ""
+msgstr "Ricostruisci i metadata e gli hash dei file selezionati."
 
 #: message;id_library_folder_download
 msgid "Download all files in the selected collection."
@@ -3911,7 +3911,7 @@ msgstr "Vai a una posizione nel file multimediale."
 
 #: tip;id_media_position
 msgid "Seek"
-msgstr ""
+msgstr "Posizione"
 
 #: message;id_media_previous
 msgid "Skip back to the previous file in the current playlist."
@@ -3999,7 +3999,7 @@ msgstr "Regola il volume audio."
 
 #: tip;id_media_volume
 msgid "Volume"
-msgstr ""
+msgstr "Volume"
 
 #: message;id_media_zoom
 msgid "Adjust video zoom and aspect ratio settings."
@@ -4011,7 +4011,7 @@ msgstr "Chiudi la finestra monitor."
 
 #: message;id_musicbrainz_albums
 msgid "Look at all albums for this artist."
-msgstr ""
+msgstr "Visualizza tutti gli album di questo artista."
 
 #: message;id_musicbrainz_matches
 msgid "Search for albums matching the selected file."
@@ -4056,11 +4056,11 @@ msgstr "Esplora un utente, mostrando il suo profilo e i file condivisi..."
 
 #: message;id_network_bt
 msgid "Connect to the BitTorrent network."
-msgstr ""
+msgstr "Connetti alla rete BitTorrent."
 
 #: message;id_network_chat_to
 msgid "Open a chat session with a user..."
-msgstr ""
+msgstr "Apri una sessione di chat con un utente..."
 
 #: message;id_network_connect
 msgid "Connect to selected networks."
@@ -4072,7 +4072,7 @@ msgstr "Connetti manualmente ad un host..."
 
 #: message;id_network_dc
 msgid "Connect to the DC++ network."
-msgstr "Connect to the DC++ network."
+msgstr "Connetti alla rete DC++."
 
 #: message;id_network_disconnect
 msgid "Disconnect from all networks, this will also stop all downloads and uploads."
@@ -4100,7 +4100,7 @@ msgstr "Inizia una nuova ricerca nella rete..."
 
 #: message;id_next_pane
 msgid "Switch to the next window pane"
-msgstr ""
+msgstr "Passa al riquadro successivo della finestra"
 
 #: tip;id_next_pane
 msgid "Next Pane"
@@ -4108,7 +4108,7 @@ msgstr "Riquadro successivo"
 
 #: message;id_open_downloads_folder
 msgid "Open my folder of completed Downloads"
-msgstr ""
+msgstr "Apri la cartella dei download completati"
 
 #: message;id_prev_pane
 msgid "Switch back to the previous window pane"
@@ -4120,11 +4120,11 @@ msgstr "Riquadro precedente"
 
 #: message;id_path_copy
 msgid "Copy this path to clipboard."
-msgstr ""
+msgstr "Copia questo percorso negli appunti."
 
 #: message;id_path_explore
 msgid "Explore this path."
-msgstr ""
+msgstr "Esplora questo percorso."
 
 #: message;id_scheduler_activate
 msgid "Activates selected task(s) from the list."
@@ -4132,7 +4132,7 @@ msgstr "Attiva le attività selezionate nella lista."
 
 #: message;id_scheduler_add
 msgid "Adds a new task to scheduler list."
-msgstr ""
+msgstr "Aggiunge una nuova attività alla lista."
 
 #: message;id_scheduler_deactivate
 msgid "Deactivates selected tasks."
@@ -4148,7 +4148,7 @@ msgstr "Rimuove le attività selezionate dalla lista."
 
 #: message;id_scheduler_remove_all
 msgid "Removes all scheduled tasks."
-msgstr ""
+msgstr "Rimuove tutte le attività pianificate."
 
 #: message;id_search_clear
 msgid "Clear the search results."
@@ -4280,7 +4280,7 @@ msgstr "Azzera il log di stato."
 
 #: message;id_system_copy
 msgid "Copy selected line(s) of status log."
-msgstr ""
+msgstr "Copia le righe selezionate del log di stato."
 
 #: message;id_system_timestamp
 msgid "Record a timestamp for each line."
@@ -4304,7 +4304,7 @@ msgstr "Mostra i messaggi informativi e di livello superiore."
 
 #: message;id_system_verbose_notice
 msgid "Display notices and above."
-msgstr ""
+msgstr "Mostra le notifiche e i messaggi di livello superiore."
 
 #: message;id_system_verbose_warning
 msgid "Display warnings and above."
@@ -4540,11 +4540,11 @@ msgstr "Cerca brani dello stesso artista utilizzando il servizio MusicBrainz."
 
 #: message;id_window_arrange
 msgid "Arrange icons at the bottom of the window"
-msgstr ""
+msgstr "Disponi le icone nella parte inferiore della finestra"
 
 #: tip;id_window_arrange
 msgid "Arrange Icons"
-msgstr ""
+msgstr "Disponi icone"
 
 #: message;id_window_cascade
 msgid "Expand all open windows to fill the screen."
@@ -4660,7 +4660,7 @@ msgstr "Chat di Shareaza"
 
 #: string;window_scheduler
 msgid "Scheduler"
-msgstr ""
+msgstr "Pianificazione"
 
 #: string;7000
 msgid "Are you sure you want to delete this filter ?"
@@ -4804,11 +4804,11 @@ msgstr "Sono disponibili %i fonti (%s)."
 
 #: string;8099
 msgid "There is one review."
-msgstr "C'è una revisione."
+msgstr "C'è una recensione."
 
 #: string;8100
 msgid "There are %i reviews."
-msgstr "Ci sono %i revisioni."
+msgstr "Ci sono %i recensioni."
 
 #: string;8101
 msgid "%s writes:"
@@ -4984,7 +4984,7 @@ msgstr "La dimens. del file deve essere"
 
 #: string;8181
 msgid " to (size from xx TO xx)"
-msgstr ""
+msgstr " a"
 
 #: string;8208
 msgid "Shareaza is creating hashes for %Iu file(s):"
@@ -5068,7 +5068,7 @@ msgstr "Rapporto di upload:"
 
 #: string;8244
 msgid "Number of reviews:"
-msgstr "Numero di revisioni:"
+msgstr "Numero di recensioni:"
 
 #: string;8288
 msgid "Exploring Your Shareaza Library"
@@ -5264,7 +5264,7 @@ msgstr "Puoi esplorare i file di questa fonte"
 
 #: string;12999
 msgid "Client %s has a prohibited user agent \"%s\", banning."
-msgstr ""
+msgstr "Il client %s ha uno user agent vietato \"%s\", ban in corso."
 
 #: string;13000
 msgid "Are you sure you want to delete the selected security rules? This cannot be undone."
@@ -6136,7 +6136,7 @@ msgstr "Guardia HTTP"
 
 #: string;16378
 msgid "Host \"%s\" sent a 416, without providing available ranges. Closing connection."
-msgstr ""
+msgstr "L'host \"%s\" ha inviato un 416 senza indicare gli intervalli disponibili. Chiusura della connessione."
 
 #: string;16379
 msgid "Library Files"
@@ -6750,15 +6750,15 @@ msgstr "Concessa priorità in upload all'host %s."
 
 #: string;17044
 msgid "Solve this CAPTCHA please:"
-msgstr ""
+msgstr "Risolvi questo CAPTCHA:"
 
 #: string;17045
 msgid "Wrong CAPTCHA."
-msgstr ""
+msgstr "CAPTCHA errato."
 
 #: string;17046
 msgid "CAPTCHA accepted."
-msgstr ""
+msgstr "CAPTCHA accettato."
 
 #: string;17100
 msgid "Gnutella: Peer-to-Peer Connection"
@@ -7226,7 +7226,7 @@ msgstr "Hai inserito un valore hash %s diverso da quello attualmente associato a
 
 #: string;18515
 msgid "The selected download item currently has some Task attached, please wait and do it later."
-msgstr ""
+msgstr "Il download selezionato ha un'operazione in corso. Attendi e riprova più tardi."
 
 #: string;19000
 msgid "Remote access is disabled."
@@ -7254,7 +7254,7 @@ msgstr "di"
 
 #: string;20003
 msgid "Changing language requires application restart.\\nRestart now?"
-msgstr ""
+msgstr "Il cambio di lingua richiede il riavvio dell'applicazione.\\nRiavviare ora?"
 
 #: string;20005
 msgid "No"
@@ -7539,15 +7539,15 @@ msgstr "&Ricorda le mie impostazioni la prossima volta"
 
 #: string;20245
 msgid "New Folder"
-msgstr ""
+msgstr "Nuova cartella"
 
 #: string;20246
 msgid "Command-line options:\\n\\n-tray : Disable startup splash screen and send application to tray\\n-nosplash : Disable startup splash screen\\n-nowarn : Disable alpha (daily builds) version warning dialog\\n-wait : Wait for other application instance exit\\n\\nInterface modes:\\n\\n-basic : Start application in Basic interface mode\\n-tabbed : Start application in Tabbed interface mode\\n-windowed : Start application in Windowed interface mode\\n\\nSystem options:\\n\\n-RegServer : Register internal components for everyone\\n-UnRegServer : Un-register internal components for everyone\\n-RegServerPerUser : Register internal components for current user\\n-UnRegServerPerUser : Un-register internal components for current user"
-msgstr ""
+msgstr "Opzioni della riga di comando:\\n\\n-tray : Non mostra la schermata iniziale e avvia l'applicazione nell'area di notifica\\n-nosplash : Non mostra la schermata iniziale\\n-nowarn : Non mostra l'avviso per le versioni alpha (build giornaliere)\\n-wait : Attende la chiusura di un'altra istanza dell'applicazione\\n\\nModalità di interfaccia:\\n\\n-basic : Avvia l'applicazione in modalità normale\\n-tabbed : Avvia l'applicazione in modalità a tabelle\\n-windowed : Avvia l'applicazione in modalità a finestre\\n\\nOpzioni di sistema:\\n\\n-RegServer : Registra i componenti interni per tutti gli utenti\\n-UnRegServer : Annulla la registrazione dei componenti interni per tutti gli utenti\\n-RegServerPerUser : Registra i componenti interni per l'utente corrente\\n-UnRegServerPerUser : Annulla la registrazione dei componenti interni per l'utente corrente"
 
 #: string;20247
 msgid "Failed to load metadata schemas. Please reinstall application."
-msgstr ""
+msgstr "Impossibile caricare gli schemi dei metadata. Reinstalla l'applicazione."
 
 #: string;20248
 msgid "You selected %u files. Are you sure?"
@@ -7555,11 +7555,11 @@ msgstr "Hai selezionato %u file. Sei sicuro?"
 
 #: string;20249
 msgid "Off"
-msgstr ""
+msgstr "Non scaricare"
 
 #: string;20250
 msgid "Low"
-msgstr ""
+msgstr "Bassa"
 
 #: string;20251
 msgid "Normal"
@@ -7567,19 +7567,19 @@ msgstr "Normale"
 
 #: string;20252
 msgid "High"
-msgstr ""
+msgstr "Alta"
 
 #: string;20253
 msgid "Skin load error: %s. Element: %s"
-msgstr ""
+msgstr "Errore nel caricamento della skin: %s. Elemento: %s"
 
 #: string;20254
 msgid "Loading skin: %s"
-msgstr ""
+msgstr "Caricamento della skin: %s"
 
 #: string;20255
 msgid "Are you sure you want to remove all scheduled tasks? This cannot be undone."
-msgstr ""
+msgstr "Sei sicuro di voler rimuovere tutte le attività pianificate? L'operazione non può essere annullata."
 
 #: string;20256
 msgid "System: Start Shareaza"
@@ -7587,39 +7587,39 @@ msgstr "Sistema: avvia Shareaza"
 
 #: string;20257
 msgid "Bandwidth: Full Speed"
-msgstr ""
+msgstr "Banda: velocità massima"
 
 #: string;20258
 msgid "Bandwidth: Reduced Speed"
-msgstr ""
+msgstr "Banda: velocità ridotta"
 
 #: string;20259
 msgid "Bandwidth: Stop"
-msgstr ""
+msgstr "Banda: ferma i trasferimenti"
 
 #: string;20260
 msgid "System: Exit Shareaza"
-msgstr ""
+msgstr "Sistema: chiudi Shareaza"
 
 #: string;20261
 msgid "System: Disconnect Dial-up Connection"
-msgstr ""
+msgstr "Sistema: chiudi la connessione remota"
 
 #: string;20262
 msgid "System: Turn Off the Computer"
-msgstr ""
+msgstr "Sistema: spegni il computer"
 
 #: string;20265
 msgid "Done"
-msgstr ""
+msgstr "Completato"
 
 #: string;20266
 msgid "Waiting..."
-msgstr ""
+msgstr "In attesa..."
 
 #: string;20267
 msgid "No Tasks Currently Scheduled"
-msgstr ""
+msgstr "Nessuna attività pianificata"
 
 #: string;20268 cdownloadssettingspage;control;1
 msgid "Save Completed Files Here"
@@ -8182,7 +8182,7 @@ msgstr "Negoziazione:"
 
 #: cdownloadssettingspage;control;4
 msgid "Scan every completed file with AntiVirus"
-msgstr ""
+msgstr "Controlla ogni file completato con l'antivirus"
 
 #: cdownloadssettingspage;control;5
 msgid "Select AntiVirus:"
@@ -8538,15 +8538,15 @@ msgstr "Scarica la lista dei server eDonkey dal web:"
 
 #: cbittorrentsettingspage;control;1
 msgid "Always connect to BitTorrent"
-msgstr ""
+msgstr "Connetti sempre a BitTorrent"
 
 #: cbittorrentsettingspage;control;2
 msgid "Connect to BitTorrent today"
-msgstr ""
+msgstr "Connetti a BitTorrent oggi"
 
 #: cbittorrentsettingspage;control;3
 msgid "Enable BitTorrent DHT"
-msgstr ""
+msgstr "Abilita la DHT di BitTorrent"
 
 #: cbittorrentsettingspage;control;8
 msgid "Clear downloaded torrents     When the share ratio reaches:"
@@ -8562,7 +8562,7 @@ msgstr "Abilita modalità EndGame nel completare il torrent"
 
 #: cbittorrentsettingspage;control;18
 msgid "_BitTorrent Network:"
-msgstr ""
+msgstr "Rete _BitTorrent:"
 
 #: cbittorrentsettingspage;control;19
 msgid "_Download Connections:"
@@ -9343,7 +9343,7 @@ msgstr "Modificato:"
 
 #: dialog;cfilecommentspage
 msgid "My Review"
-msgstr "La mia revisione"
+msgstr "La mia recensione"
 
 #: cfilecommentspage;control;1
 msgid "My Rating"
@@ -9359,7 +9359,7 @@ msgstr "(Nessuna valutazione)|Falso/Corrotto/Fuorviante|Scarso|Medio|Buono|Molto
 
 #: cfilecommentspage;control;4
 msgid "My Review and Comments"
-msgstr "Le mie osservazioni e commenti"
+msgstr "La mia recensione e i miei commenti"
 
 #: dialog;cfilesharingpage
 msgid "Sharing"
@@ -10059,7 +10059,7 @@ msgstr "Non aggiornare"
 
 #: dialog;cdownloadreviewdlg
 msgid "Download Reviews"
-msgstr "Revisioni download"
+msgstr "Recensioni del download"
 
 #: dialog;cdecodemetadatadlg
 msgid "Metadata Localisation"
@@ -10095,15 +10095,15 @@ msgstr "eDonkey"
 
 #: cscheduletaskpage;control;13
 msgid "Select the event type:"
-msgstr ""
+msgstr "Seleziona il tipo di evento:"
 
 #: cscheduletaskpage;control;14
 msgid "% of _download under limit"
-msgstr ""
+msgstr "% del _download sotto il limite"
 
 #: cscheduletaskpage;control;15
 msgid "% of _upload under limit"
-msgstr ""
+msgstr "% dell'_upload sotto il limite"
 
 #: cscheduletaskpage;control;17 column;bandwidth
 msgid "Bandwidth"
@@ -10319,7 +10319,7 @@ msgstr "Nome file"
 
 #: column;priority
 msgid "Priority"
-msgstr ""
+msgstr "Priorità"
 
 #: column;tracker
 msgid "Tracker"
