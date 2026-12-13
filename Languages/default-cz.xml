@@ -538,15 +538,17 @@
 					<item id="ID_HELP_ROUTER" text="Pomoc s nastavením _Routeru"/>
 					<item id="ID_HELP_SECURITY" text="Nápověda _zabezpečení"/>
 					<item id="ID_HELP_CODEC" text="Pomoc s _kodetky"/>
+					<item id="ID_HELP_DIAGNOSTICS" text="_Diagnostics guide (this fork)"/>
 				</menu>
 				<separator/>
 				<menu text="_Webové stránky">
-					<item id="ID_HELP_HOMEPAGE" text="_Shareaza site"/>
+					<item id="ID_HELP_HOMEPAGE" text="_Home page (this fork)"/>
+					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
+					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
 					<separator/>
 					<item id="ID_HELP_FORUMS" text="Diskus_e Shareaza"/>
 					<item id="ID_HELP_WEB_6" text="Shareaza S_kin Site"/>
 					<!-- 
-					<item id="ID_HELP_UPDATE" text="Latest news"/>
 					<item id="ID_HELP_WEB_1" text="Zeropaid.com"/>
 					<item id="ID_HELP_WEB_2" text="P2PForums.com"/>
 					-->
@@ -645,15 +647,17 @@
 					<item id="ID_HELP_ROUTER" text="Pomoc s nastavením _Routeru"/>
 					<item id="ID_HELP_SECURITY" text="Nápověda _zabezpečení"/>
 					<item id="ID_HELP_CODEC" text="Pomoc s _kodetky"/>
+					<item id="ID_HELP_DIAGNOSTICS" text="_Diagnostics guide (this fork)"/>
 				</menu>
 				<separator/>
 				<menu text="_Webové stránky">
-					<item id="ID_HELP_HOMEPAGE" text="_Shareaza site"/>
+					<item id="ID_HELP_HOMEPAGE" text="_Home page (this fork)"/>
+					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
+					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
 					<separator/>
 					<item id="ID_HELP_FORUMS" text="Diskus_e Shareaza"/>
 					<item id="ID_HELP_WEB_6" text="Shareaza S_kin Site"/>
 					<!-- 
-					<item id="ID_HELP_UPDATE" text="Latest news"/>
 					<item id="ID_HELP_WEB_1" text="Zeropaid.com"/>
 					<item id="ID_HELP_WEB_2" text="P2PForums.com"/>
 					-->
@@ -744,15 +748,17 @@
 					<item id="ID_HELP_ROUTER" text="Pomoc s nastavením _Routeru"/>
 					<item id="ID_HELP_SECURITY" text="Nápověda _zabezpečení"/>
 					<item id="ID_HELP_CODEC" text="Pomoc s _kodetky"/>
+					<item id="ID_HELP_DIAGNOSTICS" text="_Diagnostics guide (this fork)"/>
 				</menu>
 				<separator/>
 				<menu text="_Webové stránky">
-					<item id="ID_HELP_HOMEPAGE" text="_Shareaza site"/>
+					<item id="ID_HELP_HOMEPAGE" text="_Home page (this fork)"/>
+					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
+					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
 					<separator/>
 					<item id="ID_HELP_FORUMS" text="Diskus_e Shareaza"/>
 					<item id="ID_HELP_WEB_6" text="Shareaza S_kin Site"/>
 					<!-- 
-					<item id="ID_HELP_UPDATE" text="Latest news"/>
 					<item id="ID_HELP_WEB_1" text="Zeropaid.com"/>
 					<item id="ID_HELP_WEB_2" text="P2PForums.com"/>
 					-->
@@ -2430,14 +2436,16 @@
 		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="Prohlížet hodnocení pro vybrané stahování"/>
 		<tip id="ID_HELP_ABOUT" message="Zobrazit okno o Shareaze..."/>
 		<tip id="ID_HELP_CODEC" message="Všechno o kodetkách a problémech videa."/>
+		<tip id="ID_HELP_DIAGNOSTICS" message="Open this fork's guide to the local crash and hang diagnostics."/>
 		<tip id="ID_HELP_FAQ" message="Zobrazit FAQ Shareaza."/>
 		<tip id="ID_HELP_FORUMS" message="Navštivte diskusní fóra Shareazy."/>
 		<tip id="ID_HELP_GUIDE" message="Navštivte Průvodce uživatelů Shareazy."/>
-		<tip id="ID_HELP_HOMEPAGE" message="Navštivte webovou stránku Shareaza.Sourceforge.net."/>
+		<tip id="ID_HELP_HOMEPAGE" message="Visit this fork's home page on GitHub."/>
+		<tip id="ID_HELP_ISSUES" message="Report a problem or ask for a feature in this fork's issue tracker on GitHub."/>
 		<tip id="ID_HELP_ROUTER" message="Získejte pomoc při nastavení vašeho routeru nebo firewallu."/>
 		<tip id="ID_HELP_SECURITY" message="Pomoc při ochraně vašeho systému před nebezpečnými programy."/>
 		<tip id="ID_HELP_TEST" message="Spustit test připojení."/>
-		<tip id="ID_HELP_UPDATE" message="Zkontrolujte novinky a aktualizace."/>
+		<tip id="ID_HELP_UPDATE" message="Open this fork's releases page on GitHub."/>
 		<tip id="ID_HELP_VERSION_CHECK" message="Check for new version"/>
 		<tip id="ID_HELP_WEB_1" message="Navštivte tuto webovou stránku"/>
 		<tip id="ID_HELP_WEB_2" message="Navštivte tuto webovou stránku"/>

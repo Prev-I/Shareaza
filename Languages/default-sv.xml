@@ -538,15 +538,17 @@
 					<item id="ID_HELP_ROUTER" text="_Routerhjälp"/>
 					<item id="ID_HELP_SECURITY" text="Sä_kerhetshjälp"/>
 					<item id="ID_HELP_CODEC" text="_Codechjälp"/>
+					<item id="ID_HELP_DIAGNOSTICS" text="_Diagnostics guide (this fork)"/>
 				</menu>
 				<separator/>
 				<menu text="_Webbsidor">
-					<item id="ID_HELP_HOMEPAGE" text="_Shareazas hemsida"/>
+					<item id="ID_HELP_HOMEPAGE" text="_Home page (this fork)"/>
+					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
+					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
 					<separator/>
 					<item id="ID_HELP_FORUMS" text="Shareaza _Forum"/>
 					<item id="ID_HELP_WEB_6" text="Shareaza S_kin Site"/>
 					<!-- 
-					<item id="ID_HELP_UPDATE" text="Latest news"/>
 					<item id="ID_HELP_WEB_1" text="Zeropaid.com"/>
 					<item id="ID_HELP_WEB_2" text="P2PForums.com"/>
 					-->
@@ -645,15 +647,17 @@
 					<item id="ID_HELP_ROUTER" text="_Routerhjälp"/>
 					<item id="ID_HELP_SECURITY" text="Sä_kerhetshjälp"/>
 					<item id="ID_HELP_CODEC" text="_Codechjälp"/>
+					<item id="ID_HELP_DIAGNOSTICS" text="_Diagnostics guide (this fork)"/>
 				</menu>
 				<separator/>
 				<menu text="_Webbsidor">
-					<item id="ID_HELP_HOMEPAGE" text="_Shareazas hemsida"/>
+					<item id="ID_HELP_HOMEPAGE" text="_Home page (this fork)"/>
+					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
+					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
 					<separator/>
 					<item id="ID_HELP_FORUMS" text="Shareaza _Forum"/>
 					<item id="ID_HELP_WEB_6" text="Shareaza S_kin Site"/>
 					<!-- 
-					<item id="ID_HELP_UPDATE" text="Latest news"/>
 					<item id="ID_HELP_WEB_1" text="Zeropaid.com"/>
 					<item id="ID_HELP_WEB_2" text="P2PForums.com"/>
 					-->
@@ -744,15 +748,17 @@
 					<item id="ID_HELP_ROUTER" text="_Routerhjälp"/>
 					<item id="ID_HELP_SECURITY" text="Sä_kerhetshjälp"/>
 					<item id="ID_HELP_CODEC" text="_Codechjälp"/>
+					<item id="ID_HELP_DIAGNOSTICS" text="_Diagnostics guide (this fork)"/>
 				</menu>
 				<separator/>
 				<menu text="_Webbsidor">
-					<item id="ID_HELP_HOMEPAGE" text="_Shareazas hemsida"/>
+					<item id="ID_HELP_HOMEPAGE" text="_Home page (this fork)"/>
+					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
+					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
 					<separator/>
 					<item id="ID_HELP_FORUMS" text="Shareaza _Forum"/>
 					<item id="ID_HELP_WEB_6" text="Shareaza S_kin Site"/>
 					<!-- 
-					<item id="ID_HELP_UPDATE" text="Latest news"/>
 					<item id="ID_HELP_WEB_1" text="Zeropaid.com"/>
 					<item id="ID_HELP_WEB_2" text="P2PForums.com"/>
 					-->
@@ -2428,14 +2434,16 @@ Du kan undersöka varje källa för att se hur högt upp i kön du befinner dig.
 		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="Visa recensioner fr den valda nedladdningen"/>
 		<tip id="ID_HELP_ABOUT" message="Visar Shareazas omdialog…"/>
 		<tip id="ID_HELP_CODEC" message="Allt om codecs och videoproblem."/>
+		<tip id="ID_HELP_DIAGNOSTICS" message="Open this fork's guide to the local crash and hang diagnostics."/>
 		<tip id="ID_HELP_FAQ" message="Visa Shareazas FAQ."/>
 		<tip id="ID_HELP_FORUMS" message="Besök Shareazas diskussionsforum."/>
 		<tip id="ID_HELP_GUIDE" message="Besk Shareazas användarguide."/>
-		<tip id="ID_HELP_HOMEPAGE" message="Besök Shareazas hemsida."/>
+		<tip id="ID_HELP_HOMEPAGE" message="Visit this fork's home page on GitHub."/>
+		<tip id="ID_HELP_ISSUES" message="Report a problem or ask for a feature in this fork's issue tracker on GitHub."/>
 		<tip id="ID_HELP_ROUTER" message="Få hjälp att konfigurera din router eller brandvägg."/>
 		<tip id="ID_HELP_SECURITY" message="Få hjälp att skydda din dator från skadlig programvara."/>
 		<tip id="ID_HELP_TEST" message="Testa din anslutning."/>
-		<tip id="ID_HELP_UPDATE" message="Sök efter nyheter och uppdateringar."/>
+		<tip id="ID_HELP_UPDATE" message="Open this fork's releases page on GitHub."/>
 		<tip id="ID_HELP_VERSION_CHECK" message="Check for new version"/>
 		<tip id="ID_HELP_WEB_1" message="Besök webbplatsen"/>
 		<tip id="ID_HELP_WEB_2" message="Besök webbplatsen"/>

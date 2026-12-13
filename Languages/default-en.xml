@@ -551,15 +551,17 @@
 					<item id="ID_HELP_ROUTER" text="_Router Help"/>
 					<item id="ID_HELP_SECURITY" text="_Security Help"/>
 					<item id="ID_HELP_CODEC" text="_Codec Help"/>
+					<item id="ID_HELP_DIAGNOSTICS" text="_Diagnostics guide (this fork)"/>
 				</menu>
 				<separator/>
 				<menu text="_Websites">
-					<item id="ID_HELP_HOMEPAGE" text="_Shareaza site"/>
+					<item id="ID_HELP_HOMEPAGE" text="_Home page (this fork)"/>
+					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
+					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
 					<separator/>
 					<item id="ID_HELP_FORUMS" text="Shareaza _Forums"/>
 					<item id="ID_HELP_WEB_6" text="Shareaza S_kin Site"/>
 					<!-- 
-					<item id="ID_HELP_UPDATE" text="Latest news"/>
 					<item id="ID_HELP_WEB_1" text="Zeropaid.com"/>
 					<item id="ID_HELP_WEB_2" text="P2PForums.com"/>
 					-->
@@ -658,15 +660,17 @@
 					<item id="ID_HELP_ROUTER" text="_Router Help"/>
 					<item id="ID_HELP_SECURITY" text="_Security Help"/>
 					<item id="ID_HELP_CODEC" text="_Codec Help"/>
+					<item id="ID_HELP_DIAGNOSTICS" text="_Diagnostics guide (this fork)"/>
 				</menu>
 				<separator/>
 				<menu text="_Websites">
-					<item id="ID_HELP_HOMEPAGE" text="_Shareaza site"/>
+					<item id="ID_HELP_HOMEPAGE" text="_Home page (this fork)"/>
+					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
+					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
 					<separator/>
 					<item id="ID_HELP_FORUMS" text="Shareaza _Forums"/>
 					<item id="ID_HELP_WEB_6" text="Shareaza S_kin Site"/>
 					<!-- 
-					<item id="ID_HELP_UPDATE" text="Latest news"/>
 					<item id="ID_HELP_WEB_1" text="Zeropaid.com"/>
 					<item id="ID_HELP_WEB_2" text="P2PForums.com"/>
 					-->
@@ -757,15 +761,17 @@
 					<item id="ID_HELP_ROUTER" text="_Router Help"/>
 					<item id="ID_HELP_SECURITY" text="_Security Help"/>
 					<item id="ID_HELP_CODEC" text="_Codec Help"/>
+					<item id="ID_HELP_DIAGNOSTICS" text="_Diagnostics guide (this fork)"/>
 				</menu>
 				<separator/>
 				<menu text="_Websites">
-					<item id="ID_HELP_HOMEPAGE" text="_Shareaza site"/>
+					<item id="ID_HELP_HOMEPAGE" text="_Home page (this fork)"/>
+					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
+					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
 					<separator/>
 					<item id="ID_HELP_FORUMS" text="Shareaza _Forums"/>
 					<item id="ID_HELP_WEB_6" text="Shareaza S_kin Site"/>
 					<!-- 
-					<item id="ID_HELP_UPDATE" text="Latest news"/>
 					<item id="ID_HELP_WEB_1" text="Zeropaid.com"/>
 					<item id="ID_HELP_WEB_2" text="P2PForums.com"/>
 					-->
@@ -2446,14 +2452,16 @@
 		<tip id="ID_DOWNLOADS_VIEW_REVIEWS" message="View reviews for the selected download."/>
 		<tip id="ID_HELP_ABOUT" message="Display the Shareaza about dialog..."/>
 		<tip id="ID_HELP_CODEC" message="All about codecs and video problems."/>
+		<tip id="ID_HELP_DIAGNOSTICS" message="Open this fork's guide to the local crash and hang diagnostics."/>
 		<tip id="ID_HELP_FAQ" message="View the Shareaza FAQ."/>
 		<tip id="ID_HELP_FORUMS" message="Visit the Shareaza Discussion Forums."/>
 		<tip id="ID_HELP_GUIDE" message="Visit the Shareaza Users Guide."/>
-		<tip id="ID_HELP_HOMEPAGE" message="Visit the Shareaza web site."/>
+		<tip id="ID_HELP_HOMEPAGE" message="Visit this fork's home page on GitHub."/>
+		<tip id="ID_HELP_ISSUES" message="Report a problem or ask for a feature in this fork's issue tracker on GitHub."/>
 		<tip id="ID_HELP_ROUTER" message="Get help configuring your router or firewall."/>
 		<tip id="ID_HELP_SECURITY" message="Help protecting your system from hostile programs."/>
 		<tip id="ID_HELP_TEST" message="Run the connection test."/>
-		<tip id="ID_HELP_UPDATE" message="Check for news and updates."/>
+		<tip id="ID_HELP_UPDATE" message="Open this fork's releases page on GitHub."/>
 		<tip id="ID_HELP_VERSION_CHECK" message="Check for new version"/>
 		<tip id="ID_HELP_WEB_1" message="Visit this website"/>
 		<tip id="ID_HELP_WEB_2" message="Visit this website"/>

@@ -183,6 +183,8 @@ BEGIN_MESSAGE_MAP(CMainWnd, CMDIFrameWnd)
 	ON_COMMAND(ID_HELP_GUIDE, OnHelpGuide)
 	ON_COMMAND(ID_HELP_FORUMS, OnHelpForums)
 	ON_COMMAND(ID_HELP_UPDATE, OnHelpUpdate)
+	ON_COMMAND(ID_HELP_ISSUES, OnHelpIssues)
+	ON_COMMAND(ID_HELP_DIAGNOSTICS, OnHelpDiagnostics)
 	ON_COMMAND(ID_HELP_ROUTER, OnHelpRouter)
 	ON_COMMAND(ID_HELP_SECURITY, OnHelpSecurity)
 	ON_COMMAND(ID_HELP_CODEC, OnHelpCodec)
@@ -2936,6 +2938,18 @@ void CMainWnd::OnHelpForums()
 void CMainWnd::OnHelpUpdate()
 {
 	ShellExecute( GetSafeHwnd(), _T("open"), WEB_SITE_T,
+		NULL, NULL, SW_SHOWNORMAL );
+}
+
+void CMainWnd::OnHelpIssues()
+{
+	ShellExecute( GetSafeHwnd(), _T("open"), FORK_ISSUES_T,
+		NULL, NULL, SW_SHOWNORMAL );
+}
+
+void CMainWnd::OnHelpDiagnostics()
+{
+	ShellExecute( GetSafeHwnd(), _T("open"), FORK_DIAGNOSTICS_T,
 		NULL, NULL, SW_SHOWNORMAL );
 }
 

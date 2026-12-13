@@ -538,15 +538,17 @@
 					<item id="ID_HELP_ROUTER" text="_Router Help"/>
 					<item id="ID_HELP_SECURITY" text="_Security Help"/>
 					<item id="ID_HELP_CODEC" text="_Codec Help"/>
+					<item id="ID_HELP_DIAGNOSTICS" text="_Diagnostics guide (this fork)"/>
 				</menu>
 				<separator/>
 				<menu text="_Websites">
-					<item id="ID_HELP_HOMEPAGE" text="_Shareaza site"/>
+					<item id="ID_HELP_HOMEPAGE" text="_Home page (this fork)"/>
+					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
+					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
 					<separator/>
 					<item id="ID_HELP_FORUMS" text="Shareaza _Forums"/>
 					<item id="ID_HELP_WEB_6" text="Shareaza S_kin Site"/>
 					<!-- 
-					<item id="ID_HELP_UPDATE" text="Latest news"/>
 					-->
 				</menu>
 				<separator/>
@@ -643,15 +645,17 @@
 					<item id="ID_HELP_ROUTER" text="_Router Help"/>
 					<item id="ID_HELP_SECURITY" text="_Security Help"/>
 					<item id="ID_HELP_CODEC" text="_Codec Help"/>
+					<item id="ID_HELP_DIAGNOSTICS" text="_Diagnostics guide (this fork)"/>
 				</menu>
 				<separator/>
 				<menu text="_Websites">
-					<item id="ID_HELP_HOMEPAGE" text="_Shareaza site"/>
+					<item id="ID_HELP_HOMEPAGE" text="_Home page (this fork)"/>
+					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
+					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
 					<separator/>
 					<item id="ID_HELP_FORUMS" text="Shareaza _Forums"/>
 					<item id="ID_HELP_WEB_6" text="Shareaza S_kin Site"/>
 					<!-- 
-					<item id="ID_HELP_UPDATE" text="Latest news"/>
 					-->
 				</menu>
 				<separator/>
@@ -740,15 +744,17 @@
 					<item id="ID_HELP_ROUTER" text="_Router Help"/>
 					<item id="ID_HELP_SECURITY" text="_Security Help"/>
 					<item id="ID_HELP_CODEC" text="_Codec Help"/>
+					<item id="ID_HELP_DIAGNOSTICS" text="_Diagnostics guide (this fork)"/>
 				</menu>
 				<separator/>
 				<menu text="_Websites">
-					<item id="ID_HELP_HOMEPAGE" text="_Shareaza site"/>
+					<item id="ID_HELP_HOMEPAGE" text="_Home page (this fork)"/>
+					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
+					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
 					<separator/>
 					<item id="ID_HELP_FORUMS" text="Shareaza _Forums"/>
 					<item id="ID_HELP_WEB_6" text="Shareaza S_kin Site"/>
 					<!-- 
-					<item id="ID_HELP_UPDATE" text="Latest news"/>
 					-->
 				</menu>
 				<separator/>

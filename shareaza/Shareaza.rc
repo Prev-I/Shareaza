@@ -4705,7 +4705,7 @@ STRINGTABLE
 BEGIN
     ID_TRANSFERS_DISCONNECT "Disconnect the selected download transfer(s)."
     ID_TRANSFERS_FORGET     "Disconnect and forget the selected download source(s)."
-    ID_HELP_HOMEPAGE        "Visit the Shareaza web site."
+    ID_HELP_HOMEPAGE        "Visit this fork's home page on GitHub."
     ID_HELP_WEB_1           "Visit this website"
     ID_HELP_WEB_2           "Visit this website"
     ID_HELP_WEB_3           "Visit this website"
@@ -4961,7 +4961,9 @@ END
 STRINGTABLE 
 BEGIN
     ID_HELP_FORUMS          "Visit the Shareaza Discussion Forums."
-    ID_HELP_UPDATE          "Check for news and updates."
+    ID_HELP_UPDATE          "Open this fork's releases page on GitHub."
+    ID_HELP_ISSUES          "Report a problem or ask for a feature in this fork's issue tracker on GitHub."
+    ID_HELP_DIAGNOSTICS     "Open this fork's guide to the local crash and hang diagnostics."
     ID_HELP_ROUTER          "Get help configuring your router or firewall."
     ID_HELP_SECURITY        "Help protecting your system from hostile programs."
     ID_HELP_CODEC           "All about codecs and video problems."
