@@ -62,13 +62,15 @@ public:
 	}
 
 	// True if the hit job is admitted and charged. False: the caller drops the job.
+	// A solicited job larger than the hard limit is admitted alone: only when no hit job is held.
 	bool AdmitHit(uint32_t nCost, bool bSolicited)
 	{
 		const uint32_t nLimit = bSolicited ? m_nHard : m_nSoft;
 		const uint32_t nCharge = Charge( nCost );
+		const bool bAlone = bSolicited && m_nCost == 0;
 
 		// Compare against the room left, so that nothing near UINT32_MAX can wrap.
-		if ( m_nCost >= nLimit || nCharge > nLimit - m_nCost )
+		if ( ! bAlone && ( m_nCost >= nLimit || nCharge > nLimit - m_nCost ) )
 		{
 			++( bSolicited ? m_nDroppedSolicited : m_nDroppedUnsolicited );
 			return false;

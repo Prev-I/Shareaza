@@ -148,13 +148,34 @@ int main()
 		Check( q.GetCost() == UINT32_MAX, "wrap: counter stays at maximum" );
 	}
 
-	// Rule: a job larger than its class limit is refused on an empty queue.
+	// Rule: an unsolicited job larger than the soft limit is refused, even on an empty queue.
 	{
 		Jobs::Limits q = Small();
 		Check( ! q.AdmitHit( 101, false ), "big: unsolicited over soft refused" );
-		Check( ! q.AdmitHit( 201, true ), "big: solicited over hard refused" );
 		Check( q.GetCost() == 0, "big: nothing charged" );
 		Check( q.AdmitHit( 200, true ), "big: solicited between soft and hard admitted" );
+	}
+
+	// Rule: a solicited job larger than the hard limit is admitted only when no hit job is held,
+	// and while it is held every other hit job is refused.
+	{
+		Jobs::Limits q = Small();
+		Check( q.AdmitHit( 500, true ), "oversized: solicited admitted on an empty queue" );
+		Check( q.GetCost() == 500, "oversized: charged in full" );
+		Check( q.GetCostPeak() == 500, "oversized: peak 500" );
+		Check( ! q.AdmitHit( 1, true ), "oversized: held, solicited refused" );
+		Check( ! q.AdmitHit( 1, false ), "oversized: held, unsolicited refused" );
+		Check( ! q.AdmitHit( 500, true ), "oversized: held, second oversized refused" );
+		Check( q.GetCost() == 500, "oversized: refusals charge nothing" );
+		q.ReleaseHit( 500 );
+		Check( q.GetCost() == 0, "oversized: released" );
+		Check( q.AdmitHit( 1, false ), "oversized: after release, unsolicited admitted" );
+		Check( ! q.AdmitHit( 500, true ), "oversized: one small job held, oversized refused" );
+		Check( q.GetDroppedSolicited() == 3, "oversized: 3 solicited drops" );
+		q.ReleaseHit( 1 );
+		Check( q.AdmitHit( UINT32_MAX, true ), "oversized: maximum cost admitted on an empty queue" );
+		Check( q.GetCost() == UINT32_MAX, "oversized: counter at maximum" );
+		Check( ! q.AdmitHit( 1, true ), "oversized: at maximum refused" );
 	}
 
 	// Rule: drop counters and high-water marks.
