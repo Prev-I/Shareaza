@@ -11,6 +11,12 @@ on:
       tag:
         description: Release tag to render and install; empty for the latest release
         default: ''
+      from:
+        description: Release tag to upgrade from; empty for the release before the tested one
+        default: ''
+      build_run:
+        description: ID of a release.yml run whose x64 installer the installer upgrade job installs over the previous release, instead of the tag (an unpublished build)
+        default: ''
   pull_request:
     paths:
       # Not tests/run.sh: a change there would start the install jobs below.
@@ -30,12 +36,15 @@ jobs:
     outputs:
       tag: ${{ steps.tag.outputs.tag }}
       latest: ${{ steps.tag.outputs.latest }}
+      from: ${{ steps.tag.outputs.from }}
     steps:
     - name: Resolve the tag
       id: tag
       env:
         GH_TOKEN: ${{ github.token }}
         INPUT_TAG: ${{ inputs.tag }}
+        INPUT_FROM: ${{ inputs.from }}
+        BUILD_RUN: ${{ inputs.build_run }}
       run: |
         # The same repository and endpoint as render.py and the Scoop checkver.
         latest=$(gh api repos/Prev-I/Shareaza/releases/latest --jq .tag_name)
@@ -52,6 +61,39 @@ jobs:
           echo "::notice::Scoop checkver is skipped: $tag is not the latest release ($latest)."
           echo "latest=false" >> "$GITHUB_OUTPUT"
         fi
+        # The release to upgrade from: the input, else the highest published fork release
+        # below the tag by version (not by publication order: a maintenance release can be
+        # published after a newer line), or the latest one for an unpublished build_run.
+        # None is not a failure: the upgrade jobs are skipped and reported as untested.
+        set -o pipefail
+        from=$INPUT_FROM
+        if [ -z "$from" ] && [ -n "$BUILD_RUN" ]; then from=$latest; fi
+        if [ -z "$from" ]; then
+          tags=$(gh api --paginate "repos/Prev-I/Shareaza/releases?per_page=100" \
+            --jq '.[] | select(.draft==false and .prerelease==false) | .tag_name')
+          tags=$(printf '%s\n' "$tags" | grep -E '^v[0-9]+(\.[0-9]+){3}-previ\.[0-9]+$' | sort -V)
+          if ! printf '%s\n' "$tags" | grep -qxF "$tag"; then
+            echo "::error::$tag is not a published fork release, so the release before it is unknown; pass the from input"
+            exit 1
+          fi
+          from=$(printf '%s\n' "$tags" | awk -v t="$tag" '$0 == t { exit } { p = $0 } END { print p }')
+        fi
+        if [ -n "$from" ] && ! [[ $from =~ ^v[0-9]+(\.[0-9]+){3}-previ\.[0-9]+$ ]]; then
+          echo "::error::the from input is not a fork release tag (vA.B.C.D-previ.N)"
+          exit 1
+        fi
+        # Without build_run the upgrade goes from an older release to the tag.
+        if [ -n "$from" ] && [ -z "$BUILD_RUN" ] &&
+           [ "$(printf '%s\n%s\n' "$from" "$tag" | sort -V | head -n1)" != "$from" -o "$from" = "$tag" ]; then
+          echo "::error::from ($from) is not older than the tested tag ($tag)"
+          exit 1
+        fi
+        if [ -z "$from" ]; then
+          echo "::notice::Upgrade tests are untested: there is no published release before $tag."
+        else
+          echo "Upgrading from $from."
+        fi
+        echo "from=$from" >> "$GITHUB_OUTPUT"
 
   unit:
     needs: tag
@@ -340,3 +382,359 @@ jobs:
       run: |
           Write-Output 'The winget install and uninstall were not run. winget validate was not run either.'
           exit 1
+
+  upgrade-chocolatey:
+    needs: tag
+    # The package of an unpublished build_run does not exist.
+    if: needs.tag.outputs.from != '' && inputs.build_run == ''
+    runs-on: windows-latest
+    env:
+      TAG: ${{ needs.tag.outputs.tag }}
+      FROM: ${{ needs.tag.outputs.from }}
+    timeout-minutes: 45
+    steps:
+    - name: Checkout GIT sources
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Render both releases
+      id: render
+      shell: pwsh
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+          python -I packaging/render.py $env:TAG "$env:RUNNER_TEMP\new"
+          if ($LASTEXITCODE -ne 0) { throw "could not render $env:TAG" }
+          python -I packaging/render.py $env:FROM "$env:RUNNER_TEMP\old"
+          # render.py exits 2 when the release has nothing to render. pwsh would end the
+          # step with that code, so it is reset once it has been read.
+          if ($LASTEXITCODE -eq 2) {
+              Write-Output "::notice::The Chocolatey upgrade is untested: $env:FROM has no package to render (see above)."
+              Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value "The Chocolatey upgrade is untested: $env:FROM has no package to render."
+              'available=false' >> $env:GITHUB_OUTPUT
+              $global:LASTEXITCODE = 0
+          } elseif ($LASTEXITCODE -ne 0) {
+              throw "render.py failed for $env:FROM with $LASTEXITCODE"
+          } else {
+              'available=true' >> $env:GITHUB_OUTPUT
+          }
+
+    - name: Install the previous release, upgrade, check preferences, uninstall
+      if: steps.render.outputs.available == 'true'
+      shell: pwsh
+      run: |
+          . packaging/ci-checks.ps1
+          . packaging/upgrade-checks.ps1
+          $newOut = Join-Path $env:RUNNER_TEMP 'new'
+          $oldOut = Join-Path $env:RUNNER_TEMP 'old'
+          $vOld = Get-TagVersion $env:FROM
+          $vNew = Get-TagVersion $env:TAG
+          $pubOld = Get-RenderedPublisher $oldOut
+          $pubNew = Get-RenderedPublisher $newOut
+          foreach ($d in 'old', 'new') {
+              $out = Join-Path $env:RUNNER_TEMP $d
+              choco pack "$out\chocolatey\shareaza-previ\shareaza-previ.nuspec" --outputdirectory (Join-Path $env:RUNNER_TEMP "nupkg-$d")
+              if ($LASTEXITCODE -ne 0) { throw "choco pack ($d) exited with $LASTEXITCODE" }
+          }
+          Invoke-UpgradeScenario -Channel chocolatey -From $env:FROM -To $env:TAG `
+              -InstallOld {
+                  # /LANG=it joins the package's silent arguments, so the old install is in Italian.
+                  choco install shareaza-previ --source (Join-Path $env:RUNNER_TEMP 'nupkg-old') --yes --no-progress --install-arguments="/LANG=it"
+                  if ($LASTEXITCODE -ne 0) { throw "choco install exited with $LASTEXITCODE" }
+                  Assert-ShareazaInstalled $vOld $pubOld
+              } `
+              -Upgrade {
+                  choco upgrade shareaza-previ --source (Join-Path $env:RUNNER_TEMP 'nupkg-new') --yes --no-progress
+                  if ($LASTEXITCODE -ne 0) { throw "choco upgrade exited with $LASTEXITCODE" }
+                  Assert-ShareazaInstalled $vNew $pubNew
+              } `
+              -FindExe { Get-InstalledExe }
+          choco uninstall shareaza-previ --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw "choco uninstall exited with $LASTEXITCODE" }
+          Assert-ShareazaRemoved
+
+  upgrade-scoop:
+    needs: tag
+    # The package of an unpublished build_run does not exist.
+    if: needs.tag.outputs.from != '' && inputs.build_run == ''
+    runs-on: windows-latest
+    env:
+      TAG: ${{ needs.tag.outputs.tag }}
+      FROM: ${{ needs.tag.outputs.from }}
+    timeout-minutes: 45
+    steps:
+    - name: Checkout GIT sources
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Render both releases
+      id: render
+      shell: pwsh
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+          python -I packaging/render.py $env:TAG "$env:RUNNER_TEMP\new"
+          if ($LASTEXITCODE -ne 0) { throw "could not render $env:TAG" }
+          python -I packaging/render.py $env:FROM "$env:RUNNER_TEMP\old"
+          # render.py exits 2 when the release has nothing to render. pwsh would end the
+          # step with that code, so it is reset once it has been read.
+          if ($LASTEXITCODE -eq 2) {
+              Write-Output "::notice::The Scoop upgrade is untested: $env:FROM has no package to render (see above)."
+              Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value "The Scoop upgrade is untested: $env:FROM has no package to render."
+              'available=false' >> $env:GITHUB_OUTPUT
+              $global:LASTEXITCODE = 0
+          } elseif ($LASTEXITCODE -ne 0) {
+              throw "render.py failed for $env:FROM with $LASTEXITCODE"
+          } else {
+              'available=true' >> $env:GITHUB_OUTPUT
+          }
+
+    - name: Install Scoop
+      if: steps.render.outputs.available == 'true'
+      shell: pwsh
+      run: |
+          # Pinned and hash-checked, as in the scoop job above.
+          $script = "$env:RUNNER_TEMP\install-scoop.ps1"
+          Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/ScoopInstaller/Install/e983215f03f87e63e341337fe106fb5fc9c35bd1/install.ps1' -OutFile $script
+          $want = '4d2e09ddc6deba5268dc8125f5234c16327cc3f39b104172e91fe3838ac9c639'
+          $got = (Get-FileHash $script -Algorithm SHA256).Hash
+          if ($got -ne $want) { throw "install.ps1 hash is $got, expected $want" }
+          & $script -RunAsAdmin
+          Add-Content -Path $env:GITHUB_PATH -Value "$env:USERPROFILE\scoop\shims"
+
+    - name: Install the previous release, update, check preferences, uninstall
+      if: steps.render.outputs.available == 'true'
+      shell: pwsh
+      run: |
+          . packaging/ci-checks.ps1
+          . packaging/upgrade-checks.ps1
+          $newOut = Join-Path $env:RUNNER_TEMP 'new'
+          $oldOut = Join-Path $env:RUNNER_TEMP 'old'
+          $vOld = Get-TagVersion $env:FROM
+          $vNew = Get-TagVersion $env:TAG
+          $pubOld = Get-RenderedPublisher $oldOut
+          $pubNew = Get-RenderedPublisher $newOut
+          # A local Git bucket: scoop update needs a bucket whose manifest changes.
+          $bucket = Join-Path $env:RUNNER_TEMP 'bucket'
+          New-Item -ItemType Directory -Path $bucket | Out-Null
+          git -C $bucket init --quiet
+          Copy-Item "$oldOut\scoop\shareaza-previ.json" $bucket
+          git -C $bucket add .
+          git -C $bucket -c user.name=ci -c user.email=ci@example.invalid commit --quiet -m old
+          # scoop accepts only a Git URL, so the local repository goes in as a file URL.
+          scoop bucket add local ('file:///' + ($bucket -replace '\\', '/'))
+          if ($LASTEXITCODE -ne 0) { throw "scoop bucket add exited with $LASTEXITCODE" }
+          $oldJson = Get-Content "$oldOut\scoop\shareaza-previ.json" -Raw | ConvertFrom-Json
+          $newJson = Get-Content "$newOut\scoop\shareaza-previ.json" -Raw | ConvertFrom-Json
+          function Assert-ScoopVersion([string]$Want) {
+              $app = scoop prefix shareaza-previ
+              # 'current' is a junction to the version directory.
+              $got = Split-Path -Leaf (@((Get-Item $app).Target)[0])
+              if ($got -ne $Want) { throw "scoop has shareaza-previ $got, expected $Want" }
+              if (-not (Test-Path (Join-Path $app 'Shareaza.exe'))) { throw "Shareaza.exe is missing from $app" }
+              if (@(Get-ShareazaArp).Count) { throw 'the extracted install must not create a Shareaza_is1 uninstall key' }
+              Write-Output "scoop: shareaza-previ $got at $app"
+          }
+          Invoke-UpgradeScenario -Channel scoop -From $env:FROM -To $env:TAG -InstallerRuns $false `
+              -InstallOld {
+                  scoop install local/shareaza-previ
+                  if ($LASTEXITCODE -ne 0) { throw "scoop install exited with $LASTEXITCODE" }
+                  Assert-ScoopVersion $oldJson.version
+              } `
+              -Upgrade {
+                  Copy-Item "$newOut\scoop\shareaza-previ.json" $bucket -Force
+                  # Copy-Item keeps the source's time. Both manifests have the same size, so git
+                  # skips a file whose size and time it already knows: touch it.
+                  (Get-Item "$bucket\shareaza-previ.json").LastWriteTime = Get-Date
+                  git -C $bucket add .
+                  git -C $bucket -c user.name=ci -c user.email=ci@example.invalid commit --quiet -m new
+                  scoop update
+                  scoop update shareaza-previ
+                  if ($LASTEXITCODE -ne 0) { throw "scoop update exited with $LASTEXITCODE" }
+                  Assert-ScoopVersion $newJson.version
+                  scoop cleanup shareaza-previ
+                  $root = Split-Path -Parent (scoop prefix shareaza-previ)
+                  $versions = @(Get-ChildItem $root -Directory | Where-Object { $_.Name -ne 'current' })
+                  if ($versions.Count -ne 1) { throw "expected one installed version after cleanup, found $($versions.Name -join ', ')" }
+              } `
+              -FindExe { Join-Path (scoop prefix shareaza-previ) 'Shareaza.exe' }
+          $root = Split-Path -Parent (scoop prefix shareaza-previ)
+          scoop uninstall shareaza-previ
+          if ($LASTEXITCODE -ne 0) { throw "scoop uninstall exited with $LASTEXITCODE" }
+          if (Test-Path $root) { throw "$root is still there" }
+          Assert-NoComRegistrationsUnder $root
+          Assert-NoClassesTreeUnder $root
+          $global:LASTEXITCODE = 0
+
+  upgrade-winget:
+    needs: tag
+    # The package of an unpublished build_run does not exist.
+    if: needs.tag.outputs.from != '' && inputs.build_run == ''
+    runs-on: windows-latest
+    env:
+      TAG: ${{ needs.tag.outputs.tag }}
+      FROM: ${{ needs.tag.outputs.from }}
+    timeout-minutes: 45
+    steps:
+    - name: Checkout GIT sources
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Render both releases
+      id: render
+      shell: pwsh
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+          python -I packaging/render.py $env:TAG "$env:RUNNER_TEMP\new"
+          if ($LASTEXITCODE -ne 0) { throw "could not render $env:TAG" }
+          python -I packaging/render.py $env:FROM "$env:RUNNER_TEMP\old"
+          # render.py exits 2 when the release has nothing to render. pwsh would end the
+          # step with that code, so it is reset once it has been read.
+          if ($LASTEXITCODE -eq 2) {
+              Write-Output "::notice::The winget upgrade is untested: $env:FROM has no package to render (see above)."
+              Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value "The winget upgrade is untested: $env:FROM has no package to render."
+              'available=false' >> $env:GITHUB_OUTPUT
+              $global:LASTEXITCODE = 0
+          } elseif ($LASTEXITCODE -ne 0) {
+              throw "render.py failed for $env:FROM with $LASTEXITCODE"
+          } else {
+              'available=true' >> $env:GITHUB_OUTPUT
+          }
+
+    - name: Find winget
+      if: steps.render.outputs.available == 'true'
+      id: winget
+      shell: pwsh
+      run: |
+          # As in the winget job above: bring the runner's winget to the latest release.
+          try {
+              Install-Module -Name Microsoft.WinGet.Client -RequiredVersion 1.29.380 -Force
+              Repair-WinGetPackageManager -AllUsers -Latest
+          } catch { Write-Output "winget update failed: $_" }
+          if (Get-Command winget -ErrorAction SilentlyContinue) {
+              winget --version
+              'usable=true' >> $env:GITHUB_OUTPUT
+          } else {
+              Write-Output '::notice::The winget upgrade is untested: winget is not usable on this runner.'
+              Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value 'The winget upgrade is untested: winget is not usable on this runner.'
+              'usable=false' >> $env:GITHUB_OUTPUT
+          }
+
+    - name: Stop marking downloads as from the internet
+      # The same reason as in the winget job above.
+      if: steps.winget.outputs.usable == 'true' && runner.environment == 'github-hosted'
+      shell: pwsh
+      run: |
+          $att = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Attachments'
+          New-Item -Path $att -Force | Out-Null
+          Set-ItemProperty -Path $att -Name SaveZoneInformation -Value 1 -Type DWord
+
+    - name: Install the previous release, upgrade, check preferences, uninstall
+      if: steps.winget.outputs.usable == 'true'
+      shell: pwsh
+      run: |
+          . packaging/ci-checks.ps1
+          . packaging/upgrade-checks.ps1
+          $newOut = Join-Path $env:RUNNER_TEMP 'new'
+          $oldOut = Join-Path $env:RUNNER_TEMP 'old'
+          $vOld = Get-TagVersion $env:FROM
+          $vNew = Get-TagVersion $env:TAG
+          $pubOld = Get-RenderedPublisher $oldOut
+          $pubNew = Get-RenderedPublisher $newOut
+          winget settings --enable LocalManifestFiles
+          $mOld = Get-WingetManifestDir $oldOut
+          $mNew = Get-WingetManifestDir $newOut
+          Invoke-UpgradeScenario -Channel winget -From $env:FROM -To $env:TAG `
+              -InstallOld {
+                  Install-WingetManifest $mOld (Join-Path $env:RUNNER_TEMP 'winget-old.log') -Custom '/LANG=it'
+                  Assert-ShareazaInstalled $vOld $pubOld
+              } `
+              -Upgrade {
+                  Install-WingetManifest $mNew (Join-Path $env:RUNNER_TEMP 'winget-new.log')
+                  Assert-ShareazaInstalled $vNew $pubNew
+              } `
+              -FindExe { Get-InstalledExe }
+          winget uninstall --product-code Shareaza_is1 --silent --disable-interactivity --accept-source-agreements
+          if ($LASTEXITCODE -ne 0) { throw "winget uninstall exited with $LASTEXITCODE" }
+          Assert-ShareazaRemoved
+
+  upgrade-installer:
+    needs: tag
+    if: needs.tag.outputs.from != ''
+    runs-on: windows-latest
+    # A job's permissions replace the workflow's, so contents stays. actions is for
+    # gh run download, with the build_run input.
+    permissions:
+      contents: read
+      actions: read
+    env:
+      TAG: ${{ needs.tag.outputs.tag }}
+      FROM: ${{ needs.tag.outputs.from }}
+      BUILD_RUN: ${{ inputs.build_run }}
+    timeout-minutes: 45
+    steps:
+    - name: Checkout GIT sources
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Fetch both installers
+      id: fetch
+      shell: pwsh
+      env:
+        GH_TOKEN: ${{ github.token }}
+        BUILD_RUN: ${{ inputs.build_run }}
+      run: |
+          $ErrorActionPreference = 'Stop'
+          $dirs = @{ old = Join-Path $env:RUNNER_TEMP 'installer-old'; new = Join-Path $env:RUNNER_TEMP 'installer-new' }
+          # A from that is not a published release is untested, as for the package jobs.
+          $view = gh release view $env:FROM --repo Prev-I/Shareaza --json tagName 2>&1 | Out-String
+          if ($LASTEXITCODE -ne 0 -and $view -notmatch 'release not found') { throw "gh release view failed: $view" }
+          if ($LASTEXITCODE -ne 0) {
+              Write-Output "::notice::The installer upgrade is untested: $env:FROM is not a release."
+              Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value "The installer upgrade is untested: $env:FROM is not a release."
+              'available=false' >> $env:GITHUB_OUTPUT
+              $global:LASTEXITCODE = 0
+              return
+          }
+          'available=true' >> $env:GITHUB_OUTPUT
+          gh release download $env:FROM --repo Prev-I/Shareaza --pattern '*_x64_Release_*.exe' --pattern 'SHA256SUMS.txt' --dir $dirs.old
+          if ($LASTEXITCODE -ne 0) { throw "could not download the installer of $env:FROM" }
+          if ($env:BUILD_RUN) {
+              if ($env:BUILD_RUN -notmatch '^[0-9]+$') { throw "build_run must be a run ID, not '$env:BUILD_RUN'" }
+              gh run download $env:BUILD_RUN -R $env:GITHUB_REPOSITORY -n 'Shareaza Windows x64 Release' -D $dirs.new
+          } else {
+              gh release download $env:TAG --repo Prev-I/Shareaza --pattern '*_x64_Release_*.exe' --pattern 'SHA256SUMS.txt' --dir $dirs.new
+          }
+          if ($LASTEXITCODE -ne 0) { throw 'could not download the installer to upgrade to' }
+
+    - name: Install the previous release, upgrade, check preferences, uninstall
+      if: steps.fetch.outputs.available == 'true'
+      shell: pwsh
+      run: |
+          . packaging/ci-checks.ps1
+          . packaging/upgrade-checks.ps1
+          $old = Get-VerifiedInstaller (Join-Path $env:RUNNER_TEMP 'installer-old')
+          $new = Get-VerifiedInstaller (Join-Path $env:RUNNER_TEMP 'installer-new')
+          $vOld = Get-InstallerVersion $old
+          $vNew = Get-InstallerVersion $new
+          $to = if ($env:BUILD_RUN) { "$vNew (run $env:BUILD_RUN)" } else { $env:TAG }
+          Invoke-UpgradeScenario -Channel installer -From $env:FROM -To $to `
+              -InstallOld {
+                  Invoke-Installer $old (Join-Path $env:RUNNER_TEMP 'install-old.log') -Extra '/LANG=it'
+                  Assert-ShareazaInstalled $vOld
+              } `
+              -Upgrade {
+                  Invoke-Installer $new (Join-Path $env:RUNNER_TEMP 'install-new.log')
+                  Assert-ShareazaInstalled $vNew
+              } `
+              -FindExe { Get-InstalledExe }
+          $unins = (@(Get-ShareazaArp)[0].UninstallString -replace '^"([^"]+)".*$', '$1')
+          Invoke-Uninstaller $unins
+          # The uninstaller hands over to a copy of itself and may return before it ends.
+          foreach ($i in 1..24) { if (-not @(Get-ShareazaArp).Count) { break }; Start-Sleep 5 }
+          Assert-ShareazaRemoved

@@ -100,7 +100,7 @@ Python `unittest` suites. `tests/run.sh` runs them by the names `packaging` and
 
 | Name | Location | Command | Workflow |
 |---|---|---|---|
-| `packaging` | `packaging/test_render.py` | `python3 -I -m unittest discover -v -s packaging` | `packaging-test.yml`, whose Windows jobs install a rendered release |
+| `packaging` | `packaging/test_render.py` | `python3 -I -m unittest discover -v -s packaging` | `packaging-test.yml`: Windows install jobs and four `upgrade-*` jobs, see `packaging/README.md` |
 | `g1-bench` | `tools/g1-bench/tests/` | `python3 -m unittest discover -s tools/g1-bench/tests -t tools/g1-bench` | `g1-bench-test.yml` |
 
 ## Registering a test

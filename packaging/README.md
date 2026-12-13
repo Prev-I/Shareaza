@@ -206,3 +206,46 @@ unelevated start is not run. The Chocolatey and winget jobs assert the
 `Shareaza_is1` uninstall key, its version and its publisher, and that it is
 gone afterwards. Nothing in the workflow checks the unattended first run of a
 non-elevated client.
+
+## Upgrade test
+
+Four more jobs of `packaging-test.yml` (`upgrade-chocolatey`, `upgrade-scoop`,
+`upgrade-winget`, `upgrade-installer`) install the release before the tested one,
+upgrade it in place through the same channel, and uninstall. The `from` input
+names the older release; empty means the highest published release below `tag`
+by version. With no older release, or one `render.py` refuses (exit 2), a package
+job reports `untested` in a `::notice::` and the job summary, and does not fail.
+When `from` is empty, `tag` must be a published release; `from` must be older than `tag`. The `upgrade-installer`
+job needs no package: with `build_run`, the ID of a `release.yml` run, it upgrades
+the previous release (by default the latest) to that unpublished build, and the
+three package jobs are skipped, since an unpublished build has no package.
+
+Every pull request that touches `packaging/**` starts these Windows jobs, so a
+behaviour change in the published pair (the latest release and the one before it)
+can block an unrelated packaging pull request until the pair or the rules in
+`packaging/upgrade-checks.ps1` are updated.
+
+Each job also checks the user's settings across the upgrade
+(`packaging/upgrade-checks.ps1`). On the runner's own throwaway profile it writes
+a non-default `Settings\Language` (Italian), `Downloads\CompletePath`,
+`VersionCheck\UpdateCheck` and `Connection\EnableUPnP`, starts and closes the
+client, upgrades, starts it twice more, and writes a table to the job summary with
+each value at each step and a classification: kept, documented migration, or
+unexpected reset (the job fails). `LanguageRTL`, the language skins that are on and
+`SmartVersion` are recorded, not judged. The documented migrations are listed at the
+top of the script, from `setup/scripts/main.iss` and `SmartUpgrade`; the observed
+result never defines them. The script refuses to run outside a GitHub-hosted runner,
+unless `SHAREAZA_DISPOSABLE_PROFILE=1` is set in a throwaway VM.
+
+The installer channels install the old release with `/LANG=it` (Chocolatey's
+`--install-arguments`, winget's `--custom`) and upgrade without it, as the packages'
+silent arguments do. Inno Setup keeps the earlier language, so a reset to English
+fails the job. `EnableUPnP` is different: the installer writes the value of its
+`upnp` task at every install, and the client's default is the same value, so a
+reset to the default cannot be told from that migration.
+
+The client's COM Surrogates (`dllhost.exe`) hold its DLLs for a few seconds after
+it closes. The test waits up to 120 s for them to exit and writes how long they
+lived to the job summary, then stops what is left. A silent setup started inside
+that window can abort with exit code 5; this was seen once in CI, where the
+upgrade started straight after the close.

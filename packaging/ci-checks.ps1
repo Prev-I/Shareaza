@@ -12,12 +12,12 @@ function Get-ShareazaArp {
     @($script:UninstallKeys | Where-Object { Test-Path $_ } | ForEach-Object { Get-ItemProperty -Path $_ })
 }
 
-function Assert-ShareazaInstalled([string]$Version, [string]$Publisher) {
+function Assert-ShareazaInstalled([string]$Version, [string]$Publisher = '') {
     $arp = @(Get-ShareazaArp)
     if ($arp.Count -ne 1) { throw "expected one Shareaza_is1 uninstall key, found $($arp.Count)" }
     $arp[0] | Format-List DisplayName, DisplayVersion, Publisher, InstallLocation, UninstallString | Out-String | Write-Output
     if ($arp[0].DisplayName -ne "Shareaza $Version") { throw "DisplayName is '$($arp[0].DisplayName)', expected 'Shareaza $Version'" }
-    if ($arp[0].Publisher -ne $Publisher) { throw "Publisher is '$($arp[0].Publisher)', expected '$Publisher'" }
+    if ($Publisher -and $arp[0].Publisher -ne $Publisher) { throw "Publisher is '$($arp[0].Publisher)', expected '$Publisher'" }
     $exe = Join-Path $arp[0].InstallLocation 'Shareaza.exe'
     if (-not (Test-Path $exe)) { throw "$exe is missing" }
     Write-Output "Installed: $exe"
