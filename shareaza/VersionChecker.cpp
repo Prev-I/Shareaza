@@ -31,6 +31,7 @@
 #include "VersionChecker.h"
 #include "ReleaseNotes.h"
 #include "UpgradeAsset.h"
+#include "VersionCompare.h"
 // Boost.JSON is compiled here, from the headers, in this one translation unit:
 // the project defines BOOST_ALL_NO_LIB, so no prebuilt Boost library is linked.
 #include <boost/json/src.hpp>
@@ -85,13 +86,7 @@ BOOL CVersionChecker::IsVersionNewer()
 	WORD nVersion[ 4 ];
 	return ( _stscanf_s( Settings.VersionCheck.UpgradeVersion, _T("%hu.%hu.%hu.%hu"),
 		&nVersion[ 0 ], &nVersion[ 1 ], &nVersion[ 2 ], &nVersion[ 3 ] ) == 4 ) &&
-		( theApp.m_nVersion[ 0 ] < nVersion[ 0 ] ||
-		( theApp.m_nVersion[ 0 ] == nVersion[ 0 ] &&
-		( theApp.m_nVersion[ 1 ] < nVersion[ 1 ] ||
-		( theApp.m_nVersion[ 1 ] == nVersion[ 1 ] &&
-		( theApp.m_nVersion[ 2 ] < nVersion[ 2 ] ||
-		( theApp.m_nVersion[ 2 ] == nVersion[ 2 ] &&
-		( theApp.m_nVersion[ 3 ] < nVersion[ 3 ] ) ) ) ) ) ) );
+		VersionCompare::IsNewer( theApp.m_nVersion, nVersion );
 }
 
 //////////////////////////////////////////////////////////////////////
