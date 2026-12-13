@@ -463,6 +463,9 @@ BOOL CXMLElement::ParseString(LPCTSTR& strXML, int nDepth)
 		if ( !*strXML )
 			return FALSE;
 
+		if ( m_pAttributes.GetCount() >= MaxAttributes )
+			return FALSE;
+
 		CXMLAttribute* pAttribute = new CXMLAttribute( this );
 		if ( pAttribute && pAttribute->ParseString( strXML ) )
 		{
