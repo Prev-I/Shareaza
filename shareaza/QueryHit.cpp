@@ -539,14 +539,16 @@ CQueryHit* CQueryHit::FromG2Packet(CG2Packet* pPacket, int* pnHops)
 					LPCTSTR pszXML	= strXML;
 					while ( pszXML && *pszXML )
 					{
-						CXMLElement* pPart = CXMLElement::FromString( pszXML, TRUE );
+						LPCTSTR pszEnd = NULL;
+						CXMLElement* pPart = CXMLElement::FromString( pszXML, TRUE, NULL, &pszEnd );
 						if ( !pPart )
 							break;
 
 						if ( ! pXML ) pXML = new CXMLElement( NULL, _T("Metadata") );
 						pXML->AddElement( pPart );
 
-						pszXML = _tcsstr( pszXML + 1, _T("<?xml") );
+						// Go on after the element just read
+						pszXML = _tcsstr( pszEnd, _T("<?xml") );
 					}
 				}
 				break;
