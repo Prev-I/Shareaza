@@ -33,9 +33,10 @@ no desktop, it falls back to starting it elevated and says so in a warning.
 ## Before you start
 
 - **Which client to use.**
-  - **The official 2.7.10.2 for everything, and always for the hub test.** The fork's build has
-    a probable remote crash reachable from any peer ([`../SECURITY-AUDIT.md`](../SECURITY-AUDIT.md),
-    finding 3).
+  - **The official 2.7.10.2 for everything, and always for the hub test.** The fork's build
+    carries the audit's fixes, but they were verified by review and builds, not by running an
+    attack, so the audit still keeps it off the live network unattended
+    ([`../SECURITY-AUDIT.md`](../SECURITY-AUDIT.md), "Consequences for the oracle").
   - **The fork's build only as a short leaf test,** on a port that isn't forwarded. The two
     clients use the same registry key and folders, so run them one after the other, never
     together.
@@ -67,8 +68,7 @@ no desktop, it falls back to starting it elevated and says so in a warning.
 
 ### Getting the kit
 
-The links below work once this kit is on the fork's `main` branch. Open **PowerShell as
-administrator** and run:
+Open **PowerShell as administrator** and run:
 
 ```powershell
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12

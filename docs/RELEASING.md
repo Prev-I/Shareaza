@@ -69,17 +69,25 @@ the owner switches the ruleset off in Settings first, then switches it on again.
    If it pushed a branch `prev-i/geoip-<version>`, open the pull request from it and merge it
    before tagging; if it reports the data as current, there is nothing to do. A release that
    carries a refresh says so in its notes.
-1. Push the annotated tag `v<version>-previ.N` on `main`.
+1. Raise the version in a pull request of its own, which changes the four version lines in
+   `shareaza/Shareaza.rc` (`AGENTS.md` § *Branches, pull requests, releases*). When it is merged,
+   push the annotated tag `v<version>-previ.N` on `main`.
 2. `release.yml` builds both installers and both symbols archives, attests them and creates a draft
    release.
-3. Run the oracles on the draft's build. This is the last gate: after publication nothing can be
-   replaced.
+3. Run the Windows oracle on the draft's build: `oracle-windows.yml` by `workflow_dispatch`, with
+   `build_run` set to the ID of the `release.yml` run. The Wine oracle reads published releases
+   only, so it waits for step 7. This is the last gate: after publication nothing can be replaced.
 4. Write the release notes. The first paragraph is plain ASCII, about 330 characters. Older clients
    show the notes raw and do not log them safely, so the reviewer checks them against the owner's
    release-notes checklist, and for any disclosure of the security audit's withheld detail.
 5. The owner publishes the release.
 6. `verify-release.yml` must pass (see below).
-7. Run the oracles against the release, then open the kits pull request.
+7. Run both oracles against the release (`oracle-windows.yml` and `oracle-wine.yml`, with
+   `release_tag`), then open the kits pull request. It points the test kits at the new release:
+   the tag in `oracle-windows.yml` (the input's default and the install step's fallback), the
+   pinned tag and hash in `docs/oracle-windows/Install-Shareaza.ps1`, the release named in
+   `docs/ORACLE.md`, `docs/oracle-windows/README.md` and `docs/SECURITY-AUDIT.md`, and the example
+   in `.github/ISSUE_TEMPLATE/bug_report.yml`.
 8. Update the packages. Run `packaging-test.yml` by `workflow_dispatch` with the input `tag`
    set to the new tag. It renders the release with `packaging/render.py`, which refuses a draft
    or a prerelease, and installs and removes each package. When it passes, the owner submits the
