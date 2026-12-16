@@ -19,8 +19,11 @@ on:
           required: false
           default: ''
     pull_request:
+      # The kit's scripts, not its prose: a run is two Windows jobs of about 17 and 25 minutes
+      # and reads no Markdown file.
       paths:
         - docs/oracle-windows/**
+        - '!docs/oracle-windows/**/*.md'
         - .github/workflows/oracle-windows.yml
 
 permissions:
