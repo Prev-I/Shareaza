@@ -2563,7 +2563,7 @@ msgstr "Configurer le contrôle à distance de Shareaza à partir d'un navigateu
 # à revoir
 #: cbrowsehostprofile.1;heading;2000
 msgid "'s Profile"
-msgstr " - son profil"
+msgstr " - son profil"
 
 #: cbrowsehostprofile.1;text;2001 column;name
 msgid "Name"

@@ -215,6 +215,9 @@ Source: "GeoIP\GeoIP.dat"; DestDir: "{app}"; Flags: overwritereadonly replacesam
 Source: "setup\misc\LICENSE-GeoIP.txt"; DestDir: "{app}"; DestName: "LICENSE-GeoIP.txt"; Flags: overwritereadonly replacesameversion restartreplace uninsremovereadonly sortfilesbyextension
 Source: "GeoIP\License.txt"; DestDir: "{app}"; DestName: "LICENSE-GeoIP-LGPL-2.1.txt"; Flags: overwritereadonly replacesameversion restartreplace uninsremovereadonly sortfilesbyextension
 
+; GitHub icon
+Source: "shareaza\Res\LICENSE-GitHub-icon.txt"; DestDir: "{app}"; DestName: "LICENSE-GitHub-icon.txt"; Flags: overwritereadonly replacesameversion restartreplace uninsremovereadonly sortfilesbyextension
+
 ; MiniUPnPc
 Source: "{#Compiler}\{#PlatformName}\{#ConfigurationName}\MiniUPnPc.dll"; DestDir: "{app}"; DestName: "MiniUPnPc.dll"; Flags: overwritereadonly replacesameversion restartreplace uninsremovereadonly sortfilesbyextension
 

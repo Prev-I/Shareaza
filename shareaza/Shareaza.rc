@@ -144,6 +144,8 @@ IDI_FLAG_ENGLISH        ICON                    "Res\\FlagEnglish.ICO"
 
 IDI_CHECKMARK           ICON                    "Res\\Checkmark.ico"
 
+IDI_GITHUB              ICON                    "Res\\GitHub.ico"
+
 IDI_EXECUTABLE          ICON                    "Res\\Executable.ico"
 
 IDI_FILE                ICON                    "Res\\File.ico"

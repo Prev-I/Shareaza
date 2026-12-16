@@ -2561,7 +2561,7 @@ msgstr "Configura la funzione di controllo remoto di Shareaza tramite un web bro
 
 #: cbrowsehostprofile.1;heading;2000
 msgid "'s Profile"
-msgstr " - Profilo"
+msgstr ": profilo"
 
 #: cbrowsehostprofile.1;text;2001 column;name
 msgid "Name"

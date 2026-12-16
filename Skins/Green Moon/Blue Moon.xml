@@ -412,7 +412,7 @@
 		<image id="ID_LIBRARY_COPY"/>
 		<image id="ID_SEARCH_FILTER"/>
 		<image id="ID_DOWNLOADS_CLEAR_COMPLETED" id1="ID_UPLOADS_CLEAR_COMPLETED"/>
-		<image id="ID_HELP_HOMEPAGE" id1="WINDOW_MAIN"/>
+		<image id="ID_HELP_ORIGINAL" id1="WINDOW_MAIN"/>
 		<image id="ID_LIBRARY_FOLDER_NEW" id1="ID_LIBRARY_ADD"/>
 		<image id="ID_LIBRARY_ALBUM_OPEN"/>
 		<image id="ID_LIBRARY_EXPLORE"/>

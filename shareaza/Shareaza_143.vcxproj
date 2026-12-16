@@ -1302,6 +1302,7 @@
     <None Include="Res\FolderClosed.ico" />
     <None Include="Res\FolderOpen.ico" />
     <None Include="Res\FontSymbols.bmp" />
+    <None Include="Res\GitHub.ico" />
     <None Include="Res\Granted.ico" />
     <None Include="Res\Hand.cur" />
     <None Include="Res\Hash.ico" />
