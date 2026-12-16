@@ -789,6 +789,7 @@
     <ClInclude Include="DCClients.h" />
     <ClInclude Include="DCNeighbour.h" />
     <ClInclude Include="DCPacket.h" />
+    <ClInclude Include="DCText.h" />
     <ClInclude Include="DDEServer.h" />
     <ClInclude Include="Diagnostics.h" />
     <ClInclude Include="DiscoveryCount.h" />

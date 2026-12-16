@@ -124,6 +124,8 @@ protected:
 	int				GenerateNumber() const;
 	// First part of handshaking - Send $MyNick, $Lock
 	BOOL			Greetings();
+	// Queue NMDC text
+	void			WriteText(const CString& sText);
 	// Can Shareaza start download?
 	BOOL			CanDownload() const;
 	// Can Shareaza start upload?

@@ -25,6 +25,7 @@
 #include "Datagrams.h"
 #include "DCPacket.h"
 #include "DCClient.h"
+#include "DCText.h"
 #include "Network.h"
 #include "QueryHit.h"
 #include "Security.h"
@@ -151,6 +152,14 @@ CString CDCPacket::ToASCII() const
 void CDCPacket::Reset()
 {
 	CPacket::Reset();
+}
+
+void CDCPacket::WriteString(LPCTSTR pszString, BOOL bNull)
+{
+	const std::string sText( DCEncodeText( pszString, pszString ? (int)_tcslen( pszString ) : 0 ) );
+
+	// c_str() ends with the null terminator
+	Write( sText.c_str(), (DWORD)sText.size() + ( bNull ? 1 : 0 ) );
 }
 
 void CDCPacket::ToBuffer(CBuffer* pBuffer, bool /*bTCP*/)
