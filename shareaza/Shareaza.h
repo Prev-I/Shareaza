@@ -486,6 +486,7 @@ __int64 GetRandomNum<__int64>(const __int64& min, const __int64& max);
 // Help/Websites
 //
 // ID_HELP_HOMEPAGE	FORK_HOME_T
+// ID_HELP_ORIGINAL	ORIGINAL_SITE_T
 // ID_HELP_FORUMS	ORIGINAL_SITE_T phpbb/
 // ID_HELP_UPDATE	WEB_SITE_T (this fork's releases)
 // ID_HELP_ISSUES	FORK_ISSUES_T (this fork's issue tracker)

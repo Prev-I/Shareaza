@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shareaza\n"
 "Report-Msgid-Bugs-To: shareaza <shareaza@cherubicsoft.com>\n"
-"POT-Creation-Date: 2026-12-13 19:59+0000\n"
+"POT-Creation-Date: 2026-12-16 11:44+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: ryo-oh-ki <ryo-oh-ki@narod.ru>\n"
 "Language-Team: Shareaza Development Team\n"
@@ -840,6 +840,12 @@ msgstr ""
 #: cmainwnd.tabbed;15;17;item;id_help_issues
 #: cmainwnd.windowed;23;25;item;id_help_issues
 msgid "Report a _problem (this fork's issue tracker)"
+msgstr ""
+
+#: cmainwnd.basic;6;8;item;id_help_original
+#: cmainwnd.tabbed;15;17;item;id_help_original
+#: cmainwnd.windowed;23;25;item;id_help_original
+msgid "Original Shareaza _site"
 msgstr ""
 
 #: cmainwnd.basic;6;8;item;id_help_forums
@@ -3443,6 +3449,10 @@ msgstr ""
 
 #: message;id_help_issues
 msgid "Report a problem or ask for a feature in this fork's issue tracker on GitHub."
+msgstr ""
+
+#: message;id_help_original
+msgid "Visit the original Shareaza web site on SourceForge."
 msgstr ""
 
 #: message;id_help_router

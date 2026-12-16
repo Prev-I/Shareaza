@@ -546,6 +546,7 @@
 					<item id="ID_HELP_UPDATE" text="_Versioni (questo fork)"/>
 					<item id="ID_HELP_ISSUES" text="Segnala un _problema (issue tracker di questo fork)"/>
 					<separator/>
+					<item id="ID_HELP_ORIGINAL" text="Sito _ufficiale di Shareaza"/>
 					<item id="ID_HELP_FORUMS" text="_Forum di Shareaza"/>
 					<item id="ID_HELP_WEB_6" text="Sito di s_kin per Shareaza"/>
 					<!-- 
@@ -655,6 +656,7 @@
 					<item id="ID_HELP_UPDATE" text="_Versioni (questo fork)"/>
 					<item id="ID_HELP_ISSUES" text="Segnala un _problema (issue tracker di questo fork)"/>
 					<separator/>
+					<item id="ID_HELP_ORIGINAL" text="Sito _ufficiale di Shareaza"/>
 					<item id="ID_HELP_FORUMS" text="_Forum di Shareaza"/>
 					<item id="ID_HELP_WEB_6" text="Sito di s_kin per Shareaza"/>
 					<!-- 
@@ -756,6 +758,7 @@
 					<item id="ID_HELP_UPDATE" text="_Versioni (questo fork)"/>
 					<item id="ID_HELP_ISSUES" text="Segnala un _problema (issue tracker di questo fork)"/>
 					<separator/>
+					<item id="ID_HELP_ORIGINAL" text="Sito _ufficiale di Shareaza"/>
 					<item id="ID_HELP_FORUMS" text="_Forum di Shareaza"/>
 					<item id="ID_HELP_WEB_6" text="Sito di s_kin per Shareaza"/>
 					<!-- 
@@ -1998,7 +2001,7 @@
 		<!-- Browse User Profile -->
 		<document name="CBrowseHostProfile.1">
 			<heading id="Nick"/>
-			<heading>Profilo di</heading>
+			<heading> - Profilo</heading>
 			<newline gap="8"/>
 			<group id="1">
 				<newline gap="8" indent="0"/>
@@ -2442,6 +2445,7 @@
 		<tip id="ID_HELP_GUIDE" message="Visita la guida per utenti di Shareaza."/>
 		<tip id="ID_HELP_HOMEPAGE" message="Visita il sito web di questo fork su GitHub."/>
 		<tip id="ID_HELP_ISSUES" message="Segnala un problema o chiedi una nuova funzione nell'issue tracker di questo fork su GitHub."/>
+		<tip id="ID_HELP_ORIGINAL" message="Visita il sito ufficiale di Shareaza su SourceForge."/>
 		<tip id="ID_HELP_ROUTER" message="Visualizza la guida per configurare il tuo router o firewall."/>
 		<tip id="ID_HELP_SECURITY" message="Aiuta il tuo sistema a proteggersi da programmi pericolosi."/>
 		<tip id="ID_HELP_TEST" message="Lancia il test della connessione."/>

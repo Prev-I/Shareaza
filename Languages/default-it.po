@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shareaza\n"
 "Report-Msgid-Bugs-To: shareaza <shareaza@cherubicsoft.com>\n"
-"POT-Creation-Date: 2026-12-13 19:59+0000\n"
+"POT-Creation-Date: 2026-12-16 11:44+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: ryo-oh-ki <ryo-oh-ki@narod.ru>\n"
 "Language-Team: Shareaza Development Team\n"
@@ -841,6 +841,12 @@ msgstr "_Versioni (questo fork)"
 #: cmainwnd.windowed;23;25;item;id_help_issues
 msgid "Report a _problem (this fork's issue tracker)"
 msgstr "Segnala un _problema (issue tracker di questo fork)"
+
+#: cmainwnd.basic;6;8;item;id_help_original
+#: cmainwnd.tabbed;15;17;item;id_help_original
+#: cmainwnd.windowed;23;25;item;id_help_original
+msgid "Original Shareaza _site"
+msgstr "Sito _ufficiale di Shareaza"
 
 #: cmainwnd.basic;6;8;item;id_help_forums
 #: cmainwnd.tabbed;15;17;item;id_help_forums
@@ -2555,7 +2561,7 @@ msgstr "Configura la funzione di controllo remoto di Shareaza tramite un web bro
 
 #: cbrowsehostprofile.1;heading;2000
 msgid "'s Profile"
-msgstr "Profilo di"
+msgstr " - Profilo"
 
 #: cbrowsehostprofile.1;text;2001 column;name
 msgid "Name"
@@ -3523,6 +3529,10 @@ msgstr "Visita il sito web di questo fork su GitHub."
 #: message;id_help_issues
 msgid "Report a problem or ask for a feature in this fork's issue tracker on GitHub."
 msgstr "Segnala un problema o chiedi una nuova funzione nell'issue tracker di questo fork su GitHub."
+
+#: message;id_help_original
+msgid "Visit the original Shareaza web site on SourceForge."
+msgstr "Visita il sito ufficiale di Shareaza su SourceForge."
 
 #: message;id_help_router
 msgid "Get help configuring your router or firewall."

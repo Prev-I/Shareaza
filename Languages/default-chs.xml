@@ -546,6 +546,7 @@
 					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
 					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
 					<separator/>
+					<item id="ID_HELP_ORIGINAL" text="Original Shareaza _site"/>
 					<item id="ID_HELP_FORUMS" text="Shareaza 论坛(_F)"/>
 					<item id="ID_HELP_WEB_6" text="Shareaza 皮肤站点(_K)"/>
 					<!-- 
@@ -655,6 +656,7 @@
 					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
 					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
 					<separator/>
+					<item id="ID_HELP_ORIGINAL" text="Original Shareaza _site"/>
 					<item id="ID_HELP_FORUMS" text="Shareaza 论坛(_F)"/>
 					<item id="ID_HELP_WEB_6" text="Shareaza 皮肤站点(_K)"/>
 					<!-- 
@@ -756,6 +758,7 @@
 					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
 					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
 					<separator/>
+					<item id="ID_HELP_ORIGINAL" text="Original Shareaza _site"/>
 					<item id="ID_HELP_FORUMS" text="Shareaza 论坛(_F)"/>
 					<item id="ID_HELP_WEB_6" text="Shareaza 皮肤站点(_K)"/>
 					<!-- 
@@ -2423,6 +2426,7 @@
 		<tip id="ID_HELP_GUIDE" message="访问 Shareaza 用户指南。"/>
 		<tip id="ID_HELP_HOMEPAGE" message="Visit this fork's home page on GitHub."/>
 		<tip id="ID_HELP_ISSUES" message="Report a problem or ask for a feature in this fork's issue tracker on GitHub."/>
+		<tip id="ID_HELP_ORIGINAL" message="Visit the original Shareaza web site on SourceForge."/>
 		<tip id="ID_HELP_ROUTER" message="获取配置您的路由器或防火墙的帮助。"/>
 		<tip id="ID_HELP_SECURITY" message="帮助保护您的系统避免受到敌意程序的破坏"/>
 		<tip id="ID_HELP_TEST" message="运行连接测试"/>

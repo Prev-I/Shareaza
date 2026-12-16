@@ -181,6 +181,7 @@ BEGIN_MESSAGE_MAP(CMainWnd, CMDIFrameWnd)
 	ON_COMMAND(ID_HELP_WEB_6, OnHelpWeb6)
 	ON_COMMAND(ID_HELP_FAQ, OnHelpFaq)
 	ON_COMMAND(ID_HELP_GUIDE, OnHelpGuide)
+	ON_COMMAND(ID_HELP_ORIGINAL, OnHelpOriginal)
 	ON_COMMAND(ID_HELP_FORUMS, OnHelpForums)
 	ON_COMMAND(ID_HELP_UPDATE, OnHelpUpdate)
 	ON_COMMAND(ID_HELP_ISSUES, OnHelpIssues)
@@ -2926,6 +2927,12 @@ void CMainWnd::OnHelpConnectiontest()
 void CMainWnd::OnHelpGuide()
 {
 	ShellExecute( GetSafeHwnd(), _T("open"), CString( ORIGINAL_WIKI_T ) + _T("QuickGuide"),
+		NULL, NULL, SW_SHOWNORMAL );
+}
+
+void CMainWnd::OnHelpOriginal()
+{
+	ShellExecute( GetSafeHwnd(), _T("open"), ORIGINAL_SITE_T,
 		NULL, NULL, SW_SHOWNORMAL );
 }
 

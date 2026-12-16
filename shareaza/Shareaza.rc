@@ -4960,6 +4960,7 @@ END
 
 STRINGTABLE 
 BEGIN
+    ID_HELP_ORIGINAL        "Visit the original Shareaza web site on SourceForge."
     ID_HELP_FORUMS          "Visit the Shareaza Discussion Forums."
     ID_HELP_UPDATE          "Open this fork's releases page on GitHub."
     ID_HELP_ISSUES          "Report a problem or ask for a feature in this fork's issue tracker on GitHub."
