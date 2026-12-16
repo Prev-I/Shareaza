@@ -414,6 +414,7 @@
 	<resource code="33126" id="ID_HELP_CODEC"/>
 	<resource code="33127" id="ID_HELP_TEST"/>
 	<resource code="33128" id="ID_HELP_TORRENT"/>
+	<resource code="33129" id="ID_HELP_ORIGINAL"/>
 	<resource code="33130" id="ID_HELP_DISKSPACE"/>
 	<resource code="33131" id="ID_HELP_DISKWRITEFAIL"/>
 	<resource code="33132" id="ID_HELP_CONNECTIONFAIL"/>

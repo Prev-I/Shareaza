@@ -225,6 +225,7 @@ protected:
 	afx_msg void OnHelpFaq();
 	afx_msg void OnHelpConnectiontest();
 	afx_msg void OnHelpGuide();
+	afx_msg void OnHelpOriginal();
 	afx_msg void OnHelpForums();
 	afx_msg void OnHelpUpdate();
 	afx_msg void OnHelpIssues();

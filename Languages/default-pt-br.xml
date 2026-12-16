@@ -546,6 +546,7 @@
 					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
 					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
 					<separator/>
+					<item id="ID_HELP_ORIGINAL" text="Original Shareaza _site"/>
 					<item id="ID_HELP_FORUMS" text="Fóruns do _Shareaza"/>
 					<item id="ID_HELP_WEB_6" text="Site das S_kins do Shareaza"/>
 					<!-- 
@@ -655,6 +656,7 @@
 					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
 					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
 					<separator/>
+					<item id="ID_HELP_ORIGINAL" text="Original Shareaza _site"/>
 					<item id="ID_HELP_FORUMS" text="Fóruns do _Shareaza"/>
 					<item id="ID_HELP_WEB_6" text="Site das S_kins do Shareaza"/>
 					<!-- 
@@ -756,6 +758,7 @@
 					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
 					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
 					<separator/>
+					<item id="ID_HELP_ORIGINAL" text="Original Shareaza _site"/>
 					<item id="ID_HELP_FORUMS" text="Fóruns do _Shareaza"/>
 					<item id="ID_HELP_WEB_6" text="Site das S_kins do Shareaza"/>
 					<!-- 
@@ -2443,6 +2446,7 @@ t		Alternativamente, você pode manualmente iniciar este download com o comando 
 		<tip id="ID_HELP_GUIDE" message="Visitar o Guia dos Usuários do Shareaza."/>
 		<tip id="ID_HELP_HOMEPAGE" message="Visit this fork's home page on GitHub."/>
 		<tip id="ID_HELP_ISSUES" message="Report a problem or ask for a feature in this fork's issue tracker on GitHub."/>
+		<tip id="ID_HELP_ORIGINAL" message="Visit the original Shareaza web site on SourceForge."/>
 		<tip id="ID_HELP_ROUTER" message="Consiga ajuda pra configurar seu roteador ou firewall."/>
 		<tip id="ID_HELP_SECURITY" message="Ajuda para proteger o seu sistema de programas hostis"/>
 		<tip id="ID_HELP_TEST" message="Executar o teste de conexão."/>

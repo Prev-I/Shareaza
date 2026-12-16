@@ -546,6 +546,7 @@
 					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
 					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
 					<separator/>
+					<item id="ID_HELP_ORIGINAL" text="Original Shareaza _site"/>
 					<item id="ID_HELP_FORUMS" text="Foros de _Shareaza"/>
 					<item id="ID_HELP_WEB_6" text="Shareaza S_kin Site"/>
 					<!-- 
@@ -655,6 +656,7 @@
 					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
 					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
 					<separator/>
+					<item id="ID_HELP_ORIGINAL" text="Original Shareaza _site"/>
 					<item id="ID_HELP_FORUMS" text="Foros de _Shareaza"/>
 					<item id="ID_HELP_WEB_6" text="Shareaza S_kin Site"/>
 					<!-- 
@@ -756,6 +758,7 @@
 					<item id="ID_HELP_UPDATE" text="_Releases (this fork)"/>
 					<item id="ID_HELP_ISSUES" text="Report a _problem (this fork's issue tracker)"/>
 					<separator/>
+					<item id="ID_HELP_ORIGINAL" text="Original Shareaza _site"/>
 					<item id="ID_HELP_FORUMS" text="Foros de _Shareaza"/>
 					<item id="ID_HELP_WEB_6" text="Shareaza S_kin Site"/>
 					<!-- 
@@ -2442,6 +2445,7 @@
 		<tip id="ID_HELP_GUIDE" message="Visita la Gua de Usuarios Shareaza."/>
 		<tip id="ID_HELP_HOMEPAGE" message="Visit this fork's home page on GitHub."/>
 		<tip id="ID_HELP_ISSUES" message="Report a problem or ask for a feature in this fork's issue tracker on GitHub."/>
+		<tip id="ID_HELP_ORIGINAL" message="Visit the original Shareaza web site on SourceForge."/>
 		<tip id="ID_HELP_ROUTER" message="Consigue ayuda para configurar tu Router Y/O Firewall."/>
 		<tip id="ID_HELP_SECURITY" message="Ayuda protegiendo tu sistema de programas hostiles"/>
 		<tip id="ID_HELP_TEST" message="Run the connection test."/>
