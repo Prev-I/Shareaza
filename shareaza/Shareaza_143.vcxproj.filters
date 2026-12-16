@@ -2558,6 +2558,9 @@
     <None Include="Res\FontSymbols.bmp">
       <Filter>Resource Files</Filter>
     </None>
+    <None Include="Res\GitHub.ico">
+      <Filter>Resource Files</Filter>
+    </None>
     <None Include="Res\Granted.ico">
       <Filter>Resource Files</Filter>
     </None>

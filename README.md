@@ -101,4 +101,5 @@ Shareaza's own code is free software under the GNU General Public License, versi
 option, any later version. The full text is in [COPYING](COPYING), and the installer shows the same
 licence. Bundled third-party code keeps its own licence, in a file beside that code: for example
 `bzlib/LICENSE`, `MiniUPnPc/miniupnpc/LICENSE` and `GeoIP/License.txt`. The country data's licence
-and attribution are in `setup/misc/LICENSE-GeoIP.txt`.
+and attribution are in `setup/misc/LICENSE-GeoIP.txt`. The GitHub icon's licence is in
+`shareaza/Res/LICENSE-GitHub-icon.txt`.

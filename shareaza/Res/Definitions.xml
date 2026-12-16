@@ -90,6 +90,7 @@
 	<resource code="344" id="IDI_CONTACT_MSN"/>
 	<resource code="345" id="IDI_COMPUTER"/>
 	<resource code="346" id="IDB_IRCICONS"/>
+	<resource code="355" id="IDI_GITHUB"/>
 	<resource code="32772" id="ID_HELP_ABOUT"/>
 	<resource code="32773" id="ID_HELP_VERSION_CHECK"/>
 	<resource code="32774" id="ID_CHECKMARK"/>
