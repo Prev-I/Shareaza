@@ -80,7 +80,7 @@ The same release carries:
   `tests/encoding/check-cp1252.py` guards them in CI. New dialogs and strings go into
   `Shareaza.rc`.
 - **Release notes:** first paragraph plain ASCII, about 330 characters, checked against the owner's
-  release-notes checklist (idea-factory `docs/repositories/Shareaza.md`).
+  release-notes checklist.
 - **The 4th version number rises:** previ.10 is 2.7.11.5.
 - **Handed-over PRs get no more pushes.** #47 is handed over; changes it needs go in a new PR.
 - **`gh pr create` needs `--repo Prev-I/Shareaza`** in this clone.
