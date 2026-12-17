@@ -65,15 +65,16 @@ test_release-notes() {
 	cxx c++17 plain tests/release-notes/test_upgrade_asset.cpp
 }
 
-# The bundled zlib is built with ASan and UBSan, and the test is linked to it.
+# The bundled zlib is built with ASan and UBSan, and each test file is linked to it.
 test_inflate-bound() {
 	local f sanitize=(-fsanitize=address,undefined)
 	mkdir -p "$BIN/zlib"
 	for f in adler32 compress crc32 deflate inffast inflate inftrees trees uncompr zutil; do
 		gcc -O1 -g "${sanitize[@]}" -c "zlibwapi/zlib/$f.c" -o "$BIN/zlib/$f.o"
 	done
-	cxx c++14 trap tests/inflate-bound/test_inflate_bound.cpp -I zlibwapi/zlib \
-		"$BIN"/zlib/*.o "${sanitize[@]}" -fno-sanitize-recover=all
+	for f in tests/inflate-bound/test_*.cpp; do
+		cxx c++14 trap "$f" -I zlibwapi/zlib "$BIN"/zlib/*.o "${sanitize[@]}" -fno-sanitize-recover=all || return 1
+	done
 }
 
 # The bundled bzip2 is built with ASan and UBSan, and the test is linked to it.

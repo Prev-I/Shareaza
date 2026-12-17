@@ -29,6 +29,7 @@
 #include "RouteCache.h"
 #include "Library.h"
 #include "Buffer.h"
+#include "InflateBound.h"
 #include "Packet.h"
 #include "G1Packet.h"
 #include "G2Packet.h"
@@ -352,33 +353,69 @@ void CNeighbour::OnDropped()
 //////////////////////////////////////////////////////////////////////
 // CNeighbour compressed read and write handlerss
 
-// Read data waiting in the socket into the input buffer, and decompress it into the zlib input buffer
-// Return false if error
+// Read data waiting in the socket into the input buffer, and process the packets in it
+// If the input is compressed, decompress it into the zlib input buffer a step at a time, and process the packets of each step
+// Return false if error, and if the connection was closed, as this object may be gone
 BOOL CNeighbour::OnRead()
 {
 	// Read the bytes waiting in our end of the socket into the input buffer
-	if ( ! CConnection::OnRead() )
-		return FALSE;
+	CConnection::OnRead();
 
-	CLockedBuffer pInput( GetInput() );
+	// If compression is off, process the packets in the input buffer
+	if ( m_pZInput == NULL )
+		return ProcessPackets();
 
-	// If compression is off, we're done, return true now
-	// Otherwise, compression is on, the bytes we read into the input buffer are compressed, and we have to decompress them
-	if ( m_pZInput == NULL || pInput->m_nLength == 0 )
-		return TRUE;
+	// After the end of the stream, process the packets once more without decompressing, as what follows its end is not part of it
+	for ( BOOL bEnded = FALSE ; ; )
+	{
+		bool bSuccess = true;
+		DWORD nInflated = 0;
+		BOOL bStreamEnd = FALSE;
+		{
+			CLockedBuffer pInput( GetInput() );
 
-	// Store original buffer size
-	DWORD nLength = m_pZInput->m_nLength;
+			// Decompress if there is input, or a stream that may still hold output
+			if ( ! bEnded && ( pInput->m_nLength || m_pZSInput ) )
+			{
+				const DWORD nLength = m_pZInput->m_nLength;
+				bSuccess = pInput->InflateStreamTo( *m_pZInput, m_pZSInput, &bStreamEnd, InflateBound::kNeighbourStep );
+				m_bZInputEOS = bStreamEnd;
 
-	// Try to decompress the stream
-	m_bZInputEOS = FALSE;
-	bool bSuccess = pInput->InflateStreamTo( *m_pZInput, m_pZSInput, &m_bZInputEOS );
+				// Calculate how much was decompressed
+				nInflated = m_pZInput->m_nLength - nLength;
+				m_nZInput += nInflated;
+			}
+		}
 
-	// Calculate how much was decompressed
-	m_nZInput += m_pZInput->m_nLength - nLength;
+		if ( ! bSuccess )
+		{
+			theApp.Message( MSG_DEBUG, _T("Failed to decompress the input from neighbour %s."), (LPCTSTR)m_sAddress );
+			Close( 0 );
+			return FALSE;
+		}
 
-	// Report success
-	return bSuccess ? TRUE : FALSE;
+		if ( ! ProcessPackets() )
+			return FALSE;
+
+		// Processing the packets turned compression off
+		if ( m_pZInput == NULL )
+			return TRUE;
+
+		// The packets left over are too large
+		if ( m_pZInput->m_nLength >= InflateBound::kNeighbourStall )
+		{
+			Close( IDS_PROTOCOL_TOO_LARGE );
+			return FALSE;
+		}
+
+		if ( bEnded )
+			return TRUE;
+		bEnded = bStreamEnd;
+
+		// Stop when nothing more was decompressed
+		if ( nInflated == 0 && ! bEnded )
+			return TRUE;
+	}
 }
 
 // Compress data and send it to the connected computer

@@ -180,13 +180,6 @@ BOOL CDCNeighbour::ConnectTo(const IN6_ADDR* pAddress, WORD nPort, BOOL bAutomat
 }
 
 
-BOOL CDCNeighbour::OnRead()
-{
-	CNeighbour::OnRead();
-
-	return ProcessPackets();
-}
-
 BOOL CDCNeighbour::ProcessPackets()
 {
 	CLockedBuffer pInputLocked( GetInput() );
@@ -972,7 +965,10 @@ BOOL CDCNeighbour::OnZOn()
 	// ZLib stream compression enabled
 	// $ZOn|
 
-	ASSERT( m_pZInput == NULL );
+	// A zlib input buffer in use stays as it is
+	if ( m_pZInput )
+		return TRUE;
+
 	m_pZInput  = new CBuffer();
 
 	return TRUE;

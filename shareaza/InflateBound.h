@@ -39,6 +39,19 @@ const uint32_t kG2Header	= 12;				// Largest G2 packet header, added to the G2 p
 const uint32_t kHTTPBody	= 8 * 1024 * 1024;	// Inflated HTTP response body
 const uint32_t kResource	= 8 * 1024 * 1024;	// Compressed resource of a loaded module
 
+// Limits for a stream inflated a step at a time. A step stops when its target holds the step
+// limit. A caller that parses the target and still holds the stall limit gives up the stream.
+const uint32_t kMaximumPacket	= 256 * 1024;		// Largest value of the Gnutella.MaximumPacket setting
+const uint32_t kNeighbourStep	= 2 * 1024 * 1024;	// Inflated input of a neighbour link
+const uint32_t kNeighbourStall	= 1024 * 1024;		// Unparsed inflated input that closes a neighbour link
+const uint32_t kBrowseStep		= 32 * 1024 * 1024;	// Inflated content of a host browse
+const uint32_t kBrowseStall		= 0xFFFFFF + kG2Header + 1;	// Unparsed inflated content that stops a host browse: the largest G2 packet a browse can frame, with its header, and one byte
+
+static_assert( kNeighbourStall > kMaximumPacket + kG2Header, "a neighbour link holds a packet of the largest size" );
+static_assert( kBrowseStall >= 8 * kMaximumPacket, "a host browse holds a G1 packet of the largest size it accepts" );
+static_assert( kBrowseStall > 0xFFFFFF + kG2Header, "a host browse holds a G2 packet of the largest size it can frame" );
+static_assert( kNeighbourStall < kNeighbourStep && kBrowseStall < kBrowseStep, "each step has room for more output" );
+
 // The first output size to try: three times the input, at most nMaxOutput.
 inline uint32_t FirstSize(uint32_t nInput, uint32_t nMaxOutput)
 {
@@ -121,6 +134,64 @@ int RawInflate(uint8_t* pOutput, uLongf* pnOutput, const uint8_t* pInput, uint32
 	default:
 		return nResult;
 	}
+}
+
+// One step of a stream inflate with a bounded output.
+//
+// Inflates the nInput bytes at pInput with pStream, a stream set up by inflateInit(), into
+// room at the end of a target, until the input is used up, the stream ends, or nAllowance
+// bytes are written. fnReserve( nMax, nRoom ) makes room at the end of the target, sets nRoom
+// to its size, from 1 to nMax bytes, and returns where it starts, or NULL when out of memory.
+// fnCommit( nWritten ) adds the nWritten bytes written there to the target. fnInflate( pStream,
+// nFlush ) is called in place of inflate().
+//
+// Sets nConsumed to the input bytes used; the caller removes them from its input. Output the
+// stream still holds when the step stops comes out in the next step, even with no input.
+// Returns Z_OK when the step stops with the stream open, Z_STREAM_END when the stream ends
+// (bytes after its end are not consumed), or an error: Z_DATA_ERROR, Z_MEM_ERROR or
+// Z_STREAM_ERROR.
+template< class Reserve, class Commit, class InflateFunction >
+int StreamStep(z_streamp pStream, const uint8_t* pInput, uint32_t nInput, uint32_t nAllowance,
+	Reserve fnReserve, Commit fnCommit, InflateFunction fnInflate, uint32_t& nConsumed)
+{
+	nConsumed = 0;
+	pStream->next_in  = const_cast< Bytef* >( pInput );
+	pStream->avail_in = nInput;
+
+	for ( uint32_t nWritten = 0 ; nWritten < nAllowance ; )
+	{
+		uint32_t nRoom = 0;
+		uint8_t* const pOutput = fnReserve( nAllowance - nWritten, nRoom );
+		if ( ! pOutput )
+			return Z_MEM_ERROR;
+
+		pStream->next_out  = pOutput;
+		pStream->avail_out = nRoom;
+
+		// Even with no input, inflate() delivers the output the stream still holds
+		const int nResult = fnInflate( pStream, Z_SYNC_FLUSH );
+		const uint32_t nOutput = nRoom - pStream->avail_out;
+		fnCommit( nOutput );
+		nWritten += nOutput;
+		nConsumed = nInput - pStream->avail_in;
+
+		switch ( nResult )
+		{
+		case Z_STREAM_END:
+			return Z_STREAM_END;
+		case Z_OK:
+		case Z_BUF_ERROR:
+			// Room left over means the input is used up and the stream holds nothing more
+			if ( pStream->avail_out != 0 )
+				return Z_OK;
+			break;
+		case Z_NEED_DICT:
+			return Z_DATA_ERROR;
+		default:
+			return nResult;
+		}
+	}
+	return Z_OK;
 }
 
 }

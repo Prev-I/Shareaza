@@ -556,16 +556,18 @@ int CBuffer::Deflate(z_streamp pStream, int nFlush)
 	}
 }
 
-// Decompress the data in this buffer into another buffer
+// Decompress the data in this buffer into another buffer, until that buffer holds nMaxTarget bytes
+// Data that is not decompressed yet stays in this buffer, and output the stream still holds stays
+// in the stream, for the next call
 // Returns true if the data is decompressed, false if there was an error
 //
 // Side Effect: This function allocates a new z_stream structure that gets
 // cleaned up when the stream is finished. Call InflateStreamCleanup() to close
 // the stream and delete the z_stream structure before the stream has finished.
-bool CBuffer::InflateStreamTo(CBuffer& oBuffer, z_streamp& pStream, BOOL* pbEndOfStream)
+bool CBuffer::InflateStreamTo(CBuffer& oBuffer, z_streamp& pStream, BOOL* pbEndOfStream, DWORD nMaxTarget)
 {
-	// Report success if there was nothing to decompress
-	if ( ! m_nLength )
+	// Report success if there is nothing to decompress, and no stream that may still hold output
+	if ( ! m_nLength && ! pStream )
 		return true;
 
 	// Check if a z_stream structure has been allocated
@@ -586,58 +588,27 @@ bool CBuffer::InflateStreamTo(CBuffer& oBuffer, z_streamp& pStream, BOOL* pbEndO
 		}
 	}
 
-	// Tell Zlib how much data is available to try and decompress
-	pStream->avail_in  = (uInt)min( (size_t)m_nLength, (size_t)UINT_MAX );
+	const DWORD nAllowance = oBuffer.m_nLength < nMaxTarget ? nMaxTarget - oBuffer.m_nLength : 0;
 
-	// Record inflation state
-	int nResult = Z_OK;
-
-	// Run inflate until all compressed data is consumed or there is an error
-	do
+	// Grow the receiving buffer by its free space, or at least 1 KB, up to what the step may still write
+	const auto fnReserve = [&oBuffer]( uint32_t nMax, uint32_t& nRoom ) -> BYTE*
 	{
-		// Limit nLength to the free buffer space or the maximum chunk size
-		size_t nLength = max( GetBufferFree(), 1024ul ); // Chunk size for ZLib compression/decompression
+		const DWORD nChunk = max( oBuffer.GetBufferFree(), 1024ul );
+		nRoom = nChunk < nMax ? nChunk : nMax;
+		return oBuffer.EnsureBuffer( nRoom ) ? oBuffer.GetDataEnd() : NULL;
+	};
+	const auto fnCommit = [&oBuffer]( uint32_t nWritten )
+	{
+		oBuffer.m_nLength += nWritten;
+	};
+	int (*const pfnInflate)(z_streamp, int) = &CBuffer::Inflate;
 
-		// Make sure the receiving buffer is large enough to hold at least 1KB
-		if ( ! oBuffer.EnsureBuffer( nLength ) )
-			break;
+	uint32_t nConsumed = 0;
+	const int nResult = InflateBound::StreamStep( pStream, m_pBuffer, m_nLength, nAllowance,
+		fnReserve, fnCommit, pfnInflate, nConsumed );
 
-		// Tell the z_stream structure where to work
-		pStream->next_in   = m_pBuffer;				// Decompress the data from here
-		pStream->next_out  = oBuffer.GetDataEnd();	// Write decompressed data here
-		pStream->avail_out = (uInt)nLength;			// There is this much room to
-													// decompress data to
-
-		// Call ZLib inflate to decompress all the available data
-		nResult = Inflate( pStream, Z_SYNC_FLUSH );
-
-		switch ( nResult )
-		{
-		// Check for errors
-		case Z_NEED_DICT:
-		case Z_DATA_ERROR:
-		case Z_MEM_ERROR:
-			break;
-
-		// Something was decompressed
-		default:
-			// Tell the buffer it has additional data in it
-			oBuffer.m_nLength += pStream->total_out;
-
-			// Remove the consumed uncompressed data from the buffer
-			Remove( pStream->total_in );
-
-			// Adjust the state information
-			pStream->total_out = 0ul;
-			pStream->total_in = 0ul;
-		}
-	} while ( pStream->avail_out == 0u );	// Check if everything available
-											// was decompressed
-
-	// If there was not enough data to decompress anything inflate() returns
-	// Z_BUF_ERROR, ignore this error and try again next time.
-	if ( nResult == Z_BUF_ERROR )
-		nResult = Z_OK;
+	// Remove the consumed compressed data from the buffer
+	Remove( nConsumed );
 
 	// Check if the stream needs to be closed
 	if ( nResult != Z_OK )

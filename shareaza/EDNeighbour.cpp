@@ -233,13 +233,6 @@ void CEDNeighbour::OnDropped()
 //////////////////////////////////////////////////////////////////////
 // CEDNeighbour read event
 
-BOOL CEDNeighbour::OnRead()
-{
-	CNeighbour::OnRead();
-
-	return ProcessPackets();
-}
-
 BOOL CEDNeighbour::ProcessPackets()
 {
 	CLockedBuffer pInputLocked( GetInput() );

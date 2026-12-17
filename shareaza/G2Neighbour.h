@@ -105,7 +105,6 @@ protected:
 	BOOL				m_bFirewalled;			// Is the client reporting they are firewalled from /LNI/FW
 
 protected:
-	virtual BOOL	OnRead();
 	virtual BOOL	OnWrite();
 	virtual BOOL	OnRun();
 
