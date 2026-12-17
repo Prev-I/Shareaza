@@ -23,6 +23,7 @@
 #include "Shareaza.h"
 #include "Settings.h"
 #include "Buffer.h"
+#include "BZipBound.h"
 #include "CoolInterface.h"
 #include "IEProtocol.h"
 #include "Library.h"
@@ -450,8 +451,14 @@ HRESULT CIEProtocol::OnRequestCollection(LPCTSTR pszURL, CBuffer& oBuffer, CStri
 
 					CString strDCCollPath = pDCCollFile->GetPath();
 					CFile pDCFile(strDCCollPath, CFile::modeRead);
-					ULONGLONG nInSize = pDCFile.GetLength();
-					
+					const ULONGLONG nFileSize = pDCFile.GetLength();
+					if ( nFileSize > BZipBound::kDCFileList )
+					{
+						theApp.Message( MSG_DEBUG, _T("DC file list is too large: %s"), (LPCTSTR)strDCCollPath );
+						return INET_E_CANNOT_LOAD_DATA;
+					}
+					const UINT nInSize = (UINT)nFileSize;
+
 					CBuffer pDCBuffer;
 
 					if ( ! pDCBuffer.EnsureBuffer( nInSize ) )
@@ -465,9 +472,11 @@ HRESULT CIEProtocol::OnRequestCollection(LPCTSTR pszURL, CBuffer& oBuffer, CStri
 
 					pDCFile.Close();
 
-					if ( ! pDCBuffer.UnBZip() )
-						// Decompression error
+					if ( ! pDCBuffer.UnBZip( BZipBound::kDCFileList ) )
+					{
+						theApp.Message( MSG_DEBUG, _T("DC file list could not be uncompressed: %s"), (LPCTSTR)strDCCollPath );
 						return INET_E_CANNOT_LOAD_DATA;
+					}
 
 					CString strTemp;
 					strTemp.Format(	_T("<?xml-stylesheet type=\"text/xsl\" href=\"dc_filelist_style.xsl\"?>") );

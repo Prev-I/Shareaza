@@ -1,0 +1,42 @@
+name: BZip bound test
+
+on:
+    pull_request:
+      paths:
+        - shareaza/BZipBound.h
+        - shareaza/InflateBound.h
+        - tests/bzip-bound/**
+        - tests/common/minmax_trap.h
+        - bzlib/**
+        - zlibwapi/zlib/zlib.h
+        - zlibwapi/zlib/zconf.h
+        - tests/run.sh
+        - .github/workflows/bzip-bound-test.yml
+    push:
+      branches:
+        - main
+      paths:
+        - shareaza/BZipBound.h
+        - shareaza/InflateBound.h
+        - tests/bzip-bound/**
+        - tests/common/minmax_trap.h
+        - bzlib/**
+        - zlibwapi/zlib/zlib.h
+        - zlibwapi/zlib/zconf.h
+        - tests/run.sh
+        - .github/workflows/bzip-bound-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    bzip-bound:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Build the bundled bzip2 and run the bzip bound test
+            run: bash tests/run.sh bzip-bound

@@ -92,7 +92,7 @@ public:
 	// Use the buffer with the BZLib compression library
 #ifdef _BZLIB_H
 	BOOL	BZip();													// Compress buffer in-place using BZLib
-	BOOL	UnBZip();												// Uncompress buffer in-place using BZLib
+	BOOL	UnBZip(DWORD nMaxOutput);								// Uncompress buffer in-place using BZLib, up to nMaxOutput bytes
 #endif // _BZLIB_H
 
 	// Read and write a DIME message in the buffer

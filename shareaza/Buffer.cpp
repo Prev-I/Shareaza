@@ -30,6 +30,10 @@
 	#include "InflateBound.h"
 #endif // ZLIB_H
 
+#ifdef _BZLIB_H
+	#include "BZipBound.h"
+#endif // _BZLIB_H
+
 #ifdef _DEBUG
 #undef THIS_FILE
 static char THIS_FILE[]=__FILE__;
@@ -713,33 +717,21 @@ BOOL CBuffer::BZip()
 	return TRUE;
 }
 
-BOOL CBuffer::UnBZip()
+// Returns false on error, or if the uncompressed data would be larger than nMaxOutput bytes
+BOOL CBuffer::UnBZip(DWORD nMaxOutput)
 {
 	// Uncompress to temporary buffer first
 	CBuffer pOutBuf;
-	UINT nOutSize = m_nLength * 3;
-	for (;;)
+	const auto fnAllocate = [&pOutBuf]( uint32_t nSize ) -> BYTE*
 	{
-		if ( ! pOutBuf.EnsureBuffer( nOutSize ) )
-			// Out of memory
-			return FALSE;
+		return pOutBuf.EnsureBuffer( nSize ) ? pOutBuf.m_pBuffer : NULL;
+	};
 
-		int err = BZ2_bzBuffToBuffDecompress( (char*)pOutBuf.m_pBuffer, &nOutSize,
-			(char*)m_pBuffer, m_nLength, 0, 0 );
+	uint32_t nOutput = 0;
+	if ( ! BZipBound::Decompress( fnAllocate, m_pBuffer, m_nLength, nMaxOutput, nOutput ) )
+		return FALSE;
 
-		if ( err == BZ_OK )
-		{
-			pOutBuf.m_nLength = nOutSize;
-			break;
-		}
-		else if ( err == BZ_OUTBUFF_FULL )
-			// Insufficient output buffer 
-			nOutSize *= 2;
-		else
-			// Decompression error
-			return FALSE;
-	}
-
+	pOutBuf.m_nLength = nOutput;
 	Attach( &pOutBuf );
 
 	return TRUE;
