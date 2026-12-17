@@ -13,7 +13,7 @@ body:
     id: version
     attributes:
       label: Version
-      description: Copy the version line from Help > About Shareaza, for example "Shareaza 2.7.11.9 Release 64-bit (commit ...)", or name the release you installed, for example 2.7.11.9-previ.14.
+      description: Copy the version line from Help > About Shareaza, for example "Shareaza 2.7.11.10 Release 64-bit (commit ...)", or name the release you installed, for example 2.7.11.10-previ.15.
     validations:
       required: true
   - type: dropdown

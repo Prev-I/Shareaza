@@ -27,8 +27,8 @@ reach before it closes.
 
 - Within a line, each release raises the fourth number. The first release of a line is
   `2.<minor>.0.0`, such as 2.8.0.0.
-- The tags keep counting `previ.N` across lines. The planned 2.7.11 maintenance release is
-  `v2.7.11.10-previ.15`, followed by `v2.8.0.0-previ.16` as the first Gnutella release.
+- The tags keep counting `previ.N` across lines. The 2.7.11 maintenance release was
+  `v2.7.11.10-previ.15`; `v2.8.0.0-previ.16` follows as the first Gnutella release.
 - A published release is never made again under the same number; a discarded draft does not count.
 - A release's scope is the pull requests merged between the previous tag and this one, not a
   milestone. Work for another line ships in the first release tagged after it merges, whatever its line.
