@@ -29,6 +29,7 @@
 #include "DCClient.h"
 #include "DCClients.h"
 #include "DCNeighbour.h"
+#include "DCText.h"
 #include "HostCache.h"
 #include "Network.h"
 #include "Neighbours.h"
@@ -908,7 +909,7 @@ BOOL CDCClient::Greetings()
 	ASSERT( ! m_sNick.IsEmpty() );
 
 	Write( _P("$MyNick ") );
-	Write( m_sNick );
+	WriteText( m_sNick );
 	Write( _P("|") );
 
 	std::string sLock = GenerateLock();
@@ -916,7 +917,7 @@ BOOL CDCClient::Greetings()
 	Write( _P("$Lock ") );
 	Write( sLock.c_str(), sLock.size() );
 	Write( _P(" Pk=" CLIENT_NAME "/") );
-	Write( theApp.m_sVersion );
+	WriteText( theApp.m_sVersion );
 	Write( _P("|") );
 
 	return TRUE;
@@ -1014,7 +1015,7 @@ BOOL CDCClient::Handshake()
 	strDirection.Format( _T("$Direction %s %i|"),
 		( m_pDownloadTransfer ? _T("Download") : _T("Upload") ),
 		 m_nNumber );
-	Write( strDirection );
+	WriteText( strDirection );
 
 	m_bNumberSent = TRUE;
 
@@ -1030,9 +1031,16 @@ BOOL CDCClient::Handshake()
 	return OnWrite();
 }
 
+void CDCClient::WriteText(const CString& sText)
+{
+	const std::string sBytes( DCEncodeText( sText, sText.GetLength() ) );
+
+	Write( sBytes.c_str(), sBytes.size() );
+}
+
 BOOL CDCClient::SendCommand(const CString& strSend)
 {
-	Write( strSend );
+	WriteText( strSend );
 
 	LogOutgoing();
 

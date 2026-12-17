@@ -2376,6 +2376,9 @@
     <ClInclude Include="DCPacket.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="DCText.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="Strings.h">
       <Filter>Header Files</Filter>
     </ClInclude>

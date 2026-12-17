@@ -27,6 +27,7 @@
 #include "Buffer.h"
 #include "DCNeighbour.h"
 #include "DCPacket.h"
+#include "DCText.h"
 #include "Datagrams.h"
 #include "Download.h"
 #include "Downloads.h"
@@ -673,6 +674,14 @@ void CLocalSearch::AddHitG2(CG2Packet* pPacket, CSchemaMap& /*pSchemas*/, CLibra
 	while( bCalculate );
 }
 
+// Adds NMDC text
+static void PrintDC(CBuffer& pBuffer, const CString& sText)
+{
+	const std::string sBytes( DCEncodeText( sText, sText.GetLength() ) );
+
+	pBuffer.Add( sBytes.c_str(), sBytes.size() );
+}
+
 void CLocalSearch::AddHitDC(CDCPacket* pPacket, CSchemaMap& /*pSchemas*/, CLibraryFile* pFile, int /*nIndex*/)
 {
 	// Active user:
@@ -698,22 +707,22 @@ void CLocalSearch::AddHitDC(CDCPacket* pPacket, CSchemaMap& /*pSchemas*/, CLibra
 
 	CBuffer pAnswer;
 	pAnswer.Add( _P("$SR ") );
-	pAnswer.Print( m_pSearch->m_sMyNick );
+	PrintDC( pAnswer, m_pSearch->m_sMyNick );
 	pAnswer.Add( _P(" ") );
-	pAnswer.Print( pFile->m_sName );
+	PrintDC( pAnswer, pFile->m_sName );
 	pAnswer.Add( _P("\x05") );
 	CString strSize;
 	strSize.Format( _T("%I64u %d/%d"), pFile->m_nSize, nFreeSlots, nTotalSlots );
-	pAnswer.Print( strSize );
+	PrintDC( pAnswer, strSize );
 	pAnswer.Add( _P("\x05") );
-	pAnswer.Print( sHubName );
+	PrintDC( pAnswer, sHubName );
 	pAnswer.Add( _P(" (") );
-	pAnswer.Print( HostToString( &m_pSearch->m_pMyHub ) );
+	PrintDC( pAnswer, HostToString( &m_pSearch->m_pMyHub ) );
 	pAnswer.Add( _P(")") );
 	if ( ! m_pSearch->m_bUDP )
 	{
 		pAnswer.Add( _P("\x05") );
-		pAnswer.Print( m_pSearch->m_sUserNick );
+		PrintDC( pAnswer, m_pSearch->m_sUserNick );
 	}
 	pAnswer.Add( _P("|") );
 

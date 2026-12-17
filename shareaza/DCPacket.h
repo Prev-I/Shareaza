@@ -35,6 +35,7 @@ public:
 	virtual CString ToHex()   const;
 	virtual CString ToASCII() const;
 	virtual void Reset();
+	virtual void WriteString(LPCTSTR pszString, BOOL bNull = TRUE); // Write NMDC text
 	virtual void ToBuffer(CBuffer* pBuffer, bool bTCP = true);
 	static	CDCPacket*	ReadBuffer(CBuffer* pBuffer);
 
