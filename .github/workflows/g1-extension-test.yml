@@ -1,0 +1,34 @@
+name: G1 extension test
+
+on:
+    pull_request:
+      paths:
+        - shareaza/G1Extension.h
+        - tests/g1-extension/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/g1-extension-test.yml
+    push:
+      branches:
+        - main
+      paths:
+        - shareaza/G1Extension.h
+        - tests/g1-extension/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/g1-extension-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    g1-extension:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Run the G1 extension test
+            run: bash tests/run.sh g1-extension
