@@ -116,7 +116,9 @@ protected:
 	BOOL		CheckValid() const;
 	void		ReadG2Packet(CG2Packet* pPacket, DWORD nLength);
 	void		ReadEDAddress(CEDPacket* pPacket, const SOCKADDR_IN* pServer);
-	BOOL		ParseXML(CXMLElement* pXML, DWORD nRealIndex);
+	void		ParseXML(CXMLElement* pHitXML);
+	// Fills pByIndex, one entry per hit from pFirstHit on, with the first metadata element whose index attribute names that hit
+	static void	IndexXML(CXMLElement* pMetaData, const CQueryHit* pFirstHit, CArray< CXMLElement* >& pByIndex);
 
 // Inlines
 

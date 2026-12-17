@@ -275,6 +275,10 @@ CQueryHit* CQueryHit::FromG1Packet(CG1Packet* pPacket, int* pnHops)
 		pPacket->Seek( Hashes::Guid::byteCount, CG1Packet::seekEnd );
 		pPacket->Read( oClientID );
 
+		CArray< CXMLElement* > pXMLByIndex;
+		if ( pXML )
+			IndexXML( pXML, pFirstHit, pXMLByIndex );
+
 		DWORD nIndex = 0;
 		for ( CQueryHit* pHit = pFirstHit ; pHit ; pHit = pHit->m_pNext, nIndex++ )
 		{
@@ -282,8 +286,8 @@ CQueryHit* CQueryHit::FromG1Packet(CG1Packet* pPacket, int* pnHops)
 
 			pHit->Resolve();
 
-			if ( pXML )
-				pHit->ParseXML( pXML, nIndex );
+			if ( nIndex < (DWORD)pXMLByIndex.GetSize() && pXMLByIndex[ nIndex ] )
+				pHit->ParseXML( pXMLByIndex[ nIndex ] );
 
 			if ( ! pHit->m_bBogus && ! pHit->CheckValid() )
 			{
@@ -539,14 +543,16 @@ CQueryHit* CQueryHit::FromG2Packet(CG2Packet* pPacket, int* pnHops)
 					LPCTSTR pszXML	= strXML;
 					while ( pszXML && *pszXML )
 					{
-						CXMLElement* pPart = CXMLElement::FromString( pszXML, TRUE );
+						LPCTSTR pszEnd = NULL;
+						CXMLElement* pPart = CXMLElement::FromString( pszXML, TRUE, NULL, &pszEnd );
 						if ( !pPart )
 							break;
 
 						if ( ! pXML ) pXML = new CXMLElement( NULL, _T("Metadata") );
 						pXML->AddElement( pPart );
 
-						pszXML = _tcsstr( pszXML + 1, _T("<?xml") );
+						// Go on after the element just read
+						pszXML = _tcsstr( pszEnd, _T("<?xml") );
 					}
 				}
 				break;
@@ -635,6 +641,10 @@ CQueryHit* CQueryHit::FromG2Packet(CG2Packet* pPacket, int* pnHops)
 	bPush = FALSE;	// No push in LAN mode
 #endif // LAN_MODE
 
+	CArray< CXMLElement* > pXMLByIndex;
+	if ( pXML )
+		IndexXML( pXML, pFirstHit, pXMLByIndex );
+
 	DWORD nIndex = 0;
 	for ( CQueryHit* pHit = pFirstHit ; pHit ; pHit = pHit->m_pNext, nIndex++ )
 	{
@@ -667,8 +677,8 @@ CQueryHit* CQueryHit::FromG2Packet(CG2Packet* pPacket, int* pnHops)
 
 		pHit->Resolve();
 
-		if ( pXML )
-			pHit->ParseXML( pXML, nIndex );
+		if ( nIndex < (DWORD)pXMLByIndex.GetSize() && pXMLByIndex[ nIndex ] )
+			pHit->ParseXML( pXMLByIndex[ nIndex ] );
 
 		if ( ! pHit->m_bBogus && ! pHit->CheckValid() )
 		{
@@ -985,41 +995,49 @@ CXMLElement* CQueryHit::ReadXML(CG1Packet* pPacket, int nSize)
 		pszXML = pRaw.get();
 	}
 
+	if ( ! pszXML || nSize <= 0 )
+		return NULL;
+
+	// Decode the whole block once, then read each part of it once
+	const CString strXML = UTF8Decode( (LPCSTR)pszXML, nSize );
+	LPCTSTR pszPos = strXML;
+	LPCTSTR const pszEnd = pszPos + strXML.GetLength();
+
 	CXMLElement* pRoot = NULL;
-	for ( ; nSize && pszXML; pszXML++, nSize-- )
+	while ( pszPos < pszEnd )
 	{
 		// Skip up to "<"
-		for ( ; nSize && *pszXML && *pszXML != '<'; pszXML++, nSize--);
+		for ( ; pszPos < pszEnd && *pszPos != _T('<'); pszPos++ );
 
-		if ( nSize < 5 )
+		if ( pszEnd - pszPos < 5 )
 			break;
 
 		// Test for "<?xml"
-		if (  pszXML[ 0 ] == '<' &&
-			  pszXML[ 1 ] == '?' &&
-			( pszXML[ 2 ] == 'x' || pszXML[ 2 ] == 'X' ) &&
-			( pszXML[ 3 ] == 'm' || pszXML[ 3 ] == 'M' ) &&
-			( pszXML[ 4 ] == 'l' || pszXML[ 4 ] == 'L' ) )
+		if ( _tcsnicmp( pszPos, _T("<?xml"), 5 ) != 0 )
 		{
-			CXMLElement* pXML = CXMLElement::FromBytes( pszXML, nSize, TRUE );
-
-			pszXML += 4;
-			nSize -= 4;
-
-			if ( ! pXML )
-				// Invalid XML
-				break;
-
-			if ( ! pRoot )
-			{
-				pRoot = new CXMLElement( NULL, _T("Metadata") );
-				if ( ! pRoot )
-					// Out of memory
-					break;
-			}
-
-			pRoot->AddElement( pXML );
+			pszPos++;
+			continue;
 		}
+
+		LPCTSTR pszNext = NULL;
+		CXMLElement* pXML = CXMLElement::FromString( pszPos, TRUE, NULL, &pszNext );
+
+		if ( ! pXML )
+			// Invalid XML
+			break;
+
+		// Go on after the element just read
+		pszPos = ( pszNext > pszPos && pszNext <= pszEnd ) ? pszNext : pszEnd;
+
+		if ( ! pRoot )
+		{
+			pRoot = new CXMLElement( NULL, _T("Metadata") );
+			if ( ! pRoot )
+				// Out of memory
+				break;
+		}
+
+		pRoot->AddElement( pXML );
 	}
 
 	return pRoot;
@@ -1882,8 +1900,15 @@ void CQueryHit::Resolve()
 //////////////////////////////////////////////////////////////////////
 // CQueryHit XML metadata suffix
 
-BOOL CQueryHit::ParseXML(CXMLElement* pMetaData, DWORD nRealIndex)
+void CQueryHit::IndexXML(CXMLElement* pMetaData, const CQueryHit* pFirstHit, CArray< CXMLElement* >& pByIndex)
 {
+	INT_PTR nHits = 0;
+	for ( const CQueryHit* pHit = pFirstHit ; pHit ; pHit = pHit->m_pNext )
+		nHits++;
+	pByIndex.SetSize( nHits );
+	for ( INT_PTR i = 0 ; i < nHits ; i++ )
+		pByIndex[ i ] = NULL;
+
 	for ( POSITION pos1 = pMetaData->GetElementIterator() ; pos1 ; )
 	{
 		CXMLElement* pXML = pMetaData->GetNextElement( pos1 );
@@ -1892,21 +1917,24 @@ BOOL CQueryHit::ParseXML(CXMLElement* pMetaData, DWORD nRealIndex)
 		{
 			CXMLElement* pHit = pXML->GetNextElement( pos2 );
 
-			CString sIndex = pHit->GetAttributeValue( _T("index"), _T("-1") );
-			if ( _tstoi( sIndex ) == (int)nRealIndex )
+			const int nIndex = _tstoi( pHit->GetAttributeValue( _T("index"), _T("-1") ) );
+			if ( nIndex >= 0 && nIndex < nHits && pByIndex[ nIndex ] == NULL )
 			{
-				if ( m_pXML ) m_pXML->Delete();
-				m_pXML = NULL;
-				if ( SchemaCache.Normalize( m_pSchema, pHit ) )
-				{
-					m_pXML = pHit->Detach();
-				}
-				return TRUE;
+				pByIndex[ nIndex ] = pHit;
 			}
 		}
 	}
+}
 
-	return FALSE;
+// Normalize may replace the element it is given, so the caller does not use pHitXML again
+void CQueryHit::ParseXML(CXMLElement* pHitXML)
+{
+	if ( m_pXML ) m_pXML->Delete();
+	m_pXML = NULL;
+	if ( SchemaCache.Normalize( m_pSchema, pHitXML ) )
+	{
+		m_pXML = pHitXML->Detach();
+	}
 }
 
 //////////////////////////////////////////////////////////////////////

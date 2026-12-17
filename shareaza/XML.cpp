@@ -357,7 +357,7 @@ void CXMLElement::ToString(CString& strXML, BOOL bNewline) const
 //////////////////////////////////////////////////////////////////////
 // CXMLElement from string
 
-CXMLElement* CXMLElement::FromString(LPCTSTR pszXML, BOOL bHeader, CString* pEncoding)
+CXMLElement* CXMLElement::FromString(LPCTSTR pszXML, BOOL bHeader, CString* pEncoding, LPCTSTR* ppszEnd)
 {
 	CXMLElement* pElement	= NULL;
 	LPCTSTR pszElement		= NULL;
@@ -426,6 +426,10 @@ CXMLElement* CXMLElement::FromString(LPCTSTR pszXML, BOOL bHeader, CString* pEnc
 			delete pElement;
 			pElement = NULL;
 		}
+		else if ( ppszEnd )
+		{
+			*ppszEnd = pszXML;
+		}
 	}
 	catch ( CException* pException )
 	{
@@ -437,8 +441,11 @@ CXMLElement* CXMLElement::FromString(LPCTSTR pszXML, BOOL bHeader, CString* pEnc
 	return pElement;
 }
 
-BOOL CXMLElement::ParseString(LPCTSTR& strXML)
+BOOL CXMLElement::ParseString(LPCTSTR& strXML, int nDepth)
 {
+	if ( nDepth >= MaxDepth )
+		return FALSE;
+
 	if ( !ParseMatch( strXML, _T("<") ) )
 		return FALSE;
 
@@ -454,6 +461,9 @@ BOOL CXMLElement::ParseString(LPCTSTR& strXML)
 		}
 
 		if ( !*strXML )
+			return FALSE;
+
+		if ( m_pAttributes.GetCount() >= MaxAttributes )
 			return FALSE;
 
 		CXMLAttribute* pAttribute = new CXMLAttribute( this );
@@ -523,7 +533,7 @@ BOOL CXMLElement::ParseString(LPCTSTR& strXML)
 		{
 			CXMLElement* pElement = new CXMLElement( this );
 
-			if ( pElement->ParseString( strXML ) )
+			if ( pElement->ParseString( strXML, nDepth + 1 ) )
 			{
 				m_pElements.AddTail( pElement );
 			}

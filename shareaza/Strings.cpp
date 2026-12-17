@@ -876,6 +876,12 @@ CString Escape(const CString& strValue)
 	}
 }
 
+// True if the text from psz to pszEnd starts with the entity name, without reading past pszEnd
+static inline bool StartsWithEntity(const TCHAR* psz, const TCHAR* pszEnd, LPCTSTR pszEntity, size_t nEntity)
+{
+	return (size_t)( pszEnd - psz ) >= nEntity && _tcsnicmp( psz, pszEntity, nEntity ) == 0;
+}
+
 CString Unescape(const TCHAR* __restrict pszXML, int nLength)
 {
 	CString strValue;
@@ -896,7 +902,7 @@ CString Unescape(const TCHAR* __restrict pszXML, int nLength)
 		{
 			if ( pszValue != pszOut ) *pszOut++ = ' ';
 			pszXML++;
-			while ( *pszXML && IsSpaceW( *pszXML ) && *pszXML != 0xa0 ) pszXML++;
+			while ( pszXML < pszNull && *pszXML && IsSpaceW( *pszXML ) && *pszXML != 0xa0 ) pszXML++;
 			if ( pszXML >= pszNull || ! *pszXML ) break;
 		}
 
@@ -905,46 +911,54 @@ CString Unescape(const TCHAR* __restrict pszXML, int nLength)
 			pszXML++;
 			if ( pszXML >= pszNull || ! *pszXML ) break;
 
-			if ( _tcsnicmp( pszXML, _PT("amp;") ) == 0 )
+			if ( StartsWithEntity( pszXML, pszNull, _PT("amp;") ) )
 			{
 				*pszOut++ = '&';
 				pszXML += 4;
 			}
-			else if ( _tcsnicmp( pszXML, _PT("lt;") ) == 0 )
+			else if ( StartsWithEntity( pszXML, pszNull, _PT("lt;") ) )
 			{
 				*pszOut++ = '<';
 				pszXML += 3;
 			}
-			else if ( _tcsnicmp( pszXML, _PT("gt;") ) == 0 )
+			else if ( StartsWithEntity( pszXML, pszNull, _PT("gt;") ) )
 			{
 				*pszOut++ = '>';
 				pszXML += 3;
 			}
-			else if ( _tcsnicmp( pszXML, _PT("quot;") ) == 0 )
+			else if ( StartsWithEntity( pszXML, pszNull, _PT("quot;") ) )
 			{
 				*pszOut++ = '\"';
 				pszXML += 5;
 			}
-			else if ( _tcsnicmp( pszXML, _PT("apos;") ) == 0 )
+			else if ( StartsWithEntity( pszXML, pszNull, _PT("apos;") ) )
 			{
 				*pszOut++ = '\'';
 				pszXML += 5;
 			}
-			else if ( _tcsnicmp( pszXML, _PT("nbsp;") ) == 0 )
+			else if ( StartsWithEntity( pszXML, pszNull, _PT("nbsp;") ) )
 			{
 				*pszOut++ = ' ';
 				pszXML += 5;
 			}
 			else if ( *pszXML == '#' )
 			{
-				int nChar;
 				pszXML++;
 				if ( pszXML >= pszNull || ! *pszXML || ! _istdigit( *pszXML ) ) break;
 
-				if ( _stscanf_s( pszXML, _T("%d;"), &nChar ) == 1 )
+				// Read the decimal number, within the text
+				int nChar = 0;
+				const TCHAR* pszDigits = pszXML;
+				for ( ; pszXML < pszNull && *pszXML >= '0' && *pszXML <= '9' ; pszXML++ )
+				{
+					if ( nChar <= 0x10FFFF )
+						nChar = nChar * 10 + ( *pszXML - '0' );
+				}
+
+				if ( pszXML > pszDigits )
 				{
 					*pszOut++ = (TCHAR)nChar;
-					while ( *pszXML && *pszXML != ';' ) pszXML++;
+					while ( pszXML < pszNull && *pszXML && *pszXML != ';' ) pszXML++;
 					if ( pszXML >= pszNull || ! *pszXML ) break;
 					pszXML++;
 				}
