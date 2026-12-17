@@ -371,8 +371,7 @@ BOOL CSearchManager::OnQueryHits(const CQueryHit* pHits)
 	return TRUE;
 }
 
-#ifdef SHAREAZA_G1_TRACE
-// True if a search of this client owns the GUID. Used only by the G1 trace.
+// True if a search of this client owns the GUID. False when the lock is not free within 100 ms.
 bool CSearchManager::IsLocalSearch(const Hashes::Guid& oGUID)
 {
 	CSingleLock oLock( &m_pSection );
@@ -381,7 +380,6 @@ bool CSearchManager::IsLocalSearch(const Hashes::Guid& oGUID)
 
 	return ! ! Find( oGUID );
 }
-#endif // SHAREAZA_G1_TRACE
 
 //////////////////////////////////////////////////////////////////////
 // CSearchManager query status request

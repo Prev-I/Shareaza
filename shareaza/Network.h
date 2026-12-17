@@ -24,6 +24,7 @@
 #include "ThreadImpl.h"
 #include "Settings.h"
 #include "HangDetector.h"
+#include "G1UdpIntake.h"
 
 #pragma comment(lib, "ws2_32.lib")
 
@@ -95,6 +96,9 @@ protected:
 	DWORD			m_nUPnPTier;				// UPnP tier number (0..UPNP_MAX)
 	DWORD			m_tUPnPMap;					// Time of last UPnP port mapping
 	BOOL			m_bHomeNetworkNAT;				// Home network NAT> LAN NAT> Internet
+	G1UdpIntake::OwnAddress	m_pOwnAddresses[ 32 ];	// This client's IPv4 addresses and masks, host byte order
+	size_t			m_nOwnAddresses;
+	DWORD			m_tOwnAddresses;				// When m_pOwnAddresses was read (ticks); 0 before the first read
 
 	typedef struct
 	{
@@ -241,6 +245,7 @@ public:
 	BOOL		IsValidAddressFor(const IN6_ADDR* pForAddress, const IN6_ADDR* pAddress) const;
 	BOOL		IsHomeNetwork(const IN_ADDR* pAddress) const;
 	BOOL		IsLocalAreaNetwork(const IN_ADDR* pAddress) const;
+	bool		IsOwnSubnet(const IN_ADDR* pAddress);	// G1UdpIntake::FromOwnSubnet; needs m_pSection
 	int			GetNetworkLevel(const IN_ADDR* pAddress) const;
 	int			GetNetworkLevel(const IN6_ADDR* pAddress) const;
 	IN_ADDR		GetMyAddressFor(const IN_ADDR* pAddress) const;

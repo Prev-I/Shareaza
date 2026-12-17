@@ -128,6 +128,8 @@ CNetwork::CNetwork()
 	, m_bUPnPPortsForwarded	( TRI_UNKNOWN )
 	, m_tUPnPMap			( 0 )
 	, m_bHomeNetworkNAT		( FALSE )
+	, m_nOwnAddresses		( 0 )
+	, m_tOwnAddresses		( 0 )
 	, m_nFirewallCheckedPort	( 0 )
 {
 	m_pHost.sin_family = AF_INET;
@@ -1068,6 +1070,52 @@ BOOL CNetwork::IsLocalAreaNetwork(const IN_ADDR* pAddress) const
 	if ( ( pAddress->S_un.S_addr & 0xFF ) == 0x0A )		// 10.0.0.0/8
 		return TRUE;
 	return FALSE;
+}
+
+bool CNetwork::IsOwnSubnet(const IN_ADDR* pAddress)
+{
+	ASSUME_LOCK( m_pSection );
+
+	const uint32_t nSource = ntohl( pAddress->S_un.S_addr );
+	if ( ! G1UdpIntake::IsPrivateOrLinkLocal( nSource ) )
+		return false;
+
+	// The address table is read again at most every 30 s, and is empty when it cannot be read.
+	const DWORD tNow = GetTickCount();
+	if ( ! m_tOwnAddresses || tNow - m_tOwnAddresses >= 30000 )
+	{
+		m_tOwnAddresses = tNow ? tNow : 1;
+		m_nOwnAddresses = 0;
+
+		std::vector< DWORD > pBuffer( ( sizeof( MIB_IPADDRTABLE ) + _countof( m_pOwnAddresses ) * sizeof( MIB_IPADDRROW ) ) / sizeof( DWORD ) + 1 );
+		ULONG nSize = ULONG( pBuffer.size() * sizeof( DWORD ) );
+		DWORD nResult = GetIpAddrTable( (PMIB_IPADDRTABLE)pBuffer.data(), &nSize, FALSE );
+		if ( nResult == ERROR_INSUFFICIENT_BUFFER )
+		{
+			pBuffer.resize( nSize / sizeof( DWORD ) + 1 );
+			nSize = ULONG( pBuffer.size() * sizeof( DWORD ) );
+			nResult = GetIpAddrTable( (PMIB_IPADDRTABLE)pBuffer.data(), &nSize, FALSE );
+		}
+		if ( nResult != NO_ERROR )
+		{
+			theApp.Message( MSG_DEBUG, _T("Could not read the IPv4 address table (error %lu)."), nResult );
+		}
+		else
+		{
+			const MIB_IPADDRTABLE* pTable = (const MIB_IPADDRTABLE*)pBuffer.data();
+			for ( DWORD i = 0; i < pTable->dwNumEntries && m_nOwnAddresses < _countof( m_pOwnAddresses ); ++i )
+			{
+				const MIB_IPADDRROW& oRow = pTable->table[ i ];
+				if ( oRow.wType & ( MIB_IPADDR_DISCONNECTED | MIB_IPADDR_DELETED ) )
+					continue;
+				m_pOwnAddresses[ m_nOwnAddresses ].nAddress = ntohl( oRow.dwAddr );
+				m_pOwnAddresses[ m_nOwnAddresses ].nMask = ntohl( oRow.dwMask );
+				++m_nOwnAddresses;
+			}
+		}
+	}
+
+	return G1UdpIntake::FromOwnSubnet( nSource, m_pOwnAddresses, m_nOwnAddresses );
 }
 
 // CNetwork firewalled address checking
