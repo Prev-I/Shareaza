@@ -50,6 +50,7 @@ Most tests are one C++ file that compiles client headers with g++ and runs.
 | `ggep-read` | C++14 | yes | | `ggep-read-test.yml` |
 | `inflate-bound` | C++14 | yes | links the bundled zlib, built with ASan and UBSan | `inflate-bound-test.yml` |
 | `ip-lists` | C++14 | yes | three test files, then `python3 -I tests/ip-lists/check_shipped_guids.py`, which reads the git history and needs a full clone | `ip-lists-test.yml` |
+| `job-queue` | C++14 | yes | | `job-queue-test.yml` |
 | `query-hash` | C++14 | yes | | `query-hash-test.yml` |
 | `receive-budget` | C++14 | no | | `receive-budget-test.yml` |
 | `release-notes` | C++17 | no | two test files | `release-notes-test.yml` |

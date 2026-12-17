@@ -610,7 +610,8 @@ BOOL CEDNeighbour::OnSearchResults(CEDPacket* pPacket)
 		}
 	}
 
-	Network.OnQueryHits( pHits );
+	// Results of a search this client sent to the server
+	Network.OnQueryHits( pHits, true );
 
 	return TRUE;
 }

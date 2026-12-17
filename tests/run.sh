@@ -14,7 +14,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 TESTS=(
-	cobs diagnostics discovery-count g1-extension g1-guess g1-trace g1-udp-intake ggep-read inflate-bound ip-lists
+	cobs diagnostics discovery-count g1-extension g1-guess g1-trace g1-udp-intake ggep-read inflate-bound ip-lists job-queue
 	query-hash receive-budget release-notes string-search version-check geoip encoding lang-po packaging g1-bench registry
 )
 
@@ -46,6 +46,7 @@ test_g1-guess()       { cxx c++14 trap tests/g1-guess/test_g1_guess.cpp; }
 test_g1-trace()       { cxx c++14 plain tests/g1-trace/test_g1_trace.cpp; }
 test_g1-udp-intake()  { cxx c++14 trap tests/g1-udp-intake/test_g1_udp_intake.cpp; }
 test_ggep-read()      { cxx c++14 trap tests/ggep-read/test_ggep_read.cpp; }
+test_job-queue()      { cxx c++14 trap tests/job-queue/test_job_queue.cpp; }
 test_query-hash()     { cxx c++14 trap tests/query-hash/test_query_hash.cpp; }
 test_receive-budget() { cxx c++14 plain tests/receive-budget/test_receive_budget.cpp; }
 test_string-search()  { cxx c++14 trap tests/string-search/test_string_search.cpp; }

@@ -523,13 +523,16 @@ BOOL CNeighbour::OnCommonHit(CPacket* pPacket)
 	Network.NodeRoute->Add( pHits->m_oClientID, this );
 
 	// Don't route exceeded hits
-	if ( nHops <= (int)Settings.Gnutella1.MaximumTTL &&
-		SearchManager.OnQueryHits( pHits ) )
+	bool bSolicited = false;
+	if ( nHops <= (int)Settings.Gnutella1.MaximumTTL )
 	{
-		Network.RouteHits( pHits, pPacket );
+		if ( SearchManager.OnQueryHits( pHits ) )
+			Network.RouteHits( pHits, pPacket );
+		else
+			bSolicited = true;	// Hits of a search of this client
 	}
 
-	Network.OnQueryHits( pHits );
+	Network.OnQueryHits( pHits, bSolicited );
 
 	return TRUE; // Stay connected
 }
