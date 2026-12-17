@@ -389,6 +389,20 @@ static void TestQkLength()
 	Check( oSet.Parse( &oPong ) && oPong.oKey.Size() == 16 && oPong.oKey.Data()[ 15 ] == 0x77, "a 16-byte key is kept whole" );
 }
 
+static void TestKeyCompare()
+{
+	Case( "two query keys are equal only when their length and all their bytes are" );
+	ItemSet oSet;
+	Pong oShort, oLong;
+	oSet.SetQK( 4, 0x10 );
+	Check( oSet.Parse( &oShort ), "a pong with a 4-byte key parses" );
+	oSet.SetQK( 8, 0x10 );
+	Check( oSet.Parse( &oLong ), "a pong with an 8-byte key parses" );
+	Check( oLong.oKey == KeyOf( 0x10 ) && ! ( oLong.oKey != KeyOf( 0x10 ) ), "the same 8 bytes are the same key" );
+	Check( KeyOf( 0x10 ) != KeyOf( 0x20 ) && ! ( KeyOf( 0x10 ) == KeyOf( 0x20 ) ), "other bytes of the same length are another key" );
+	Check( oShort.oKey != oLong.oKey, "a key and its first half are two keys" );
+}
+
 static void TestGue()
 {
 	Case( "GUE gives its first byte, an empty item means 0.1 and a first byte of 0 keeps the rest of the pong" );
@@ -422,6 +436,7 @@ static void TestXGuess()
 	Check( ParseXGuess( "0.1" ) == 0x01, "X-Guess 0.1 reads 0x01" );
 	Check( ParseXGuess( "0.2" ) == 0x02, "X-Guess 0.2 reads 0x02" );
 	Check( ParseXGuess( L"0.2" ) == 0x02, "a wide X-Guess 0.2 reads 0x02" );
+	Check( ParseXGuess( "0.9" ) == 0x09 && ParseXGuess( "9.1" ) == 0x91, "9 is a digit in either place" );
 	Check( ParseXGuess( "1.0" ) == 0x10, "the major version goes in the high nibble" );
 	Check( ParseXGuess( "15.15" ) == 0xFF, "15.15 is the largest version a byte holds" );
 	Check( ParseXGuess( "00.02" ) == 0x02, "leading zeros are digits like any other" );
@@ -748,6 +763,37 @@ static void TestPendingKeyPing()
 	Check( w.oHosts.TakeKeyPing( g2, t2 + 2 * kSec ) == KeyPingOutcome::Expired, "once" );
 }
 
+static void TestSettledKeep()
+{
+	Case( "a settled key ping is kept for 120 s" );
+	TestLimits l;
+	l.tStartDelay = 0;
+	for ( int i = 0; i < 2; ++i )
+	{
+		World w( l );
+		w.AddProven( Host( 1 ) );
+		Run r( w, 1 );
+		const Action oPing = r.Step();
+		Check( r.KeyPong( oPing, MakePong( oPing.oTo, 0x11 ) ), "the key ping is answered" );
+		const KeyPingOutcome nOutcome = w.oHosts.TakeKeyPing( oPing.oGuid, w.tNow + 120 * kSec - 1 + i );
+		Check( nOutcome == ( i == 0 ? KeyPingOutcome::Keyed : KeyPingOutcome::Expired ),
+			i == 0 ? "Keyed just before 120 s" : "gone, which reads as Expired, at 120 s" );
+	}
+}
+
+static void TestUnansweredIsClosed()
+{
+	Case( "an IP whose key ping got no answer is not tried again in the phase" );
+	TestLimits l;
+	l.tStartDelay = 0;
+	World w( l );
+	w.AddProven( Host( 1 ) );
+	Run r( w, 1 );
+	Check( r.Step().nKind == Action::Kind::KeyPing, "the only host is key-pinged" );
+	w.tNow += 35 * kSec;
+	Check( r.Step().nKind == Action::Kind::Finished && r.nReason == EndReason::NoHosts, "after the timeout no host is left to wait for" );
+}
+
 static void TestStrayReplies()
 {
 	Case( "a pong changes GUESS state only when its GUID and IP match a pending RPC under 35 s old" );
@@ -853,6 +899,19 @@ static void TestBadKey()
 	Check( r.nQueries == 2, "the host got exactly two queries" );
 	Candidate oHost;
 	Check( Peek( w, H, w.tNow, &oHost ) && oHost.bKeyed && oHost.oKey == KeyOf( 0x30 ), "the second key is stored for later phases" );
+}
+
+static void TestSelfNamedHint()
+{
+	Case( "the address in a reply's own header becomes a hint like those of its IPP" );
+	World w;
+	const Endpoint H = Host( 1 ), N = Host( 90 );
+	w.AddKeyed( H, 0x10 );
+	Run r( w, 1 );
+	r.Begin();
+	r.Ack( r.Step(), MakePong( N, -1 ) );
+	Candidate oHint;
+	Check( w.oHosts.GetHintCount() == 1 && Peek( w, N, w.tNow, &oHint ) && ! oHint.bProven, "the named address is a hint" );
 }
 
 static void TestAckNoRetry()
@@ -1066,6 +1125,28 @@ static void TestReplyResetsTimeouts()
 	Check( last.Step().nKind == Action::Kind::KeyPing, "one timeout after the reply waits only the 60 s interval" );
 }
 
+static void TestReplyAfterTimeout()
+{
+	Case( "a reply releases its IP at once, also right after a timeout of another phase" );
+	TestLimits l;
+	l.tStartDelay = 0;
+	World w( l );
+	const Endpoint H = Host( 1 );
+	w.AddKeyed( H, 0x10 );
+	Run a( w, 1 ), b( w, 2 );
+	Check( a.Step().nKind == Action::Kind::Query, "one phase queries the host" );
+	w.tNow += 2 * kSec;
+	const Action oSecond = b.Step();
+	Check( oSecond.nKind == Action::Kind::Query, "another does 2 s later" );
+	w.tNow += 33 * kSec;
+	a.Step();
+	Candidate oHost;
+	Check( Peek( w, H, w.tNow, &oHost ) && oHost.nGate == Gate::Wait, "the first query timed out" );
+	w.tNow += kSec;
+	b.Ack( oSecond, MakePong( H, -1 ) );
+	Check( Peek( w, H, w.tNow, &oHost ) && oHost.nGate == Gate::Ready, "the answer to the second ends the wait" );
+}
+
 static void TestNotGuessResetsTimeouts()
 {
 	Case( "a not-GUESS reply is no timeout: it resets an IP's consecutive timeouts, which then count from 0" );
@@ -1147,8 +1228,8 @@ static void TestKeyLifetime()
 	const TimeMs t = w.tNow;
 	w.AddKeyed( H, 0x10 );
 	Candidate oHost;
-	Check( Peek( w, H, t + w.oLimits.tKeyLifetime - 1, &oHost ) && oHost.bKeyed, "usable 1 ms before its lifetime ends" );
-	Check( Peek( w, H, t + w.oLimits.tKeyLifetime, &oHost ) && ! oHost.bKeyed, "unusable when the lifetime ends" );
+	Check( Peek( w, H, t + 86000 * kSec - 1, &oHost ) && oHost.bKeyed, "usable 1 ms before its lifetime ends" );
+	Check( Peek( w, H, t + 86000 * kSec, &oHost ) && ! oHost.bKeyed, "unusable when the lifetime ends" );
 }
 
 // Hosts: proof, hints, quota
@@ -1203,6 +1284,63 @@ static void TestHostOrder()
 	Check( Same( pActions, 1, Action::Kind::KeyPing, P ), "then the proven host without a key" );
 	Check( Same( pActions, 2, Action::Kind::KeyPing, H2 ), "then the newest hint" );
 	Check( Same( pActions, 3, Action::Kind::KeyPing, H1 ), "then the older hint" );
+}
+
+static void TestOrderIgnoresAddress()
+{
+	Case( "hosts are ordered by state, then age, whatever their address" );
+	World w;
+	const Endpoint P1 = Host( 3 ), P2 = Host( 4 ), H = Host( 1 );
+	w.AddProven( P1 );
+	w.tNow += 10;
+	w.AddProven( P2 );
+	w.tNow += 10;
+	w.oHosts.OnGuessHint( H, w.tNow );
+	const std::vector< Candidate > pRanked = w.oHosts.Rank( w.tNow );
+	Check( pRanked.size() == 3 && pRanked[ 0 ].oHost == P2 && pRanked[ 1 ].oHost == P1, "the newest proven host comes first" );
+	Check( pRanked.size() == 3 && pRanked[ 2 ].oHost == H, "a newer hint comes after every proven host" );
+}
+
+static void TestPromotedHint()
+{
+	Case( "a hint that proves itself becomes a proven host, which no hint evicts" );
+	World w( TestLimits(), 4 );
+	const Endpoint H = Host( 1 );
+	w.oHosts.OnGuessHint( H, w.tNow );
+	w.tNow += 10;
+	w.AddProven( H );
+	Candidate oHost;
+	Check( Peek( w, H, w.tNow, &oHost ) && oHost.bProven, "it ranks as proven" );
+	for ( unsigned i = 2; i <= 6; ++i )
+	{
+		w.tNow += 10;
+		w.oHosts.OnGuessHint( Host( i ), w.tNow );
+	}
+	Check( w.oHosts.GetProvenCount() == 1 && Peek( w, H, w.tNow, &oHost ), "later hints do not evict it" );
+}
+
+static void TestRepliedSlots()
+{
+	Case( "an IP that gave any matched reply, a not-GUESS one included, needs no slot for IPs that never replied" );
+	TestLimits l;
+	l.tStartDelay = 0;
+	World w( l );
+	const Endpoint R = Host( 1 );
+	w.AddProven( R );
+	Run r1( w, 1 );
+	const Action oPing = r1.Step();
+	Check( r1.KeyPong( oPing, MakePong( R, -1 ) ), "the host replies without a key" );
+	w.tNow += 300 * kSec;
+	Candidate oHost;
+	Check( Peek( w, R, w.tNow, &oHost ) && oHost.nGate == Gate::Ready && oHost.bReplied, "after the not-GUESS mark it has replied" );
+
+	for ( unsigned i = 2; i <= 4; ++i )
+		w.AddProven( Host( i ) );
+	Run r2( w, 2 );
+	const std::vector< Action > pActions = r2.Drain();
+	bool bToReplied = false;
+	for ( const Action& oAction : pActions ) bToReplied = bToReplied || oAction.oTo == R;
+	Check( pActions.size() == 3 && bToReplied, "two key pings to IPs that never replied, and one to this host" );
 }
 
 static void TestUnprovenSlots()
@@ -1278,6 +1416,15 @@ static void TestHintQuota()
 	Check( w.oHosts.GetProvenCount() + w.oHosts.GetHintCount() == 1024, "the table holds 1024 entries" );
 }
 
+static void TestDefaultCapacity()
+{
+	Case( "a table holds 1024 hosts unless told otherwise" );
+	HostTable oHosts( Hooks{ &AllowAll, &NewGuid } );
+	for ( unsigned i = 1; i <= 1100; ++i )
+		oHosts.OnGuessHost( Host( i ), 2, 1000 + i );
+	Check( oHosts.GetProvenCount() == 1024, "1024 of 1100 proven hosts stay" );
+}
+
 static void TestEvictionOrder()
 {
 	Case( "a new proven host evicts the oldest hint first, then the least recently seen proven host" );
@@ -1305,6 +1452,31 @@ static void TestEvictionOrder()
 
 	w.oHosts.OnGuessHint( Host( 8 ), w.tNow );
 	Check( w.oHosts.GetHintCount() == 0, "a hint evicts no proven host" );
+}
+
+static void TestEvictionIgnoresAddress()
+{
+	Case( "eviction takes the oldest hint, then the oldest proven host, whatever their addresses" );
+	World w( TestLimits(), 4 );
+	const Endpoint P1 = Host( 2 ), P2 = Host( 1 ), H1 = Host( 4 ), H2 = Host( 3 );
+	for ( const Endpoint& oHost : { P1, P2 } )
+	{
+		w.AddProven( oHost );
+		w.tNow += 10;
+	}
+	for ( const Endpoint& oHost : { H1, H2 } )
+	{
+		w.oHosts.OnGuessHint( oHost, w.tNow );
+		w.tNow += 10;
+	}
+	Candidate oHost;
+	w.AddProven( Host( 5 ) );
+	Check( ! Peek( w, H1, w.tNow, &oHost ) && Peek( w, H2, w.tNow, &oHost ), "the oldest hint goes, not the one with the lowest address" );
+	w.tNow += 10;
+	w.AddProven( Host( 6 ) );
+	w.tNow += 10;
+	w.AddProven( Host( 7 ) );
+	Check( ! Peek( w, P1, w.tNow, &oHost ) && Peek( w, P2, w.tNow, &oHost ), "and the same for proven hosts" );
 }
 
 static void TestRepeatedHint()
@@ -1375,6 +1547,30 @@ static void TestEvictionKeepsInterval()
 	Check( w2.oHosts.GetHintCount() == 2, "two newer hints evicted the first" );
 	Check( w2.oHosts.PendingKeyPings( t2 + 59 * kSec ) == 0 && w2.oHosts.GetIpCount() == 1, "an IP without a host is tracked while its interval runs" );
 	Check( w2.oHosts.PendingKeyPings( t2 + 60 * kSec ) == 0 && w2.oHosts.GetIpCount() == 0, "and dropped when the interval ends" );
+}
+
+static void TestReturnForgetsTimeouts()
+{
+	Case( "an IP that left the table comes back without its timeouts once its key-ping interval is over" );
+	for ( int i = 0; i < 2; ++i )
+	{
+		TestLimits l;
+		l.tStartDelay = 0;
+		l.nSkipTimeouts = 1;
+		World w( l, 2 );
+		const Endpoint H = Host( 1 );
+		w.oHosts.OnGuessHint( H, w.tNow );
+		Run r( w, 1 );
+		Check( r.Step().nKind == Action::Kind::KeyPing, "a key ping to the host" );
+		w.tNow += 40 * kSec;
+		Candidate oHost;
+		Check( Peek( w, H, w.tNow, &oHost ) && oHost.nGate == Gate::Skip, "its timeout makes the IP skipped" );
+		w.oHosts.OnGuessHint( Host( 2 ), w.tNow );
+		Check( ! Peek( w, H, w.tNow, &oHost ), "a newer hint evicts the host" );
+		w.tNow += 20 * kSec;
+		if ( i == 0 ) w.AddProven( H ); else w.oHosts.OnGuessHint( H, w.tNow );
+		Check( Peek( w, H, w.tNow, &oHost ) && oHost.nGate == Gate::Ready, i == 0 ? "it comes back by proof and is ready" : "it comes back as a hint and is ready" );
+	}
 }
 
 static void TestOneEndpointPerIp()
@@ -1509,6 +1705,19 @@ static void TestPerNet()
 	Check( r.nReason == EndReason::NoHosts, "the phase ends when nothing else is left" );
 }
 
+static void TestPerNetUnanswered()
+{
+	Case( "an IP that only got a key ping counts toward its /24" );
+	TestLimits l;
+	l.nAlphaUnproven = 5;
+	World w( l );
+	for ( unsigned i = 1; i <= 4; ++i )
+		w.AddProven( Ep( 12, 1, 1, uint8_t( i ) ) );
+	Run r( w, 1 );
+	r.Begin();
+	Check( r.Drain().size() == 2 && r.nKeyPings == 2, "two key pings into the /24, and no third while they wait" );
+}
+
 // Rate and refused sends
 
 static void TestRefusedSend()
@@ -1555,6 +1764,31 @@ static void TestRefusedSend()
 	Run b( w, 2 );
 	const Action oAgain = b.Step();
 	Check( oAgain.nKind == Action::Kind::KeyPing, "a refused send sets no key-ping interval and no back-off" );
+}
+
+static void TestRefusedQuery()
+{
+	Case( "a refused query counts toward the rate, and the phase does not query that host again" );
+	TestLimits l;
+	l.tStartDelay = 0;
+	World w( l );
+	for ( unsigned i = 1; i <= 6; ++i )
+		w.AddKeyed( Host( i ), 0x10 );
+	Run r( w, 1 );
+	std::vector< Endpoint > pTried;
+	for ( int i = 0; i < 5; ++i )
+	{
+		const Action oAction = r.Step( false );
+		Check( oAction.nKind == Action::Kind::Query, "a query to try" );
+		Check( std::find( pTried.begin(), pTried.end(), oAction.oTo ) == pTried.end(), "to a host not tried before" );
+		pTried.push_back( oAction.oTo );
+	}
+	Check( r.Step( false ).nKind == Action::Kind::None, "5 refused queries used up the rate" );
+	w.tNow += kSec;
+	const Action oLast = r.Step( false );
+	Check( oLast.nKind == Action::Kind::Query && std::find( pTried.begin(), pTried.end(), oLast.oTo ) == pTried.end(), "a second later, the last host" );
+	const Action oEnd = r.Step( false );
+	Check( oEnd.nKind == Action::Kind::Finished && oEnd.nReason == EndReason::NoHosts, "then no host is left" );
 }
 
 static void TestRate()
@@ -1874,9 +2108,28 @@ static void TestNoReplies()
 	Check( r.nFinished == 1, "once" );
 }
 
+static void TestNoRepliesDrops()
+{
+	Case( "NoReplies cancels the key pings still in flight" );
+	TestLimits l;
+	l.tStartDelay = 0;
+	l.nNoReply = 1;
+	World w( l );
+	w.AddProven( Host( 1 ) );
+	w.AddProven( Host( 2 ) );
+	Run r( w, 1 );
+	Check( r.Step().nKind == Action::Kind::KeyPing, "a first key ping" );
+	w.tNow += 10 * kSec;
+	Check( r.Step().nKind == Action::Kind::KeyPing, "a second, 10 s later" );
+	w.tNow += 25 * kSec;
+	Check( r.Step().nKind == Action::Kind::Finished && r.nReason == EndReason::NoReplies, "the first timeout ends the phase" );
+	Check( ! r.oPhase.HasPending() && w.oHosts.PendingKeyPings( w.tNow ) == 0, "the second key ping holds no slot" );
+}
+
 int main()
 {
 	TestQkLength();
+	TestKeyCompare();
 	TestGue();
 	TestXGuess();
 	TestIpp();
@@ -1891,10 +2144,13 @@ int main()
 	TestNotGuess();
 	TestEmptyQkDiscardsPong();
 	TestPendingKeyPing();
+	TestSettledKeep();
+	TestUnansweredIsClosed();
 	TestStrayReplies();
 	TestStrayQueryReplies();
 	TestKeyUnderDestination();
 	TestBadKey();
+	TestSelfNamedHint();
 	TestAckNoRetry();
 	TestAlpha();
 	TestKeyPingSlots();
@@ -1903,23 +2159,32 @@ int main()
 	TestKeyPingGap();
 	TestIpTimeoutsAndSkip();
 	TestReplyResetsTimeouts();
+	TestReplyAfterTimeout();
 	TestNotGuessResetsTimeouts();
 	TestBackoffClamp();
 	TestKeyLifetime();
 	TestOnlyOwnWordProves();
 	TestHostOrder();
+	TestOrderIgnoresAddress();
+	TestPromotedHint();
+	TestRepliedSlots();
 	TestUnprovenSlots();
 	TestHintFilters();
 	TestHintQuota();
+	TestDefaultCapacity();
 	TestEvictionOrder();
+	TestEvictionIgnoresAddress();
 	TestRepeatedHint();
 	TestEvictionKeepsInterval();
+	TestReturnForgetsTimeouts();
 	TestOneEndpointPerIp();
 	TestDestinations();
 	TestHookFilter();
 	TestNeighbours();
 	TestPerNet();
+	TestPerNetUnanswered();
 	TestRefusedSend();
+	TestRefusedQuery();
 	TestRate();
 	TestHitBinding();
 	TestHitRetry();
@@ -1933,6 +2198,7 @@ int main()
 	TestHasPending();
 	TestTimeCap();
 	TestNoReplies();
+	TestNoRepliesDrops();
 
 	if ( g_nFailed == 0 )
 		std::printf( "g1 guess: all %d checks in %d cases passed\n", g_nChecks, g_nCases );
