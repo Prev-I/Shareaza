@@ -61,7 +61,7 @@ CDiscoveryServices::CDiscoveryServices() :
 	m_tExecute		( 0 ),
 	m_tQueried		( 0 ),
 	m_bBeyondCap	( FALSE ),
-	m_nDefaultG1	( -1 )
+	m_bDefaultsRead	( FALSE )
 {
 }
 
@@ -669,25 +669,14 @@ void CDiscoveryServices::Serialize(CArchive& ar)
 	}
 }
 
-//////////////////////////////////////////////////////////////////////
-// CDiscoveryServices Check we have the minimum number of services
-// Returns TRUE if there are enough services, or FALSE if there are not.
-
-BOOL CDiscoveryServices::EnoughServices()
+// Services in the list, by type and by protocol
+static DiscoveryCount::Counts CountServices(const CList< CDiscoveryService* >& pList)
 {
 	DiscoveryCount::Counts oCounts = {};
 
-	CSingleLock pLock( &Network.m_pSection, FALSE );
-	if ( ! pLock.Lock( 250 ) )
+	for ( POSITION pos = pList.GetHeadPosition() ; pos ; )
 	{
-		static Diag::RateLimiter oLockLimiter;
-		CNetwork::LogLockTimeout( oLockLimiter, _T("CDiscoveryServices::EnoughServices") );
-		return TRUE;
-	}
-
-	for ( POSITION pos = m_pList.GetHeadPosition() ; pos ; )
-	{
-		CDiscoveryService* pService = m_pList.GetNext( pos );
+		const CDiscoveryService* pService = pList.GetNext( pos );
 		if ( pService->m_nType == CDiscoveryService::dsWebCache )
 		{
 			oCounts.nWebCache++;
@@ -710,22 +699,82 @@ BOOL CDiscoveryServices::EnoughServices()
 		}
 	}
 
-	// G1 counts when it is on now or at the next start: Settings.Load() copies EnableAlways
-	// into EnableToday before Load() runs, but on Remove() the two can differ.
-	const bool bG1Enabled = Settings.Gnutella1.EnableAlways || Settings.Gnutella1.EnableToday;
-
-	return DiscoveryCount::Enough( oCounts,
-		DiscoveryCount::G1Required( bG1Enabled, bG1Enabled ? DefaultG1Count() : 0 ) ) ? TRUE : FALSE;
+	return oCounts;
 }
 
-// G1 services that DefaultServices.dat lists. The file is read once per run: it is part of the
-// installation, and an update restarts the client. A file that cannot be read counts as none,
-// since AddDefaults() could not add its services either, and is tried again next time.
-int CDiscoveryServices::DefaultG1Count()
+//////////////////////////////////////////////////////////////////////
+// CDiscoveryServices Check we have the minimum number of services
+// Returns TRUE if there are enough services, or FALSE if there are not.
+
+BOOL CDiscoveryServices::EnoughServices()
+{
+	CSingleLock pLock( &Network.m_pSection, FALSE );
+	if ( ! pLock.Lock( 250 ) )
+	{
+		static Diag::RateLimiter oLockLimiter;
+		CNetwork::LogLockTimeout( oLockLimiter, _T("CDiscoveryServices::EnoughServices") );
+		return TRUE;
+	}
+
+	return DiscoveryCount::Enough( CountServices( m_pList ), G1Required() ) ? TRUE : FALSE;
+}
+
+// G1 services the list must hold: as many as DefaultServices.dat lists that Add() would not
+// refuse as blocked, up to DiscoveryCount::G1_WANTED, and none with G1 off.
+int CDiscoveryServices::G1Required()
 {
 	ASSUME_LOCK( Network.m_pSection );
 
-	if ( m_nDefaultG1 < 0 )
+	// G1 counts when it is on now or at the next start: Settings.Load() copies EnableAlways
+	// into EnableToday before Load() runs, but on Remove() the two can differ.
+	const bool bG1Enabled = Settings.Gnutella1.EnableAlways || Settings.Gnutella1.EnableToday;
+	if ( ! bG1Enabled )
+		return 0;
+
+	// The blocked list changes at run time, so the default list is counted at each call
+	std::vector< CStringA > oBlockedText;
+	for ( POSITION pos = m_pList.GetHeadPosition() ; pos ; )
+	{
+		const CDiscoveryService* pService = m_pList.GetNext( pos );
+		if ( pService->m_nType == CDiscoveryService::dsBlocked )
+			oBlockedText.push_back( UTF8Encode( pService->m_sAddress ) );
+	}
+	std::vector< const char* > oBlocked;
+	for ( const CStringA& sBlocked : oBlockedText )
+		oBlocked.push_back( sBlocked );
+
+	const CStringA& sDefaults = DefaultList();
+	return DiscoveryCount::G1Required( true,
+		DiscoveryCount::CountDefaultG1( sDefaults, sDefaults.GetLength(), oBlocked ) );
+}
+
+// Whether a web cache that reached the failure limit stays listed: a default G1 web cache
+// does while removing it would only make AddDefaults() add it again with its failures cleared.
+BOOL CDiscoveryServices::KeepFailingDefault(const CDiscoveryService* pService)
+{
+	if ( pService->m_nType != CDiscoveryService::dsWebCache || ! pService->m_bGnutella1 )
+		return FALSE;
+
+	ASSUME_LOCK( Network.m_pSection );
+
+	const int nG1Required = G1Required();
+	if ( nG1Required == 0 )
+		return FALSE;
+
+	const CStringA& sDefaults = DefaultList();
+	const bool bDefault = DiscoveryCount::IsDefaultG1WebCache( sDefaults, sDefaults.GetLength(),
+		UTF8Encode( pService->m_sAddress ) );
+	return DiscoveryCount::KeepFailing( bDefault, CountServices( m_pList ).nG1, nG1Required ) ? TRUE : FALSE;
+}
+
+// DefaultServices.dat as AddDefaults() reads it. The file is read once per run: it is part of
+// the installation, and an update restarts the client. A file that cannot be read gives an
+// empty list, since AddDefaults() could not add its services either, and is tried again next time.
+const CStringA& CDiscoveryServices::DefaultList()
+{
+	ASSUME_LOCK( Network.m_pSection );
+
+	if ( ! m_bDefaultsRead )
 	{
 		CFile pFile;
 		if ( pFile.Open( Settings.General.Path + _T("\\Data\\DefaultServices.dat"), CFile::modeRead ) )
@@ -735,7 +784,8 @@ int CDiscoveryServices::DefaultG1Count()
 				CBuffer pBuffer;
 				pBuffer.EnsureBuffer( (DWORD)pFile.GetLength() );
 				pBuffer.m_nLength = pFile.Read( pBuffer.m_pBuffer, (UINT)pFile.GetLength() );
-				m_nDefaultG1 = DiscoveryCount::CountDefaultG1( (const char*)pBuffer.m_pBuffer, pBuffer.m_nLength );
+				m_sDefaults = CStringA( (const char*)pBuffer.m_pBuffer, (int)pBuffer.m_nLength );
+				m_bDefaultsRead = TRUE;
 			}
 			catch ( CException* pException )
 			{
@@ -745,7 +795,7 @@ int CDiscoveryServices::DefaultG1Count()
 		}
 	}
 
-	return m_nDefaultG1 < 0 ? 0 : m_nDefaultG1;
+	return m_sDefaults;
 }
 
 //////////////////////////////////////////////////////////////////////
@@ -2610,6 +2660,12 @@ void CDiscoveryService::OnFailure()
 
 	if ( m_nFailures >= Settings.Discovery.FailureLimit )
 	{
+		if ( DiscoveryServices.KeepFailingDefault( this ) )
+		{
+			theApp.Message( MSG_DEBUG, _T("[DiscoveryServices] Default G1 web cache kept while the list needs it: %s"), (LPCTSTR)m_sAddress );
+			return;
+		}
+
 		theApp.Message( MSG_ERROR, IDS_DISCOVERY_FAIL_REMOVE, (LPCTSTR)m_sAddress, m_nFailures );
 		Remove();
 	}
