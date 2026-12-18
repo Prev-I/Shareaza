@@ -13,6 +13,8 @@ The rules, from issues #151 and #152 and the acceptance criteria in the README (
   7. Otherwise a median hosts change below -0.15 is a regression, and anything else a pass.
      The files ratio is reported beside it and does not decide.
   8. Each client's summary is shown for both sessions.
+  9. A session where Shareaza has more than 2 late slots fails the pacing check, and the
+     verdict is inconclusive (issue #211).
 """
 
 import contextlib
@@ -36,7 +38,7 @@ def client(sends=3, hosts=4, files=None, results=None, first_hit_s=1.0):
 
 
 def session(pairs, spacing=125, settings=("both firewalled",), gtk_version="1.3.2",
-            complete=True, gtk_complete=True, queries=None, notes=()):
+            complete=True, gtk_complete=True, queries=None, notes=(), late_slots=0):
     """A report.py --json document. `pairs` holds (Shareaza, gtk-gnutella) client metrics."""
     queries = QUERIES if queries is None else queries
     slots = []
@@ -48,9 +50,9 @@ def session(pairs, spacing=125, settings=("both firewalled",), gtk_version="1.3.
             "versions": {SH: ["2.7.11.10"], GT: [gtk_version]},
             "complete": {SH: complete, GT: gtk_complete}, "slots": slots,
             "summary": {SH: {"sent": len(pairs), "first_hit_s": 1.0, "with_hit": len(pairs),
-                             "empty": 0},
+                             "empty": 0, "slots": len(pairs), "late_slots": late_slots},
                         GT: {"sent": len(pairs), "first_hit_s": 2.0, "with_hit": len(pairs),
-                             "empty": 0}}}
+                             "empty": 0, "slots": len(pairs), "late_slots": 0}}}
 
 
 def hosts(*pairs):
@@ -202,6 +204,18 @@ class VerdictTest(unittest.TestCase):
         self.assertEqual(result["verdict"], "inconclusive")
         self.assertIn("baseline: the Shareaza capture is incomplete", result["reasons"])
 
+    def test_three_late_slots_fail_the_pacing_check(self):
+        result = compare.compare(session(hosts(*self.EIGHT)),
+                                 session(hosts(*self.EIGHT), late_slots=3))
+        self.assertEqual(result["verdict"], "inconclusive")
+        self.assertIn("candidate: Shareaza fails the pacing check (3 late slots)",
+                      result["reasons"])
+
+    def test_two_late_slots_pass_the_pacing_check(self):
+        result = compare.compare(session(hosts(*self.EIGHT), late_slots=2),
+                                 session(hosts(*self.EIGHT), late_slots=2))
+        self.assertEqual(result["verdict"], "pass")
+
     def test_incomplete_gtkg_capture(self):
         result = compare.compare(session(hosts(*self.EIGHT)),
                                  session(hosts(*self.EIGHT), gtk_complete=False))
@@ -278,6 +292,19 @@ class CliTest(unittest.TestCase):
                                "--out", os.path.join(d, "o.md")])
         self.assertEqual(rc, 1)
         self.assertIn("short.json", err.getvalue())
+
+    def test_cli_rejects_a_report_without_pacing(self):
+        err = io.StringIO()
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stderr(err):
+            path = os.path.join(d, "v1.json")
+            doc = session(hosts(*[(4, 4)] * 8))
+            doc["format"] = "g1-bench-report/1"
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(doc, f)
+            rc = compare.main(["--baseline", path, "--candidate", path,
+                               "--out", os.path.join(d, "o.md")])
+        self.assertEqual(rc, 1)
+        self.assertIn("v1.json", err.getvalue())
 
     def test_cli_rejects_another_format(self):
         err = io.StringIO()

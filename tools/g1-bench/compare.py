@@ -60,6 +60,9 @@ def _settings(baseline, candidate):
         for c in report.CLIENTS:
             if not s["complete"].get(c, False):
                 reasons.append("%s: the %s capture is incomplete" % (name, c))
+        late = s["summary"][SH]["late_slots"]
+        if late > report.PACING_MAX_LATE_SLOTS:
+            reasons.append("%s: Shareaza fails the pacing check (%d late slots)" % (name, late))
     return reasons
 
 
@@ -177,7 +180,8 @@ def _load(path):
     for c in report.CLIENTS:
         m = data["summary"].get(c)
         if not (isinstance(m, dict) and all(isinstance(m.get(k), int)
-                                            for k in ("sent", "with_hit", "empty"))
+                                            for k in ("sent", "with_hit", "empty", "slots",
+                                                      "late_slots"))
                 and isinstance(m.get("first_hit_s"), (int, float, type(None)))):
             raise ValueError("%s: the summary of %s is malformed" % (path, c))
         if not (isinstance(data["versions"].get(c, []), list)
