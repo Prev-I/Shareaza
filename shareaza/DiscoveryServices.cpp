@@ -748,8 +748,8 @@ int CDiscoveryServices::G1Required()
 		DiscoveryCount::CountDefaultG1( sDefaults, sDefaults.GetLength(), oBlocked ) );
 }
 
-// Whether a web cache that reached the failure limit stays listed: a default G1 web cache
-// does while removing it would only make AddDefaults() add it again with its failures cleared.
+// Whether a web cache that would be removed stays listed: a default G1 web cache does while the
+// list needs it.
 BOOL CDiscoveryServices::KeepFailingDefault(const CDiscoveryService* pService)
 {
 	if ( pService->m_nType != CDiscoveryService::dsWebCache || ! pService->m_bGnutella1 )
@@ -1913,7 +1913,8 @@ BOOL CDiscoveryServices::RunWebCacheGet(BOOL bCaches)
 						! oParts[ 2 ].CompareNoCase( _T("remove") ) )
 					{
 						// "i|force|remove"
-						m_pWebCache->Remove();
+						if ( ! KeepFailingDefault( m_pWebCache ) )
+							m_pWebCache->Remove();
 						return FALSE;
 					}
 				}
@@ -1925,7 +1926,8 @@ BOOL CDiscoveryServices::RunWebCacheGet(BOOL bCaches)
 						! oParts[ 3 ].CompareNoCase( _T("bad url") ) )
 					{
 						// "i|update|warning|bad url"
-						m_pWebCache->Remove();
+						if ( ! KeepFailingDefault( m_pWebCache ) )
+							m_pWebCache->Remove();
 						return FALSE;
 					}
 				}
@@ -2167,7 +2169,8 @@ BOOL CDiscoveryServices::RunWebCacheUpdate()
 		}
 		else if ( strLine == _T("i|force|remove") )
 		{
-			m_pWebCache->Remove();
+			if ( ! KeepFailingDefault( m_pWebCache ) )
+				m_pWebCache->Remove();
 			return FALSE;
 		}
 	}
