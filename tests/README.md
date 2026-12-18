@@ -53,6 +53,7 @@ Most tests are one C++ file that compiles client headers with g++ and runs.
 | `g1-search` | C++14 | yes | | `g1-search-test.yml` |
 | `g1-trace` | C++14 | no | | `g1-trace-test.yml` |
 | `g1-udp-intake` | C++14 | yes | | `g1-udp-intake-test.yml` |
+| `g2-udp-intake` | C++14 | yes | | `g2-udp-intake-test.yml` |
 | `g2-hit-address` | C++14 | yes | | `g2-hit-address-test.yml` |
 | `ggep-read` | C++14 | yes | | `ggep-read-test.yml` |
 | `host-cache-load` | C++14 | yes | | `host-cache-load-test.yml` |
