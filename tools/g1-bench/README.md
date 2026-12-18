@@ -10,6 +10,7 @@ standard library only. Run the tests from `tools/g1-bench`:
 | `gtk_capture.py` | captures gtk-gnutella's traffic into a bench file |
 | `drive.py` | runs the query list in both clients and writes the time slots |
 | `report.py` | compares a Shareaza trace with a capture and writes a Markdown report |
+| `compare.py` | compares a baseline session with a candidate session and gives the verdict |
 | `dump.py` | prints a trace, one line per record |
 
 Shareaza writes its own trace (`Data\G1Trace.bin` in its user profile, rotated to
@@ -24,7 +25,7 @@ Reports contain no addresses and may be committed.
 - Two forwarded ports, TCP and UDP, one pair per client, and WSL mirrored networking or an
   equivalent forward if a client runs under WSL.
 - Shareaza: *Help -> Connection test*. gtk-gnutella: its firewall status. Both must say not
-  firewalled for TCP and UDP. If either is firewalled, say so with `--note` in the report.
+  firewalled for TCP and UDP. If either is firewalled, say so with `--setting` in the report.
 - When both cannot be made reachable: `wslinfo --networking-mode` tells which mode WSL is in.
   Under WSL2's default `nat` mode gtk-gnutella cannot map a port by itself: its UPnP and NAT-PMP
   cannot reach the router (`print upnp_possible` and `print natpmp_possible` are FALSE) and would
@@ -33,7 +34,7 @@ Reports contain no addresses and may be committed.
   comparison becomes unequal: firewalled responders do not answer a firewalled query. Then make
   both firewalled the same way: set `HKCU\Software\Shareaza\Shareaza\Connection\EnableUPnP`
   (REG_DWORD) to 0 while Shareaza is closed, forward no port to either client, and say "both
-  firewalled" with `--note`. Take the registry backup of section 2 before this change. Check
+  firewalled" with `--setting`. Take the registry backup of section 2 before this change. Check
   that gtk-gnutella's `is_firewalled` and `is_udp_firewalled` are TRUE and that Shareaza's
   connection test says firewalled.
 - Clock check: the driver's clock (WSL) defines the slots and Shareaza stamps with the Windows
@@ -103,7 +104,8 @@ warm-up traffic for both clients.
 
 Wait until both clients hold their full number of ultrapeer connections, or a fixed time limit
 is reached, and record the limit. If the counts cannot be matched, or the warm-up ends at the
-limit, go on and say so with `--note`. The report's per-minute table counts everything before
+limit, go on and say so with `--note` (the configured number of ultrapeers is a `--setting`; a
+count that could not be matched is an incident). The report's per-minute table counts everything before
 the first query in minute 0 (warm-up traffic included).
 
 ## 4. Queries and spacing
@@ -197,16 +199,20 @@ python3 drive.py --queries queries.txt --spacing 125 --close-cue 110 --gtkg <gtk
 # still running, then stop both clients (see the session rules).
 python3 report.py --shareaza <Shareaza Data>/G1Trace.old.bin <Shareaza Data>/G1Trace.bin \
     --gtkg <runs>/gtkg.g1b --slots <runs>/slots.json --out <runs>/report.md \
-    --note "warm-up ended at the time limit"
+    --setting "both firewalled" --note "warm-up ended at the time limit"
 python3 dump.py <runs>/gtkg.g1b     # any trace, for inspection
 ```
 
 Check the pacing after the run: in `dump.py` output for the Shareaza trace, each slot's
 outgoing `QUERY` over `tcp` should leave within a few seconds of the slot's start (the first
 send of a slot's query, over UDP, marks the start). A delay that grows from slot to slot means
-the slots were shorter than `Gnutella1.QueryThrottle`; the session does not count. A delay of
-about two minutes that shrinks by 5 s per slot means a search was left open past the cue: the
-delay lasts for the rest of the run, so report it under Conditions with the slots it affects.
+the slots were shorter than `Gnutella1.QueryThrottle`. A delay of about two minutes that
+shrinks by 5 s per slot means a search was left open past the cue: the delay lasts for the rest
+of the run. Report the slots a delay affects with `--note`. A session **fails the pacing
+check** when, in more than 2 slots, one of Shareaza's ultrapeers gets the slot's TCP query more
+than 10 s after the slot's start, or not at all; it does not count. Time each ultrapeer's first
+TCP query of the slot, so a slot is on time only when every ultrapeer got the query within
+10 s.
 
 Shareaza: close the slot's search window at the cue (the sound and the `CLOSE NOW` line),
 before the next slot opens, and the last one too (section 4: the throttle counts from the last
@@ -222,6 +228,11 @@ under Conditions a slot where a client sent nothing, a capture that has no `stop
 before the last slot, and a capture marked invalid. A query's words come from its GGEP "XQ"
 item when it has one, because Shareaza cuts the plain text field to 30 characters.
 
+The report's "Summary per client" table counts, for each client, the searches it sent (a slot
+where it sent nothing is left out), the median time to first hit over the searches that had a
+hit inside their slot, with that number of searches as `n`, and how many of the searches sent
+brought no result inside their slot. A search with no hit never counts as zero seconds.
+
 (Pass only the Shareaza files that exist; `G1Trace.old.bin` exists only after a rotation.)
 
 `drive.py` writes the slots it completed even if it fails or is interrupted with Ctrl-C (it
@@ -234,9 +245,14 @@ Session rules:
   close Shareaza.
 - Run `dump.py` and `report.py` after closing the client, or on a copy: rotation fails while a
   reader holds the file.
-- `--note` text goes into the report verbatim. Never put addresses, host names or paths in it.
+- `--setting` and `--note` text goes into the report under Conditions, a setting marked
+  `setting:`. Never put addresses, host names or paths in it. `--setting` is for the conditions a paired session
+  must share (reachability such as "both firewalled", mode, number of ultrapeers), one per
+  option, worded the same way in every session; `--note` is for the rest (the session's name and
+  time, incidents such as a warm-up that ended at its limit).
 - A session where the two clients were not equally reachable, or either capture has drops or is
-  marked invalid, is still reported but does not count toward the baseline.
+  marked invalid, or that fails the pacing check, is still reported but does not count: not
+  toward a baseline document (section 7), and not in a paired comparison (section 8).
 
 ## 7. Baseline
 
@@ -245,11 +261,69 @@ for each query the ratio of Shareaza's to gtk-gnutella's distinct files and dist
 responding hosts, with the median and quartiles over all queries and sessions, the absolute
 numbers, and a short reading of where Shareaza falls behind. Three sessions at different times
 of day give an estimate of the spread between runs. The 2026-12-05 baseline has one, by the
-owner's decision. A later change is best judged by back-to-back sessions of the old and the new
-Shareaza on the same day, each beside gtk-gnutella, so that the ratio to gtk-gnutella absorbs
-most of the network's variation.
+owner's decision. A later change is judged by back-to-back sessions of the old and the new
+Shareaza on the same day, each beside gtk-gnutella (section 8).
 
-## 8. GUESS traffic
+## 8. Paired comparison and acceptance
+
+A change to Shareaza's G1 search is judged by a pair of sessions on the same day, run one after
+the other with the same procedure and the same `queries.txt`: the **baseline** with the old
+Shareaza and the **candidate** with the new one, each beside gtk-gnutella. The ratio to
+gtk-gnutella is meant to absorb most of the network's variation between the two. These criteria
+were agreed before the first candidate run (issue #152); the reasons and the options left out
+are in `docs/design/2026-12-18-g1-bench-acceptance-design.md`.
+
+Each session must first pass the pacing check and the session rules of section 6.
+`compare.py` cannot see the pacing. A session that fails them is not compared: run the pair
+again as after an inconclusive result (below); such a pair counts as an inconclusive one.
+Every paired session states its reachability
+with `--setting` ("both firewalled" or "both reachable").
+
+Write each session's report with `--json` and the same `--setting` lines, then compare them:
+
+```bash
+python3 report.py ... --setting "both firewalled" --out <runs>/base/report.md \
+    --json <runs>/base/report.json
+python3 report.py ... --setting "both firewalled" --out <runs>/cand/report.md \
+    --json <runs>/cand/report.json
+python3 compare.py --baseline <runs>/base/report.json --candidate <runs>/cand/report.json \
+    --out <runs>/compare.md
+```
+
+`compare.py` matches the queries by word set and, for each query, shows both clients' distinct
+hosts and files in each session, the Shareaza / gtk-gnutella ratios and their change (candidate
+less baseline). It lists a query found in one session only and a slot a client sent nothing
+for. Then it applies the criteria:
+
+- **Measure.** The ratio of distinct responding hosts decides. The ratio of distinct files, the
+  median time to first hit and the searches with no results are shown beside it and do not
+  decide.
+- **Ratio.** A query has a ratio in a session only when both clients sent it and gtk-gnutella
+  found at least one host; a query where only gtk-gnutella found something has a ratio of 0.
+  Ratios are rounded to two decimals, and a change exists only when both sessions have a ratio.
+- **Valid pair.** Both captures complete in both sessions; the same spacing, the same
+  `--setting` lines and the same gtk-gnutella version; and at least 8 queries with a hosts
+  ratio in both sessions. Anything else makes the result **inconclusive**, with the reasons
+  listed. `--note` lines are not compared.
+- **Verdict.** For a valid pair, a median hosts change below -0.15 is a **regression**, and
+  anything else a **pass**. A median of exactly -0.15 passes.
+- **Reruns.** After an inconclusive result, or a session that failed the pacing check, run the
+  whole pair again on the same day with the candidate first, at most twice more. If it is still
+  inconclusive, the owner decides.
+
+A known limit: a query where gtk-gnutella found one or two hosts has a ratio that moves in
+steps of 1 or 0.5, and its change is often 0, which pulls the median towards a pass. Read the per-query
+table beside the verdict.
+
+In the summary, `n` counts the searches with a hit message inside their slot, and "no results"
+counts the searches sent that brought no result inside their slot, whether they got no hit or
+only hits with no result; a hit message with no result counts in both.
+
+The 2.8 line needs a pass before its first release: its release candidate against the last
+2.7 release. A regression blocks the release. After three inconclusive pairs the owner may
+release without a pass, with the reason written in the release notes.
+
+## 9. GUESS traffic
 
 The report counts GUESS traffic (design: `docs/g1/2026-12-06-guess-design.md`) in a row of each
 query's table, `GUESS (key pings / keyed queries / GUESS hits)`, and in the per-session table over

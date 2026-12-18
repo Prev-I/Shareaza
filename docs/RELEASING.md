@@ -35,6 +35,10 @@ reach before it closes.
 - Do not retitle a release: the update check reads the version from the first digits of its title.
 - The update check compares the four numbers as integers, so 2.10 is newer than 2.9. The G1
   vendor field holds the minor number in 4 bits, so lines can go up to 2.15.
+- The 2.8 Gnutella line's first release needs a **pass** of the G1 bench's paired comparison:
+  its release candidate against the last 2.7 release (`tools/g1-bench/README.md`, section 8). A
+  regression blocks the release. After three inconclusive pairs the owner may release without a
+  pass, with the reason written in the release notes.
 
 ## Hashes for a future client check
 
