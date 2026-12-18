@@ -226,6 +226,11 @@
 		<link>http://napshare.sourceforge.net/</link>
 	</vendor>
 
+	<vendor code="NIUM">
+		<title>Gnutonium</title>
+		<link>https://github.com/gnutonium/Gnutonium</link>
+	</vendor>
+
 	<vendor code="OCFG">
 		<title>OpenCola</title>
 		<link>http://www.opencola.org/</link>
