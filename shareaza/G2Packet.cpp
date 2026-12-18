@@ -29,6 +29,7 @@
 #include "G1Neighbour.h"
 #include "G2Neighbour.h"
 #include "G2Packet.h"
+#include "G2UdpIntake.h"
 #include "G1Packet.h"
 #include "GProfile.h"
 #include "Handshakes.h"
@@ -1463,9 +1464,52 @@ BOOL CG2Packet::OnCrawlAnswer(const SOCKADDR_IN* pHost)
 	return TRUE;
 }
 
+// Whether a hub list that came by datagram from pHost is taken: G2UdpIntake::AcceptHubList,
+// AnswersRequest and BroadcastAnswers. A list taken is recorded against its request or broadcast.
+// Sets *ppService to the hub-list service it answers, or NULL. Needs Network.m_pSection.
+static bool AcceptDatagramHubList(const SOCKADDR_IN* pHost, CDiscoveryService** ppService)
+{
+	*ppService = NULL;
+	const uint32_t tNow = static_cast< uint32_t >( time( NULL ) );
+	CDiscoveryService* pService = DiscoveryServices.GetByAddress(
+		&(pHost->sin_addr), ntohs( pHost->sin_port ), CDiscoveryService::dsGnutella2UDPKHL );
+	const bool bAnswersRequest = pService != NULL && G2UdpIntake::AnswersRequest(
+		tNow, pService->m_tRequested, pService->m_tAnswered, G2UdpIntake::kAnswerWindow );
+	const bool bAnswersBroadcast =
+		G2UdpIntake::Answers( tNow, DiscoveryServices.m_tBroadcast, G2UdpIntake::kAnswerWindow );
+	const bool bFromLan = bAnswersBroadcast && Network.IsOwnSubnet( &pHost->sin_addr );
+	if ( ! G2UdpIntake::AcceptHubList( bFromLan, bAnswersBroadcast, bAnswersRequest ) )
+		return false;
+
+	if ( bAnswersRequest )
+	{
+		pService->m_tAnswered = pService->m_tRequested;
+		*ppService = pService;
+		return true;
+	}
+
+	return DiscoveryServices.m_oBroadcastAnswers.Take(
+		DiscoveryServices.m_tBroadcast, ntohl( pHost->sin_addr.S_un.S_addr ) );
+}
+
+// Whether to answer a request from pHost within oLimit. Needs Network.m_pSection.
+static bool AdmitAnswer(G2UdpIntake::AnswerLimit& oLimit, const SOCKADDR_IN* pHost)
+{
+	return oLimit.Admit( ntohl( pHost->sin_addr.S_un.S_addr ), static_cast< uint32_t >( time( NULL ) ) );
+}
+
 BOOL CG2Packet::OnDiscovery(const SOCKADDR_IN* pHost)
 {
-	if ( CG2Packet* pKHL = CG2Neighbour::CreateKHLPacket() )
+	// Answers a discovery request from the local network, where CDiscoveryServices::Execute
+	// broadcasts it, within G2UdpIntake::AnswerLimit.
+	if ( ! Network.IsOwnSubnet( &pHost->sin_addr ) ||
+		! AdmitAnswer( DiscoveryServices.m_oDiscoveryLimit, pHost ) )
+	{
+		Statistics.Current.Gnutella2.Dropped++;
+		return TRUE;
+	}
+
+	if ( CG2Packet* pKHL = CG2Neighbour::CreateKHLPacket( NULL, &pHost->sin_addr ) )
 	{
 		// Add myself
 		if ( ! Neighbours.IsG2Leaf() &&
@@ -1493,7 +1537,14 @@ BOOL CG2Packet::OnDiscovery(const SOCKADDR_IN* pHost)
 
 BOOL CG2Packet::OnKHL(const SOCKADDR_IN* pHost)
 {
-	return CG2Neighbour::ParseKHLPacket( this, (SOCKADDR*) pHost, AddressSource::Other );
+	CDiscoveryService* pService = NULL;
+	if ( ! m_bCompound || ! AcceptDatagramHubList( pHost, &pService ) )
+	{
+		Statistics.Current.Gnutella2.Dropped++;
+		return TRUE;
+	}
+
+	return CG2Neighbour::ParseKHLPacket( this, (SOCKADDR*) pHost, TRUE );
 }
 
 // KHLA - KHL(Known Hub List) Answer, go over G2 UDP packet more like Gnutella2 version of UDPHC
@@ -1506,17 +1557,11 @@ BOOL CG2Packet::OnKHLA(const SOCKADDR_IN* pHost)
 		return FALSE; // if it is not Compound packet, it is basically malformed packet
 	}
 
-	CDiscoveryService * pService = DiscoveryServices.GetByAddress(
-		&(pHost->sin_addr) , ntohs(pHost->sin_port), CDiscoveryService::dsGnutella2UDPKHL );
-
-	if (	pService == NULL &&
-		(	Network.IsFirewalledAddress( &pHost->sin_addr, TRUE ) ||
-			Network.IsReserved( &pHost->sin_addr ) ||
-			Security.IsDenied( &pHost->sin_addr ) )
-		)
+	CDiscoveryService* pService = NULL;
+	if ( ! AcceptDatagramHubList( pHost, &pService ) )
 	{
 		Statistics.Current.Gnutella2.Dropped++;
-		return FALSE;
+		return TRUE;
 	}
 
 	G2_PACKET nType, nInner;
@@ -1524,6 +1569,7 @@ BOOL CG2Packet::OnKHLA(const SOCKADDR_IN* pHost)
 	LONG tAdjust = 0;
 	BOOL bCompound;
 	int nCount = 0;
+	size_t nHubs = 0;
 
 	DWORD tNow = static_cast< DWORD >( time( NULL ) );
 
@@ -1534,6 +1580,12 @@ BOOL CG2Packet::OnKHLA(const SOCKADDR_IN* pHost)
 		if ( nType == G2_PACKET_NEIGHBOUR_HUB ||
 			nType == G2_PACKET_CACHED_HUB )
 		{
+			if ( ! G2UdpIntake::TakeHub( nHubs++ ) )
+			{
+				m_nPosition = nNext;
+				continue;
+			}
+
 			DWORD nAddress = 0, tSeen = tNow;
 			WORD nPort = 0;
 			IN6_ADDR nAddressIPv6 = {};
@@ -1631,6 +1683,12 @@ BOOL CG2Packet::OnKHLR(const SOCKADDR_IN* pHost)
 	{
 		Statistics.Current.Gnutella2.Dropped++;
 		return FALSE;
+	}
+
+	if ( ! AdmitAnswer( DiscoveryServices.m_oRequestLimit, pHost ) )
+	{
+		Statistics.Current.Gnutella2.Dropped++;
+		return TRUE;
 	}
 
 	CG2Packet* pKHLA = CG2Packet::New( G2_PACKET_KHL_ANS, TRUE );

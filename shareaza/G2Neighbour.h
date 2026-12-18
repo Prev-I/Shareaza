@@ -64,8 +64,9 @@ public:
 	BOOL			OnProfileDelivery(CG2Packet* pPacket);
 
 	static CG2Packet* CreateLNIPacket(CG2Neighbour* pOwner = NULL);
-	static CG2Packet* CreateKHLPacket(CG2Neighbour* pOwner = NULL);
-	static BOOL		ParseKHLPacket(CG2Packet* pPacket, const SOCKADDR* pHost, AddressSource nSource);
+	// A hub list for the neighbour pOwner, or for the IPv4 host pToIPv4
+	static CG2Packet* CreateKHLPacket(CG2Neighbour* pOwner, const IN_ADDR* pToIPv4 = NULL);
+	static BOOL		ParseKHLPacket(CG2Packet* pPacket, const SOCKADDR* pHost, BOOL bDatagram);
 
 public:
 	DWORD				m_nLeafCount;

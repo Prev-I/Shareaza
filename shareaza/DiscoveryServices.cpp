@@ -61,7 +61,8 @@ CDiscoveryServices::CDiscoveryServices() :
 	m_tExecute		( 0 ),
 	m_tQueried		( 0 ),
 	m_bBeyondCap	( FALSE ),
-	m_bDefaultsRead	( FALSE )
+	m_bDefaultsRead	( FALSE ),
+	m_tBroadcast	( 0 )
 {
 }
 
@@ -1181,6 +1182,7 @@ BOOL CDiscoveryServices::Execute(PROTOCOLID nProtocol, USHORT nForceDiscovery)
 			theApp.Message( MSG_NOTICE, IDS_DISCOVERY_QUERY, _T("BROADCAST") );
 			SOCKADDR_IN addr = { AF_INET, Network.m_pHost.sin_port };
 			addr.sin_addr.S_un.S_addr = INADDR_BROADCAST;
+			m_tBroadcast = static_cast< DWORD >( time( NULL ) );
 			return Datagrams.Send( &addr, CG2Packet::New( G2_PACKET_DISCOVERY ), TRUE, 0, FALSE );
 		}
 	}
@@ -2331,6 +2333,7 @@ void CDiscoveryServices::OnResolve(PROTOCOLID nProtocol, LPCTSTR szAddress, cons
 			{
 				pService->m_pAddress = *pAddress;
 				pService->m_nPort = nPort;
+				pService->m_tRequested = 0;
 			}
 
 			if (nProtocol == PROTOCOL_G1 )
@@ -2356,7 +2359,8 @@ void CDiscoveryServices::OnResolve(PROTOCOLID nProtocol, LPCTSTR szAddress, cons
 			{
 				if ( CG2Packet* pKHLR = CG2Packet::New( G2_PACKET_KHL_REQ ) )
 				{
-					Datagrams.Send( pAddress, nPort, pKHLR, TRUE, NULL, FALSE );
+					if ( Datagrams.Send( pAddress, nPort, pKHLR, TRUE, NULL, FALSE ) && pService != NULL )
+						pService->m_tRequested = static_cast< DWORD >( time( NULL ) );
 				}
 			}
 		}
@@ -2364,6 +2368,7 @@ void CDiscoveryServices::OnResolve(PROTOCOLID nProtocol, LPCTSTR szAddress, cons
 		{
 			if ( pService != NULL )
 			{
+				pService->m_tRequested = 0;
 				pService->OnFailure();
 			}
 		}
@@ -2392,7 +2397,9 @@ CDiscoveryService::CDiscoveryService(Type nType, LPCTSTR pszAddress) :
 	m_nUpdatePeriod	( Settings.Discovery.DefaultUpdate ),
 	m_nSubType		( dsOldBootStrap ),
 	m_pAddress		(),
-	m_nPort			( 0 )
+	m_nPort			( 0 ),
+	m_tRequested	( 0 ),
+	m_tAnswered		( 0 )
 {
 }
 

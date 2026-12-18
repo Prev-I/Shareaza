@@ -27,6 +27,7 @@
 #include "G1Packet.h"
 #include "G2Neighbour.h"
 #include "G2Packet.h"
+#include "G2UdpIntake.h"
 #include "GProfile.h"
 #include "Handshakes.h"
 #include "PushLimit.h"
@@ -836,13 +837,16 @@ void CG2Neighbour::SendKHL()
 	m_nCountKHLOut ++;
 }
 
-CG2Packet* CG2Neighbour::CreateKHLPacket(CG2Neighbour* pOwner)
+CG2Packet* CG2Neighbour::CreateKHLPacket(CG2Neighbour* pOwner, const IN_ADDR* pToIPv4)
 {
+	ASSERT( pOwner || pToIPv4 );
+
 	CG2Packet* pPacket = CG2Packet::New( G2_PACKET_KHL, TRUE );
 	int nCount = Settings.Gnutella2.KHLHubCount;
 	DWORD tNow = static_cast< DWORD >( time( NULL ) );
 
-	bool bForIPv6Neighbour = pOwner->IsIPv6Host();
+	const bool bForIPv6Neighbour = pOwner && pOwner->IsIPv6Host();
+	const IN_ADDR* pForIPv4 = pOwner ? &pOwner->m_pHost.sin_addr : pToIPv4;
 
 	for ( POSITION pos = Neighbours.GetIterator() ; pos ; )
 	{
@@ -903,13 +907,15 @@ CG2Packet* CG2Neighbour::CreateKHLPacket(CG2Neighbour* pOwner)
 		if (	bIPv6Host == bForIPv6Neighbour &&
 				pHost->CanQuote( tNow ) &&
 				bIPv6Host ?
-					( Neighbours.Get( pHost->m_pAddressIPv6 ) == NULL &&
+					( pOwner &&
+					Neighbours.Get( pHost->m_pAddressIPv6 ) == NULL &&
 					! Network.IsSelfIP( pHost->m_pAddressIPv6 ) &&
 					Network.IsValidAddressFor( &pOwner->m_pHostIPv6.sin6_addr , &pHost->m_pAddressIPv6 ) )
 				:
 					( Neighbours.Get( pHost->m_pAddress ) == NULL &&
 					! Network.IsSelfIP( pHost->m_pAddress ) &&
-					Network.IsValidAddressFor( &pOwner->m_pHost.sin_addr , &pHost->m_pAddress ) ) )
+					pForIPv4 &&
+					Network.IsValidAddressFor( pForIPv4 , &pHost->m_pAddress ) ) )
 		{
 			int nAddressInfoLength = 4 + 2 + 4;
 
@@ -964,16 +970,17 @@ BOOL CG2Neighbour::OnKHL(CG2Packet* pPacket)
 	m_tLastKHLIn = GetTickCount();
 	m_nCountKHLIn ++;
 	if ( IsIPv6Host() )
-		return ParseKHLPacket( pPacket, (SOCKADDR *) &m_pHostIPv6, AddressSource::Connection );
+		return ParseKHLPacket( pPacket, (SOCKADDR *) &m_pHostIPv6, FALSE );
 	else
-		return ParseKHLPacket( pPacket, (SOCKADDR *) &m_pHost, AddressSource::Connection );
+		return ParseKHLPacket( pPacket, (SOCKADDR *) &m_pHost, FALSE );
 }
 
-BOOL CG2Neighbour::ParseKHLPacket(CG2Packet* pPacket, const SOCKADDR* pHost, AddressSource nSource)
+BOOL CG2Neighbour::ParseKHLPacket(CG2Packet* pPacket, const SOCKADDR* pHost, BOOL bDatagram)
 {
 	BOOL			bInvalid = FALSE;
 	SOCKADDR_IN6*	pHostIPv6 = NULL;
 	SOCKADDR_IN*	pHostIPv4 = NULL;
+	const AddressSource nSource = bDatagram ? AddressSource::Other : AddressSource::Connection;
 
 	if ( pHost->sa_family == AF_INET6 )
 		pHostIPv6 = (SOCKADDR_IN6*) pHost;
@@ -983,11 +990,15 @@ BOOL CG2Neighbour::ParseKHLPacket(CG2Packet* pPacket, const SOCKADDR* pHost, Add
 		pHostIPv4 = (SOCKADDR_IN*) pHost;
 	}
 
+	// Only a hub list read from a connection updates that neighbour.
 	CNeighbour* pNeighbour = NULL;
-	if ( pHostIPv6 )
-		pNeighbour = Neighbours.Get( pHostIPv6->sin6_addr );
-	else
-		pNeighbour = Neighbours.Get( pHostIPv4->sin_addr );
+	if ( ! bDatagram )
+	{
+		if ( pHostIPv6 )
+			pNeighbour = Neighbours.Get( pHostIPv6->sin6_addr );
+		else
+			pNeighbour = Neighbours.Get( pHostIPv4->sin_addr );
+	}
 
 	CG2Neighbour* pOwner = ( pNeighbour && pNeighbour->m_nProtocol == PROTOCOL_G2 ) ?
 		static_cast< CG2Neighbour* >( pNeighbour ) : NULL;
@@ -1002,6 +1013,7 @@ BOOL CG2Neighbour::ParseKHLPacket(CG2Packet* pPacket, const SOCKADDR* pHost, Add
 
 		if ( pOwner && pOwner->m_pHubGroup ) pOwner->m_pHubGroup->Clear();
 
+		size_t nHubs = 0;
 		while ( pPacket->ReadPacket( nType, nLength, &bCompound ) )
 		{
 			DWORD nNext = pPacket->m_nPosition + nLength;
@@ -1009,6 +1021,12 @@ BOOL CG2Neighbour::ParseKHLPacket(CG2Packet* pPacket, const SOCKADDR* pHost, Add
 			if (	nType == G2_PACKET_NEIGHBOUR_HUB ||
 					nType == G2_PACKET_CACHED_HUB )
 			{
+				if ( bDatagram && ! G2UdpIntake::TakeHub( nHubs++ ) )
+				{
+					pPacket->m_nPosition = nNext;
+					continue;
+				}
+
 				IN6_ADDR nAddressIPv6 = IN6ADDR_ANY_INIT;
 				DWORD nAddress = 0, nKey = 0, tSeen = tNow;
 				WORD nPort = 0, nLeafs = 0, nLeafLimit = 0;
