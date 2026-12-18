@@ -121,7 +121,7 @@ struct Hooks {
 class QueryKey;										// 4 to 16 bytes; only ParseQK creates one
 
 struct PongItem {									// one GGEP item's raw payload
-	bool			bPresent = false;					// an empty item may have a null pointer
+	bool			bPresent = false;					// an empty item is present with no bytes
 	const uint8_t*	pData = nullptr;
 	size_t			nLength = 0;
 };
@@ -286,7 +286,8 @@ longer holds returns `Expired` and counts no IP timeout.
 key ping it calls `TakeKeyPing`: `Keyed` and `NotGuess` free the slot as replies, `Expired` as a
 timeout, and `Pending` keeps it. It expires its own queries at 35 s and reports each timeout to
 `HostTable`. Each RPC counts once: `HostTable` counts the IP timeout, and the phase's no-reply
-count gains one per timeout and returns to 0 on any reply.
+count gains one per timeout and returns to 0 on any reply. An IP whose RPC timed out is not tried
+again in that phase.
 
 Then `Step` checks the end conditions, and waits while alpha RPCs are in flight or the rate is
 spent. It takes the best eligible host: proven with a usable key, then proven without one, then

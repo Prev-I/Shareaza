@@ -22,6 +22,7 @@
 #pragma once
 
 #include "ManagedSearch.h"
+#include "G1Guess.h"
 
 class CG2Packet;
 class CQueryHit;
@@ -37,6 +38,8 @@ public:
 	BOOL			OnQueryAck(CG2Packet* pPacket, const SOCKADDR* pAddress, Hashes::Guid& oGUID);
 	BOOL			OnQueryHits(const CQueryHit* pHits);
 	WORD			OnQueryStatusRequest(const Hashes::Guid& oGUID);
+	void			OnGuessHost(const IN_ADDR& oAddress, WORD nPort, BYTE nVersion);
+	void			OnGuessHint(const IN_ADDR& oAddress, WORD nPort);
 	bool			IsLocalSearch(const Hashes::Guid& oGUID);
 
 protected:
@@ -48,6 +51,12 @@ protected:
 	int				m_nPriorityClass;
 	int				m_nPriorityCount;
 	Hashes::Guid	m_oLastSearch;
+	G1Guess::HostTable	m_oGuessHosts;
+	ULONGLONG		m_tGuessLogged;
+	size_t			m_nGuessLoggedProven;
+	size_t			m_nGuessLoggedHints;
+
+	void			LogGuessHosts();
 
 	bool			Add(CManagedSearch* pSearch);
 	bool			Remove(CManagedSearch* pSearch);

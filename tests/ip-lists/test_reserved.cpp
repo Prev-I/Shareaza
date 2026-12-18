@@ -125,6 +125,9 @@ int main()
 		"240.0.0.1", "255.255.255.255",
 		// The rest of 192.0.0.0/24 around the two globally reachable addresses.
 		"192.0.0.0", "192.0.0.11", "192.0.0.170", "192.0.0.255",
+		// The far end of each other range.
+		"0.255.255.255", "100.127.255.255", "127.255.255.255", "192.0.2.255", "192.88.99.255",
+		"198.51.100.255", "203.0.113.255", "239.255.255.255", "254.255.255.255",
 	};
 	for ( const char* psz : pReservedV4 )
 		Check( Reserved::IsReservedV4( V4( psz ) ), psz );
@@ -145,6 +148,9 @@ int main()
 		// Edges of the newer False rows and of the IPv4-mapped block.
 		"64:ff9b:1::1", "100:0:0:1::1", "5f00::1", "3fff:fff::1", "::ffff:0:0",
 		"::ffff:ffff:ffff",
+		// The far end of each other range.
+		"64:ff9b:1:ffff::1", "100::ffff:ffff:ffff:ffff", "100:0:0:1:ffff:ffff:ffff:ffff",
+		"2001:2:0:ffff::1", "2001:db8:ffff::1", "5f00:ffff::1", "ffff::1",
 	};
 	for ( const char* psz : pReservedV6 )
 		Check( ReservedV6( psz ), psz );
@@ -163,13 +169,15 @@ int main()
 	const char* const pLocalV4[] = {
 		"127.0.0.1", "10.1.2.3", "172.16.0.1", "172.31.255.255", "192.168.0.1",
 		"169.254.0.1",
+		// The far end of each other range.
+		"10.255.255.255", "127.255.255.255", "192.168.255.255", "169.254.255.255",
 	};
 	for ( const char* psz : pLocalV4 )
 		Check( Reserved::IsLocalV4( V4( psz ) ), psz );
 	Check( ! Reserved::IsLocalV4( V4( "172.32.0.1" ) ), "local: 172.32.0.1" );
 	Check( ! Reserved::IsLocalV4( V4( "8.8.8.8" ) ), "local: 8.8.8.8" );
 
-	const char* const pLocalV6[] = { "::1", "fc00::1", "fd12::1", "fe80::1" };
+	const char* const pLocalV6[] = { "::1", "fc00::1", "fd12::1", "fe80::1", "febf:ffff::1" };
 	for ( const char* psz : pLocalV6 )
 		Check( LocalV6( psz ), psz );
 	Check( ! LocalV6( "2001:db8::1" ), "local: 2001:db8::1" );
