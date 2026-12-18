@@ -222,6 +222,11 @@ under Conditions a slot where a client sent nothing, a capture that has no `stop
 before the last slot, and a capture marked invalid. A query's words come from its GGEP "XQ"
 item when it has one, because Shareaza cuts the plain text field to 30 characters.
 
+The report's "Summary per client" table counts, for each client, the searches it sent (a slot
+where it sent nothing is left out), the median time to first hit over the searches that had a
+hit inside their slot, with that number of searches as `n`, and how many of the searches sent
+brought no result inside their slot. A search with no hit never counts as zero seconds.
+
 (Pass only the Shareaza files that exist; `G1Trace.old.bin` exists only after a rotation.)
 
 `drive.py` writes the slots it completed even if it fails or is interrupted with Ctrl-C (it

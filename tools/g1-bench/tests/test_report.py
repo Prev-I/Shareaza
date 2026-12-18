@@ -491,6 +491,47 @@ class LoadSlotsTest(unittest.TestCase):
             self.load([self.slot("a", 300, 200)])
 
 
+FOUR = [{"query": q, "start_ms": T0 + i * 100_000, "end_ms": T0 + i * 100_000 + 60_000}
+        for i, q in enumerate(("alpha one", "beta two", "gamma three", "delta four"))]
+
+
+def at(slot, ms):
+    return FOUR[slot]["start_ms"] + ms
+
+
+class SummaryTest(unittest.TestCase):
+    """Issue #155: per client, the median time to first hit over the searches that had one,
+    with its sample size, and the share of the searches sent that found nothing."""
+
+    def test_mixed_sessions(self):
+        # Shareaza: hits at 1.0 s and 3.0 s, one search with none, one never sent.
+        sh = trace(query(at(0, 0), "alpha one", 1), hit(at(0, 1_000), 1, [("a", 5, None)]),
+                   query(at(1, 0), "beta two", 2), hit(at(1, 3_000), 2, [("b", 5, None)]),
+                   query(at(2, 0), "gamma three", 3))
+        # gtk-gnutella: hits at 0.5 s, 4.0 s and 2.0 s, the fourth search finds nothing.
+        gt = trace(query(at(0, 0), "alpha one", 11), hit(at(0, 500), 11, [("a", 5, None)]),
+                   query(at(1, 0), "beta two", 12), hit(at(1, 4_000), 12, [("b", 5, None)]),
+                   query(at(2, 0), "gamma three", 13), hit(at(2, 2_000), 13, [("c", 5, None)]),
+                   query(at(3, 0), "delta four", 14))
+        text = report.build_report(sh, gt, FOUR, [])
+        self.assertEqual(cell_row(text, "searches sent"), ["3", "4"])
+        self.assertEqual(cell_row(text, "median time to first hit (s)"),
+                         ["2.0 (n = 2)", "2.0 (n = 3)"])
+        self.assertEqual(cell_row(text, "searches with no results"),
+                         ["1 of 3 (33%)", "1 of 4 (25%)"])
+
+    def test_all_empty_session(self):
+        # Two searches sent, neither with a hit inside its slot; one hit arrives after it.
+        two = FOUR[:2]
+        sh = trace(query(at(0, 0), "alpha one", 1), query(at(1, 0), "beta two", 2),
+                   hit(at(1, 70_000), 2, [("late", 5, None)]))
+        text = report.build_report(sh, trace(), two, [])
+        self.assertEqual(cell_row(text, "searches sent"), ["2", "0"])
+        self.assertEqual(cell_row(text, "median time to first hit (s)"),
+                         ["n/a (n = 0)", "n/a (n = 0)"])
+        self.assertEqual(cell_row(text, "searches with no results"), ["2 of 2 (100%)", "n/a"])
+
+
 class CliTest(unittest.TestCase):
     def test_cli_writes_report(self):
         with tempfile.TemporaryDirectory() as d:

@@ -8,6 +8,7 @@ disposition.
 import argparse
 import json
 import re
+import statistics
 import sys
 from collections import Counter
 
@@ -317,6 +318,33 @@ def render_session(traces, sessions, facts):
     return out
 
 
+def summarise(metrics):
+    """A client's searches over the session, from its per-slot metrics. A search counts only
+    when the client sent it. The median time to first hit is over the searches with a hit
+    inside their slot, never counting a missing hit as zero; `empty` counts the searches sent
+    whose slot brought no result."""
+    sent = [m for m in metrics if m["sends"]]
+    times = [m["first_hit_s"] for m in sent if m["first_hit_s"] is not None]
+    return {"sent": len(sent), "first_hit_s": statistics.median(times) if times else None,
+            "with_hit": len(times), "empty": sum(1 for m in sent if not m["results"])}
+
+
+def render_summary(summaries):
+    def first_hit(m):
+        value = "n/a" if m["first_hit_s"] is None else "%.1f" % m["first_hit_s"]
+        return "%s (n = %d)" % (value, m["with_hit"])
+
+    def empty(m):
+        if not m["sent"]:
+            return "n/a"
+        return "%d of %d (%d%%)" % (m["empty"], m["sent"], round(100 * m["empty"] / m["sent"]))
+
+    rows = [("searches sent", *(m["sent"] for m in summaries)),
+            ("median time to first hit (s)", *(first_hit(m) for m in summaries)),
+            ("searches with no results", *(empty(m) for m in summaries))]
+    return ["## Summary per client", ""] + _table(("", *CLIENTS), rows) + [""]
+
+
 def build_report(shareaza, gtkg, slots, notes):
     traces = (shareaza, gtkg)
     # One minute origin for both clients, so a "minute N" row is the same wall-clock minute.
@@ -336,11 +364,15 @@ def build_report(shareaza, gtkg, slots, notes):
         conditions += incomplete_reasons(name, t, f, s["last_ms"], slots_end)
     out = ["# G1 search comparison", "", "## Conditions", ""]
     out += ["- %s" % _cell(n) for n in conditions] or ["none"]
-    out += ["", "## Per query", ""]
+    metrics = []
     for i, slot in enumerate(slots):
         next_start = slots[i + 1]["start_ms"] if i + 1 < len(slots) else None
-        out += render_slot(slot, *(group_slot(s, slot, a[0][i], a[1], next_start, p[i])
-                                   for s, a, p in zip(sessions, attribution, ping_slots)))
+        metrics.append(tuple(group_slot(s, slot, a[0][i], a[1], next_start, p[i])
+                             for s, a, p in zip(sessions, attribution, ping_slots)))
+    out += [""] + render_summary([summarise([m[c] for m in metrics]) for c in range(2)])
+    out += ["## Per query", ""]
+    for slot, pair in zip(slots, metrics):
+        out += render_slot(slot, *pair)
     out += render_session(traces, sessions, facts)
     return "\n".join(out) + "\n"
 
