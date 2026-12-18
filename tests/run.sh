@@ -51,7 +51,10 @@ test_job-queue()      { cxx c++14 trap tests/job-queue/test_job_queue.cpp; }
 test_query-hash()     { cxx c++14 trap tests/query-hash/test_query_hash.cpp; }
 test_receive-budget() { cxx c++14 plain tests/receive-budget/test_receive_budget.cpp; }
 test_string-search()  { cxx c++14 trap tests/string-search/test_string_search.cpp; }
-test_version-check()  { cxx c++14 trap tests/version-check/test_version_compare.cpp; }
+test_version-check() {
+	cxx c++14 trap tests/version-check/test_version_compare.cpp &&
+	cxx c++14 trap tests/version-check/test_version_name.cpp
+}
 
 # One binary per test file.
 test_diagnostics() {
