@@ -64,6 +64,7 @@ Most tests are one C++ file that compiles client headers with g++ and runs.
 | `string-search` | C++14 | yes | | `string-search-test.yml` |
 | `thread-slot` | C++14 | yes | | `thread-slot-test.yml` |
 | `version-check` | C++14 | yes | two test files for `shareaza/VersionCompare.h`, which the update check uses: the order of version numbers, and how a release name is read into one; then `python3 -I tests/version-check/check_version_lines.py`, which checks that the four version lines of `shareaza/Shareaza.rc` give one version and, from 2.8 on, that its numbers fit the limits in `docs/RELEASING.md` § *Version lines*; with `--tag <tag>` it also checks that a release tag names that version | `version-check-test.yml` |
+| `xml-char` | C++14 | yes | | `xml-char-test.yml` |
 
 The sources are in `tests/<name>/`. `tests/common/minmax_trap.h` defines `min`
 and `max` as macros, the way `windows.h` leaves them in the client build, so a

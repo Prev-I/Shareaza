@@ -981,6 +981,7 @@
     <ClInclude Include="G1Extension.h" />
     <ClInclude Include="InflateBound.h" />
     <ClInclude Include="BZipBound.h" />
+    <ClInclude Include="XmlChar.h" />
     <ClInclude Include="CtrlBrowseFrame.h" />
     <ClInclude Include="CtrlBrowseHeader.h" />
     <ClInclude Include="CtrlBrowseProfile.h" />

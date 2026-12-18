@@ -22,6 +22,7 @@
 #include "StdAfx.h"
 #include "Strings.h"
 #include "StringSearch.h"
+#include "XmlChar.h"
 #include <WinDNS.h>
 
 const CLowerCaseTable ToLower;
@@ -848,6 +849,9 @@ CString Escape(const CString& strValue)
 					else
 						nCode = 0xFFFD;
 				}
+
+				// A character XML 1.0 does not allow would make the document invalid
+				nCode = XmlChar::Allowed( nCode );
 
 				int n = _stprintf_s( pszXML, nXMLLength, _T("&#%u;"), nCode );
 				pszXML += n;
