@@ -126,6 +126,7 @@ public:
 	DWORD			m_nHubs;					// Number of G2 hubs searched
 	DWORD			m_nLeaves;					// Number of G2 leaves searched
 	DWORD			m_nQueryCount;				// Total Gnutella2 queries sent
+	DWORD			m_nG1Ultrapeers;			// Number of G1 ultrapeers queried, over TCP or GUESS
 	DWORD			m_tLastED2K;				// Time an ed2k server was last searched
 	DWORD			m_tMoreResults;				// Time more results were requested from an ed2k server
 
@@ -141,12 +142,14 @@ protected:
 
 	// G1: the ultrapeer step, the multicast and GUESS
 	CDwordDwordMap	m_pG1Nodes;					// Pair of IP and last sent packet TTL
+	CDwordDwordMap	m_pG1Queried;				// IPs of the G1 ultrapeers sent a query, over TCP or GUESS
 	DWORD			m_tLastG1;					// Time a G1 multicast search was sent
 	Hashes::Guid	m_oGuessGUID;				// GUID of the GUESS queries, set once in the constructor
 	G1Guess::Phase	m_oGuess;					// Guarded by SearchManager.m_pSection
 
 	BOOL	ExecuteNeighbours(const DWORD tTicks, const DWORD tSecs);
 	bool	ExecuteG1Neighbour(const CNeighbour* pNeighbour, const DWORD nAddress, const DWORD tSecs, CPacket*& pPacket);
+	void	OnG1Queried(const DWORD nAddress);
 	BOOL	ExecuteSources(const DWORD tTicks, const DWORD tSecs);
 	BOOL	ExecuteG1Mesh(const DWORD tTicks, const DWORD tSecs);
 	BOOL	ExecuteG2Mesh(const DWORD tTicks, const DWORD tSecs);

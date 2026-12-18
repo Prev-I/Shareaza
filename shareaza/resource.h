@@ -928,6 +928,7 @@
 #define IDS_BROWSE_NOT_SUPPORTED        8165
 #define IDS_SEARCH_PANEL_INPUT_3        8166
 #define IDS_SEARCH_ALL_NETWORKS         8167
+#define IDS_SEARCH_PANEL_RESULTS_G1     8168
 #define IDS_SEARCH_PAD_HEADER           8176
 #define IDS_SEARCH_PAD_WORDS            8177
 #define IDS_SEARCH_PAD_TYPE             8178

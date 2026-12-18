@@ -97,6 +97,7 @@ CSearchWnd::CSearchWnd(CQuerySearch* pSearch) :
 	m_nCacheHits( 0 ),
 	m_nCacheHubs( 0 ),
 	m_nCacheLeaves( 0 ),
+	m_nCacheG1Ultrapeers( 0 ),
 	m_sCaption( _T("") ),
 	m_bWaitMore( FALSE ),
 	m_nMaxResults( 0 ),
@@ -770,6 +771,7 @@ void CSearchWnd::UpdateMessages()
 			m_nCacheHubs = pManaged->m_nHubs;
 			m_nCacheLeaves = pManaged->m_nLeaves;
 		}
+		m_nCacheG1Ultrapeers = pManaged->m_nG1Ultrapeers;
 	}
 
 	CString strOld;
@@ -784,7 +786,7 @@ void CSearchWnd::UpdateMessages()
 	m_wndPanel.ShowStatus( ! m_bPaused, !m_bWaitMore,
 		m_pMatches->m_nFilteredFiles,
 		m_pMatches->m_nFilteredHits,
-		m_nCacheHubs, m_nCacheLeaves );
+		m_nCacheHubs, m_nCacheLeaves, m_nCacheG1Ultrapeers );
 
 	CRect rcList;
 	m_wndList.GetWindowRect( &rcList );
