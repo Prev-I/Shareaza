@@ -98,6 +98,7 @@ CSearchWnd::CSearchWnd(CQuerySearch* pSearch) :
 	m_nCacheHubs( 0 ),
 	m_nCacheLeaves( 0 ),
 	m_nCacheG1Ultrapeers( 0 ),
+	m_bCacheG1( FALSE ),
 	m_sCaption( _T("") ),
 	m_bWaitMore( FALSE ),
 	m_nMaxResults( 0 ),
@@ -772,6 +773,7 @@ void CSearchWnd::UpdateMessages()
 			m_nCacheLeaves = pManaged->m_nLeaves;
 		}
 		m_nCacheG1Ultrapeers = pManaged->m_nG1Ultrapeers;
+		m_bCacheG1 = Settings.Gnutella1.EnableToday && pManaged->m_bAllowG1;
 	}
 
 	CString strOld;
@@ -786,7 +788,7 @@ void CSearchWnd::UpdateMessages()
 	m_wndPanel.ShowStatus( ! m_bPaused, !m_bWaitMore,
 		m_pMatches->m_nFilteredFiles,
 		m_pMatches->m_nFilteredHits,
-		m_nCacheHubs, m_nCacheLeaves, m_nCacheG1Ultrapeers );
+		m_nCacheHubs, m_nCacheLeaves, m_bCacheG1, m_nCacheG1Ultrapeers );
 
 	CRect rcList;
 	m_wndList.GetWindowRect( &rcList );

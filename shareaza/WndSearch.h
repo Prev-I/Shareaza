@@ -76,6 +76,7 @@ protected:
 	DWORD				m_nCacheHubs;
 	DWORD				m_nCacheLeaves;
 	DWORD				m_nCacheG1Ultrapeers;
+	BOOL				m_bCacheG1;
 	CString				m_sCaption;
 	BOOL				m_bWaitMore;
 	DWORD				m_nMaxResults;
