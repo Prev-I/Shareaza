@@ -1572,15 +1572,7 @@ BOOL CNetwork::SendPush(const Hashes::Guid& oGUID, DWORD nIndex)
 	{
 		if ( pOrigin != NULL && pOrigin->m_nProtocol == PROTOCOL_G1 )
 		{
-			CG1Packet* pPacket = CG1Packet::New( G1_PACKET_PUSH,
-				Settings.Gnutella1.MaximumTTL - 1 );
-
-			pPacket->Write( oGUID );
-			pPacket->WriteLongLE( nIndex );
-			pPacket->WriteLongLE( m_pHost.sin_addr.S_un.S_addr );
-			pPacket->WriteShortLE( htons( m_pHost.sin_port ) );
-
-			pOrigin->Send( pPacket );
+			static_cast< CG1Neighbour* >( pOrigin )->SendPush( oGUID, nIndex );
 		}
 		else
 		{
