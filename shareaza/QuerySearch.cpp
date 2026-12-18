@@ -71,13 +71,9 @@ CQuerySearch::CQuerySearch(BOOL bGUID) :
 	m_bUDP		( FALSE ),
 	m_nKey		( 0 ),
 	m_bFirewall	( false ),
-	m_bDynamic	( false ),
 	m_bBinHash	( false ),
 	m_bOOB		( false ),
 	m_bOOBv3	( false ),
-	m_bPartial	( false ),
-	m_bNoProxy	( false ),
-	m_bExtQuery	( false ),
 	m_bWhatsNew	( false ),
 	m_bDropMe	( false ),
 	m_oWords	(),
@@ -815,7 +811,6 @@ BOOL CQuerySearch::ReadG1Packet(CG1Packet* pPacket, const SOCKADDR_IN* pEndpoint
 	WORD nFlags = pPacket->ReadShortLE();
 	m_bFirewall	= ( nFlags & G1_QF_TAG ) && ( nFlags & G1_QF_FIREWALLED );
 	m_bWantXML	= ( nFlags & G1_QF_TAG ) && ( nFlags & G1_QF_XML );
-	m_bDynamic	= ( nFlags & G1_QF_TAG ) && ( nFlags & G1_QF_DYNAMIC );
 	m_bBinHash	= ( nFlags & G1_QF_TAG ) && ( nFlags & G1_QF_BIN_HASH );
 	m_bOOB		= ( nFlags & G1_QF_TAG ) && ( nFlags & G1_QF_OOB );
 
@@ -991,17 +986,11 @@ void CQuerySearch::ReadGGEP(CG1Packet* pPacket)
 					break;
 				}
 			}
-			else if ( pItemPos->IsNamed( GGEP_HEADER_PARTIAL_RESULT_PREFIX ) )
+			else if ( pItemPos->IsNamed( GGEP_HEADER_PARTIAL_RESULT_PREFIX ) ||
+					  pItemPos->IsNamed( GGEP_HEADER_NO_PROXY ) ||
+					  pItemPos->IsNamed( GGEP_HEADER_EXTENDED_QUERY ) )
 			{
-				m_bPartial = true;
-			}
-			else if ( pItemPos->IsNamed( GGEP_HEADER_NO_PROXY ) )
-			{
-				m_bNoProxy = true;
-			}
-			else if ( pItemPos->IsNamed( GGEP_HEADER_EXTENDED_QUERY ) )
-			{
-				m_bExtQuery = true;
+				// Known items this client does not use: not logged as unknown
 			}
 			else if ( pItemPos->IsNamed( GGEP_HEADER_FEATURE_QUERY ) )
 			{

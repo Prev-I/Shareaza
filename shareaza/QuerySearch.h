@@ -76,13 +76,9 @@ public:
 	SOCKADDR_IN6		m_pEndpointIPv6;// G1,G2: Packet received from this ipv6 host
 	DWORD				m_nKey;			// G2: Hub query key
 	bool				m_bFirewall;	// G1: Firewalled host
-	bool				m_bDynamic;		// G1: Leaf Guided Dynamic Query
 	bool				m_bBinHash;		// G1: GGEP "H" allowed
 	bool				m_bOOB;			// G1: Out of Band Query
 	bool				m_bOOBv3;		// G1: OOB v3 Security Token support
-	bool				m_bPartial;		// G1: Partial results support
-	bool				m_bNoProxy;		// G1: Disable OOB proxying
-	bool				m_bExtQuery;	// G1: Extended query (long query)
 	bool				m_bWhatsNew;	// G1: "Whats New?" request
 	bool				m_bDropMe;		// Silently drop this packet (to avoid overflow) 
 
