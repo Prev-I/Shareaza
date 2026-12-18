@@ -350,11 +350,12 @@ BOOL CManagedSearch::ExecuteNeighbours(const DWORD tTicks, const DWORD tSecs)
 
 			// Recorded before the send, which may still refuse the packet
 			m_pG1Nodes.SetAt( nAddress, oNext.nTtl );
+			// CG1Neighbour::SendQuery refuses a search without it
+			m_pSearch->m_bAndG1 = ( Settings.Gnutella1.EnableToday && m_bAllowG1 );
 			pPacket = m_pSearch->ToG1Packet( oNext.nTtl );
 		}
 		else if ( pNeighbour->m_nProtocol == PROTOCOL_G2 )
 		{
-			m_pSearch->m_bAndG1 = ( Settings.Gnutella1.EnableToday && m_bAllowG1 );
 			if ( pNeighbour->IsIPv6Host() )
 				pPacket = m_pSearch->ToG2Packet( (SOCKADDR *) ( ! Network.IsFirewalled(CHECK_UDP6) ? &Network.m_pHostIPv6 : NULL ), 0 );
 			else
@@ -723,8 +724,6 @@ BOOL CManagedSearch::ExecuteG2Mesh(const DWORD /*tTicks*/, const DWORD tSecs)
 				pHost->m_tAck = tSecs;
 
 			// Try to create a packet
-
-			m_pSearch->m_bAndG1 = ( Settings.Gnutella1.EnableToday && m_bAllowG1 );
 
 			if ( CPacket* pPacket = m_pSearch->ToG2Packet( pReceiver ? (SOCKADDR *) pReceiver : (SOCKADDR *) pReceiverIPv6 , pHost->m_nKeyValue ) )
 			{
