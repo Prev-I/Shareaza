@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shareaza\n"
 "Report-Msgid-Bugs-To: shareaza <shareaza@cherubicsoft.com>\n"
-"POT-Creation-Date: 2026-12-16 11:44+0000\n"
+"POT-Creation-Date: 2026-12-18 20:28+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: ryo-oh-ki <ryo-oh-ki@narod.ru>\n"
 "Language-Team: Shareaza Development Team\n"
@@ -2318,18 +2318,18 @@ msgstr "اضغط هنا للإتصال"
 msgid "Gnutella2:"
 msgstr "Gnutella2:"
 
-#: chomeconnectionbox;text;4 chomeconnectionbox;text;10
-#: chomeconnectionbox;text;16 chomeconnectionbox;text;20
+#: chomeconnectionbox;text;4 chomeconnectionbox;text;11
+#: chomeconnectionbox;text;18 chomeconnectionbox;text;23
 msgid "Disconnected"
 msgstr "غير متصل"
 
-#: chomeconnectionbox;text;5 chomeconnectionbox;text;11
-#: chomeconnectionbox;text;17 chomeconnectionbox;text;21 string;8070
+#: chomeconnectionbox;text;5 chomeconnectionbox;text;12
+#: chomeconnectionbox;text;19 chomeconnectionbox;text;24 string;8070
 msgid "Connecting..."
 msgstr "إتصال..."
 
-#: chomeconnectionbox;text;6 chomeconnectionbox;text;12
-#: chomeconnectionbox;text;18 chomeconnectionbox;text;22 string;8071
+#: chomeconnectionbox;text;6 chomeconnectionbox;text;13
+#: chomeconnectionbox;text;20 chomeconnectionbox;text;25 string;8071
 msgid "Connected"
 msgstr "متصل"
 
@@ -2337,39 +2337,44 @@ msgstr "متصل"
 msgid "%i hubs"
 msgstr "%i محور"
 
-#: chomeconnectionbox;text;8 chomeconnectionbox;text;14
+#: chomeconnectionbox;text;8 chomeconnectionbox;text;15
 msgid "%i leaves"
 msgstr "%i فرع"
 
-#: chomeconnectionbox;text;9
+#: chomeconnectionbox;text;9 chomeconnectionbox;text;16
+#: chomeconnectionbox;text;21 chomeconnectionbox;text;26
+msgid "Disabled"
+msgstr ""
+
+#: chomeconnectionbox;text;10
 msgid "Gnutella1:"
 msgstr "Gnutella1:"
 
-#: chomeconnectionbox;text;13
+#: chomeconnectionbox;text;14
 msgid "%i ultrapeers"
 msgstr ""
 
-#: chomeconnectionbox;text;15
+#: chomeconnectionbox;text;17
 msgid "eDonkey:"
 msgstr "eDonkey:"
 
-#: chomeconnectionbox;text;19
+#: chomeconnectionbox;text;22
 msgid "DC++:"
 msgstr ""
 
-#: chomeconnectionbox;text;23
+#: chomeconnectionbox;text;27
 msgid "You have been connected for"
 msgstr ""
 
-#: chomeconnectionbox;text;24 chomeconnectionbox;text;26
+#: chomeconnectionbox;text;28 chomeconnectionbox;text;30
 msgid "%i"
 msgstr "%i"
 
-#: chomeconnectionbox;text;25
+#: chomeconnectionbox;text;29
 msgid "hours and"
 msgstr "ساعة و"
 
-#: chomeconnectionbox;text;27
+#: chomeconnectionbox;text;31
 msgid "minutes."
 msgstr "دقيقة"
 
@@ -4931,6 +4936,10 @@ msgstr "البحث على هذه الشبكة :"
 #: string;8167
 msgid "All Networks"
 msgstr "كافة الشبكات"
+
+#: string;8168
+msgid "Gnutella: %lu ultrapeers"
+msgstr ""
 
 #: string;8176
 msgid "Search Shareaza"
