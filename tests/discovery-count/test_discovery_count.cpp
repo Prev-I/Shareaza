@@ -19,6 +19,11 @@
 //      uhc: host cache, each address once, read the way AddDefaults() reads the file.
 //   5. The shipped Data/DefaultServices.dat holds 2 G1 services, and a list holding its
 //      services is enough with G1 on.
+//   6. A "1" or "M" line that a blocked address is part of, ignoring case, is not counted.
+//   7. A default G1 web cache is an address of a "1" or "M" line, ignoring case.
+//   8. A default G1 web cache that reached the failure limit stays listed while removing it
+//      would leave fewer G1 services than the list needs.
+//   9. Both shipped G1 web caches are defaults, and with one blocked the list needs one.
 // Run from the repository root, as tests/run.sh does, so the shipped list is found.
 
 #include "DiscoveryCount.h"
@@ -166,6 +171,74 @@ static void TestShippedList()
 		"the shipped services, G1 on" );
 	CheckBool( DiscoveryCount::Enough( oShipped, DiscoveryCount::G1Required( false, 2 ) ), true,
 		"the shipped services, G1 off" );
+
+	// Rule 9: both shipped G1 web caches are G1 defaults, and blocking one leaves one to need.
+	CheckBool( DiscoveryCount::IsDefaultG1WebCache( oText.data(), oText.size(), "http://gweb4.4octets.co.uk/" ), true,
+		"the first shipped G1 web cache is a default" );
+	CheckBool( DiscoveryCount::IsDefaultG1WebCache( oText.data(), oText.size(), "http://gweb4.4octets.co.uk/gwc.php" ), true,
+		"the second shipped G1 web cache is a default" );
+	const int nUnblocked = DiscoveryCount::CountDefaultG1( oText.data(), oText.size(), { "gweb4.4octets.co.uk/gwc.php" } );
+	CheckInt( nUnblocked, 1, "G1 services in the shipped list with one blocked" );
+	const DiscoveryCount::Counts oOneLeft = { 14, 3, 2, 1, 13 };
+	CheckBool( DiscoveryCount::Enough( oOneLeft, DiscoveryCount::G1Required( true, nUnblocked ) ), true,
+		"the shipped services with one G1 web cache blocked, G1 on" );
+}
+
+static int CountBlocked(const char* pszText, const std::vector< const char* >& oBlocked)
+{
+	return DiscoveryCount::CountDefaultG1( pszText, std::strlen( pszText ), oBlocked );
+}
+
+// Rule 6: a default G1 web cache whose address contains a blocked address, ignoring case, is not
+// counted, since CDiscoveryServices::Add() would refuse it.
+static void TestBlockedDefaults()
+{
+	const char* pszTwo = "1 http://a.example.com/gwc.php\n"
+						 "M http://b.example.com/gwc.php\n";
+	CheckInt( CountBlocked( pszTwo, {} ), 2, "no blocked address" );
+	CheckInt( CountBlocked( pszTwo, { "http://a.example.com/gwc.php" } ), 1, "a G1 web cache blocked by its own address" );
+	CheckInt( CountBlocked( pszTwo, { "b.example.com" } ), 1, "a multi-network web cache blocked by part of its address" );
+	CheckInt( CountBlocked( pszTwo, { "A.EXAMPLE.COM" } ), 1, "a block in another case" );
+	CheckInt( CountBlocked( pszTwo, { "example.com" } ), 0, "one block for both" );
+	CheckInt( CountBlocked( pszTwo, { "c.example.com", "http://example.org/" } ), 2, "blocks that match neither" );
+	CheckInt( CountBlocked( "1 http://a.example.com/gwc.php\n"
+							"1 HTTP://A.EXAMPLE.COM/gwc.php\n"
+							"1 http://b.example.com/gwc.php\n", { "b.example" } ), 1,
+		"a blocked one beside the same address listed twice" );
+}
+
+// Rule 7: whether a web cache's address is a G1 web cache of the default list.
+static void TestIsDefaultG1WebCache()
+{
+	const char* pszList = "1 http://a.example.com/gwc.php\n"
+						  "M http://b.example.com/gwc.php\n"
+						  "2 http://c.example.com/gwc.php\n"
+						  "X http://d.example.com/gwc.php\n"
+						  "# 1 http://e.example.com/gwc.php\n"
+						  "U uhc:f.example.com:6346\n";
+	const size_t nLength = std::strlen( pszList );
+	CheckBool( DiscoveryCount::IsDefaultG1WebCache( pszList, nLength, "http://a.example.com/gwc.php" ), true, "a G1 line" );
+	CheckBool( DiscoveryCount::IsDefaultG1WebCache( pszList, nLength, "http://b.example.com/gwc.php" ), true, "a multi-network line" );
+	CheckBool( DiscoveryCount::IsDefaultG1WebCache( pszList, nLength, "HTTP://A.example.com/GWC.php" ), true, "another case" );
+	CheckBool( DiscoveryCount::IsDefaultG1WebCache( pszList, nLength, "http://c.example.com/gwc.php" ), false, "a G2 line" );
+	CheckBool( DiscoveryCount::IsDefaultG1WebCache( pszList, nLength, "http://d.example.com/gwc.php" ), false, "a banned line" );
+	CheckBool( DiscoveryCount::IsDefaultG1WebCache( pszList, nLength, "http://e.example.com/gwc.php" ), false, "a comment" );
+	CheckBool( DiscoveryCount::IsDefaultG1WebCache( pszList, nLength, "uhc:f.example.com:6346" ), false, "a U line" );
+	CheckBool( DiscoveryCount::IsDefaultG1WebCache( pszList, nLength, "http://a.example.com/" ), false, "part of a listed address" );
+	CheckBool( DiscoveryCount::IsDefaultG1WebCache( pszList, nLength, "http://a.example.com/gwc.php/x" ), false, "a listed address with more after it" );
+}
+
+// Rule 8: a default G1 web cache that reaches the failure limit stays listed while removing it
+// would leave fewer G1 services than the list needs, since the defaults would be added again.
+static void TestKeepFailing()
+{
+	CheckBool( DiscoveryCount::KeepFailing( true, 2, 2 ), true, "a default, two listed, two needed" );
+	CheckBool( DiscoveryCount::KeepFailing( true, 3, 3 ), true, "a default, three listed, three needed" );
+	CheckBool( DiscoveryCount::KeepFailing( true, 1, 1 ), true, "a default, the only one listed and needed" );
+	CheckBool( DiscoveryCount::KeepFailing( true, 3, 2 ), false, "a default, one more listed than needed" );
+	CheckBool( DiscoveryCount::KeepFailing( true, 1, 0 ), false, "a default, none needed (G1 off)" );
+	CheckBool( DiscoveryCount::KeepFailing( false, 2, 2 ), false, "not a default" );
+	CheckBool( DiscoveryCount::KeepFailing( false, 1, 3 ), false, "not a default, the list already short" );
 }
 
 int main()
@@ -174,6 +247,9 @@ int main()
 	TestEnough();
 	TestCountDefaultG1();
 	TestShippedList();
+	TestBlockedDefaults();
+	TestIsDefaultG1WebCache();
+	TestKeepFailing();
 
 	std::printf( "%d checks, %d failed\n", g_nChecks, g_nFailed );
 	return g_nFailed == 0 ? 0 : 1;
