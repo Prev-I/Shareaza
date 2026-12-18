@@ -548,6 +548,125 @@ class SettingsTest(unittest.TestCase):
         self.assertEqual(cell_row(text, "searches with no results")[0], "1 of 8 (13%)")
 
 
+def tcp_ping(t, peer):
+    """An incoming TCP ping: traffic from an ultrapeer that carries no query."""
+    return benchfmt.Message(t, benchfmt.TCP | benchfmt.IPV4, peer, 6346, msg_raw(g.PING, b"", muid(99)))
+
+
+UP = ("198.51.100.1", "198.51.100.2", "198.51.100.3")
+
+
+def paced(delays, slots=None):
+    """A Shareaza trace whose slot i reaches ultrapeer j's TCP query after delays[i][j] seconds;
+    None means the ultrapeer has traffic in the slot but never gets the query."""
+    slots = FOUR if slots is None else slots
+    recs = []
+    for i, row in enumerate(delays):
+        start = slots[i]["start_ms"]
+        for j, d in enumerate(row):
+            recs.append(tcp_ping(start + 1, UP[j]))
+            if d is not None:
+                recs.append(query(start + int(d * 1000), slots[i]["query"], 10 * i + j + 1, peer=UP[j]))
+    return trace(*recs)
+
+
+class PacingTest(unittest.TestCase):
+    """Issue #211: per slot, how long after the slot's start each of the slot's ultrapeers got the
+    slot's TCP query; a slot is late when one got it more than 10 s after the start, or not at
+    all, or when no TCP query left. The slot's ultrapeers are the peers with TCP traffic both in
+    the 60 s before the deadline (the start plus 10 s) and during the slot: a neighbour that
+    connects after the deadline, or was gone before the slot, is not one of them."""
+
+    def test_on_time(self):
+        text = report.build_report(paced([(0.5, 1.0, 2.0)]), trace(), FOUR[:1], [])
+        self.assertEqual(cell_row(text, "TCP query delay per ultrapeer (s)")[0], "0.5, 1.0, 2.0")
+        self.assertEqual(cell_row(text, "late slots (pacing)")[0], "0 of 1")
+
+    def test_ten_seconds_is_on_time(self):
+        text = report.build_report(paced([(1.0, 10.0, 1.0)]), trace(), FOUR[:1], [])
+        self.assertEqual(cell_row(text, "late slots (pacing)")[0], "0 of 1")
+
+    def test_one_ultrapeer_late(self):
+        text = report.build_report(paced([(0.5, 114.0, 1.0)]), trace(), FOUR[:1], [])
+        self.assertEqual(cell_row(text, "TCP query delay per ultrapeer (s)")[0], "0.5, 1.0, 114.0")
+        self.assertEqual(cell_row(text, "late slots (pacing)")[0], "1 of 1")
+
+    def test_every_ultrapeer_late(self):
+        text = report.build_report(paced([(115.0, 115.0, 115.0)]), trace(), FOUR[:1], [])
+        self.assertEqual(cell_row(text, "late slots (pacing)")[0], "1 of 1")
+
+    def test_an_ultrapeer_that_never_gets_the_query(self):
+        text = report.build_report(paced([(0.5, None, 1.0)]), trace(), FOUR[:1], [])
+        self.assertEqual(cell_row(text, "TCP query delay per ultrapeer (s)")[0],
+                         "0.5, 1.0, not sent")
+        self.assertEqual(cell_row(text, "late slots (pacing)")[0], "1 of 1")
+
+    def test_a_slot_with_no_tcp_query(self):
+        udp_only = benchfmt.Message(T0, benchfmt.TO | benchfmt.UDP | benchfmt.IPV4, PEER, 6346,
+                                    msg_raw(g.QUERY, b"\0\0alpha one\0", muid(1)))
+        text = report.build_report(trace(udp_only), trace(), FOUR[:1], [])
+        self.assertEqual(cell_row(text, "TCP query delay per ultrapeer (s)")[0], "none")
+        self.assertEqual(cell_row(text, "late slots (pacing)")[0], "1 of 1")
+
+    def test_a_send_before_the_start_is_on_time(self):
+        text = report.build_report(paced([(-3.0, 0.0, 1.0)]), trace(), FOUR[:1], [])
+        self.assertEqual(cell_row(text, "TCP query delay per ultrapeer (s)")[0], "0.0, 0.0, 1.0")
+
+    def test_an_ultrapeer_that_connects_after_the_deadline_does_not_count(self):
+        # Two ultrapeers on time; a third connects 30 s into the slot and gets the open query then.
+        start = FOUR[0]["start_ms"]
+        recs = [tcp_ping(start + 1, UP[0]), query(start + 500, FOUR[0]["query"], 1, peer=UP[0]),
+                tcp_ping(start + 1, UP[1]), query(start + 900, FOUR[0]["query"], 2, peer=UP[1]),
+                tcp_ping(start + 30_000, UP[2]),
+                query(start + 30_100, FOUR[0]["query"], 3, peer=UP[2])]
+        text = report.build_report(trace(*recs), trace(), FOUR[:1], [])
+        self.assertEqual(cell_row(text, "TCP query delay per ultrapeer (s)")[0], "0.5, 0.9")
+        self.assertEqual(cell_row(text, "late slots (pacing)")[0], "0 of 1")
+
+    def test_an_ultrapeer_gone_before_the_slot_does_not_count(self):
+        # Its last traffic is 20 s before the slot; it never gets the query.
+        start = FOUR[0]["start_ms"]
+        recs = [tcp_ping(start - 20_000, UP[2]),
+                tcp_ping(start + 1, UP[0]), query(start + 500, FOUR[0]["query"], 1, peer=UP[0])]
+        text = report.build_report(trace(*recs), trace(), FOUR[:1], [])
+        self.assertEqual(cell_row(text, "TCP query delay per ultrapeer (s)")[0], "0.5")
+        self.assertEqual(cell_row(text, "late slots (pacing)")[0], "0 of 1")
+
+    def test_an_ultrapeer_back_after_the_deadline_does_not_count(self):
+        # Seen 55 s before the slot, quiet until 30 s into it, then gets the open query.
+        start = FOUR[0]["start_ms"]
+        recs = [tcp_ping(start - 55_000, UP[2]),
+                tcp_ping(start + 1, UP[0]), query(start + 500, FOUR[0]["query"], 1, peer=UP[0]),
+                tcp_ping(start + 30_000, UP[2]),
+                query(start + 30_100, FOUR[0]["query"], 3, peer=UP[2])]
+        text = report.build_report(trace(*recs), trace(), FOUR[:1], [])
+        self.assertEqual(cell_row(text, "TCP query delay per ultrapeer (s)")[0], "0.5")
+
+    def test_three_late_slots_fail_the_pacing_check(self):
+        text = report.build_report(paced([(1, 1, 1), (1, 20, 1), (1, 1, 30), (40, 1, 1)]),
+                                   trace(), FOUR, [])
+        self.assertEqual(cell_row(text, "late slots (pacing)")[0], "3 of 4")
+        self.assertIn("- Shareaza fails the pacing check (3 late slots)", text)
+
+    def test_two_late_slots_pass(self):
+        text = report.build_report(paced([(1, 1, 1), (1, 20, 1), (1, 1, 30), (1, 1, 1)]),
+                                   trace(), FOUR, [])
+        self.assertNotIn("fails the pacing check", text)
+
+    def test_december_timings(self):
+        # The last ultrapeer's delay in each slot of December's sessions 4 and 5 (None: no TCP
+        # query in the slot), taken from the captures; the other two ultrapeers are on time.
+        s4 = [1, 115, 110, 105, 100, 95, 90, 85, 80, 75, 70, 65, 60, None, 50, None, None, 35,
+              None, 145]
+        s5 = [1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 114, 109, 104, 99, 94, 89, 84, 79, 74, 69]
+        slots = [{"query": "query%d word" % i, "start_ms": T0 + i * 125_000,
+                  "end_ms": T0 + (i + 1) * 125_000} for i in range(20)]
+        for last, late in ((s4, 19), (s5, 10)):
+            rows = [(None, None, None) if d is None else (0, 1, d) for d in last]
+            text = report.build_report(paced(rows, slots), trace(), slots, [])
+            self.assertEqual(cell_row(text, "late slots (pacing)")[0], "%d of 20" % late)
+
+
 class CliTest(unittest.TestCase):
     def test_cli_writes_report(self):
         with tempfile.TemporaryDirectory() as d:
@@ -589,7 +708,7 @@ class CliTest(unittest.TestCase):
             self.assertEqual(rc, 0)
             with open(data, encoding="utf-8") as f:
                 doc = json.load(f)
-        self.assertEqual(doc["format"], "g1-bench-report/1")
+        self.assertEqual(doc["format"], "g1-bench-report/2")
         self.assertEqual(doc["notes"], ["session 1"])
         self.assertEqual(doc["settings"], ["both firewalled"])
         self.assertEqual(doc["complete"], {"Shareaza": False, "gtk-gnutella": False})
@@ -601,7 +720,8 @@ class CliTest(unittest.TestCase):
         self.assertEqual(slot["Shareaza"]["first_hit_s"], 1.0)
         self.assertEqual((slot["gtk-gnutella"]["sends"], slot["gtk-gnutella"]["hosts"]), (1, 0))
         self.assertEqual(doc["summary"]["gtk-gnutella"],
-                         {"sent": 1, "first_hit_s": None, "with_hit": 0, "empty": 1})
+                         {"sent": 1, "first_hit_s": None, "with_hit": 0, "empty": 1,
+                          "slots": 1, "late_slots": 0})
 
     def test_cli_bad_trace_fails(self):
         err = io.StringIO()

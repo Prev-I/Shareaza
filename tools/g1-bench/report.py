@@ -21,6 +21,9 @@ WINDOW_MS = 10_000
 MINUTE_MS = 60_000
 REPLY_MS = 5_000
 SKEW_MS = 10_000    # a send this much before a slot's start still belongs to it
+PACING_LATE_MS = 10_000     # an ultrapeer's TCP query later than this after a slot's start is late
+PACING_SEEN_MS = 60_000     # a slot's ultrapeer has TCP traffic this long before its deadline
+PACING_MAX_LATE_SLOTS = 2   # more late slots than this fail the pacing check (README, section 6)
 DISPOSITIONS = ("shown", "bogus", "filtered", "dropped")
 
 
@@ -42,7 +45,8 @@ def decode_session(trace, origin):
     before it counts in minute 0."""
     s = {"queries": [], "key_pings": [], "hits": [], "pong_vendors": Counter(),
          "vendor_msgs": Counter(), "vendor_in": [], "vendor_out": {}, "malformed": 0, "peers": {},
-         "annotations": [], "last_ms": max((r.time_ms for r in trace.records), default=None)}
+         "annotations": [], "tcp": [],
+         "last_ms": max((r.time_ms for r in trace.records), default=None)}
     for r in trace.records:
         if isinstance(r, benchfmt.Annotation):
             s["annotations"].append(r.text)
@@ -51,6 +55,7 @@ def decode_session(trace, origin):
         if not r.udp:
             minute = max(0, (r.time_ms - origin) // MINUTE_MS)
             s["peers"].setdefault(minute, set()).add(peer[:2])
+            s["tcp"].append((r.time_ms, peer[:2]))
         try:
             h = gnutella.parse_header(r.raw)
             payload = r.raw[gnutella.HEADER_SIZE:gnutella.HEADER_SIZE + h.length]
@@ -59,8 +64,8 @@ def decode_session(trace, origin):
                     s["vendor_out"].setdefault(peer, []).append(r.time_ms)
                 if h.type == gnutella.QUERY:
                     keyed = r.udp and guess.kind(h, payload) == guess.KEYED_QUERY
-                    s["queries"].append(
-                        (r.time_ms, h.guid, gnutella.parse_query(payload).text, keyed))
+                    s["queries"].append((r.time_ms, h.guid, gnutella.parse_query(payload).text,
+                                         keyed, peer[:2], r.udp))
                 elif h.type == gnutella.PING and r.udp:
                     if guess.kind(h, payload) == guess.KEY_PING:
                         s["key_pings"].append(r.time_ms)
@@ -119,6 +124,30 @@ def guess_counts(key_pings, queries, hits):
     return (len(key_pings), len(keyed), sum(1 for h in hits if h[2] and h[1] in guids))
 
 
+def pacing(session, slot, sends, next_start):
+    """How long after the slot's start each of the slot's ultrapeers got the slot's TCP query, in
+    milliseconds, None for one that never got it, sorted with None last. The slot runs from its
+    start to the next slot's start, or to its end for the last one. Its ultrapeers are the peers
+    with TCP traffic both in the PACING_SEEN_MS before the deadline (the start plus
+    PACING_LATE_MS) and during the slot, so a neighbour that connects after the deadline, or was
+    gone before the slot, is not one of them."""
+    lo = slot["start_ms"]
+    hi = slot["end_ms"] if next_start is None else next_start
+    deadline = lo + PACING_LATE_MS
+    first = {}
+    for q in sends:
+        if not q[5]:
+            first[q[4]] = min(first.get(q[4], q[0]), q[0])
+    seen = {p for t, p in session["tcp"] if deadline - PACING_SEEN_MS <= t < deadline}
+    during = {p for t, p in session["tcp"] if lo <= t < hi}
+    delays = [max(0, first[p] - lo) if p in first else None for p in seen & during]
+    return sorted(delays, key=lambda d: (d is None, d))
+
+
+def is_late(delays):
+    return not delays or any(d is None or d > PACING_LATE_MS for d in delays)
+
+
 def group_slot(session, slot, sends, attributed, next_start=None, pings=()):
     """Per-slot metrics of one client. Returns a dict.
 
@@ -157,7 +186,9 @@ def group_slot(session, slot, sends, attributed, next_start=None, pings=()):
             i = max(0, (t - base) // WINDOW_MS)
             windows.extend([0] * (i + 1 - len(windows)))
             windows[i] += 1
+    delays = pacing(session, slot, sends, next_start)
     return {"sends": len(sends), "unmatched": len(unmatched), "hits": len(hits),
+            "tcp_delays_ms": delays, "pacing_late": is_late(delays),
             "guess": guess_counts(pings, sends, hits),
             "late": len(every) - len(hits), "results": results,
             "files": len(files), "hosts": len(hosts), "firewalled": len(firewalled),
@@ -184,6 +215,8 @@ def render_slot(slot, sh, gt):
     seconds = lambda m: "n/a" if m["first_hit_s"] is None else "%.1f" % m["first_hit_s"]
     both = sh["sends"] > 0 and gt["sends"] > 0
     windows = lambda m: ", ".join(map(str, m["windows"])) or "none"
+    delays = lambda m: ", ".join("not sent" if d is None else "%.1f" % (d / 1000)
+                                 for d in m["tcp_delays_ms"]) or "none"
     rows = [
         ("sends", sh["sends"], gt["sends"]),
         ("unmatched queries", sh["unmatched"], gt["unmatched"]),
@@ -198,6 +231,7 @@ def render_slot(slot, sh, gt):
         ("GUESS (key pings / keyed queries / GUESS hits)",
          *(guess_cell(m["guess"]) for m in (sh, gt))),
         ("time to first hit (s)", seconds(sh), seconds(gt)),
+        ("TCP query delay per ultrapeer (s)", delays(sh), delays(gt)),
         ("hits per 10 s window", windows(sh), windows(gt)),
         ("ratio files (Shareaza / gtk-gnutella)", ratio(sh["files"], gt["files"], both), ""),
         ("ratio hosts (Shareaza / gtk-gnutella)", ratio(sh["hosts"], gt["hosts"], both), ""),
@@ -326,7 +360,8 @@ def summarise(metrics):
     sent = [m for m in metrics if m["sends"]]
     times = [m["first_hit_s"] for m in sent if m["first_hit_s"] is not None]
     return {"sent": len(sent), "first_hit_s": statistics.median(times) if times else None,
-            "with_hit": len(times), "empty": sum(1 for m in sent if not m["results"])}
+            "with_hit": len(times), "empty": sum(1 for m in sent if not m["results"]),
+            "slots": len(metrics), "late_slots": sum(1 for m in metrics if m["pacing_late"])}
 
 
 def summary_rows(summaries):
@@ -343,14 +378,16 @@ def summary_rows(summaries):
 
     return [("searches sent", *(m["sent"] for m in summaries)),
             ("median time to first hit (s)", *(first_hit(m) for m in summaries)),
-            ("searches with no results", *(empty(m) for m in summaries))]
+            ("searches with no results", *(empty(m) for m in summaries)),
+            ("late slots (pacing)", *("%d of %d" % (m["late_slots"], m["slots"])
+                                      for m in summaries))]
 
 
 def render_summary(summaries):
     return ["## Summary per client", ""] + _table(("", *CLIENTS), summary_rows(summaries)) + [""]
 
 
-FORMAT = "g1-bench-report/1"
+FORMAT = "g1-bench-report/2"
 
 
 def build_report(shareaza, gtkg, slots, notes, settings=()):
@@ -378,14 +415,17 @@ def build(shareaza, gtkg, slots, notes, settings=()):
         reasons = incomplete_reasons(name, t, f, s["last_ms"], slots_end)
         complete[name] = not reasons
         conditions += reasons
-    out = ["# G1 search comparison", "", "## Conditions", ""]
-    out += ["- %s" % _cell(n) for n in conditions] or ["none"]
     metrics = []
     for i, slot in enumerate(slots):
         next_start = slots[i + 1]["start_ms"] if i + 1 < len(slots) else None
         metrics.append(tuple(group_slot(s, slot, a[0][i], a[1], next_start, p[i])
                              for s, a, p in zip(sessions, attribution, ping_slots)))
     summaries = [summarise([m[c] for m in metrics]) for c in range(2)]
+    if summaries[0]["late_slots"] > PACING_MAX_LATE_SLOTS:
+        conditions.append("Shareaza fails the pacing check (%d late slots)"
+                          % summaries[0]["late_slots"])
+    out = ["# G1 search comparison", "", "## Conditions", ""]
+    out += ["- %s" % _cell(n) for n in conditions] or ["none"]
     out += [""] + render_summary(summaries)
     out += ["## Per query", ""]
     for slot, pair in zip(slots, metrics):

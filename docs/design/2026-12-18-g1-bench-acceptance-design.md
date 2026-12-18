@@ -24,11 +24,11 @@ draft.
 | Change | Candidate ratio less baseline ratio, per query, both rounded to two decimals. |
 | Tolerance | A median change below -0.15 is a regression; -0.15 itself passes. |
 | Minimum sample | 8 queries with a hosts ratio in both sessions. |
-| Valid pair | Complete captures, same spacing, same `--setting` lines, same gtk-gnutella version. |
+| Valid pair | Complete captures, same spacing, same `--setting` lines, same gtk-gnutella version, and both sessions pass the pacing check. |
 | Reruns | The whole pair again with the candidate first, at most twice more on the same day, after an inconclusive result or a session that failed the pacing check; then the owner decides. |
 | Milestone | 2.8.0.0 needs a pass of its release candidate against the last 2.7 release; a regression blocks it. After three inconclusive pairs the owner may release without a pass, with the reason in the release notes. |
 | Settings | A new `report.py --setting` option carries what a pair must share; `--note` stays free and is not compared. |
-| Pacing | A session fails when, in more than 2 slots, one of Shareaza's ultrapeers gets the slot's TCP query more than 10 s after the slot's start, or not at all. A failed session makes its pair inconclusive. It is checked by hand before the comparison; an automatic check is a later issue. |
+| Pacing | A session fails when, in more than 2 slots, one of Shareaza's ultrapeers gets the slot's TCP query more than 10 s after the slot's start, or not at all. A failed session makes its pair inconclusive. `report.py` measures it and `compare.py` applies it (#211). |
 | Few hosts | Queries where gtk-gnutella found one or two hosts count like any other; the limit is documented. |
 
 Why these:
@@ -52,10 +52,18 @@ Why these:
 - **`--setting` apart from `--note`.** The baseline's notes name the session and its time and
   record incidents, so two real sessions never have the same notes. Comparing them would make
   every pair inconclusive.
-- **Pacing by procedure.** `compare.py` sees counts, not when each query left. December's
-  session 4, rejected for its pacing, compared with session 5 gives a pass with no condition;
-  only Shareaza's median time to first hit (89.7 s in session 4 against 1.2 s in session 5)
-  shows something is wrong.
+- **Pacing in the comparison.** Counts alone do not show when each query left. Without the
+  check, December's session 4, rejected for its pacing, compared with session 5 gives a pass
+  with no condition; only Shareaza's median time to first hit (89.7 s in session 4 against
+  1.2 s in session 5) shows something is wrong. The check was first done by hand and is now in
+  the tools (#211); the report format became version 2, and `compare.py` refuses version 1,
+  which has no pacing.
+- **The slot's ultrapeers.** A slot's ultrapeers are the peers with TCP traffic both in the 60 s
+  before the deadline (the start plus 10 s) and during the slot. A neighbour that connects
+  after the deadline gets the open search's query when it connects; counting it would make a
+  slot late with nothing wrong in the pacing. A neighbour gone before the slot never gets the
+  query. On the December captures every window from 30 s to 125 s before the deadline gives the
+  same counts, 19 and 10.
 - **Every ultrapeer, not the first.** The check is there so that every ultrapeer gets each query
   at once. Timing only the first ultrapeer reached would miss a search left open past the cue,
   which delays the ultrapeers it re-queried for the rest of the run: in session 5, one search
@@ -90,13 +98,15 @@ Why these:
 - **Report only.** The owner chose that the 2.8 release waits for a pass.
 - **Comparing the `--note` lines.** See `--setting` above.
 - **Any late slot fails the session.** One replaced connection would fail a whole session.
+- **An automatic pacing check from the start.** It was first left to its own issue, to agree
+  the measure; #211 added it once the rule was settled.
+- **Every peer with traffic in the slot.** A neighbour replaced during the slot would make the
+  slot late.
 - **Timing the first ultrapeer reached.** Session 5 would pass while two of its three
   ultrapeers got half its queries late.
 - **Only a growing delay fails the session.** Session 4 would then be compared.
 - **A pass needed whatever happens.** After three inconclusive pairs the owner may release with
   a written reason; a regression still blocks.
-- **An automatic pacing check now.** It needs a new measure in the report and a threshold to
-  agree; it is left to its own issue.
 - **A minimum of 3 gtk-gnutella hosts per query.** With the current query list, a pair would
   rarely reach 8 such queries.
 

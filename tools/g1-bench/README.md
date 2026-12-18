@@ -167,7 +167,8 @@ Fallbacks, in order:
    new search in Shareaza, then press Enter. gtk-gnutella is still driven automatically.
 
 With `--manual`, `start_ms` is taken before the prompt, so Shareaza starts later by the time you
-take to type: press Enter promptly.
+take to type: press Enter promptly. The typing time also counts against the 10 s of the pacing
+check (section 6).
 
 Each slot is a fresh search: never reuse a search window across slots. Run one search at a
 time: close each search's window at the `--close-cue` cue, before the next slot opens (closing
@@ -203,16 +204,23 @@ python3 report.py --shareaza <Shareaza Data>/G1Trace.old.bin <Shareaza Data>/G1T
 python3 dump.py <runs>/gtkg.g1b     # any trace, for inspection
 ```
 
-Check the pacing after the run: in `dump.py` output for the Shareaza trace, each slot's
-outgoing `QUERY` over `tcp` should leave within a few seconds of the slot's start (the first
-send of a slot's query, over UDP, marks the start). A delay that grows from slot to slot means
+Check the pacing after the run. `report.py` does it: each query's table has a row "TCP query
+delay per ultrapeer (s)", the summary counts the late slots, and Conditions says when Shareaza
+fails the check. It times from the slot's `start_ms`, which `drive.py` records when it starts
+the slot. In `dump.py` output for the Shareaza trace, each slot's outgoing `QUERY` over `tcp`
+should leave within a few seconds of the slot's start. A delay that grows from slot to slot means
 the slots were shorter than `Gnutella1.QueryThrottle`. A delay of about two minutes that
 shrinks by 5 s per slot means a search was left open past the cue: the delay lasts for the rest
 of the run. Report the slots a delay affects with `--note`. A session **fails the pacing
 check** when, in more than 2 slots, one of Shareaza's ultrapeers gets the slot's TCP query more
 than 10 s after the slot's start, or not at all; it does not count. Time each ultrapeer's first
 TCP query of the slot, so a slot is on time only when every ultrapeer got the query within
-10 s.
+10 s. A slot runs from its start to the next slot's start, and the last one to its end. Its
+ultrapeers are the peers with TCP traffic both in the 60 s before the deadline (the start plus
+10 s) and during the slot: a neighbour that connects after the deadline, or was gone before the
+slot, does not count, and its late query does not make the slot late. A slot with no TCP query,
+or with no ultrapeer at its deadline, is late. When a slot is late, the "Ultrapeers with traffic, per minute" table shows whether
+the neighbours changed.
 
 Shareaza: close the slot's search window at the cue (the sound and the `CLOSE NOW` line),
 before the next slot opens, and the last one too (section 4: the throttle counts from the last
@@ -231,7 +239,9 @@ item when it has one, because Shareaza cuts the plain text field to 30 character
 The report's "Summary per client" table counts, for each client, the searches it sent (a slot
 where it sent nothing is left out), the median time to first hit over the searches that had a
 hit inside their slot, with that number of searches as `n`, and how many of the searches sent
-brought no result inside their slot. A search with no hit never counts as zero seconds.
+brought no result inside their slot. A search with no hit never counts as zero seconds. Its
+last row counts the late slots of the pacing check (section 6); for gtk-gnutella the row is
+measured the same way and shown for reference only.
 
 (Pass only the Shareaza files that exist; `G1Trace.old.bin` exists only after a rotation.)
 
@@ -274,8 +284,10 @@ were agreed before the first candidate run (issue #152); the reasons and the opt
 are in `docs/design/2026-12-18-g1-bench-acceptance-design.md`.
 
 Each session must first pass the pacing check and the session rules of section 6.
-`compare.py` cannot see the pacing. A session that fails them is not compared: run the pair
-again as after an inconclusive result (below); such a pair counts as an inconclusive one.
+`compare.py` applies the pacing check from the reports and makes the pair inconclusive when a
+session fails it. The session rules are checked by hand, and a session that breaks one is not
+compared. Either way, run the pair again as after an inconclusive result (below); such a pair
+counts as an inconclusive one.
 Every paired session states its reachability
 with `--setting` ("both firewalled" or "both reachable").
 
@@ -302,8 +314,8 @@ for. Then it applies the criteria:
   found at least one host; a query where only gtk-gnutella found something has a ratio of 0.
   Ratios are rounded to two decimals, and a change exists only when both sessions have a ratio.
 - **Valid pair.** Both captures complete in both sessions; the same spacing, the same
-  `--setting` lines and the same gtk-gnutella version; and at least 8 queries with a hosts
-  ratio in both sessions. Anything else makes the result **inconclusive**, with the reasons
+  `--setting` lines and the same gtk-gnutella version; both sessions pass the pacing check;
+  and at least 8 queries with a hosts ratio in both sessions. Anything else makes the result **inconclusive**, with the reasons
   listed. `--note` lines are not compared.
 - **Verdict.** For a valid pair, a median hosts change below -0.15 is a **regression**, and
   anything else a **pass**. A median of exactly -0.15 passes.
