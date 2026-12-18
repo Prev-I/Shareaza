@@ -21,6 +21,7 @@
 
 #pragma once
 
+#include "PushLimit.h"
 #include "ThreadImpl.h"
 
 class CHandshake;
@@ -37,8 +38,11 @@ public:
 	BOOL ListenIPv6();					// Listen on the socket
 	void Disconnect();					// Stop listening
 
-	BOOL PushTo(IN_ADDR* pAddress, WORD nPort, DWORD nIndex = 0);	// Connect to the given IP
-	BOOL PushTo(IN6_ADDR* pAddress, WORD nPort, DWORD nIndex = 0);	// Connect to the given IP
+	// Connect to the given IP for a push request, within PushLimit's limits. bDatagram: the
+	// request was delivered by datagram.
+	BOOL PushTo(IN_ADDR* pAddress, WORD nPort, DWORD nIndex = 0, BOOL bDatagram = FALSE);
+	BOOL PushTo(IN6_ADDR* pAddress, WORD nPort, DWORD nIndex = 0, BOOL bDatagram = FALSE);
+	void OnPushFailed(const PushLimit::Address& oAddress, WORD nPort);	// A push connection failed
 	BOOL IsConnectedTo(const IN_ADDR* pAddress) const;				// Looks for the IP in the handshake objects list
 	BOOL IsConnectedTo(const IN6_ADDR* pAddress) const;				// Looks for the IP in the handshake objects list
 
@@ -49,6 +53,10 @@ protected:
 	SOCKET m_hSocketIPv6;				// Our one listening socket
 	CList< CHandshake* > m_pList;		// The list of pointers to CHandshake objects
 	mutable CMutex m_pSection;			// Use to make sure only one thread accesses the list at a time
+	PushLimit::Limiter m_oPushLimit;	// Which push connections PushTo opens; guarded by m_pPushSection
+	CCriticalSection m_pPushSection;	// Taken last: nothing else is locked while it is held
+
+	BOOL AdmitPush(const PushLimit::Address& oAddress, WORD nPort, BOOL bDatagram);
 
 	void Add(CHandshake* pHandshake);	// Add a CHandshake object to the list
 	void Remove(CHandshake* pHandshake);// Remove a CHandshake object from the list

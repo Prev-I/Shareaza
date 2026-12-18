@@ -195,6 +195,11 @@ void CHandshakes::Disconnect()
 	// Make sure only one thread can execute the remaining code of this method at a time
 	CSingleLock pLock( &m_pSection, TRUE ); // When the method exits, local pLock will be destructed, and the lock released
 
+	{
+		CQuickLock oPushLock( m_pPushSection );
+		m_oPushLimit.Clear();
+	}
+
 	// Zero the statistics about how many connections we've received
 	m_nStableCount	= 0; // Reset our count of how many connections we've accepted
 	m_tStableTime	= 0;
@@ -211,8 +216,12 @@ void CHandshakes::Disconnect()
 // Takes an IP address and port number, and the Gnutella index (do)
 // Connects to the remote computer, and makes a CHandshake object about it in m_pList
 // Returns true if the connection is made, false if we couldn't connect
-BOOL CHandshakes::PushTo(IN_ADDR* pAddress, WORD nPort, DWORD nIndex)
+BOOL CHandshakes::PushTo(IN_ADDR* pAddress, WORD nPort, DWORD nIndex, BOOL bDatagram)
 {
+	// Counted here, ahead of the upload check, on purpose: requests are counted without the Transfers lock
+	if ( ! AdmitPush( PushLimit::AddressV4( pAddress ), nPort, bDatagram ) )
+		return FALSE;
+
 	CSingleLock pLock1( &Transfers.m_pSection );
 	if ( pLock1.Lock( 250 ) && Uploads.AllowMoreTo( pAddress ) )
 	{
@@ -236,8 +245,12 @@ BOOL CHandshakes::PushTo(IN_ADDR* pAddress, WORD nPort, DWORD nIndex)
 	return FALSE;
 }
 
-BOOL CHandshakes::PushTo(IN6_ADDR* pAddress, WORD nPort, DWORD nIndex)
+BOOL CHandshakes::PushTo(IN6_ADDR* pAddress, WORD nPort, DWORD nIndex, BOOL bDatagram)
 {
+	// Counted here, ahead of the upload check, on purpose: requests are counted without the Transfers lock
+	if ( ! AdmitPush( PushLimit::AddressV6( pAddress ), nPort, bDatagram ) )
+		return FALSE;
+
 	CSingleLock pLock1( &Transfers.m_pSection );
 	if ( pLock1.Lock( 250 ) && Uploads.AllowMoreTo( pAddress ) )
 	{
@@ -259,6 +272,26 @@ BOOL CHandshakes::PushTo(IN6_ADDR* pAddress, WORD nPort, DWORD nIndex)
 		theApp.Message( MSG_ERROR, IDS_UPLOAD_PUSH_BUSY, (LPCTSTR)IPv6ToString( pAddress ) );
 
 	return FALSE;
+}
+
+//////////////////////////////////////////////////////////////////////
+// CHandshakes push limits
+
+static uint32_t PushLimitNow()
+{
+	return static_cast< uint32_t >( GetTickCount64() / 1000 );
+}
+
+BOOL CHandshakes::AdmitPush(const PushLimit::Address& oAddress, WORD nPort, BOOL bDatagram)
+{
+	CQuickLock oLock( m_pPushSection );
+	return m_oPushLimit.Admit( oAddress, nPort, PushLimitNow(), bDatagram != FALSE ) ? TRUE : FALSE;
+}
+
+void CHandshakes::OnPushFailed(const PushLimit::Address& oAddress, WORD nPort)
+{
+	CQuickLock oLock( m_pPushSection );
+	m_oPushLimit.Failed( oAddress, nPort, PushLimitNow() );
 }
 
 //////////////////////////////////////////////////////////////////////

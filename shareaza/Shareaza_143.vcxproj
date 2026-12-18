@@ -833,6 +833,7 @@
     <ClInclude Include="G1Search.h" />
     <ClInclude Include="G1Trace.h" />
     <ClInclude Include="G1UdpIntake.h" />
+    <ClInclude Include="PushLimit.h" />
     <ClInclude Include="G2HitAddress.h" />
     <ClInclude Include="G2Neighbour.h" />
     <ClInclude Include="G2Packet.h" />

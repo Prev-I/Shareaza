@@ -1030,20 +1030,20 @@ BOOL CG1Packet::OnPush(const SOCKADDR_IN* pHost)
 		}
 	}
 
-	if ( ! nPort || ( m_nHops && (
-		Network.IsFirewalledAddress( (IN_ADDR*)&nAddress ) ||
-		Network.IsReserved( (IN_ADDR*)&nAddress ) ) ) )
+	if ( ! validAndEqual( oClientID, Hashes::Guid( MyProfile.oGUID ) ) )
+		return TRUE;
+
+	// Whether the target is acceptable: PushLimit::AcceptDatagramTarget
+	if ( ! PushLimit::AcceptDatagramTarget( nPort != 0,
+		Network.IsReserved( (IN_ADDR*)&nAddress ) != FALSE,
+		Network.IsFirewalledAddress( (IN_ADDR*)&nAddress ) != FALSE,
+		nAddress == pHost->sin_addr.s_addr ) )
 	{
-		theApp.Message( MSG_NOTICE, IDS_PROTOCOL_ZERO_PUSH, (LPCTSTR)HostToString( pHost ) );
+		theApp.Message( MSG_DEBUG, IDS_PROTOCOL_ZERO_PUSH, (LPCTSTR)HostToString( pHost ) );
 		Statistics.Current.Gnutella1.Dropped++;
 		return TRUE;
 	}
 
-	if ( validAndEqual( oClientID, Hashes::Guid( MyProfile.oGUID ) ) )
-	{
-		Handshakes.PushTo( (IN_ADDR*)&nAddress, nPort, nFileIndex );
-		return TRUE;
-	}
-
+	Handshakes.PushTo( (IN_ADDR*)&nAddress, nPort, nFileIndex, TRUE );
 	return TRUE;
 }

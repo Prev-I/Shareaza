@@ -182,6 +182,8 @@ BOOL CHandshake::OnRun()
 	{
 		// Report this, and return false
 		theApp.Message( MSG_ERROR, IDS_HANDSHAKE_TIMEOUT, (LPCTSTR)m_sAddress );
+		if ( m_bPushing )
+			OnPushFailed();
 		return FALSE;
 	}
 
@@ -229,7 +231,18 @@ void CHandshake::OnDropped()
 	{
 		// Record a upload connect error
 		theApp.Message( MSG_ERROR, IDS_UPLOAD_CONNECT_ERROR, (LPCTSTR)m_sAddress );
+		if ( ! m_bConnected )
+			OnPushFailed();
 	}
+}
+
+// Tell Handshakes that the push connection to this computer failed
+void CHandshake::OnPushFailed() const
+{
+	if ( IsIPv6Host() )
+		Handshakes.OnPushFailed( PushLimit::AddressV6( &m_pHostIPv6.sin6_addr ), ntohs( m_pHostIPv6.sin6_port ) );
+	else
+		Handshakes.OnPushFailed( PushLimit::AddressV4( &m_pHost.sin_addr ), ntohs( m_pHost.sin_port ) );
 }
 
 //////////////////////////////////////////////////////////////////////
@@ -324,6 +337,8 @@ BOOL CHandshake::OnRead()
 	{
 		// The first header starts with something else, report that we couldn't figure out the handshake
 		theApp.Message( MSG_ERROR, IDS_HANDSHAKE_FAIL, (LPCTSTR)m_sAddress );
+		if ( m_bPushing )
+			OnPushFailed();
 	}
 
 	// Return false to indicate that we are done sorting the handshake

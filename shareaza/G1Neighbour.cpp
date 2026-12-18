@@ -1195,9 +1195,12 @@ BOOL CG1Neighbour::OnPush(CG1Packet* pPacket)
 		}
 	}
 
-	if ( ! nPort || ( pPacket->m_nHops && (
-		Network.IsFirewalledAddress( (IN_ADDR*)&nAddress ) ||
-		Network.IsReserved( (IN_ADDR*)&nAddress ) ) ) )
+	// Whether the target is acceptable: PushLimit::AcceptNeighbourTarget
+	if ( ! PushLimit::AcceptNeighbourTarget( nPort != 0,
+		Network.IsReserved( (IN_ADDR*)&nAddress ) != FALSE,
+		Network.IsFirewalledAddress( (IN_ADDR*)&nAddress ) != FALSE,
+		pPacket->m_nHops == 0,
+		nAddress && nAddress == m_pHost.sin_addr.s_addr ) )
 	{
 		theApp.Message( MSG_NOTICE, IDS_PROTOCOL_ZERO_PUSH, (LPCTSTR)m_sAddress );
 		++Statistics.Current.Gnutella1.Dropped;

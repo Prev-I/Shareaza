@@ -61,6 +61,7 @@ protected:
 	virtual BOOL OnRun();                // Make sure the connection hasn't been going on for too long
 	virtual BOOL OnConnected();          // Send GIV to the other computer
 	virtual void OnDropped(); 			 // Record our push didn't work
+	void OnPushFailed() const;			 // Tell Handshakes the push connection failed
 	virtual BOOL OnRead();               // Figure out the remote computer's network from the first 7 bytes it tells us
 
 protected:
