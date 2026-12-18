@@ -40,6 +40,8 @@ public:
 	WORD			OnQueryStatusRequest(const Hashes::Guid& oGUID);
 	void			OnGuessHost(const IN_ADDR& oAddress, WORD nPort, BYTE nVersion);
 	void			OnGuessHint(const IN_ADDR& oAddress, WORD nPort);
+	void			OnGuessPong(const Hashes::Guid& oGUID, const IN_ADDR& oFrom, const G1Guess::PongItems& oItems);
+	G1Guess::HitVerdict	CheckGuessHit(const Hashes::Guid& oGUID, const IN_ADDR& oFrom);
 	bool			IsLocalSearch(const Hashes::Guid& oGUID);
 
 protected:
@@ -52,17 +54,20 @@ protected:
 	int				m_nPriorityCount;
 	Hashes::Guid	m_oLastSearch;
 	G1Guess::HostTable	m_oGuessHosts;
+	G1Guess::HitBinding	m_oGuessHits;
+	CCriticalSection	m_pGuessHitSection;		// Leaf lock: one HitBinding call per holder, nothing else
 	ULONGLONG		m_tGuessLogged;
 	size_t			m_nGuessLoggedProven;
 	size_t			m_nGuessLoggedHints;
 
 	void			LogGuessHosts();
+	void			OnGuessQuerySent(const G1Guess::Correlator& oGuessGuid, uint32_t nIP, ULONGLONG tNow);
 
 	bool			Add(CManagedSearch* pSearch);
 	bool			Remove(CManagedSearch* pSearch);
 	CSearchPtr		Find(const Hashes::Guid& oGUID) const;
 
-	friend class CManagedSearch;	// m_pSection, m_oLastSearch, Add(), Remove()
+	friend class CManagedSearch;	// m_pSection, m_oLastSearch, m_oGuessHosts, Add(), Remove(), OnGuessQuerySent()
 };
 
 extern CSearchManager SearchManager;

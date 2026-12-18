@@ -378,7 +378,7 @@ public:
 		DWORD		MaximumTTL;
 		DWORD		MaximumQuery;
 		bool		EnableGGEP;
-		bool		EnableGuess;				// Learn GUESS ultrapeers from handshakes and pongs
+		bool		EnableGuess;				// Learn GUESS ultrapeers from handshakes and pongs, and query them over UDP
 		bool		EnableOOB;
 		DWORD		GuessStartDelay;			// Milliseconds from the start of a search to its GUESS phase
 		bool		VendorMsg;

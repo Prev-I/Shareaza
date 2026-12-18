@@ -471,6 +471,7 @@ void CSearchWnd::OnSearchSearch()
 
 			//Re-activate search window
 			theApp.Message( MSG_DEBUG, _T("Resuming Search") );
+			pManaged->EndGuess();
 			pManaged->SetActive( TRUE );
 			m_bWaitMore = FALSE;
 

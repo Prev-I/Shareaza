@@ -26,6 +26,7 @@
 #include "Network.h"
 #include "Datagrams.h"
 #include "G1Packet.h"
+#include "G1Guess.h"
 #include "G2Packet.h"
 #include "EDPacket.h"
 #include "DCPacket.h"
@@ -104,12 +105,25 @@ CQuerySearch::~CQuerySearch()
 
 CG1Packet* CQuerySearch::ToG1Packet(DWORD nTTL) const
 {
+	return BuildG1Packet( nTTL, m_oGUID, NULL );
+}
+
+// A GUESS query goes to one ultrapeer with TTL 1 under the search's GUESS GUID. It carries the
+// ultrapeer's query key and says that the sender is a leaf. Its hits come back over UDP, so it
+// asks for no out-of-band reply.
+CG1Packet* CQuerySearch::ToG1GuessPacket(const Hashes::Guid& oGUID, const G1Guess::QueryKey& oKey) const
+{
+	return BuildG1Packet( 1, oGUID, &oKey );
+}
+
+CG1Packet* CQuerySearch::BuildG1Packet(DWORD nTTL, const Hashes::Guid& oGUID, const G1Guess::QueryKey* pKey) const
+{
 	CG1Packet* pPacket = CG1Packet::New( G1_PACKET_QUERY,
 		( nTTL ? min( nTTL, Settings.Gnutella1.SearchTTL ) : Settings.Gnutella1.SearchTTL ),
-		m_oGUID );
+		oGUID );
 
 	BOOL bWhatsNew = FALSE;
-	BOOL bOOB = ( Settings.Gnutella1.EnableOOB && ! Network.IsFirewalled( CHECK_UDP ) );
+	BOOL bOOB = ( ! pKey && Settings.Gnutella1.EnableOOB && ! Network.IsFirewalled( CHECK_UDP ) );
 	BOOL bFirewall = Network.IsFirewalled( CHECK_TCP );
 
 	WORD nFlags = G1_QF_TAG | G1_QF_BIN_HASH | G1_QF_DYNAMIC;
@@ -211,7 +225,18 @@ CG1Packet* CQuerySearch::ToG1Packet(DWORD nTTL) const
 	{
 		CGGEPBlock pBlock;
 
-		// TODO: GGEP_HEADER_QUERY_KEY_SUPPORT + query key
+		if ( pKey )
+		{
+			if ( CGGEPItem* pItem = pBlock.Add( GGEP_HEADER_QUERY_KEY_SUPPORT ) )
+			{
+				pItem->Write( pKey->Data(), static_cast< int >( pKey->Size() ) );
+			}
+
+			if ( CGGEPItem* pItem = pBlock.Add( GGEP_HEADER_SUPPORT_CACHE_PONGS ) )
+			{
+				pItem->WriteByte( GGEP_SCP_LEAF );
+			}
+		}
 
 		// TODO: GGEP_HEADER_NO_PROXY
 

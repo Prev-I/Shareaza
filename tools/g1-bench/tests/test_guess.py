@@ -63,6 +63,32 @@ class FixtureTest(unittest.TestCase):
                          [("QK", b"\x01\x02\x03\x04"), ("SCP", b"\x00")])
 
 
+# One key ping and one keyed query that Shareaza sent in the short live probe, cut from its G1
+# trace. The GUID is replaced with 0x03 bytes and the query key with 01 02 03 04; every other
+# byte is as sent.
+PROBE_KEY_PING = bytes.fromhex("03" * 16 + "00010005000000" + "c382514b40")
+PROBE_KEYED_QUERY = bytes.fromhex(
+    "03" * 16 + "80010023000000"
+    + "b800" + b"documentary".hex() + "00"
+    + "c302514b4401020304" + "4353435042" + "0101" + "8250524000")
+
+
+class ProbeFixtureTest(unittest.TestCase):
+    def test_shareaza_packets_pass_the_checks(self):
+        self.assertEqual(guess.check_key_ping(PROBE_KEY_PING), [])
+        self.assertEqual(guess.check_keyed_query(PROBE_KEYED_QUERY), [])
+
+    def test_shareaza_packets_are_recognised(self):
+        for raw, expected in ((PROBE_KEY_PING, guess.KEY_PING),
+                              (PROBE_KEYED_QUERY, guess.KEYED_QUERY)):
+            header = g.parse_header(raw)
+            self.assertEqual(guess.kind(header, raw[g.HEADER_SIZE:]), expected)
+
+    def test_a_shareaza_key_ping_with_ttl_2_fails(self):
+        raw = PROBE_KEY_PING[:17] + b"\x02" + PROBE_KEY_PING[18:]
+        self.assertEqual(guess.check_key_ping(raw), ["TTL is 2, not 1"])
+
+
 class KindTest(unittest.TestCase):
     def kind(self, raw):
         header = g.parse_header(raw)

@@ -175,7 +175,10 @@ BOOL CDownloadWithSearch::CanSearch() const
 void CDownloadWithSearch::PrepareSearch()
 {
 	if ( ! m_pSearch )
+	{
 		m_pSearch = new CManagedSearch();
+		m_pSearch->m_bAllowGuess = FALSE;
+	}
 	else if ( ! m_bUpdateSearch )
 		// Search not changed
 		return;

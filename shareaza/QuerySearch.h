@@ -33,6 +33,11 @@ class CEDPacket;
 class CDCPacket;
 class CQuerySearch;
 
+namespace G1Guess
+{
+	class QueryKey;
+}
+
 
 typedef CComObjectPtr< CQuerySearch > CQuerySearchPtr;
 
@@ -119,10 +124,12 @@ private:
 // Packet Operations
 public:
 	CG1Packet*				ToG1Packet(DWORD nTTL = 0) const;
+	CG1Packet*				ToG1GuessPacket(const Hashes::Guid& oGUID, const G1Guess::QueryKey& oKey) const;
 	CG2Packet*				ToG2Packet(SOCKADDR* pUDP, DWORD nKey) const;
 	CEDPacket*				ToEDPacket(BOOL bUDP, DWORD nServerFlags = 0) const;
 	CDCPacket*				ToDCPacket() const;
 private:
+	CG1Packet*				BuildG1Packet(DWORD nTTL, const Hashes::Guid& oGUID, const G1Guess::QueryKey* pKey) const;
 	BOOL					ReadG1Packet(CG1Packet* pPacket, const SOCKADDR_IN* pEndpoint = NULL);
 	void					ReadGGEP(CG1Packet* pPacket);
 	BOOL					ReadG2Packet(CG2Packet* pPacket, const SOCKADDR* pEndpoint = NULL);

@@ -60,6 +60,7 @@ CManagedSearch::CManagedSearch(CQuerySearch* pSearch, int nPriority) :
 	m_bAllowG1		( TRUE ),
 	m_bAllowED2K	( TRUE ),
 	m_bAllowDC		( TRUE ),
+	m_bAllowGuess	( TRUE ),
 	m_bActive		( FALSE ),
 	m_bReceive		( TRUE ),
 	m_nHits			( 0 ),
@@ -73,6 +74,8 @@ CManagedSearch::CManagedSearch(CQuerySearch* pSearch, int nPriority) :
 	m_tExecute		( 0 )
 {
 	m_dwRef = 0;
+
+	Network.CreateID( m_oGuessGUID );
 }
 
 CManagedSearch::~CManagedSearch()
@@ -150,6 +153,8 @@ void CManagedSearch::Start()
 		m_tMoreResults	= 0;
 		m_nQueryCount	= 0;
 		m_pNodes.RemoveAll();
+
+		m_oGuess.Start( Settings.Gnutella1.GuessStartDelay, GuessCorrelator( m_oGuessGUID ), GetTickCount64() );
 	}
 }
 
@@ -167,6 +172,14 @@ void CManagedSearch::CreateGUID()
 {
 	if ( m_pSearch )
 		Network.CreateID( m_pSearch->m_oGUID );
+}
+
+// The lock waits without a timeout, so the phase always ends.
+void CManagedSearch::EndGuess()
+{
+	CQuickLock oLock( SearchManager.m_pSection );
+
+	m_oGuess.End( SearchManager.m_oGuessHosts );
 }
 
 //////////////////////////////////////////////////////////////////////
@@ -196,6 +209,16 @@ BOOL CManagedSearch::Execute(int nPriorityClass)
 	// Search local neighbours: hubs, servers and ultrapeers. (TCP)
 	BOOL bSuccess = ExecuteNeighbours( tTicks, tSecs );
 	bSuccess |= ExecuteSources( tTicks, tSecs );
+
+	// G1 GUESS search of ultrapeers. (UDP) Its sends do not count toward bSuccess.
+	if ( Settings.Gnutella1.EnableToday && Settings.Gnutella1.EnableGuess &&
+		 Settings.Gnutella1.EnableGGEP &&
+		 m_bAllowG1 && m_bAllowGuess &&
+		 Neighbours.IsG1Leaf() && ! Neighbours.IsG1Ultrapeer() &&
+		 Network.IsListening() )
+	{
+		ExecuteG1Guess();
+	}
 
 	// G1 multicast search. (UDP)
 	if ( Settings.Gnutella1.EnableToday && Settings.Connection.EnableMulticast &&
@@ -496,6 +519,92 @@ BOOL CManagedSearch::ExecuteSources(const DWORD tTicks, const DWORD tSecs)
 		}
 	}
 	return FALSE;
+}
+
+//////////////////////////////////////////////////////////////////////
+// CManagedSearch execute the GUESS phase
+
+namespace
+{
+	LPCTSTR GuessEndReasonText(G1Guess::EndReason nReason)
+	{
+		switch ( nReason )
+		{
+		case G1Guess::EndReason::ResultCap:	return _T("result cap");
+		case G1Guess::EndReason::NoHosts:	return _T("no hosts left");
+		case G1Guess::EndReason::HostCap:	return _T("host cap");
+		case G1Guess::EndReason::TimeCap:	return _T("time cap");
+		case G1Guess::EndReason::NoReplies:	return _T("no replies");
+		default:							return _T("unknown");
+		}
+	}
+}
+
+// One step of the phase: at most one datagram. After the phase finishes, the steps go on until no
+// RPC is in flight.
+void CManagedSearch::ExecuteG1Guess()
+{
+	ASSUME_LOCK( SearchManager.m_pSection );
+
+	const G1Guess::PhaseState nState = m_oGuess.GetState();
+	if ( nState == G1Guess::PhaseState::Idle ||
+		( nState == G1Guess::PhaseState::Finished && ! m_oGuess.HasPending() ) )
+		return;
+
+	std::vector< uint32_t > oNeighbours;
+	for ( POSITION pos = Neighbours.GetIterator() ; pos ; )
+	{
+		const CNeighbour* pNeighbour = Neighbours.GetNext( pos );
+		if ( pNeighbour->m_nProtocol == PROTOCOL_G1 && ! pNeighbour->IsIPv6Host() )
+			oNeighbours.push_back( pNeighbour->m_pHost.sin_addr.S_un.S_addr );
+	}
+
+	G1Guess::HostTable& oHosts = SearchManager.m_oGuessHosts;
+	const G1Guess::StepInput oIn = { m_nHits, Settings.Gnutella.MaxResults, oNeighbours.data(), oNeighbours.size() };
+	const ULONGLONG tNow = GetTickCount64();
+
+	const G1Guess::Action oAction = m_oGuess.Step( oHosts, oIn, tNow );
+
+	if ( nState == G1Guess::PhaseState::Waiting && m_oGuess.GetState() != G1Guess::PhaseState::Waiting )
+	{
+		theApp.Message( MSG_DEBUG | MSG_FACILITY_SEARCH, _T("GUESS phase started: %u proven hosts, %u hints"),
+			static_cast< UINT >( oHosts.GetProvenCount() ), static_cast< UINT >( oHosts.GetHintCount() ) );
+	}
+
+	switch ( oAction.nKind )
+	{
+	case G1Guess::Action::Kind::KeyPing:
+	case G1Guess::Action::Kind::Query:
+		{
+			const bool bQuery = ( oAction.nKind == G1Guess::Action::Kind::Query );
+			CG1Packet* pPacket = bQuery ?
+				m_pSearch->ToG1GuessPacket( m_oGuessGUID, oAction.oKey ) :
+				CG1Packet::NewGuessKeyPing( GuessGuid( oAction.oGuid ) );
+
+			IN_ADDR oTo = {};
+			oTo.S_un.S_addr = oAction.oTo.ip;
+
+			if ( Datagrams.Send( &oTo, oAction.oTo.port, pPacket, TRUE, NULL, FALSE ) )
+			{
+				m_oGuess.OnSent( oHosts, oAction, tNow );
+				if ( bQuery )
+					SearchManager.OnGuessQuerySent( GuessCorrelator( m_oGuessGUID ), oAction.oTo.ip, tNow );
+			}
+			else
+			{
+				m_oGuess.OnSendFailed( oHosts, oAction, tNow );
+			}
+		}
+		break;
+
+	case G1Guess::Action::Kind::Finished:
+		theApp.Message( MSG_DEBUG | MSG_FACILITY_SEARCH, _T("GUESS phase ended: %s"),
+			GuessEndReasonText( oAction.nReason ) );
+		break;
+
+	default:
+		break;
+	}
 }
 
 //////////////////////////////////////////////////////////////////////

@@ -108,6 +108,12 @@ bool CSearchManager::Remove(CManagedSearch* pSearch)
 		// Already stopped
 		return false;
 
+	pSearch->m_oGuess.End( m_oGuessHosts );
+	{
+		CSingleLock oHitLock( &m_pGuessHitSection, TRUE );
+		m_oGuessHits.Forget( GuessCorrelator( pSearch->m_oGuessGUID ) );
+	}
+
 	m_pList.RemoveAt( pos );
 	pSearch->ComRelease( NULL );
 
@@ -451,6 +457,55 @@ void CSearchManager::OnGuessHint(const IN_ADDR& oAddress, WORD nPort)
 
 	m_oGuessHosts.OnGuessHint( G1Guess::Endpoint{ oAddress.S_un.S_addr, nPort }, GetTickCount64() );
 	LogGuessHosts();
+}
+
+// A pong settles a pending key ping of the table, or acks the pending query of the search that owns
+// its GUID. Any other pong changes nothing.
+void CSearchManager::OnGuessPong(const Hashes::Guid& oGUID, const IN_ADDR& oFrom, const G1Guess::PongItems& oItems)
+{
+	G1Guess::Pong oPong;
+	if ( ! G1Guess::ParsePong( oItems, &oPong ) )
+		return;
+
+	CSingleLock oLock( &m_pSection );
+	if ( ! oLock.Lock( 100 ) )
+		return;
+
+	const G1Guess::Correlator oGuid = GuessCorrelator( oGUID );
+	const uint32_t nFromIP = oFrom.S_un.S_addr;
+	const ULONGLONG tNow = GetTickCount64();
+
+	if ( m_oGuessHosts.OnKeyPong( oGuid, nFromIP, oPong, tNow ) )
+		return;
+
+	for ( POSITION pos = m_pList.GetHeadPosition() ; pos ; )
+	{
+		CManagedSearch* pSearch = m_pList.GetNext( pos );
+		if ( pSearch->IsGuessGUID( oGUID ) )
+		{
+			pSearch->m_oGuess.OnPong( m_oGuessHosts, nFromIP, oPong, tNow );
+			return;
+		}
+	}
+}
+
+// Takes m_pGuessHitSection alone and waits for it, so lock contention rejects no hit. Its holders
+// do one bounded map operation and take no lock under it.
+G1Guess::HitVerdict CSearchManager::CheckGuessHit(const Hashes::Guid& oGUID, const IN_ADDR& oFrom)
+{
+	const G1Guess::Correlator oGuid = GuessCorrelator( oGUID );
+
+	CSingleLock oLock( &m_pGuessHitSection, TRUE );
+	return m_oGuessHits.OnHit( oGuid, oFrom.S_un.S_addr, GetTickCount64() );
+}
+
+// The phase queried nIP: one HitBinding call under the leaf lock, and nothing else.
+void CSearchManager::OnGuessQuerySent(const G1Guess::Correlator& oGuessGuid, uint32_t nIP, ULONGLONG tNow)
+{
+	ASSUME_LOCK( m_pSection );
+
+	CSingleLock oLock( &m_pGuessHitSection, TRUE );
+	m_oGuessHits.OnQuery( oGuessGuid, nIP, tNow );
 }
 
 // Logs the host counts when they changed, at most once a minute.

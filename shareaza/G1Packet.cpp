@@ -63,6 +63,22 @@ static char THIS_FILE[]=__FILE__;
 // When the program runs, create a single, global CG1PacketPool called POOL to hold a bunch of Gnutella packets
 CG1Packet::CG1PacketPool CG1Packet::POOL;
 
+namespace
+{
+	// A GGEP item as the GUESS core reads it. A present item may have no bytes.
+	G1Guess::PongItem GuessPongItem(const CGGEPBlock& pGGEP, LPCTSTR pszID)
+	{
+		G1Guess::PongItem oItem;
+		if ( const CGGEPItem* pItem = pGGEP.Find( pszID ) )
+		{
+			oItem.bPresent = true;
+			oItem.pData = pItem->m_pBuffer;
+			oItem.nLength = pItem->m_nLength;
+		}
+		return oItem;
+	}
+}
+
 //////////////////////////////////////////////////////////////////////
 // CG1Packet construction
 
@@ -579,6 +595,20 @@ BOOL CG1Packet::OnPacket(const SOCKADDR_IN* pHost)
 }
 
 //////////////////////////////////////////////////////////////////////
+// GUESS key ping
+
+CG1Packet* CG1Packet::NewGuessKeyPing(const Hashes::Guid& oGUID)
+{
+	CG1Packet* pPing = New( G1_PACKET_PING, 1, oGUID );
+
+	CGGEPBlock pBlock;
+	pBlock.Add( GGEP_HEADER_QUERY_KEY_SUPPORT );
+	pBlock.Write( pPing );
+
+	return pPing;
+}
+
+//////////////////////////////////////////////////////////////////////
 // PING packet handler for G1UDP
 
 BOOL CG1Packet::OnPing(const SOCKADDR_IN* pHost)
@@ -692,6 +722,9 @@ BOOL CG1Packet::OnPong(const SOCKADDR_IN* pHost)
 	DWORD nFiles   = ReadLongLE();  // 4 bytes, the number of files the source computer is sharing
 	DWORD nVolume  = ReadLongLE();  // 4 bytes, the total size of all those files
 
+	if ( Settings.Gnutella1.EnableGuess && Settings.Gnutella1.EnableGGEP )
+		OnGuessPong( pHost, nAddress, nPort );
+
 	if ( Security.IsDenied( (IN_ADDR*)&nAddress ) )
 	{
 		Statistics.Current.Gnutella1.Dropped++;
@@ -781,6 +814,29 @@ BOOL CG1Packet::OnPong(const SOCKADDR_IN* pHost)
 	return TRUE;
 }
 
+// A pong answers a GUESS key ping or query only when SearchManager finds the RPC it belongs to.
+// Leaves the packet position where it found it.
+void CG1Packet::OnGuessPong(const SOCKADDR_IN* pHost, DWORD nAddress, WORD nPort)
+{
+	CGGEPBlock pGGEP;
+	if ( GetRemaining() )
+	{
+		const DWORD nPosition = m_nPosition;
+		const BOOL bDecoded = pGGEP.ReadFromPacket( this );
+		m_nPosition = nPosition;
+		if ( ! bDecoded )
+			return;
+	}
+
+	G1Guess::PongItems oItems;
+	oItems.oNamed = G1Guess::Endpoint{ nAddress, nPort };
+	oItems.oQK = GuessPongItem( pGGEP, GGEP_HEADER_QUERY_KEY_SUPPORT );
+	oItems.oGUE = GuessPongItem( pGGEP, GGEP_HEADER_UNICAST_SUPPORT );
+	oItems.oIPP = GuessPongItem( pGGEP, GGEP_HEADER_PACKED_IPPORTS );
+
+	SearchManager.OnGuessPong( m_oGUID, pHost->sin_addr, oItems );
+}
+
 BOOL CG1Packet::OnVendor(const SOCKADDR_IN* pHost)
 {
 	if ( m_nLength < 8 || ! Settings.Gnutella1.VendorMsg )
@@ -862,8 +918,28 @@ BOOL CG1Packet::OnCommonHit(const SOCKADDR_IN* pHost)
 		return FALSE;
 	}
 
-	const bool bFromLan = Network.IsOwnSubnet( &pHost->sin_addr );
-	if ( ! G1UdpIntake::AcceptUdpHit( false, bFromLan, bFromLan && SearchManager.IsLocalSearch( m_oGUID ) ) )
+	// GUESS accepts a hit with a GUESS GUID, at any TTL, only from an IP that its phase queried.
+	// Such a hit is never routed.
+	bool bGuessHit = false;
+	if ( Settings.Gnutella1.EnableGuess )
+	{
+		switch ( SearchManager.CheckGuessHit( m_oGUID, pHost->sin_addr ) )
+		{
+		case G1Guess::HitVerdict::Reject:
+			theApp.Message( MSG_DEBUG, _T("Ignored a GUESS query hit from %s: the search did not query that address, or its hit budget is spent."),
+				(LPCTSTR)HostToString( pHost ) );
+			Statistics.Current.Gnutella1.Dropped++;
+			return TRUE;
+		case G1Guess::HitVerdict::Accept:
+			bGuessHit = true;
+			break;
+		case G1Guess::HitVerdict::NotGuess:
+			break;
+		}
+	}
+
+	const bool bFromLan = ! bGuessHit && Network.IsOwnSubnet( &pHost->sin_addr );
+	if ( ! G1UdpIntake::AcceptUdpHit( bGuessHit, bFromLan, bFromLan && SearchManager.IsLocalSearch( m_oGUID ) ) )
 	{
 		theApp.Message( MSG_DEBUG, _T("Ignored a G1 UDP query hit from %s."), (LPCTSTR)HostToString( pHost ) );
 		Statistics.Current.Gnutella1.Dropped++;
@@ -871,7 +947,7 @@ BOOL CG1Packet::OnCommonHit(const SOCKADDR_IN* pHost)
 	}
 
 	// if TTL is wrong
-	if ( m_nTTL > 1 )
+	if ( m_nTTL > 1 && ! bGuessHit )
 	{
 		theApp.Message( MSG_ERROR, IDS_PROTOCOL_HIGH_TTL, (LPCTSTR)HostToString( pHost ), m_nTTL, m_nHops );
 		Statistics.Current.Gnutella1.Dropped++;
@@ -907,10 +983,10 @@ BOOL CG1Packet::OnCommonHit(const SOCKADDR_IN* pHost)
 		// Don't route exceeded hits
 		if ( nHops <= (int)Settings.Gnutella1.MaximumTTL )
 		{
-			if ( SearchManager.OnQueryHits( pHits ) )
-				Network.RouteHits( pHits, this );
-			else
+			if ( ! SearchManager.OnQueryHits( pHits ) )
 				bSolicited = true;	// Hits of a search of this client
+			else if ( ! bGuessHit )
+				Network.RouteHits( pHits, this );
 		}
 	}
 
