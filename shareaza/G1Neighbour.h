@@ -79,6 +79,7 @@ public:
 	virtual BOOL SendQuery(const CQuerySearch* pSearch, CPacket* pPacket, BOOL bLocal);
 
 	// Push packet
+	void SendPush(const Hashes::Guid& oGUID, DWORD nIndex);
 	void SendG2Push(const Hashes::Guid& oGUID, CPacket* pPacket);
 
 	// Process packets from specified buffer

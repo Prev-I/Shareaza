@@ -1250,6 +1250,19 @@ BOOL CG1Neighbour::OnPush(CG1Packet* pPacket)
 	return TRUE;
 }
 
+// Called by CNetwork::SendPush
+// Asks the firewalled host with the client ID GUID, which this neighbour routes to, to connect
+// to this client. nIndex is the file to upload, 0 for a chat or a browse
+void CG1Neighbour::SendPush(const Hashes::Guid& oGUID, DWORD nIndex)
+{
+	CG1Packet* pPacket = CG1Packet::New( G1_PACKET_PUSH, Settings.Gnutella1.MaximumTTL - 1 );
+	pPacket->Write( oGUID );
+	pPacket->WriteLongLE( nIndex );
+	pPacket->WriteLongLE( Network.m_pHost.sin_addr.S_un.S_addr );
+	pPacket->WriteShortLE( htons( Network.m_pHost.sin_port ) );
+	Send( pPacket );
+}
+
 // Called by CNetwork::RoutePacket (do)
 // Takes the client ID GUID from a Gnutella push packet, and that Gnutella push packet
 // Makes a new Gnutella push packet with the same information, and sends it to the remote computer
