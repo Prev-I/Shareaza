@@ -92,14 +92,16 @@ struct Range
 
 } // namespace Detail
 
-// G1 services that CDiscoveryServices::AddDefaults() adds from the default list: "1" and "M"
-// web caches, and "U" lines that name a uhc: host cache. Lines are read as CBuffer::ReadLine()
-// reads them, so a last line with no newline is not read. An address is counted once. Every
-// address is assumed valid and not banned; the test of the shipped list pins the count.
-inline int CountDefaultG1(const char* pText, size_t nLength)
+namespace Detail
 {
-	std::vector< Detail::Range > oSeen;
 
+// Calls oVisit( cCode, oAddress ) for each line with a code and an address, read as
+// CBuffer::ReadLine() reads them: a last line with no newline is not read.
+// CDiscoveryServices::AddDefaults() takes the address from the third character on,
+// and CDiscoveryServices::Add() trims it.
+template< class Visit >
+inline void ForEachLine(const char* pText, size_t nLength, Visit oVisit)
+{
 	size_t nLine = 0;
 	for ( size_t nEnd = 0 ; nEnd < nLength ; ++nEnd )
 	{
@@ -108,27 +110,38 @@ inline int CountDefaultG1(const char* pText, size_t nLength)
 
 		size_t nFirst = nLine, nLast = nEnd;
 		nLine = nEnd + 1;
-		while ( nFirst < nLast && Detail::IsBlank( pText[ nFirst ] ) ) ++nFirst;
-		while ( nLast > nFirst && Detail::IsBlank( pText[ nLast - 1 ] ) ) --nLast;
+		while ( nFirst < nLast && IsBlank( pText[ nFirst ] ) ) ++nFirst;
+		while ( nLast > nFirst && IsBlank( pText[ nLast - 1 ] ) ) --nLast;
 		if ( nLast - nFirst < 3 )
 			// Blank, or a code with no address
 			continue;
 
-		// AddDefaults() takes the address from the third character on, and Add() trims it
-		const char cCode = pText[ nFirst ];
 		size_t nAddress = nFirst + 2;
-		while ( nAddress < nLast && Detail::IsBlank( pText[ nAddress ] ) ) ++nAddress;
-		const Detail::Range oAddress = { pText + nAddress, nLast - nAddress };
-		if ( oAddress.nLength == 0 )
-			continue;
+		while ( nAddress < nLast && IsBlank( pText[ nAddress ] ) ) ++nAddress;
+		const Range oAddress = { pText + nAddress, nLast - nAddress };
+		if ( oAddress.nLength != 0 )
+			oVisit( pText[ nFirst ], oAddress );
+	}
+}
 
+} // namespace Detail
+
+// G1 services that CDiscoveryServices::AddDefaults() adds from the default list: "1" and "M"
+// web caches, and "U" lines that name a uhc: host cache. An address is counted once. Every
+// address is assumed valid and not banned; the test of the shipped list pins the count.
+inline int CountDefaultG1(const char* pText, size_t nLength)
+{
+	std::vector< Detail::Range > oSeen;
+
+	Detail::ForEachLine( pText, nLength, [&]( char cCode, const Detail::Range& oAddress )
+	{
 		bool bG1 = false;
 		if ( cCode == '1' || cCode == 'M' )
 			bG1 = true;
 		else if ( cCode == 'U' )
 			bG1 = oAddress.nLength >= 4 && Detail::EqualNoCase( oAddress.pText, "uhc:", 4 );
 		if ( ! bG1 )
-			continue;
+			return;
 
 		bool bListed = false;
 		for ( size_t i = 0 ; i < oSeen.size() && ! bListed ; ++i )
@@ -136,7 +149,7 @@ inline int CountDefaultG1(const char* pText, size_t nLength)
 				Detail::EqualNoCase( oSeen[ i ].pText, oAddress.pText, oAddress.nLength );
 		if ( ! bListed )
 			oSeen.push_back( oAddress );
-	}
+	} );
 
 	return static_cast< int >( oSeen.size() );
 }

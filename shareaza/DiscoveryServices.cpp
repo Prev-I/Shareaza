@@ -669,25 +669,14 @@ void CDiscoveryServices::Serialize(CArchive& ar)
 	}
 }
 
-//////////////////////////////////////////////////////////////////////
-// CDiscoveryServices Check we have the minimum number of services
-// Returns TRUE if there are enough services, or FALSE if there are not.
-
-BOOL CDiscoveryServices::EnoughServices()
+// Services in the list, by type and by protocol
+static DiscoveryCount::Counts CountServices(const CList< CDiscoveryService* >& pList)
 {
 	DiscoveryCount::Counts oCounts = {};
 
-	CSingleLock pLock( &Network.m_pSection, FALSE );
-	if ( ! pLock.Lock( 250 ) )
+	for ( POSITION pos = pList.GetHeadPosition() ; pos ; )
 	{
-		static Diag::RateLimiter oLockLimiter;
-		CNetwork::LogLockTimeout( oLockLimiter, _T("CDiscoveryServices::EnoughServices") );
-		return TRUE;
-	}
-
-	for ( POSITION pos = m_pList.GetHeadPosition() ; pos ; )
-	{
-		CDiscoveryService* pService = m_pList.GetNext( pos );
+		const CDiscoveryService* pService = pList.GetNext( pos );
 		if ( pService->m_nType == CDiscoveryService::dsWebCache )
 		{
 			oCounts.nWebCache++;
@@ -710,11 +699,28 @@ BOOL CDiscoveryServices::EnoughServices()
 		}
 	}
 
+	return oCounts;
+}
+
+//////////////////////////////////////////////////////////////////////
+// CDiscoveryServices Check we have the minimum number of services
+// Returns TRUE if there are enough services, or FALSE if there are not.
+
+BOOL CDiscoveryServices::EnoughServices()
+{
+	CSingleLock pLock( &Network.m_pSection, FALSE );
+	if ( ! pLock.Lock( 250 ) )
+	{
+		static Diag::RateLimiter oLockLimiter;
+		CNetwork::LogLockTimeout( oLockLimiter, _T("CDiscoveryServices::EnoughServices") );
+		return TRUE;
+	}
+
 	// G1 counts when it is on now or at the next start: Settings.Load() copies EnableAlways
 	// into EnableToday before Load() runs, but on Remove() the two can differ.
 	const bool bG1Enabled = Settings.Gnutella1.EnableAlways || Settings.Gnutella1.EnableToday;
 
-	return DiscoveryCount::Enough( oCounts,
+	return DiscoveryCount::Enough( CountServices( m_pList ),
 		DiscoveryCount::G1Required( bG1Enabled, bG1Enabled ? DefaultG1Count() : 0 ) ) ? TRUE : FALSE;
 }
 
