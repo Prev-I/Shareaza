@@ -983,6 +983,7 @@
     <ClInclude Include="InflateBound.h" />
     <ClInclude Include="BZipBound.h" />
     <ClInclude Include="XmlChar.h" />
+    <ClInclude Include="CollectionKind.h" />
     <ClInclude Include="CtrlBrowseFrame.h" />
     <ClInclude Include="CtrlBrowseHeader.h" />
     <ClInclude Include="CtrlBrowseProfile.h" />

@@ -285,7 +285,7 @@ bool CLibraryBuilderInternals::ExtractMetadata(DWORD nIndex, const CString& strP
 	else if ( strType == _T(".co") ||
 		strType == _T(".collection") ||
 		strType == _T(".emulecollection") ||
-		strType == _T(".bz2") )
+		( strType == _T(".bz2") && CollectionKind::FromName( strPath ) == CollectionKind::DCList ) )
 	{
 		return ReadCollection( nIndex, strPath );
 	}

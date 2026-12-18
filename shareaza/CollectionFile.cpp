@@ -66,27 +66,29 @@ BOOL CCollectionFile::Open(LPCTSTR lpszFileName)
 {
 	Close();
 
-	size_t nLength = _tcslen( lpszFileName );
-	if (      nLength > 3  && ! _tcsicmp( lpszFileName + nLength - 3, _T(".co") ) ||
-		      nLength > 11 && ! _tcsicmp( lpszFileName + nLength - 11, _T(".collection") ) )
+	const CollectionKind::Kind nKind = CollectionKind::FromName( lpszFileName );
+	switch ( nKind )
 	{
+	case CollectionKind::Shareaza:
 		if ( LoadShareaza( lpszFileName ) )
 			return TRUE;
-	}
-	else if ( nLength > 16 && ! _tcsicmp( lpszFileName + nLength - 16, _T(".emulecollection") ) )
-	{
+		break;
+	case CollectionKind::EMule:
 		if ( LoadEMule( lpszFileName ) )
 			return TRUE;
-	}
-	else if ( nLength > 8  && ! _tcsicmp( lpszFileName + nLength - 8,  _T(".xml.bz2") ) )
-	{
+		break;
+	case CollectionKind::DCList:
 		if ( LoadDC( lpszFileName ) )
 			return TRUE;
+		break;
+	case CollectionKind::DCHubList:
+	case CollectionKind::Other:
+		break;
 	}
 
 	// Nothing a failed parse kept may join the text entries
 	Close();
-	return LoadText( lpszFileName );
+	return LoadText( lpszFileName, nKind );
 }
 
 /////////////////////////////////////////////////////////////////////////////
@@ -405,7 +407,7 @@ void CCollectionFile::LoadDC(CXMLElement* pRoot)
 	}
 }
 
-BOOL CCollectionFile::LoadText(LPCTSTR pszFile)
+BOOL CCollectionFile::LoadText(LPCTSTR pszFile, CollectionKind::Kind nKind)
 {
 	m_nType = SimpleCollection;
 
@@ -419,24 +421,25 @@ BOOL CCollectionFile::LoadText(LPCTSTR pszFile)
 	if ( nPos != -1 )
 		m_sTitle = m_sTitle.Left( nPos );
 
+	// CFile::GetLength measures the file itself: CStdioFile's own works through the C stream
 	CStdioFile pFile;
-	if ( pFile.Open( pszFile, CFile::modeRead | CFile::shareDenyWrite ) )
+	if ( pFile.Open( pszFile, CFile::modeRead | CFile::shareDenyWrite ) &&
+		 CollectionKind::ReadAsText( nKind, pFile.CFile::GetLength() ) )
 	{
-		for (;;)
+		auto oLine = [ this ]( const wchar_t* pLine, size_t nLine )
 		{
-			CString strText;
-			if ( ! pFile.ReadString( strText ) )
-				// End of file
-				break;
-
 			auto_ptr< File > pCollectionFile( new File( this ) );
-			if ( ! pCollectionFile.get() )
-				// Out of memory
-				break;
-
-			if ( pCollectionFile->Parse( strText ) )
+			if ( pCollectionFile.get() &&
+				 pCollectionFile->Parse( CString( pLine, static_cast< int >( nLine ) ) ) )
 				m_pFiles.AddTail( pCollectionFile.release() );
-		}
+		};
+
+		// Pieces of at most a line each, split by CollectionKind::LineSplitter
+		CollectionKind::LineSplitter oLines;
+		TCHAR szPiece[ 4096 ];
+		while ( pFile.ReadString( szPiece, _countof( szPiece ) ) )
+			oLines.Add( szPiece, _tcslen( szPiece ), oLine );
+		oLines.End( oLine );
 	}
 	return ( m_pFiles.GetCount() != 0 );
 }
