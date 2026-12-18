@@ -55,6 +55,17 @@ namespace UpgradeAsset
 		return true;
 	}
 
+	// The key of the size of the asset whose download URL is under urlKey, such as
+	// "assets.0.size" for "assets.0.browser_download_url", or empty if urlKey is no such key.
+	inline std::wstring SizeKey(const std::wstring& urlKey)
+	{
+		static const std::wstring szURL = L".browser_download_url";
+		if ( urlKey.size() <= szURL.size() ||
+			 urlKey.compare( urlKey.size() - szURL.size(), szURL.size(), szURL ) != 0 )
+			return std::wstring();
+		return urlKey.substr( 0, urlKey.size() - szURL.size() ) + L".size";
+	}
+
 	// The URLs to give back to a resumed update download, so its official source redirects
 	// afresh: the https pieces of the update check's source list, trimmed, or none unless the
 	// download is the update the check found. A size of 0 or ~0 is unknown.

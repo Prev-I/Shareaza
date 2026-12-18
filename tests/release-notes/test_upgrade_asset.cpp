@@ -110,6 +110,16 @@ int main()
 	Expect( RedirectStaysExempt( true, false, true ), false, "not an update download" );
 	Expect( RedirectStaysExempt( true, true, false ), false, "TLS not validated" );
 
+	// The size of the installer the release lists, under the same asset as its download URL
+	using UpgradeAsset::SizeKey;
+	Expect( SizeKey( L"assets.0.browser_download_url" ) == L"assets.0.size", true, "first asset's size" );
+	Expect( SizeKey( L"assets.12.browser_download_url" ) == L"assets.12.size", true, "two-digit asset index" );
+	Expect( SizeKey( L"assets.0.name" ).empty(), true, "not a download URL key" );
+	Expect( SizeKey( L"body" ).empty(), true, "not an asset key" );
+	Expect( SizeKey( L"assets.0.browser_download_url.x" ).empty(), true, "download URL not at the end" );
+	Expect( SizeKey( L"browser_download_url" ).empty(), true, "no asset before the URL" );
+	Expect( SizeKey( L"" ).empty(), true, "empty key" );
+
 	if ( failures == 0 )
 		std::printf( "all upgrade-asset tests passed\n" );
 	return failures == 0 ? 0 : 1;
