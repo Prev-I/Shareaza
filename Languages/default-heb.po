@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shareaza\n"
 "Report-Msgid-Bugs-To: shareaza <shareaza@cherubicsoft.com>\n"
-"POT-Creation-Date: 2026-12-16 11:44+0000\n"
+"POT-Creation-Date: 2026-12-18 20:28+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: ryo-oh-ki <ryo-oh-ki@narod.ru>\n"
 "Language-Team: Shareaza Development Team\n"
@@ -2314,18 +2314,18 @@ msgstr "לחץ כאן כדי להתחבר."
 msgid "Gnutella2:"
 msgstr "גונוטלה2:"
 
-#: chomeconnectionbox;text;4 chomeconnectionbox;text;10
-#: chomeconnectionbox;text;16 chomeconnectionbox;text;20
+#: chomeconnectionbox;text;4 chomeconnectionbox;text;11
+#: chomeconnectionbox;text;18 chomeconnectionbox;text;23
 msgid "Disconnected"
 msgstr "מנותק."
 
-#: chomeconnectionbox;text;5 chomeconnectionbox;text;11
-#: chomeconnectionbox;text;17 chomeconnectionbox;text;21 string;8070
+#: chomeconnectionbox;text;5 chomeconnectionbox;text;12
+#: chomeconnectionbox;text;19 chomeconnectionbox;text;24 string;8070
 msgid "Connecting..."
 msgstr "מתחבר..."
 
-#: chomeconnectionbox;text;6 chomeconnectionbox;text;12
-#: chomeconnectionbox;text;18 chomeconnectionbox;text;22 string;8071
+#: chomeconnectionbox;text;6 chomeconnectionbox;text;13
+#: chomeconnectionbox;text;20 chomeconnectionbox;text;25 string;8071
 msgid "Connected"
 msgstr "מחובר."
 
@@ -2333,39 +2333,44 @@ msgstr "מחובר."
 msgid "%i hubs"
 msgstr "‪(hubs) מוקדים ‎%i"
 
-#: chomeconnectionbox;text;8 chomeconnectionbox;text;14
+#: chomeconnectionbox;text;8 chomeconnectionbox;text;15
 msgid "%i leaves"
 msgstr "‪  ענפי קו‎ %i."
 
-#: chomeconnectionbox;text;9
+#: chomeconnectionbox;text;9 chomeconnectionbox;text;16
+#: chomeconnectionbox;text;21 chomeconnectionbox;text;26
+msgid "Disabled"
+msgstr ""
+
+#: chomeconnectionbox;text;10
 msgid "Gnutella1:"
 msgstr "גונוטלה1:"
 
-#: chomeconnectionbox;text;13
+#: chomeconnectionbox;text;14
 msgid "%i ultrapeers"
 msgstr ""
 
-#: chomeconnectionbox;text;15
+#: chomeconnectionbox;text;17
 msgid "eDonkey:"
 msgstr "אידונקי:"
 
-#: chomeconnectionbox;text;19
+#: chomeconnectionbox;text;22
 msgid "DC++:"
 msgstr "DC++:"
 
-#: chomeconnectionbox;text;23
+#: chomeconnectionbox;text;27
 msgid "You have been connected for"
 msgstr ""
 
-#: chomeconnectionbox;text;24 chomeconnectionbox;text;26
+#: chomeconnectionbox;text;28 chomeconnectionbox;text;30
 msgid "%i"
 msgstr "%i"
 
-#: chomeconnectionbox;text;25
+#: chomeconnectionbox;text;29
 msgid "hours and"
 msgstr "שעות ו-"
 
-#: chomeconnectionbox;text;27
+#: chomeconnectionbox;text;31
 msgid "minutes."
 msgstr "דקות."
 
@@ -4881,6 +4886,10 @@ msgstr "‪:חפש ברשת זו"
 #: string;8167
 msgid "All Networks"
 msgstr "‪כל הרשתות"
+
+#: string;8168
+msgid "Gnutella: %lu ultrapeers"
+msgstr ""
 
 #: string;8176
 msgid "Search Shareaza"

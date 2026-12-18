@@ -1857,6 +1857,7 @@
 			<text group="23" align="middle">Connectat</text>
 			<text group="24" align="middle" id="G2Hubs">%i hubs</text>
 			<text group="25" align="middle" id="G2Leaves">%i leaves</text>
+			<text group="26" align="middle">Disabled</text>
 			<newline group="20" gap="2"/>
 			<icon group="10" command="ID_NETWORK_G1"/><gap group="10" size="4"/>
 			<text group="10" align="middle" format="b">Gnutella1:</text>
@@ -1865,18 +1866,21 @@
 			<text group="13" align="middle">Connectat</text>
 			<text group="14" align="middle" id="G1Hubs">%i ultrapeers</text>
 			<text group="15" align="middle" id="G1Leaves">%i leaves</text>
+			<text group="16" align="middle">Disabled</text>
 			<newline group="10" gap="2"/>
 			<icon group="30" command="ID_NETWORK_ED2K"/><gap group="30" size="4"/>
 			<text group="30" align="middle" format="b">eDonkey:</text>
 			<text group="31" align="middle">Desconnectat</text>
 			<text group="32" align="middle">Connectant...</text>
 			<text group="33" align="middle">Connectat</text>
+			<text group="36" align="middle">Disabled</text>
 			<newline group="30" gap="2"/>
 			<icon group="80" command="ID_NETWORK_DC"/><gap group="80" size="4"/>
 			<text group="80" align="middle" format="b">DC++:</text>
 			<text group="81" align="middle">Desconnectat</text>
 			<text group="82" align="middle">Connectant...</text>
 			<text group="83" align="middle">Connectat</text>
+			<text group="86" align="middle">Disabled</text>
 			<newline group="80" gap="2"/>
 			<group id="2">
 				<para align="center">
@@ -2825,6 +2829,7 @@
 		<string id="8165" value="Aquest usuari no soporta l'exploració d'arxius."/>
 		<string id="8166" value="Cerca en aquesta xarxa:"/>
 		<string id="8167" value="Totes les xarxes"/>
+		<string id="8168" value="Gnutella: %lu ultrapeers"/>
 		<string id="8176" value="Cerca en Shareaza"/>
 		<string id="8177" value="Tecleja algunes paraules claus per a cercar:"/>
 		<string id="8178" value="Quin tipus d'arxiu vols cercar?"/>

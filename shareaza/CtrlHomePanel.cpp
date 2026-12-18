@@ -1214,6 +1214,7 @@ void CHomeConnectionBox::Update()
 		if ( bConnected && *pEnable[ nProtocol ] )
 		{
 			m_pDocument->ShowGroup( nBase, TRUE );
+			m_pDocument->ShowGroup( nBase + 6, FALSE );
 
 			if ( nCount[ nProtocol ][ ntLeaf + 1 ] )
 			{
@@ -1280,6 +1281,13 @@ void CHomeConnectionBox::Update()
 		else
 		{
 			m_pDocument->ShowGroupRange( nBase, nBase + 9, FALSE );
+
+			// While connected, a disabled network keeps its row and says so
+			if ( bConnected )
+			{
+				m_pDocument->ShowGroup( nBase, TRUE );
+				m_pDocument->ShowGroup( nBase + 6, TRUE );
+			}
 		}
 	}
 

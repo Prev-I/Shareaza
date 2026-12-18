@@ -68,6 +68,7 @@ CManagedSearch::CManagedSearch(CQuerySearch* pSearch, int nPriority) :
 	m_nHubs			( 0 ),
 	m_nLeaves		( 0 ),
 	m_nQueryCount	( 0 ),
+	m_nG1Ultrapeers	( 0 ),
 	m_tLastG1		( 0 ),
 	m_tLastG2		( 0 ),
 	m_tLastED2K		( 0 ),
@@ -380,6 +381,9 @@ BOOL CManagedSearch::ExecuteNeighbours(const DWORD tTicks, const DWORD tSecs)
 
 				switch ( pNeighbour->m_nProtocol )
 				{
+				case PROTOCOL_G1:
+					OnG1Queried( nAddress );
+					break;
 				case PROTOCOL_ED2K:
 					if ( ! m_pSearch->m_oED2K )
 					{
@@ -426,6 +430,14 @@ bool CManagedSearch::ExecuteG1Neighbour(const CNeighbour* pNeighbour, const DWOR
 	m_pSearch->m_bAndG1 = ( Settings.Gnutella1.EnableToday && m_bAllowG1 );
 	pPacket = m_pSearch->ToG1Packet( oNext.nTtl );
 	return true;
+}
+
+void CManagedSearch::OnG1Queried(const DWORD nAddress)
+{
+	ASSUME_LOCK( SearchManager.m_pSection );
+
+	m_pG1Queried.SetAt( nAddress, 0 );
+	m_nG1Ultrapeers = static_cast< DWORD >( m_pG1Queried.GetCount() );
 }
 
 BOOL CManagedSearch::ExecuteSources(const DWORD tTicks, const DWORD tSecs)
@@ -583,7 +595,10 @@ void CManagedSearch::ExecuteG1Guess()
 			{
 				m_oGuess.OnSent( oHosts, oAction, tNow );
 				if ( bQuery )
+				{
 					SearchManager.OnGuessQuerySent( GuessCorrelator( m_oGuessGUID ), oAction.oTo.ip, tNow );
+					OnG1Queried( oAction.oTo.ip );
+				}
 			}
 			else
 			{

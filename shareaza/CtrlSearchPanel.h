@@ -154,10 +154,12 @@ public:
 	DWORD	m_nHits;
 	DWORD	m_nHubs;
 	DWORD	m_nLeaves;
+	BOOL	m_bG1;
+	DWORD	m_nG1Ultrapeers;
 
 // Operations
 public:
-	void	Update(BOOL bSearching, DWORD nFiles, DWORD nHits, DWORD nHubs, DWORD nLeaves);
+	void	Update(BOOL bSearching, DWORD nFiles, DWORD nHits, DWORD nHubs, DWORD nLeaves, BOOL bG1, DWORD nG1Ultrapeers);
 protected:
 	static void DrawText(CDC* pDC, int nX, int nY, UINT nFlags, LPCTSTR pszText);
 
@@ -198,7 +200,7 @@ public:
 public:
 	void			SetSearchFocus();
 	void			ShowSearch(const CManagedSearch* pSearch);
-	void			ShowStatus(BOOL bStarted, BOOL bSearching, DWORD nFiles, DWORD nHits, DWORD nHubs, DWORD nLeaves);
+	void			ShowStatus(BOOL bStarted, BOOL bSearching, DWORD nFiles, DWORD nHits, DWORD nHubs, DWORD nLeaves, BOOL bG1, DWORD nG1Ultrapeers);
 	void			OnSchemaChange();
 	void			ExecuteSearch();
 	CSearchPtr		GetSearch();

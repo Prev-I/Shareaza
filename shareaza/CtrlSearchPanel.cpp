@@ -124,7 +124,7 @@ int CSearchPanel::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	m_boxSearch.Create( this, 136, _T("Search"), IDR_SEARCHFRAME );
 	m_boxAdvanced.Create( this, 110, _T("Advanced"), IDR_SEARCHFRAME );
 	m_boxSchema.Create( this, 0, _T("Schema"), IDR_SEARCHFRAME );
-	m_boxResults.Create( this, 80, _T("Results"), IDR_HOSTCACHEFRAME );
+	m_boxResults.Create( this, 94, _T("Results"), IDR_HOSTCACHEFRAME );
 
 	// Basic search box
 	AddBox( &m_boxSearch );
@@ -239,7 +239,7 @@ void CSearchPanel::ShowSearch(const CManagedSearch* pManaged)
 	}
 }
 
-void CSearchPanel::ShowStatus(BOOL bStarted, BOOL bSearching, DWORD nFiles, DWORD nHits, DWORD nHubs, DWORD nLeaves)
+void CSearchPanel::ShowStatus(BOOL bStarted, BOOL bSearching, DWORD nFiles, DWORD nHits, DWORD nHubs, DWORD nLeaves, BOOL bG1, DWORD nG1Ultrapeers)
 {
 	CString strCaption;
 
@@ -269,7 +269,7 @@ void CSearchPanel::ShowStatus(BOOL bStarted, BOOL bSearching, DWORD nFiles, DWOR
 	LoadString( strCaption, bStarted ? IDS_SEARCH_PANEL_STOP : IDS_SEARCH_PANEL_CLEAR );
 	m_boxSearch.m_wndStop.SetText( strCaption );
 
-	m_boxResults.Update( bStarted, nFiles, nHits, nHubs, nLeaves );
+	m_boxResults.Update( bStarted, nFiles, nHits, nHubs, nLeaves, bG1, nG1Ultrapeers );
 }
 
 void CSearchPanel::OnSchemaChange()
@@ -1019,6 +1019,8 @@ CSearchResultsBox::CSearchResultsBox()
 	m_nHits		= 0;
 	m_nHubs		= 0;
 	m_nLeaves	= 0;
+	m_bG1		= FALSE;
+	m_nG1Ultrapeers	= 0;
 }
 
 CSearchResultsBox::~CSearchResultsBox()
@@ -1028,13 +1030,15 @@ CSearchResultsBox::~CSearchResultsBox()
 /////////////////////////////////////////////////////////////////////////////
 // CSearchResultsBox message handlers
 
-void CSearchResultsBox::Update(BOOL bSearching, DWORD nFiles, DWORD nHits, DWORD nHubs, DWORD nLeaves)
+void CSearchResultsBox::Update(BOOL bSearching, DWORD nFiles, DWORD nHits, DWORD nHubs, DWORD nLeaves, BOOL bG1, DWORD nG1Ultrapeers)
 {
 	m_bActive	= bSearching;
 	m_nFiles	= nFiles;
 	m_nHits		= nHits;
 	m_nHubs		= nHubs;
 	m_nLeaves	= nLeaves;
+	m_bG1		= bG1;
+	m_nG1Ultrapeers	= nG1Ultrapeers;
 
 	Invalidate();
 }
@@ -1066,7 +1070,7 @@ void CSearchResultsBox::OnPaint()
 	LoadString( strText, IDS_SEARCH_PANEL_RESULTS_STATUS );
 	DrawText( pDC, BOX_MARGIN, BOX_MARGIN, ETO_CLIPPED, strText );
 	LoadString( strText, IDS_SEARCH_PANEL_RESULTS_FOUND );
-	DrawText( pDC, BOX_MARGIN, BOX_MARGIN + 32, ETO_CLIPPED, strText );
+	DrawText( pDC, BOX_MARGIN, BOX_MARGIN + 46, ETO_CLIPPED, strText );
 
 	pDC->SelectObject( &CoolInterface.m_fntNormal );
 
@@ -1081,6 +1085,14 @@ void CSearchResultsBox::OnPaint()
 	}
 
 	DrawText( pDC, BOX_MARGIN + 8, BOX_MARGIN + 14, ETO_CLIPPED, strText );
+
+	// Only while G1 is on and the search may use it, so that 0 means nobody was reached yet
+	if ( m_bActive && m_bG1 )
+	{
+		LoadString( strFormat, IDS_SEARCH_PANEL_RESULTS_G1 );
+		strText.Format( strFormat, m_nG1Ultrapeers );
+		DrawText( pDC, BOX_MARGIN + 8, BOX_MARGIN + 28, ETO_CLIPPED, strText );
+	}
 
 	if ( m_nFiles )
 	{
@@ -1110,7 +1122,7 @@ void CSearchResultsBox::OnPaint()
 		LoadString( strText, IDS_SEARCH_PANEL_RESULTS_NONE );
 	}
 
-	DrawText( pDC, BOX_MARGIN + 8, BOX_MARGIN + 32 + 14, ETO_CLIPPED, strText );
+	DrawText( pDC, BOX_MARGIN + 8, BOX_MARGIN + 46 + 14, ETO_CLIPPED, strText );
 
 	pDC->SelectObject( pOldFont );
 
