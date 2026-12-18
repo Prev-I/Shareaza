@@ -260,7 +260,8 @@ went to the provenance pass instead.
   - no base64 or XOR blobs, and no host names assembled from pieces.
 - **Vendored zlib** matches the official 1.2.12 tarball, apart from two harmless patches taken from
   1.2.13 (`crc32.c` `ZEXPORT`, and the `zlib.h` 64-bit combine declarations). Since 2026-11-22, for
-  previ.11, `zlibwapi/zlib` is the zlib 1.4 release tarball, unchanged.
+  previ.11, `zlibwapi/zlib` is the zlib 1.4 release tarball, unchanged, and the root `zlib/` copy,
+  which nothing built, is removed.
 - **Vendored bzip2** is, since 2026-11-22, for previ.11, the 1.0.8 release, changed only by the
   `_setmode` renames its `HowToUpdate.txt` lists.
 - **`plugins/RARBuilder/unrar.h`** matches RARLab's `dll.hpp`.
