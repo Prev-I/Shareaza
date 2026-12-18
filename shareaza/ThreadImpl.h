@@ -73,6 +73,8 @@ private:
 protected:
 	virtual void OnRun() = 0;
 
+	DWORD GetThreadID() const throw() { return m_oThread.Get(); }	// 0 when no thread was started, or it has ended or was closed
+
 	inline bool BeginThread(LPCSTR szName = NULL, int nPriority = THREAD_PRIORITY_NORMAL) throw()
 	{
 		// No new thread while a close of this one is in progress (DecideThreadBegin)
