@@ -532,6 +532,22 @@ class SummaryTest(unittest.TestCase):
         self.assertEqual(cell_row(text, "searches with no results"), ["2 of 2 (100%)", "n/a"])
 
 
+class SettingsTest(unittest.TestCase):
+    def test_settings_are_listed_apart_from_notes(self):
+        text = report.build_report(trace(), trace(), SLOT, ["session 1"], ["both firewalled"])
+        self.assertIn("- session 1", text)
+        self.assertIn("- setting: both firewalled", text)
+
+    def test_one_in_eight_empty_rounds_half_up(self):
+        eight = [{"query": "w%d x" % i, "start_ms": T0 + i * 100_000,
+                  "end_ms": T0 + i * 100_000 + 60_000} for i in range(8)]
+        sh = trace(*[r for i in range(8) for r in (
+            query(T0 + i * 100_000, "w%d x" % i, i + 1),
+            *([hit(T0 + i * 100_000 + 500, i + 1, [("a", 5, None)])] if i else []))])
+        text = report.build_report(sh, trace(), eight, [])
+        self.assertEqual(cell_row(text, "searches with no results")[0], "1 of 8 (13%)")
+
+
 class CliTest(unittest.TestCase):
     def test_cli_writes_report(self):
         with tempfile.TemporaryDirectory() as d:
@@ -551,6 +567,41 @@ class CliTest(unittest.TestCase):
             self.assertEqual(rc, 0)
             with open(out, encoding="utf-8") as f:
                 self.assertIn("- hello", f.read())
+
+    def test_cli_writes_json_for_compare(self):
+        with tempfile.TemporaryDirectory() as d:
+            def write(name, *recs):
+                p = os.path.join(d, name)
+                with open(p, "wb") as f:
+                    f.write(benchfmt.MAGIC + b"".join(benchfmt.encode_message(
+                        r.time_ms, r.outgoing, r.udp, r.addr, r.port, r.raw) for r in recs))
+                return p
+            sh = write("s.bin", query(T0 + 100, "linux iso", 1),
+                       hit(T0 + 1100, 1, [("a.iso", 5, SHA_A)]))
+            gt = write("g.bin", query(T0 + 100, "linux iso", 3))
+            slots = os.path.join(d, "slots.json")
+            with open(slots, "w") as f:
+                json.dump(SLOT, f)
+            out, data = os.path.join(d, "r.md"), os.path.join(d, "r.json")
+            rc = report.main(["--shareaza", sh, "--gtkg", gt, "--slots", slots,
+                              "--out", out, "--json", data, "--note", "session 1",
+                              "--setting", "both firewalled"])
+            self.assertEqual(rc, 0)
+            with open(data, encoding="utf-8") as f:
+                doc = json.load(f)
+        self.assertEqual(doc["format"], "g1-bench-report/1")
+        self.assertEqual(doc["notes"], ["session 1"])
+        self.assertEqual(doc["settings"], ["both firewalled"])
+        self.assertEqual(doc["complete"], {"Shareaza": False, "gtk-gnutella": False})
+        slot = doc["slots"][0]
+        self.assertEqual((slot["query"], slot["start_ms"], slot["end_ms"]),
+                         ("Linux ISO", T0, T0 + 60_000))
+        self.assertEqual({k: slot["Shareaza"][k] for k in ("sends", "hosts", "files", "results")},
+                         {"sends": 1, "hosts": 1, "files": 1, "results": 1})
+        self.assertEqual(slot["Shareaza"]["first_hit_s"], 1.0)
+        self.assertEqual((slot["gtk-gnutella"]["sends"], slot["gtk-gnutella"]["hosts"]), (1, 0))
+        self.assertEqual(doc["summary"]["gtk-gnutella"],
+                         {"sent": 1, "first_hit_s": None, "with_hit": 0, "empty": 1})
 
     def test_cli_bad_trace_fails(self):
         err = io.StringIO()

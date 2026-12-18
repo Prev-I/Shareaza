@@ -329,7 +329,8 @@ def summarise(metrics):
             "with_hit": len(times), "empty": sum(1 for m in sent if not m["results"])}
 
 
-def render_summary(summaries):
+def summary_rows(summaries):
+    """Table rows of client summaries, one column each."""
     def first_hit(m):
         value = "n/a" if m["first_hit_s"] is None else "%.1f" % m["first_hit_s"]
         return "%s (n = %d)" % (value, m["with_hit"])
@@ -337,22 +338,34 @@ def render_summary(summaries):
     def empty(m):
         if not m["sent"]:
             return "n/a"
-        return "%d of %d (%d%%)" % (m["empty"], m["sent"], round(100 * m["empty"] / m["sent"]))
+        percent = (200 * m["empty"] + m["sent"]) // (2 * m["sent"])     # half up
+        return "%d of %d (%d%%)" % (m["empty"], m["sent"], percent)
 
-    rows = [("searches sent", *(m["sent"] for m in summaries)),
+    return [("searches sent", *(m["sent"] for m in summaries)),
             ("median time to first hit (s)", *(first_hit(m) for m in summaries)),
             ("searches with no results", *(empty(m) for m in summaries))]
-    return ["## Summary per client", ""] + _table(("", *CLIENTS), rows) + [""]
 
 
-def build_report(shareaza, gtkg, slots, notes):
+def render_summary(summaries):
+    return ["## Summary per client", ""] + _table(("", *CLIENTS), summary_rows(summaries)) + [""]
+
+
+FORMAT = "g1-bench-report/1"
+
+
+def build_report(shareaza, gtkg, slots, notes, settings=()):
+    return build(shareaza, gtkg, slots, notes, settings)[0]
+
+
+def build(shareaza, gtkg, slots, notes, settings=()):
+    """The report's Markdown and the data `compare.py` reads, as (text, data)."""
     traces = (shareaza, gtkg)
     # One minute origin for both clients, so a "minute N" row is the same wall-clock minute.
     times = [r.time_ms for t in traces for r in t.records if isinstance(r, benchfmt.Message)]
     origin = slots[0]["start_ms"] if slots else min(times, default=0)
     sessions = tuple(decode_session(t, origin) for t in traces)
     facts = tuple(session_facts(s) for s in sessions)
-    conditions = list(notes)
+    conditions = list(notes) + ["setting: %s" % t for t in settings]
     slots_end = slots[-1]["end_ms"] if slots else None
     attribution = [attribute_sends(s, slots) for s in sessions]
     ping_slots = [attribute_key_pings(s, slots) for s in sessions]
@@ -360,8 +373,11 @@ def build_report(shareaza, gtkg, slots, notes):
         for name, (per_slot, _) in zip(CLIENTS, attribution):
             if not per_slot[i]:
                 conditions.append("no sends from %s for query %d" % (name, i + 1))
+    complete = {}
     for name, t, f, s in zip(CLIENTS, traces, facts, sessions):
-        conditions += incomplete_reasons(name, t, f, s["last_ms"], slots_end)
+        reasons = incomplete_reasons(name, t, f, s["last_ms"], slots_end)
+        complete[name] = not reasons
+        conditions += reasons
     out = ["# G1 search comparison", "", "## Conditions", ""]
     out += ["- %s" % _cell(n) for n in conditions] or ["none"]
     metrics = []
@@ -369,12 +385,18 @@ def build_report(shareaza, gtkg, slots, notes):
         next_start = slots[i + 1]["start_ms"] if i + 1 < len(slots) else None
         metrics.append(tuple(group_slot(s, slot, a[0][i], a[1], next_start, p[i])
                              for s, a, p in zip(sessions, attribution, ping_slots)))
-    out += [""] + render_summary([summarise([m[c] for m in metrics]) for c in range(2)])
+    summaries = [summarise([m[c] for m in metrics]) for c in range(2)]
+    out += [""] + render_summary(summaries)
     out += ["## Per query", ""]
     for slot, pair in zip(slots, metrics):
         out += render_slot(slot, *pair)
     out += render_session(traces, sessions, facts)
-    return "\n".join(out) + "\n"
+    data = {"format": FORMAT, "notes": list(notes), "settings": list(settings),
+            "complete": complete,
+            "versions": {c: f["versions"] for c, f in zip(CLIENTS, facts)},
+            "slots": [dict(slot, **dict(zip(CLIENTS, pair))) for slot, pair in zip(slots, metrics)],
+            "summary": dict(zip(CLIENTS, summaries))}
+    return "\n".join(out) + "\n", data
 
 
 def _load_slots(path):
@@ -406,12 +428,17 @@ def main(argv):
     p.add_argument("--slots", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--note", action="append", default=[], metavar="TEXT")
+    p.add_argument("--setting", action="append", default=[], metavar="TEXT")
+    p.add_argument("--json", metavar="FILE")
     args = p.parse_args(argv)
     try:
-        text = build_report(benchfmt.read_trace(args.shareaza), benchfmt.read_trace(args.gtkg),
-                            _load_slots(args.slots), args.note)
+        text, data = build(benchfmt.read_trace(args.shareaza), benchfmt.read_trace(args.gtkg),
+                           _load_slots(args.slots), args.note, args.setting)
         with open(args.out, "w", encoding="utf-8") as f:
             f.write(text)
+        if args.json:
+            with open(args.json, "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=1)
     except (benchfmt.TraceFormatError, OSError, ValueError) as e:
         sys.stderr.write("report.py: %s\n" % e)
         return 1
