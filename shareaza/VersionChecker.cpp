@@ -84,8 +84,7 @@ void CVersionChecker::ClearVersionCheck()
 BOOL CVersionChecker::IsVersionNewer()
 {
 	WORD nVersion[ 4 ];
-	return ( _stscanf_s( Settings.VersionCheck.UpgradeVersion, _T("%hu.%hu.%hu.%hu"),
-		&nVersion[ 0 ], &nVersion[ 1 ], &nVersion[ 2 ], &nVersion[ 3 ] ) == 4 ) &&
+	return VersionCompare::ReadVersion( (LPCTSTR)Settings.VersionCheck.UpgradeVersion, nVersion ) &&
 		VersionCompare::IsNewer( theApp.m_nVersion, nVersion );
 }
 
@@ -320,13 +319,8 @@ void CVersionChecker::ProcessResponse()
 	//UpgradePrompt
 	if ( m_pResponse.Lookup( _T("name"), strValue ) )
 	{
-		CString versionString;
-		for (int i = 0; i < strValue.GetLength(); ++i) {
-			if (strValue[i] >= _T('0') && strValue[i] <= _T('9')) {  // isdigit() asserts on non-ASCII TCHARs
-				versionString = strValue.Mid(i);
-				break;
-			}
-		}
+		const TCHAR* pszVersion = VersionCompare::FromFirstDigit( (LPCTSTR)strValue );
+		CString versionString = pszVersion ? pszVersion : _T("");
 //		versionString = strValue;
 
 		// One paragraph, no line breaks, at most 400 characters:
