@@ -29,6 +29,7 @@
 #include "EDPacket.h"
 #include "G1Neighbour.h"
 #include "G1Packet.h"
+#include "G1Search.h"
 #include "G2Neighbour.h"
 #include "G2Packet.h"
 #include "HostCache.h"
@@ -310,8 +311,7 @@ BOOL CManagedSearch::ExecuteNeighbours(const DWORD tTicks, const DWORD tSecs)
 		switch ( pNeighbour->m_nProtocol )
 		{
 		case PROTOCOL_G1:
-			if ( ! m_bAllowG1 ||
-				tSecs < pNeighbour->m_tLastQuery + Settings.Gnutella1.QueryThrottle )
+			if ( ! m_bAllowG1 )
 				continue;
 			break;
 		case PROTOCOL_G2:
@@ -338,37 +338,19 @@ BOOL CManagedSearch::ExecuteNeighbours(const DWORD tTicks, const DWORD tSecs)
 		CPacket* pPacket = NULL;
 		if ( pNeighbour->m_nProtocol == PROTOCOL_G1 )
 		{
-			DWORD nTTL;
-			BOOL bKnownHost = m_pG1Nodes.Lookup( nAddress, nTTL );
-			if ( pNeighbour->m_bExtProbes )
-			{
-				// Neighbour supports X-Ext-Probes
-				if ( bKnownHost )
-				{
-					if ( nTTL >= pNeighbour->GetMaxTTL() )
-						// X-Max-TTL reached
-						continue;
-					if ( m_nHits >= Settings.Gnutella.MaxResults )
-						// Maximum hits reached
-						continue;
-					nTTL++;
-				}
-				else
-					// It's first step
-					nTTL = 1;
-			}
-			else
-			{
-				if ( bKnownHost )
-					// We under pledge of X-Requeries
-					continue;
-				else
-					// Single query with max available TTL
-					nTTL = pNeighbour->GetMaxTTL();
-			}
+			DWORD nStoredTTL;
+			const bool bKnownHost = m_pG1Nodes.Lookup( nAddress, nStoredTTL ) != FALSE;
+			const uint32_t nLastTtl = bKnownHost ? nStoredTTL : 0;	// DWORD* does not convert to const uint32_t*
+			const G1Search::Next oNext = G1Search::NextQuery(
+				G1Search::Ultrapeer{ pNeighbour->m_bExtProbes != FALSE, pNeighbour->GetMaxTTL(), pNeighbour->m_tLastQuery },
+				bKnownHost ? &nLastTtl : nullptr, m_nHits, tSecs,
+				G1Search::Limits{ Settings.Gnutella1.QueryThrottle, Settings.Gnutella.MaxResults } );
+			if ( ! oNext.bSend )
+				continue;
 
-			m_pG1Nodes.SetAt( nAddress, nTTL );
-			pPacket = m_pSearch->ToG1Packet( nTTL );
+			// Recorded before the send, which may still refuse the packet
+			m_pG1Nodes.SetAt( nAddress, oNext.nTtl );
+			pPacket = m_pSearch->ToG1Packet( oNext.nTtl );
 		}
 		else if ( pNeighbour->m_nProtocol == PROTOCOL_G2 )
 		{
