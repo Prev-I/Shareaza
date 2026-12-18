@@ -338,21 +338,8 @@ BOOL CManagedSearch::ExecuteNeighbours(const DWORD tTicks, const DWORD tSecs)
 		CPacket* pPacket = NULL;
 		if ( pNeighbour->m_nProtocol == PROTOCOL_G1 )
 		{
-			DWORD nStoredTTL;
-			const bool bKnownHost = m_pG1Nodes.Lookup( nAddress, nStoredTTL ) != FALSE;
-			const uint32_t nLastTtl = bKnownHost ? nStoredTTL : 0;	// DWORD* does not convert to const uint32_t*
-			const G1Search::Next oNext = G1Search::NextQuery(
-				G1Search::Ultrapeer{ pNeighbour->m_bExtProbes != FALSE, pNeighbour->GetMaxTTL(), pNeighbour->m_tLastQuery },
-				bKnownHost ? &nLastTtl : nullptr, m_nHits, tSecs,
-				G1Search::Limits{ Settings.Gnutella1.QueryThrottle, Settings.Gnutella.MaxResults } );
-			if ( ! oNext.bSend )
+			if ( ! ExecuteG1Neighbour( pNeighbour, nAddress, tSecs, pPacket ) )
 				continue;
-
-			// Recorded before the send, which may still refuse the packet
-			m_pG1Nodes.SetAt( nAddress, oNext.nTtl );
-			// CG1Neighbour::SendQuery refuses a search without it
-			m_pSearch->m_bAndG1 = ( Settings.Gnutella1.EnableToday && m_bAllowG1 );
-			pPacket = m_pSearch->ToG1Packet( oNext.nTtl );
 		}
 		else if ( pNeighbour->m_nProtocol == PROTOCOL_G2 )
 		{
@@ -414,6 +401,31 @@ BOOL CManagedSearch::ExecuteNeighbours(const DWORD tTicks, const DWORD tSecs)
 	}
 
 	return ( nCount > 0 );
+}
+
+// The G1 step of ExecuteNeighbours. Returns false when this search does not query the ultrapeer
+// now. Otherwise it records the TTL, sets m_bAndG1 and sets pPacket, which may be NULL, for the
+// caller to send.
+bool CManagedSearch::ExecuteG1Neighbour(const CNeighbour* pNeighbour, const DWORD nAddress, const DWORD tSecs, CPacket*& pPacket)
+{
+	ASSUME_LOCK( SearchManager.m_pSection );
+
+	DWORD nStoredTTL;
+	const bool bKnownHost = m_pG1Nodes.Lookup( nAddress, nStoredTTL ) != FALSE;
+	const uint32_t nLastTtl = bKnownHost ? nStoredTTL : 0;	// DWORD* does not convert to const uint32_t*
+	const G1Search::Next oNext = G1Search::NextQuery(
+		G1Search::Ultrapeer{ pNeighbour->m_bExtProbes != FALSE, pNeighbour->GetMaxTTL(), pNeighbour->m_tLastQuery },
+		bKnownHost ? &nLastTtl : nullptr, m_nHits, tSecs,
+		G1Search::Limits{ Settings.Gnutella1.QueryThrottle, Settings.Gnutella.MaxResults } );
+	if ( ! oNext.bSend )
+		return false;
+
+	// Recorded before the send, which may still refuse the packet
+	m_pG1Nodes.SetAt( nAddress, oNext.nTtl );
+	// CG1Neighbour::SendQuery refuses a search without it
+	m_pSearch->m_bAndG1 = ( Settings.Gnutella1.EnableToday && m_bAllowG1 );
+	pPacket = m_pSearch->ToG1Packet( oNext.nTtl );
+	return true;
 }
 
 BOOL CManagedSearch::ExecuteSources(const DWORD tTicks, const DWORD tSecs)

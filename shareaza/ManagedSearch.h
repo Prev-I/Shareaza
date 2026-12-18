@@ -134,16 +134,19 @@ protected:
 
 	int				m_nPriority;
 	BOOL			m_bActive;
-	DWORD			m_tLastG1;					// Time a G1 multicast search was sent
 	DWORD			m_tLastG2;					// Time a G2 hub was last searched
 	CQuerySearchPtr m_pSearch;					// Search handler	
 	CDwordDwordMap	m_pNodes;					// Pair of IPv4 or Compress( IPv6 ) and query time (s)
-	CDwordDwordMap	m_pG1Nodes;					// Pair of IP and last sent packet TTL
 	DWORD			m_tExecute;					// Search execute time (ticks)
+
+	// G1: the ultrapeer step, the multicast and GUESS
+	CDwordDwordMap	m_pG1Nodes;					// Pair of IP and last sent packet TTL
+	DWORD			m_tLastG1;					// Time a G1 multicast search was sent
 	Hashes::Guid	m_oGuessGUID;				// GUID of the GUESS queries, set once in the constructor
 	G1Guess::Phase	m_oGuess;					// Guarded by SearchManager.m_pSection
 
 	BOOL	ExecuteNeighbours(const DWORD tTicks, const DWORD tSecs);
+	bool	ExecuteG1Neighbour(const CNeighbour* pNeighbour, const DWORD nAddress, const DWORD tSecs, CPacket*& pPacket);
 	BOOL	ExecuteSources(const DWORD tTicks, const DWORD tSecs);
 	BOOL	ExecuteG1Mesh(const DWORD tTicks, const DWORD tSecs);
 	BOOL	ExecuteG2Mesh(const DWORD tTicks, const DWORD tSecs);
