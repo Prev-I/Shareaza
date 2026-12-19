@@ -25,6 +25,7 @@
 #include "Security.h"
 #include "HostCache.h"
 #include "G2Packet.h"
+#include "G2QueryAck.h"
 #include "ManagedSearch.h"
 #include "Neighbour.h"
 #include "Neighbours.h"
@@ -320,23 +321,13 @@ BOOL CSearchManager::OnQueryAck(CG2Packet* pPacket, const SOCKADDR* pAddress, Ha
 		(LPCTSTR)HostToString( pAddress ), tAdjust,
 		nHubs, nLeaves, nSuggestedHubs, nRetryAfter );
 
-	// Update host cache
+	// Only the host cache takes a retry time from an acknowledgement, within G2QueryAck::RetryUntil.
 	if ( nFromIP && nRetryAfter )
 	{
 		CQuickLock oLock( HostCache.Gnutella2.m_pSection );
 		if ( CHostCacheHostPtr pHost = HostCache.Gnutella2.Find( (IN_ADDR*)&nFromIP ) )
 		{
-			pHost->m_tRetryAfter = tNow + nRetryAfter;
-		}
-	}
-
-	// Update neighbours
-	if ( nFromIP && nRetryAfter )
-	{
-		CQuickLock oLock( Network.m_pSection );
-		if ( CNeighbour* pNeighbour = Neighbours.Get( *(IN_ADDR*)&nFromIP ) )
-		{
-			pNeighbour->m_tLastQuery = max( pNeighbour->m_tLastQuery, tNow + nRetryAfter );
+			pHost->m_tRetryAfter = G2QueryAck::RetryUntil( tNow, pHost->m_tRetryAfter, nRetryAfter, G2QueryAck::kRetryCap );
 		}
 	}
 	
