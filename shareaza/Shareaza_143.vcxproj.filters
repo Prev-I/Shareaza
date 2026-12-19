@@ -1389,6 +1389,9 @@
     <ClInclude Include="G1UdpIntake.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="G2Addressed.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="G2UdpIntake.h">
       <Filter>Header Files</Filter>
     </ClInclude>
