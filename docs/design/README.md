@@ -23,6 +23,7 @@ a later document changed something, the table names it. The release rules are in
 | 2026-11-30 | [Gnutella 1 traffic trace and gtk-gnutella comparison](2026-11-30-g1-trace-bench-design.md) | Merged in #59 and #60, the baseline in #61. Published releases leave the trace out: `release.yml` never builds it. Two details changed later: `msbuild.yml` builds one leg with the trace, and the baseline used one session, not three |
 | 2026-12-18 | [G1 bench: paired comparison and acceptance criteria](2026-12-18-g1-bench-acceptance-design.md) | Merged in #212. The procedure is [`tools/g1-bench/README.md`](../../tools/g1-bench/README.md), section 8 |
 | 2026-12-19 | [Reachability from outside: what counts as proof](2026-12-19-reachability-proof-design.md) | For 2.8.0.0 (#196) |
+| 2026-12-19 | [Gnutella connect-back: asking for and answering a reachability test](2026-12-19-g1-connect-back-design.md) | For 2.8.0.0 (#216) |
 
 ## Gnutella (G1) documents outside this directory
 
