@@ -26,6 +26,7 @@
 #include "HangDetector.h"
 #include "G1UdpIntake.h"
 #include "ConnectBack.h"
+#include "ExternalAddress.h"
 #include "Reachability.h"
 #include "JobQueueLimits.h"
 
@@ -79,17 +80,7 @@ public:
 protected:
 	CStringA		m_sHostName;
 	mutable CCriticalSection	m_pHASection;
-	CList< ULONG >	m_pHostAddresses;
-
-	struct ipv6_compare {
-		inline bool operator()(const IN6_ADDR& _Left, const IN6_ADDR& _Right) const throw()
-		{
-			return ( memcmp( &_Left, &_Right, sizeof( IN6_ADDR ) ) > 0 );
-		}
-	};
-
-	typedef std::set< IN6_ADDR, ipv6_compare > ipv6_set;
-	ipv6_set m_pHostAddressesIPv6;
+	ExternalAddress::Tracker	m_oExternal;	// The learnt external address and the own addresses; needs m_pHASection
 
 	DWORD			m_nUPnPTier;				// UPnP tier number (0..UPNP_MAX)
 	DWORD			m_tUPnPMap;					// Time of last UPnP port mapping
@@ -254,10 +245,11 @@ public:
 	BOOL		Connect(BOOL bAutoConnect = FALSE);
 	void		Disconnect();
 	BOOL		ConnectTo(LPCTSTR pszAddress, int nPort = 0, PROTOCOLID nProtocol = PROTOCOL_NULL, BOOL bNoUltraPeer = FALSE);
-	BOOL		AcquireLocalAddress(SOCKET hSocket, bool bPort = false, const IN_ADDR* pFromAddress = NULL, const IN6_ADDR* pFromIPv6Address = NULL);
-	BOOL		AcquireLocalAddress(LPCTSTR pszHeader, WORD nPort = 0, const IN_ADDR* pFromAddress = NULL, const IN6_ADDR* pFromIPv6Address = NULL);
-	BOOL		AcquireLocalAddress(const IN_ADDR& pAddress, WORD nPort = 0, const IN_ADDR* pFromAddress = NULL);
-	BOOL		AcquireLocalAddress(const IN6_ADDR& pAddress, WORD nPort = 0, const IN6_ADDR* pFromAddress = NULL);
+	// The external address the client has learnt: ExternalAddress.h. nSource says where the address comes from.
+	BOOL		AcquireLocalAddress(AddressSource nSource, SOCKET hSocket, bool bPort = false, const IN_ADDR* pFromAddress = NULL, const IN6_ADDR* pFromIPv6Address = NULL);
+	BOOL		AcquireLocalAddress(AddressSource nSource, LPCTSTR pszHeader, WORD nPort = 0, const IN_ADDR* pFromAddress = NULL, const IN6_ADDR* pFromIPv6Address = NULL);
+	BOOL		AcquireLocalAddress(AddressSource nSource, const IN_ADDR& pAddress, WORD nPort = 0, const IN_ADDR* pFromAddress = NULL);
+	BOOL		AcquireLocalAddress(AddressSource nSource, const IN6_ADDR& pAddress, WORD nPort = 0, const IN6_ADDR* pFromAddress = NULL);
 	// Debug-level, rate-limited note that a timed lock on m_pSection was given up (one limiter per site)
 	static void	LogLockTimeout(Diag::RateLimiter& oLimiter, LPCTSTR pszSite);
 	static void	LogJobDrop(Diag::RateLimiter& oLimiter, LPCTSTR pszKind, DWORD nQueued, LPCTSTR pszUnit);
@@ -299,6 +291,7 @@ public:
 	void		OnConnectBackNotSent(uint64_t nConnection);
 	bool		OnConnectBackPing(const SOCKADDR_IN* pHost, const Hashes::Guid& oGUID);	// needs m_pSection
 	bool		AdmitConnectBackAnswer();
+	void		ClearReachability(bool bIPv6);			// Both protocols, one address family
 	int			GetNetworkLevel(const IN_ADDR* pAddress) const;
 	int			GetNetworkLevel(const IN6_ADDR* pAddress) const;
 	IN_ADDR		GetMyAddressFor(const IN_ADDR* pAddress) const;

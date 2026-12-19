@@ -828,7 +828,7 @@ BOOL CBTPacket::OnPacket(const SOCKADDR_IN* pHost)
 		if ( pYourIPPort->m_nValue == 6 )
 		{
 			// IPv4
-			Network.AcquireLocalAddress( *(const IN_ADDR*)pYourIPPort->m_pValue, 0, &pHost->sin_addr );
+			Network.AcquireLocalAddress( AddressSource::Other, *(const IN_ADDR*)pYourIPPort->m_pValue, 0, &pHost->sin_addr );
 		}
 	}
 
@@ -855,7 +855,7 @@ BOOL CBTPacket::OnPacket(const SOCKADDR_IN* pHost)
 		if ( pYourIP->m_nValue == 4 )
 		{
 			// IPv4
-			Network.AcquireLocalAddress( *(const IN_ADDR*)pYourIP->m_pValue, 0, &pHost->sin_addr );
+			Network.AcquireLocalAddress( AddressSource::Other, *(const IN_ADDR*)pYourIP->m_pValue, 0, &pHost->sin_addr );
 		}
 	}
 
@@ -993,7 +993,7 @@ BOOL CBTPacket::OnPacket(const SOCKADDR_IN6* pHost)
 		if ( pYourIPPort->m_nValue == 18 )
 		{
 			// IPv6
-			Network.AcquireLocalAddress( *(const IN6_ADDR*)pYourIPPort->m_pValue, 0, &pHost->sin6_addr );
+			Network.AcquireLocalAddress( AddressSource::Other, *(const IN6_ADDR*)pYourIPPort->m_pValue, 0, &pHost->sin6_addr );
 
 			// Port
 			u_short* pPort = ( (u_short*) pYourIPPort->m_pValue ) + 8;
@@ -1008,7 +1008,7 @@ BOOL CBTPacket::OnPacket(const SOCKADDR_IN6* pHost)
 		if ( pYourIP->m_nValue == 16 )
 		{
 			// IPv6
-			Network.AcquireLocalAddress( *(const IN6_ADDR*)pYourIP->m_pValue, 0, &pHost->sin6_addr );
+			Network.AcquireLocalAddress( AddressSource::Other, *(const IN6_ADDR*)pYourIP->m_pValue, 0, &pHost->sin6_addr );
 		}
 	}
 

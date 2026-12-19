@@ -1327,14 +1327,14 @@ BOOL CBTClient::OnExtendedHandshake(CBTPacket* pPacket)
 		{
 			if ( pYourIP->m_nValue == 16 )
 				// IPv6
-				Network.AcquireLocalAddress( *(const IN6_ADDR*)pYourIP->m_pValue, 0, &m_pHostIPv6.sin6_addr);
+				Network.AcquireLocalAddress( AddressSource::Connection, *(const IN6_ADDR*)pYourIP->m_pValue, 0, &m_pHostIPv6.sin6_addr);
 			
 		}
 		else
 		{
 			if ( pYourIP->m_nValue == 4 )
 				// IPv4
-				Network.AcquireLocalAddress( *(const IN_ADDR*)pYourIP->m_pValue, 0, &m_pHost.sin_addr );
+				Network.AcquireLocalAddress( AddressSource::Connection, *(const IN_ADDR*)pYourIP->m_pValue, 0, &m_pHost.sin_addr );
 		}
 	}
 

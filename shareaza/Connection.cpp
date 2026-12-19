@@ -896,7 +896,7 @@ BOOL CConnection::DoRun()
 				return FALSE;
 		}
 
-		Network.AcquireLocalAddress( m_hSocket );
+		Network.AcquireLocalAddress( AddressSource::Local, m_hSocket );
 	}
 
 	// If the FD_CLOSE network event has occurred, set bClosed to true, otherwise set it to false
@@ -1405,7 +1405,7 @@ BOOL CConnection::OnHeaderLine(CString& strHeader, CString& strValue)
 			  || strHeader.CompareNoCase( _T("Host") ) == 0 )
 	{
 		// Add this address to our record of them
-		Network.AcquireLocalAddress( strValue, 0, &m_pHost.sin_addr, &m_pHostIPv6.sin6_addr );
+		Network.AcquireLocalAddress( AddressSource::Connection, strValue, 0, &m_pHost.sin_addr, &m_pHostIPv6.sin6_addr );
 	
 	} // It's the x my address, listen IP, or node header, like "X-My-Address: 10.254.0.16:6349"
 	else if (  strHeader.CompareNoCase( _T("X-My-Address") ) == 0

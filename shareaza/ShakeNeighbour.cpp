@@ -751,7 +751,7 @@ BOOL CShakeNeighbour::OnHeaderLine(CString& strHeader, CString& strValue)
 			  || strHeader.CompareNoCase( _T("Host") ) == 0 )
 	{
 		// Give the value, which is text like "1.2.3.4", to the Network object
-		Network.AcquireLocalAddress( strValue, 0, &m_pHost.sin_addr, &m_pHostIPv6.sin6_addr );
+		Network.AcquireLocalAddress( AddressSource::Connection, strValue, 0, &m_pHost.sin_addr, &m_pHostIPv6.sin6_addr );
 	} // The remote computer is telling us its IP address
 	else if (	strHeader.CompareNoCase( _T("X-My-Address") ) == 0 ||
 				strHeader.CompareNoCase( _T("Listen-IP") ) == 0 ||

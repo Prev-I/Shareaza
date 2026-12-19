@@ -205,6 +205,13 @@ void CNetwork::Clear()
 //////////////////////////////////////////////////////////////////////
 // CNetwork attributes
 
+static ExternalAddress::AddressV6 ToAddressV6(const IN6_ADDR& pAddress)
+{
+	ExternalAddress::AddressV6 oAddress;
+	memcpy( oAddress.b, pAddress.u.Byte, sizeof( oAddress.b ) );
+	return oAddress;
+}
+
 BOOL CNetwork::IsSelfIP(const IN_ADDR& nAddress) const
 {
 	if ( nAddress.s_addr == INADDR_ANY ||
@@ -222,7 +229,7 @@ BOOL CNetwork::IsSelfIP(const IN_ADDR& nAddress) const
 	}
 
 	CQuickLock oHALock( m_pHASection );
-	return ( m_pHostAddresses.Find( nAddress.s_addr ) != NULL );
+	return m_oExternal.Contains( ntohl( nAddress.s_addr ) );
 }
 
 BOOL CNetwork::IsSelfIP(const IN6_ADDR& nAddress) const
@@ -237,7 +244,7 @@ BOOL CNetwork::IsSelfIP(const IN6_ADDR& nAddress) const
 		return TRUE;
 
 	CQuickLock oHALock( m_pHASection );
-	return m_pHostAddressesIPv6.find( nAddress ) != m_pHostAddressesIPv6.end();
+	return m_oExternal.Contains( ToAddressV6( nAddress ) );
 }
 
 HINTERNET CNetwork::InternetOpen()
@@ -504,7 +511,7 @@ BOOL CNetwork::ConnectTo(LPCTSTR pszAddress, int nPort, PROTOCOLID nProtocol, BO
 //////////////////////////////////////////////////////////////////////
 // CNetwork local IP acquisition and sending
 
-BOOL CNetwork::AcquireLocalAddress(SOCKET hSocket, bool bPort, const IN_ADDR* pFromAddress, const IN6_ADDR* pFromIPv6Address)
+BOOL CNetwork::AcquireLocalAddress(AddressSource nSource, SOCKET hSocket, bool bPort, const IN_ADDR* pFromAddress, const IN6_ADDR* pFromIPv6Address)
 {
 	// Ask the socket what it thinks our IP address on this end is
 	SOCKADDR_IN pAddress = {};
@@ -517,15 +524,15 @@ BOOL CNetwork::AcquireLocalAddress(SOCKET hSocket, bool bPort, const IN_ADDR* pF
 			return FALSE;
 
 		if ( bPort && pAddress.sin6_port )
-			return AcquireLocalAddress( pAddress.sin6_addr, ntohs( pAddress.sin6_port ), pFromIPv6Address );
+			return AcquireLocalAddress( nSource, pAddress.sin6_addr, ntohs( pAddress.sin6_port ), pFromIPv6Address );
 		else
-			return AcquireLocalAddress( pAddress.sin6_addr, 0, pFromIPv6Address );
+			return AcquireLocalAddress( nSource, pAddress.sin6_addr, 0, pFromIPv6Address );
 	}
 	else
-		return AcquireLocalAddress( pAddress.sin_addr, 0, pFromAddress );
+		return AcquireLocalAddress( nSource, pAddress.sin_addr, 0, pFromAddress );
 }
 
-BOOL CNetwork::AcquireLocalAddress(LPCTSTR pszHeader, WORD nPort, const IN_ADDR* pFromAddress, const IN6_ADDR* pFromIPv6Address)
+BOOL CNetwork::AcquireLocalAddress(AddressSource nSource, LPCTSTR pszHeader, WORD nPort, const IN_ADDR* pFromAddress, const IN6_ADDR* pFromIPv6Address)
 {
 	int nIPb1, nIPb2, nIPb3, nIPb4;
 	if ( _stscanf( pszHeader, _T("%i.%i.%i.%i"), &nIPb1, &nIPb2, &nIPb3, &nIPb4 ) != 4 ||
@@ -537,7 +544,7 @@ BOOL CNetwork::AcquireLocalAddress(LPCTSTR pszHeader, WORD nPort, const IN_ADDR*
 		SOCKADDR_IN6 pHost;
 
 		if ( IPv6FromString( pszHeader, &pHost ) )
-			return AcquireLocalAddress( pHost.sin6_addr, nPort, pFromIPv6Address );
+			return AcquireLocalAddress( nSource, pHost.sin6_addr, nPort, pFromIPv6Address );
 		else
 			return FALSE;
 	}
@@ -547,10 +554,10 @@ BOOL CNetwork::AcquireLocalAddress(LPCTSTR pszHeader, WORD nPort, const IN_ADDR*
 	pAddress.S_un.S_un_b.s_b2 = (BYTE)nIPb2;
 	pAddress.S_un.S_un_b.s_b3 = (BYTE)nIPb3;
 	pAddress.S_un.S_un_b.s_b4 = (BYTE)nIPb4;
-	return AcquireLocalAddress( pAddress, nPort, pFromAddress );
+	return AcquireLocalAddress( nSource, pAddress, nPort, pFromAddress );
 }
 
-BOOL CNetwork::AcquireLocalAddress(const IN_ADDR& pAddress, WORD nPort, const IN_ADDR* pFromAddress)
+BOOL CNetwork::AcquireLocalAddress(AddressSource nSource, const IN_ADDR& pAddress, WORD nPort, const IN_ADDR* pFromAddress)
 {
 	if ( nPort )
 		m_pHost.sin_port = htons( nPort );
@@ -561,6 +568,26 @@ BOOL CNetwork::AcquireLocalAddress(const IN_ADDR& pAddress, WORD nPort, const IN
 
 	if ( IsReserved( &pAddress ) )
 		return FALSE;
+
+	// A public address: ExternalAddress.h. The proofs of reachability belong to the address they
+	// were made for; m_pReachSection is taken after m_pHASection is released.
+	if ( ExternalAddress::IsPublic( ntohl( pAddress.s_addr ) ) )
+	{
+		ExternalAddress::Result oResult = {};
+		{
+			CQuickLock oHALock( m_pHASection );
+			oResult = m_oExternal.Report( nSource, ntohl( pAddress.s_addr ),
+				pFromAddress ? ntohl( pFromAddress->s_addr ) : 0,
+				ntohl( m_pHost.sin_addr.s_addr ), ReachabilityNow() );
+			if ( oResult.nVerdict == ExternalAddress::Verdict::Adopt )
+				m_pHost.sin_addr.s_addr = pAddress.s_addr;
+		}
+		if ( oResult.nVerdict == ExternalAddress::Verdict::Adopt )
+			theApp.Message( MSG_INFO, _T("External address is now %s."), (LPCTSTR)CString( inet_ntoa( pAddress ) ) );
+		if ( oResult.bReplaced )
+			ClearReachability( false );
+		return TRUE;
+	}
 
 	if ( m_pHost.sin_addr.s_addr != pAddress.s_addr )
 	{
@@ -578,9 +605,8 @@ BOOL CNetwork::AcquireLocalAddress(const IN_ADDR& pAddress, WORD nPort, const IN
 
 		CQuickLock oHALock( m_pHASection );
 
-		// Add new address to address list
-		if ( ! m_pHostAddresses.Find( pAddress.s_addr ) )
-			m_pHostAddresses.AddTail( pAddress.s_addr );
+		if ( nSource == AddressSource::Local )
+			m_oExternal.OwnV4().AddLocal( ntohl( pAddress.s_addr ) );
 
 		if ( IsFirewalledAddress( &pAddress ) )
 			return FALSE;
@@ -591,8 +617,9 @@ BOOL CNetwork::AcquireLocalAddress(const IN_ADDR& pAddress, WORD nPort, const IN
 
 		if ( nMyNet >= nNet )
 		{
-			if ( ! m_pHostAddresses.Find( m_pHost.sin_addr.s_addr ) )
-				m_pHostAddresses.AddTail( m_pHost.sin_addr.s_addr );
+			if ( m_pHost.sin_addr.s_addr )
+				m_oExternal.OwnV4().AddHeld( ntohl( m_pHost.sin_addr.s_addr ) );
+			m_oExternal.OwnV4().AddHeld( ntohl( pAddress.s_addr ) );
 
 			m_pHost.sin_addr.s_addr = pAddress.s_addr;
 		}
@@ -601,7 +628,7 @@ BOOL CNetwork::AcquireLocalAddress(const IN_ADDR& pAddress, WORD nPort, const IN
 	return TRUE;
 }
 
-BOOL CNetwork::AcquireLocalAddress(const IN6_ADDR& pAddress, WORD nPort, const IN6_ADDR* pFromAddress)
+BOOL CNetwork::AcquireLocalAddress(AddressSource nSource, const IN6_ADDR& pAddress, WORD nPort, const IN6_ADDR* pFromAddress)
 {
 	// IPv6 is opt-in: with it off, our IPv6 address stays unknown and is never sent
 	if ( ! Settings.Connection.EnableIPv6 )
@@ -614,6 +641,33 @@ BOOL CNetwork::AcquireLocalAddress(const IN6_ADDR& pAddress, WORD nPort, const I
 	int nNet = GetNetworkLevel( &pAddress );
 	int nMyNet = GetNetworkLevel( &m_pHostIPv6.sin6_addr );
 
+	// A public address: ExternalAddress.h
+	if ( nNet == 0 )
+	{
+		const ExternalAddress::AddressV6 oAddress = ToAddressV6( pAddress );
+
+		// An own address that is not public, such as a unique local one, is never adopted
+		if ( nSource == AddressSource::Local && ! ExternalAddress::IsPublic( oAddress ) )
+		{
+			CQuickLock oHALock( m_pHASection );
+			m_oExternal.OwnV6().AddLocal( oAddress );
+			return TRUE;
+		}
+
+		ExternalAddress::Result oResult = {};
+		{
+			CQuickLock oHALock( m_pHASection );
+			oResult = m_oExternal.Report( nSource, oAddress, ToAddressV6( m_pHostIPv6.sin6_addr ) );
+			if ( oResult.nVerdict == ExternalAddress::Verdict::Adopt )
+				m_pHostIPv6.sin6_addr = pAddress;
+		}
+		if ( oResult.nVerdict == ExternalAddress::Verdict::Adopt )
+			theApp.Message( MSG_INFO, _T("External IPv6 address is now %s."), (LPCTSTR)IPv6ToString( &pAddress, false ) );
+		if ( oResult.bReplaced )
+			ClearReachability( true );
+		return TRUE;
+	}
+
 	if ( ! pFromAddress || ( nFromNet < 4 && nFromNet >= nNet ) )
 	{
 		if ( nNet >= 3 ) // loopback or reserved
@@ -621,13 +675,14 @@ BOOL CNetwork::AcquireLocalAddress(const IN6_ADDR& pAddress, WORD nPort, const I
 
 		CQuickLock oHALock( m_pHASection );
 
-		if ( m_pHostAddressesIPv6.find( pAddress ) == m_pHostAddressesIPv6.end() )
-			m_pHostAddressesIPv6.insert( pAddress );
+		if ( nSource == AddressSource::Local )
+			m_oExternal.OwnV6().AddLocal( ToAddressV6( pAddress ) );
 
 		if ( nMyNet >= nNet )
 		{
-			if ( m_pHostAddressesIPv6.find( m_pHostIPv6.sin6_addr ) == m_pHostAddressesIPv6.end() )
-				m_pHostAddressesIPv6.insert( m_pHostIPv6.sin6_addr );
+			if ( ! IN6_IS_ADDR_UNSPECIFIED( &m_pHostIPv6.sin6_addr ) )
+				m_oExternal.OwnV6().AddHeld( ToAddressV6( m_pHostIPv6.sin6_addr ) );
+			m_oExternal.OwnV6().AddHeld( ToAddressV6( pAddress ) );
 
 			m_pHostIPv6.sin6_addr = pAddress;
 		}
@@ -889,12 +944,19 @@ IN_ADDR CNetwork::GetMyAddressFor( const IN_ADDR* pAddress ) const
 	break;
 	}
 
-	for ( POSITION pos = m_pHostAddresses.GetHeadPosition(); pos; )
+	uint32_t pOwn[ ExternalAddress::kLocal + ExternalAddress::kHeld ];
+	size_t nOwn = 0;
 	{
-		
+		CQuickLock oHALock( m_pHASection );
+		for ( ; nOwn < m_oExternal.OwnV4().Count(); ++nOwn )
+			pOwn[ nOwn ] = m_oExternal.OwnV4()[ nOwn ];
+	}
+
+	for ( size_t i = 0; i < nOwn; ++i )
+	{
 		IN_ADDR nMyAddress = { 0 };
-		nMyAddress.s_addr = m_pHostAddresses.GetNext( pos );
-		
+		nMyAddress.s_addr = htonl( pOwn[ i ] );
+
 		if ( m_pHost.sin_addr.s_addr == nMyAddress.s_addr )
 			continue;
 
@@ -970,12 +1032,24 @@ IN6_ADDR CNetwork::GetMyAddressFor( const IN6_ADDR* pAddress ) const
 	break;
 	}
 
-	for (  ipv6_set::const_iterator pos = m_pHostAddressesIPv6.begin(); pos != m_pHostAddressesIPv6.end(); pos++ )
+	ExternalAddress::AddressV6 pOwn[ ExternalAddress::kLocal + ExternalAddress::kHeld ];
+	size_t nOwn = 0;
 	{
-		
-		IN6_ADDR nMyAddress = *pos;
-		
+		CQuickLock oHALock( m_pHASection );
+		for ( ; nOwn < m_oExternal.OwnV6().Count(); ++nOwn )
+			pOwn[ nOwn ] = m_oExternal.OwnV6()[ nOwn ];
+	}
+
+	for ( size_t i = 0; i < nOwn; ++i )
+	{
+		IN6_ADDR nMyAddress;
+		memcpy( nMyAddress.u.Byte, pOwn[ i ].b, sizeof( pOwn[ i ].b ) );
+
 		if ( IN6_ADDR_EQUAL( &m_pHostIPv6.sin6_addr, &nMyAddress ) )
+			continue;
+
+		// An own address that is not public, such as a unique local one, is never given out
+		if ( GetNetworkLevel( &nMyAddress ) == 0 && ! ExternalAddress::IsPublic( pOwn[ i ] ) )
 			continue;
 
 		switch ( GetNetworkLevel( &nMyAddress ) )
@@ -1133,12 +1207,12 @@ bool CNetwork::IsOutside(const IN6_ADDR* pAddress) const
 	std::vector< uint8_t > pOwn;
 	{
 		CQuickLock oHALock( m_pHASection );
-		pOwn.reserve( ( m_pHostAddressesIPv6.size() + 1 ) * 16 );
+		pOwn.reserve( ( m_oExternal.OwnV6().Count() + 1 ) * 16 );
 		const uint8_t* pHost = (const uint8_t*)&m_pHostIPv6.sin6_addr;
 		pOwn.insert( pOwn.end(), pHost, pHost + 16 );
-		for ( ipv6_set::const_iterator i = m_pHostAddressesIPv6.begin(); i != m_pHostAddressesIPv6.end(); ++i )
+		for ( size_t i = 0; i < m_oExternal.OwnV6().Count(); ++i )
 		{
-			const uint8_t* pAddressOwn = (const uint8_t*)&*i;
+			const uint8_t* pAddressOwn = m_oExternal.OwnV6()[ i ].b;
 			pOwn.insert( pOwn.end(), pAddressOwn, pAddressOwn + 16 );
 		}
 	}
@@ -1396,6 +1470,25 @@ void CNetwork::ClearTcpReachability()
 	m_nIncoming = 0;
 }
 
+void CNetwork::ClearReachability(bool bIPv6)
+{
+	CQuickLock oLock( m_pReachSection );
+	if ( bIPv6 )
+	{
+		m_oProofUDP6.Clear();
+		m_oRelayPing6.Clear();
+		m_oProofTCP6.Clear();
+	}
+	else
+	{
+		m_oProofUDP.Clear();
+		m_oRelayPing.Clear();
+		m_oConnectBack.Clear();
+		m_oProofTCP.Clear();
+		m_nIncoming = 0;
+	}
+}
+
 bool CNetwork::IsOwnSubnet(const IN_ADDR* pAddress)
 {
 	ASSUME_LOCK( m_pSection );
@@ -1522,7 +1615,7 @@ bool CNetwork::PreRun()
 	{
 		for ( char** p = h->h_addr_list ; p && *p ; p++ )
 		{
-			AcquireLocalAddress( *(IN_ADDR*)*p );
+			AcquireLocalAddress( AddressSource::Local, *(IN_ADDR*)*p );
 		}
 	}
 
@@ -1530,6 +1623,13 @@ bool CNetwork::PreRun()
 		Settings.Connection.InPort = Network.RandomPort();
 
 	Resolve( Settings.Connection.InHost, Settings.Connection.InPort, &m_pHost );
+
+	// An address set in the settings counts as a local source
+	if ( m_pHost.sin_addr.s_addr )
+	{
+		const IN_ADDR pInHost = m_pHost.sin_addr;
+		AcquireLocalAddress( AddressSource::Local, pInHost );
+	}
 
 	if ( /*IsFirewalled()*/Settings.Connection.FirewallState == CONNECTION_FIREWALLED ) // Temp disable
 		theApp.Message( MSG_INFO, IDS_NETWORK_FIREWALLED );
@@ -1703,11 +1803,10 @@ void CNetwork::PostRun()
 	UPnPFinder.Free();
 
 	CQuickLock oHALock( m_pHASection );
-	m_pHostAddresses.RemoveAll();
+	m_oExternal.Reset();
 
 	// Forget our IPv6 address too, so a reconnect with Connection.EnableIPv6 off
 	// does not keep sending the one learned while it was on
-	m_pHostAddressesIPv6.clear();
 	ZeroMemory( &m_pHostIPv6, sizeof( m_pHostIPv6 ) );
 	m_pHostIPv6.sin6_family = AF_INET6;
 

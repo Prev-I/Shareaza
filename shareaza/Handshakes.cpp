@@ -133,7 +133,7 @@ BOOL CHandshakes::Listen()
 		m_hSocket,	// Our socket
 		256 );		// Maximum length of the queue of pending connections, let 256 computers try to call us at once (do)
 
-	Network.AcquireLocalAddress( m_hSocket );
+	Network.AcquireLocalAddress( AddressSource::Local, m_hSocket );
 
 	// IPv6 is opt-in: with it off, no IPv6 socket is opened
 	if ( Settings.Connection.EnableIPv6 )
@@ -176,7 +176,7 @@ BOOL CHandshakes::ListenIPv6()
 		m_hSocketIPv6,	// Our socket
 		256 );		// Maximum length of the queue of pending connections, let 256 computers try to call us at once (do)
 
-	Network.AcquireLocalAddress( m_hSocketIPv6, true );
+	Network.AcquireLocalAddress( AddressSource::Local, m_hSocketIPv6, true );
 
 	return TRUE;
 }
@@ -446,7 +446,7 @@ BOOL CHandshakes::AcceptConnection()
 	// Allows the socket to be bound to an address that is already in use
 	setsockopt( m_hSocket, SOL_SOCKET, SO_REUSEADDR, "\x01", 1 );
 
-	Network.AcquireLocalAddress( hSocket, false, &pHost.sin_addr );
+	Network.AcquireLocalAddress( AddressSource::Local, hSocket, false, &pHost.sin_addr );
 
 	// We've listened for and accepted one more stable connection
 	InterlockedIncrement( (PLONG)&m_nStableCount ); // Use an interlocked function to do this in a thread-safe way
@@ -484,7 +484,7 @@ BOOL CHandshakes::AcceptConnectionIPv6()
 	setsockopt( hSocket, IPPROTO_TCP, TCP_NODELAY, "\x01", 1 );
 
 	
-	Network.AcquireLocalAddress( hSocket, false, NULL, &pHost.sin6_addr );
+	Network.AcquireLocalAddress( AddressSource::Local, hSocket, false, NULL, &pHost.sin6_addr );
 
 	// We've listened for and accepted one more stable connection
 	InterlockedIncrement( (PLONG)&m_nStableCount ); // Use an interlocked function to do this in a thread-safe way
