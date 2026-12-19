@@ -28,6 +28,7 @@
 #include "Neighbour.h"
 #include "NeighbourBroadcast.h"
 #include "NeighboursWithRouting.h"
+#include "QueryRelay.h"
 #include "QuerySearch.h"
 #include "G1Packet.h"
 #include "G2Packet.h"
@@ -156,6 +157,9 @@ int CNeighboursWithRouting::RouteQuery(const CQuerySearch* pSearch, CPacket* pPa
 		if ( pG2->IsType( G2_PACKET_QUERY ) ) pG2Q2 = pG2; else pG2Q1 = pG2;
 	}
 
+	const QueryRelay::Query nQuery = pG1 ? QueryRelay::Query::G1
+		: pG2Q2 ? QueryRelay::Query::G2 : QueryRelay::Query::G2Wrapped;
+
 	// Loop for each connected neighbour
 	for ( pos = GetIterator() ; pos ; )
 	{
@@ -169,29 +173,20 @@ int CNeighboursWithRouting::RouteQuery(const CQuerySearch* pSearch, CPacket* pPa
 		// This neighbour is running Gnutella software
 		if ( pNeighbour->m_nProtocol == PROTOCOL_G1 )
 		{
-			// The caller wants to include hubs, or it doesn't but our connection to this one is down to a leaf anyway
-			if ( bToHubs || pNeighbour->m_nNodeType == ntLeaf )
+			const QueryRelay::Role nRole = pNeighbour->m_nNodeType == ntLeaf ? QueryRelay::Role::LeafBelow
+				: pNeighbour->m_nNodeType == ntHub ? QueryRelay::Role::HubAbove : QueryRelay::Role::Peer;
+
+			if ( QueryRelay::OffersToG1( nQuery, nRole, bToHubs != FALSE ) )
 			{
-				// This isn't a Gnutella packet
+				// A wrapped G1 query: unwrap it once
 				if ( pG1 == NULL )
 				{
-					// This is a Gnutella2 packet, but not a Q2 one
-					if ( pG2Q1 != NULL )
-					{
-						// Determine if we can turn it into a Gnutella packet, and do it if possible (do)
-						if ( ! pG2Q1->SeekToWrapped() ) break;
-						pG1 = CG1Packet::New( (GNUTELLAPACKET*)( pG2Q1->m_pBuffer + pG2Q1->m_nPosition ) );
-
-					} // This is a Gnutella2 Q2 packet
-					else
-					{
-						// Turn it into a Gnutella packet (do)
-						pG1 = pSearch->ToG1Packet();
-					}
+					if ( pG2Q1 == NULL || ! pG2Q1->SeekToWrapped() ) break;
+					pG1 = CG1Packet::New( (GNUTELLAPACKET*)( pG2Q1->m_pBuffer + pG2Q1->m_nPosition ) );
 				}
 
 				// Send the packet to this connected Gnutella computer
-				if ( pNeighbour->SendQuery( pSearch, pG1, pG2Q2 != NULL ) ) nCount++;
+				if ( pNeighbour->SendQuery( pSearch, pG1, FALSE ) ) nCount++;
 			}
 
 		} // This neighbour is running Gnutella2 software

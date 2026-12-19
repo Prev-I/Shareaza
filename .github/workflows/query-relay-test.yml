@@ -1,0 +1,34 @@
+name: Query relay test
+
+on:
+    pull_request:
+      paths:
+        - shareaza/QueryRelay.h
+        - tests/query-relay/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/query-relay-test.yml
+    push:
+      branches:
+        - main
+      paths:
+        - shareaza/QueryRelay.h
+        - tests/query-relay/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/query-relay-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    query-relay:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Build and run the query relay test
+            run: bash tests/run.sh query-relay

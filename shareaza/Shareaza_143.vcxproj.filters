@@ -1620,6 +1620,9 @@
     <ClInclude Include="QueryKeys.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="QueryRelay.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="QuerySearch.h">
       <Filter>Header Files</Filter>
     </ClInclude>
