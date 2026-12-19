@@ -20,7 +20,7 @@
 //
 
 // Whether the discovery service list holds enough services, or the default list must be added,
-// and whether a default G1 web cache that keeps failing stays listed.
+// and whether a default G1 service that keeps failing stays listed.
 // Header-only and free of MFC, so tests/discovery-count/ can build it with any compiler.
 
 #pragma once
@@ -125,11 +125,6 @@ inline void ForEachLine(const char* pText, size_t nLength, Visit oVisit)
 	}
 }
 
-inline bool IsG1WebCacheCode(char cCode)
-{
-	return cCode == '1' || cCode == 'M';
-}
-
 // Whether a blocked address, ignoring case, is part of the address, as
 // CDiscoveryServices::CheckWebCacheValid() tests it
 inline bool IsBlocked(const Range& oAddress, const std::vector< const char* >& oBlocked)
@@ -147,23 +142,27 @@ inline bool IsBlocked(const Range& oAddress, const std::vector< const char* >& o
 	return false;
 }
 
+// Whether a default list line is a G1 service: a "1" or "M" web cache, or a "U" line that
+// names a uhc: host cache
+inline bool IsG1ServiceLine(char cCode, const Range& oAddress)
+{
+	if ( cCode == '1' || cCode == 'M' )
+		return true;
+	return cCode == 'U' && oAddress.nLength >= 4 && EqualNoCase( oAddress.pText, "uhc:", 4 );
+}
+
 } // namespace Detail
 
 // G1 services that CDiscoveryServices::AddDefaults() adds from the default list: "1" and "M"
-// web caches, and "U" lines that name a uhc: host cache. An address is counted once. A web
-// cache that a blocked address is part of is not counted, since Add() refuses it.
+// web caches, and "U" lines that name a uhc: host cache. An address is counted once. A service
+// that a blocked address is part of is not counted, since Add() refuses it.
 inline int CountDefaultG1(const char* pText, size_t nLength, const std::vector< const char* >& oBlocked)
 {
 	std::vector< Detail::Range > oSeen;
 
 	Detail::ForEachLine( pText, nLength, [&]( char cCode, const Detail::Range& oAddress )
 	{
-		bool bG1 = false;
-		if ( Detail::IsG1WebCacheCode( cCode ) )
-			bG1 = ! Detail::IsBlocked( oAddress, oBlocked );
-		else if ( cCode == 'U' )
-			bG1 = oAddress.nLength >= 4 && Detail::EqualNoCase( oAddress.pText, "uhc:", 4 );
-		if ( ! bG1 )
+		if ( ! Detail::IsG1ServiceLine( cCode, oAddress ) || Detail::IsBlocked( oAddress, oBlocked ) )
 			return;
 
 		bool bListed = false;
@@ -183,10 +182,11 @@ inline int CountDefaultG1(const char* pText, size_t nLength)
 	return CountDefaultG1( pText, nLength, std::vector< const char* >() );
 }
 
-// Whether an address is a "1" or "M" web cache of the default list, ignoring case. Lines are
-// compared with their blanks trimmed only: a line that CDiscoveryServices::Add() would trim
-// further, such as one ending in "." or "//", is listed under another address and not found.
-inline bool IsDefaultG1WebCache(const char* pText, size_t nLength, const char* pszAddress)
+// Whether an address is a G1 service of the default list, as CountDefaultG1() reads it, ignoring
+// case. Lines are compared with their blanks trimmed only: a line that CDiscoveryServices::Add()
+// would trim further, such as one ending in "." or "//", is listed under another address and
+// not found.
+inline bool IsDefaultG1Service(const char* pText, size_t nLength, const char* pszAddress)
 {
 	size_t nAddress = 0;
 	while ( pszAddress[ nAddress ] ) ++nAddress;
@@ -194,19 +194,19 @@ inline bool IsDefaultG1WebCache(const char* pText, size_t nLength, const char* p
 	bool bFound = false;
 	Detail::ForEachLine( pText, nLength, [&]( char cCode, const Detail::Range& oAddress )
 	{
-		if ( Detail::IsG1WebCacheCode( cCode ) && oAddress.nLength == nAddress &&
+		if ( Detail::IsG1ServiceLine( cCode, oAddress ) && oAddress.nLength == nAddress &&
 			 Detail::EqualNoCase( oAddress.pText, pszAddress, nAddress ) )
 			bFound = true;
 	} );
 	return bFound;
 }
 
-// Whether a web cache that reached the failure limit stays listed. A default G1 web cache
-// does while removing it would leave fewer G1 services than the list needs: the defaults
-// would be added again, and it would come back with its failures cleared.
-inline bool KeepFailing(bool bDefaultG1WebCache, int nG1Listed, int nG1Required)
+// Whether a service that reached the failure limit stays listed. A default G1 service does
+// while removing it would leave fewer G1 services than the list needs, since the defaults
+// would then be added again.
+inline bool KeepFailing(bool bDefaultG1Service, int nG1Listed, int nG1Required)
 {
-	return bDefaultG1WebCache && nG1Listed - 1 < nG1Required;
+	return bDefaultG1Service && nG1Listed - 1 < nG1Required;
 }
 
 } // namespace DiscoveryCount
