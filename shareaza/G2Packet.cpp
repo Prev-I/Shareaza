@@ -31,6 +31,7 @@
 #include "G2Packet.h"
 #include "G2UdpIntake.h"
 #include "G1Packet.h"
+#include "G1Header.h"
 #include "GProfile.h"
 #include "Handshakes.h"
 #include "HostCache.h"
@@ -337,15 +338,19 @@ BOOL CG2Packet::GetTo(Hashes::Guid& oGUID)
 //////////////////////////////////////////////////////////////////////
 // CG2Packet seek to a wrapped packet (past compound)
 
-BOOL CG2Packet::SeekToWrapped()
+static_assert( sizeof(GNUTELLAPACKET) == G1Header::kSize, "GNUTELLAPACKET is the G1 header" );
+
+BOOL CG2Packet::SeekToWrapped(DWORD* pnPayload)
 {
 	m_nPosition = 0;
 
 	if ( ! SkipCompound() ) return FALSE;
-	if ( GetRemaining() < sizeof(GNUTELLAPACKET) ) return FALSE;
 
-	GNUTELLAPACKET* pHead = (GNUTELLAPACKET*)( m_pBuffer + m_nPosition );
-	return (DWORD)GetRemaining() >= sizeof(GNUTELLAPACKET) + pHead->m_nLength;
+	uint32_t nPayload;
+	if ( ! G1Header::WrappedLength( m_pBuffer + m_nPosition, GetRemaining(), nPayload ) ) return FALSE;
+
+	if ( pnPayload ) *pnPayload = nPayload;
+	return TRUE;
 }
 
 //////////////////////////////////////////////////////////////////////

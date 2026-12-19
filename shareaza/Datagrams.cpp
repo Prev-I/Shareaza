@@ -1033,7 +1033,7 @@ BOOL CDatagrams::OnDatagram(const SOCKADDR_IN* pHost, const BYTE* pBuffer, DWORD
 		const GNUTELLAPACKET* pG1UDP = (const GNUTELLAPACKET*)pBuffer;
 		if ( ( sizeof(GNUTELLAPACKET) + pG1UDP->m_nLength ) == nLength )
 		{
-			if ( CG1Packet* pPacket = CG1Packet::New( pG1UDP ) )
+			if ( CG1Packet* pPacket = CG1Packet::New( pG1UDP, (DWORD)pG1UDP->m_nLength ) )
 			{
 				try
 				{

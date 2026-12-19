@@ -861,7 +861,7 @@ BOOL CHostBrowser::StreamPacketsG1()
 
 		if ( m_pBuffer->m_nLength < nLength ) break;
 
-		CG1Packet* pPacketObject = CG1Packet::New( pPacket );
+		CG1Packet* pPacketObject = CG1Packet::New( pPacket, (DWORD)pPacket->m_nLength );
 
 		try
 		{

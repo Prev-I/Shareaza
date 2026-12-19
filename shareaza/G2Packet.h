@@ -231,7 +231,7 @@ public:
 	BOOL	SkipCompound();
 	BOOL	SkipCompound(DWORD& nLength, DWORD nRemaining = 0);
 	BOOL	GetTo(Hashes::Guid& oGUID);
-	BOOL	SeekToWrapped();
+	BOOL	SeekToWrapped(DWORD* pnPayload = NULL);
 public:
 	virtual void	Reset();
 	CG2Packet*		Clone() const;

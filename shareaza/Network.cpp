@@ -2026,6 +2026,7 @@ BOOL CNetwork::RouteHits(CQueryHit* pHits, CPacket* pPacket)
 	if ( ! QueryRoute->Lookup( pHits->m_oSearchID, &pOrigin, &pEndpoint ) ) return FALSE;
 
 	BOOL bWrapped = FALSE;
+	DWORD nWrappedPayload = 0;
 
 	if ( pPacket->m_nProtocol == PROTOCOL_G1 )
 	{
@@ -2044,7 +2045,7 @@ BOOL CNetwork::RouteHits(CQueryHit* pHits, CPacket* pPacket)
 		}
 		else if ( pG2->IsType( G2_PACKET_HIT_WRAP ) )
 		{
-			if ( ! pG2->SeekToWrapped() ) return FALSE;
+			if ( ! pG2->SeekToWrapped( &nWrappedPayload ) ) return FALSE;
 			GNUTELLAPACKET* pG1 = (GNUTELLAPACKET*)( pPacket->m_pBuffer + pPacket->m_nPosition );
 			if ( pG1->m_nTTL == 0 ) return FALSE;
 			pG1->m_nTTL --;
@@ -2062,7 +2063,7 @@ BOOL CNetwork::RouteHits(CQueryHit* pHits, CPacket* pPacket)
 		else if ( pOrigin->m_nProtocol == PROTOCOL_G1 && pPacket->m_nProtocol == PROTOCOL_G2 )
 		{
 			if ( ! bWrapped ) return FALSE;
-			pPacket = CG1Packet::New( (GNUTELLAPACKET*)( pPacket->m_pBuffer + pPacket->m_nPosition ) );
+			pPacket = CG1Packet::New( (GNUTELLAPACKET*)( pPacket->m_pBuffer + pPacket->m_nPosition ), nWrappedPayload );
 			pOrigin->Send( pPacket, TRUE, TRUE );
 		}
 		else if ( pOrigin->m_nProtocol == PROTOCOL_G2 && pPacket->m_nProtocol == PROTOCOL_G1 )

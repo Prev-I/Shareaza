@@ -332,7 +332,7 @@ BOOL CG1Neighbour::ProcessPackets(CBuffer* pInput)
 		if ( pInput->m_nLength < nLength ) break;
 
 		// Process the packet
-		CG1Packet* pPacketObject = CG1Packet::New( pPacket ); // Look at the start of the buffer as a CG1Packet object
+		CG1Packet* pPacketObject = CG1Packet::New( pPacket, (DWORD)pPacket->m_nLength ); // Look at the start of the buffer as a CG1Packet object
 		bSuccess = OnPacket( pPacketObject );                 // Send it to OnPacket, and get the result
 		pPacketObject->Release();                             // Call release on the packet
 
@@ -1138,7 +1138,7 @@ void CG1Neighbour::OnConnectBack(const CG1Packet* pPacket)
 			pHost.sin_port = htons( oRequest.nPort );
 			static_assert( sizeof( GNUTELLAPACKET ) == 23, "AnswerPing gives a whole Gnutella message header" );
 			const std::vector< uint8_t > oPing( ConnectBack::AnswerPing( oRequest.pGuid ) );
-			if ( Datagrams.Send( &pHost, CG1Packet::New( reinterpret_cast< const GNUTELLAPACKET* >( oPing.data() ) ) ) )
+			if ( Datagrams.Send( &pHost, CG1Packet::New( reinterpret_cast< const GNUTELLAPACKET* >( oPing.data() ), 0 ) ) )
 				theApp.Message( MSG_DEBUG, _T("Answered a Gnutella UDP connect-back request from %s."), (LPCTSTR)m_sAddress );
 		}
 	}

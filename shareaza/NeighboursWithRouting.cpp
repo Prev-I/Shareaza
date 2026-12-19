@@ -181,8 +181,10 @@ int CNeighboursWithRouting::RouteQuery(const CQuerySearch* pSearch, CPacket* pPa
 				// A wrapped G1 query: unwrap it once
 				if ( pG1 == NULL )
 				{
-					if ( pG2Q1 == NULL || ! pG2Q1->SeekToWrapped() ) break;
-					pG1 = CG1Packet::New( (GNUTELLAPACKET*)( pG2Q1->m_pBuffer + pG2Q1->m_nPosition ) );
+					if ( pG2Q1 == NULL ) break;
+					DWORD nPayload;
+					if ( ! pG2Q1->SeekToWrapped( &nPayload ) ) break;
+					pG1 = CG1Packet::New( (GNUTELLAPACKET*)( pG2Q1->m_pBuffer + pG2Q1->m_nPosition ), nPayload );
 				}
 
 				// Send the packet to this connected Gnutella computer
