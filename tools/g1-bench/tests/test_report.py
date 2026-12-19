@@ -122,6 +122,14 @@ class ReportTest(unittest.TestCase):
         text = report.build_report(sh, gt, SLOT, [])
         self.assertEqual(cell_row(text, "ratio files (Shareaza / gtk-gnutella)")[0], "2.00")
 
+    def test_ratio_rounds_half_up_to_the_hundredth(self):
+        # Issue #217: 1 / 8 = 0.125 falls on a half hundredth.
+        sh = trace(query(T0, "linux iso", 1), hit(T0 + 10, 1, [("a", 5, SHA_A)]))
+        gt = trace(query(T0, "linux iso", 2),
+                   *[hit(T0 + 10, 2, [("a", 5, SHA_A)], host=h) for h in range(1, 9)])
+        text = report.build_report(sh, gt, SLOT, [])
+        self.assertEqual(cell_row(text, "ratio hosts (Shareaza / gtk-gnutella)")[0], "0.13")
+
     def test_malformed_counted(self):
         bad = hit(T0 + 5, 1, None, payload=hit_payload([("a", 5, None)], (192, 0, 2, 1))[:20])
         sh = trace(query(T0, "linux iso", 1), bad, hit(T0 + 10, 1, [("b", 6, SHA_A)]))
@@ -191,6 +199,22 @@ class ReportTest(unittest.TestCase):
         self.assertEqual(cell_row(text, "minute 1"), ["1", "0"])
         self.assertEqual(cell_row(text, "LIME 5 v1"), ["2", "0", "unanswered"])
         self.assertEqual(cell_row(text, "RAZA (hit)"), ["1", "0"])
+
+
+class HundredthsTest(unittest.TestCase):
+    """report.hundredths is the one rounding of a ratio that report.py prints and compare.py
+    decides on (issue #217): a / b in hundredths, half up, None when b is 0."""
+
+    def test_half_hundredths_round_up(self):
+        self.assertEqual([report.hundredths(a, 8) for a in (1, 3, 5, 7, 9)],
+                         [13, 38, 63, 88, 113])
+
+    def test_exact_and_below_half(self):
+        self.assertEqual((report.hundredths(7, 25), report.hundredths(1, 3),
+                          report.hundredths(2, 3), report.hundredths(0, 4)), (28, 33, 67, 0))
+
+    def test_zero_denominator_has_no_ratio(self):
+        self.assertIsNone(report.hundredths(3, 0))
 
 
 class FixRoundTest(unittest.TestCase):

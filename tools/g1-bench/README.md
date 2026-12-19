@@ -312,7 +312,8 @@ for. Then it applies the criteria:
   decide.
 - **Ratio.** A query has a ratio in a session only when both clients sent it and gtk-gnutella
   found at least one host; a query where only gtk-gnutella found something has a ratio of 0.
-  Ratios are rounded to two decimals, and a change exists only when both sessions have a ratio.
+  Ratios are rounded half up to two decimals (1 host in 8 is 0.13), the same in `report.py` and
+  `compare.py`, and a change exists only when both sessions have a ratio.
 - **Valid pair.** Both captures complete in both sessions; the same spacing, the same
   `--setting` lines and the same gtk-gnutella version; both sessions pass the pacing check;
   and at least 8 queries with a hosts ratio in both sessions. Anything else makes the result **inconclusive**, with the reasons
