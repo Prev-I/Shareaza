@@ -97,4 +97,13 @@ namespace UpgradeAsset
 	{
 		return sourceExempt && requireValidCert && tlsValidated;
 	}
+
+	// True if the update check offers a release: it is newer than the running version and has
+	// this build's installer at a download URL with a file name. installerURL is empty when
+	// the release has no installer for this build.
+	inline bool IsOffered(bool versionNewer, const std::wstring& installerURL)
+	{
+		const size_t nSlash = installerURL.rfind( L'/' );
+		return versionNewer && nSlash != std::wstring::npos && nSlash + 1 < installerURL.size();
+	}
 }

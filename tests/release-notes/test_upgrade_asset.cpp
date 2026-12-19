@@ -1,7 +1,9 @@
 // Unit test for shareaza/UpgradeAsset.h, which has no MFC dependency.
 // Build and run: g++ -std=c++17 -Wall -Wextra -Werror -I shareaza -o /tmp/ua tests/release-notes/test_upgrade_asset.cpp && /tmp/ua
 #include "UpgradeAsset.h"
+#include "VersionCompare.h"
 #include <cstdio>
+#include <utility>
 #include <string>
 #include <vector>
 
@@ -34,6 +36,43 @@ int main()
 	Expect( IsInstaller( L"body", base + L"Shareaza_2.7.11.6_x64_Release.exe", L"x64", L"Release" ), false, "body key" );
 	Expect( IsInstaller( key, L".exe", L"x64", L"Release" ), false, "bare extension" );
 	Expect( IsInstaller( key, L"", L"x64", L"Release" ), false, "empty URL" );
+
+	// A release is offered only when it is newer and has this build's installer. The installer is
+	// looked up among the release's assets as CVersionChecker's FindAssetURI does.
+	{
+		using UpgradeAsset::IsOffered;
+		typedef std::vector< std::pair< std::wstring, std::wstring > > Assets;
+		const auto Installer = []( const Assets& assets )
+		{
+			for ( const auto& asset : assets )
+			{
+				if ( IsInstaller( asset.first, asset.second, L"x64", L"Release" ) )
+					return asset.second;
+			}
+			return std::wstring();
+		};
+		const unsigned short running[ 4 ] = { 2, 7, 11, 10 };
+		const unsigned short later[ 4 ]   = { 2, 8, 0, 0 };
+		const unsigned short same[ 4 ]    = { 2, 7, 11, 10 };
+		const unsigned short earlier[ 4 ] = { 2, 7, 11, 9 };
+		const bool newer = VersionCompare::IsNewer( running, later );
+
+		const Assets none;
+		const Assets unrelated = { { L"assets.0.browser_download_url", base + L"Shareaza_2.8.0.0_x64_symbols.zip" } };
+		const Assets otherPlatform = { { L"assets.0.browser_download_url", base + L"Shareaza_2.8.0.0_Win32_Release.exe" } };
+		const Assets both = {
+			{ L"assets.0.browser_download_url", base + L"Shareaza_2.8.0.0_Win32_Release.exe" },
+			{ L"assets.1.browser_download_url", base + L"Shareaza_2.8.0.0_x64_Release.exe" } };
+
+		Expect( IsOffered( newer, Installer( none ) ), false, "newer release with no assets" );
+		Expect( IsOffered( newer, Installer( unrelated ) ), false, "newer release with an unrelated asset only" );
+		Expect( IsOffered( newer, Installer( otherPlatform ) ), false, "newer release with the other platform's installer only" );
+		Expect( IsOffered( newer, Installer( both ) ), true, "newer release with this build's installer" );
+		Expect( IsOffered( VersionCompare::IsNewer( running, same ), Installer( both ) ), false, "same release with this build's installer" );
+		Expect( IsOffered( VersionCompare::IsNewer( running, earlier ), Installer( both ) ), false, "older release with this build's installer" );
+		Expect( IsOffered( newer, L"Shareaza_2.8.0.0_x64_Release.exe" ), false, "installer URL without a path" );
+		Expect( IsOffered( newer, L"https://example.org/" ), false, "installer URL ending in a slash" );
+	}
 
 	// Re-seeding a resumed update download with the official URL
 	using UpgradeAsset::ReseedURLs;
