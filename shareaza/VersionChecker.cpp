@@ -373,7 +373,8 @@ void CVersionChecker::ProcessResponse()
 		ClearVersionCheck();
 	}
 
-	if ( ! IsVersionNewer() )
+	// A release without this build's installer is not offered: there would be nothing to download
+	if ( ! UpgradeAsset::IsOffered( IsVersionNewer() != FALSE, (LPCTSTR)Settings.VersionCheck.UpgradeSources ) )
 	{
 		ClearVersionCheck();
 	}

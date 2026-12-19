@@ -5,6 +5,7 @@ on:
       paths:
         - shareaza/ReleaseNotes.h
         - shareaza/UpgradeAsset.h
+        - shareaza/VersionCompare.h
         - tests/release-notes/**
         - tests/run.sh
         - .github/workflows/release-notes-test.yml
@@ -14,6 +15,7 @@ on:
       paths:
         - shareaza/ReleaseNotes.h
         - shareaza/UpgradeAsset.h
+        - shareaza/VersionCompare.h
         - tests/release-notes/**
         - tests/run.sh
         - .github/workflows/release-notes-test.yml
