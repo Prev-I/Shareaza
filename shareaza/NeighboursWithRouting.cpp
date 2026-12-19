@@ -81,11 +81,13 @@ int CNeighboursWithRouting::Broadcast(CPacket* pPacket, CNeighbour* pExcept, BOO
 		if ( Settings.Gnutella1.EnableGGEP )
 		{
 			// Don't send GGEP packets if neighbour doesn't support them
-			bSend = ( bGGEP && pNeighbour->m_bGGEP );;
+			bSend = ! bGGEP || pNeighbour->m_bGGEP;
 		}
 
-		// If this isn't the neighbour the caller told us to avoid, and we've finished the handshake with it
-		if ( pNeighbour != pExcept && pNeighbour->m_nState == nrsConnected && bSend )
+		// If this isn't the neighbour the caller told us to avoid, we've finished the handshake with it,
+		// and it speaks the packet's protocol
+		if ( pNeighbour != pExcept && pNeighbour->m_nState == nrsConnected && bSend &&
+			 pNeighbour->m_nProtocol == pPacket->m_nProtocol )
 		{
 			// Send it the packet, and count one more packet was sent
 			if ( pNeighbour->Send( pPacket, FALSE, TRUE ) ) nCount++;
