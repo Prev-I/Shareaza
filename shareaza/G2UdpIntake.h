@@ -19,14 +19,15 @@
 // Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
 //
 
-// Which G2 hub lists the client takes in by datagram, and how often it answers hub-list and
-// discovery requests. Header-only and free of MFC, so tests/g2-udp-intake/ can build it with any
-// compiler. The caller passes in what it knows about the datagram.
+// Which G2 hub lists and query hits the client takes in by datagram, and how often it answers
+// hub-list and discovery requests. Header-only and free of MFC, so tests/g2-udp-intake/ can build
+// it with any compiler. The caller passes in what it knows about the datagram.
 
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <map>
 #include <set>
 
@@ -67,6 +68,39 @@ inline bool AcceptHubList(bool bFromLan, bool bAnswersBroadcast, bool bAnswersRe
 inline bool TakeHub(size_t nRead)
 {
 	return nRead < kHubsMax;
+}
+
+// Which query hits that came by datagram the client reads.
+
+const size_t	kGuidSize			= 16;	// bytes of a search GUID
+
+// The search GUID a /QH2 payload of nLength bytes ends with, after its hop count: a pointer to
+// its first byte, or 0 when the payload cannot hold both.
+inline const uint8_t* HitTrailer(const uint8_t* pPayload, size_t nLength)
+{
+	return nLength > kGuidSize ? pPayload + nLength - kGuidSize : nullptr;
+}
+
+enum class HitVerdict { Own, Forwarded, Busy, Drop };
+
+// How a query hit that came by datagram is handled: read for a search of this client, read and
+// passed on for a query this client forwarded for one of its leaves, or dropped unread. When it
+// is for neither but the client's search list could not be read in time (bSearchesBusy), it may
+// be for a search of this client: it is dropped unread too, as Busy, and counted apart.
+inline HitVerdict ClassifyUdpHit(bool bOwnSearch, bool bSearchesBusy, bool bForwardedForLeaf)
+{
+	if ( bOwnSearch )
+		return HitVerdict::Own;
+	if ( bForwardedForLeaf )
+		return HitVerdict::Forwarded;
+	return bSearchesBusy ? HitVerdict::Busy : HitVerdict::Drop;
+}
+
+// Whether the search GUID read from a /QH2 payload's children is the one it ends with. Both
+// point to kGuidSize bytes.
+inline bool SameSearch(const uint8_t* pTrailer, const uint8_t* pParsed)
+{
+	return std::memcmp( pTrailer, pParsed, kGuidSize ) == 0;
 }
 
 // The hosts whose answer to one broadcast discovery was taken: one list from each, from at most

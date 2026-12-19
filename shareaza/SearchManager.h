@@ -42,7 +42,7 @@ public:
 	void			OnGuessHint(const IN_ADDR& oAddress, WORD nPort);
 	void			OnGuessPong(const Hashes::Guid& oGUID, const IN_ADDR& oFrom, const G1Guess::PongItems& oItems);
 	G1Guess::HitVerdict	CheckGuessHit(const Hashes::Guid& oGUID, const IN_ADDR& oFrom);
-	bool			IsLocalSearch(const Hashes::Guid& oGUID);
+	bool			IsLocalSearch(const Hashes::Guid& oGUID, bool* pbBusy = NULL);
 
 protected:
 	typedef CList< CManagedSearch* > CSearchList;

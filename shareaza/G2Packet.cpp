@@ -1000,8 +1000,83 @@ BOOL CG2Packet::OnQueryAck(const SOCKADDR_IN* pHost)
 //////////////////////////////////////////////////////////////////////
 // CDatagrams HIT packet handler
 
+// How a query hit for oSearch that came by datagram is handled: G2UdpIntake::ClassifyUdpHit.
+// Needs Network.m_pSection.
+static G2UdpIntake::HitVerdict ClassifyHitSearch(const Hashes::Guid& oSearch)
+{
+	CNeighbour* pOrigin = NULL;
+	const bool bForwardedForLeaf = Network.QueryRoute->Lookup( oSearch, &pOrigin ) != NULL &&
+		pOrigin != NULL && pOrigin->m_nNodeType == ntLeaf && pOrigin->m_nProtocol == PROTOCOL_G2;
+	bool bBusy = false;
+	const bool bOwnSearch = SearchManager.IsLocalSearch( oSearch, &bBusy );
+	return G2UdpIntake::ClassifyUdpHit( bOwnSearch, bBusy, bForwardedForLeaf );
+}
+
+// Counts a query hit that is not read, with at most one debug line a minute.
+static void DropUdpHit(const SOCKADDR_IN* pHost)
+{
+	Statistics.Current.Gnutella2.Dropped++;
+
+	if ( theApp.IsLogDisabled( MSG_DEBUG ) )
+		return;
+
+	static Diag::RateLimiter oLimiter;
+	uint32_t nSuppressed = 0;
+	if ( oLimiter.Allow( GetTickCount64(), nSuppressed ) )
+		theApp.Message( MSG_DEBUG, _T("[G2] Ignored a query hit from %s (%u more not shown)"),
+			(LPCTSTR)HostToString( pHost ), nSuppressed );
+}
+
+// Counts and logs a query hit that eVerdict leaves unread, and says whether it does. A Busy hit
+// is counted apart from the G2 dropped statistic, with a debug line of its own at most once a
+// minute. Needs Network.m_pSection.
+static bool DropsHit(const SOCKADDR_IN* pHost, G2UdpIntake::HitVerdict eVerdict)
+{
+	switch ( eVerdict )
+	{
+	case G2UdpIntake::HitVerdict::Own:
+	case G2UdpIntake::HitVerdict::Forwarded:
+		return false;
+
+	case G2UdpIntake::HitVerdict::Busy:
+		{
+			static uint32_t nSkipped = 0;
+			++nSkipped;
+			static Diag::RateLimiter oLimiter;
+			uint32_t nSuppressed = 0;
+			if ( ! theApp.IsLogDisabled( MSG_DEBUG ) && oLimiter.Allow( GetTickCount64(), nSuppressed ) )
+				theApp.Message( MSG_DEBUG, _T("[G2] Skipped a query hit from %s: search list busy (%u so far)"),
+					(LPCTSTR)HostToString( pHost ), nSkipped );
+		}
+		return true;
+
+	case G2UdpIntake::HitVerdict::Drop:
+		break;
+	}
+	DropUdpHit( pHost );
+	return true;
+}
+
 BOOL CG2Packet::OnCommonHit(const SOCKADDR_IN* pHost)
 {
+	// A /QH2 is read only when ClassifyHitSearch takes the search GUID it ends with, and kept
+	// only when its children name the same search. Any other hit is classified by the search
+	// GUID read from it.
+	const bool bWrapped = IsType( G2_PACKET_HIT_WRAP ) != FALSE;
+	G2UdpIntake::HitVerdict eVerdict = G2UdpIntake::HitVerdict::Drop;
+	Hashes::Guid oTrailer;
+	if ( ! bWrapped )
+	{
+		if ( const uint8_t* pTrailer = G2UdpIntake::HitTrailer( m_pBuffer, m_nLength ) )
+		{
+			CopyMemory( &oTrailer[ 0 ], pTrailer, oTrailer.byteCount );
+			oTrailer.validate();
+			eVerdict = ClassifyHitSearch( oTrailer );
+		}
+		if ( DropsHit( pHost, eVerdict ) )
+			return TRUE;
+	}
+
 	int nHops = 0;
 	CQueryHit* pHits = CQueryHit::FromG2Packet( this, &nHops );
 
@@ -1011,6 +1086,16 @@ BOOL CG2Packet::OnCommonHit(const SOCKADDR_IN* pHost)
 		DEBUG_ONLY( Debug( _T("Malformed Hit") ) );
 		Statistics.Current.Gnutella2.Dropped++;
 		return FALSE;
+	}
+
+	if ( bWrapped )
+		eVerdict = ClassifyHitSearch( pHits->m_oSearchID );
+	else if ( ! G2UdpIntake::SameSearch( &oTrailer[ 0 ], &pHits->m_oSearchID[ 0 ] ) )
+		eVerdict = G2UdpIntake::HitVerdict::Drop;
+	if ( DropsHit( pHost, eVerdict ) )
+	{
+		pHits->Delete();
+		return TRUE;
 	}
 
 	// The sender IP of this hit should match the Node Address contained in the packet
@@ -1045,10 +1130,11 @@ BOOL CG2Packet::OnCommonHit(const SOCKADDR_IN* pHost)
 	{
 		Network.NodeRoute->Add( pHits->m_oClientID,(SOCKADDR*) pHost );
 
-		// Don't route exceeded hits
+		// Don't route exceeded hits. Hits for a query forwarded for a leaf are passed on whatever
+		// the search list says when it is read again.
 		if ( nHops <= (int)Settings.Gnutella1.MaximumTTL )
 		{
-			if ( SearchManager.OnQueryHits( pHits ) )
+			if ( eVerdict == G2UdpIntake::HitVerdict::Forwarded || SearchManager.OnQueryHits( pHits ) )
 				Network.RouteHits( pHits, this );
 			else
 				bSolicited = true;	// Hits of a search of this client

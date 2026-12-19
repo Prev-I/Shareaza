@@ -404,12 +404,17 @@ BOOL CSearchManager::OnQueryHits(const CQueryHit* pHits)
 	return TRUE;
 }
 
-// True if a search of this client owns the GUID. False when the lock is not free within 100 ms.
-bool CSearchManager::IsLocalSearch(const Hashes::Guid& oGUID)
+// True if a search of this client owns the GUID. False when the lock is not free within 100 ms,
+// and then *pbBusy, when given, is set to true.
+bool CSearchManager::IsLocalSearch(const Hashes::Guid& oGUID, bool* pbBusy)
 {
 	CSingleLock oLock( &m_pSection );
 	if ( ! oLock.Lock( 100 ) )
+	{
+		if ( pbBusy )
+			*pbBusy = true;
 		return false;
+	}
 
 	return ! ! Find( oGUID );
 }

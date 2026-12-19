@@ -22,7 +22,8 @@
 // Tests shareaza/G2UdpIntake.h. The expected values are literals: the 60-second window, the
 // 100-hub cap, the answer limits of 4 per address and 32 in all, and the 8 hosts taken per
 // broadcast are the header's documented constants, and each case below is worked out by hand
-// from them.
+// from them. The query hit payloads follow the /QH2 layout: child packets, the end-of-children
+// byte, one hop-count byte, then the 16-byte search GUID; the GUIDs are made-up byte patterns.
 
 #include "G2UdpIntake.h"
 
@@ -142,6 +143,61 @@ static void TestWrap()
 	Check( oLimit.Admit( 0xC0000201u, 0x0000002Cu ), "and ends 60 s after it started" );
 }
 
+static const uint8_t g_oGuidA[ 16 ] =
+	{ 0xA0, 0xA1, 0xA2, 0xA3, 0xA4, 0xA5, 0xA6, 0xA7, 0xA8, 0xA9, 0xAA, 0xAB, 0xAC, 0xAD, 0xAE, 0xAF };
+
+static bool BytesAre(const uint8_t* p, const uint8_t (&oExpected)[ 16 ])
+{
+	for ( size_t i = 0; i < 16; ++i )
+		if ( p[ i ] != oExpected[ i ] )
+			return false;
+	return true;
+}
+
+static void TestHitTrailer()
+{
+	// Two bytes of child packets, the end-of-children byte, the hop count 0x02, then the GUID:
+	// 20 bytes in all.
+	uint8_t oHit[ 20 ] = { 0x11, 0x22, 0x00, 0x02 };
+	for ( size_t i = 0; i < 16; ++i )
+		oHit[ 4 + i ] = g_oGuidA[ i ];
+	const uint8_t* pGuid = HitTrailer( oHit, sizeof( oHit ) );
+	Check( pGuid == oHit + 4, "the GUID starts 16 bytes before the end" );
+	Check( pGuid != nullptr && BytesAre( pGuid, g_oGuidA ), "the GUID is the last 16 bytes" );
+
+	// The shortest payload that holds both: the hop count and the GUID.
+	uint8_t oShort[ 17 ] = { 0x01 };
+	for ( size_t i = 0; i < 16; ++i )
+		oShort[ 1 + i ] = g_oGuidA[ i ];
+	Check( HitTrailer( oShort, 17 ) == oShort + 1, "17 bytes hold a hop count and a GUID" );
+	Check( HitTrailer( oShort + 1, 16 ) == nullptr, "16 bytes hold no hop count: no GUID" );
+	Check( HitTrailer( oShort, 1 ) == nullptr, "one byte holds no GUID" );
+	Check( HitTrailer( oShort, 0 ) == nullptr, "an empty payload holds no GUID" );
+}
+
+static void TestClassifyUdpHit()
+{
+	Check( ClassifyUdpHit( true, false, false ) == HitVerdict::Own, "a hit for a search of this client is its own" );
+	Check( ClassifyUdpHit( false, false, true ) == HitVerdict::Forwarded, "a hit for a leaf's query is passed on" );
+	Check( ClassifyUdpHit( true, false, true ) == HitVerdict::Own, "a search of this client comes first" );
+	Check( ClassifyUdpHit( false, false, false ) == HitVerdict::Drop, "any other hit is dropped" );
+	Check( ClassifyUdpHit( false, true, false ) == HitVerdict::Busy, "a hit read while the search list is busy is set apart" );
+	Check( ClassifyUdpHit( false, true, true ) == HitVerdict::Forwarded, "a leaf's query is passed on while the list is busy" );
+}
+
+static void TestSameSearch()
+{
+	uint8_t oGuidB[ 16 ];
+	for ( size_t i = 0; i < 16; ++i )
+		oGuidB[ i ] = g_oGuidA[ i ];
+	Check( SameSearch( g_oGuidA, oGuidB ), "the same GUID names the same search" );
+	oGuidB[ 0 ] ^= 0x01;
+	Check( ! SameSearch( g_oGuidA, oGuidB ), "a GUID that differs in its first byte does not" );
+	oGuidB[ 0 ] ^= 0x01;
+	oGuidB[ 15 ] ^= 0x80;
+	Check( ! SameSearch( g_oGuidA, oGuidB ), "nor one that differs in its last byte" );
+}
+
 int main()
 {
 	TestAnswers();
@@ -153,6 +209,9 @@ int main()
 	TestTotal();
 	TestRefusedCountsNothing();
 	TestWrap();
+	TestHitTrailer();
+	TestClassifyUdpHit();
+	TestSameSearch();
 	if ( g_nFailed )
 	{
 		std::printf( "g2 udp intake: %d of %d checks failed\n", g_nFailed, g_nChecks );
