@@ -19,9 +19,10 @@
 // Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
 //
 
-// Which G2 hub lists and query hits the client takes in by datagram, and how often it answers
-// hub-list and discovery requests. Header-only and free of MFC, so tests/g2-udp-intake/ can build
-// it with any compiler. The caller passes in what it knows about the datagram.
+// Which G2 hub lists, query hits and query acknowledgements the client takes in by datagram, and
+// how often it answers hub-list and discovery requests. Header-only and free of MFC, so
+// tests/g2-udp-intake/ can build it with any compiler. The caller passes in what it knows about
+// the datagram.
 
 #pragma once
 
@@ -65,6 +66,7 @@ inline bool AcceptHubList(bool bFromLan, bool bAnswersBroadcast, bool bAnswersRe
 }
 
 // Whether the hub that follows nRead others in a hub list that came by datagram is read.
+// CSearchManager::OnQueryAck takes as many hosts from one query acknowledgement.
 inline bool TakeHub(size_t nRead)
 {
 	return nRead < kHubsMax;
@@ -101,6 +103,20 @@ inline HitVerdict ClassifyUdpHit(bool bOwnSearch, bool bSearchesBusy, bool bForw
 inline bool SameSearch(const uint8_t* pTrailer, const uint8_t* pParsed)
 {
 	return std::memcmp( pTrailer, pParsed, kGuidSize ) == 0;
+}
+
+// Which query acknowledgements that came by datagram the client reads.
+
+enum class AckVerdict { Own, Relay, Drop };
+
+// How a query acknowledgement that came by datagram is handled: read when it answers a search of
+// this client (bOwnSearch) and its sender has a query or a query key request of this client
+// waiting for an answer, passed on unread to the leaf whose query it answers, or dropped.
+inline AckVerdict AcceptQueryAck(bool bAckPending, bool bOwnSearch, bool bForwardedForLeaf)
+{
+	if ( bAckPending && bOwnSearch )
+		return AckVerdict::Own;
+	return bForwardedForLeaf ? AckVerdict::Relay : AckVerdict::Drop;
 }
 
 // The hosts whose answer to one broadcast discovery was taken: one list from each, from at most

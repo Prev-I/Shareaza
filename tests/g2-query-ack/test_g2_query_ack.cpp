@@ -70,10 +70,24 @@ static void TestRetryHolds()
 	Check( RetryHolds( 0xFFFFFFFFu, 0xFFFFFF00u, kRetryCap ), "the hour holds at the end of the clock" );
 }
 
+static void TestRetryNamesHost()
+{
+	const uint32_t a = 0xC0000201u, b = 0xC0000202u;
+	Check( RetryNamesHost( true, true, b, a ), "a neighbour's acknowledgement names a host an answer is awaited from" );
+	Check( RetryNamesHost( true, true, a, a ), "the neighbour itself too, when an answer from it is awaited" );
+	Check( ! RetryNamesHost( true, false, b, a ), "but no host from which no answer is awaited" );
+	Check( ! RetryNamesHost( true, false, a, a ), "not even the neighbour itself" );
+	Check( RetryNamesHost( false, false, a, a ), "with no delivering neighbour, it names its sender" );
+	Check( ! RetryNamesHost( false, true, b, a ), "but never another host, even one an answer is awaited from" );
+	Check( ! RetryNamesHost( false, false, a, 0 ), "nor any host when its sender has no IPv4 address" );
+	Check( ! RetryNamesHost( true, true, 0, a ), "an acknowledgement without an address names nobody" );
+}
+
 int main()
 {
 	TestRetryUntil();
 	TestRetryHolds();
+	TestRetryNamesHost();
 	if ( g_nFailed )
 	{
 		std::printf( "g2 query ack: %d of %d checks failed\n", g_nFailed, g_nChecks );

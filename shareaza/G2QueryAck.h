@@ -19,9 +19,9 @@
 // Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
 //
 
-// How long a G2 query acknowledgement makes the client wait before it queries a host again.
-// Header-only and free of MFC, so tests/g2-query-ack/ can build it with any compiler. Times are
-// seconds since 1970 in 32 bits, as the client keeps them.
+// How long a G2 query acknowledgement makes the client wait before it queries a host again, and
+// which host that wait applies to. Header-only and free of MFC, so tests/g2-query-ack/ can build
+// it with any compiler. Times are seconds since 1970 in 32 bits, as the client keeps them.
 
 #pragma once
 
@@ -47,6 +47,18 @@ inline uint32_t RetryUntil(uint32_t tNow, uint32_t tCurrent, uint32_t nRetryAfte
 	if ( tUntil > tLast )
 		tUntil = tLast;
 	return tUntil > UINT32_MAX ? UINT32_MAX : uint32_t( tUntil );
+}
+
+// Whether the retry time of an acknowledgement goes to the cached host at nFromIPv4 (0: none).
+// When a G2 neighbour delivered it, it names that host only when bAnswerAwaited, an answer from
+// that host to this client is awaited; with no delivering neighbour, it names only its sender, at
+// nSenderIPv4 (0: no IPv4 address).
+inline bool RetryNamesHost(bool bFromNeighbour, bool bAnswerAwaited, uint32_t nFromIPv4,
+	uint32_t nSenderIPv4)
+{
+	if ( nFromIPv4 == 0 )
+		return false;
+	return bFromNeighbour ? bAnswerAwaited : nFromIPv4 == nSenderIPv4;
 }
 
 // Whether a stored retry time tRetryAfter (0: none) still keeps a host from being queried at tNow:

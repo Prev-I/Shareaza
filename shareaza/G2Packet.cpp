@@ -963,35 +963,89 @@ BOOL CG2Packet::OnQuery(const SOCKADDR* pHost)
 //////////////////////////////////////////////////////////////////////
 // CDatagrams QUERY ACK packet handler
 
+// The leaf a query with oSearch was forwarded for, or none. Needs Network.m_pSection.
+static CNeighbour* LeafFor(const Hashes::Guid& oSearch)
+{
+	CNeighbour* pOrigin = NULL;
+	if ( Network.QueryRoute->Lookup( oSearch, &pOrigin ) && pOrigin != NULL &&
+		pOrigin->m_nNodeType == ntLeaf && pOrigin->m_nProtocol == PROTOCOL_G2 )
+		return pOrigin;
+	return NULL;
+}
+
+// Counts a query hit or acknowledgement, pszWhat, that is not read, with at most one debug line
+// a minute for both.
+static void DropUdp(const SOCKADDR_IN* pHost, LPCTSTR pszWhat)
+{
+	Statistics.Current.Gnutella2.Dropped++;
+
+	if ( theApp.IsLogDisabled( MSG_DEBUG ) )
+		return;
+
+	static Diag::RateLimiter oLimiter;
+	uint32_t nSuppressed = 0;
+	if ( oLimiter.Allow( GetTickCount64(), nSuppressed ) )
+		theApp.Message( MSG_DEBUG, _T("[G2] Ignored a %s from %s (%u more not shown)"),
+			pszWhat, (LPCTSTR)HostToString( pHost ), nSuppressed );
+}
+
+// Reads the search GUID that follows the children of a query acknowledgement, then moves the
+// packet back to its start. False when there is none.
+static bool PeekAckSearch(CG2Packet* pPacket, Hashes::Guid& oGUID)
+{
+	if ( ! pPacket->m_bCompound )
+		return false;
+
+	pPacket->m_nPosition = 0;
+	pPacket->SkipCompound();
+	const bool bFound = pPacket->GetRemaining() >= oGUID.byteCount;
+	if ( bFound )
+		pPacket->Read( oGUID );
+	pPacket->m_nPosition = 0;
+	return bFound;
+}
+
+// A query acknowledgement is read, passed on or dropped as G2UdpIntake::AcceptQueryAck says.
 BOOL CG2Packet::OnQueryAck(const SOCKADDR_IN* pHost)
 {
+	Hashes::Guid oGUID;
+	if ( ! PeekAckSearch( this, oGUID ) )
 	{
-		CQuickLock oLock( HostCache.Gnutella2.m_pSection );
-
-		CHostCacheHostPtr pCache = HostCache.Gnutella2.Add( &pHost->sin_addr, htons( pHost->sin_port ) );
-		if ( pCache ) pCache->m_tAck = pCache->m_nFailures = 0;
+		DropUdp( pHost, _T("query acknowledgement") );
+		return TRUE;
 	}
 
-	Hashes::Guid oGUID;
-
-	if ( SearchManager.OnQueryAck( this, (SOCKADDR*) pHost, oGUID ) )
+	bool bAckPending = false;
 	{
-		CNeighbour* pNeighbour = NULL;
-		SOCKADDR_IN pEndpoint;
+		CQuickLock oLock( HostCache.Gnutella2.m_pSection );
+		CHostCacheHostPtr pCache = HostCache.Gnutella2.Find( &pHost->sin_addr );
+		bAckPending = pCache && pCache->m_tAck != 0;
+	}
 
-		if ( Network.QueryRoute->Lookup( oGUID, &pNeighbour, &pEndpoint ) )
+	// TODO: Add a "FR" from tag
+	CNeighbour* pLeaf = LeafFor( oGUID );
+
+	switch ( G2UdpIntake::AcceptQueryAck( bAckPending, bAckPending && SearchManager.IsLocalSearch( oGUID ), pLeaf != NULL ) )
+	{
+	case G2UdpIntake::AckVerdict::Own:
 		{
-			// TODO: Add a "FR" from tag
-
-			if ( pNeighbour != NULL && pNeighbour->m_nNodeType == ntLeaf )
+			CQuickLock oLock( HostCache.Gnutella2.m_pSection );
+			if ( CHostCacheHostPtr pCache = HostCache.Gnutella2.Find( &pHost->sin_addr ) )
 			{
-				pNeighbour->Send( this, FALSE, FALSE );
-			}
-			else
-			{
-				// Don't route it on via UDP
+				HostCache.Gnutella2.Update( pCache, htons( pHost->sin_port ) );
+				pCache->m_tAck = pCache->m_nFailures = 0;
 			}
 		}
+		SearchManager.OnQueryAck( this, (SOCKADDR*) pHost, NULL, oGUID );
+		break;
+
+	case G2UdpIntake::AckVerdict::Relay:
+		pLeaf->Send( this, FALSE, FALSE );
+		break;
+
+	case G2UdpIntake::AckVerdict::Drop:
+		DropUdp( pHost, _T("query acknowledgement") );
+		break;
 	}
 
 	return TRUE;
@@ -1004,27 +1058,9 @@ BOOL CG2Packet::OnQueryAck(const SOCKADDR_IN* pHost)
 // Needs Network.m_pSection.
 static G2UdpIntake::HitVerdict ClassifyHitSearch(const Hashes::Guid& oSearch)
 {
-	CNeighbour* pOrigin = NULL;
-	const bool bForwardedForLeaf = Network.QueryRoute->Lookup( oSearch, &pOrigin ) != NULL &&
-		pOrigin != NULL && pOrigin->m_nNodeType == ntLeaf && pOrigin->m_nProtocol == PROTOCOL_G2;
 	bool bBusy = false;
 	const bool bOwnSearch = SearchManager.IsLocalSearch( oSearch, &bBusy );
-	return G2UdpIntake::ClassifyUdpHit( bOwnSearch, bBusy, bForwardedForLeaf );
-}
-
-// Counts a query hit that is not read, with at most one debug line a minute.
-static void DropUdpHit(const SOCKADDR_IN* pHost)
-{
-	Statistics.Current.Gnutella2.Dropped++;
-
-	if ( theApp.IsLogDisabled( MSG_DEBUG ) )
-		return;
-
-	static Diag::RateLimiter oLimiter;
-	uint32_t nSuppressed = 0;
-	if ( oLimiter.Allow( GetTickCount64(), nSuppressed ) )
-		theApp.Message( MSG_DEBUG, _T("[G2] Ignored a query hit from %s (%u more not shown)"),
-			(LPCTSTR)HostToString( pHost ), nSuppressed );
+	return G2UdpIntake::ClassifyUdpHit( bOwnSearch, bBusy, LeafFor( oSearch ) != NULL );
 }
 
 // Counts and logs a query hit that eVerdict leaves unread, and says whether it does. A Busy hit
@@ -1053,7 +1089,7 @@ static bool DropsHit(const SOCKADDR_IN* pHost, G2UdpIntake::HitVerdict eVerdict)
 	case G2UdpIntake::HitVerdict::Drop:
 		break;
 	}
-	DropUdpHit( pHost );
+	DropUdp( pHost, _T("query hit") );
 	return true;
 }
 

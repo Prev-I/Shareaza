@@ -24,6 +24,7 @@
 #include "ManagedSearch.h"
 #include "G1Guess.h"
 
+class CG2Neighbour;
 class CG2Packet;
 class CQueryHit;
 
@@ -35,7 +36,7 @@ public:
 	~CSearchManager();
 
 	void			OnRun();
-	BOOL			OnQueryAck(CG2Packet* pPacket, const SOCKADDR* pAddress, Hashes::Guid& oGUID);
+	BOOL			OnQueryAck(CG2Packet* pPacket, const SOCKADDR* pAddress, CG2Neighbour* pSender, Hashes::Guid& oGUID);
 	BOOL			OnQueryHits(const CQueryHit* pHits);
 	WORD			OnQueryStatusRequest(const Hashes::Guid& oGUID);
 	void			OnGuessHost(const IN_ADDR& oAddress, WORD nPort, BYTE nVersion);

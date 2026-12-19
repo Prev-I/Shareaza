@@ -198,6 +198,23 @@ static void TestSameSearch()
 	Check( ! SameSearch( g_oGuidA, oGuidB ), "nor one that differs in its last byte" );
 }
 
+static void TestAcceptQueryAck()
+{
+	Check( AcceptQueryAck( true, true, false ) == AckVerdict::Own,
+		"an answer to a search of this client from a host it waits for is read" );
+	Check( AcceptQueryAck( true, true, true ) == AckVerdict::Own, "a search of this client comes first" );
+	Check( AcceptQueryAck( false, false, true ) == AckVerdict::Relay, "one for a leaf's query is passed on unread" );
+	Check( AcceptQueryAck( true, false, true ) == AckVerdict::Relay,
+		"even from a host the client waits for" );
+	Check( AcceptQueryAck( false, true, true ) == AckVerdict::Relay,
+		"and when the host is not waited for, though the search is of this client" );
+	Check( AcceptQueryAck( true, false, false ) == AckVerdict::Drop,
+		"an answer to no search of this client is dropped, even from a host it waits for" );
+	Check( AcceptQueryAck( false, true, false ) == AckVerdict::Drop,
+		"an answer to a search of this client from a host it does not wait for is dropped" );
+	Check( AcceptQueryAck( false, false, false ) == AckVerdict::Drop, "any other acknowledgement is dropped" );
+}
+
 int main()
 {
 	TestAnswers();
@@ -212,6 +229,7 @@ int main()
 	TestHitTrailer();
 	TestClassifyUdpHit();
 	TestSameSearch();
+	TestAcceptQueryAck();
 	if ( g_nFailed )
 	{
 		std::printf( "g2 udp intake: %d of %d checks failed\n", g_nFailed, g_nChecks );
