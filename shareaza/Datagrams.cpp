@@ -447,12 +447,15 @@ BOOL CDatagrams::Send(const SOCKADDR_IN* pHost, CPacket* pPacket, BOOL bRelease,
 			;
 		}
 
+		// Only G1 reports a refused datagram. The other protocols' callers are not ready for it.
+		const bool bReportRefused = ( pPacket->m_nProtocol == PROTOCOL_G1 );
+
 		pPacket->SmartDump( pHost, TRUE, TRUE );
 		if ( bRelease ) pPacket->Release();
 
-		CNetwork::SendTo( m_hSocket[ 0 ], (LPSTR)pBuffer.m_pBuffer, pBuffer.m_nLength, pHost );
+		const int nSent = CNetwork::SendTo( m_hSocket[ 0 ], (LPSTR)pBuffer.m_pBuffer, pBuffer.m_nLength, pHost );
 
-		return TRUE;
+		return ! bReportRefused || nSent != SOCKET_ERROR;
 	}
 
 	// Gnutella 2 uses SGP-powered datagrams
@@ -559,12 +562,15 @@ BOOL CDatagrams::Send(const SOCKADDR_IN6* pHost, CPacket* pPacket, BOOL bRelease
 			;
 		}
 
+		// Only G1 reports a refused datagram. The other protocols' callers are not ready for it.
+		const bool bReportRefused = ( pPacket->m_nProtocol == PROTOCOL_G1 );
+
 		pPacket->SmartDump( pHost, TRUE, TRUE );
 		if ( bRelease ) pPacket->Release();
 
-		CNetwork::SendTo( m_hSocketIPv6, (LPSTR)pBuffer.m_pBuffer, pBuffer.m_nLength, pHost );
+		const int nSent = CNetwork::SendTo( m_hSocketIPv6, (LPSTR)pBuffer.m_pBuffer, pBuffer.m_nLength, pHost );
 
-		return TRUE;
+		return ! bReportRefused || nSent != SOCKET_ERROR;
 	}
 
 	// Gnutella 2 uses SGP-powered datagrams
