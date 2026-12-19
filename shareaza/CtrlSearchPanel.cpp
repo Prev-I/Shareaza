@@ -269,7 +269,8 @@ void CSearchPanel::ShowStatus(BOOL bStarted, BOOL bSearching, DWORD nFiles, DWOR
 	LoadString( strCaption, bStarted ? IDS_SEARCH_PANEL_STOP : IDS_SEARCH_PANEL_CLEAR );
 	m_boxSearch.m_wndStop.SetText( strCaption );
 
-	m_boxResults.Update( bStarted, nFiles, nHits, nHubs, nLeaves, bG1, nG1Ultrapeers );
+	// The box's "searching" means started; the G1 line also needs queries to go out
+	m_boxResults.Update( bStarted, nFiles, nHits, nHubs, nLeaves, bG1 && bSearching, nG1Ultrapeers );
 }
 
 void CSearchPanel::OnSchemaChange()
@@ -1086,7 +1087,7 @@ void CSearchResultsBox::OnPaint()
 
 	DrawText( pDC, BOX_MARGIN + 8, BOX_MARGIN + 14, ETO_CLIPPED, strText );
 
-	// Only while G1 is on and the search may use it, so that 0 means nobody was reached yet
+	// Only while G1 queries may go out, so that 0 means nobody was reached yet
 	if ( m_bActive && m_bG1 )
 	{
 		LoadString( strFormat, IDS_SEARCH_PANEL_RESULTS_G1 );

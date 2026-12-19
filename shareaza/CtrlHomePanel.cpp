@@ -1278,16 +1278,18 @@ void CHomeConnectionBox::Update()
 				m_pDocument->ShowGroup( nBase + 2, nCount[ nProtocol ][ ntNode ] != 0 );
 			}
 		}
+		else if ( bConnected )
+		{
+			// A disabled network keeps its row and says so. Each group is set
+			// once, since every change of visibility lays the box out again.
+			m_pDocument->ShowGroup( nBase, TRUE );
+			m_pDocument->ShowGroupRange( nBase + 1, nBase + 5, FALSE );
+			m_pDocument->ShowGroup( nBase + 6, TRUE );
+			m_pDocument->ShowGroupRange( nBase + 7, nBase + 9, FALSE );
+		}
 		else
 		{
 			m_pDocument->ShowGroupRange( nBase, nBase + 9, FALSE );
-
-			// While connected, a disabled network keeps its row and says so
-			if ( bConnected )
-			{
-				m_pDocument->ShowGroup( nBase, TRUE );
-				m_pDocument->ShowGroup( nBase + 6, TRUE );
-			}
 		}
 	}
 
