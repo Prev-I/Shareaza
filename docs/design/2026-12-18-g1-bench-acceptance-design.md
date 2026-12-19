@@ -21,7 +21,7 @@ draft.
 | Question | Decision |
 |---|---|
 | Measure | The per-query ratio of distinct responding hosts, Shareaza / gtk-gnutella. Files, time to first hit and empty searches are reported, not decisive. |
-| Change | Candidate ratio less baseline ratio, per query, both rounded to two decimals. |
+| Change | Candidate ratio less baseline ratio, per query, both rounded half up to two decimals. |
 | Tolerance | A median change below -0.15 is a regression; -0.15 itself passes. |
 | Minimum sample | 8 queries with a hosts ratio in both sessions. |
 | Valid pair | Complete captures, same spacing, same `--setting` lines, same gtk-gnutella version, and both sessions pass the pacing check. |
@@ -44,9 +44,9 @@ Why these:
   network, move a mean a lot and a median little.
 - **8 queries.** The baseline's clean slots gave 9 queries with a ratio. 8 is reachable with
   the current query list, and a median of fewer moves with a single query.
-- **Two decimals before the change.** The tolerance is compared on the same rounded values the
-  report shows, so a drop that prints as -0.15 passes. A median of an even number of changes
-  can fall between two hundredths; it is shown with three decimals.
+- **Two decimals, rounded half up, before the change.** The tolerance is compared on the same
+  rounded values the report shows, so a drop that prints as -0.15 passes. A median of an even
+  number of changes can fall between two hundredths; it is shown with three decimals.
 - **The candidate first on a rerun.** The second session of a pair runs later in the day, and the
   network drifts. Running the candidate first on a rerun spreads that drift over both builds.
 - **`--setting` apart from `--note`.** The baseline's notes name the session and its time and
