@@ -1431,6 +1431,9 @@
     <ClInclude Include="HostCache.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="HostCacheLoad.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="HttpRequest.h">
       <Filter>Header Files</Filter>
     </ClInclude>

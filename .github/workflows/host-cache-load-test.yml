@@ -1,0 +1,34 @@
+name: Host cache load test
+
+on:
+    pull_request:
+      paths:
+        - shareaza/HostCacheLoad.h
+        - tests/host-cache-load/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/host-cache-load-test.yml
+    push:
+      branches:
+        - main
+      paths:
+        - shareaza/HostCacheLoad.h
+        - tests/host-cache-load/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/host-cache-load-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    host-cache-load:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Build and run the host-cache-load test
+            run: bash tests/run.sh host-cache-load

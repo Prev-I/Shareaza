@@ -50,6 +50,7 @@ Most tests are one C++ file that compiles client headers with g++ and runs.
 | `g1-trace` | C++14 | no | | `g1-trace-test.yml` |
 | `g1-udp-intake` | C++14 | yes | | `g1-udp-intake-test.yml` |
 | `ggep-read` | C++14 | yes | | `ggep-read-test.yml` |
+| `host-cache-load` | C++14 | yes | | `host-cache-load-test.yml` |
 | `inflate-bound` | C++14 | yes | one binary per `tests/inflate-bound/test_*.cpp`, each linked to the bundled zlib, built with ASan and UBSan | `inflate-bound-test.yml` |
 | `ip-lists` | C++14 | yes | three test files, then `python3 -I tests/ip-lists/check_shipped_guids.py`, which reads the git history and needs a full clone | `ip-lists-test.yml` |
 | `job-queue` | C++14 | yes | | `job-queue-test.yml` |
