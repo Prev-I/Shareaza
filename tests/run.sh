@@ -15,8 +15,8 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 TESTS=(
 	bzip-bound cobs collection-kind diagnostics discovery-count g1-extension g1-guess g1-search g1-trace g1-udp-intake g2-hit-address ggep-read
-	host-cache-load inflate-bound ip-lists job-queue neighbour-broadcast packet-grow push-limit query-hash receive-budget release-notes
-	source-network string-search thread-slot version-check xml-char geoip encoding lang-po packaging g1-bench registry docs
+	host-cache-load inflate-bound ip-lists job-queue neighbour-broadcast packet-grow push-limit query-hash reachability receive-budget
+	release-notes source-network string-search thread-slot version-check xml-char geoip encoding lang-po packaging g1-bench registry docs
 )
 
 BIN="$(mktemp -d)"
@@ -56,6 +56,7 @@ test_neighbour-broadcast() { cxx c++14 trap tests/neighbour-broadcast/test_neigh
 test_push-limit()     { cxx c++14 trap tests/push-limit/test_push_limit.cpp; }
 test_packet-grow()    { cxx c++14 trap tests/packet-grow/test_packet_grow.cpp; }
 test_query-hash()     { cxx c++14 trap tests/query-hash/test_query_hash.cpp; }
+test_reachability()  { cxx c++14 trap tests/reachability/test_reachability.cpp; }
 test_receive-budget() { cxx c++14 plain tests/receive-budget/test_receive_budget.cpp; }
 test_source-network() { cxx c++14 trap tests/source-network/test_source_network.cpp; }
 test_string-search()  { cxx c++14 trap tests/string-search/test_string_search.cpp; }
