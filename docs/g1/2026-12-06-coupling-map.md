@@ -3,6 +3,11 @@
 Date: 2026-12-06, refreshed 2026-12-18. Base: `main` at 44c1ce2ec, which holds GUESS (#201, #202).
 Paths are under `shareaza/` unless noted.
 
+**Status, 2026-12-19.** Ranks 1, 2, 5 and 6 are done: rank 1 in #204 (the `G1Search::NextQuery`
+core) and #208 (`ExecuteG1Neighbour`), rank 2 in #205, rank 5 in #207 and rank 6 in #206. Ranks 3
+and 4 are deferred. The rest of this map still describes 44c1ce2ec, before those pull requests:
+its line references and counts are at that commit.
+
 ## Why
 
 The goal is a Shareaza that is a good Gnutella 1 (G1) leaf. The owner chose not to refactor the
@@ -73,10 +78,10 @@ has only 6, but `CManagedSearch::ExecuteNeighbours` holds the whole G1 query ste
 ### 4. Shared mutable state
 
 - **Route caches.** `Network.QueryRoute` and `Network.NodeRoute` hold G1 and G2 entries. Dropping
-  any neighbour clears both (`NeighboursBase.cpp:301-302`).
-- **The QRP master table.** `QueryHashMaster` merges the local library with every leaf table of
-  any network (`QueryHashMaster.cpp:72-95`, `121-151`). A G1 leaf sends it to its ultrapeers
-  (`Neighbour.cpp:308-322`).
+  a neighbour removes that neighbour's routes from both (`NeighboursBase.cpp:301-302`).
+- **The QRP master table.** `QueryHashMaster` merges the local library, the shared downloads and
+  every leaf table of any network (`QueryHashMaster.cpp:72-95`, `121-169`). A G1 leaf sends it to
+  its ultrapeers (`Neighbour.cpp:308-322`).
 - **`CNeighbour::m_tLastQuery`.** This is the per-neighbour query time behind
   `Gnutella1.QueryThrottle`, a base-class field that the G1 step reads (`ManagedSearch.cpp:314`).
   A local send writes it (`Neighbour.cpp:260-261`).
@@ -86,10 +91,11 @@ has only 6, but `CManagedSearch::ExecuteNeighbours` holds the whole G1 query ste
   network the window shows (`WndSearch.cpp:762`). The G1 step reads it as its result cap
   (`ManagedSearch.cpp:351`), and so does the GUESS step (`ManagedSearch.cpp:563`).
 - **`CQuerySearch::m_oGUID`.** A search has one GUID for every network. The G1 query
-  (`QuerySearch.cpp:108`) and the G2 query (`QuerySearch.cpp:483`) carry it, and the eD2k and
-  DC++ branches store it as `SearchManager.m_oLastSearch` (`ManagedSearch.cpp:417`, `421`). OOB
-  needs a G1 query GUID that carries the leaf's address, and GUESS already gives its query a GUID
-  of its own. OOB decides whether G1 queries get a separate GUID.
+  (`QuerySearch.cpp:108`) and the G2 query (`QuerySearch.cpp:483`) carry it. Only a successful
+  DC++ search, or a successful eD2k search that carries no eD2k hash, stores it as
+  `SearchManager.m_oLastSearch` (`ManagedSearch.cpp:417`, `421`). OOB needs a G1 query GUID that
+  carries the leaf's address, and GUESS already gives its query a GUID of its own. OOB decides
+  whether G1 queries get a separate GUID.
 - **`CQuerySearch::m_bAndG1`.** The G2 branch writes it and the G1 send reads it (rank 2).
 - **The host cache file.** All lists live in one `HostCache.dat` (`HostCache.cpp:186-211`).
 
@@ -153,14 +159,14 @@ part of `CManagedSearch`, beside the GUESS members (`m_oGuessGUID`, `m_oGuess`, 
 **Behaviour risks.**
 
 - The throttle runs first, then the TTL rule, and the order decides what is sent. A G1
-  neighbour that passes the throttle is still skipped at its TTL cap or at
+  neighbour that passes the throttle is still skipped on a repeat query: at its TTL cap or at
   `Gnutella.MaxResults` (`ManagedSearch.cpp:348-353`), or as a known host without
-  `X-Ext-Probes` (`ManagedSearch.cpp:362-364`). A skipped neighbour does not count in `nCount`
-  (`ManagedSearch.cpp:430`). `nCount` decides `bSuccess`, which raises `m_nQueryCount` and ends
-  the `SearchManager::OnRun` pass (`SearchManager.cpp:175-180`). The search window stops the
-  search when `m_nQueryCount` passes its start value plus `Gnutella2.QueryLimit`
-  (`WndSearch.cpp:701`, `878-883`), so a change in how often G1 passes succeed changes how long a
-  search runs.
+  `X-Ext-Probes` (`ManagedSearch.cpp:362-364`). The result cap does not stop the first query to
+  an ultrapeer. A skipped neighbour does not count in `nCount` (`ManagedSearch.cpp:430`).
+  `nCount` decides `bSuccess`, which raises `m_nQueryCount` and ends the `SearchManager::OnRun`
+  pass (`SearchManager.cpp:175-180`). The search window stops the search when `m_nQueryCount`
+  passes its start value plus `Gnutella2.QueryLimit` (`WndSearch.cpp:701`, `878-883`), so a
+  change in how often G1 passes succeed changes how long a search runs.
 - The TTL is recorded before the send. `m_pG1Nodes` is updated before `ToG1Packet` runs
   (`ManagedSearch.cpp:370-371`), and the neighbour counts in `nCount` whatever `SendQuery`
   returns (`ManagedSearch.cpp:402`, `430`). While `m_bAndG1` is false, `CG1Neighbour::SendQuery`
@@ -256,9 +262,11 @@ new registry values (inferred from how `CSettings` loads only the settings that 
 The `SmartUpgrade` block runs once per upgrade. An older build resets a newer `SmartVersion` to 1
 (`Settings.cpp:872-873`), so after a downgrade, the next upgrade copies the G1 values again.
 
-**Proof.** Code reading (question 5), because the G1-only bench runs no G2 code, and one upgrade
-check. Set `Gnutella1.PingFlood` to a value other than the default, and upgrade.
-`Gnutella2.PingFlood` must then have that value.
+**Proof.** Code reading (question 5), because a G1-only bench runs no G2 code while nothing is
+downloading, and one upgrade check. Set `Gnutella1.PingFlood` to a value other than the default,
+and upgrade. `Gnutella2.PingFlood` must then have that value. Turning G2 off does not stop every
+G2 send: G2 queries still go to download sources, whatever the G2 setting
+(`CManagedSearch::ExecuteSources`).
 
 **Unblocks.** Any G1 work that tunes these three settings. None is planned yet, so this item
 of about 40 lines has no deadline (question 4).
