@@ -61,7 +61,7 @@ CRazaThread::CThreadMap	CRazaThread::m_ThreadMap;
 CRazaThread::CRazaThread(AFX_THREADPROC pfnThreadProc /*= NULL*/, LPVOID pParam /*= NULL*/)
 	: CWinThread		( NULL, pParam )
 	, m_pfnThreadProcExt( pfnThreadProc )
-	, m_pnOwnerThreadID	( NULL )
+	, m_pOwnerSlot		( NULL )
 {
 }
 
@@ -70,17 +70,18 @@ CRazaThread::~CRazaThread()
 	Remove( m_nThreadID );
 }
 
-HANDLE CRazaThread::CreateThread(LPCSTR pszName, int nPriority, DWORD dwCreateFlags, UINT nStackSize, LPSECURITY_ATTRIBUTES lpSecurityAttrs, DWORD* pnThreadID)
+HANDLE CRazaThread::CreateThread(LPCSTR pszName, int nPriority, DWORD dwCreateFlags, UINT nStackSize, LPSECURITY_ATTRIBUTES lpSecurityAttrs, CThreadSlot* pSlot)
 {
 	if ( CWinThread::CreateThread( dwCreateFlags | CREATE_SUSPENDED, nStackSize, lpSecurityAttrs ) )
 	{
-		if ( pnThreadID )
-		{
-			m_pnOwnerThreadID = pnThreadID;
-			*pnThreadID = m_nThreadID;
-		}
+		m_pOwnerSlot = pSlot;
 
 		Add( this, pszName );
+
+		// The owner learns the thread once it is in the map, so a close that reads the id finds it,
+		// and before the thread runs, so the thread's own release comes after
+		if ( pSlot )
+			pSlot->Set( m_nThreadID );
 
 		VERIFY( ::SetThreadPriority( m_hThread, nPriority ) );
 
@@ -89,9 +90,6 @@ HANDLE CRazaThread::CreateThread(LPCSTR pszName, int nPriority, DWORD dwCreateFl
 
 		return m_hThread;
 	}
-
-	if  ( pnThreadID )
-		*pnThreadID = 0;
 
 	Delete();
 
@@ -126,13 +124,20 @@ int CRazaThread::Run()
 		}
 	}
 
-	if ( m_pnOwnerThreadID )
-	{
-		*m_pnOwnerThreadID = 0;
-		m_pnOwnerThreadID = NULL;
-	}
+	ReleaseOwnerSlot();
 
 	return ret;
+}
+
+void CRazaThread::ReleaseOwnerSlot()
+{
+	CSingleLock oLock( &m_ThreadMapSection, TRUE );
+
+	if ( m_pOwnerSlot )
+	{
+		m_pOwnerSlot->Release( m_nThreadID );
+		m_pOwnerSlot = NULL;
+	}
 }
 
 void CRazaThread::Add(CRazaThread* pThread, LPCSTR pszName)
@@ -223,14 +228,14 @@ void CRazaThread::DetachThread(DWORD nThreadID)
 
 	CThreadTag tag;
 	if ( m_ThreadMap.Lookup( nThreadID, tag ) )
-		tag.pThread->m_pnOwnerThreadID = NULL;
+		tag.pThread->m_pOwnerSlot = NULL;
 }
 
-HANDLE CRazaThread::BeginThread(LPCSTR pszName, AFX_THREADPROC pfnThreadProc, LPVOID pParam, int nPriority, UINT nStackSize, DWORD dwCreateFlags, LPSECURITY_ATTRIBUTES lpSecurityAttrs, DWORD* pnThreadID)
+HANDLE CRazaThread::BeginThread(LPCSTR pszName, AFX_THREADPROC pfnThreadProc, LPVOID pParam, int nPriority, UINT nStackSize, DWORD dwCreateFlags, LPSECURITY_ATTRIBUTES lpSecurityAttrs, CThreadSlot* pSlot)
 {
 	if ( CRazaThread* pThread = new CRazaThread( pfnThreadProc, pParam ) )
 	{
-		return pThread->CreateThread( pszName, nPriority, dwCreateFlags, nStackSize, lpSecurityAttrs, pnThreadID );
+		return pThread->CreateThread( pszName, nPriority, dwCreateFlags, nStackSize, lpSecurityAttrs, pSlot );
 	}
 	return NULL;
 }
