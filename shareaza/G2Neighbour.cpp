@@ -164,12 +164,12 @@ BOOL CG2Neighbour::OnRun()
 		m_nCountPingOut++;
 	}
 
-	// We are unsure in our UDP capabilities therefore
-	// we perform limited "two hop" ping ourself using this neighbour
-	if ( ( IsIPv6Host() ? Network.IsListeningIPv6() && Network.IsFirewalled(CHECK_UDP6)
-		: Network.IsListening() && Network.IsFirewalled(CHECK_UDP) ) &&
-		m_nCountRelayPingOut < 3 &&
-		tNow - m_tLastRelayPingOut >= Settings.Gnutella2.PingRate )
+	// A relayed ping asks this neighbour's neighbours to reach our UDP port, which proves it
+	// (Reachability::RelayRound says when)
+	if ( m_nNodeType != ntLeaf &&
+		( IsIPv6Host() ? Network.IsListeningIPv6() : Network.IsListening() ) &&
+		tNow - m_tLastRelayPingOut >= Settings.Gnutella2.PingRate &&
+		Network.TakeRelayPing( m_oRelayRound, IsIPv6Host() ) )
 	{
 		CG2Packet* pPing = CG2Packet::New( G2_PACKET_PING, TRUE );
 		if ( IsIPv6Host() )
@@ -186,7 +186,8 @@ BOOL CG2Neighbour::OnRun()
 			pPing->WriteLongLE( Network.m_pHost.sin_addr.S_un.S_addr );
 			pPing->WriteShortBE( htons( Network.m_pHost.sin_port ) );
 		}
-		Send( pPing );
+		if ( Send( pPing ) )
+			Network.OnRelayPingSent( IsIPv6Host() );
 		m_tLastRelayPingOut = tNow;
 		m_nCountRelayPingOut++;
 	}
@@ -290,6 +291,12 @@ void CG2Neighbour::SendStartups()
 
 	Send( pPing, TRUE, TRUE );
 	m_tLastPingOut = GetTickCount();
+	if ( ( IsIPv6Host() ? Network.IsListeningIPv6() : Network.IsListening() ) && m_nNodeType != ntLeaf )
+	{
+		// The ping above is a relayed ping too: its pongs may prove UDP (Reachability.h)
+		Network.OnRelayPingSent( IsIPv6Host() );
+		m_tLastRelayPingOut = m_tLastPingOut;
+	}
 
 	if ( IsIPv6Host() )
 		Datagrams.Send( &m_pHostIPv6, CG2Packet::New( G2_PACKET_PING ) );
@@ -617,27 +624,9 @@ BOOL CG2Neighbour::OnPing(CG2Packet* pPacket, BOOL bTCP)
 //////////////////////////////////////////////////////////////////////
 // CG2Neighbour PONG packet handler
 
-BOOL CG2Neighbour::OnPong(CG2Packet* pPacket, BOOL bTCP)
+BOOL CG2Neighbour::OnPong(CG2Packet* /*pPacket*/, BOOL /*bTCP*/)
 {
 	Statistics.Current.Gnutella2.PongsReceived++;
-
-	BOOL bRelayed = FALSE;
-	if ( pPacket->m_bCompound )
-	{
-		G2_PACKET nType;
-		DWORD nLength;
-		while ( pPacket->ReadPacket( nType, nLength ) )
-		{
-			DWORD nOffset = pPacket->m_nPosition + nLength;
-			if ( nType == G2_PACKET_RELAY )
-				bRelayed = TRUE;
-			pPacket->m_nPosition = nOffset;
-		}
-	}
-
-	if ( bRelayed && ! bTCP && ( IsIPv6Host() ? ! Network.IsConnectedTo( &m_pHostIPv6.sin6_addr ) : ! Network.IsConnectedTo( &m_pHost.sin_addr ) ) )
-		IsIPv6Host() ? Datagrams.SetStableIPv6() : Datagrams.SetStable();
-
 	return TRUE;
 }
 

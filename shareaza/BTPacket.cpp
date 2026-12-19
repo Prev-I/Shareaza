@@ -403,9 +403,6 @@ void CDHT::OnEvent(void* /*closure*/, int evt, const unsigned char* info_hash, c
 	case DHT_EVENT_REPLY:
 		if ( data_len == sizeof( SOCKADDR_IN ) )
 		{
-			// Assume UDP is stable
-			Datagrams.SetStable();
-
 			const SOCKADDR_IN* pHost = (const SOCKADDR_IN*)data;
 
 			CQuickLock oLock( HostCache.BitTorrent.m_pSection );
@@ -420,9 +417,6 @@ void CDHT::OnEvent(void* /*closure*/, int evt, const unsigned char* info_hash, c
 		}
 		else if ( data_len == sizeof( SOCKADDR_IN6 ) )
 		{
-			// Assume UDP is stable
-			Datagrams.SetStableIPv6();
-
 			const SOCKADDR_IN6* pHost = (const SOCKADDR_IN6*)data;
 
 			CQuickLock oLock( HostCache.BitTorrent.m_pSection );
@@ -835,23 +829,6 @@ BOOL CBTPacket::OnPacket(const SOCKADDR_IN* pHost)
 		{
 			// IPv4
 			Network.AcquireLocalAddress( *(const IN_ADDR*)pYourIPPort->m_pValue, 0, &pHost->sin_addr );
-
-			// Port
-			u_short* pPort = ( (u_short*) pYourIPPort->m_pValue ) + 2;
-
-			if ( Network.GetPort() == ntohs( *pPort ) && ! Datagrams.IsStable() )
-			{
-				CQuickLock oLock( HostCache.BitTorrent.m_pSection );
-				CHostCacheHostPtr pCache = HostCache.BitTorrent.Find( &pHost->sin_addr );
-				DWORD tNow = static_cast< DWORD >( time( NULL ) );
-				//If we firewaled than we can't get udp packed from host that we don't send it
-				if ( ! pCache )
-					Datagrams.SetStable();
-			}
-			else if ( Network.m_pHost.sin_port != *pPort )
-			{
-				Datagrams.SetStable( FALSE );
-			}
 		}
 	}
 
@@ -1034,8 +1011,6 @@ BOOL CBTPacket::OnPacket(const SOCKADDR_IN6* pHost)
 			Network.AcquireLocalAddress( *(const IN6_ADDR*)pYourIP->m_pValue, 0, &pHost->sin6_addr );
 		}
 	}
-
-	Datagrams.SetStableIPv6();
 
 	DHT.OnPacket( pHost, this );
 

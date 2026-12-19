@@ -272,6 +272,11 @@ BOOL CDownloadWithTransfers::StartNewTransfer(DWORD tNow)
 	BOOL bConnected = Network.IsConnected();
 	CDownloadSource* pConnectHead = NULL;
 
+	// Whether an incoming TCP connection can reach the client, for push-only sources
+	const bool bStable = Network.GetStableTime() >= 15;
+	const bool bProven4 = bStable || ! Network.IsFirewalled( CHECK_TCP );
+	const bool bProven6 = bStable || ! Network.IsFirewalled( CHECK_TCP6 );
+
 	// If BT preferencing is on, check them first
 	if ( static_cast< CDownloadWithTorrent* >( this )->IsTorrent() &&
 		( Settings.BitTorrent.PreferenceBTSources ) )
@@ -326,11 +331,15 @@ BOOL CDownloadWithTransfers::StartNewTransfer(DWORD tNow)
 				}
 			}
 		}
-		else if ( Network.GetStableTime() >= 15 )
+		else if ( bStable ||
+			( Settings.Connection.FirewallState == CONNECTION_AUTO && Network.IsListening() ) )
 		{
+			// While TCP is unproven, a source gets one push; one that fails is kept for the proof
+			const bool bProven = pSource->IsIPv6Source() ? bProven6 : bProven4;
 			if ( pSource->m_tAttempt == 0 )
 			{
-				if ( pSource->CanInitiate( bConnected, FALSE, Settings.Downloads.AllowUnlimitedFirstAttempt ) )
+				if ( ( bProven || pSource->m_nFailures == 0 ) &&
+					 pSource->CanInitiate( bConnected, FALSE, Settings.Downloads.AllowUnlimitedFirstAttempt ) )
 				{
 					pConnectHead = pSource;
 					break;
@@ -338,7 +347,15 @@ BOOL CDownloadWithTransfers::StartNewTransfer(DWORD tNow)
 			}
 			else if ( pSource->m_tAttempt <= tNow )
 			{
-				pSource->Remove( TRUE, FALSE );
+				if ( bProven )
+				{
+					pSource->Remove( TRUE, FALSE );
+				}
+				else
+				{
+					++pSource->m_nFailures;
+					pSource->m_tAttempt = 0;
+				}
 			}
 		}
 	}
@@ -348,12 +365,22 @@ BOOL CDownloadWithTransfers::StartNewTransfer(DWORD tNow)
 		if ( pConnectHead->m_bPushOnly &&
 			pConnectHead->m_nProtocol != PROTOCOL_ED2K )
 		{
-			if ( ( pConnectHead->IsIPv6Source() ? 
-					! Network.IsFirewalled( CHECK_TCP6 ): 
-					! Network.IsFirewalled( CHECK_TCP ) ) 
+			// While the TCP port is not proven, a push is still tried: its connection is the proof
+			if ( ( Settings.Connection.FirewallState == CONNECTION_AUTO ||
+					( pConnectHead->IsIPv6Source() ?
+					! Network.IsFirewalled( CHECK_TCP6 ) :
+					! Network.IsFirewalled( CHECK_TCP ) ) )
 				   && pConnectHead->PushRequest() )
 			{
 				return TRUE;
+			}
+			else if ( Settings.Connection.FirewallState == CONNECTION_AUTO &&
+				pConnectHead->m_nProtocol != PROTOCOL_DC &&
+				pConnectHead->m_nProtocol != PROTOCOL_BT &&
+				! ( pConnectHead->IsIPv6Source() ? bProven6 : bProven4 ) )
+			{
+				// Kept for the proof, as when a push brings no connection
+				++pConnectHead->m_nFailures;
 			}
 			else if ( ! Settings.Downloads.NeverDrop )
 			{

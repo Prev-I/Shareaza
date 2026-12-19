@@ -272,7 +272,7 @@ inline bool AcceptRelayedPong(bool bPending, bool bOutside, bool bContacted)
 class RelayRound
 {
 public:
-	RelayRound() : m_bRound( false ), m_tRound( 0 ), m_nSent( 0 ) {}
+	RelayRound() : m_bRound( false ), m_bRenewal( false ), m_tRound( 0 ), m_nSent( 0 ) {}
 
 	// Whether to send a relayed ping now; counts it when so. The caller keeps the spacing between
 	// pings.
@@ -282,12 +282,15 @@ public:
 		if ( bProof && oProof.Age( tNow ) < kRenewAge )
 			return false;	// a young proof needs no ping
 
-		// A new round when there was none, when the last is kRoundPeriod old, or, to renew a
-		// proof, when the last started before that proof.
+		// A new round when there was none, when the last is kRoundPeriod old, to renew a proof
+		// when the last started no later than that proof, and, without proof, when the last
+		// round was a renewal round.
 		if ( ! m_bRound || uint32_t( tNow - m_tRound ) >= kRoundPeriod ||
-			( bProof && uint32_t( tNow - m_tRound ) > oProof.Age( tNow ) ) )
+			( bProof && uint32_t( tNow - m_tRound ) >= oProof.Age( tNow ) ) ||
+			( ! bProof && m_bRenewal ) )
 		{
 			m_bRound = true;
+			m_bRenewal = bProof;
 			m_tRound = tNow;
 			m_nSent = 0;
 		}
@@ -300,6 +303,7 @@ public:
 
 private:
 	bool		m_bRound;
+	bool		m_bRenewal;	// the round started with a valid proof
 	uint32_t	m_tRound;
 	unsigned	m_nSent;
 };

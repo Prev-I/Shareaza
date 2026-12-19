@@ -981,7 +981,7 @@ CG2Packet* CLocalSearch::CreatePacketG2()
 	pPacket->WritePacket( G2_PACKET_VENDOR, 4 );
 	pPacket->WriteString( VENDOR_CODE, FALSE );
 
-	if ( Network.IsFirewalled() )
+	if ( Network.IsFirewalled( CHECK_TCP ) )	// A download from this client needs a TCP connection to it
 	{
 		pPacket->WritePacket( G2_PACKET_PEER_FIREWALLED, 0 );
 	}
@@ -1105,7 +1105,7 @@ void CLocalSearch::WriteTrailerG1(CG1Packet* pPacket, CSchemaMap& pSchemas, BYTE
 		G1_QHD_BUSY | G1_QHD_STABLE | G1_QHD_SPEED | G1_QHD_GGEP,
 		G1_QHD_PUSH
 	};
-	if ( Network.IsFirewalled() )
+	if ( Network.IsFirewalled( CHECK_TCP ) )	// A download from this client needs a TCP connection to it
 		nFlags[ 0 ] |= G1_QHD_PUSH;
 	if ( Uploads.m_bStable )
 		nFlags[ 1 ] |= G1_QHD_STABLE;

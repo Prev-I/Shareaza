@@ -53,6 +53,10 @@ every `Gnutella2.PingRate`, and starts a new round every 30 minutes while it has
 proof, it sends one relayed ping per connection once the proof is 20 minutes old, so that a
 reachable client does not lose its proof every 30 minutes. A hub sends none to its leaves.
 
+A round that renews a proof ends with it: when that proof expires, the next round is a round
+without proof, with all 3 pings. The renewal ping is sent from the moment the proof is 20
+minutes old, whatever second the last round started in, and one round holds one renewal ping.
+
 The ping the client sends when a hub connection starts asks for relayed pongs too. It is not
 one of the 3, and it opens the same 60-second window.
 
@@ -64,7 +68,10 @@ one of the 3, and it opens the same 60-second window.
 - The push flag in search results, Gnutella2 and Gnutella, reads the TCP result: a download
   from the client needs a TCP connection to it, whatever its UDP state.
 - A download keeps push-only sources while TCP is unconfirmed: a push that succeeds brings the
-  first incoming connection.
+  first incoming connection. With the firewall state on automatic and the client listening, such
+  a Gnutella or Gnutella2 source gets one push without waiting for the first incoming connection.
+  If that push cannot be sent or brings no connection, the source is kept, and pushed again once
+  TCP is proven.
 
 Until UDP is proven, and for good with Gnutella2 off, what reads the UDP result stays off:
 Gnutella ultrapeer mode, out-of-band query results and eDonkey2000 UDP reasks. An eDonkey2000
@@ -80,6 +87,12 @@ expiry, and the relayed ping rounds. `CNetwork::SendTo`, which every datagram pa
 table with every destination but that of an acknowledgement, which answers a datagram that has
 already arrived. `CHandshakes` reports incoming connections, which the network thread checks,
 `CG2Packet::OnPong` reports relayed pongs, and `CNetwork::IsFirewalled` reads the result.
+
+The table of the client's own addresses is read from the system at most every 30 seconds. While
+the last read failed, no IPv4 host counts as outside. A disconnect clears the proofs and the
+pending relayed pings; the contacted table is kept, as it records datagrams the router still
+lets answers through for. An IPv6 connection learns the client's own addresses first, as an
+IPv4 one does, and is checked after.
 
 ## Options left out
 

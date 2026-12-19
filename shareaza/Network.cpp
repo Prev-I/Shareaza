@@ -131,6 +131,8 @@ CNetwork::CNetwork()
 	, m_bHomeNetworkNAT		( FALSE )
 	, m_nOwnAddresses		( 0 )
 	, m_tOwnAddresses		( 0 )
+	, m_bOwnAddressesRead	( false )
+	, m_nIncoming			( 0 )
 	, m_nFirewallCheckedPort	( 0 )
 {
 	m_pHost.sin_family = AF_INET;
@@ -324,15 +326,6 @@ bool CNetwork::IsStable() const
 #endif // LAN_MODE
 }
 
-bool CNetwork::IsStableIPv6() const
-{
-#ifdef LAN_MODE
-	return IsListeningIPv6();
-#else // LAN_MODE
-	return IsListeningIPv6() && IsWellConnected();
-#endif // LAN_MODE
-}
-
 BOOL CNetwork::IsFirewalled(int nCheck) const
 {
 #ifdef LAN_MODE
@@ -351,10 +344,20 @@ BOOL CNetwork::IsFirewalled(int nCheck) const
 		return FALSE;		// We know we are not firewalled on UDP port
 	else if ( Settings.Connection.FirewallState == CONNECTION_AUTO )
 	{
-		BOOL bTCPOpened = IsStable();
-		BOOL bUDPOpened = Datagrams.IsStable();
-		BOOL bTCP6Opened = IsStableIPv6();
-		BOOL bUDP6Opened = Datagrams.IsStable( true );
+		// Open only with a proof from outside that is still valid: Reachability.h
+		bool bTCPProof, bUDPProof, bTCP6Proof, bUDP6Proof;
+		{
+			CQuickLock oLock( m_pReachSection );
+			const uint32_t tNow = ReachabilityNow();
+			bTCPProof = m_oProofTCP.Valid( tNow );
+			bUDPProof = m_oProofUDP.Valid( tNow );
+			bTCP6Proof = m_oProofTCP6.Valid( tNow );
+			bUDP6Proof = m_oProofUDP6.Valid( tNow );
+		}
+		const bool bTCPOpened = bTCPProof && IsListening();
+		const bool bUDPOpened = bUDPProof && Datagrams.IsValid();
+		const bool bTCP6Opened = bTCP6Proof && IsListeningIPv6();
+		const bool bUDP6Opened = bUDP6Proof && Datagrams.IsValid( true );
 		if( nCheck == CHECK_BOTH && bTCPOpened && bUDPOpened )
 			return FALSE;	// We know we are not firewalled on both TCP and UDP
 		else if ( nCheck == CHECK_TCP && bTCPOpened )
@@ -1077,20 +1080,18 @@ BOOL CNetwork::IsLocalAreaNetwork(const IN_ADDR* pAddress) const
 	return FALSE;
 }
 
-bool CNetwork::IsOwnSubnet(const IN_ADDR* pAddress)
+void CNetwork::RefreshOwnAddresses()
 {
 	ASSUME_LOCK( m_pSection );
 
-	const uint32_t nSource = ntohl( pAddress->S_un.S_addr );
-	if ( ! G1UdpIntake::IsPrivateOrLinkLocal( nSource ) )
-		return false;
-
-	// The address table is read again at most every 30 s, and is empty when it cannot be read.
+	// The address table is read again at most every 30 s. When it cannot be read it is empty, and
+	// m_bOwnAddressesRead stays false.
 	const DWORD tNow = GetTickCount();
 	if ( ! m_tOwnAddresses || tNow - m_tOwnAddresses >= 30000 )
 	{
 		m_tOwnAddresses = tNow ? tNow : 1;
 		m_nOwnAddresses = 0;
+		m_bOwnAddressesRead = false;
 
 		std::vector< DWORD > pBuffer( ( sizeof( MIB_IPADDRTABLE ) + _countof( m_pOwnAddresses ) * sizeof( MIB_IPADDRROW ) ) / sizeof( DWORD ) + 1 );
 		ULONG nSize = ULONG( pBuffer.size() * sizeof( DWORD ) );
@@ -1107,6 +1108,7 @@ bool CNetwork::IsOwnSubnet(const IN_ADDR* pAddress)
 		}
 		else
 		{
+			m_bOwnAddressesRead = true;
 			const MIB_IPADDRTABLE* pTable = (const MIB_IPADDRTABLE*)pBuffer.data();
 			for ( DWORD i = 0; i < pTable->dwNumEntries && m_nOwnAddresses < _countof( m_pOwnAddresses ); ++i )
 			{
@@ -1119,6 +1121,231 @@ bool CNetwork::IsOwnSubnet(const IN_ADDR* pAddress)
 			}
 		}
 	}
+}
+
+bool CNetwork::IsOutside(const IN_ADDR* pAddress)
+{
+	ASSUME_LOCK( m_pSection );
+
+	RefreshOwnAddresses();
+
+	// Without the table of own addresses no host is known to be outside.
+	if ( ! m_bOwnAddressesRead )
+		return false;
+
+	return Reachability::IsOutsideV4( ntohl( pAddress->S_un.S_addr ), m_pOwnAddresses, m_nOwnAddresses ) &&
+		! IsSelfIP( *pAddress );
+}
+
+bool CNetwork::IsOutside(const IN6_ADDR* pAddress) const
+{
+	std::vector< uint8_t > pOwn;
+	{
+		CQuickLock oHALock( m_pHASection );
+		pOwn.reserve( ( m_pHostAddressesIPv6.size() + 1 ) * 16 );
+		const uint8_t* pHost = (const uint8_t*)&m_pHostIPv6.sin6_addr;
+		pOwn.insert( pOwn.end(), pHost, pHost + 16 );
+		for ( ipv6_set::const_iterator i = m_pHostAddressesIPv6.begin(); i != m_pHostAddressesIPv6.end(); ++i )
+		{
+			const uint8_t* pAddressOwn = (const uint8_t*)&*i;
+			pOwn.insert( pOwn.end(), pAddressOwn, pAddressOwn + 16 );
+		}
+	}
+
+	return Reachability::IsOutsideV6( (const uint8_t*)pAddress,
+		(const uint8_t (*)[ 16 ])pOwn.data(), pOwn.size() / 16 ) && ! IsSelfIP( *pAddress );
+}
+
+//////////////////////////////////////////////////////////////////////
+// CNetwork reachability from outside
+
+uint32_t CNetwork::ReachabilityNow()
+{
+	return static_cast< uint32_t >( GetTickCount64() / 1000 );
+}
+
+void CNetwork::OnDatagramSent(const SOCKADDR_IN* pHost)
+{
+	CQuickLock oLock( m_pReachSection );
+	m_oContacted.Add( false, (const uint8_t*)&pHost->sin_addr, ReachabilityNow() );
+}
+
+void CNetwork::OnDatagramSent(const SOCKADDR_IN6* pHost)
+{
+	CQuickLock oLock( m_pReachSection );
+	m_oContacted.Add( true, (const uint8_t*)&pHost->sin6_addr, ReachabilityNow() );
+}
+
+void CNetwork::OnDatagramReceived(const SOCKADDR_IN* pHost)
+{
+	CQuickLock oLock( m_pReachSection );
+	m_oContacted.Refresh( false, (const uint8_t*)&pHost->sin_addr, ReachabilityNow() );
+}
+
+void CNetwork::OnDatagramReceived(const SOCKADDR_IN6* pHost)
+{
+	CQuickLock oLock( m_pReachSection );
+	m_oContacted.Refresh( true, (const uint8_t*)&pHost->sin6_addr, ReachabilityNow() );
+}
+
+void CNetwork::OnRelayedPong(const SOCKADDR_IN* pHost)
+{
+	ASSUME_LOCK( m_pSection );
+
+	{
+		CQuickLock oLock( m_pReachSection );
+		if ( ! m_oRelayPing.Pending( ReachabilityNow() ) )
+			return;
+	}
+
+	const bool bOutside = IsOutside( &pHost->sin_addr );
+
+	bool bFirst = false;
+	{
+		CQuickLock oLock( m_pReachSection );
+		const uint32_t tNow = ReachabilityNow();
+		if ( Reachability::AcceptRelayedPong( m_oRelayPing.Pending( tNow ), bOutside,
+			m_oContacted.Contains( false, (const uint8_t*)&pHost->sin_addr, tNow ) ) )
+		{
+			bFirst = ! m_oProofUDP.Valid( tNow );
+			m_oProofUDP.Record( tNow );
+		}
+	}
+	if ( bFirst )
+		theApp.Message( MSG_INFO, _T("UDP port is reachable from outside (IPv4).") );
+}
+
+void CNetwork::OnRelayedPong(const SOCKADDR_IN6* pHost)
+{
+	{
+		CQuickLock oLock( m_pReachSection );
+		if ( ! m_oRelayPing6.Pending( ReachabilityNow() ) )
+			return;
+	}
+
+	const bool bOutside = IsOutside( &pHost->sin6_addr );
+
+	bool bFirst = false;
+	{
+		CQuickLock oLock( m_pReachSection );
+		const uint32_t tNow = ReachabilityNow();
+		if ( Reachability::AcceptRelayedPong( m_oRelayPing6.Pending( tNow ), bOutside,
+			m_oContacted.Contains( true, (const uint8_t*)&pHost->sin6_addr, tNow ) ) )
+		{
+			bFirst = ! m_oProofUDP6.Valid( tNow );
+			m_oProofUDP6.Record( tNow );
+		}
+	}
+	if ( bFirst )
+		theApp.Message( MSG_INFO, _T("UDP port is reachable from outside (IPv6).") );
+}
+
+bool CNetwork::TakeRelayPing(Reachability::RelayRound& oRound, bool bIPv6)
+{
+#ifdef LAN_MODE
+	UNUSED_ALWAYS( oRound );
+	UNUSED_ALWAYS( bIPv6 );
+	return false;
+#else // LAN_MODE
+	if ( Settings.Connection.FirewallState != CONNECTION_AUTO )
+		return false;
+
+	CQuickLock oLock( m_pReachSection );
+	return oRound.Take( ReachabilityNow(), bIPv6 ? m_oProofUDP6 : m_oProofUDP );
+#endif // LAN_MODE
+}
+
+void CNetwork::OnRelayPingSent(bool bIPv6)
+{
+	CQuickLock oLock( m_pReachSection );
+	( bIPv6 ? m_oRelayPing6 : m_oRelayPing ).Record( ReachabilityNow() );
+}
+
+void CNetwork::OnIncomingConnection(const SOCKADDR_IN* pHost)
+{
+	// The own address table needs m_pSection, so the network thread checks the host
+	if ( ! Reachability::IsOutsideV4( ntohl( pHost->sin_addr.S_un.S_addr ), NULL, 0 ) )
+		return;
+
+	CQuickLock oLock( m_pReachSection );
+	if ( m_nIncoming < _countof( m_pIncoming ) )
+		m_pIncoming[ m_nIncoming++ ] = pHost->sin_addr;
+}
+
+void CNetwork::CheckIncomingConnections()
+{
+	ASSUME_LOCK( m_pSection );
+
+	IN_ADDR pIncoming[ _countof( m_pIncoming ) ];
+	size_t nIncoming;
+	{
+		CQuickLock oLock( m_pReachSection );
+		nIncoming = m_nIncoming;
+		for ( size_t i = 0; i < nIncoming; ++i )
+			pIncoming[ i ] = m_pIncoming[ i ];
+		m_nIncoming = 0;
+	}
+
+	for ( size_t i = 0; i < nIncoming; ++i )
+	{
+		if ( ! IsOutside( &pIncoming[ i ] ) )
+			continue;
+
+		bool bFirst;
+		{
+			CQuickLock oLock( m_pReachSection );
+			const uint32_t tNow = ReachabilityNow();
+			bFirst = ! m_oProofTCP.Valid( tNow );
+			m_oProofTCP.Record( tNow );
+		}
+		if ( bFirst )
+			theApp.Message( MSG_INFO, _T("TCP port is reachable from outside (IPv4).") );
+		break;
+	}
+}
+
+void CNetwork::OnIncomingConnection(const SOCKADDR_IN6* pHost)
+{
+	if ( IsOutside( &pHost->sin6_addr ) )
+	{
+		bool bFirst;
+		{
+			CQuickLock oLock( m_pReachSection );
+			const uint32_t tNow = ReachabilityNow();
+			bFirst = ! m_oProofTCP6.Valid( tNow );
+			m_oProofTCP6.Record( tNow );
+		}
+		if ( bFirst )
+			theApp.Message( MSG_INFO, _T("TCP port is reachable from outside (IPv6).") );
+	}
+}
+
+void CNetwork::ClearUdpReachability()
+{
+	CQuickLock oLock( m_pReachSection );
+	m_oProofUDP.Clear();
+	m_oProofUDP6.Clear();
+	m_oRelayPing.Clear();
+	m_oRelayPing6.Clear();
+}
+
+void CNetwork::ClearTcpReachability()
+{
+	CQuickLock oLock( m_pReachSection );
+	m_oProofTCP.Clear();
+	m_oProofTCP6.Clear();
+	m_nIncoming = 0;
+}
+
+bool CNetwork::IsOwnSubnet(const IN_ADDR* pAddress)
+{
+	ASSUME_LOCK( m_pSection );
+
+	const uint32_t nSource = ntohl( pAddress->S_un.S_addr );
+	if ( ! G1UdpIntake::IsPrivateOrLinkLocal( nSource ) )
+		return false;
+
+	RefreshOwnAddresses();
 
 	return G1UdpIntake::FromOwnSubnet( nSource, m_pOwnAddresses, m_nOwnAddresses );
 }
@@ -1349,6 +1576,7 @@ void CNetwork::OnRun()
 					Neighbours.IsG1UltrapeerCapable( FALSE, TRUE );
 				}
 
+				CheckIncomingConnections();
 				DiscoveryServices.Execute();
 				Datagrams.OnRun();
 				SearchManager.OnRun();
@@ -2134,8 +2362,11 @@ int CNetwork::Send(SOCKET s, const char* buf, int len)
 	}
 }
 
-int CNetwork::SendTo(SOCKET s, const char* buf, int len, const SOCKADDR_IN* pTo)
+int CNetwork::SendTo(SOCKET s, const char* buf, int len, const SOCKADDR_IN* pTo, bool bContact)
 {
+	if ( bContact )
+		Network.OnDatagramSent( pTo );
+
 	__try	// Fix against stupid firewalls like (iS3 Anti-Spyware or Norman Virus Control)
 	{
 		return sendto( s, buf, len, 0, (const SOCKADDR*)pTo, sizeof( SOCKADDR_IN ) );
@@ -2146,8 +2377,11 @@ int CNetwork::SendTo(SOCKET s, const char* buf, int len, const SOCKADDR_IN* pTo)
 	}
 }
 
-int CNetwork::SendTo(SOCKET s, const char* buf, int len, const SOCKADDR_IN6* pTo)
+int CNetwork::SendTo(SOCKET s, const char* buf, int len, const SOCKADDR_IN6* pTo, bool bContact)
 {
+	if ( bContact )
+		Network.OnDatagramSent( pTo );
+
 	__try	// Fix against stupid firewalls like (iS3 Anti-Spyware or Norman Virus Control)
 	{
 		return sendto( s, buf, len, 0, (const SOCKADDR*)pTo, sizeof( SOCKADDR_IN6 ) );

@@ -69,8 +69,6 @@ CDatagrams::CDatagrams()
 	, m_nOutFrags		( 0 )
 	, m_nOutPackets		( 0 )
 	, m_nSequence		( 0 )
-	, m_bStable			( FALSE )
-	, m_bStableIPv6		( FALSE )
 	, m_tLastWrite		( 0 )
 	, m_pBufferBuffer	( NULL )
 	, m_nBufferBuffer	( 0 )
@@ -389,8 +387,7 @@ void CDatagrams::Disconnect()
 
 	m_nInBandwidth	= m_nInFrags	= m_nInPackets	= 0;
 	m_nOutBandwidth	= m_nOutFrags	= m_nOutPackets	= 0;
-	m_bStable = FALSE;
-	m_bStableIPv6 = FALSE;
+	Network.ClearUdpReachability();
 }
 
 //////////////////////////////////////////////////////////////////////
@@ -945,6 +942,8 @@ BOOL CDatagrams::TryRead(int nIndex)
 		return TRUE;
 	}
 
+	Network.OnDatagramReceived( &pFrom );
+
 	if ( ! OnDatagram( &pFrom, m_pReadBuffer, nLength ) )
 	{
 		// Report unknown packets
@@ -999,6 +998,8 @@ BOOL CDatagrams::TryReadIPv6()
 	{
 		return TRUE;
 	}
+
+	Network.OnDatagramReceived( &pFrom );
 
 	if ( ! OnDatagram( &pFrom, m_pReadBuffer, nLength ) )
 	{
@@ -1303,7 +1304,7 @@ BOOL CDatagrams::OnReceiveSGP(const SOCKADDR_IN* pHost, const SGP_HEADER* pHeade
 		pAck.nPart		= pHeader->nPart;
 		pAck.nCount		= 0;
 
-		CNetwork::SendTo( m_hSocket[ 0 ], (LPCSTR)&pAck, sizeof(pAck), pHost );
+		CNetwork::SendTo( m_hSocket[ 0 ], (LPCSTR)&pAck, sizeof(pAck), pHost, false );
 	}
 
 	BYTE nHash	= BYTE( ( pHost->sin_addr.S_un.S_un_b.s_b1
@@ -1432,7 +1433,7 @@ BOOL CDatagrams::OnReceiveSGP(const SOCKADDR_IN6* pHost, const SGP_HEADER* pHead
 		pAck.nPart		= pHeader->nPart;
 		pAck.nCount		= 0;
 
-		CNetwork::SendTo( m_hSocketIPv6, (LPCSTR)&pAck, sizeof(pAck), pHost );
+		CNetwork::SendTo( m_hSocketIPv6, (LPCSTR)&pAck, sizeof(pAck), pHost, false );
 	}
 
 	BYTE nHash	= BYTE( ( pHost->sin6_addr.u.Byte[0]

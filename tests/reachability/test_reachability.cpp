@@ -284,6 +284,91 @@ static void TestRelayRoundRenewal()
 	Check( oRound.Take( 3520, oProof ), "an expired proof gets the pings of a round without proof" );
 }
 
+static void TestRelayRoundRenewalRules()
+{
+	// A proof recorded in the second of a round's first ping is renewed at age 20 minutes with
+	// one ping, and with no more until another proof is recorded.
+	Proof oSame;
+	RelayRound oSameRound;
+	Check( oSameRound.Take( 100, oSame ), "the first ping of a round without proof" );
+	oSame.Record( 100 );
+	Check( ! oSameRound.Take( 1299, oSame ), "a proof of the same second stays young to 20 minutes" );
+	Check( oSameRound.Take( 1300, oSame ), "and is renewed at 20 minutes" );
+	Check( ! oSameRound.Take( 1315, oSame ), "with one ping only" );
+	Check( ! oSameRound.Take( 1700, oSame ), "and no second ping until another proof arrives" );
+
+	// A round that renewed a proof ends with that proof: when it expires, the next round is a
+	// round without proof, with all its pings.
+	Proof oProof;
+	RelayRound oRound;
+	oProof.Record( 500 );
+	Check( oRound.Take( 1700, oProof ), "a renewal ping at 20 minutes" );
+	Check( ! oRound.Take( 1715, oProof ), "only one renewal ping" );
+	Check( oRound.Take( 2300, oProof ), "the expired proof starts a round without proof: first ping" );
+	Check( oRound.Take( 2315, oProof ), "second ping" );
+	Check( oRound.Take( 2330, oProof ), "third ping" );
+	Check( ! oRound.Take( 2345, oProof ), "and no fourth" );
+}
+
+static void TestRelayRoundWrap()
+{
+	Proof oNone;
+	RelayRound oRound;
+	Check( oRound.Take( 0xFFFFFF00u, oNone ), "a round starts near the clock wrap" );
+	Check( oRound.Take( 0xFFFFFF10u, oNone ), "its second ping" );
+	Check( oRound.Take( 0xFFFFFF20u, oNone ), "its third ping" );
+	Check( ! oRound.Take( 0x00000100u, oNone ), "no fourth ping across the wrap" );
+	Check( ! oRound.Take( 0x00000607u, oNone ), "a round is 30 minutes long across the wrap" );
+	Check( oRound.Take( 0x00000608u, oNone ), "and a new one starts then" );
+
+	Proof oProof;
+	RelayRound oRenew;
+	oProof.Record( 0xFFFFFF00u );
+	Check( ! oRenew.Take( 0x000003AFu, oProof ), "a proof is young to 20 minutes across the wrap" );
+	Check( oRenew.Take( 0x000003B0u, oProof ), "and is renewed then" );
+	Check( ! oRenew.Take( 0x00000410u, oProof ), "with one ping" );
+}
+
+static void TestPingSentWrap()
+{
+	PingSent oPing;
+	oPing.Record( 0xFFFFFFE0u );
+	Check( oPing.Pending( 0xFFFFFFFFu ), "a ping is pending up to the clock wrap" );
+	Check( oPing.Pending( 0x0000001Cu ), "and across it, to 60 s" );
+	Check( ! oPing.Pending( 0x0000001Du ), "and not after" );
+}
+
+static void TestContactedTableFamilies()
+{
+	ContactedTable oTable;
+	const V6 a( 0x2a00, 0x1450, 0x4001, 0x81c, 0, 0, 0, 0x200e );
+	const V6 b( 0x2001, 0x4860, 0x4860, 0, 0, 0, 0, 0x8888 );
+	uint8_t k[ 4 ];
+	Check( ! oTable.Contains( true, a.b, 1000 ), "an IPv6 address is not in an empty table" );
+	oTable.Add( true, a.b, 1000 );
+	Check( oTable.Contains( true, a.b, 1000 ), "an added IPv6 address is in it" );
+	Check( ! oTable.Contains( true, b.b, 1000 ), "another IPv6 address is not" );
+	Check( oTable.Contains( true, a.b, 1599 ), "an IPv6 address stays through its generation" );
+	Check( oTable.Contains( true, a.b, 2199 ), "to its last second" );
+	Check( ! oTable.Contains( true, a.b, 2200 ), "and is gone two generations after" );
+
+	ContactedTable oMixed;
+	oMixed.Add( true, a.b, 1000 );
+	oMixed.Add( false, Key4( V4( 8, 8, 8, 8 ), k ), 1000 );
+	Check( oMixed.Contains( true, a.b, 1000 ), "a table holds an IPv6 address beside an IPv4 one" );
+	Check( oMixed.Contains( false, Key4( V4( 8, 8, 8, 8 ), k ), 1000 ), "and the IPv4 address" );
+	Check( ! oMixed.Contains( true, b.b, 1000 ), "not an IPv6 address that was not added" );
+	Check( ! oMixed.Contains( false, Key4( V4( 1, 1, 1, 1 ), k ), 1000 ), "nor an IPv4 address that was not added" );
+	oMixed.Refresh( true, a.b, 1700 );
+	Check( oMixed.Contains( true, a.b, 2300 ), "an IPv6 address that sends again stays" );
+	Check( ! oMixed.Contains( false, Key4( V4( 8, 8, 8, 8 ), k ), 2300 ), "while the IPv4 address expires" );
+
+	ContactedTable oWrap;
+	oWrap.Add( true, a.b, 0xFFFFFF00u );
+	Check( oWrap.Contains( true, a.b, 0x00000100u ), "an IPv6 address stays across the clock wrap" );
+	Check( ! oWrap.Contains( true, a.b, 0x000005C0u ), "and expires across it" );
+}
+
 int main()
 {
 	TestOutsideV4();
@@ -295,6 +380,10 @@ int main()
 	TestAcceptRelayedPong();
 	TestRelayRoundWithoutProof();
 	TestRelayRoundRenewal();
+	TestRelayRoundRenewalRules();
+	TestRelayRoundWrap();
+	TestPingSentWrap();
+	TestContactedTableFamilies();
 	if ( g_nFailed )
 	{
 		std::printf( "reachability: %d of %d checks failed\n", g_nFailed, g_nChecks );

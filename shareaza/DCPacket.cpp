@@ -249,9 +249,6 @@ BOOL CDCPacket::OnCommonHit(const SOCKADDR_IN* pHost)
 		return TRUE;
 	}
 
-	// Assume UDP is stable
-	Datagrams.SetStable();
-
 	Network.OnQueryHits( pHit );
 
 	return TRUE;

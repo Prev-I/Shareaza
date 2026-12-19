@@ -25,6 +25,7 @@
 #include "Settings.h"
 #include "HangDetector.h"
 #include "G1UdpIntake.h"
+#include "Reachability.h"
 #include "JobQueueLimits.h"
 
 #pragma comment(lib, "ws2_32.lib")
@@ -100,6 +101,21 @@ protected:
 	G1UdpIntake::OwnAddress	m_pOwnAddresses[ 32 ];	// This client's IPv4 addresses and masks, host byte order
 	size_t			m_nOwnAddresses;
 	DWORD			m_tOwnAddresses;				// When m_pOwnAddresses was read (ticks); 0 before the first read
+	bool			m_bOwnAddressesRead;			// Whether the last read of the address table succeeded
+
+	// Reachability from outside (Reachability.h). m_pReachSection is taken last and alone.
+	mutable CCriticalSection		m_pReachSection;
+	Reachability::Proof				m_oProofTCP;
+	Reachability::Proof				m_oProofTCP6;
+	Reachability::Proof				m_oProofUDP;
+	Reachability::Proof				m_oProofUDP6;
+	Reachability::PingSent			m_oRelayPing;		// The last relayed ping sent, IPv4
+	Reachability::PingSent			m_oRelayPing6;		// The last relayed ping sent, IPv6
+	Reachability::ContactedTable	m_oContacted;		// Hosts this client sent datagrams to
+	IN_ADDR							m_pIncoming[ 8 ];	// IPv4 hosts that connected, to check on the network thread
+	size_t							m_nIncoming;
+	static uint32_t	ReachabilityNow();				// Seconds for Reachability.h, from GetTickCount64
+	void			RefreshOwnAddresses();			// Reads m_pOwnAddresses again when 30 s old; needs m_pSection
 
 	typedef struct
 	{
@@ -231,7 +247,6 @@ public:
 	bool		IsListeningIPv6() const;
 	bool		IsWellConnected() const;
 	bool		IsStable() const;
-	bool		IsStableIPv6() const;
 	BOOL		IsFirewalled(int nCheck = CHECK_UDP) const;
 	DWORD		GetStableTime() const;
 	BOOL		IsConnectedTo(const IN_ADDR* pAddress) const;
@@ -263,6 +278,22 @@ public:
 	BOOL		IsHomeNetwork(const IN_ADDR* pAddress) const;
 	BOOL		IsLocalAreaNetwork(const IN_ADDR* pAddress) const;
 	bool		IsOwnSubnet(const IN_ADDR* pAddress);	// G1UdpIntake::FromOwnSubnet; needs m_pSection
+	bool		IsOutside(const IN_ADDR* pAddress);		// Reachability::IsOutsideV4; needs m_pSection
+	bool		IsOutside(const IN6_ADDR* pAddress) const;	// Reachability::IsOutsideV6
+	// Reachability from outside: docs/design/2026-12-19-reachability-proof-design.md
+	void		OnDatagramSent(const SOCKADDR_IN* pHost);
+	void		OnDatagramSent(const SOCKADDR_IN6* pHost);
+	void		OnDatagramReceived(const SOCKADDR_IN* pHost);
+	void		OnDatagramReceived(const SOCKADDR_IN6* pHost);
+	void		OnRelayedPong(const SOCKADDR_IN* pHost);	// needs m_pSection
+	void		OnRelayedPong(const SOCKADDR_IN6* pHost);
+	bool		TakeRelayPing(Reachability::RelayRound& oRound, bool bIPv6);
+	void		OnRelayPingSent(bool bIPv6);
+	void		OnIncomingConnection(const SOCKADDR_IN* pHost);
+	void		OnIncomingConnection(const SOCKADDR_IN6* pHost);
+	void		CheckIncomingConnections();				// needs m_pSection
+	void		ClearUdpReachability();
+	void		ClearTcpReachability();
 	int			GetNetworkLevel(const IN_ADDR* pAddress) const;
 	int			GetNetworkLevel(const IN6_ADDR* pAddress) const;
 	IN_ADDR		GetMyAddressFor(const IN_ADDR* pAddress) const;
@@ -295,8 +326,10 @@ public:
 	// Safe way to send TCP data
 	static int Send(SOCKET s, const char* buf, int len);
 	// Safe way to send UDP data
-	static int SendTo(SOCKET s, const char* buf, int len, const SOCKADDR_IN* pTo);
-	static int SendTo(SOCKET s, const char* buf, int len, const SOCKADDR_IN6* pTo);
+	// bContact: whether the destination goes into Reachability::ContactedTable. Only an
+	// acknowledgement, which answers a datagram that has already arrived, passes false.
+	static int SendTo(SOCKET s, const char* buf, int len, const SOCKADDR_IN* pTo, bool bContact = true);
+	static int SendTo(SOCKET s, const char* buf, int len, const SOCKADDR_IN6* pTo, bool bContact = true);
 	// Safe way to receive TCP data
 	static int Recv(SOCKET s, char* buf, int len);
 	// Safe way to receive UDP data
