@@ -34,18 +34,18 @@ sender's address on that port, whose message ID is the GUID.
 | Question | Decision |
 |---|---|
 | Whom the client asks | A neighbour that is an ultrapeer or a peer ultrapeer, never a leaf, that lists the message in its *Messages Supported*, and whose address is outside. |
-| When | While the proof for that transport is missing or older than 20 minutes, in the rounds of the reachability design (3 asks per 30-minute round without proof, 1 to renew), with at least 5 minutes between two asks of the same kind on one connection. |
-| Which UDP request | `GTKG/7` version 1, with a GUID of 16 random bytes made for that request, which is also the message ID, so that a reader of either version reads the same value. |
+| When | While the proof for that transport is missing or older than 20 minutes, in the rounds of the reachability design (3 asks per 30-minute round without proof, 1 to renew). The client looks at each connection once in 5 minutes for each kind, whether it asks or not. |
+| Which UDP request | `GTKG/7` version 1, with a new random GUID made for that request, which is also the message ID, so that a reader of either version reads the same value. |
 | What counts for UDP | A ping whose message ID matches a request sent in the last 60 seconds, from an outside host the client sent no datagram to in the last 10 to 20 minutes: the UDP rule of the reachability design. The sender need not be the neighbour that was asked. |
 | What counts for TCP | Nothing new: an incoming TCP connection from an outside host, as the reachability design says. A connect-back is one more reason for one to arrive. |
-| Whom the client answers | Only the neighbour that sent the request over its Gnutella connection, with hops 0, at the address of that connection, on a nonzero port. |
+| Whom the client answers | Only the neighbour that sent the request itself over its Gnutella connection, at the address of that connection, on a nonzero port. |
 | How often it answers | Once per connection and kind in 4 minutes. A request refused for that reason does not restart the wait. |
-| What it advertises | `BEAR/7` version 1 and `GTKG/7` version 2 in its *Messages Supported*. It reads both versions of `GTKG/7`. |
+| What it advertises | `BEAR/7` version 1 and `GTKG/7` version 2 in its *Messages Supported*, on IPv4 connections only. It reads both versions of `GTKG/7`. |
 
 ### Asking
 
-A neighbour the client sent a datagram to in the last 10 to 20 minutes is not asked for UDP: its
-answer would not count. Such a skipped ask uses nothing from the round.
+A neighbour the client sent a datagram to in the last 10 to 20 minutes is not asked for UDP. Such a
+skipped ask uses nothing from the round, and the client looks again 5 minutes later.
 
 The client keeps one pending UDP request per connection, and at most 8 in all; the oldest is
 dropped first. A request stays pending for its 60 seconds even after a ping matched it. It is
@@ -64,13 +64,12 @@ has already been counted when it was accepted.
 ### Answering
 
 A TCP answer connects to the neighbour's address on the port it named, writes two line feeds
-and closes. It reads nothing and never becomes a Gnutella connection. It counts against the
-limits on outgoing push connections (`shareaza/PushLimit.h`), as every connection that another
-host asks the client to open does, and a failed connection bars that target for a while in the
-same way.
+and closes. It reads nothing and never becomes a Gnutella connection. It goes through the same
+limits as an outgoing push connection (`shareaza/PushLimit.h`).
 
 A UDP answer is one Gnutella ping, 23 bytes: the GUID as message ID, TTL 1, hops 0, no payload.
-The client sends at most 16 of them in 30 seconds.
+The client sends at most 16 of them in each 30-second window. A window starts with the first answer
+after the last window ended.
 
 ## Code
 
@@ -83,10 +82,8 @@ and `CHandshakes` opens the TCP answer.
 
 ## Options left out
 
-- **Passing requests on to other ultrapeers**, as WireShare does with its redirect messages.
-  It acts on another host's address on a neighbour's word, and needs a design of its own.
-- **Answering requests that arrive by datagram.** The client answers only a neighbour, at the
-  address of its connection.
+- **Passing requests on to other ultrapeers**, as WireShare does with its redirect messages: not
+  needed for the client's own test.
 - **Sending `GTKG/7` version 2.** Both gtk-gnutella and WireShare send version 1, and version 1
   with the GUID as message ID reads the same in either version.
 - **Asking on every connection at once.** The rounds of the reachability design bound how much

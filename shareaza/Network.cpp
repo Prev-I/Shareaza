@@ -1318,6 +1318,74 @@ void CNetwork::ClearUdpReachability()
 	m_oProofUDP6.Clear();
 	m_oRelayPing.Clear();
 	m_oRelayPing6.Clear();
+	m_oConnectBack.Clear();
+}
+
+bool CNetwork::TakeConnectBack(Reachability::RelayRound& oRound, bool bTcp)
+{
+#ifdef LAN_MODE
+	UNUSED_ALWAYS( oRound );
+	UNUSED_ALWAYS( bTcp );
+	return false;
+#else // LAN_MODE
+	if ( Settings.Connection.FirewallState != CONNECTION_AUTO )
+		return false;
+
+	CQuickLock oLock( m_pReachSection );
+	return oRound.Take( ReachabilityNow(), bTcp ? m_oProofTCP : m_oProofUDP );
+#endif // LAN_MODE
+}
+
+bool CNetwork::IsContacted(const IN_ADDR* pAddress)
+{
+	CQuickLock oLock( m_pReachSection );
+	return m_oContacted.Contains( false, (const uint8_t*)pAddress, ReachabilityNow() );
+}
+
+void CNetwork::OnConnectBackAsked(uint64_t nConnection, const Hashes::Guid& oGUID)
+{
+	CQuickLock oLock( m_pReachSection );
+	m_oConnectBack.Add( nConnection, &oGUID[ 0 ], ReachabilityNow() );
+}
+
+void CNetwork::OnConnectBackNotSent(uint64_t nConnection)
+{
+	CQuickLock oLock( m_pReachSection );
+	m_oConnectBack.Remove( nConnection );
+}
+
+bool CNetwork::OnConnectBackPing(const SOCKADDR_IN* pHost, const Hashes::Guid& oGUID)
+{
+	ASSUME_LOCK( m_pSection );
+
+	{
+		CQuickLock oLock( m_pReachSection );
+		if ( ! m_oConnectBack.Match( &oGUID[ 0 ], ReachabilityNow() ) )
+			return false;
+	}
+
+	const bool bOutside = IsOutside( &pHost->sin_addr );
+
+	bool bFirst = false;
+	{
+		CQuickLock oLock( m_pReachSection );
+		const uint32_t tNow = ReachabilityNow();
+		if ( Reachability::AcceptRelayedPong( m_oConnectBack.Match( &oGUID[ 0 ], tNow ), bOutside,
+			m_oContacted.Contains( false, (const uint8_t*)&pHost->sin_addr, tNow ) ) )
+		{
+			bFirst = ! m_oProofUDP.Valid( tNow );
+			m_oProofUDP.Record( tNow );
+		}
+	}
+	if ( bFirst )
+		theApp.Message( MSG_INFO, _T("UDP port is reachable from outside (IPv4).") );
+	return true;
+}
+
+bool CNetwork::AdmitConnectBackAnswer()
+{
+	CQuickLock oLock( m_pReachSection );
+	return m_oConnectBackAnswers.Admit( ReachabilityNow() );
 }
 
 void CNetwork::ClearTcpReachability()
