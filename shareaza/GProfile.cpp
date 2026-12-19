@@ -311,6 +311,11 @@ CG2Packet* CGProfile::CreateAvatar() const
 	{
 		pFile.Read( pBody, (DWORD)pFile.GetLength() );
 	}
+	else
+	{
+		pPacket->Release();
+		return NULL;
+	}
 
 	return pPacket;
 }

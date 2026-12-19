@@ -637,9 +637,10 @@ BOOL CUploadTransferED2K::DispatchNextChunk()
 			pPacket->WriteLongLE( (DWORD)nOffset );
 			pPacket->WriteLongLE( (DWORD)( nOffset + nChunk ) );
 		}
-		if ( ! ReadFile( m_nFileBase + nOffset, pPacket->WriteGetPointer( (DWORD)nChunk ), nChunk, &nChunk ) || nChunk == 0 )
+		BYTE* pChunk = pPacket->WriteGetPointer( (DWORD)nChunk );
+		if ( ! pChunk || ! ReadFile( m_nFileBase + nOffset, pChunk, nChunk, &nChunk ) || nChunk == 0 )
 		{
-			// File error
+			// Out of memory or file error
 			pPacket->Release();
 			return FALSE;
 		}

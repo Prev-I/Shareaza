@@ -893,6 +893,7 @@
     <ClInclude Include="Network.h" />
     <ClInclude Include="Packet.h" />
     <ClInclude Include="PacketBuffer.h" />
+    <ClInclude Include="PacketGrow.h" />
     <ClInclude Include="Plugins.h" />
     <ClInclude Include="PongCache.h" />
     <ClInclude Include="QueryHashGroup.h" />
