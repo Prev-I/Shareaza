@@ -19,16 +19,11 @@ TOLERANCE = 15          # hundredths: a median hosts change below -0.15 is a reg
 SESSIONS = ("baseline", "candidate")
 
 
-def _hundredths(a, b):
-    """The ratio a / b in hundredths, rounded half up, or None when b is 0."""
-    return None if b == 0 else (200 * a + b) // (2 * b)
-
-
 def _ratio(slot, key):
     """A session's ratio for one query, in hundredths, or None when it has none."""
     if not (slot[SH]["sends"] and slot[GT]["sends"]):
         return None
-    return _hundredths(slot[SH][key], slot[GT][key])
+    return report.hundredths(slot[SH][key], slot[GT][key])
 
 
 def _change(base, cand):

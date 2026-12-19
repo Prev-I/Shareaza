@@ -197,8 +197,15 @@ def group_slot(session, slot, sends, attributed, next_start=None, pings=()):
             "windows": windows}
 
 
+def hundredths(a, b):
+    """The ratio a / b in hundredths, rounded half up, or None when b is 0. The report prints it
+    and compare.py decides on it, so both see the same value."""
+    return None if b == 0 else (200 * a + b) // (2 * b)
+
+
 def ratio(a, b, valid=True):
-    return "n/a" if b == 0 or not valid else "%.2f" % (a / b)
+    h = hundredths(a, b)
+    return "n/a" if h is None or not valid else "%d.%02d" % divmod(h, 100)
 
 
 def _table(header, rows):
