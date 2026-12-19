@@ -814,14 +814,7 @@ BOOL CQuerySearch::ReadG1Packet(CG1Packet* pPacket, const SOCKADDR_IN* pEndpoint
 	m_bBinHash	= ( nFlags & G1_QF_TAG ) && ( nFlags & G1_QF_BIN_HASH );
 	m_bOOB		= ( nFlags & G1_QF_TAG ) && ( nFlags & G1_QF_OOB );
 
-	if ( Settings.Gnutella1.QueryHitUTF8 )
-	{
-		m_sSearch = pPacket->ReadStringUTF8();
-	}
-	else
-	{
-		m_sSearch = pPacket->ReadStringASCII();
-	}
+	m_sSearch = pPacket->ReadStringUTF8();
 
 	if ( ! CheckOverflow( m_sSearch ) )
 	{
