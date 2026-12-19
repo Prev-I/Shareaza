@@ -1,0 +1,36 @@
+name: External address test
+
+on:
+    pull_request:
+      paths:
+        - shareaza/ExternalAddress.h
+        - shareaza/ReservedAddresses.h
+        - tests/external-address/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/external-address-test.yml
+    push:
+      branches:
+        - main
+      paths:
+        - shareaza/ExternalAddress.h
+        - shareaza/ReservedAddresses.h
+        - tests/external-address/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/external-address-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    external-address:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Build and run the External address test
+            run: bash tests/run.sh external-address

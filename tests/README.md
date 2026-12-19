@@ -47,6 +47,7 @@ Most tests are one C++ file that compiles client headers with g++ and runs.
 | `connect-back` | C++14 | yes | | `connect-back-test.yml` |
 | `diagnostics` | C++14 | no | one binary per `tests/diagnostics/test_*.cpp` | `diagnostics-test.yml` |
 | `discovery-count` | C++14 | yes | reads the shipped `Data/DefaultServices.dat` | `discovery-count-test.yml` |
+| `external-address` | C++14 | yes | | `external-address-test.yml` |
 | `g1-extension` | C++14 | yes | built with ASan and UBSan | `g1-extension-test.yml` |
 | `g1-guess` | C++14 | yes | | `g1-guess-test.yml` |
 | `g1-search` | C++14 | yes | | `g1-search-test.yml` |
