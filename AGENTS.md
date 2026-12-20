@@ -53,8 +53,9 @@ Everything pushed here is public, and GitHub keeps pushed commits reachable.
   § *Building* lists what a hand build needs: Visual Studio 2022 with the v143
   toolset and its ATL and MFC libraries, Inno Setup 6 for the installer, and
   NuGet.
-- `msbuild.yml` builds Win32 and x64, each in Release and Debug. Locally,
-  x64 Release is enough unless the change touches:
+- `msbuild.yml` builds Win32 and x64, each in Release and Debug, and x64
+  Release once more with the G1 trace. Locally, x64 Release is enough unless
+  the change touches:
   - pointer sizes, struct layout or `#ifdef _WIN64`: build Win32 too;
   - `_DEBUG`, `ASSERT`/`TRACE`-only code or Debug-only members: build Debug too;
   - project files: rebuild.
@@ -79,11 +80,13 @@ Everything pushed here is public, and GitHub keeps pushed commits reachable.
   Write `(std::min)( a, b )`.
 - **Warnings.** The solution builds with about 300 legacy warnings. Add none in
   the files you touch; check the build log for them.
-- **Legacy 8-bit files.** Every `.rc` and `.iss` file is in a legacy code page:
-  `shareaza/Shareaza.rc` and `setup/scripts/main.iss` are Windows-1252, and
-  `setup/scripts/repair.iss` mixes others. Edit them by targeted replacement,
-  never a whole-file rewrite, and check that `git diff` shows only the lines
-  you meant. After editing either Windows-1252 file, run
+- **File encodings.** Most `.rc` and `.iss` files are in a legacy code
+  page: `shareaza/Shareaza.rc` and `setup/scripts/main.iss` are Windows-1252,
+  and `setup/scripts/repair.iss` mixes others. A few are UTF-8 or UTF-16,
+  such as `setup/scripts/dep.iss` and `MiniUPnPc/MiniUPnPc.rc`. Keep the
+  encoding each file has. Edit them by targeted replacement, never a
+  whole-file rewrite, and check that `git diff` shows only the lines you
+  meant. After editing either Windows-1252 file, run
   `python3 -I tests/encoding/check-cp1252.py shareaza/Shareaza.rc setup/scripts/main.iss`.
 
 ### Changing a setting's default
@@ -114,7 +117,7 @@ said which installs the change should reach, ask the owner before adding one.
 
 ## Tests
 
-`tests/README.md` lists every test, its command and its workflow. A new test
+`tests/README.md` lists every test and the workflow that runs it. A new test
 adds a row there. `tests/run.sh <name>` runs a Linux test and `tests/run.sh all`
 runs them all; a new Linux test also adds its name to `TESTS` and its
 function `test_<name>` in that script.
@@ -137,9 +140,14 @@ function `test_<name>` in that script.
 - Each test area has its own workflow, `.github/workflows/<area>-test.yml`,
   copied from the closest one (`cobs-test.yml` for one g++ program, which calls
   `tests/run.sh`; `diag-test.yml` for a console project). Set its
-  push branches to `main` only, and list in its `paths:` the header under test,
-  the test directory, `tests/common/minmax_trap.h`, `tests/run.sh`, and the
-  workflow itself.
+  push branches to `main` only, and list in its `paths:` what the test reads:
+  the header under test, the test directory and the workflow itself, and for
+  a test that `tests/run.sh` runs also `tests/run.sh` and, when the test is
+  built with it, `tests/common/minmax_trap.h`.
+- `tests/README.md` § *Registering a test* says what each kind of test
+  registers, and names the two exceptions: `encoding` has no workflow of its
+  own, and `packaging-test.yml` leaves `tests/run.sh` out of its `paths:`.
+  `tests/run.sh registry` checks the registration.
 - Run a test and see it fail without the fix before claiming the fix works.
 - clang-tidy works on MFC-free headers and tests. MFC sources cannot be linted
   outside Windows; there the MSVC build and its warnings are the check.
