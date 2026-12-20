@@ -271,7 +271,8 @@ void CG2Neighbour::SendStartups()
 {
 	CG2Packet* pPing = CG2Packet::New( G2_PACKET_PING, TRUE );
 	const Reachability::StartupPing oPlan =
-		Reachability::PlanStartupPing( Network.IsListening(), m_nNodeType == ntLeaf );
+		Reachability::PlanStartupPing( IsIPv6Host(), Network.IsListening(),
+			Network.IsListeningIPv6(), m_nNodeType == ntLeaf );
 
 	if ( oPlan.bAddress )
 	{

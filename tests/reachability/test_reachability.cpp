@@ -371,14 +371,43 @@ static void TestContactedTableFamilies()
 
 static void TestStartupPing()
 {
-	const StartupPing oHub = PlanStartupPing( true, false );
-	Check( oHub.bAddress && oHub.bRelayed, "listening, to a hub: the address, and a relayed ping" );
-	const StartupPing oLeaf = PlanStartupPing( true, true );
-	Check( oLeaf.bAddress && ! oLeaf.bRelayed, "listening, to a leaf: the address, not a relayed ping" );
-	const StartupPing oClosedHub = PlanStartupPing( false, false );
-	Check( ! oClosedHub.bAddress && ! oClosedHub.bRelayed, "not listening, to a hub: no address, no relayed ping" );
-	const StartupPing oClosedLeaf = PlanStartupPing( false, true );
-	Check( ! oClosedLeaf.bAddress && ! oClosedLeaf.bRelayed, "not listening, to a leaf: no address, no relayed ping" );
+	// To an IPv4 neighbour: what the IPv4 port says, whatever the IPv6 port says
+	const StartupPing oHub = PlanStartupPing( false, true, false, false );
+	Check( oHub.bAddress && oHub.bRelayed,
+		"listening on IPv4 only, to an IPv4 hub: the address, and a relayed ping" );
+	const StartupPing oLeaf = PlanStartupPing( false, true, false, true );
+	Check( oLeaf.bAddress && ! oLeaf.bRelayed,
+		"listening on IPv4 only, to an IPv4 leaf: the address, not a relayed ping" );
+	const StartupPing oClosedHub = PlanStartupPing( false, false, true, false );
+	Check( ! oClosedHub.bAddress && ! oClosedHub.bRelayed,
+		"not listening on IPv4, to an IPv4 hub: no address, no relayed ping" );
+	const StartupPing oClosedLeaf = PlanStartupPing( false, false, true, true );
+	Check( ! oClosedLeaf.bAddress && ! oClosedLeaf.bRelayed,
+		"not listening on IPv4, to an IPv4 leaf: no address, no relayed ping" );
+
+	// To an IPv6 neighbour: what the IPv6 port says, whatever the IPv4 port says
+	const StartupPing oHub6 = PlanStartupPing( true, false, true, false );
+	Check( oHub6.bAddress && oHub6.bRelayed,
+		"listening on IPv6 only, to an IPv6 hub: the address, and a relayed ping" );
+	const StartupPing oClosedHub6 = PlanStartupPing( true, true, false, false );
+	Check( ! oClosedHub6.bAddress && ! oClosedHub6.bRelayed,
+		"listening on IPv4 only, to an IPv6 hub: no address, no relayed ping" );
+	const StartupPing oLeaf6 = PlanStartupPing( true, false, true, true );
+	Check( oLeaf6.bAddress && ! oLeaf6.bRelayed,
+		"listening on IPv6 only, to an IPv6 leaf: the address, not a relayed ping" );
+	const StartupPing oClosedLeaf6 = PlanStartupPing( true, true, false, true );
+	Check( ! oClosedLeaf6.bAddress && ! oClosedLeaf6.bRelayed,
+		"listening on IPv4 only, to an IPv6 leaf: no address, no relayed ping" );
+
+	// Listening in both families, or in neither: the same answer for either neighbour
+	const StartupPing oBoth4 = PlanStartupPing( false, true, true, false );
+	Check( oBoth4.bAddress && oBoth4.bRelayed, "listening in both families, to an IPv4 hub: the address, and a relayed ping" );
+	const StartupPing oBoth6 = PlanStartupPing( true, true, true, false );
+	Check( oBoth6.bAddress && oBoth6.bRelayed, "listening in both families, to an IPv6 hub: the address, and a relayed ping" );
+	const StartupPing oNone4 = PlanStartupPing( false, false, false, false );
+	Check( ! oNone4.bAddress && ! oNone4.bRelayed, "listening in neither family, to an IPv4 hub: no address, no relayed ping" );
+	const StartupPing oNone6 = PlanStartupPing( true, false, false, false );
+	Check( ! oNone6.bAddress && ! oNone6.bRelayed, "listening in neither family, to an IPv6 hub: no address, no relayed ping" );
 }
 
 // The transports in the order FirewalledOnAuto takes them: IPv4 TCP, IPv4 UDP, IPv6 TCP, IPv6 UDP

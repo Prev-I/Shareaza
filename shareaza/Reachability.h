@@ -314,20 +314,21 @@ private:
 	unsigned	m_nSent;
 };
 
-// The ping the client sends when a connection to a Gnutella2 neighbour starts carries the client's
-// UDP address while the client listens. It is then a relayed ping, unless the neighbour is a leaf.
+// The ping the client sends when a connection to a Gnutella2 neighbour starts carries the /UDP
+// child, the client's address in the neighbour's family, while the client listens in that family
+// (bIPv6: the neighbour is an IPv6 host). It is then a relayed ping, unless the neighbour is a leaf.
 // It is sent on every connection, whatever the round, so it adds no ping and RelayRound does not
 // count it.
 struct StartupPing
 {
-	bool bAddress;	// carries the client's UDP address
+	bool bAddress;	// carries the /UDP child
 	bool bRelayed;	// is a relayed ping
 };
 
-inline StartupPing PlanStartupPing(bool bListening, bool bLeaf)
+inline StartupPing PlanStartupPing(bool bIPv6, bool bListening, bool bListeningIPv6, bool bLeaf)
 {
 	StartupPing oPing;
-	oPing.bAddress = bListening;
+	oPing.bAddress = bIPv6 ? bListeningIPv6 : bListening;
 	oPing.bRelayed = oPing.bAddress && ! bLeaf;
 	return oPing;
 }

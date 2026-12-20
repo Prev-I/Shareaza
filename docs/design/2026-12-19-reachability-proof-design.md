@@ -57,8 +57,9 @@ A round that renews a proof ends with it: when that proof expires, the next roun
 without proof, with all 3 pings. The renewal ping is sent from the moment the proof is 20
 minutes old, whatever second the last round started in, and one round holds one renewal ping.
 
-The ping the client sends when a hub connection starts asks for relayed pongs too. It is not
-one of the 3, and it opens the same 60-second window.
+The ping the client sends when a hub connection starts asks for relayed pongs too when it
+carries the /UDP child, which it does while the client is listening in the hub's address
+family. It is not one of the 3, and it opens the same 60-second window for that family.
 
 ### Readers
 
@@ -83,10 +84,12 @@ server that does not answer its status request is not counted as failing in that
 
 `shareaza/Reachability.h` holds the rules, header-only and free of MFC, with a g++ test in
 `tests/reachability/`: the outside-host test, the contacted table, the proof states with their
-expiry, and the relayed ping rounds. `CNetwork::SendTo`, which every datagram passes, feeds the
-table with every destination but that of an acknowledgement, which answers a datagram that has
-already arrived. `CHandshakes` reports incoming connections, which the network thread checks,
-`CG2Packet::OnPong` reports relayed pongs, and `CNetwork::IsFirewalled` reads the result.
+expiry, the relayed ping rounds, the startup ping (`Reachability::PlanStartupPing`) and the Auto
+decision of `CNetwork::IsFirewalled` (`Reachability::FirewalledOnAuto`). `CNetwork::SendTo`,
+which every datagram passes, feeds the table with every destination but that of an
+acknowledgement, which answers a datagram that has already arrived. `CHandshakes` reports
+incoming connections, which the network thread checks, `CG2Packet::OnPong` reports relayed
+pongs, and `CNetwork::IsFirewalled` reads the result.
 `shareaza/PushSchedule.h` holds how `CDownloadWithTransfers::StartNewTransfer` schedules
 push-only sources, with its g++ test in `tests/push-schedule/`.
 
