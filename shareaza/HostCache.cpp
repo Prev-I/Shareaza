@@ -26,6 +26,7 @@
 #include "DiscoveryServices.h"
 #include "EDPacket.h"
 #include "HostCache.h"
+#include "HostCacheLoad.h"
 #include "Neighbours.h"
 #include "Network.h"
 #include "Security.h"
@@ -197,19 +198,31 @@ void CHostCache::Serialize(CArchive& ar)
 		ar >> nVersion;
 		if ( nVersion < 6 ) return;
 
+		std::vector< CHostCacheList* > pLists;
+		std::vector< int > nListProtocols;
+		for ( POSITION pos = m_pList.GetHeadPosition() ; pos ; )
+		{
+			CHostCacheList* pCache = m_pList.GetNext( pos );
+			pLists.push_back( pCache );
+			nListProtocols.push_back( pCache->m_nProtocol );
+		}
+		HostCacheLoad::ListRoute oRoute( nListProtocols );
+
 		for ( DWORD_PTR nCount = ar.ReadCount() ; nCount > 0 ; nCount-- )
 		{
 			PROTOCOLID nProtocol;
 			ar >> nProtocol;
 
-			for ( POSITION pos = m_pList.GetHeadPosition() ; pos ; )
+			const size_t nList = oRoute.Next( nProtocol );
+			if ( nList != HostCacheLoad::kNoList )
 			{
-				CHostCacheList* pCache = m_pList.GetNext( pos );
-				if ( pCache->m_nProtocol == nProtocol )
-				{
-					pCache->Serialize( ar, nVersion );
-					break;
-				}
+				pLists[ nList ]->Serialize( ar, nVersion );
+			}
+			else
+			{
+				// Read the record into a list of its own and drop it, so the next one is read in step
+				CHostCacheList oDropped( nProtocol );
+				oDropped.Serialize( ar, nVersion );
 			}
 		}
 	}

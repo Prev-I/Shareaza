@@ -847,6 +847,7 @@
     <ClInclude Include="HGlobal.h" />
     <ClInclude Include="HostBrowser.h" />
     <ClInclude Include="HostCache.h" />
+    <ClInclude Include="HostCacheLoad.h" />
     <ClInclude Include="HttpRequest.h" />
     <ClInclude Include="HubHorizon.h" />
     <ClInclude Include="ID3.H" />
