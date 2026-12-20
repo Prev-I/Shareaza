@@ -422,6 +422,58 @@ static void TestIPv6()
 	Check( Is( o.Report( AddressSource::Local, V6( 0xFD, 0x00, 1 ), b ), Verdict::Ignore, false ), "IPv6: unique-local is not public" );
 }
 
+// A local address that is not public is an own address, never adopted and never given out as
+// an internet address.
+static void TestNotPublicV6()
+{
+	const AddressV6 a = V6( 0x2A, 0x01, 1 );
+	const AddressV6 oUnique = V6( 0xFD, 0x00, 1 );
+	const AddressV6 oLink = V6( 0xFE, 0x80, 1 );
+	Tracker o;
+	Check( Is( o.Report( AddressSource::Local, oUnique, a ), Verdict::Ignore, false ), "IPv6 not public: a local one is not adopted" );
+	Check( o.Contains( oUnique ), "IPv6 not public: a local one is an own address" );
+	Check( o.OwnV6().Count() == 1u, "IPv6 not public: and only an own address" );
+	Check( Is( o.Report( AddressSource::Local, oLink, oUnique ), Verdict::Ignore, false ), "IPv6 not public: link-local too" );
+	Check( o.Contains( oLink ) && o.OwnV6().Count() == 2u, "IPv6 not public: link-local is an own address" );
+
+	Tracker oOther;
+	Check( Is( oOther.Report( AddressSource::Connection, oUnique, a ), Verdict::Ignore, false ), "IPv6 not public: a connection report is ignored" );
+	Check( Is( oOther.Report( AddressSource::Other, oLink, a ), Verdict::Ignore, false ), "IPv6 not public: any other report is ignored" );
+	Check( ! oOther.Contains( oUnique ) && ! oOther.Contains( oLink ) && oOther.OwnV6().Count() == 0u, "IPv6 not public: and leaves no trace" );
+
+	// The same address of a public host is not touched.
+	Tracker oPublic;
+	Check( Is( oPublic.Report( AddressSource::Local, a, AddressV6() ), Verdict::Adopt, false ), "IPv6 not public: a public one is adopted" );
+	Check( Is( oPublic.Report( AddressSource::Local, oUnique, a ), Verdict::Ignore, false ), "IPv6 not public: the public one stays current" );
+	Check( oPublic.Contains( a ) && oPublic.Contains( oUnique ) && oPublic.OwnV6().Count() == 3u, "IPv6 not public: both are own addresses (the public one also held)" );
+
+	// Bounded as the other local addresses.
+	Tracker oMany;
+	for ( unsigned i = 1; i <= kLocal + 4; ++i )
+		oMany.Report( AddressSource::Local, V6( 0xFD, 0x00, uint8_t( i ) ), a );
+	Check( oMany.OwnV6().Count() == size_t( 16u ), "IPv6 not public: at most 16 addresses" );
+	Check( ! oMany.Contains( V6( 0xFD, 0x00, 1 ) ) && oMany.Contains( V6( 0xFD, 0x00, kLocal + 4 ) ), "IPv6 not public: the one seen least recently leaves first" );
+}
+
+// Which own addresses may be given out.
+static void TestGiveable()
+{
+	const AddressV6 a = V6( 0x2A, 0x01, 1 );
+	const AddressV6 oUnique = V6( 0xFD, 0x00, 1 );
+	const AddressV6 oLink = V6( 0xFE, 0x80, 1 );
+	AddressV6 oDoc = V6( 0x20, 0x01, 1 );	// 2001:db8::1, reserved for documentation, not local
+	oDoc.b[ 2 ] = 0x0D;
+	oDoc.b[ 3 ] = 0xB8;
+	Check( Giveable( a, true ), "Giveable: a public internet address" );
+	Check( ! Giveable( oUnique, true ), "Giveable: not a unique-local internet address" );
+	Check( ! Giveable( oLink, true ), "Giveable: not a link-local internet address" );
+	Check( Giveable( oUnique, false ), "Giveable: an address of a local network is not filtered" );
+	Check( Giveable( oLink, false ), "Giveable: a link-local address of a local network is not filtered" );
+	Check( ! Giveable( V6( 0x00, 0x00, 1 ), true ), "Giveable: not a reserved internet address" );
+	Check( ! Giveable( oDoc, true ), "Giveable: not a reserved, non-local internet address" );
+	Check( Giveable( oDoc, false ), "Giveable: a reserved address of a local network is not filtered" );
+}
+
 static void TestReset()
 {
 	Tracker o = WithLocalA();
@@ -458,6 +510,8 @@ int main()
 	TestLocalRetires();
 	TestBounds();
 	TestIPv6();
+	TestNotPublicV6();
+	TestGiveable();
 	TestReset();
 	if ( g_nFailed )
 	{

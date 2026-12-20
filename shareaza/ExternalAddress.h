@@ -34,6 +34,8 @@
 // - A public current address counts as replaced when another address is adopted and confirmed, at
 //   once or later.
 // - Reports from other sources are not counted. An IPv6 address is taken from local sources only.
+// - An IPv6 address from a local source that is not public is an own address and is never adopted;
+//   an own IPv6 address of the internet level that is not public is never given out (Giveable).
 // - The own addresses are those seen from local sources, at most kLocal, and those that were the
 //   current address, at most kHeld, for each family; the address seen least recently leaves first.
 
@@ -94,6 +96,14 @@ inline bool IsPublic(uint32_t nAddress)
 inline bool IsPublic(const AddressV6& oAddress)
 {
 	return ! Reserved::IsReservedV6( oAddress.b ) && ! Reserved::IsLocalV6( oAddress.b );
+}
+
+// Whether an own address may be given out: an address of the internet level only when it is public.
+// bInternet is false for an address of a local network.
+template< typename T >
+inline bool Giveable(const T& oAddress, bool bInternet)
+{
+	return ! bInternet || IsPublic( oAddress );
 }
 
 inline bool IsNone(uint32_t nAddress)
@@ -215,10 +225,13 @@ public:
 	// A report that oAddress is the client's IPv6 address, while oCurrent is the current address.
 	Result Report(AddressSource nSource, const AddressV6& oAddress, const AddressV6& oCurrent)
 	{
-		if ( nSource != AddressSource::Local || ! IsPublic( oAddress ) )
+		if ( nSource != AddressSource::Local )
 			return Result{ Verdict::Ignore, false };
 
 		m_oOwn6.AddLocal( oAddress );
+		if ( ! IsPublic( oAddress ) )
+			return Result{ Verdict::Ignore, false };
+
 		return Change( m_oOwn6, oAddress, oCurrent );
 	}
 

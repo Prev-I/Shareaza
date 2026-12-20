@@ -641,18 +641,10 @@ BOOL CNetwork::AcquireLocalAddress(AddressSource nSource, const IN6_ADDR& pAddre
 	int nNet = GetNetworkLevel( &pAddress );
 	int nMyNet = GetNetworkLevel( &m_pHostIPv6.sin6_addr );
 
-	// A public address: ExternalAddress.h
+	// An address of the internet level: ExternalAddress.h
 	if ( nNet == 0 )
 	{
 		const ExternalAddress::AddressV6 oAddress = ToAddressV6( pAddress );
-
-		// An own address that is not public, such as a unique local one, is never adopted
-		if ( nSource == AddressSource::Local && ! ExternalAddress::IsPublic( oAddress ) )
-		{
-			CQuickLock oHALock( m_pHASection );
-			m_oExternal.OwnV6().AddLocal( oAddress );
-			return TRUE;
-		}
 
 		ExternalAddress::Result oResult = {};
 		{
@@ -1049,7 +1041,7 @@ IN6_ADDR CNetwork::GetMyAddressFor( const IN6_ADDR* pAddress ) const
 			continue;
 
 		// An own address that is not public, such as a unique local one, is never given out
-		if ( GetNetworkLevel( &nMyAddress ) == 0 && ! ExternalAddress::IsPublic( pOwn[ i ] ) )
+		if ( ! ExternalAddress::Giveable( pOwn[ i ], GetNetworkLevel( &nMyAddress ) == 0 ) )
 			continue;
 
 		switch ( GetNetworkLevel( &nMyAddress ) )
