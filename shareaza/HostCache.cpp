@@ -220,9 +220,8 @@ void CHostCache::Serialize(CArchive& ar)
 			}
 			else
 			{
-				// Read the record into a list of its own and drop it, so the next one is read in step
-				CHostCacheList oDropped( nProtocol );
-				oDropped.Serialize( ar, nVersion );
+				// Read the record and drop it, so the next one is read in step
+				CHostCacheList::SkipSerialized( ar, nVersion, nProtocol );
 			}
 		}
 	}
@@ -1036,6 +1035,15 @@ void CHostCacheList::Serialize(CArchive& ar, int nVersion)
 		PruneHosts();
 
 		m_nCookie++;
+	}
+}
+
+void CHostCacheList::SkipSerialized(CArchive& ar, int nVersion, PROTOCOLID nProtocol)
+{
+	for ( DWORD_PTR nCount = ar.ReadCount() ; nCount > 0 ; nCount-- )
+	{
+		CHostCacheHost oHost( nProtocol );
+		oHost.Serialize( ar, nVersion );
 	}
 }
 

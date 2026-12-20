@@ -259,6 +259,8 @@ public:
 	void				PruneOldHosts(DWORD tNow);
 	void				Clear();
 	void				Serialize(CArchive& ar, int nVersion);
+	// Reads one saved list of nProtocol and drops its hosts
+	static void			SkipSerialized(CArchive& ar, int nVersion, PROTOCOLID nProtocol);
 
 	inline CHostCacheIterator Begin() const throw()
 	{
