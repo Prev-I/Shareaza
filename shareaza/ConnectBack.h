@@ -171,6 +171,52 @@ inline bool AskNeighbour(Kind nKind, bool bOutside, bool bContacted)
 	return bOutside && ( nKind == kTcp || ( nKind == kUdp && ! bContacted ) );
 }
 
+// The Messages Supported list the client sends: the payload after the vendor message header, a
+// 16-bit little-endian count and then the 8-byte items. The IPv4 list also holds the two connect
+// back items.
+inline std::vector< uint8_t > SupportedList(bool bIPv6)
+{
+	struct Item { const char* pszVendor; uint16_t nSelector; uint16_t nVersion; };
+	static const Item pCommon[] = {
+		{ "BEAR", 0x0004, 1 }, { "BEAR", 0x000B, 1 }, { "BEAR", 0x000C, 1 },
+		{ "RAZA", 0x0001, 1 }, { "RAZA", 0x0002, 1 }, { "RAZA", 0x0003, 1 } };
+	static const Item pConnectBack[] = {
+		{ "BEAR", kSelector, 1 }, { "GTKG", kSelector, 2 } };
+
+	std::vector< Item > oItems( pCommon, pCommon + sizeof( pCommon ) / sizeof( pCommon[ 0 ] ) );
+	if ( ! bIPv6 )
+		oItems.insert( oItems.end(), pConnectBack, pConnectBack + sizeof( pConnectBack ) / sizeof( pConnectBack[ 0 ] ) );
+
+	std::vector< uint8_t > oList;
+	AppendLe16( oList, uint16_t( oItems.size() ) );
+	for ( size_t i = 0; i < oItems.size(); ++i )
+	{
+		oList.insert( oList.end(), oItems[ i ].pszVendor, oItems[ i ].pszVendor + 4 );
+		AppendLe16( oList, oItems[ i ].nSelector );
+		AppendLe16( oList, oItems[ i ].nVersion );
+	}
+	return oList;
+}
+
+// What to ask a neighbour for.
+struct Ask
+{
+	bool	bTcp;
+	bool	bUdp;
+};
+
+// Which kinds of test to look at now: each when its spacing is due, the client has a port and the
+// means (listening for TCP, a valid UDP socket for UDP), and the neighbour lists the vendor
+// message.
+inline Ask AskKinds(bool bTcpDue, bool bUdpDue, uint16_t nPort, bool bListening, bool bUdpValid,
+	uint16_t nBearVersion, uint16_t nGtkgVersion)
+{
+	Ask oAsk;
+	oAsk.bTcp = bTcpDue && nPort != 0 && bListening && nBearVersion != 0;
+	oAsk.bUdp = bUdpDue && nPort != 0 && bUdpValid && nGtkgVersion != 0;
+	return oAsk;
+}
+
 // The UDP requests waiting for an answer, at most one per connection.
 class Pending
 {

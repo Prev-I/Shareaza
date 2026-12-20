@@ -256,6 +256,69 @@ static void TestUdpAnswers()
 	Check( oWrap.Admit( 0x0000000Eu ), "and ends across it" );
 }
 
+static void TestSupportedList()
+{
+	// Items as the client has always sent them: vendor code in order, selector and version LE16.
+	// Expected bytes written out by hand from that layout.
+	const uint8_t pCommon[] = {
+		'B', 'E', 'A', 'R', 0x04, 0x00, 0x01, 0x00,
+		'B', 'E', 'A', 'R', 0x0B, 0x00, 0x01, 0x00,
+		'B', 'E', 'A', 'R', 0x0C, 0x00, 0x01, 0x00,
+		'R', 'A', 'Z', 'A', 0x01, 0x00, 0x01, 0x00,
+		'R', 'A', 'Z', 'A', 0x02, 0x00, 0x01, 0x00,
+		'R', 'A', 'Z', 'A', 0x03, 0x00, 0x01, 0x00 };
+	const uint8_t pConnectBack[] = {
+		'B', 'E', 'A', 'R', 0x07, 0x00, 0x01, 0x00,
+		'G', 'T', 'K', 'G', 0x07, 0x00, 0x02, 0x00 };
+
+	std::vector< uint8_t > o6( 1, 0x06 );
+	o6.push_back( 0x00 );
+	o6.insert( o6.end(), pCommon, pCommon + sizeof( pCommon ) );
+	Check( Same( SupportedList( true ), o6.data(), o6.size() ), "IPv6 list: count 6 and the six common items" );
+
+	std::vector< uint8_t > o4( 1, 0x08 );
+	o4.push_back( 0x00 );
+	o4.insert( o4.end(), pCommon, pCommon + sizeof( pCommon ) );
+	o4.insert( o4.end(), pConnectBack, pConnectBack + sizeof( pConnectBack ) );
+	Check( Same( SupportedList( false ), o4.data(), o4.size() ), "IPv4 list: count 8, the common items, BEAR/7 v1 and GTKG/7 v2" );
+
+	// The client reads its own list back
+	Supported oRead;
+	const std::vector< uint8_t > oList4( SupportedList( false ) );
+	Check( oRead.Read( oList4.data(), oList4.size() ), "the IPv4 list is a whole list" );
+	Check( oRead.Version( "BEAR", kSelector ) == 1 && oRead.Version( "GTKG", kSelector ) == 2, "the IPv4 list offers both connect backs" );
+	const std::vector< uint8_t > oList6( SupportedList( true ) );
+	Check( oRead.Read( oList6.data(), oList6.size() ), "the IPv6 list is a whole list" );
+	Check( oRead.Version( "BEAR", kSelector ) == 0 && oRead.Version( "GTKG", kSelector ) == 0, "the IPv6 list offers neither" );
+}
+
+static void TestAskKinds()
+{
+	// due TCP, due UDP, port, listening, UDP valid, BEAR/7 version, GTKG/7 version
+	Ask a = AskKinds( true, true, 6346, true, true, 1, 2 );
+	Check( a.bTcp && a.bUdp, "everything in place: both kinds" );
+
+	a = AskKinds( false, true, 6346, true, true, 1, 2 );
+	Check( ! a.bTcp && a.bUdp, "TCP not due: only UDP" );
+	a = AskKinds( true, false, 6346, true, true, 1, 2 );
+	Check( a.bTcp && ! a.bUdp, "UDP not due: only TCP" );
+
+	a = AskKinds( true, true, 0, true, true, 1, 2 );
+	Check( ! a.bTcp && ! a.bUdp, "no port: nothing" );
+
+	a = AskKinds( true, true, 6346, false, true, 1, 2 );
+	Check( ! a.bTcp && a.bUdp, "not listening: no TCP ask, UDP unaffected" );
+	a = AskKinds( true, true, 6346, true, false, 1, 2 );
+	Check( a.bTcp && ! a.bUdp, "no valid UDP socket: no UDP ask, TCP unaffected" );
+
+	a = AskKinds( true, true, 6346, true, true, 0, 2 );
+	Check( ! a.bTcp && a.bUdp, "neighbour does not list BEAR/7: no TCP ask" );
+	a = AskKinds( true, true, 6346, true, true, 1, 0 );
+	Check( a.bTcp && ! a.bUdp, "neighbour does not list GTKG/7: no UDP ask" );
+	a = AskKinds( true, true, 6346, true, true, 3, 1 );
+	Check( a.bTcp && a.bUdp, "any listed version counts" );
+}
+
 int main()
 {
 	TestRequestBody();
@@ -263,6 +326,8 @@ int main()
 	TestReadRequest();
 	TestSupported();
 	TestAskNeighbour();
+	TestSupportedList();
+	TestAskKinds();
 	TestPending();
 	TestSpacing();
 	TestUdpAnswers();

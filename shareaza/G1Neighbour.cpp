@@ -108,38 +108,12 @@ CG1Neighbour::CG1Neighbour(CNeighbour* pBase)
 		// Create a new Gnutella packet of type G1_PACKET_VENDOR
 		CG1Packet* pVendor = CG1Packet::New( G1_PACKET_VENDOR, 1 );
 
-		// Write the bytes of the packet, text is backwards here to be sent as a group of 4 ASCII bytes in network order
+		// Vendor 0, selector 0, version 0: Messages Supported; the list is ConnectBack::SupportedList
 		pVendor->WriteLongLE( 0 );
 		pVendor->WriteShortLE( 0 );
 		pVendor->WriteShortLE( 0 );
-		pVendor->WriteShortLE( IsIPv6Host() ? 6 : 8 );	// Connect-back is for IPv4 only
-		pVendor->WriteLongLE( 'RAEB' ); // "BEAR" for BearShare, the bytes are backwards here to be sent in network order
-		pVendor->WriteShortLE( 0x0004 );
-		pVendor->WriteShortLE( 1 );
-		pVendor->WriteLongLE( 'RAEB' ); // "BEAR" for BearShare
-		pVendor->WriteShortLE( 0x000B );
-		pVendor->WriteShortLE( 1 );
-		pVendor->WriteLongLE( 'RAEB' ); // "BEAR" for BearShare
-		pVendor->WriteShortLE( 0x000C );
-		pVendor->WriteShortLE( 1 );
-		pVendor->WriteLongLE( 'AZAR' ); // "RAZA" for Shareaza
-		pVendor->WriteShortLE( 0x0001 );
-		pVendor->WriteShortLE( 1 );
-		pVendor->WriteLongLE( 'AZAR' ); // "RAZA" for Shareaza
-		pVendor->WriteShortLE( 0x0002 );
-		pVendor->WriteShortLE( 1 );
-		pVendor->WriteLongLE( 'AZAR' ); // "RAZA" for Shareaza
-		pVendor->WriteShortLE( 0x0003 );
-		pVendor->WriteShortLE( 1 );
-		if ( ! IsIPv6Host() )
-		{
-			pVendor->WriteLongLE( 'RAEB' ); // "BEAR": TCP Connect Back
-			pVendor->WriteShortLE( ConnectBack::kSelector );
-			pVendor->WriteShortLE( 1 );
-			pVendor->WriteLongLE( 'GKTG' ); // "GTKG": UDP Connect Back
-			pVendor->WriteShortLE( ConnectBack::kSelector );
-			pVendor->WriteShortLE( 2 );
-		}
+		const std::vector< uint8_t > oList( ConnectBack::SupportedList( IsIPv6Host() ) );	// Connect-back is for IPv4 only
+		pVendor->Write( oList.data(), (DWORD)oList.size() );
 
 		// Send the vendor-specific packet
 		Send( pVendor );
@@ -227,11 +201,17 @@ void CG1Neighbour::AskConnectBack()
 {
 	const uint32_t tNow = static_cast< uint32_t >( GetTickCount64() / 1000 );
 
+	const bool bTcpDue = m_oAskTcp.Due( tNow );
+	const bool bUdpDue = m_oAskUdp.Due( tNow );
+	if ( ! bTcpDue && ! bUdpDue )
+		return;
+
 	const WORD nPort = Network.GetPort();
-	const bool bTcp = m_oAskTcp.Due( tNow ) && nPort != 0 && Network.IsListening() &&
-		m_oSupported.Version( "BEAR", ConnectBack::kSelector ) != 0;
-	const bool bUdp = m_oAskUdp.Due( tNow ) && nPort != 0 && Datagrams.IsValid() &&
-		m_oSupported.Version( "GTKG", ConnectBack::kSelector ) != 0;
+	const ConnectBack::Ask oAsk = ConnectBack::AskKinds( bTcpDue, bUdpDue, nPort,
+		Network.IsListening(), Datagrams.IsValid(),
+		m_oSupported.Version( "BEAR", ConnectBack::kSelector ), m_oSupported.Version( "GTKG", ConnectBack::kSelector ) );
+	const bool bTcp = oAsk.bTcp;
+	const bool bUdp = oAsk.bUdp;
 	if ( ! bTcp && ! bUdp )
 		return;
 
