@@ -211,3 +211,7 @@ code such as `shareaza/dht/` is tested where the fork calls it.
 - Both are public texts, and *Public texts* applies to them.
 - One design stays outside `docs/design/`:
   `docs/g1/2026-12-06-guess-design.md`, which code and tools point to.
+- `docs/design/README.md` lists the designs with their status, and the G1
+  documents in `docs/g1/` and `docs/g1-bench/`. A new design adds its row.
+  When the work ships, the release goes into the row and into the design's
+  status line, if it has one.

@@ -1,7 +1,8 @@
 # previ.5: nothing sent that the user did not choose, and version 2.7.11.0: design
 
-Date: 2026-11-08. Status: draft, awaiting the owner's review. The scope, the pull-request layout,
-the version number and the HTTPS-only upgrade check were decided by the owner on 2026-11-08.
+Date: 2026-11-08. Status: shipped in `v2.7.11.0-previ.5`; written as a draft for the owner's
+review. The scope, the pull-request layout, the version number and the HTTPS-only upgrade check
+were decided by the owner on 2026-11-08.
 Items marked *(designer's call)* were settled while writing and are open to the owner's veto.
 
 ## Intent

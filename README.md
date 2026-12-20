@@ -95,6 +95,13 @@ Older instructions asked for more, and none of it is needed now:
   the repository (`plugins/MediaImageServices` and `plugins/MediaLibraryBuilder`).
 - **The "Unicode Inno Setup QuickStart Pack":** Inno Setup 6 is Unicode-only.
 
+## Changing the fork
+
+[AGENTS.md](AGENTS.md) holds the rules for anyone, human or agent, who changes the fork: branches
+and pull requests, public texts, building, code and tests. [tests/README.md](tests/README.md)
+lists the tests and how to run them. [docs/design/README.md](docs/design/README.md) lists the
+design documents and the Gnutella working documents.
+
 ## Licence
 
 Shareaza's own code is free software under the GNU General Public License, version 2 or, at your

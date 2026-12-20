@@ -142,7 +142,8 @@ A dispatch against a draft fails at the API lookup, because the API does not ret
 tag. Run it against a published release only.
 
 Once the release is out, remove the plans in `docs/design/` of the work it shipped, in a `docs:`
-pull request. Their designs stay. `AGENTS.md` § *Design documents and plans* says why.
+pull request. Their designs stay: write the release in each one's row of `docs/design/README.md` and in its
+status line, if it has one. `AGENTS.md` § *Design documents and plans* says why.
 
 ## Verifying a download
 

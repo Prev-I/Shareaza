@@ -1,7 +1,8 @@
 # previ.6: reviewer follow-ups, README, and version 2.7.11.1: design
 
-Date: 2026-11-08. Status: awaiting the owner's approval. Every item and the pull-request layout
-were decided by the owner on 2026-11-08; items marked *(designer's call)* were settled while writing.
+Date: 2026-11-08. Status: shipped in `v2.7.11.1-previ.6`; written as a draft for the owner's
+approval. Every item and the pull-request layout were decided by the owner on 2026-11-08; items
+marked *(designer's call)* were settled while writing.
 
 ## Intent
 
