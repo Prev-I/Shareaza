@@ -881,6 +881,7 @@
     <ClInclude Include="MiniUPnP.h" />
     <ClInclude Include="MinMax.hpp" />
     <ClInclude Include="Neighbour.h" />
+    <ClInclude Include="NeighbourBroadcast.h" />
     <ClInclude Include="Neighbours.h" />
     <ClInclude Include="NeighboursBase.h" />
     <ClInclude Include="NeighboursWithConnect.h" />

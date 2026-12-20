@@ -26,6 +26,7 @@
 #include "Network.h"
 #include "Datagrams.h"
 #include "Neighbour.h"
+#include "NeighbourBroadcast.h"
 #include "NeighboursWithRouting.h"
 #include "QuerySearch.h"
 #include "G1Packet.h"
@@ -67,9 +68,11 @@ int CNeighboursWithRouting::Broadcast(CPacket* pPacket, CNeighbour* pExcept, BOO
 
 	// Count how many neighbours we will send this packet to
 	int nCount = 0;
-	bool bSend = true;
 
-	if ( ! Settings.Gnutella1.EnableGGEP && bGGEP ) 
+	// Read the setting once, so every neighbour is judged by the same value
+	const bool bEnableGGEP = Settings.Gnutella1.EnableGGEP;
+
+	if ( ! NeighbourBroadcast::PacketAllowed( bEnableGGEP, bGGEP ) )
 		return 0;
 
 	// Loop through each neighbour in the list
@@ -78,16 +81,11 @@ int CNeighboursWithRouting::Broadcast(CPacket* pPacket, CNeighbour* pExcept, BOO
 		// Get the neighbour under pos, and move pos to the next one in the list
 		CNeighbour* pNeighbour = GetNext( pos );
 
-		if ( Settings.Gnutella1.EnableGGEP )
-		{
-			// Don't send GGEP packets if neighbour doesn't support them
-			bSend = ! bGGEP || pNeighbour->m_bGGEP;
-		}
-
 		// If this isn't the neighbour the caller told us to avoid, we've finished the handshake with it,
-		// and it speaks the packet's protocol
-		if ( pNeighbour != pExcept && pNeighbour->m_nState == nrsConnected && bSend &&
-			 pNeighbour->m_nProtocol == pPacket->m_nProtocol )
+		// and it is a recipient of this packet (GGEP support, protocol)
+		if ( pNeighbour != pExcept && pNeighbour->m_nState == nrsConnected &&
+			 NeighbourBroadcast::Wants( bEnableGGEP, bGGEP, pNeighbour->m_bGGEP,
+				pNeighbour->m_nProtocol, pPacket->m_nProtocol ) )
 		{
 			// Send it the packet, and count one more packet was sent
 			if ( pNeighbour->Send( pPacket, FALSE, TRUE ) ) nCount++;
