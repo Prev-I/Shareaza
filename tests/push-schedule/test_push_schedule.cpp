@@ -21,9 +21,11 @@
 
 // Tests shareaza/PushSchedule.h. Expected values: the scheduling of push-only sources in
 // docs/design/2026-12-19-reachability-proof-design.md (Readers): while the TCP port is not
-// proven, on Auto and listening, a source gets one push without waiting, and one whose push
-// brings no connection is kept and pushed again once TCP is proven; a stable client pushes, and
-// removes a source whose push brings no connection unless Downloads.NeverDrop.
+// proven, on Auto and listening, a Gnutella or Gnutella2 source gets one push without waiting,
+// and one whose push cannot be sent or brings no connection is kept and pushed again
+// once TCP is proven. Otherwise a source that ScanSource schedules is removed when its push
+// brings no connection, and a source whose push cannot be sent is removed, or with
+// Downloads.NeverDrop kept and sorted again.
 
 #include "PushSchedule.h"
 
@@ -128,6 +130,8 @@ static void TestOnUnsent()
 		"on Auto without proof, a DC or BitTorrent source is kept and sorted again with NeverDrop" );
 	Check( OnUnsent( kOpen, false, false ) == UnsentRemove,
 		"once TCP is proven, a source whose push was not sent is removed" );
+	Check( OnUnsent( kOpen, false, true ) == UnsentResort,
+		"once TCP is proven, with NeverDrop, a source whose push was not sent is sorted again" );
 	Check( OnUnsent( MakePort( true, true, true, false ), false, false ) == UnsentRemove,
 		"a stable client on Auto removes a source whose push was not sent" );
 	Check( OnUnsent( MakePort( false, false, true, false ), false, false ) == UnsentRemove,

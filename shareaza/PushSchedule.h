@@ -19,9 +19,11 @@
 // Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
 //
 
-// When CDownloadWithTransfers::StartNewTransfer pushes to a push-only source, and what it does
-// with one whose push brought no connection. While the TCP port is not proven, a source gets one
-// push, and one that fails is kept until the proof. Header-only and free of MFC, so
+// How CDownloadWithTransfers::StartNewTransfer handles push-only sources. ScanSource schedules
+// those it does not try directly (all but Direct Connect and eD2k ones), MayPush says whether to
+// push the chosen source, and OnUnsent what to do with it when no push was sent. While the TCP
+// port is not proven, on Auto and listening, a Gnutella or Gnutella2 source gets one push, and
+// one whose push fails is kept until the proof. Header-only and free of MFC, so
 // tests/push-schedule/ can build it with any compiler.
 
 #pragma once
@@ -31,7 +33,8 @@
 namespace PushSchedule
 {
 
-// What StartNewTransfer knows of the client's TCP port, for the address family of one source.
+// What StartNewTransfer knows of the client's TCP port. bOpen is for the address family of one
+// source; the other fields are the same for both families.
 struct Port
 {
 	bool bStable;		// stable for 15 seconds or more (CNetwork::GetStableTime)
