@@ -15,7 +15,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 TESTS=(
 	bzip-bound cobs diagnostics discovery-count g1-extension g1-guess g1-search g1-trace g1-udp-intake ggep-read host-cache-load inflate-bound ip-lists job-queue
-	query-hash receive-budget release-notes string-search version-check geoip encoding lang-po packaging g1-bench registry
+	neighbour-broadcast query-hash receive-budget release-notes string-search version-check geoip encoding lang-po packaging g1-bench registry
 )
 
 BIN="$(mktemp -d)"
@@ -49,6 +49,7 @@ test_g1-udp-intake()  { cxx c++14 trap tests/g1-udp-intake/test_g1_udp_intake.cp
 test_ggep-read()      { cxx c++14 trap tests/ggep-read/test_ggep_read.cpp; }
 test_host-cache-load() { cxx c++14 trap tests/host-cache-load/test_host_cache_load.cpp; }
 test_job-queue()      { cxx c++14 trap tests/job-queue/test_job_queue.cpp; }
+test_neighbour-broadcast() { cxx c++14 trap tests/neighbour-broadcast/test_neighbour_broadcast.cpp; }
 test_query-hash()     { cxx c++14 trap tests/query-hash/test_query_hash.cpp; }
 test_receive-budget() { cxx c++14 plain tests/receive-budget/test_receive_budget.cpp; }
 test_string-search()  { cxx c++14 trap tests/string-search/test_string_search.cpp; }

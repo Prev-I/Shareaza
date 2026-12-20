@@ -1536,6 +1536,9 @@
     <ClInclude Include="Neighbour.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="NeighbourBroadcast.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="Neighbours.h">
       <Filter>Header Files</Filter>
     </ClInclude>

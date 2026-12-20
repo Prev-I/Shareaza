@@ -1,0 +1,34 @@
+name: Neighbour broadcast test
+
+on:
+    pull_request:
+      paths:
+        - shareaza/NeighbourBroadcast.h
+        - tests/neighbour-broadcast/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/neighbour-broadcast-test.yml
+    push:
+      branches:
+        - main
+      paths:
+        - shareaza/NeighbourBroadcast.h
+        - tests/neighbour-broadcast/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/neighbour-broadcast-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    neighbour_broadcast:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Build and run the neighbour-broadcast test
+            run: bash tests/run.sh neighbour-broadcast
