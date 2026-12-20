@@ -283,6 +283,170 @@ class RegistryTest(unittest.TestCase):
             "tests/: directory tests/orphan/ is used by no test (add it to tests/run.sh or to its workflow)"
             " and no workflow"])
 
+    def test_both_triggers_complete(self):
+        self.write('.github/workflows/alpha-test.yml', both_triggers('alpha'))
+        self.assertEqual(self.problems(), [])
+
+    def test_push_trigger_for_another_branch(self):
+        self.write('.github/workflows/alpha-test.yml',
+                   both_triggers('alpha', push_branches="        - main\n        - 'prev-i/alpha-*'\n"))
+        self.assertEqual(self.problems(), [
+            ".github/workflows/alpha-test.yml: its push trigger has branches: main, prev-i/alpha-*;"
+            " a test workflow starts on pushes to main only"])
+
+    def test_push_trigger_for_tags_too(self):
+        self.write('.github/workflows/alpha-test.yml',
+                   both_triggers('alpha', push_branches="        - main\n      tags:\n        - 'v*'\n"))
+        self.assertEqual(self.problems(), [
+            ".github/workflows/alpha-test.yml: its push trigger has branches: main; tags: v*;"
+            " a test workflow starts on pushes to main only"])
+
+    def test_push_trigger_without_branches(self):
+        self.write('.github/workflows/alpha-test.yml',
+                   both_triggers('alpha').replace("      branches:\n        - main\n", ''))
+        self.assertEqual(self.problems(), [
+            ".github/workflows/alpha-test.yml: its push trigger names no branch;"
+            " a test workflow starts on pushes to main only"])
+
+    def test_windows_workflow_push_trigger_for_another_branch(self):
+        self.edit('.github/workflows/win-test.yml', '  pull_request:',
+                  "  push:\n    branches:\n      - 'prev-i/win-*'\n  pull_request:")
+        self.assertEqual(self.problems(), [
+            ".github/workflows/win-test.yml: its push trigger has branches: prev-i/win-*;"
+            " a test workflow starts on pushes to main only"])
+
+    def test_path_listed_under_one_trigger_only(self):
+        self.write('.github/workflows/alpha-test.yml', both_triggers(
+            'alpha', push_paths="        - tests/alpha/**\n        - .github/workflows/alpha-test.yml\n"))
+        self.assertEqual(self.problems(), [
+            ".github/workflows/alpha-test.yml: its push paths: do not list tests/run.sh (test 'alpha')"])
+
+    def test_workflow_itself_listed_under_one_trigger_only(self):
+        self.write('.github/workflows/alpha-test.yml', both_triggers(
+            'alpha', push_paths="        - tests/alpha/**\n        - tests/run.sh\n"))
+        self.assertEqual(self.problems(), [
+            ".github/workflows/alpha-test.yml: its push paths: do not list"
+            " .github/workflows/alpha-test.yml (test 'alpha')"])
+
+    def test_trigger_without_a_path_filter_starts_on_every_change(self):
+        text = both_triggers('alpha')
+        start = text.index('      paths:\n', text.index('    push:'))
+        self.write('.github/workflows/alpha-test.yml', text[:start] + text[text.index('jobs:'):])
+        self.assertEqual(self.problems(), [])
+
+    def test_trigger_with_ignored_paths_only(self):
+        self.edit('.github/workflows/alpha-test.yml',
+                  "      paths:\n        - tests/alpha/**\n        - tests/run.sh\n"
+                  "        - .github/workflows/alpha-test.yml\n",
+                  "      paths-ignore:\n        - docs/**\n")
+        self.edit('.github/workflows/alpha-test.yml', 'run: bash tests/run.sh alpha',
+                  'run: ls tests/alpha/ && bash tests/run.sh alpha')
+        self.assertEqual(self.problems(), [
+            ".github/workflows/alpha-test.yml: its paths: do not list"
+            " .github/workflows/alpha-test.yml (test 'alpha')",
+            ".github/workflows/alpha-test.yml: its paths: do not list tests/run.sh (test 'alpha')"])
+
+    def test_workflow_with_neither_trigger(self):
+        self.write('.github/workflows/alpha-test.yml',
+                   "name: alpha test\non:\n    workflow_dispatch:\njobs:\n    t:\n        steps:\n"
+                   "        -   run: ls tests/alpha/ && bash tests/run.sh alpha\n")
+        self.assertEqual(self.problems(), [
+            ".github/workflows/alpha-test.yml: has neither a pull_request nor a push trigger,"
+            " so no change starts it (test 'alpha')"])
+
+    def test_packaging_exception_is_stale_when_the_path_filter_is_dropped(self):
+        self.write('.github/workflows/packaging-test.yml',
+                   "name: packaging test\non:\n    pull_request:\njobs:\n    t:\n        steps:\n"
+                   "        -   run: ls tests/packaging/ && bash tests/run.sh packaging\n")
+        self.edit('tests/run.sh', '\talpha beta\n', '\talpha beta packaging\n')
+        self.edit('tests/run.sh', 'test_beta()', 'test_packaging() { true; }\ntest_beta()')
+        self.edit('tests/README.md', '| `beta` |', '| `packaging` | `packaging-test.yml` |\n| `beta` |')
+        self.write('tests/packaging/.keep', '')
+        self.assertEqual(self.problems(), [
+            "tests/registry/check_registry.py: NO_RUN_SH_IN_PATHS excuses packaging-test.yml,"
+            " but its paths: now list tests/run.sh; remove the exception"])
+
+    def test_path_in_a_step_is_not_a_listed_path(self):
+        self.edit('.github/workflows/alpha-test.yml', '        - tests/run.sh\n', '')
+        self.edit('.github/workflows/alpha-test.yml', '        steps:\n',
+                  '        steps:\n        - tests/run.sh\n')
+        self.assertEqual(self.problems(), [
+            ".github/workflows/alpha-test.yml: its paths: do not list tests/run.sh (test 'alpha')"])
+
+    def use_trap(self, function):
+        self.edit('tests/run.sh', 'test_alpha() { true; }\n', function)
+
+    def test_trap_test_whose_workflow_lists_the_header(self):
+        self.use_trap('test_alpha() { cxx c++14 trap tests/alpha/test_alpha.cpp; }\n')
+        self.edit('.github/workflows/alpha-test.yml', '        - tests/run.sh\n',
+                  '        - tests/run.sh\n        - tests/common/minmax_trap.h\n')
+        self.assertEqual(self.problems(), [])
+
+    def test_trap_test_whose_workflow_omits_the_header(self):
+        self.use_trap('test_alpha() { cxx c++14 trap tests/alpha/test_alpha.cpp; }\n')
+        self.assertEqual(self.problems(), [
+            ".github/workflows/alpha-test.yml: its paths: do not list tests/common/minmax_trap.h (test 'alpha')"])
+
+    def test_trap_header_listed_under_one_trigger_only(self):
+        self.use_trap('test_alpha() { cxx c++14 trap tests/alpha/test_alpha.cpp; }\n')
+        paths = "        - tests/alpha/**\n        - tests/run.sh\n        - .github/workflows/alpha-test.yml\n"
+        text = both_triggers('alpha', push_paths=paths)
+        self.write('.github/workflows/alpha-test.yml',
+                   text.replace(paths, paths + "        - tests/common/minmax_trap.h\n", 1))
+        self.assertEqual(self.problems(), [
+            ".github/workflows/alpha-test.yml: its push paths: do not list tests/common/minmax_trap.h (test 'alpha')"])
+
+    def test_trap_in_a_function_of_several_lines(self):
+        self.use_trap('test_alpha() {\n\tlocal f\n\tfor f in tests/alpha/test_*.cpp; do\n'
+                      '\t\tcxx c++14 trap "$f" || return 1\n\tdone\n}\n')
+        self.assertEqual(self.problems(), [
+            ".github/workflows/alpha-test.yml: its paths: do not list tests/common/minmax_trap.h (test 'alpha')"])
+
+    def test_plain_build_needs_no_trap_header(self):
+        self.use_trap('test_alpha() { cxx c++14 plain tests/alpha/test_alpha.cpp; }\n')
+        self.assertEqual(self.problems(), [])
+
+    def test_row_names_another_test_s_workflow(self):
+        self.edit('tests/README.md', '| `alpha` | `alpha-test.yml` |', '| `alpha` | `beta-test.yml` |')
+        self.edit('tests/README.md', '| `beta` | `beta-test.yml` |', '| `beta` | `beta-test.yml`, `alpha-test.yml` |')
+        self.assertEqual(self.problems(), [
+            "tests/README.md: the row of test 'alpha' does not name alpha-test.yml, the workflow that runs it"])
+
+
+def both_triggers(name, push_branches="        - main\n", push_paths=None):
+    """A workflow with the two triggers the Linux test workflows have."""
+    paths = f"        - tests/{name}/**\n        - tests/run.sh\n        - .github/workflows/{name}-test.yml\n"
+    return (f"name: {name} test\non:\n    pull_request:\n      paths:\n{paths}"
+            f"    push:\n      branches:\n{push_branches}      paths:\n{paths if push_paths is None else push_paths}"
+            f"jobs:\n    t:\n        steps:\n        -   run: bash tests/run.sh {name}\n")
+
+
+class TriggersTest(unittest.TestCase):
+    def test_mapping_with_four_space_events(self):
+        self.assertEqual(check_registry.triggers(both_triggers('alpha')), {
+            'pull_request': {'paths': ['tests/alpha/**', 'tests/run.sh', '.github/workflows/alpha-test.yml']},
+            'push': {'branches': ['main'],
+                     'paths': ['tests/alpha/**', 'tests/run.sh', '.github/workflows/alpha-test.yml']}})
+
+    def test_mapping_with_two_space_events_quotes_and_nested_keys(self):
+        text = ("name: Win\non:\n  workflow_dispatch:\n    inputs:\n      tag:\n        default: ''\n"
+                "  workflow_call:\n  push:\n    branches:\n      - main\n      - 'prev-i/x-*'\n"
+                "  pull_request:\n    paths:\n      - 'tests/win/**'\n\npermissions:\n  contents: read\n")
+        self.assertEqual(check_registry.triggers(text), {
+            'workflow_dispatch': {'inputs': []},
+            'workflow_call': {},
+            'push': {'branches': ['main', 'prev-i/x-*']},
+            'pull_request': {'paths': ['tests/win/**']}})
+
+    def test_flow_style(self):
+        self.assertEqual(check_registry.triggers("on: [ workflow_dispatch, workflow_call ]\njobs:\n"),
+                         {'workflow_dispatch': {}, 'workflow_call': {}})
+        self.assertEqual(check_registry.triggers("on:\n  push:\n    branches: [main]\n"),
+                         {'push': {'branches': ['main']}})
+
+    def test_no_on_block(self):
+        self.assertEqual(check_registry.triggers("name: x\njobs:\n"), {})
+
 
 if __name__ == '__main__':
     unittest.main()

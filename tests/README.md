@@ -2,7 +2,8 @@
 
 Where the fork's tests live, how to run them, and which workflow runs them.
 Each workflow runs on pull requests that touch the test or the files it
-builds; its `paths:` list is the authority on what triggers it.
+builds; its `paths:` list is the authority on what triggers it. `docs-test.yml`
+has no such list and runs on every change.
 
 ## Running the tests
 
@@ -59,19 +60,20 @@ Most tests are one C++ file that compiles client headers with g++ and runs.
 | `receive-budget` | C++14 | no | | `receive-budget-test.yml` |
 | `release-notes` | C++17 | no | two test files | `release-notes-test.yml` |
 | `string-search` | C++14 | yes | | `string-search-test.yml` |
-| `version-check` | C++14 | yes | two test files for `shareaza/VersionCompare.h`, which the update check uses: the order of version numbers, and how a release name is read into one | `version-check-test.yml` |
+| `version-check` | C++14 | yes | two test files for `shareaza/VersionCompare.h`, which the update check uses: the order of version numbers, and how a release name is read into one; then `python3 -I tests/version-check/check_version_lines.py`, which checks that the four version lines of `shareaza/Shareaza.rc` give one version and, from 2.8 on, that its numbers fit the limits in `docs/RELEASING.md` § *Version lines*; with `--tag <tag>` it also checks that a release tag names that version | `version-check-test.yml` |
 
 The sources are in `tests/<name>/`. `tests/common/minmax_trap.h` defines `min`
 and `max` as macros, the way `windows.h` leaves them in the client build, so a
 header that only compiles without them fails here too.
 
-Three tests run as scripts:
+Four tests run as scripts:
 
 | Name | What it runs | Workflow |
 |---|---|---|
 | `geoip` | `tests/geoip/run_all.sh`; the workflow first installs `debian-archive-keyring` | `geoip-test.yml` |
 | `lang-po` | `python3 -I -m unittest discover -s tests/lang-po`, then `python3 -I tests/lang-po/check_po.py`, which checks every translated, non-fuzzy entry of `Languages/default-*.po` against its English text: the `%` specifiers in order with their conversion letter and the number of `|` separators (SkinTranslate drops a translation that differs), the backslashes (a string-table text may differ in its `\n` line breaks), and the tab of a menu item. `tests/lang-po/po_coverage.py` is a report, not a check: per catalogue the translated, fuzzy and untranslated counts and the coverage over the `default-en.pot` msgids (`manifest-*` included), and with `--base <rev>` the regressions (translated at `<rev>`, no longer), new source strings, removed ones and removed catalogues; `--json`, `--fail-on-regression` (exit 3; any error exits 2). The workflow writes it to the job summary against the pull request's base (on a push, the commit before it, or `HEAD~1`) and flags a regression as a warning, without failing | `lang-po-test.yml` |
 | `registry` | `python3 -I -m unittest discover -s tests/registry`, then `python3 -I tests/registry/check_registry.py`, which checks that every suite is registered: see *Registering a test* below | `registry-test.yml` |
+| `docs` | `python3 -I -m unittest discover -s tests/docs`, then `python3 -I tests/docs/check_docs.py`, which checks the fork's documents against the tracked files. In each tracked `.md` file it checks every relative link, every path in backticks that starts with a top-level directory and every `.yml` or `.yaml` name. It leaves out a file whose name starts with a date, which describes the repository as it was, and the files in its `NOT_READ`. It also checks the names of the files in `docs/design/`, a design beside each plan and a row in `docs/design/README.md` for each design; that `CLAUDE.md` only imports `AGENTS.md`; and that no raw trace or capture of the G1 bench is tracked. A path that a document names on purpose although it is not in the repository goes in the script's `NOT_IN_REPO`, with the reason | `docs-test.yml` |
 
 ## Windows tests
 
@@ -118,21 +120,29 @@ A new test is registered in each place that applies to it:
 
 | Kind | `tests/run.sh` | Its own workflow | `all-tests.yml` | `tests/README.md` |
 |---|---|---|---|---|
-| Linux test | its name in `TESTS` and a function `test_<name>` | `<name>-test.yml` runs `tests/run.sh <name>` and lists `tests/run.sh` and itself in its `paths:` | through `tests/run.sh all` | its name and its workflow |
-| Windows test | | `<area>-test.yml`, with `workflow_call:` | a job with `uses:` | its project and its workflow |
+| Linux test | its name in `TESTS` and a function `test_<name>` | `<name>-test.yml` runs `tests/run.sh <name>` and lists `tests/run.sh` and itself in the `paths:` of each `pull_request` and `push` trigger it has; a `push` trigger is for `main` | through `tests/run.sh all` | its name and its workflow, in one row |
+| Windows test | | `<area>-test.yml`, with `workflow_call:`; a `push` trigger, if it has one, is for `main` | a job with `uses:` | its project and its workflow |
 
 `tests/registry/check_registry.py` checks, from the files alone:
 
 - every name in `TESTS` has a function `test_<name>` in `tests/run.sh`, and the
   reverse;
 - every `*-test.yml` that runs a `tests/run.sh` test names a test in `TESTS`,
-  lists `tests/run.sh` and itself in its `paths:`, and every test in `TESTS` has
-  such a workflow;
+  and every test in `TESTS` has such a workflow;
+- each `pull_request` and `push` trigger of such a workflow lists
+  `tests/run.sh` and the workflow itself in its `paths:`, and
+  `tests/common/minmax_trap.h` too when `tests/run.sh` builds the test with the
+  trap header. A trigger without `paths:` and `paths-ignore:` starts on every
+  change and needs no list. Such a workflow has at least one of the two
+  triggers;
+- a `push` trigger of a `*-test.yml` has `branches:` with `main` alone, and no
+  `tags:`;
 - every other `*-test.yml` has `workflow_call:` and is called by `all-tests.yml`,
   which also runs `tests/run.sh all`;
 - the first cell of a table row here is `` `<name>` `` for each test in `TESTS`,
-  and a table cell names each `*-test.yml` in backticks; no backticked
-  `*-test.yml` here is missing from the workflows;
+  and that row names the workflow that runs the test; a table cell names each
+  `*-test.yml` in backticks; no backticked `*-test.yml` here is missing from
+  the workflows;
 - every directory under `tests/` is mentioned as `tests/<directory>/` in
   `tests/run.sh` or in a workflow.
 

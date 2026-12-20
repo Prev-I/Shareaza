@@ -1,0 +1,24 @@
+name: Documents check
+
+# No paths: filter, so it runs on every change. A document goes wrong when a
+# file it names is moved or deleted, in a pull request that touches no document.
+on:
+    pull_request:
+    push:
+      branches:
+        - main
+
+permissions:
+    contents: read
+
+jobs:
+    docs:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Check the documents against the repository
+            run: bash tests/run.sh docs

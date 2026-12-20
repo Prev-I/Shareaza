@@ -20,7 +20,8 @@ These instructions are for anyone, human or agent, who changes the fork.
   follow-up is a new pull request.
 - A version bump is a pull request of its own that changes the four version
   lines in `shareaza/Shareaza.rc`. Run the cp1252 check afterwards (see
-  *Code*).
+  *Code*) and `tests/run.sh version-check`, which checks that the four lines
+  agree and fit the limits in `docs/RELEASING.md`.
 - Releases come in version lines, one per network: 2.8 Gnutella, 2.9 eD2k and
   Kad, 2.10 BitTorrent, 2.11 Gnutella2, 2.12 Direct Connect. A line is
   released in stages, each planned as a GitHub milestone. The third number is
@@ -215,3 +216,6 @@ code such as `shareaza/dht/` is tested where the fork calls it.
   documents in `docs/g1/` and `docs/g1-bench/`. A new design adds its row.
   When the work ships, the release goes into the row and into the design's
   status line, if it has one.
+- `tests/run.sh docs` checks the names in `docs/design/` and the rows of
+  the index. In the documents that are not dated, it also checks that links
+  and paths lead to files in the repository.

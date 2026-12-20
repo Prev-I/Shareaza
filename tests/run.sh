@@ -15,7 +15,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 TESTS=(
 	bzip-bound cobs diagnostics discovery-count g1-extension g1-guess g1-search g1-trace g1-udp-intake ggep-read host-cache-load inflate-bound ip-lists job-queue
-	neighbour-broadcast query-hash receive-budget release-notes string-search version-check geoip encoding lang-po packaging g1-bench registry
+	neighbour-broadcast query-hash receive-budget release-notes string-search version-check geoip encoding lang-po packaging g1-bench registry docs
 )
 
 BIN="$(mktemp -d)"
@@ -53,9 +53,12 @@ test_neighbour-broadcast() { cxx c++14 trap tests/neighbour-broadcast/test_neigh
 test_query-hash()     { cxx c++14 trap tests/query-hash/test_query_hash.cpp; }
 test_receive-budget() { cxx c++14 plain tests/receive-budget/test_receive_budget.cpp; }
 test_string-search()  { cxx c++14 trap tests/string-search/test_string_search.cpp; }
+# check_version_lines.py reads the four version lines of shareaza/Shareaza.rc.
 test_version-check() {
 	cxx c++14 trap tests/version-check/test_version_compare.cpp &&
-	cxx c++14 trap tests/version-check/test_version_name.cpp
+	cxx c++14 trap tests/version-check/test_version_name.cpp &&
+	python3 -I -m unittest discover -s tests/version-check &&
+	python3 -I tests/version-check/check_version_lines.py
 }
 
 # One binary per test file.
@@ -111,6 +114,8 @@ test_lang-po()   { python3 -I -m unittest discover -s tests/lang-po && python3 -
 test_packaging() { python3 -I -m unittest discover -v -s packaging; }
 test_g1-bench()  { python3 -m unittest discover -s tools/g1-bench/tests -t tools/g1-bench; }
 test_registry()  { python3 -I -m unittest discover -s tests/registry && python3 -I tests/registry/check_registry.py; }
+# Reads the list of tracked files from git.
+test_docs()      { python3 -I -m unittest discover -s tests/docs && python3 -I tests/docs/check_docs.py; }
 
 is_test() {
 	local t
