@@ -57,12 +57,19 @@ inline bool AnswersRequest(uint32_t tNow, uint32_t tRequest, uint32_t tAnswered,
 	return tAnswered != tRequest && Answers( tNow, tRequest, nWindow );
 }
 
-// A hub list that came by datagram is taken when it answers a hub-list request this client sent
-// to that address and port, or when it comes from the local network and answers this client's
-// broadcast discovery.
-inline bool AcceptHubList(bool bFromLan, bool bAnswersBroadcast, bool bAnswersRequest)
+// How a hub list that came by datagram is handled: taken as the answer to a hub-list request this
+// client sent to that address and port (Request), taken as an answer to this client's broadcast
+// discovery (Broadcast), or dropped unread (Reject).
+enum class HubListVerdict { Reject, Request, Broadcast };
+
+// Which of the two a hub list is. A request comes first: a list that answers one is taken as that,
+// whether or not a broadcast is also waiting. A list answers the broadcast only when it comes from
+// the local network (bFromLan) and a broadcast is waiting (bAnswersBroadcast).
+inline HubListVerdict ClassifyHubList(bool bAnswersRequest, bool bAnswersBroadcast, bool bFromLan)
 {
-	return bAnswersRequest || ( bFromLan && bAnswersBroadcast );
+	if ( bAnswersRequest )
+		return HubListVerdict::Request;
+	return bFromLan && bAnswersBroadcast ? HubListVerdict::Broadcast : HubListVerdict::Reject;
 }
 
 // Whether the hub that follows nRead others in a hub list that came by datagram is read.

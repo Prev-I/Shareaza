@@ -76,14 +76,16 @@ static void TestBroadcastAnswers()
 	Check( oAnswers.Take( 5020, 0xC0A80020u ), "and starts the count of hosts again" );
 }
 
-static void TestAcceptHubList()
+static void TestClassifyHubList()
 {
-	Check( AcceptHubList( false, false, true ), "an answer to a hub-list request is taken" );
-	Check( AcceptHubList( true, false, true ), "from the local network too" );
-	Check( AcceptHubList( true, true, false ), "a local answer to a broadcast is taken" );
-	Check( ! AcceptHubList( false, true, false ), "a remote host cannot answer a broadcast" );
-	Check( ! AcceptHubList( true, false, false ), "a local list that answers nothing is not taken" );
-	Check( ! AcceptHubList( false, false, false ), "a list that answers nothing is not taken" );
+	Check( ClassifyHubList( true, false, false ) == HubListVerdict::Request, "an answer to a hub-list request is taken" );
+	Check( ClassifyHubList( true, false, true ) == HubListVerdict::Request, "from the local network too" );
+	Check( ClassifyHubList( true, true, false ) == HubListVerdict::Request, "a request comes first, from a remote host" );
+	Check( ClassifyHubList( true, true, true ) == HubListVerdict::Request, "and from the local network" );
+	Check( ClassifyHubList( false, true, true ) == HubListVerdict::Broadcast, "a local answer to a broadcast is taken" );
+	Check( ClassifyHubList( false, true, false ) == HubListVerdict::Reject, "a remote host cannot answer a broadcast" );
+	Check( ClassifyHubList( false, false, true ) == HubListVerdict::Reject, "a local list that answers nothing is not taken" );
+	Check( ClassifyHubList( false, false, false ) == HubListVerdict::Reject, "a list that answers nothing is not taken" );
 }
 
 static void TestTakeHub()
@@ -220,7 +222,7 @@ int main()
 	TestAnswers();
 	TestAnswersRequest();
 	TestBroadcastAnswers();
-	TestAcceptHubList();
+	TestClassifyHubList();
 	TestTakeHub();
 	TestPerSource();
 	TestTotal();

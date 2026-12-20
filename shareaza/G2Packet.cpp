@@ -1586,7 +1586,7 @@ BOOL CG2Packet::OnCrawlAnswer(const SOCKADDR_IN* pHost)
 	return TRUE;
 }
 
-// Whether a hub list that came by datagram from pHost is taken: G2UdpIntake::AcceptHubList,
+// Whether a hub list that came by datagram from pHost is taken: G2UdpIntake::ClassifyHubList,
 // AnswersRequest and BroadcastAnswers. A list taken is recorded against its request or broadcast.
 // Sets *ppService to the hub-list service it answers, or NULL. Needs Network.m_pSection.
 static bool AcceptDatagramHubList(const SOCKADDR_IN* pHost, CDiscoveryService** ppService)
@@ -1600,10 +1600,12 @@ static bool AcceptDatagramHubList(const SOCKADDR_IN* pHost, CDiscoveryService** 
 	const bool bAnswersBroadcast =
 		G2UdpIntake::Answers( tNow, DiscoveryServices.m_tBroadcast, G2UdpIntake::kAnswerWindow );
 	const bool bFromLan = bAnswersBroadcast && Network.IsOwnSubnet( &pHost->sin_addr );
-	if ( ! G2UdpIntake::AcceptHubList( bFromLan, bAnswersBroadcast, bAnswersRequest ) )
+	const G2UdpIntake::HubListVerdict nVerdict =
+		G2UdpIntake::ClassifyHubList( bAnswersRequest, bAnswersBroadcast, bFromLan );
+	if ( nVerdict == G2UdpIntake::HubListVerdict::Reject )
 		return false;
 
-	if ( bAnswersRequest )
+	if ( nVerdict == G2UdpIntake::HubListVerdict::Request )
 	{
 		pService->m_tAnswered = pService->m_tRequested;
 		*ppService = pService;
