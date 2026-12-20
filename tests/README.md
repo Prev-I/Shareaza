@@ -118,21 +118,29 @@ A new test is registered in each place that applies to it:
 
 | Kind | `tests/run.sh` | Its own workflow | `all-tests.yml` | `tests/README.md` |
 |---|---|---|---|---|
-| Linux test | its name in `TESTS` and a function `test_<name>` | `<name>-test.yml` runs `tests/run.sh <name>` and lists `tests/run.sh` and itself in its `paths:` | through `tests/run.sh all` | its name and its workflow |
-| Windows test | | `<area>-test.yml`, with `workflow_call:` | a job with `uses:` | its project and its workflow |
+| Linux test | its name in `TESTS` and a function `test_<name>` | `<name>-test.yml` runs `tests/run.sh <name>` and lists `tests/run.sh` and itself in the `paths:` of each `pull_request` and `push` trigger it has; a `push` trigger is for `main` | through `tests/run.sh all` | its name and its workflow, in one row |
+| Windows test | | `<area>-test.yml`, with `workflow_call:`; a `push` trigger, if it has one, is for `main` | a job with `uses:` | its project and its workflow |
 
 `tests/registry/check_registry.py` checks, from the files alone:
 
 - every name in `TESTS` has a function `test_<name>` in `tests/run.sh`, and the
   reverse;
 - every `*-test.yml` that runs a `tests/run.sh` test names a test in `TESTS`,
-  lists `tests/run.sh` and itself in its `paths:`, and every test in `TESTS` has
-  such a workflow;
+  and every test in `TESTS` has such a workflow;
+- each `pull_request` and `push` trigger of such a workflow lists
+  `tests/run.sh` and the workflow itself in its `paths:`, and
+  `tests/common/minmax_trap.h` too when `tests/run.sh` builds the test with the
+  trap header. A trigger without `paths:` and `paths-ignore:` starts on every
+  change and needs no list. Such a workflow has at least one of the two
+  triggers;
+- a `push` trigger of a `*-test.yml` has `branches:` with `main` alone, and no
+  `tags:`;
 - every other `*-test.yml` has `workflow_call:` and is called by `all-tests.yml`,
   which also runs `tests/run.sh all`;
 - the first cell of a table row here is `` `<name>` `` for each test in `TESTS`,
-  and a table cell names each `*-test.yml` in backticks; no backticked
-  `*-test.yml` here is missing from the workflows;
+  and that row names the workflow that runs the test; a table cell names each
+  `*-test.yml` in backticks; no backticked `*-test.yml` here is missing from
+  the workflows;
 - every directory under `tests/` is mentioned as `tests/<directory>/` in
   `tests/run.sh` or in a workflow.
 
