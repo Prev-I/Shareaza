@@ -22,20 +22,33 @@ keep that form.
 ## Version lines
 
 Releases come in version lines, one per network: 2.8 Gnutella, 2.9 eD2k and Kad, 2.10 BitTorrent,
-2.11 Gnutella2, 2.12 Direct Connect. Each line is a GitHub milestone that says what the line must
-reach before it closes.
+2.11 Gnutella2, 2.12 Direct Connect. A line is released in stages. Every line has a first stage,
+`2.<minor>.0`, and may have later ones, `2.<minor>.1` and so on. Each stage is a GitHub milestone
+that says what the stage must reach before it closes. The first stage's milestone keeps the
+line's name, *2.8 Gnutella* for stage 2.8.0. A later stage's milestone carries its number,
+*2.8.1 Gnutella*.
 
-- Within a line, each release raises the fourth number. The first release of a line is
-  `2.<minor>.0.0`, such as 2.8.0.0.
+- The third number is the stage, and the fourth counts the releases within it. The first release
+  of a line is `2.<minor>.0.0`, such as 2.8.0.0. Another release of the same stage raises the
+  fourth number, to 2.8.0.1. The first release of the next stage is 2.8.1.0.
+- Versions only go up: the update check reads only the latest release (`releases/latest`) and
+  offers it only to a client with a lower version. A 2.8.1 release published after 2.9.0.0 would
+  reach no 2.9 client, and would hide 2.9.0.0 from the clients below it. So every stage of a line
+  is released before the first release of the next line.
 - The tags keep counting `previ.N` across lines. The 2.7.11 maintenance release was
   `v2.7.11.10-previ.15`; `v2.8.0.0-previ.16` follows as the first Gnutella release.
 - A published release is never made again under the same number; a discarded draft does not count.
 - A release's scope is the pull requests merged between the previous tag and this one, not a
-  milestone. Work for another line ships in the first release tagged after it merges, whatever its line.
+  milestone. Work for another stage or line ships in the first release tagged after it merges,
+  whatever its milestone.
 - Do not retitle a release: the update check reads the version from the first digits of its title.
 - The update check compares the four numbers as integers, so 2.10 is newer than 2.9. The G1
   vendor field holds the minor number in 4 bits, so lines can go up to 2.15.
-- The 2.8 Gnutella line's first release needs a **pass** of the G1 bench's paired comparison:
+- Other clients are told the version in narrow fields. eDonkey2000 has 3 bits for the third
+  number, and a higher one is sent as 7. A BitTorrent peer ID has one character for each number,
+  which counts up to 35. Keep the third number at 7 or less and the fourth at 35 or less, so a
+  line has at most eight stages and a stage at most 36 releases.
+- The 2.8 line's first release, 2.8.0.0, needs a **pass** of the G1 bench's paired comparison:
   its release candidate against the last 2.7 release (`tools/g1-bench/README.md`, section 8). A
   regression blocks the release. After three inconclusive pairs the owner may release without a
   pass, with the reason written in the release notes.
