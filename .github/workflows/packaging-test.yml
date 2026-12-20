@@ -62,8 +62,7 @@ jobs:
           echo "latest=false" >> "$GITHUB_OUTPUT"
         fi
         # The release to upgrade from: the input, else the highest published fork release
-        # below the tag by version (not by publication order: a maintenance release can be
-        # published after a newer line), or the latest one for an unpublished build_run.
+        # below the tag by version, or the latest one for an unpublished build_run.
         # None is not a failure: the upgrade jobs are skipped and reported as untested.
         set -o pipefail
         from=$INPUT_FROM

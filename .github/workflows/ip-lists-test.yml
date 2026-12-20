@@ -15,7 +15,6 @@ on:
     push:
       branches:
         - main
-        - 'prev-i/previ10-*'
       paths:
         - shareaza/ReservedAddresses.h
         - shareaza/IPRangeSet.h

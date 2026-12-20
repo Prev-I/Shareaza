@@ -11,7 +11,11 @@ on:
   workflow_call:
   push:
     branches:
-      - 'prev-i/schannel-*'
+      - main
+    paths:
+      - 'shareaza/Tls*'
+      - 'tests/tls/**'
+      - '.github/workflows/tls-test.yml'
   pull_request:
     paths:
       - 'shareaza/Tls*'

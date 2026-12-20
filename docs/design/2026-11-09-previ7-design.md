@@ -1,8 +1,8 @@
 # previ.7: real release builds, safer update notices, caches, and version 2.7.11.2: design
 
-Date: 2026-11-09. Status: awaiting the owner's approval. The scope and the decisions marked
-*(owner)* were settled with the owner on 2026-11-09; items marked *(designer's call)* were settled
-while writing.
+Date: 2026-11-09. Status: shipped in `v2.7.11.2-previ.7`; written as a draft for the owner's
+approval. The scope and the decisions marked *(owner)* were settled with the owner on 2026-11-09;
+items marked *(designer's call)* were settled while writing.
 
 ## Intent
 

@@ -1,7 +1,7 @@
 # HTTPS downloads over Schannel: design
 
-Date: 2026-10-26. Status: draft. The Schannel route and the certificate policy were decided by
-the owner on 2026-10-26; the rest awaits their review.
+Date: 2026-10-26. Status: shipped in `v2.7.10.6-previ.4`. The Schannel route and the certificate
+policy were decided by the owner on 2026-10-26; the rest was written as a draft for their review.
 
 ## Intent
 
