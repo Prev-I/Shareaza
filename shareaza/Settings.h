@@ -389,7 +389,7 @@ public:
 		DWORD		PingRate;
 		DWORD		PongCache;
 		DWORD		PongCount;
-		bool		QueryHitUTF8;				// Use UTF-8 encoding to read Gnutella1 QueryHit packets
+		bool		QueryHitUTF8;				// Use UTF-8 encoding for file names in Gnutella1 QueryHit packets, read and written
 		bool		QuerySearchUTF8;			// Use UTF-8 encoding to create Gnutella1 Query packets
 		DWORD		MaxHostsInPongs;			// The number of hosts included in the response of pings having SCP GGEP block
 		DWORD		MCastPingRate;				// Multicast ping rate (ticks)
