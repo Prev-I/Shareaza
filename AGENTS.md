@@ -21,11 +21,13 @@ These instructions are for anyone, human or agent, who changes the fork.
 - A version bump is a pull request of its own that changes the four version
   lines in `shareaza/Shareaza.rc`. Run the cp1252 check afterwards (see
   *Code*).
-- Releases come in version lines, one per network, each planned as a GitHub
-  milestone: 2.8 Gnutella, 2.9 eD2k and Kad, 2.10 BitTorrent, 2.11 Gnutella2,
-  2.12 Direct Connect. Within a line, each release raises the fourth number.
-  The first release of a line is `2.<minor>.0.0`, such as 2.8.0.0. `docs/RELEASING.md` says
-  more.
+- Releases come in version lines, one per network: 2.8 Gnutella, 2.9 eD2k and
+  Kad, 2.10 BitTorrent, 2.11 Gnutella2, 2.12 Direct Connect. A line is
+  released in stages, each planned as a GitHub milestone. The third number is
+  the stage and the fourth counts the releases within it: 2.8.0.0 is the first
+  Gnutella release, 2.8.0.1 another release of that stage, and 2.8.1.0 the
+  first release of the next stage. Every stage of a line is released before
+  the next line starts. `docs/RELEASING.md` says more.
 - Release tags are `v<version>-previ.N`, pushed by name:
   `git push origin v<version>-previ.N`. Never `git push --tags`: any `v*.*.*`
   tag starts `release.yml`, and a clone may still hold the former upstream's
