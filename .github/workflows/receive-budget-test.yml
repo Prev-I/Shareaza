@@ -10,7 +10,6 @@ on:
     push:
       branches:
         - main
-        - 'prev-i/previ9-*'
       paths:
         - shareaza/ReceiveBudget.h
         - tests/receive-budget/**
