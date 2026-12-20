@@ -87,6 +87,8 @@ expiry, and the relayed ping rounds. `CNetwork::SendTo`, which every datagram pa
 table with every destination but that of an acknowledgement, which answers a datagram that has
 already arrived. `CHandshakes` reports incoming connections, which the network thread checks,
 `CG2Packet::OnPong` reports relayed pongs, and `CNetwork::IsFirewalled` reads the result.
+`shareaza/PushSchedule.h` holds how `CDownloadWithTransfers::StartNewTransfer` schedules
+push-only sources, with its g++ test in `tests/push-schedule/`.
 
 The table of the client's own addresses is read from the system at most every 30 seconds. While
 the last read failed, no IPv4 host counts as outside. A disconnect clears the proofs and the
