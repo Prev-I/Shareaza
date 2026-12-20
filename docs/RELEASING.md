@@ -87,8 +87,11 @@ the owner switches the ruleset off in Settings first, then switches it on again.
    before tagging; if it reports the data as current, there is nothing to do. A release that
    carries a refresh says so in its notes.
 1. Raise the version in a pull request of its own, which changes the four version lines in
-   `shareaza/Shareaza.rc` (`AGENTS.md` § *Branches, pull requests, releases*). When it is merged,
-   push the annotated tag `v<version>-previ.N` on `main`.
+   `shareaza/Shareaza.rc` (`AGENTS.md` § *Branches, pull requests, releases*). The `version-check`
+   test fails when the four lines differ or a number is over its limit. When the pull request is
+   merged, update a checkout of `main` and check the tag against it:
+   `python3 -I tests/version-check/check_version_lines.py --tag v<version>-previ.N`.
+   Then push the annotated tag `v<version>-previ.N`.
 2. `release.yml` builds both installers and both symbols archives, attests them and creates a draft
    release.
 3. Run the Windows oracle on the draft's build: `oracle-windows.yml` by `workflow_dispatch`, with

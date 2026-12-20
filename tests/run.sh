@@ -53,9 +53,12 @@ test_neighbour-broadcast() { cxx c++14 trap tests/neighbour-broadcast/test_neigh
 test_query-hash()     { cxx c++14 trap tests/query-hash/test_query_hash.cpp; }
 test_receive-budget() { cxx c++14 plain tests/receive-budget/test_receive_budget.cpp; }
 test_string-search()  { cxx c++14 trap tests/string-search/test_string_search.cpp; }
+# check_version_lines.py reads the four version lines of shareaza/Shareaza.rc.
 test_version-check() {
 	cxx c++14 trap tests/version-check/test_version_compare.cpp &&
-	cxx c++14 trap tests/version-check/test_version_name.cpp
+	cxx c++14 trap tests/version-check/test_version_name.cpp &&
+	python3 -I -m unittest discover -s tests/version-check &&
+	python3 -I tests/version-check/check_version_lines.py
 }
 
 # One binary per test file.
