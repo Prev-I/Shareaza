@@ -215,3 +215,6 @@ code such as `shareaza/dht/` is tested where the fork calls it.
   documents in `docs/g1/` and `docs/g1-bench/`. A new design adds its row.
   When the work ships, the release goes into the row and into the design's
   status line, if it has one.
+- `tests/run.sh docs` checks the names in `docs/design/` and the rows of
+  the index. In the documents that are not dated, it also checks that links
+  and paths lead to files in the repository.

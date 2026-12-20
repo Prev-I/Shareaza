@@ -2,7 +2,8 @@
 
 Where the fork's tests live, how to run them, and which workflow runs them.
 Each workflow runs on pull requests that touch the test or the files it
-builds; its `paths:` list is the authority on what triggers it.
+builds; its `paths:` list is the authority on what triggers it. `docs-test.yml`
+has no such list and runs on every change.
 
 ## Running the tests
 
@@ -65,13 +66,14 @@ The sources are in `tests/<name>/`. `tests/common/minmax_trap.h` defines `min`
 and `max` as macros, the way `windows.h` leaves them in the client build, so a
 header that only compiles without them fails here too.
 
-Three tests run as scripts:
+Four tests run as scripts:
 
 | Name | What it runs | Workflow |
 |---|---|---|
 | `geoip` | `tests/geoip/run_all.sh`; the workflow first installs `debian-archive-keyring` | `geoip-test.yml` |
 | `lang-po` | `python3 -I -m unittest discover -s tests/lang-po`, then `python3 -I tests/lang-po/check_po.py`, which checks every translated, non-fuzzy entry of `Languages/default-*.po` against its English text: the `%` specifiers in order with their conversion letter and the number of `|` separators (SkinTranslate drops a translation that differs), the backslashes (a string-table text may differ in its `\n` line breaks), and the tab of a menu item. `tests/lang-po/po_coverage.py` is a report, not a check: per catalogue the translated, fuzzy and untranslated counts and the coverage over the `default-en.pot` msgids (`manifest-*` included), and with `--base <rev>` the regressions (translated at `<rev>`, no longer), new source strings, removed ones and removed catalogues; `--json`, `--fail-on-regression` (exit 3; any error exits 2). The workflow writes it to the job summary against the pull request's base (on a push, the commit before it, or `HEAD~1`) and flags a regression as a warning, without failing | `lang-po-test.yml` |
 | `registry` | `python3 -I -m unittest discover -s tests/registry`, then `python3 -I tests/registry/check_registry.py`, which checks that every suite is registered: see *Registering a test* below | `registry-test.yml` |
+| `docs` | `python3 -I -m unittest discover -s tests/docs`, then `python3 -I tests/docs/check_docs.py`, which checks the fork's documents against the tracked files. In each tracked `.md` file it checks every relative link, every path in backticks that starts with a top-level directory and every `.yml` or `.yaml` name. It leaves out a file whose name starts with a date, which describes the repository as it was, and the files in its `NOT_READ`. It also checks the names of the files in `docs/design/`, a design beside each plan and a row in `docs/design/README.md` for each design; that `CLAUDE.md` only imports `AGENTS.md`; and that no raw trace or capture of the G1 bench is tracked. A path that a document names on purpose although it is not in the repository goes in the script's `NOT_IN_REPO`, with the reason | `docs-test.yml` |
 
 ## Windows tests
 
