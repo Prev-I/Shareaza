@@ -354,20 +354,11 @@ BOOL CNetwork::IsFirewalled(int nCheck) const
 			bTCP6Proof = m_oProofTCP6.Valid( tNow );
 			bUDP6Proof = m_oProofUDP6.Valid( tNow );
 		}
-		const bool bTCPOpened = bTCPProof && IsListening();
-		const bool bUDPOpened = bUDPProof && Datagrams.IsValid();
-		const bool bTCP6Opened = bTCP6Proof && IsListeningIPv6();
-		const bool bUDP6Opened = bUDP6Proof && Datagrams.IsValid( true );
-		if( nCheck == CHECK_BOTH && bTCPOpened && bUDPOpened )
-			return FALSE;	// We know we are not firewalled on both TCP and UDP
-		else if ( nCheck == CHECK_TCP && bTCPOpened )
-			return FALSE;	// We know we are not firewalled on TCP port
-		else if ( nCheck == CHECK_UDP && bUDPOpened )
-			return FALSE;	// We know we are not firewalled on UDP port
-		else if ( nCheck == CHECK_TCP6 && bTCP6Opened)
-			return FALSE;	// We know we are not firewalled on TCP6 port
-		else if ( nCheck == CHECK_UDP6 && bUDP6Opened)
-			return FALSE;	// We know we are not firewalled on UDP6 port
+		return Reachability::FirewalledOnAuto( nCheck,
+			bTCPProof && IsListening(),
+			bUDPProof && Datagrams.IsValid(),
+			bTCP6Proof && IsListeningIPv6(),
+			bUDP6Proof && Datagrams.IsValid( true ) );
 	}
 	return TRUE;			// We know we are firewalled
 #endif // LAN_MODE

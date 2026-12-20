@@ -369,6 +369,38 @@ static void TestContactedTableFamilies()
 	Check( ! oWrap.Contains( true, a.b, 0x000005C0u ), "and expires across it" );
 }
 
+// The transports in the order FirewalledOnAuto takes them: IPv4 TCP, IPv4 UDP, IPv6 TCP, IPv6 UDP
+static bool FirewalledWith(int nCheck, unsigned nOpen)
+{
+	return FirewalledOnAuto( nCheck, ( nOpen & 1 ) != 0, ( nOpen & 2 ) != 0, ( nOpen & 4 ) != 0, ( nOpen & 8 ) != 0 );
+}
+
+static void TestFirewalledOnAuto()
+{
+	const unsigned kTCP = 1, kUDP = 2, kTCP6 = 4, kUDP6 = 8, kAll = 15;
+
+	Check( ! FirewalledWith( CHECK_BOTH, kTCP | kUDP ), "both: open with IPv4 TCP and UDP open" );
+	Check( FirewalledWith( CHECK_BOTH, kTCP ), "both: firewalled with IPv4 UDP closed" );
+	Check( FirewalledWith( CHECK_BOTH, kUDP ), "both: firewalled with IPv4 TCP closed" );
+	Check( FirewalledWith( CHECK_BOTH, kTCP6 | kUDP6 ), "both: the IPv6 transports do not count" );
+	Check( FirewalledWith( CHECK_BOTH, kTCP | kUDP6 ), "both: IPv6 UDP does not stand in for IPv4 UDP" );
+
+	const struct { int nCheck; unsigned nTransport; const char* pszOpen; const char* pszClosed; } pOne[] = {
+		{ CHECK_TCP, kTCP, "tcp: open with IPv4 TCP open", "tcp: firewalled with IPv4 TCP closed" },
+		{ CHECK_UDP, kUDP, "udp: open with IPv4 UDP open", "udp: firewalled with IPv4 UDP closed" },
+		{ CHECK_TCP6, kTCP6, "tcp6: open with IPv6 TCP open", "tcp6: firewalled with IPv6 TCP closed" },
+		{ CHECK_UDP6, kUDP6, "udp6: open with IPv6 UDP open", "udp6: firewalled with IPv6 UDP closed" },
+	};
+	for ( size_t i = 0; i < sizeof( pOne ) / sizeof( pOne[ 0 ] ); ++i )
+	{
+		Check( ! FirewalledWith( pOne[ i ].nCheck, pOne[ i ].nTransport ), pOne[ i ].pszOpen );
+		Check( FirewalledWith( pOne[ i ].nCheck, kAll & ~pOne[ i ].nTransport ), pOne[ i ].pszClosed );
+	}
+
+	Check( FirewalledWith( CHECK_IP, kAll ), "ip: no transport answers an address check" );
+	Check( FirewalledWith( CHECK_IP6, kAll ), "ip6: no transport answers an address check" );
+}
+
 int main()
 {
 	TestOutsideV4();
@@ -384,6 +416,7 @@ int main()
 	TestRelayRoundWrap();
 	TestPingSentWrap();
 	TestContactedTableFamilies();
+	TestFirewalledOnAuto();
 	if ( g_nFailed )
 	{
 		std::printf( "reachability: %d of %d checks failed\n", g_nFailed, g_nChecks );

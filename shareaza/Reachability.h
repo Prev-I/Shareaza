@@ -20,9 +20,10 @@
 //
 
 // Whether the client's ports can be reached from outside: which hosts are outside, the table of
-// hosts the client sent datagrams to, the proof of reachability and its expiry, and the rounds of
-// relayed pings that renew it. Header-only and free of MFC, so tests/reachability/ can build it
-// with any compiler. docs/design/2026-12-19-reachability-proof-design.md gives the decisions.
+// hosts the client sent datagrams to, the proof of reachability and its expiry, the rounds of
+// relayed pings that renew it, and what CNetwork::IsFirewalled reports on Auto. Header-only and
+// free of MFC, so tests/reachability/ can build it with any compiler.
+// docs/design/2026-12-19-reachability-proof-design.md gives the decisions.
 // Times are seconds on a clock that may wrap; each state keeps a flag for "never".
 
 #pragma once
@@ -33,6 +34,11 @@
 #include <cstdint>
 #include <cstring>
 #include <vector>
+
+enum // What CNetwork::IsFirewalled is asked about
+{
+	CHECK_BOTH, CHECK_TCP, CHECK_UDP, CHECK_IP, CHECK_TCP6, CHECK_UDP6, CHECK_IP6
+};
 
 namespace Reachability
 {
@@ -307,5 +313,26 @@ private:
 	uint32_t	m_tRound;
 	unsigned	m_nSent;
 };
+
+// On Auto, whether CNetwork::IsFirewalled reports nCheck as firewalled. Each flag says that a
+// transport is open: its proof is valid and its socket is up.
+inline bool FirewalledOnAuto(int nCheck, bool bTCP, bool bUDP, bool bTCP6, bool bUDP6)
+{
+	switch ( nCheck )
+	{
+	case CHECK_BOTH:
+		return ! ( bTCP && bUDP );	// IPv4 TCP and UDP
+	case CHECK_TCP:
+		return ! bTCP;
+	case CHECK_UDP:
+		return ! bUDP;
+	case CHECK_TCP6:
+		return ! bTCP6;
+	case CHECK_UDP6:
+		return ! bUDP6;
+	default:
+		return true;
+	}
+}
 
 } // namespace Reachability

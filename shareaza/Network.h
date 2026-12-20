@@ -43,11 +43,6 @@ class CRouteCache;
 class CUPnP;
 
 
-enum // It is used from CNetwork::IsFirewalled
-{
-	CHECK_BOTH, CHECK_TCP, CHECK_UDP, CHECK_IP, CHECK_TCP6, CHECK_UDP6, CHECK_IP6
-};
-
 enum // AsyncResolver command
 {
 	RESOLVE_ONLY,				// Resolve and update host cache
