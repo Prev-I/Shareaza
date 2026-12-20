@@ -314,6 +314,24 @@ private:
 	unsigned	m_nSent;
 };
 
+// The ping the client sends when a connection to a Gnutella2 neighbour starts carries the client's
+// UDP address while the client listens. It is then a relayed ping, unless the neighbour is a leaf.
+// It is sent on every connection, whatever the round, so it adds no ping and RelayRound does not
+// count it.
+struct StartupPing
+{
+	bool bAddress;	// carries the client's UDP address
+	bool bRelayed;	// is a relayed ping
+};
+
+inline StartupPing PlanStartupPing(bool bListening, bool bLeaf)
+{
+	StartupPing oPing;
+	oPing.bAddress = bListening;
+	oPing.bRelayed = oPing.bAddress && ! bLeaf;
+	return oPing;
+}
+
 // On Auto, whether CNetwork::IsFirewalled reports nCheck as firewalled. Each flag says that a
 // transport is open: its proof is valid and its socket is up.
 inline bool FirewalledOnAuto(int nCheck, bool bTCP, bool bUDP, bool bTCP6, bool bUDP6)

@@ -369,6 +369,18 @@ static void TestContactedTableFamilies()
 	Check( ! oWrap.Contains( true, a.b, 0x000005C0u ), "and expires across it" );
 }
 
+static void TestStartupPing()
+{
+	const StartupPing oHub = PlanStartupPing( true, false );
+	Check( oHub.bAddress && oHub.bRelayed, "listening, to a hub: the address, and a relayed ping" );
+	const StartupPing oLeaf = PlanStartupPing( true, true );
+	Check( oLeaf.bAddress && ! oLeaf.bRelayed, "listening, to a leaf: the address, not a relayed ping" );
+	const StartupPing oClosedHub = PlanStartupPing( false, false );
+	Check( ! oClosedHub.bAddress && ! oClosedHub.bRelayed, "not listening, to a hub: no address, no relayed ping" );
+	const StartupPing oClosedLeaf = PlanStartupPing( false, true );
+	Check( ! oClosedLeaf.bAddress && ! oClosedLeaf.bRelayed, "not listening, to a leaf: no address, no relayed ping" );
+}
+
 // The transports in the order FirewalledOnAuto takes them: IPv4 TCP, IPv4 UDP, IPv6 TCP, IPv6 UDP
 static bool FirewalledWith(int nCheck, unsigned nOpen)
 {
@@ -417,6 +429,7 @@ int main()
 	TestPingSentWrap();
 	TestContactedTableFamilies();
 	TestFirewalledOnAuto();
+	TestStartupPing();
 	if ( g_nFailed )
 	{
 		std::printf( "reachability: %d of %d checks failed\n", g_nFailed, g_nChecks );

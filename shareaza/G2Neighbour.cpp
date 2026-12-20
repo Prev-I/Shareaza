@@ -270,8 +270,10 @@ BOOL CG2Neighbour::Send(CPacket* pPacket, BOOL bRelease, BOOL bBuffered)
 void CG2Neighbour::SendStartups()
 {
 	CG2Packet* pPing = CG2Packet::New( G2_PACKET_PING, TRUE );
+	const Reachability::StartupPing oPlan =
+		Reachability::PlanStartupPing( Network.IsListening(), m_nNodeType == ntLeaf );
 
-	if ( Network.IsListening() )
+	if ( oPlan.bAddress )
 	{
 		if ( IsIPv6Host() )
 		{
@@ -291,9 +293,8 @@ void CG2Neighbour::SendStartups()
 
 	Send( pPing, TRUE, TRUE );
 	m_tLastPingOut = GetTickCount();
-	if ( ( IsIPv6Host() ? Network.IsListeningIPv6() : Network.IsListening() ) && m_nNodeType != ntLeaf )
+	if ( oPlan.bRelayed )
 	{
-		// The ping above is a relayed ping too: its pongs may prove UDP (Reachability.h)
 		Network.OnRelayPingSent( IsIPv6Host() );
 		m_tLastRelayPingOut = m_tLastPingOut;
 	}
