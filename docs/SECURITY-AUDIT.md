@@ -295,7 +295,8 @@ went to the provenance pass instead.
   `iShareaza 2.7.11.0`, `iShareaza 2.7.11.1`, `iShareaza 2.7.11.2`, `iShareaza 2.7.11.3`,
   `iShareaza 2.7.11.4`, `iShareaza 2.7.11.5`, `iShareaza 2.7.11.6`, `iShareaza 2.7.11.7`,
   `iShareaza 2.7.11.8`, `iShareaza 2.7.11.9` and `iShareaza 2.7.11.10`.
-  The official SourceForge 2.7.10.2 sends `RAZA2.7.10.2`.
+  The official SourceForge 2.7.10.2 sends `RAZA2.7.10.2`. From 2.8.0.0 the fork sends its own
+  vendor code, `RAZC`, with the user agent still `iShareaza` and its version.
 
 ## Addendum 2026-10-26: fixes for findings 3, 4 and 5
 
