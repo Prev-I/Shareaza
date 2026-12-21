@@ -35,9 +35,9 @@ jobs:
                     # The folder Shareaza shares on its first run: its default CompletePath.
                     shared: Downloads
                   # {version} comes from the installer's file name, so the same check serves
-                  # every fork release.
+                  # every fork release. {vendor} is RAZC from 2.8.0.0, RAZI in earlier releases.
                   - client: previ
-                    expect: client=RAZI{version}&
+                    expect: client={vendor}{version}&
                     agent: iShareaza {version}
                     shared: Downloads/Shareaza
         env:
@@ -252,6 +252,9 @@ jobs:
             run: |
                 fail() { echo "::error::$*"; exit 1; }
                 EXPECT=${EXPECT//\{version\}/$CLIENT_VERSION}
+                VENDOR=RAZI
+                if [ "$(printf '%s\n' 2.8.0.0 "$CLIENT_VERSION" | sort -V | head -n 1)" = 2.8.0.0 ]; then VENDOR=RAZC; fi
+                EXPECT=${EXPECT//\{vendor\}/$VENDOR}
                 AGENT=${AGENT//\{version\}/$CLIENT_VERSION}
                 echo "expecting $EXPECT from $AGENT"
                 [ -s out/gwc-requests.jsonl ] || fail "Shareaza never queried the stub cache"

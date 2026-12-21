@@ -44,9 +44,10 @@ jobs:
                     expect: client=RAZA2.7.10.2&
                     agent: Shareaza 2.7.10.2
                   # {version} is the installed Shareaza.exe's version, so the same check
-                  # serves every fork release and unpublished build.
+                  # serves every fork release and unpublished build. {vendor} is RAZC from
+                  # 2.8.0.0 and in unpublished builds, RAZI in earlier releases.
                   - client: Fork
-                    expect: client=RAZI{version}&
+                    expect: client={vendor}{version}&
                     agent: iShareaza {version}
         defaults:
             run:
@@ -641,6 +642,8 @@ jobs:
                 $ErrorActionPreference = 'Stop'
                 function Fail($m) { Write-Host "::error::$m"; exit 1 }
                 $env:EXPECT = $env:EXPECT.Replace('{version}', "$env:CLIENT_VERSION")
+                $vendor = if ((Test-Path build) -or ([version]$env:CLIENT_VERSION -ge [version]'2.8.0.0')) { 'RAZC' } else { 'RAZI' }
+                $env:EXPECT = $env:EXPECT.Replace('{vendor}', $vendor)
                 $env:AGENT = $env:AGENT.Replace('{version}', "$env:CLIENT_VERSION")
                 "expecting $env:EXPECT from $env:AGENT"
                 if (-not (Test-Path gwc-requests.jsonl)) { Fail 'Shareaza never queried the stub cache' }

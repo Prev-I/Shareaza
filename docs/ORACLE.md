@@ -334,6 +334,7 @@ A G2 GWebCache request carries `client=` with the four-letter vendor code follow
 | Client | Vendor code | `client=` | User agent | Seen by the stub cache in CI |
 |---|---|---|---|---|
 | official 2.7.10.2 (SourceForge) | `RAZA` | `RAZA2.7.10.2` | `Shareaza 2.7.10.2` | yes: `client=RAZA2.7.10.2`, `Shareaza 2.7.10.2` ([run](https://github.com/Prev-I/Shareaza/actions/runs/40137712433)) |
+| this fork, from 2.8.0.0 | `RAZC` | `RAZC2.8.0.0` | `iShareaza 2.8.0.0` | not yet: no published release sends it |
 | this fork, 2.7.11.10 (`previ.15`) | `RAZI` | `RAZI2.7.11.10` | `iShareaza 2.7.11.10` | yes: `client=RAZI2.7.11.10`, `iShareaza 2.7.11.10` ([Windows run](https://github.com/Prev-I/Shareaza/actions/runs/50020331637)) |
 | this fork, 2.7.11.9 (`previ.14`) | `RAZI` | `RAZI2.7.11.9` | `iShareaza 2.7.11.9` | yes: `client=RAZI2.7.11.9`, `iShareaza 2.7.11.9` ([Windows run](https://github.com/Prev-I/Shareaza/actions/runs/48877234008)) |
 | this fork, 2.7.11.8 (`previ.13`) | `RAZI` | `RAZI2.7.11.8` | `iShareaza 2.7.11.8` | yes: `client=RAZI2.7.11.8`, `iShareaza 2.7.11.8` ([Windows run](https://github.com/Prev-I/Shareaza/actions/runs/48411882496)) |
@@ -347,9 +348,12 @@ A G2 GWebCache request carries `client=` with the four-letter vendor code follow
 | this fork, 2.7.11.0 (`previ.5`) | `RAZI` | `RAZI2.7.11.0` | `iShareaza 2.7.11.0` | yes: `client=RAZI2.7.11.0`, `iShareaza 2.7.11.0` ([Windows run](https://github.com/Prev-I/Shareaza/actions/runs/42503811065)) |
 | this fork, 2.7.10.6 (up to `previ.4`) | `RAZI` | `RAZI2.7.10.6` | `iShareaza 2.7.10.6` | yes: `client=RAZI2.7.10.6`, `iShareaza 2.7.10.6` ([run](https://github.com/Prev-I/Shareaza/actions/runs/40137712433)) |
 
-**The fork is `RAZI`, not `RAZA`.** ivan386's 2017 "Soft name change", which ansani/Shareaza
-inherited, renamed the vendor code, so ansani's own 2.7.10.6 builds send `RAZI` as well. When
-correlating with `gwc-edge`'s `/stats`, count `RAZI` as Shareaza too.
+**The fork is `RAZC` from 2.8.0.0, and `RAZI` before it, never `RAZA`.** ivan386's 2017 "Soft
+name change", which ansani/Shareaza inherited, renamed the vendor code to `RAZI`, so ansani's own
+2.7.10.6 builds send `RAZI` as well. From 2.8.0.0 the fork sends its own code, `RAZC`; the user
+agent stays `iShareaza`. Unpublished builds from `main` send `RAZC` too, whatever their version
+number, and the Windows oracle expects it from a build given as `build_run`. When correlating
+with `gwc-edge`'s `/stats`, count `RAZC` and `RAZI` as Shareaza too.
 
 A full request from either client looks like this, with only `client=` differing:
 

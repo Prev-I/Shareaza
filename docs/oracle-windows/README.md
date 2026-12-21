@@ -213,6 +213,8 @@ explorer.exe "$env:ProgramFiles\Shareaza\Shareaza.exe"
 ```
 
 **Passes if** the query line carries `client=RAZI2.7.11.10`, and `/stats` lists `RAZI 2.7.11.10`.
+From 2.8.0.0, and in a build that is not published, the vendor code is `RAZC` instead: for example
+`client=RAZC2.8.0.0`, with `/stats` listing `RAZC 2.8.0.0`.
 
 To test a build that is not published, give `-InstallerDir` instead of a release: a folder holding
 the build's x64 installer and the `SHA256SUMS.txt` naming it, such as the

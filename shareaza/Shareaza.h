@@ -444,7 +444,7 @@ __int64 GetRandomNum<__int64>(const __int64& min, const __int64& max);
 
 // 4 Character vendor code (used on G1, G2)
 // BEAR, LIME, RAZA, RAZB, etc
-#define VENDOR_CODE			"RAZI"
+#define VENDOR_CODE			"RAZC"
 
 // ed2k client ID number.
 // 0 = eMule, 1 = cDonkey, 4 = old Shareaza alpha/beta/mod/fork, 0x28 (40) = Shareaza, 0xcb (203) = ShareazaPlus with RazaCB core, etc
