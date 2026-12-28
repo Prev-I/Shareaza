@@ -27,8 +27,8 @@ download:
   sha256 GitHub shows beside each file.
 
 Releases previ.8 to previ.15 were published when the repository was `Prev-I/Shareaza`, and their
-attestations stay under the former owner, `Prev-I`. The `gh` commands in their release notes no
-longer work, and that says nothing about the files. Use these checks instead:
+attestations stay under the former owner, `Prev-I`. The `gh` commands above fail for them, which is
+expected and says nothing about the files. Use these checks instead:
 
 - `gh attestation verify <file> --owner Prev-I --signer-workflow Prev-I/Shareaza/.github/workflows/release.yml`
 - `Get-FileHash`, as above, in place of `gh release verify-asset`.

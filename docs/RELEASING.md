@@ -165,8 +165,8 @@ installer or the symbols archive and `<tag>` with the release tag.
   sha256 GitHub shows beside each asset.
 
 The repository was `Prev-I/Shareaza` when previ.8 to previ.15 were released. Moving a repository to
-another owner does not move its attestations, so the `gh` commands in the notes of those releases no
-longer work. For those releases:
+another owner does not move its attestations, so the `gh` commands above fail for those releases.
+Their notes were corrected after the move. For those releases:
 
 - `gh attestation verify <file> --owner Prev-I --signer-workflow Prev-I/Shareaza/.github/workflows/release.yml`
   checks the build. With `--repo` it fails, under either name.
