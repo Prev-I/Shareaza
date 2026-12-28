@@ -15,7 +15,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 TESTS=(
 	bzip-bound cobs diagnostics discovery-count g1-extension g1-guess g1-search g1-trace g1-udp-intake g2-hit-address ggep-read host-cache-load inflate-bound ip-lists job-queue
-	neighbour-broadcast query-hash receive-budget release-notes string-search version-check geoip encoding lang-po packaging g1-bench registry docs
+	neighbour-broadcast query-hash receive-budget release-notes source-network string-search version-check geoip encoding lang-po packaging g1-bench registry docs
 )
 
 BIN="$(mktemp -d)"
@@ -53,6 +53,7 @@ test_job-queue()      { cxx c++14 trap tests/job-queue/test_job_queue.cpp; }
 test_neighbour-broadcast() { cxx c++14 trap tests/neighbour-broadcast/test_neighbour_broadcast.cpp; }
 test_query-hash()     { cxx c++14 trap tests/query-hash/test_query_hash.cpp; }
 test_receive-budget() { cxx c++14 plain tests/receive-budget/test_receive_budget.cpp; }
+test_source-network() { cxx c++14 trap tests/source-network/test_source_network.cpp; }
 test_string-search()  { cxx c++14 trap tests/string-search/test_string_search.cpp; }
 # check_version_lines.py reads the four version lines of shareaza/Shareaza.rc.
 test_version-check() {

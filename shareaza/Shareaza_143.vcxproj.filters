@@ -1695,6 +1695,9 @@
     <ClInclude Include="SkinWindow.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="SourceNetwork.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="SQLite.h">
       <Filter>Header Files</Filter>
     </ClInclude>

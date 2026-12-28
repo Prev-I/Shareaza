@@ -43,6 +43,7 @@
 #include "Network.h"
 #include "QueryHit.h"
 #include "ShareazaURL.h"
+#include "SourceNetwork.h"
 #include "TlsVerify.h"
 #include "Transfers.h"
 #include "VendorCache.h"
@@ -93,6 +94,7 @@ CDownloadSource::CDownloadSource(const CDownload* pDownload, const CQueryHit* pH
 	{
 		m_oGUID = pHit->m_oClientID;
 		m_bClientExtended = TRUE;
+		m_nHitNetworks = pHit->m_nProtocol == PROTOCOL_G2 ? SourceNetwork::kG2 : SourceNetwork::kG1;
 		if ( pHit->m_nProtocol == PROTOCOL_G2 )
 		{
 			m_bPreview = pHit->m_bPreview;
@@ -274,6 +276,7 @@ void CDownloadSource::Construct(const CDownload* pDownload)
 	m_bReadContent			= FALSE;
 	GetSystemTimeAsFileTime( &m_tLastSeen );
 	m_nGnutella				= 0;
+	m_nHitNetworks			= SourceNetwork::kNone;
 	m_bClientExtended		= FALSE;
 	m_nSortOrder			= 0xFFFFFFFF;
 	m_crColour				= RGB( 0, 0, 0 );
@@ -593,26 +596,8 @@ BOOL CDownloadSource::CanInitiate(BOOL bNetwork, BOOL bEstablished, bool bFirstA
 			break;
 		case PROTOCOL_HTTP:
 		case PROTOCOL_SSL:
-			switch( m_nGnutella )
-			{
-			case 0:
-				// Pure HTTP source
-				if ( ! bNetwork ) return FALSE;
-				break;
-			case 1:
-				// Pure G1 source
-				if ( ! Settings.Gnutella1.EnableToday ) return FALSE;
-				break;
-			case 2:
-				// Pure G2 source
-				if ( ! Settings.Gnutella2.EnableToday ) return FALSE;
-				break;
-			case 3:
-				// Mixed G1/G2 source
-				if ( ! Settings.Gnutella1.EnableToday &&
-					 ! Settings.Gnutella2.EnableToday ) return FALSE;
-				break;
-			}
+			if ( ! SourceNetwork::IsAllowed( m_nGnutella, m_nHitNetworks, bNetwork != FALSE,
+				 Settings.Gnutella1.EnableToday, Settings.Gnutella2.EnableToday ) ) return FALSE;
 			break;
 		case PROTOCOL_FTP:
 			if ( ! bNetwork ) return FALSE;

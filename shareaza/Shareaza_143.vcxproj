@@ -937,6 +937,7 @@
     <ClInclude Include="ShellIcons.h" />
     <ClInclude Include="Skin.h" />
     <ClInclude Include="SkinWindow.h" />
+    <ClInclude Include="SourceNetwork.h" />
     <ClInclude Include="SQLite.h" />
     <ClInclude Include="Statistics.h" />
     <ClInclude Include="StdAfx.h" />
