@@ -26,6 +26,7 @@
 #include "QueryHit.h"
 #include "Network.h"
 #include "G1Packet.h"
+#include "G2HitAddress.h"
 #include "G2Packet.h"
 #include "EDPacket.h"
 #include "DCPacket.h"
@@ -496,7 +497,8 @@ CQueryHit* CQueryHit::FromG2Packet(CG2Packet* pPacket, int* pnHops)
 				{
 					pPacket->Read( &nIPv6Address, 16 );
 
-					nPort = pPacket->ReadShortBE();
+					const WORD nPortIPv6 = pPacket->ReadShortBE();
+					nPort = G2HitAddress::Port( nAddress != 0, nPort, nPortIPv6 );
 					if ( Network.IsReserved( &nIPv6Address ) || Security.IsDenied( &nIPv6Address ) )
 					{
 						nIPv6Address = in6addr_any;
@@ -511,7 +513,8 @@ CQueryHit* CQueryHit::FromG2Packet(CG2Packet* pPacket, int* pnHops)
 						nAddress = 0;
 
 					pPacket->Read( &nIPv6Address, 16 );
-					nPort = pPacket->ReadShortBE();
+					const WORD nPortIPv6 = pPacket->ReadShortBE();
+					nPort = G2HitAddress::Port( nAddress != 0, nPort, nPortIPv6 );
 					if ( Network.IsReserved( &nIPv6Address ) || Security.IsDenied( &nIPv6Address ) )
 						bSpam |= ( nAddress == 0 );
 				}
