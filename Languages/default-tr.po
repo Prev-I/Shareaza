@@ -2374,7 +2374,7 @@ msgstr "%i"
 
 #: chomeconnectionbox;text;29
 msgid "hours and"
-msgstr "saat ve "
+msgstr "saat ve"
 
 #: chomeconnectionbox;text;31
 msgid "minutes."

@@ -2366,7 +2366,7 @@ msgstr "DC++:"
 
 #: chomeconnectionbox;text;27
 msgid "You have been connected for"
-msgstr "Je bent nu "
+msgstr "Je bent nu"
 
 #: chomeconnectionbox;text;28 chomeconnectionbox;text;30
 msgid "%i"
@@ -2374,7 +2374,7 @@ msgstr "%i"
 
 #: chomeconnectionbox;text;29
 msgid "hours and"
-msgstr "uren en "
+msgstr "uren en"
 
 #: chomeconnectionbox;text;31
 msgid "minutes."
