@@ -2362,11 +2362,11 @@ msgstr "eDonkey:"
 
 #: chomeconnectionbox;text;22
 msgid "DC++:"
-msgstr "您已连接"
+msgstr "DC++:"
 
 #: chomeconnectionbox;text;27
 msgid "You have been connected for"
-msgstr "分钟。"
+msgstr "您已连接"
 
 #: chomeconnectionbox;text;28 chomeconnectionbox;text;30
 msgid "%i"

@@ -2318,7 +2318,7 @@ msgstr "Kliknij tutaj, aby się połączyć"
 
 #: chomeconnectionbox;text;3
 msgid "Gnutella2:"
-msgstr "Gnutella2: "
+msgstr "Gnutella2:"
 
 #: chomeconnectionbox;text;4 chomeconnectionbox;text;11
 #: chomeconnectionbox;text;18 chomeconnectionbox;text;23
@@ -2350,7 +2350,7 @@ msgstr ""
 
 #: chomeconnectionbox;text;10
 msgid "Gnutella1:"
-msgstr "Gnutella1: "
+msgstr "Gnutella1:"
 
 #: chomeconnectionbox;text;14
 msgid "%i ultrapeers"
@@ -2358,15 +2358,15 @@ msgstr "%i ultrapeer(ów)"
 
 #: chomeconnectionbox;text;17
 msgid "eDonkey:"
-msgstr "eDonkey: "
+msgstr "eDonkey:"
 
 #: chomeconnectionbox;text;22
 msgid "DC++:"
-msgstr "DC++: "
+msgstr "DC++:"
 
 #: chomeconnectionbox;text;27
 msgid "You have been connected for"
-msgstr "Jesteś połączony od "
+msgstr "Jesteś połączony od"
 
 #: chomeconnectionbox;text;28 chomeconnectionbox;text;30
 msgid "%i"
@@ -2374,7 +2374,7 @@ msgstr "%i"
 
 #: chomeconnectionbox;text;29
 msgid "hours and"
-msgstr "godzin(y) i "
+msgstr "godzin(y) i"
 
 #: chomeconnectionbox;text;31
 msgid "minutes."
