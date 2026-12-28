@@ -2,7 +2,8 @@
 # the build produced: every asset listed in SHA256SUMS.txt (the installers and the
 # symbols zips) matches it and the digests GitHub records, carries a build
 # provenance attestation signed by release.yml for this tag, and verifies against
-# GitHub's release attestation, as does the release itself.
+# GitHub's release attestation, as does the release itself. For releases up to
+# previ.15, published under the former owner, the release attestation is skipped.
 #
 # A failure is a signal for the owner to inspect, not an automatic verdict. If the
 # files are wrong, the fix is the next previ.N. If it is tooling or timing (an
@@ -75,8 +76,27 @@ jobs:
                     echo "$f digest ok"
                 done < <(awk '{print $2}' SHA256SUMS.txt)
 
+        -   name: Choose the identity that signed the release
+            id: signer
+            run: |
+                # The repository was Prev-I/Shareaza up to previ.15. A transfer does not move
+                # attestations: the build ones of those releases stay under that owner, and
+                # their release attestations are no longer found.
+                n=${TAG##*-previ.}
+                [[ $n =~ ^[0-9]+$ ]] || { echo "$TAG is not v<version>-previ.<n>" >&2; exit 1; }
+                if [ "$n" -le 15 ]; then
+                    scope=--owner=Prev-I repo=Prev-I/Shareaza moved=false
+                    echo "::notice::$TAG predates the move: its release attestation is not checked."
+                else
+                    scope=--repo=gnutella2-community/Shareaza repo=gnutella2-community/Shareaza moved=true
+                fi
+                printf '%s\n' "scope=$scope" "repo=$repo" "moved=$moved" >> "$GITHUB_OUTPUT"
+
         -   name: Verify the build provenance attestations
             working-directory: dist
+            env:
+                SCOPE: ${{ steps.signer.outputs.scope }}
+                SIGNER_REPO: ${{ steps.signer.outputs.repo }}
             run: |
                 retry() {
                     n=1
@@ -88,13 +108,14 @@ jobs:
                 }
                 while read -r f; do
                     retry gh attestation verify "$f" \
-                        --repo Prev-I/Shareaza \
-                        --signer-workflow Prev-I/Shareaza/.github/workflows/release.yml \
+                        "$SCOPE" \
+                        --signer-workflow "$SIGNER_REPO/.github/workflows/release.yml" \
                         --source-ref "refs/tags/$TAG" \
                         --deny-self-hosted-runners </dev/null
                 done < <(awk '{print $2}' SHA256SUMS.txt)
 
         -   name: Verify the release attestation
+            if: steps.signer.outputs.moved == 'true'
             run: |
                 retry() {
                     n=1
@@ -107,6 +128,7 @@ jobs:
                 retry gh release verify "$TAG"
 
         -   name: Verify each asset against the release attestation
+            if: steps.signer.outputs.moved == 'true'
             working-directory: dist
             run: |
                 retry() {

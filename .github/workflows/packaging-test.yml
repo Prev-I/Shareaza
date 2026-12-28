@@ -47,7 +47,7 @@ jobs:
         BUILD_RUN: ${{ inputs.build_run }}
       run: |
         # The same repository and endpoint as render.py and the Scoop checkver.
-        latest=$(gh api repos/Prev-I/Shareaza/releases/latest --jq .tag_name)
+        latest=$(gh api repos/gnutella2-community/Shareaza/releases/latest --jq .tag_name)
         tag=${INPUT_TAG:-$latest}
         if ! [[ $tag =~ ^v[0-9]+(\.[0-9]+){3}-previ\.[0-9]+$ ]]; then
           echo "::error::the tag input is not a fork release tag (vA.B.C.D-previ.N)"
@@ -68,7 +68,7 @@ jobs:
         from=$INPUT_FROM
         if [ -z "$from" ] && [ -n "$BUILD_RUN" ]; then from=$latest; fi
         if [ -z "$from" ]; then
-          tags=$(gh api --paginate "repos/Prev-I/Shareaza/releases?per_page=100" \
+          tags=$(gh api --paginate "repos/gnutella2-community/Shareaza/releases?per_page=100" \
             --jq '.[] | select(.draft==false and .prerelease==false) | .tag_name')
           tags=$(printf '%s\n' "$tags" | grep -E '^v[0-9]+(\.[0-9]+){3}-previ\.[0-9]+$' | sort -V)
           if ! printf '%s\n' "$tags" | grep -qxF "$tag"; then
@@ -691,7 +691,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $dirs = @{ old = Join-Path $env:RUNNER_TEMP 'installer-old'; new = Join-Path $env:RUNNER_TEMP 'installer-new' }
           # A from that is not a published release is untested, as for the package jobs.
-          $view = gh release view $env:FROM --repo Prev-I/Shareaza --json tagName 2>&1 | Out-String
+          $view = gh release view $env:FROM --repo gnutella2-community/Shareaza --json tagName 2>&1 | Out-String
           if ($LASTEXITCODE -ne 0 -and $view -notmatch 'release not found') { throw "gh release view failed: $view" }
           if ($LASTEXITCODE -ne 0) {
               Write-Output "::notice::The installer upgrade is untested: $env:FROM is not a release."
@@ -701,13 +701,13 @@ jobs:
               return
           }
           'available=true' >> $env:GITHUB_OUTPUT
-          gh release download $env:FROM --repo Prev-I/Shareaza --pattern '*_x64_Release_*.exe' --pattern 'SHA256SUMS.txt' --dir $dirs.old
+          gh release download $env:FROM --repo gnutella2-community/Shareaza --pattern '*_x64_Release_*.exe' --pattern 'SHA256SUMS.txt' --dir $dirs.old
           if ($LASTEXITCODE -ne 0) { throw "could not download the installer of $env:FROM" }
           if ($env:BUILD_RUN) {
               if ($env:BUILD_RUN -notmatch '^[0-9]+$') { throw "build_run must be a run ID, not '$env:BUILD_RUN'" }
               gh run download $env:BUILD_RUN -R $env:GITHUB_REPOSITORY -n 'Shareaza Windows x64 Release' -D $dirs.new
           } else {
-              gh release download $env:TAG --repo Prev-I/Shareaza --pattern '*_x64_Release_*.exe' --pattern 'SHA256SUMS.txt' --dir $dirs.new
+              gh release download $env:TAG --repo gnutella2-community/Shareaza --pattern '*_x64_Release_*.exe' --pattern 'SHA256SUMS.txt' --dir $dirs.new
           }
           if ($LASTEXITCODE -ne 0) { throw 'could not download the installer to upgrade to' }
 

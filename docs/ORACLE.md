@@ -2,9 +2,9 @@
 
 How to run two Shareaza clients under Wine on Linux or WSL2: the official 2.7.10.2 that most of the
 G2 network runs, and this fork's build (2.7.11.10 in `previ.15`, 2.7.11.9 in `previ.14`, 2.7.11.8 in `previ.13`, 2.7.11.7 in `previ.12`, 2.7.11.6 in `previ.11`, 2.7.11.5 in `previ.10`, 2.7.11.4 in `previ.9`, 2.7.11.3 in `previ.8`, 2.7.11.2 in `previ.7`, 2.7.11.1 in `previ.6`, 2.7.11.0 in `previ.5`, 2.7.10.6 before). With both installed, a GWebCache such as
-[`gwc-edge`](https://github.com/Prev-I/gwc-edge) can be exercised against real clients.
+[`gwc-edge`](https://github.com/gnutella2-community/gwc-edge) can be exercised against real clients.
 
-`.github/workflows/oracle-wine.yml` checks these steps on `ubuntu-24.04` ([its runs](https://github.com/Prev-I/Shareaza/actions/workflows/oracle-wine.yml)). The results below come from runs on 2026-10-24 and 2026-10-25 with Wine 9.0 (`9.0~repack-4build3`) and winetricks 20240105. [Run 40138506381](https://github.com/Prev-I/Shareaza/actions/runs/40138506381) is the first that ran `docs/oracle-prepare.sh` itself.
+`.github/workflows/oracle-wine.yml` checks these steps on `ubuntu-24.04` ([its runs](https://github.com/gnutella2-community/Shareaza/actions/workflows/oracle-wine.yml)). The results below come from runs on 2026-10-24 and 2026-10-25 with Wine 9.0 (`9.0~repack-4build3`) and winetricks 20240105. [Run 40138506381](https://github.com/gnutella2-community/Shareaza/actions/runs/40138506381) is the first that ran `docs/oracle-prepare.sh` itself.
 
 | | Status |
 |---|---|
@@ -36,7 +36,7 @@ G2 network runs, and this fork's build (2.7.11.10 in `previ.15`, 2.7.11.9 in `pr
 | Prefix | Installer | Where it comes from | SHA-256 |
 |---|---|---|---|
 | `~/.wine-shareaza-sf` | `Shareaza_2.7.10.2_x64.exe` | [SourceForge, Shareaza-2.7.10.2](https://sourceforge.net/projects/shareaza/files/Shareaza/Shareaza-2.7.10.2/) | `d6ff141d69a3af53f8f7547b40e308a4e2aa4818eeb28da827d7545165ef3051`, as SourceForge publishes it |
-| `~/.wine-shareaza-previ` | `iShareaza_<version>_x64_Release_<build date>.exe` | this fork's [releases](https://github.com/Prev-I/Shareaza/releases), tagged `v<version>-previ.N`, currently [`v2.7.11.10-previ.15`](https://github.com/Prev-I/Shareaza/releases/tag/v2.7.11.10-previ.15), numbered 2.7.11.10; `previ.14`, numbered 2.7.11.9, was the first built with SQLite 3.55.0 and Boost 1.87.0; `previ.13`, numbered 2.7.11.8, was the first whose installer names Prev-I as its publisher and links to this repository; `previ.12`, numbered 2.7.11.7, was a security release that bounded how GGEP items are read and how much each one-shot zlib inflate may produce; `previ.11`, numbered 2.7.11.6, was the first whose own update download is not blocked by IP lists or security rules; `previ.10`, numbered 2.7.11.5, was the first with subscribable IP lists; `previ.9`, numbered 2.7.11.4, was the first to publish debug symbols (PDB) beside each installer and the first with local crash and hang diagnostics, off by default (see [Local diagnostics](DIAGNOSTICS.md)); `previ.8` was numbered 2.7.11.3 and was the first with a build provenance attestation and the first published as an immutable release (see [Download and verify](../README.md#download-and-verify) in the README); `previ.7` was the first real release build (earlier ones are alpha builds that warn at every start), and the first whose installer keeps the update-check setting and makes one Windows Firewall rule for Private and Domain networks (with its default *firewall* task); `previ.6` was numbered 2.7.11.1; `previ.5` was the only one numbered 2.7.11.0 (earlier ones are 2.7.10.6), and the first without BugSplat and with IPv6 off by default (see [IPv6 in the fork](#ipv6-in-the-fork)); `previ.4` was the first whose HTTPS downloads go over Schannel and check the server certificate (see [HTTPS in the fork](#https-in-the-fork)), and the first to build miniupnpc 2.3.3; `previ.3` the first to need Windows 10 and to fetch a current VC++ runtime when the installed one is missing or older than 14.44; `previ.2` the first with the fixes for audit findings 3 to 5. A new tag first makes a draft, which only the repository owner can download until it is published. | in the release's `SHA256SUMS.txt` |
+| `~/.wine-shareaza-previ` | `iShareaza_<version>_x64_Release_<build date>.exe` | this fork's [releases](https://github.com/gnutella2-community/Shareaza/releases), tagged `v<version>-previ.N`, currently [`v2.7.11.10-previ.15`](https://github.com/gnutella2-community/Shareaza/releases/tag/v2.7.11.10-previ.15), numbered 2.7.11.10; `previ.14`, numbered 2.7.11.9, was the first built with SQLite 3.55.0 and Boost 1.87.0; `previ.13`, numbered 2.7.11.8, was the first whose installer names Prev-I as its publisher and links to this repository; `previ.12`, numbered 2.7.11.7, was a security release that bounded how GGEP items are read and how much each one-shot zlib inflate may produce; `previ.11`, numbered 2.7.11.6, was the first whose own update download is not blocked by IP lists or security rules; `previ.10`, numbered 2.7.11.5, was the first with subscribable IP lists; `previ.9`, numbered 2.7.11.4, was the first to publish debug symbols (PDB) beside each installer and the first with local crash and hang diagnostics, off by default (see [Local diagnostics](DIAGNOSTICS.md)); `previ.8` was numbered 2.7.11.3 and was the first with a build provenance attestation and the first published as an immutable release (see [Download and verify](../README.md#download-and-verify) in the README); `previ.7` was the first real release build (earlier ones are alpha builds that warn at every start), and the first whose installer keeps the update-check setting and makes one Windows Firewall rule for Private and Domain networks (with its default *firewall* task); `previ.6` was numbered 2.7.11.1; `previ.5` was the only one numbered 2.7.11.0 (earlier ones are 2.7.10.6), and the first without BugSplat and with IPv6 off by default (see [IPv6 in the fork](#ipv6-in-the-fork)); `previ.4` was the first whose HTTPS downloads go over Schannel and check the server certificate (see [HTTPS in the fork](#https-in-the-fork)), and the first to build miniupnpc 2.3.3; `previ.3` the first to need Windows 10 and to fetch a current VC++ runtime when the installed one is missing or older than 14.44; `previ.2` the first with the fixes for audit findings 3 to 5. A new tag first makes a draft, which only the repository owner can download until it is published. | in the release's `SHA256SUMS.txt` |
 
 Each client gets its own prefix, for three reasons:
 - **Same registry key.** Both clients keep their settings under `HKCU\Software\Shareaza\Shareaza`,
@@ -75,7 +75,7 @@ wine ~/Downloads/Shareaza_2.7.10.2_x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NOREST
 wineserver --wait
 
 # This fork's build, from release v2.7.11.10-previ.15
-base=https://github.com/Prev-I/Shareaza/releases/download/v2.7.11.10-previ.15
+base=https://github.com/gnutella2-community/Shareaza/releases/download/v2.7.11.10-previ.15
 curl -fLo ~/Downloads/iShareaza_2.7.11.10_x64_Release_2026-12-17.exe "$base/iShareaza_2.7.11.10_x64_Release_2026-12-17.exe"
 curl -fLo ~/Downloads/SHA256SUMS.txt "$base/SHA256SUMS.txt"
 (cd ~/Downloads && sha256sum -c --ignore-missing SHA256SUMS.txt)   # must print the installer's name and OK
@@ -184,10 +184,11 @@ closes it cleanly, so it saves `Discovery.dat` and `HostCache.dat`.
      (`VersionChecker.cpp`, `NeedToCheck`). On a fresh prefix that means at the first start. Its
      log showed a request to
      `http://shareaza.sourceforge.net/version/?Version=2.7.10.2&…`
-     ([run 40132278270](https://github.com/Prev-I/Shareaza/actions/runs/40132278270)). A reply can
+     ([run 40132278270](https://github.com/gnutella2-community/Shareaza/actions/runs/40132278270)). A reply can
      also add discovery services (`VersionChecker.cpp`).
    - **The fork's update check is off by default.** When enabled, it queries
-     `api.github.com/repos/Prev-I/Shareaza`, this fork's latest release (ansani's up to `previ.4`).
+     `api.github.com/repos/gnutella2-community/Shareaza`, this fork's latest release (up to `previ.15` at
+     its former address, `Prev-I/Shareaza`, which redirects; ansani's up to `previ.4`).
    - **Each install undoes part of this.** It rewrites `EnableUPnP` from its *UPnP* task. 2.7.10.2
      and fork installers up to `previ.6` also delete `VersionCheck`; from `previ.7` on, an install
      clears only a stale upgrade offer and keeps the update-check setting. That is why the script
@@ -202,7 +203,7 @@ closes it cleanly, so it saves `Discovery.dat` and `HostCache.dat`.
    - Both clients listen on `0.0.0.0:6346`, TCP and UDP. The fork also listens on `[::]:6346`.
    - Shareaza's own option for this, `Connection\InBind` plus `InHost`, needs the `InHost` string,
      and string settings are not read under Wine (see below). In
-     [run 40137297045](https://github.com/Prev-I/Shareaza/actions/runs/40137297045) it changed
+     [run 40137297045](https://github.com/gnutella2-community/Shareaza/actions/runs/40137297045) it changed
      nothing.
    - **Close the port on the host instead.** This is untested; adjust it for your firewall. It
      drops inbound TCP and UDP to port 6346 from anywhere but loopback. That blocks unsolicited
@@ -239,11 +240,11 @@ seen in CI, and both are visible in Wine's `dlls/kernelbase/registry.c`:
 - **A setting is saved only if its section key already exists.**
   - `SHRegSetUSValueW` opens the subkey instead of creating it, so Shareaza's writes to a missing
     section fail silently.
-  - In [run 40137297045](https://github.com/Prev-I/Shareaza/actions/runs/40137297045), every section
+  - In [run 40137297045](https://github.com/gnutella2-community/Shareaza/actions/runs/40137297045), every section
     created beforehand came back full of values. So did the few that MFC's own profile writes create
     at run time (`Interface`, `Search`, `ListStates`, `Delete`). Every other section (`Gnutella2`,
     `Downloads`, `Library`, …) was missing.
-  - In [run 40137712433](https://github.com/Prev-I/Shareaza/actions/runs/40137712433), with every
+  - In [run 40137712433](https://github.com/gnutella2-community/Shareaza/actions/runs/40137712433), with every
     section created first, they were all saved.
   - **Effect:** a setting changed in the GUI is lost at the next start.
   - **Fix:** step 0 above, which creates every section.
@@ -254,7 +255,7 @@ seen in CI, and both are visible in Wine's `dlls/kernelbase/registry.c`:
     folders, the nickname, …), and also floats and string sets, which are stored as strings.
   - Values that MFC reads itself (`GetProfileString`, for window and list layouts) are not
     affected.
-  - Only number (`REG_DWORD`) settings can be preset or changed. Seen in [run 40137297045](https://github.com/Prev-I/Shareaza/actions/runs/40137297045):
+  - Only number (`REG_DWORD`) settings can be preset or changed. Seen in [run 40137297045](https://github.com/gnutella2-community/Shareaza/actions/runs/40137297045):
     `InHost`, set to `127.0.0.1` beforehand, was read as empty and saved back as `""`, and the
     listeners stayed on `0.0.0.0`.
   - Strings are still *written*: the export shows `Downloads\CompletePath`, for example. They just
@@ -333,20 +334,20 @@ A G2 GWebCache request carries `client=` with the four-letter vendor code follow
 
 | Client | Vendor code | `client=` | User agent | Seen by the stub cache in CI |
 |---|---|---|---|---|
-| official 2.7.10.2 (SourceForge) | `RAZA` | `RAZA2.7.10.2` | `Shareaza 2.7.10.2` | yes: `client=RAZA2.7.10.2`, `Shareaza 2.7.10.2` ([run](https://github.com/Prev-I/Shareaza/actions/runs/40137712433)) |
+| official 2.7.10.2 (SourceForge) | `RAZA` | `RAZA2.7.10.2` | `Shareaza 2.7.10.2` | yes: `client=RAZA2.7.10.2`, `Shareaza 2.7.10.2` ([run](https://github.com/gnutella2-community/Shareaza/actions/runs/40137712433)) |
 | this fork, from 2.8.0.0 | `RAZC` | `RAZC2.8.0.0` | `iShareaza 2.8.0.0` | not yet: no published release sends it |
-| this fork, 2.7.11.10 (`previ.15`) | `RAZI` | `RAZI2.7.11.10` | `iShareaza 2.7.11.10` | yes: `client=RAZI2.7.11.10`, `iShareaza 2.7.11.10` ([Windows run](https://github.com/Prev-I/Shareaza/actions/runs/50020331637)) |
-| this fork, 2.7.11.9 (`previ.14`) | `RAZI` | `RAZI2.7.11.9` | `iShareaza 2.7.11.9` | yes: `client=RAZI2.7.11.9`, `iShareaza 2.7.11.9` ([Windows run](https://github.com/Prev-I/Shareaza/actions/runs/48877234008)) |
-| this fork, 2.7.11.8 (`previ.13`) | `RAZI` | `RAZI2.7.11.8` | `iShareaza 2.7.11.8` | yes: `client=RAZI2.7.11.8`, `iShareaza 2.7.11.8` ([Windows run](https://github.com/Prev-I/Shareaza/actions/runs/48411882496)) |
-| this fork, 2.7.11.7 (`previ.12`) | `RAZI` | `RAZI2.7.11.7` | `iShareaza 2.7.11.7` | yes: `client=RAZI2.7.11.7`, `iShareaza 2.7.11.7` ([Windows run](https://github.com/Prev-I/Shareaza/actions/runs/47933310685)) |
-| this fork, 2.7.11.6 (`previ.11`) | `RAZI` | `RAZI2.7.11.6` | `iShareaza 2.7.11.6` | yes: `client=RAZI2.7.11.6`, `iShareaza 2.7.11.6` ([Windows run](https://github.com/Prev-I/Shareaza/actions/runs/45560052435)) |
-| this fork, 2.7.11.5 (`previ.10`) | `RAZI` | `RAZI2.7.11.5` | `iShareaza 2.7.11.5` | yes: `client=RAZI2.7.11.5`, `iShareaza 2.7.11.5` ([Windows run](https://github.com/Prev-I/Shareaza/actions/runs/44162237675)) |
-| this fork, 2.7.11.4 (`previ.9`) | `RAZI` | `RAZI2.7.11.4` | `iShareaza 2.7.11.4` | yes: `client=RAZI2.7.11.4`, `iShareaza 2.7.11.4` ([Windows run](https://github.com/Prev-I/Shareaza/actions/runs/43734834522)) |
-| this fork, 2.7.11.3 (`previ.8`) | `RAZI` | `RAZI2.7.11.3` | `iShareaza 2.7.11.3` | yes: `client=RAZI2.7.11.3`, `iShareaza 2.7.11.3` ([Windows run](https://github.com/Prev-I/Shareaza/actions/runs/43370794743)) |
-| this fork, 2.7.11.2 (`previ.7`) | `RAZI` | `RAZI2.7.11.2` | `iShareaza 2.7.11.2` | yes: `client=RAZI2.7.11.2`, `iShareaza 2.7.11.2` ([Windows run](https://github.com/Prev-I/Shareaza/actions/runs/42657505859)) |
-| this fork, 2.7.11.1 (`previ.6`) | `RAZI` | `RAZI2.7.11.1` | `iShareaza 2.7.11.1` | yes: `client=RAZI2.7.11.1`, `iShareaza 2.7.11.1` ([Windows run](https://github.com/Prev-I/Shareaza/actions/runs/42529478344)) |
-| this fork, 2.7.11.0 (`previ.5`) | `RAZI` | `RAZI2.7.11.0` | `iShareaza 2.7.11.0` | yes: `client=RAZI2.7.11.0`, `iShareaza 2.7.11.0` ([Windows run](https://github.com/Prev-I/Shareaza/actions/runs/42503811065)) |
-| this fork, 2.7.10.6 (up to `previ.4`) | `RAZI` | `RAZI2.7.10.6` | `iShareaza 2.7.10.6` | yes: `client=RAZI2.7.10.6`, `iShareaza 2.7.10.6` ([run](https://github.com/Prev-I/Shareaza/actions/runs/40137712433)) |
+| this fork, 2.7.11.10 (`previ.15`) | `RAZI` | `RAZI2.7.11.10` | `iShareaza 2.7.11.10` | yes: `client=RAZI2.7.11.10`, `iShareaza 2.7.11.10` ([Windows run](https://github.com/gnutella2-community/Shareaza/actions/runs/50020331637)) |
+| this fork, 2.7.11.9 (`previ.14`) | `RAZI` | `RAZI2.7.11.9` | `iShareaza 2.7.11.9` | yes: `client=RAZI2.7.11.9`, `iShareaza 2.7.11.9` ([Windows run](https://github.com/gnutella2-community/Shareaza/actions/runs/48877234008)) |
+| this fork, 2.7.11.8 (`previ.13`) | `RAZI` | `RAZI2.7.11.8` | `iShareaza 2.7.11.8` | yes: `client=RAZI2.7.11.8`, `iShareaza 2.7.11.8` ([Windows run](https://github.com/gnutella2-community/Shareaza/actions/runs/48411882496)) |
+| this fork, 2.7.11.7 (`previ.12`) | `RAZI` | `RAZI2.7.11.7` | `iShareaza 2.7.11.7` | yes: `client=RAZI2.7.11.7`, `iShareaza 2.7.11.7` ([Windows run](https://github.com/gnutella2-community/Shareaza/actions/runs/47933310685)) |
+| this fork, 2.7.11.6 (`previ.11`) | `RAZI` | `RAZI2.7.11.6` | `iShareaza 2.7.11.6` | yes: `client=RAZI2.7.11.6`, `iShareaza 2.7.11.6` ([Windows run](https://github.com/gnutella2-community/Shareaza/actions/runs/45560052435)) |
+| this fork, 2.7.11.5 (`previ.10`) | `RAZI` | `RAZI2.7.11.5` | `iShareaza 2.7.11.5` | yes: `client=RAZI2.7.11.5`, `iShareaza 2.7.11.5` ([Windows run](https://github.com/gnutella2-community/Shareaza/actions/runs/44162237675)) |
+| this fork, 2.7.11.4 (`previ.9`) | `RAZI` | `RAZI2.7.11.4` | `iShareaza 2.7.11.4` | yes: `client=RAZI2.7.11.4`, `iShareaza 2.7.11.4` ([Windows run](https://github.com/gnutella2-community/Shareaza/actions/runs/43734834522)) |
+| this fork, 2.7.11.3 (`previ.8`) | `RAZI` | `RAZI2.7.11.3` | `iShareaza 2.7.11.3` | yes: `client=RAZI2.7.11.3`, `iShareaza 2.7.11.3` ([Windows run](https://github.com/gnutella2-community/Shareaza/actions/runs/43370794743)) |
+| this fork, 2.7.11.2 (`previ.7`) | `RAZI` | `RAZI2.7.11.2` | `iShareaza 2.7.11.2` | yes: `client=RAZI2.7.11.2`, `iShareaza 2.7.11.2` ([Windows run](https://github.com/gnutella2-community/Shareaza/actions/runs/42657505859)) |
+| this fork, 2.7.11.1 (`previ.6`) | `RAZI` | `RAZI2.7.11.1` | `iShareaza 2.7.11.1` | yes: `client=RAZI2.7.11.1`, `iShareaza 2.7.11.1` ([Windows run](https://github.com/gnutella2-community/Shareaza/actions/runs/42529478344)) |
+| this fork, 2.7.11.0 (`previ.5`) | `RAZI` | `RAZI2.7.11.0` | `iShareaza 2.7.11.0` | yes: `client=RAZI2.7.11.0`, `iShareaza 2.7.11.0` ([Windows run](https://github.com/gnutella2-community/Shareaza/actions/runs/42503811065)) |
+| this fork, 2.7.10.6 (up to `previ.4`) | `RAZI` | `RAZI2.7.10.6` | `iShareaza 2.7.10.6` | yes: `client=RAZI2.7.10.6`, `iShareaza 2.7.10.6` ([run](https://github.com/gnutella2-community/Shareaza/actions/runs/40137712433)) |
 
 **The fork is `RAZC` from 2.8.0.0, and `RAZI` before it, never `RAZA`.** ivan386's 2017 "Soft
 name change", which ansani/Shareaza inherited, renamed the vendor code to `RAZI`, so ansani's own

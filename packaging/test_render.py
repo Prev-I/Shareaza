@@ -89,8 +89,8 @@ class ParseTests(unittest.TestCase):
                 self.parse(rel)
 
     def test_installer_url_must_be_the_release_download_url(self):
-        for url in ("https://example.com/x.exe", None, "http://github.com/Prev-I/Shareaza/releases/download/"
-                    "v2.7.11.7-previ.12/", "https://github.com/Prev-I/Shareaza/releases/download/"
+        for url in ("https://example.com/x.exe", None, "http://github.com/gnutella2-community/Shareaza/releases/download/"
+                    "v2.7.11.7-previ.12/", "https://github.com/gnutella2-community/Shareaza/releases/download/"
                     "v2.7.11.6-previ.11/iShareaza_2.7.11.7_x64_Release_2026-12-07.exe"):
             rel = good_release()
             for a in rel["assets"]:

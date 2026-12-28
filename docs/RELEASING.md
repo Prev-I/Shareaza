@@ -72,10 +72,10 @@ Set through the REST API, and recorded here so they can be checked later.
 
 | Setting | How | Effect |
 |---|---|---|
-| Immutable releases | `PUT /repos/Prev-I/Shareaza/immutable-releases` | On publish, the assets and the tag are locked and GitHub signs a release attestation. Title and notes stay editable. Earlier releases are unaffected. A deleted immutable release's tag can never be used again. |
-| Tag ruleset `release-tags` | `POST /repos/Prev-I/Shareaza/rulesets`, target `tag`, include `refs/tags/v*`, rules `deletion`, `update`, `non_fast_forward`, no bypass actor | Release tags cannot be deleted or moved. Creating them stays open. |
-| Issues | `PATCH /repos/Prev-I/Shareaza` with `has_issues` set to true | Users can report problems. |
-| Private vulnerability reporting | `PUT /repos/Prev-I/Shareaza/private-vulnerability-reporting` | Security reports arrive privately, as [SECURITY.md](../SECURITY.md) asks. |
+| Immutable releases | `PUT /repos/gnutella2-community/Shareaza/immutable-releases` | On publish, the assets and the tag are locked and GitHub signs a release attestation. Title and notes stay editable. Earlier releases are unaffected. A deleted immutable release's tag can never be used again. |
+| Tag ruleset `release-tags` | `POST /repos/gnutella2-community/Shareaza/rulesets`, target `tag`, include `refs/tags/v*`, rules `deletion`, `update`, `non_fast_forward`, no bypass actor | Release tags cannot be deleted or moved. Creating them stays open. |
+| Issues | `PATCH /repos/gnutella2-community/Shareaza` with `has_issues` set to true | Users can report problems. |
+| Private vulnerability reporting | `PUT /repos/gnutella2-community/Shareaza/private-vulnerability-reporting` | Security reports arrive privately, as [SECURITY.md](../SECURITY.md) asks. |
 
 The ruleset has no bypass actor. To move or delete a release tag,
 the owner switches the ruleset off in Settings first, then switches it on again.
@@ -113,7 +113,7 @@ the owner switches the ruleset off in Settings first, then switches it on again.
    or a prerelease, and installs and removes each package. When it passes, the owner submits the
    files from its `rendered-<tag>` artifact as [packaging/README.md](../packaging/README.md)
    describes: a winget pull request, a Chocolatey push, and a commit of the Scoop manifest to
-   `Prev-I/scoop-bucket`.
+   `gnutella2-community/scoop-bucket`.
 
 If the build or the draft is bad before publication: switch the ruleset off, delete the draft and
 the tag, fix it through a pull request, tag again, switch the ruleset on. Nothing was published,
@@ -133,6 +133,9 @@ file listed in the manifest, checks the file against the manifest and against th
 checks its build attestation, and runs `gh release verify-asset`. It also runs
 `gh release verify`. The attestation and verify checks are retried
 for about 5 minutes, because the release attestation can appear shortly after publication.
+
+For a release up to previ.15 it looks for the build attestation under `Prev-I`, the owner at the
+time, and skips the release attestation (§ *Verifying a download*).
 
 A failure is a signal, not a verdict. Look at which check failed:
 
@@ -155,11 +158,19 @@ check applies, against their `SHA256SUMS.txt`, where the release has one. Replac
 installer or the symbols archive and `<tag>` with the release tag.
 
 - Built by this repository's release workflow:
-  `gh attestation verify <file> --repo Prev-I/Shareaza --signer-workflow Prev-I/Shareaza/.github/workflows/release.yml`
+  `gh attestation verify <file> --repo gnutella2-community/Shareaza --signer-workflow gnutella2-community/Shareaza/.github/workflows/release.yml`
 - Unchanged since publication:
-  `gh release verify-asset <tag> <file> --repo Prev-I/Shareaza`
+  `gh release verify-asset <tag> <file> --repo gnutella2-community/Shareaza`
 - Without `gh`: `Get-FileHash <file> -Algorithm SHA256`, compared with `SHA256SUMS.txt` or the
   sha256 GitHub shows beside each asset.
+
+The repository was `Prev-I/Shareaza` when previ.8 to previ.15 were released. Moving a repository to
+another owner does not move its attestations, so the `gh` commands in the notes of those releases no
+longer work. For those releases:
+
+- `gh attestation verify <file> --owner Prev-I --signer-workflow Prev-I/Shareaza/.github/workflows/release.yml`
+  checks the build. With `--repo` it fails, under either name.
+- `gh release verify` and `gh release verify-asset` find no attestation. Use `Get-FileHash`.
 
 The `gh` checks need GitHub CLI installed and signed in (`gh auth login`). `Get-FileHash` runs in
 PowerShell and prints uppercase hex, while `SHA256SUMS.txt` is lowercase; the case does not matter.

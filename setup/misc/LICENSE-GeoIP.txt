@@ -5,7 +5,7 @@ GeoIP in Shareaza: the country lookup library (GeoIP.dll) and its database (GeoI
    MaxMind's legacy GeoIP C library, version 1.6.12, Copyright (C) 2016 MaxMind, Inc.
    Licensed under the GNU Lesser General Public License, version 2.1; the full text is
    installed as LICENSE-GeoIP-LGPL-2.1.txt. Source: https://github.com/maxmind/geoip-api-c
-   (tag v1.6.12), also in the GeoIP folder of https://github.com/Prev-I/Shareaza
+   (tag v1.6.12), also in the GeoIP folder of https://github.com/gnutella2-community/Shareaza
 
    Its pread.c and pread.h carry this notice:
 

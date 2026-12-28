@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         This is the tracker of the Prev-I fork of Shareaza, not of the original project.
-        A security problem is reported as [SECURITY.md](https://github.com/Prev-I/Shareaza/security/policy) describes, never in an issue.
+        A security problem is reported as [SECURITY.md](https://github.com/gnutella2-community/Shareaza/security/policy) describes, never in an issue.
         Do not paste raw logs, IP addresses, file names from your library or other personal data:
         quote only the lines that show the problem.
   - type: input

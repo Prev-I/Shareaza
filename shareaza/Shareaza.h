@@ -455,14 +455,14 @@ __int64 GetRandomNum<__int64>(const __int64& min, const __int64& max);
 #define BT_ID1				'i'
 #define BT_ID2				'S'
 
-#define WEB_SITE			"https://github.com/Prev-I/Shareaza/releases"
+#define WEB_SITE			"https://github.com/gnutella2-community/Shareaza/releases"
 #define WEB_SITE_T			_T( WEB_SITE )
-#define URI_UPDATE			_T("https://api.github.com/repos/Prev-I/Shareaza/releases/latest")
+#define URI_UPDATE			_T("https://api.github.com/repos/gnutella2-community/Shareaza/releases/latest")
 // The original Shareaza site on SourceForge: its wiki, forum, add-ons page and connection test
 // still work. This fork's own pages are on GitHub.
 #define ORIGINAL_SITE_T		_T("https://shareaza.sourceforge.net/")
 #define ORIGINAL_WIKI_T		ORIGINAL_SITE_T _T("mediawiki/")
-#define FORK_HOME_T			_T("https://github.com/Prev-I/Shareaza")
+#define FORK_HOME_T			_T("https://github.com/gnutella2-community/Shareaza")
 #define FORK_ISSUES_T		FORK_HOME_T _T("/issues")
 #define FORK_DIAGNOSTICS_T	FORK_HOME_T _T("/blob/main/docs/DIAGNOSTICS.md")
 #define CONNECTION_SITE_T	ORIGINAL_SITE_T _T("help/test/")

@@ -167,9 +167,9 @@ AppPublisher={#Publisher}
 AppCopyright=Copyright © Shareaza Development Team 2002-2017, ivan386 2013-2019, Salvatore Ansani 2022-2024, Claudio Previtali (Prev-I) 2026
 
 ; Links to website for software panel
-AppPublisherURL=https://github.com/Prev-I/Shareaza
-AppSupportURL=https://github.com/Prev-I/Shareaza/issues
-AppUpdatesURL=https://github.com/Prev-I/Shareaza/releases
+AppPublisherURL=https://github.com/gnutella2-community/Shareaza
+AppSupportURL=https://github.com/gnutella2-community/Shareaza/issues
+AppUpdatesURL=https://github.com/gnutella2-community/Shareaza/releases
 
 #if ConfigurationName == "Release"
   #include SourcePath + "..\..\" + Compiler + "\vcredist\vcredist.iss"

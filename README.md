@@ -11,7 +11,7 @@ reference client for testing GWebCaches ([docs/ORACLE.md](docs/ORACLE.md)).
 This is an unofficial personal fork. It is not the original Shareaza project, and the original
 project's authors are not involved in it and do not endorse it.
 
-The [Releases](https://github.com/Prev-I/Shareaza/releases) page is the only place this fork
+The [Releases](https://github.com/gnutella2-community/Shareaza/releases) page is the only place this fork
 publishes installers. Do not trust an installer from anywhere else. The installers need Windows 10
 or later.
 
@@ -20,11 +20,18 @@ check applies, against their `SHA256SUMS.txt`, where the release has one. Run an
 download:
 
 - Built by this repository's release workflow:
-  `gh attestation verify <file> --repo Prev-I/Shareaza --signer-workflow Prev-I/Shareaza/.github/workflows/release.yml`
+  `gh attestation verify <file> --repo gnutella2-community/Shareaza --signer-workflow gnutella2-community/Shareaza/.github/workflows/release.yml`
 - Unchanged since publication:
-  `gh release verify-asset <tag> <file> --repo Prev-I/Shareaza`
+  `gh release verify-asset <tag> <file> --repo gnutella2-community/Shareaza`
 - Without `gh`: `Get-FileHash <file> -Algorithm SHA256`, compared with `SHA256SUMS.txt` or the
   sha256 GitHub shows beside each file.
+
+Releases previ.8 to previ.15 were published when the repository was `Prev-I/Shareaza`, and their
+attestations stay under the former owner, `Prev-I`. The `gh` commands in their release notes no
+longer work, and that says nothing about the files. Use these checks instead:
+
+- `gh attestation verify <file> --owner Prev-I --signer-workflow Prev-I/Shareaza/.github/workflows/release.yml`
+- `Get-FileHash`, as above, in place of `gh release verify-asset`.
 
 The `gh` checks need GitHub CLI installed and signed in (`gh auth login`), version 2.81.0 or later.
 `Get-FileHash` runs in PowerShell and prints uppercase hex, while `SHA256SUMS.txt` is lowercase; the

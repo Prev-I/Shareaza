@@ -32,7 +32,7 @@ param(
     [ValidateSet('Official', 'Fork')]
     [string] $Client = 'Official',
     [string] $ReleaseTag = 'v2.7.11.10-previ.15',
-    [string] $Repository = 'Prev-I/Shareaza',
+    [string] $Repository = 'gnutella2-community/Shareaza',
     # A folder holding one *_x64_Release_*.exe and a SHA256SUMS.txt naming it.
     [string] $InstallerDir = '',
     [string] $WorkDir = (Join-Path $env:USERPROFILE 'ShareazaOracle')
