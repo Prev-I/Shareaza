@@ -14,7 +14,7 @@ These instructions are for anyone, human or agent, who changes the fork.
   through a pull request.
 - Work in a git worktree of your own, `.worktrees/<task>` (git-ignored), on a
   branch `prev-i/<task>`. Two tasks never share a worktree or a build.
-- Open pull requests with `gh pr create --repo Prev-I/Shareaza --base main`.
+- Open pull requests with `gh pr create --repo gnutella2-community/Shareaza --base main`.
   Without `--repo`, `gh` targets the repository this one was forked from.
 - Once a pull request is handed over for review, push nothing more to it. A
   follow-up is a new pull request.

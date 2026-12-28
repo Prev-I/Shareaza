@@ -29,7 +29,7 @@
 #               when the folder cannot be created (Settings.cpp). The test keeps the
 #               folder present, so neither rule applies.
 #   UpdateCheck No installer rule and no SmartUpgrade block touches it.
-# SmartUpgrade has no block for any of the four settings as of SmartVersion 62.
+# SmartUpgrade has no block for any of the four settings as of SmartVersion 63.
 
 $script:ProfileKey = 'HKCU:\Software\Shareaza\Shareaza'
 

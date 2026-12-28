@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Dict, Tuple
 
-REPO = "Prev-I/Shareaza"
+REPO = "gnutella2-community/Shareaza"
 HOMEPAGE = "https://github.com/" + REPO
 LICENSE_ID = "GPL-2.0-or-later"
 WINGET_ID = "Prev-I.Shareaza"

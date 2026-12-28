@@ -1,6 +1,6 @@
 # Testing a GWebCache with Shareaza on Windows
 
-A kit for testing [`gwc-edge`](https://github.com/Prev-I/gwc-edge) at `http://gwc-edge.net/`
+A kit for testing [`gwc-edge`](https://github.com/gnutella2-community/gwc-edge) at `http://gwc-edge.net/`
 with a real Shareaza on Windows 10 or 11: first as a leaf, then as a hub with an open port. It
 covers stages 2 and 3 of gwc-edge's `docs/field-test-plan.md`. On Linux, use
 [`../ORACLE.md`](../ORACLE.md) instead.
@@ -74,7 +74,7 @@ Open **PowerShell as administrator** and run:
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $kit = "$env:USERPROFILE\ShareazaOracle\kit"
 New-Item -ItemType Directory -Force $kit | Out-Null
-$base = 'https://raw.githubusercontent.com/Prev-I/Shareaza/main/docs/oracle-windows'
+$base = 'https://raw.githubusercontent.com/gnutella2-community/Shareaza/main/docs/oracle-windows'
 foreach ($f in 'OracleCommon.ps1','Install-Shareaza.ps1','Prepare-Oracle.ps1','Watch-Oracle.ps1','Restore-Oracle.ps1','README.md') {
     Invoke-WebRequest -UseBasicParsing "$base/$f" -OutFile "$kit\$f"
 }

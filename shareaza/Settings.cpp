@@ -33,7 +33,7 @@ static char THIS_FILE[]=__FILE__;
 #define new DEBUG_NEW
 #endif
 
-#define SMART_VERSION	62
+#define SMART_VERSION	63
 
 #define Kilo	( 1024 )
 #define Mega	( Kilo * 1024 )
@@ -1240,6 +1240,14 @@ void CSettings::SmartUpgrade()
 			// 2.7.11.0: the update check moved from upstream's repository to this fork's.
 			// Every setting is saved with its value, so a stored URL needs replacing.
 			SetDefault( &VersionCheck.UpdateCheckURL );
+		}
+
+		if ( General.SmartVersion < 63 )
+		{
+			// 2.8.0.0: this fork's repository moved to the gnutella2-community organization.
+			// Only the former default is replaced: any other stored URL is the user's choice.
+			if ( VersionCheck.UpdateCheckURL.CompareNoCase( _T("https://api.github.com/repos/Prev-I/Shareaza/releases/latest") ) == 0 )
+				SetDefault( &VersionCheck.UpdateCheckURL );
 		}
 	}
 
