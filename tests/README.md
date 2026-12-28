@@ -60,6 +60,7 @@ Most tests are one C++ file that compiles client headers with g++ and runs.
 | `query-hash` | C++14 | yes | | `query-hash-test.yml` |
 | `receive-budget` | C++14 | no | | `receive-budget-test.yml` |
 | `release-notes` | C++17 | no | two test files | `release-notes-test.yml` |
+| `source-network` | C++14 | yes | | `source-network-test.yml` |
 | `string-search` | C++14 | yes | | `string-search-test.yml` |
 | `version-check` | C++14 | yes | two test files for `shareaza/VersionCompare.h`, which the update check uses: the order of version numbers, and how a release name is read into one; then `python3 -I tests/version-check/check_version_lines.py`, which checks that the four version lines of `shareaza/Shareaza.rc` give one version and, from 2.8 on, that its numbers fit the limits in `docs/RELEASING.md` § *Version lines*; with `--tag <tag>` it also checks that a release tag names that version | `version-check-test.yml` |
 

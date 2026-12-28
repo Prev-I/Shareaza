@@ -42,6 +42,7 @@
 #include "Network.h"
 #include "Library.h"
 #include "SharedFile.h"
+#include "SourceNetwork.h"
 #include "Downloads.h"
 #include "Download.h"
 
@@ -1013,6 +1014,8 @@ void CUploadTransferHTTP::SendDefaultHeaders()
 		if ( m_bInitiated ) SendMyAddress();
 		strLine.Format( _T("X-PerHost: %lu\r\n"), Settings.Uploads.MaxPerHost );
 		Write( strLine );
+		// Only to clients that support Gnutella2: released versions leave a source that names both networks out of the lists they give to Gnutella clients
+		if ( ( m_nGnutella & SourceNetwork::kG2 ) && Settings.Gnutella2.EnableToday ) Write( _P("X-Features: g2/1.0\r\n") );
 
 		// With profile serving off, the nickname stays out of our headers
 		strLine = Settings.Community.ServeProfile ? MyProfile.GetNick().Left( 255 ) : CString();

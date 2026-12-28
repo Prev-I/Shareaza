@@ -81,6 +81,7 @@ public:
 												// 1 - Pure G1
 												// 2 - Pure G2
 												// 3 - Mixed G1/G2
+	int					m_nHitNetworks;			// Networks whose search results gave this source (SourceNetwork bits, not saved)
 	BOOL				m_bClientExtended;		// Does the user support extended (G2) functions? (In practice, this means can we use G2 chat, browse, etc...)
 	DWORD				m_nSortOrder;			// How should this source be sorted in the list?
 	COLORREF			m_crColour;

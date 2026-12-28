@@ -39,6 +39,7 @@
 #include "Security.h"
 #include "ShareazaURL.h"
 #include "SharedFile.h"
+#include "SourceNetwork.h"
 #include "Transfer.h"
 #include "Transfers.h"
 #include "VendorCache.h"
@@ -693,6 +694,7 @@ BOOL CDownloadWithSources::AddSourceInternal(CDownloadSource* pSource)
 			{
 				bool bExistingHTTPSource = pExisting->IsHTTPSource() || pExisting->IsSSLSource();
 				pExisting->SetLastSeen();
+				pExisting->m_nHitNetworks |= pSource->m_nHitNetworks;
 
 				if ( bNeedHTTPSource && bExistingHTTPSource )
 					bNeedHTTPSource = false;
@@ -718,6 +720,7 @@ BOOL CDownloadWithSources::AddSourceInternal(CDownloadSource* pSource)
 					{
 						// Set connection delay the same as for the old source
 						pSource->m_tAttempt = pExisting->m_tAttempt;
+						pSource->m_nHitNetworks |= pExisting->m_nHitNetworks;
 						pExisting->Remove( TRUE, FALSE );
 					}
 				}
@@ -836,7 +839,7 @@ CString CDownloadWithSources::GetSourceURLs(CList< CString >* pState, int nMaxim
 			// Only return appropriate sources
 			if ( ( nProtocol == PROTOCOL_HTTP ) && ( pSource->m_nProtocol != PROTOCOL_HTTP ) ) continue;
 			if ((nProtocol == PROTOCOL_SSL) && (pSource->m_nProtocol != PROTOCOL_SSL)) continue;
-			if ( ( nProtocol == PROTOCOL_G1 ) && ( pSource->m_nGnutella != 1 ) ) continue;
+			if ( ( nProtocol == PROTOCOL_G1 ) && ! SourceNetwork::IsForGnutella( pSource->m_nGnutella ) ) continue;
 			//if ( bHTTP && pSource->m_nProtocol != PROTOCOL_HTTP ) continue;
 
 			if ( pState != NULL ) pState->AddTail( pSource->m_sURL );
