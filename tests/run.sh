@@ -15,9 +15,9 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 TESTS=(
 	bzip-bound cobs collection-kind connect-back diagnostics discovery-count external-address g1-extension g1-guess g1-search g1-trace
-	g1-udp-intake g2-hit-address g2-query-ack g2-udp-intake ggep-read host-cache-load inflate-bound ip-lists job-queue neighbour-broadcast
-	packet-grow push-limit push-schedule query-hash query-relay reachability receive-budget release-notes source-network string-search
-	thread-slot version-check xml-char geoip encoding lang-po packaging g1-bench registry docs
+	g1-udp-intake g2-addressed g2-hit-address g2-query-ack g2-udp-intake ggep-read host-cache-load inflate-bound ip-lists job-queue
+	neighbour-broadcast packet-grow push-limit push-schedule query-hash query-relay reachability receive-budget release-notes source-network
+	string-search thread-slot version-check xml-char geoip encoding lang-po packaging g1-bench registry docs
 )
 
 BIN="$(mktemp -d)"
@@ -53,6 +53,7 @@ test_g1-trace()       { cxx c++14 plain tests/g1-trace/test_g1_trace.cpp; }
 test_g1-udp-intake()  { cxx c++14 trap tests/g1-udp-intake/test_g1_udp_intake.cpp; }
 test_g2-query-ack()   { cxx c++14 trap tests/g2-query-ack/test_g2_query_ack.cpp; }
 test_g2-udp-intake()  { cxx c++14 trap tests/g2-udp-intake/test_g2_udp_intake.cpp; }
+test_g2-addressed()   { cxx c++14 trap tests/g2-addressed/test_g2_addressed.cpp; }
 test_g2-hit-address() { cxx c++14 trap tests/g2-hit-address/test_g2_hit_address.cpp; }
 test_ggep-read()      { cxx c++14 trap tests/ggep-read/test_ggep_read.cpp; }
 test_host-cache-load() { cxx c++14 trap tests/host-cache-load/test_host_cache_load.cpp; }

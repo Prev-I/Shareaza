@@ -30,6 +30,7 @@
 #include "Firewall.h"
 #include "G1Neighbour.h"
 #include "G1Packet.h"
+#include "G2Addressed.h"
 #include "G2Packet.h"
 #include "GProfile.h"
 #include "Handshakes.h"
@@ -1896,9 +1897,37 @@ BOOL CNetwork::GetNodeRoute(const Hashes::Guid& oGUID, CNeighbour** ppNeighbour,
 
 BOOL CNetwork::RoutePacket(CG2Packet* pPacket)
 {
-	Hashes::Guid oGUID;
+	const BYTE* pTo = G2Addressed::To( pPacket->m_pBuffer + pPacket->m_nPosition, pPacket->GetRemaining(),
+		pPacket->m_bCompound != FALSE );
 
-	if ( ! pPacket->GetTo( oGUID ) || validAndEqual( oGUID, Hashes::Guid( MyProfile.oGUID ) ) ) return FALSE;
+	Hashes::Guid oGUID;
+	bool bForOther = false;
+	if ( pTo )
+	{
+		CopyMemory( &oGUID[ 0 ], pTo, oGUID.byteCount );
+		bForOther = oGUID.validate() && ! validAndEqual( oGUID, Hashes::Guid( MyProfile.oGUID ) );
+	}
+
+	switch ( G2Addressed::Classify( pTo != NULL, pPacket->IsType( G2_PACKET_PUSH ) != FALSE, bForOther ) )
+	{
+	case G2Addressed::Verdict::Local:
+		return FALSE;
+
+	case G2Addressed::Verdict::Drop:
+		Statistics.Current.Gnutella2.Dropped++;
+		if ( ! theApp.IsLogDisabled( MSG_DEBUG ) )
+		{
+			static Diag::RateLimiter oDropLimiter;
+			uint32_t nSuppressed = 0;
+			if ( oDropLimiter.Allow( GetTickCount64(), nSuppressed ) )
+				theApp.Message( MSG_DEBUG, _T("Dropped %u addressed G2 packet(s) since the last report, the last of type %s"),
+					nSuppressed + 1, (LPCTSTR)pPacket->GetType() );
+		}
+		return TRUE;
+
+	case G2Addressed::Verdict::Forward:
+		break;
+	}
 
 	CNeighbour* pOrigin = NULL;
 	SOCKADDR_IN pEndpoint;
