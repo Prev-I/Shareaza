@@ -384,7 +384,7 @@ BOOL CEDNeighbour::OnIdChange(CEDPacket* pPacket)
 
 		IN_ADDR pMyAddress;
 		pMyAddress.s_addr = m_nClientID;
-		Network.AcquireLocalAddress( pMyAddress, 0, &m_pHost.sin_addr );
+		Network.AcquireLocalAddress( AddressSource::Connection, pMyAddress, 0, &m_pHost.sin_addr );
 	}
 	else if ( Settings.eDonkey.ForceHighID )
 	{

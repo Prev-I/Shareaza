@@ -1493,7 +1493,7 @@ BOOL CG2Packet::OnDiscovery(const SOCKADDR_IN* pHost)
 
 BOOL CG2Packet::OnKHL(const SOCKADDR_IN* pHost)
 {
-	return CG2Neighbour::ParseKHLPacket( this, (SOCKADDR*) pHost );
+	return CG2Neighbour::ParseKHLPacket( this, (SOCKADDR*) pHost, AddressSource::Other );
 }
 
 // KHLA - KHL(Known Hub List) Answer, go over G2 UDP packet more like Gnutella2 version of UDPHC
@@ -1607,7 +1607,7 @@ BOOL CG2Packet::OnKHLA(const SOCKADDR_IN* pHost)
 		{
 			IN_ADDR pMyAddress;
 			pMyAddress.s_addr = ReadLongLE();
-			Network.AcquireLocalAddress( pMyAddress, 0, &pHost->sin_addr );
+			Network.AcquireLocalAddress( AddressSource::Other, pMyAddress, 0, &pHost->sin_addr );
 		}
 
 		m_nPosition = nNext;

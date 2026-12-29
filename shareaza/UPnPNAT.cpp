@@ -160,7 +160,7 @@ void CUPnPNAT::OnRun()
 								( m_nExternalTCPPort == nPort );
 					if ( bSuccess )
 					{
-						Network.AcquireLocalAddress( m_sExternalAddress, nPort );
+						Network.AcquireLocalAddress( AddressSource::Local, m_sExternalAddress, nPort );
 
 						Settings.Connection.InPort = nPort;
 						Settings.Connection.RandomPort = bRandomPort;

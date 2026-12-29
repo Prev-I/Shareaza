@@ -180,7 +180,7 @@ void CMiniUPnP::OnRun()
 													( m_nExternalTCPPort == nPort );									
 										if ( bSuccess )
 										{
-											Network.AcquireLocalAddress( (LPCTSTR)CA2T( m_sExternalAddress ), nPort );
+											Network.AcquireLocalAddress( AddressSource::Local, (LPCTSTR)CA2T( m_sExternalAddress ), nPort );
 
 											Settings.Connection.InPort = nPort;
 											Settings.Connection.RandomPort = bRandomPort;

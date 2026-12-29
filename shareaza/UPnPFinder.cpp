@@ -580,7 +580,7 @@ CString CUPnPFinder::GetLocalRoutableIP(ServicePointer pService)
 	{
 		theApp.Message( MSG_INFO, L"UPnP route: %s->%s", (LPCTSTR)strLocalIP, (LPCTSTR)strExternalIP );
 
-		Network.AcquireLocalAddress( strExternalIP );
+		Network.AcquireLocalAddress( AddressSource::Local, strExternalIP );
 	}
 
 	return strLocalIP;
@@ -1108,7 +1108,7 @@ HRESULT CServiceCallback::StateVariableChanged(IUPnPService* pService,
 	{
 		if ( _wcsicmp( pszStateVarName, L"ExternalIPAddress" ) == 0 )
 		{
-			Network.AcquireLocalAddress( strValue.Trim() );
+			Network.AcquireLocalAddress( AddressSource::Local, strValue.Trim() );
 		}
 	}
 

@@ -859,7 +859,7 @@ BOOL CDCNeighbour::OnUserIP(LPSTR szIP)
 			if ( m_bNickValid && m_sNick == sNick )
 			{
 				m_nMyAddress.S_un.S_addr = inet_addr( szAddress );
-				Network.AcquireLocalAddress( m_nMyAddress, 0, &m_pHost.sin_addr );
+				Network.AcquireLocalAddress( AddressSource::Connection, m_nMyAddress, 0, &m_pHost.sin_addr );
 			}
 		}
 	}

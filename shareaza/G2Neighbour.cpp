@@ -964,12 +964,12 @@ BOOL CG2Neighbour::OnKHL(CG2Packet* pPacket)
 	m_tLastKHLIn = GetTickCount();
 	m_nCountKHLIn ++;
 	if ( IsIPv6Host() )
-		return ParseKHLPacket( pPacket, (SOCKADDR *) &m_pHostIPv6 );
+		return ParseKHLPacket( pPacket, (SOCKADDR *) &m_pHostIPv6, AddressSource::Connection );
 	else
-		return ParseKHLPacket( pPacket, (SOCKADDR *) &m_pHost );
+		return ParseKHLPacket( pPacket, (SOCKADDR *) &m_pHost, AddressSource::Connection );
 }
 
-BOOL CG2Neighbour::ParseKHLPacket(CG2Packet* pPacket, const SOCKADDR* pHost)
+BOOL CG2Neighbour::ParseKHLPacket(CG2Packet* pPacket, const SOCKADDR* pHost, AddressSource nSource)
 {
 	BOOL			bInvalid = FALSE;
 	SOCKADDR_IN6*	pHostIPv6 = NULL;
@@ -1154,14 +1154,14 @@ BOOL CG2Neighbour::ParseKHLPacket(CG2Packet* pPacket, const SOCKADDR* pHost)
 				IN_ADDR pMyAddress;
 				pMyAddress.s_addr = pPacket->ReadLongLE();
 				if ( pHostIPv4 )
-					Network.AcquireLocalAddress( pMyAddress, 0, &pHostIPv4->sin_addr );
+					Network.AcquireLocalAddress( nSource, pMyAddress, 0, &pHostIPv4->sin_addr );
 			}
 			else if ( nType == G2_PACKET_YOURIP && nLength == sizeof( IN6_ADDR ) )
 			{
 				IN6_ADDR pMyAddress;
 				pPacket->Read( &pMyAddress, sizeof( IN6_ADDR ) );
 				if ( pHostIPv6 )
-					Network.AcquireLocalAddress( pMyAddress, 0, &pHostIPv6->sin6_addr );
+					Network.AcquireLocalAddress( nSource, pMyAddress, 0, &pHostIPv6->sin6_addr );
 			}
 			else
 				bInvalid = TRUE;
