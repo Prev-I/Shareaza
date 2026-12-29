@@ -27,6 +27,7 @@
 #include "Network.h"
 #include "G1Packet.h"
 #include "G2HitAddress.h"
+#include "G2HitName.h"
 #include "G2Packet.h"
 #include "EDPacket.h"
 #include "DCPacket.h"
@@ -1350,6 +1351,8 @@ void CQueryHit::ReadG2Packet(CG2Packet* pPacket, DWORD nLength)
 
 	m_bResolveURL = FALSE;
 
+	G2HitName::CNameAndSize oFile( pPacket->m_bBigEndian != FALSE );
+
 	while ( pPacket->m_nPosition < nEnd && pPacket->ReadPacket( nType, nPacket ) )
 	{
 		DWORD nSkip = pPacket->m_nPosition + nPacket;
@@ -1418,21 +1421,7 @@ void CQueryHit::ReadG2Packet(CG2Packet* pPacket, DWORD nLength)
 			break;
 
 		case G2_PACKET_DESCRIPTIVE_NAME:
-			if ( m_bSize )
-			{
-				m_sName = pPacket->ReadString( nPacket );
-			}
-			else if ( nPacket > 4 )
-			{
-				m_bSize	= TRUE;
-				m_nSize = pPacket->ReadLongBE();
-				m_sName = pPacket->ReadString( nPacket - 4 );
-			}
-			else
-			{
-				theApp.Message( MSG_DEBUG, _T("[G2] Hit Error: Got invalid descriptive name") );
-				AfxThrowUserException();
-			}
+			oFile.OnName( pPacket->m_pBuffer + pPacket->m_nPosition, nPacket );
 			break;
 
 		case G2_PACKET_METADATA:
@@ -1468,17 +1457,7 @@ void CQueryHit::ReadG2Packet(CG2Packet* pPacket, DWORD nLength)
 			break;
 
 		case G2_PACKET_SIZE:
-			if ( nPacket == 4 )
-			{
-				m_bSize	= TRUE;
-				m_nSize = pPacket->ReadLongBE();
-			}
-			else if ( nPacket == 8 )
-			{
-				m_bSize	= TRUE;
-				m_nSize = pPacket->ReadInt64();
-			}
-			else
+			if ( ! oFile.OnSize( pPacket->m_pBuffer + pPacket->m_nPosition, nPacket ) )
 				theApp.Message( MSG_DEBUG, _T("[G2] Hit Error: Got invalid packet size") );
 			break;
 
@@ -1568,6 +1547,24 @@ void CQueryHit::ReadG2Packet(CG2Packet* pPacket, DWORD nLength)
 		}
 
 		pPacket->m_nPosition = nSkip;
+	}
+
+	if ( ! oFile.Finish() )
+	{
+		theApp.Message( MSG_DEBUG, _T("[G2] Hit Error: Got invalid descriptive name") );
+		AfxThrowUserException();
+	}
+	if ( oFile.HasSize() )
+	{
+		m_bSize = TRUE;
+		m_nSize = oFile.Size();
+	}
+	if ( oFile.HasName() )
+	{
+		const DWORD nPosition = pPacket->m_nPosition;
+		pPacket->m_nPosition = (DWORD)( oFile.Name() - pPacket->m_pBuffer );
+		m_sName = pPacket->ReadString( (DWORD)oFile.NameLength() );
+		pPacket->m_nPosition = nPosition;
 	}
 
 	if ( ! HasHash() )
