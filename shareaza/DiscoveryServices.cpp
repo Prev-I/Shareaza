@@ -24,7 +24,6 @@
 #include "Settings.h"
 #include "Buffer.h"
 #include "Datagrams.h"
-#include "DiscoveryCount.h"
 #include "DiscoveryServices.h"
 #include "G1Packet.h"
 #include "G2Packet.h"
@@ -769,6 +768,27 @@ BOOL CDiscoveryServices::KeepFailingDefault(const CDiscoveryService* pService)
 	const bool bDefault = DiscoveryCount::IsDefaultG1Service( sDefaults, sDefaults.GetLength(),
 		UTF8Encode( pService->m_sAddress ) );
 	return DiscoveryCount::KeepFailing( bDefault, CountServices( m_pList ).nG1, nG1Required ) ? TRUE : FALSE;
+}
+
+// Adds the default G1 services again when the list holds fewer than it needs, while
+// KeepFailingDefault() keeps a failing one. Other networks' services are left alone.
+void CDiscoveryServices::RefillG1()
+{
+	ASSUME_LOCK( Network.m_pSection );
+
+	if ( ! m_oG1Refill.Due( CountServices( m_pList ).nG1, G1Required() ) )
+		return;
+
+	const CStringA& sDefaults = DefaultList();
+	DiscoveryCount::ForEachDefaultG1( sDefaults, sDefaults.GetLength(),
+		[this]( char cCode, const char* pszAddress, size_t nAddress )
+	{
+		// As AddDefaults() adds them
+		Add( UTF8Decode( pszAddress, static_cast< int >( nAddress ) ),
+			cCode == 'U' ? CDiscoveryService::dsGnutella : CDiscoveryService::dsWebCache,
+			cCode == '1' ? PROTOCOL_G1 : PROTOCOL_NULL );
+	} );
+	m_oG1Refill.Done( CountServices( m_pList ).nG1, G1Required() );
 }
 
 // DefaultServices.dat as AddDefaults() reads it. The file is read once per run: it is part of
@@ -2676,6 +2696,7 @@ void CDiscoveryService::OnFailure()
 		if ( DiscoveryServices.KeepFailingDefault( this ) )
 		{
 			theApp.Message( MSG_DEBUG, _T("[DiscoveryServices] Default G1 service kept while the list needs it: %s"), (LPCTSTR)m_sAddress );
+			DiscoveryServices.RefillG1();
 			return;
 		}
 

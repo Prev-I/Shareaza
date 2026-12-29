@@ -209,4 +209,45 @@ inline bool KeepFailing(bool bDefaultG1Service, int nG1Listed, int nG1Required)
 	return bDefaultG1Service && nG1Listed - 1 < nG1Required;
 }
 
+// Calls oVisit( cCode, pszAddress, nAddress ) for each G1 service of the default list, as
+// CountDefaultG1() reads it, with no address blocked. An address may come more than once.
+template< class Visit >
+inline void ForEachDefaultG1(const char* pText, size_t nLength, Visit oVisit)
+{
+	Detail::ForEachLine( pText, nLength, [&]( char cCode, const Detail::Range& oAddress )
+	{
+		if ( Detail::IsG1ServiceLine( cCode, oAddress ) )
+			oVisit( cCode, oAddress.pText, oAddress.nLength );
+	} );
+}
+
+// When to add the default G1 services again while a kept one fails: when the list holds fewer
+// G1 services than it needs, unless the last refill left the same shortage.
+class G1Refill
+{
+public:
+	G1Refill() : m_nListed( 0 ), m_nRequired( 0 ) {}
+
+	bool Due(int nG1Listed, int nG1Required)
+	{
+		if ( nG1Listed >= nG1Required )
+			// No shortage: the next one is a new one
+			m_nListed = m_nRequired = 0;
+
+		return nG1Listed < nG1Required &&
+			( nG1Listed != m_nListed || nG1Required != m_nRequired );
+	}
+
+	// Records what the list holds and needs after a refill
+	void Done(int nG1Listed, int nG1Required)
+	{
+		m_nListed = nG1Listed;
+		m_nRequired = nG1Required;
+	}
+
+private:
+	int m_nListed;		// The numbers the last refill left
+	int m_nRequired;
+};
+
 } // namespace DiscoveryCount

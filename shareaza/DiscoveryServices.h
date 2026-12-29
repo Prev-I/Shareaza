@@ -21,6 +21,7 @@
 
 #pragma once
 
+#include "DiscoveryCount.h"
 #include "HttpRequest.h"
 #include "G2UdpIntake.h"
 
@@ -130,6 +131,7 @@ protected:
 	BOOL				m_bBeyondCap;				// AddDefaults() in progress: Add() skips the CacheCount cap
 	CStringA			m_sDefaults;				// DefaultServices.dat, read once per run
 	BOOL				m_bDefaultsRead;			// m_sDefaults holds the file
+	DiscoveryCount::G1Refill m_oG1Refill;			// Refills while a kept service fails
 
 public:
 	DWORD				m_tBroadcast;				// Time of the last broadcast discovery, 0 if none; needs Network.m_pSection
@@ -178,6 +180,7 @@ protected:
 	const CStringA&		DefaultList();
 	int					G1Required();
 	BOOL				KeepFailingDefault(const CDiscoveryService* pService);
+	void				RefillG1();
 	BOOL				AddDefaults(BOOL bBeyondCap = FALSE);
 	BOOL				MergeNewDefaults();
 	void				MergeURLs();

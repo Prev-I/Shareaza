@@ -26,6 +26,9 @@
 //      would leave fewer G1 services than the list needs.
 //   9. Both shipped G1 web caches are defaults, and with one blocked the list needs one.
 //  10. Every line the count of rule 4 includes is a default G1 service of rule 7.
+//  11. While a kept service fails, the default G1 services are added again when the list holds
+//      fewer G1 services than it needs, and not again while that same shortage lasts.
+//  12. The services added are those of rule 4, with their codes, and no others.
 // Run from the repository root, as tests/run.sh does, so the shipped list is found.
 
 #include "DiscoveryCount.h"
@@ -300,6 +303,76 @@ static void TestKeepFailing()
 	CheckBool( DiscoveryCount::KeepFailing( false, 1, 3 ), false, "not a default, the list already short" );
 }
 
+// Rule 11: a kept service that fails does not stop a short list from being refilled, and a
+// refill that does not help is not repeated at each failure.
+static void TestG1Refill()
+{
+	{
+		DiscoveryCount::G1Refill oRefill;
+		CheckBool( oRefill.Due( 2, 2 ), false, "two listed, two needed" );
+		CheckBool( oRefill.Due( 1, 2 ), true, "one listed, two needed" );
+		oRefill.Done( 2, 2 );
+		CheckBool( oRefill.Due( 2, 2 ), false, "the other default is back" );
+		CheckBool( oRefill.Due( 1, 2 ), true, "one listed again later" );
+	}
+	{
+		DiscoveryCount::G1Refill oRefill;
+		CheckBool( oRefill.Due( 1, 3 ), true, "one listed, three needed" );
+		oRefill.Done( 1, 3 );
+		CheckBool( oRefill.Due( 1, 3 ), false, "the refill added nothing" );
+		CheckBool( oRefill.Due( 1, 3 ), false, "the refill added nothing, a failure later" );
+		CheckBool( oRefill.Due( 2, 3 ), true, "still short, but one more is listed" );
+		oRefill.Done( 2, 3 );
+		CheckBool( oRefill.Due( 2, 3 ), false, "that refill added nothing either" );
+	}
+	{
+		DiscoveryCount::G1Refill oRefill;
+		CheckBool( DiscoveryCount::KeepFailing( true, 1, 2 ), true, "a default stays in a short list" );
+		CheckBool( oRefill.Due( 1, 2 ), true, "and that list is refilled" );
+		oRefill.Done( 1, 2 );
+		CheckBool( oRefill.Due( 1, 2 ), false, "a refill that added nothing" );
+		CheckBool( oRefill.Due( 1, 3 ), true, "one more is needed" );
+		oRefill.Done( 1, 2 );
+		CheckBool( oRefill.Due( 2, 2 ), false, "the shortage ended without a refill" );
+		CheckBool( oRefill.Due( 1, 2 ), true, "the same shortage again, after it ended" );
+	}
+	{
+		DiscoveryCount::G1Refill oRefill;
+		CheckBool( oRefill.Due( 1, 3 ), true, "one listed, three needed, a new list" );
+		oRefill.Done( 2, 3 );
+		CheckBool( oRefill.Due( 2, 3 ), false, "the refill added what it could" );
+	}
+	{
+		DiscoveryCount::G1Refill oRefill;
+		CheckBool( oRefill.Due( 1, 0 ), false, "none needed (G1 off)" );
+		CheckBool( oRefill.Due( 0, 0 ), false, "none listed, none needed (G1 off)" );
+	}
+}
+
+// Rule 12
+static void TestForEachDefaultG1()
+{
+	const char* pszList =
+		"2 http://g2.example/gwc.php\n"
+		"1 http://g1.example/gwc.php\n"
+		"D http://ed2k.example/server.met\n"
+		"M http://multi.example/gwc.php\r\n"
+		"X http://blocked.example/\n"
+		"# comment\n";
+	std::vector< char > oGot;
+	DiscoveryCount::ForEachDefaultG1( pszList, std::strlen( pszList ),
+		[&]( char cCode, const char* pszAddress, size_t nAddress )
+		{
+			oGot.push_back( cCode );
+			oGot.push_back( ' ' );
+			oGot.insert( oGot.end(), pszAddress, pszAddress + nAddress );
+			oGot.push_back( '\n' );
+		} );
+	oGot.push_back( '\0' );
+	CheckBool( std::strcmp( oGot.data(), "1 http://g1.example/gwc.php\nM http://multi.example/gwc.php\n" ) == 0,
+		true, "the G1 services of a mixed list, with their codes" );
+}
+
 int main()
 {
 	TestG1Required();
@@ -310,6 +383,8 @@ int main()
 	TestIsDefaultG1Service();
 	TestCountedAreDefaults();
 	TestKeepFailing();
+	TestG1Refill();
+	TestForEachDefaultG1();
 
 	std::printf( "%d checks, %d failed\n", g_nChecks, g_nFailed );
 	return g_nFailed == 0 ? 0 : 1;
