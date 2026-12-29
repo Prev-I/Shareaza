@@ -48,6 +48,27 @@ static void CheckAscii(const wchar_t* pszWord, uint32_t nBits, uint32_t nExpecte
 	Check( pszWord, std::wcslen( pszWord ), nBits, nExpected );
 }
 
+static void CheckTable(uint32_t nSize, uint32_t nExpected)
+{
+	uint32_t nBits = 99;
+	++g_nChecks;
+	if ( QueryHash::TableBits( nSize, nBits ) && nBits == nExpected )
+		return;
+	++g_nFailed;
+	std::printf( "FAIL: a table of %u slots: got %u bits, expected %u\n",
+		(unsigned)nSize, (unsigned)nBits, (unsigned)nExpected );
+}
+
+static void CheckNoTable(uint32_t nSize)
+{
+	uint32_t nBits = 99;
+	++g_nChecks;
+	if ( ! QueryHash::TableBits( nSize, nBits ) && nBits == 99 )
+		return;
+	++g_nFailed;
+	std::printf( "FAIL: a table of %u slots is taken, with %u bits\n", (unsigned)nSize, (unsigned)nBits );
+}
+
 int main()
 {
 	// Expected values: the QRP test vectors published with LimeWire, as kept in
@@ -117,6 +138,25 @@ int main()
 	CheckDiffers( 0x0141, L'a' );
 	CheckDiffers( 0x0141, 0x0142 );
 	CheckDiffers( 0x00C0, 0x00E0 );
+
+	// The Gnutella2 draft of 2003: a table of N bits has 2^N entries, 1048576 for 20 bits.
+	// The smallest and the largest table are this client's own limits.
+	CheckTable( 64, 6 );
+	CheckTable( 128, 7 );
+	CheckTable( 8192, 13 );
+	CheckTable( 65536, 16 );
+	CheckTable( 1048576, 20 );
+	CheckTable( 8388608, 23 );
+	CheckTable( 16777216, 24 );
+
+	CheckNoTable( 32 );
+	CheckNoTable( 63 );
+	CheckNoTable( 65 );
+	CheckNoTable( 1000 );
+	CheckNoTable( 65535 );
+	CheckNoTable( 65537 );
+	CheckNoTable( 16777215 );
+	CheckNoTable( 33554432 );
 
 	std::printf( "%d checks, %d failed\n", g_nChecks, g_nFailed );
 	return g_nFailed ? 1 : 0;

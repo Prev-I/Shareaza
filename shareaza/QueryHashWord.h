@@ -19,7 +19,7 @@
 // Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
 //
 
-// The QRP word hash of Gnutella query routing tables, on UTF-16 units.
+// Rules of query routing tables: the QRP word hash, on UTF-16 units, and the table size.
 // Header-only and free of MFC, so tests/query-hash/ can build it with any compiler.
 
 #pragma once
@@ -44,6 +44,25 @@ inline uint32_t HashWord(const wchar_t* pszString, size_t nLength, uint32_t nBit
 	}
 
 	return ( nNumber * 0x4F1BBCDCu ) >> ( 32 - nBits );
+}
+
+// The limits this client keeps: 64 to 16777216 slots.
+const uint32_t kMinTableBits = 6;
+const uint32_t kMaxTableBits = 24;
+
+// A table has a power of two slots. Sets nBits to that power, the width of the hashes
+// that index the table. Returns false, leaving nBits alone, for any other size.
+inline bool TableBits(uint32_t nSize, uint32_t& nBits)
+{
+	for ( uint32_t nTry = kMinTableBits ; nTry <= kMaxTableBits ; ++nTry )
+	{
+		if ( nSize == 1u << nTry )
+		{
+			nBits = nTry;
+			return true;
+		}
+	}
+	return false;
 }
 
 }

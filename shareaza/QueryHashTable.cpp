@@ -656,41 +656,27 @@ bool CQueryHashTable::OnReset(CPacket* pPacket)
 	if ( pPacket->m_nLength != 6 )
 		return false;
 
-	DWORD nHashSize	= 0;
+	const DWORD nHashSize = ( pPacket->m_nProtocol == PROTOCOL_G1 )
+		? pPacket->ReadLongLE() : pPacket->ReadLongBE();
+	const BYTE nInfinity = pPacket->ReadByte();
+
+	uint32_t nBits = 0;
+	if ( ! QueryHash::TableBits( nHashSize, nBits ) )
+		return false;
 
 	const bool bGrouped = ( m_pGroup != NULL );
 	if ( bGrouped )
 		QueryHashMaster.Remove( this );
 
-	if ( pPacket->m_nProtocol == PROTOCOL_G1 )
-	{
-		nHashSize	= pPacket->ReadLongLE();
-		m_nInfinity	= pPacket->ReadByte();
-	}
-	else
-	{
-		nHashSize	= pPacket->ReadLongBE();
-		m_nInfinity	= pPacket->ReadByte();
-	}
-
-	// Minimum size
-	if ( nHashSize < 64 )
-		return false;
+	m_nInfinity = nInfinity;
 
 	if ( !m_pHash || nHashSize != m_nHash )
 	{
 		delete [] m_pHash;
 		m_pHash = NULL;
 
-		for ( m_nHash = 1, m_nBits = 0 ; m_nHash < nHashSize ; ++m_nBits )
-			m_nHash *= 2;
-
-		if ( m_nHash != nHashSize )
-			return false;
-
-		if ( m_nBits > 24 )
-			return false;
-
+		m_nHash	= nHashSize;
+		m_nBits	= nBits;
 		m_pHash	= new BYTE[ ( m_nHash + 31 ) / 8 ];
 	}
 
