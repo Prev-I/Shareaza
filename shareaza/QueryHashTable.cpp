@@ -25,7 +25,6 @@
 #include "QueryHashTable.h"
 #include "QueryHashGroup.h"
 #include "QueryHashMaster.h"
-#include "QueryHashWord.h"
 
 #include "QuerySearch.h"
 #include "Neighbour.h"
@@ -690,6 +689,7 @@ bool CQueryHashTable::OnReset(CPacket* pPacket)
 	m_nCount	= 0;
 
 	m_pBuffer->Clear();
+	m_oParts.Clear();
 
 	return true;
 }
@@ -716,22 +716,25 @@ bool CQueryHashTable::OnPatch(CPacket* pPacket)
 	if ( nBits != 1 && nBits != 4 && nBits != 8 )
 		return false;
 
-	if ( nSequence < 1 || nSequence > nMaximum )
+	if ( nCompression > 1 )
 		return false;
 
-	if ( nCompression > 1 )
+	if ( ! m_oParts.Take( nSequence, nMaximum ) )
 		return false;
 
 	if ( nSequence == 1 )
 		m_pBuffer->Clear();
 
-	m_pBuffer->Add(	pPacket->m_pBuffer + pPacket->m_nPosition,
-					pPacket->m_nLength - pPacket->m_nPosition );
+	const DWORD nExpected = m_nHash / ( 8 / nBits );
+	const DWORD nPart = pPacket->m_nLength - pPacket->m_nPosition;
+
+	if ( m_pBuffer->m_nLength + nPart > QueryHash::MaxPatchBytes( nExpected ) )
+		return false;
+
+	m_pBuffer->Add( pPacket->m_pBuffer + pPacket->m_nPosition, nPart );
 
 	if ( nSequence < nMaximum )
 		return true;
-
-	const DWORD nExpected = m_nHash / ( 8 / nBits );
 
 	if ( nCompression == 1 )
 	{

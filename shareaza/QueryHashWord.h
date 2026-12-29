@@ -19,7 +19,8 @@
 // Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
 //
 
-// Rules of query routing tables: the QRP word hash, on UTF-16 units, and the table size.
+// Rules of query routing tables: the QRP word hash, on UTF-16 units, the table size, and
+// the parts of a table patch.
 // Header-only and free of MFC, so tests/query-hash/ can build it with any compiler.
 
 #pragma once
@@ -63,6 +64,44 @@ inline bool TableBits(uint32_t nSize, uint32_t& nBits)
 		}
 	}
 	return false;
+}
+
+// The parts of a patch come in order from 1, each with the same total.
+class PatchParts
+{
+public:
+	PatchParts() : m_nLast( 0 ), m_nTotal( 0 ) {}
+
+	// Whether the next part may be nPart of nTotal. Part 1 starts a new patch.
+	bool Take(uint8_t nPart, uint8_t nTotal)
+	{
+		if ( nPart < 1 || nPart > nTotal )
+			return false;
+		if ( nPart > 1 && ( nPart != m_nLast + 1 || nTotal != m_nTotal ) )
+			return false;
+
+		m_nLast = nPart < nTotal ? nPart : 0;
+		m_nTotal = nTotal;
+		return true;
+	}
+
+	// Forgets a patch that has not ended.
+	void Clear()
+	{
+		m_nLast = 0;
+	}
+
+private:
+	uint8_t m_nLast;		// 0 when no patch is under way
+	uint8_t m_nTotal;
+};
+
+// The most bytes that the parts of a patch may hold together, compressed or not, when the
+// patch is nExpected bytes long uncompressed. The margin is wider than the few bytes that
+// deflate adds to data that does not compress.
+inline uint32_t MaxPatchBytes(uint32_t nExpected)
+{
+	return nExpected + nExpected / 8 + 1024;
 }
 
 }

@@ -69,8 +69,68 @@ static void CheckNoTable(uint32_t nSize)
 	std::printf( "FAIL: a table of %u slots is taken, with %u bits\n", (unsigned)nSize, (unsigned)nBits );
 }
 
+static void CheckTrue(bool bOK, const char* pszWhat)
+{
+	++g_nChecks;
+	if ( bOK )
+		return;
+	++g_nFailed;
+	std::printf( "FAIL: %s\n", pszWhat );
+}
+
+// QRP and the Gnutella2 draft of 2003 number the parts of a patch from 1 to their total.
+static void TestPatchParts()
+{
+	QueryHash::PatchParts oParts;
+	CheckTrue( oParts.Take( 1, 1 ), "a patch of one part" );
+	CheckTrue( oParts.Take( 1, 1 ), "another patch of one part" );
+
+	CheckTrue( oParts.Take( 1, 3 ), "part 1 of 3" );
+	CheckTrue( oParts.Take( 2, 3 ), "part 2 of 3" );
+	CheckTrue( oParts.Take( 3, 3 ), "part 3 of 3" );
+	CheckTrue( oParts.Take( 1, 2 ), "part 1 of the next patch" );
+	CheckTrue( oParts.Take( 2, 2 ), "part 2 of the next patch" );
+
+	bool bAll = true;
+	for ( int nPart = 1 ; nPart <= 255 ; ++nPart )
+		bAll = oParts.Take( (uint8_t)nPart, 255 ) && bAll;
+	CheckTrue( bAll, "the longest patch" );
+	CheckTrue( oParts.Take( 1, 1 ), "a patch after the longest one" );
+
+	CheckTrue( oParts.Take( 1, 3 ), "part 1 of a patch that does not end" );
+	CheckTrue( oParts.Take( 1, 2 ), "a new patch in its place" );
+	CheckTrue( oParts.Take( 2, 2 ), "the end of the new patch" );
+
+	CheckTrue( ! oParts.Take( 0, 1 ), "there is no part 0" );
+	CheckTrue( ! oParts.Take( 0, 0 ), "there is no patch of 0 parts" );
+	CheckTrue( ! oParts.Take( 3, 2 ), "there is no part 3 of 2" );
+	CheckTrue( ! oParts.Take( 2, 2 ), "a patch starts with part 1" );
+
+	CheckTrue( oParts.Take( 1, 3 ), "a patch starts after the refused parts" );
+	CheckTrue( ! oParts.Take( 3, 3 ), "part 3 does not follow part 1" );
+
+	oParts.Take( 1, 3 );
+	CheckTrue( ! oParts.Take( 2, 4 ), "the total stays the same" );
+
+	oParts.Take( 1, 3 );
+	oParts.Clear();
+	CheckTrue( ! oParts.Take( 2, 3 ), "a cleared patch does not go on" );
+	CheckTrue( oParts.Take( 1, 3 ), "a patch starts after a cleared one" );
+}
+
+// zlib's compressBound() gives the size of data that does not compress: 131125 bytes for
+// 131072, a table of 1048576 slots at one bit each, and 45 for 32, one of 256 slots.
+static void TestMaxPatchBytes()
+{
+	CheckTrue( QueryHash::MaxPatchBytes( 131072 ) >= 131125, "a patch of 131072 bytes that does not compress" );
+	CheckTrue( QueryHash::MaxPatchBytes( 32 ) >= 45, "a patch of 32 bytes that does not compress" );
+}
+
 int main()
 {
+	TestPatchParts();
+	TestMaxPatchBytes();
+
 	// Expected values: the QRP test vectors published with LimeWire, as kept in
 	// gtk-gnutella's src/core/qrp.c, test_hash(). Its non-ASCII cases are listed there
 	// as code points; qrp_hashcode() hashes one above U+FFFF as its two UTF-16 surrogates,
