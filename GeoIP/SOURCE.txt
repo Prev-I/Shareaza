@@ -1,9 +1,9 @@
 package: geoip-database
-version: 20261101-1
+version: 20261201-1
 suite: sid
-deb-sha256: 878590767d49e314dee26a99d265e15c63d1468744d8546cd1189ee84bddba30
+deb-sha256: f331c198d3fca56e85ddd5c29a81cb8fb91186645066d988e8f50219acb4efc4
 file: GeoIP.dat
-file-sha256: 47101f4d1c2e7f820089b7bc1c4d0ffe4cca3b6b698c1d23c4b8f2ddb7a94bc4
-build: GEO-106FREE 20261110 Build
+file-sha256: c1d21373a3c0b2b2b7867d8e37833fe5415815cffb0ed71b4a74862fae836287
+build: GEO-106FREE 20261218 Build
 inrelease-signer: 4CB50190207B4758A3F73A796ED0E7B82643E131
-verified: 2026-11-15
+verified: 2026-12-29
