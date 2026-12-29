@@ -431,6 +431,7 @@ BOOL CNetwork::Connect(BOOL bAutoConnect)
 		return TRUE;
 
 	m_tStartedConnecting	= GetTickCount();
+	// While Disconnect waits for the network thread to end, this starts nothing: connect again later
 	BeginThread( "Network" );
 
 	return TRUE;

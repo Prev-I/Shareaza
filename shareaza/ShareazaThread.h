@@ -30,6 +30,8 @@
 #endif
 
 
+#include "ThreadSlot.h"
+
 class CRazaThread : public CWinThread
 {
 	DECLARE_DYNAMIC(CRazaThread)
@@ -38,7 +40,8 @@ public:
 	CRazaThread(AFX_THREADPROC pfnThreadProc = NULL, LPVOID pParam = NULL);
 	virtual ~CRazaThread();
 
-	virtual HANDLE CreateThread(LPCSTR pszName, int nPriority, DWORD dwCreateFlags, UINT nStackSize, LPSECURITY_ATTRIBUTES lpSecurityAttrs, DWORD* pnThreadID);
+	// pSlot: the owner's record of this thread, set before the thread runs and released when it ends
+	virtual HANDLE CreateThread(LPCSTR pszName, int nPriority, DWORD dwCreateFlags, UINT nStackSize, LPSECURITY_ATTRIBUTES lpSecurityAttrs, CThreadSlot* pSlot);
 	virtual BOOL InitInstance();
 	virtual int Run();
 
@@ -51,7 +54,7 @@ public:
 	static void DetachThread(DWORD nThreadID);
 	static HANDLE BeginThread(LPCSTR pszName, AFX_THREADPROC pfnThreadProc,
 							  LPVOID pParam, int nPriority = THREAD_PRIORITY_NORMAL, UINT nStackSize = 0,
-							  DWORD dwCreateFlags = 0, LPSECURITY_ATTRIBUTES lpSecurityAttrs = NULL, DWORD* pnThreadID = NULL);
+							  DWORD dwCreateFlags = 0, LPSECURITY_ATTRIBUTES lpSecurityAttrs = NULL, CThreadSlot* pSlot = NULL);
 	static void CloseThread(DWORD nThreadID, DWORD dwTimeout = ALMOST_INFINITE);
 
 protected:
@@ -66,7 +69,9 @@ protected:
 	static CCriticalSection	m_ThreadMapSection;	// Guarding of m_ThreadMap
 	static CThreadMap		m_ThreadMap;		// Map of running threads
 	AFX_THREADPROC			m_pfnThreadProcExt;
-	LPDWORD					m_pnOwnerThreadID;
+	CThreadSlot*			m_pOwnerSlot;		// The owner's record of this thread; guarded by m_ThreadMapSection
+
+	void ReleaseOwnerSlot();					// At the end of Run: clears the owner's record of this thread
 
 private:
 	CRazaThread(const CRazaThread&);

@@ -945,6 +945,7 @@
     <ClInclude Include="Strings.h" />
     <ClInclude Include="StringSearch.h" />
     <ClInclude Include="ThreadImpl.h" />
+    <ClInclude Include="ThreadSlot.h" />
     <ClInclude Include="ThumbCache.h" />
     <ClInclude Include="TlsClient.h" />
     <ClInclude Include="TlsPolicy.h" />

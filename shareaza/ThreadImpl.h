@@ -30,19 +30,18 @@ class CThreadImpl
 public:
 	CThreadImpl()
 		: m_pCancel		( FALSE, TRUE )
-		, m_nThreadID	( 0 )
 		, m_bCanceling	( FALSE )
 	{
 	}
 
 	virtual ~CThreadImpl()
 	{
-		CRazaThread::DetachThread( m_nThreadID );
+		CRazaThread::DetachThread( m_oThread.Get() );
 	}
 
 private:
 	CEvent			m_pCancel;		// Thread cancel event (signaled if abort requested)
-	DWORD			m_nThreadID;	// Thread ID
+	CThreadSlot		m_oThread;		// The worker thread (ThreadSlot.h)
 	CEvent			m_pWakeup;		// Thread wakeup event (optional)
 	volatile LONG	m_bCanceling;	// Thread is canceling
 
@@ -56,16 +55,41 @@ private:
 	CThreadImpl(const CThreadImpl&);
 	CThreadImpl& operator=(const CThreadImpl&);
 
+	// CloseThread and Wait: join the thread this call finds, and clear the record of that thread only
+	inline void Join(DWORD dwTimeout) throw()
+	{
+		if ( ! InterlockedCompareExchange( &m_bCanceling, TRUE, FALSE ) )
+		{
+			const DWORD nThreadID = m_oThread.Get();
+			if ( nThreadID != GetCurrentThreadId() )
+			{
+				CRazaThread::CloseThread( nThreadID, dwTimeout );
+				m_oThread.Release( nThreadID );
+			}
+			InterlockedExchange( &m_bCanceling, FALSE );
+		}
+	}
+
 protected:
 	virtual void OnRun() = 0;
 
 	inline bool BeginThread(LPCSTR szName = NULL, int nPriority = THREAD_PRIORITY_NORMAL) throw()
 	{
-		if ( IsThreadAlive() )
+		// No new thread while a close of this one is in progress (DecideThreadBegin)
+		const bool bAlive = IsThreadAlive();
+		const bool bClosing = ( m_bCanceling != FALSE );
+		switch ( DecideThreadBegin( bAlive, bClosing ) )
+		{
+		case threadBeginRunning:
 			return true;
+		case threadBeginRefused:
+			return false;
+		case threadBeginStart:
+			break;
+		}
 
 		m_pCancel.ResetEvent();	// Enable thread run
-		return ( CRazaThread::BeginThread( szName, ThreadStart, this, nPriority, 0, 0, NULL, &m_nThreadID ) != NULL );
+		return ( CRazaThread::BeginThread( szName, ThreadStart, this, nPriority, 0, 0, NULL, &m_oThread ) != NULL );
 	}
 
 public:
@@ -73,28 +97,12 @@ public:
 	{
 		m_pCancel.SetEvent();	// Ask thread for exit
 		m_pWakeup.SetEvent();	// Wakeup thread if any
-		if ( ! InterlockedCompareExchange( &m_bCanceling, TRUE, FALSE ) )
-		{
-			if ( m_nThreadID != GetCurrentThreadId() )
-			{
-				CRazaThread::CloseThread( m_nThreadID, dwTimeout );
-				m_nThreadID = 0;
-			}
-			InterlockedExchange( &m_bCanceling, FALSE );
-		}
+		Join( dwTimeout );
 	}
 
 	inline void Wait() throw()
 	{
-		if ( ! InterlockedCompareExchange( &m_bCanceling, TRUE, FALSE ) )
-		{
-			if ( m_nThreadID != GetCurrentThreadId() )
-			{
-				CRazaThread::CloseThread( m_nThreadID, INFINITE );
-				m_nThreadID = 0;
-			}
-			InterlockedExchange( &m_bCanceling, FALSE );
-		}
+		Join( INFINITE );
 	}
 
 	inline bool Wakeup() throw()
@@ -126,7 +134,7 @@ public:
 
 	inline bool IsThreadAlive() const throw()
 	{
-		return CRazaThread::IsThreadAlive( m_nThreadID );
+		return CRazaThread::IsThreadAlive( m_oThread.Get() );
 	}
 
 	inline void Exit() throw()
@@ -136,6 +144,6 @@ public:
 
 	inline bool SetThreadPriority(int nPriority) throw()
 	{
-		return CRazaThread::SetThreadPriority( m_nThreadID, nPriority );
+		return CRazaThread::SetThreadPriority( m_oThread.Get(), nPriority );
 	}
 };

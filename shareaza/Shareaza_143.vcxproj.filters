@@ -1713,6 +1713,9 @@
     <ClInclude Include="ThreadImpl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="ThreadSlot.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="ThumbCache.h">
       <Filter>Header Files</Filter>
     </ClInclude>
