@@ -748,11 +748,14 @@ int CDiscoveryServices::G1Required()
 		DiscoveryCount::CountDefaultG1( sDefaults, sDefaults.GetLength(), oBlocked ) );
 }
 
-// Whether a web cache that reached the failure limit stays listed: a default G1 web cache
-// does while removing it would only make AddDefaults() add it again with its failures cleared.
+// Whether a service that would be removed stays listed: a default G1 service, web cache or UDP
+// host cache, does while the list needs it.
 BOOL CDiscoveryServices::KeepFailingDefault(const CDiscoveryService* pService)
 {
-	if ( pService->m_nType != CDiscoveryService::dsWebCache || ! pService->m_bGnutella1 )
+	const bool bG1WebCache = pService->m_nType == CDiscoveryService::dsWebCache && pService->m_bGnutella1;
+	const bool bG1HostCache = pService->m_nType == CDiscoveryService::dsGnutella &&
+		pService->m_nSubType == CDiscoveryService::dsGnutellaUDPHC;
+	if ( ! bG1WebCache && ! bG1HostCache )
 		return FALSE;
 
 	ASSUME_LOCK( Network.m_pSection );
@@ -762,7 +765,7 @@ BOOL CDiscoveryServices::KeepFailingDefault(const CDiscoveryService* pService)
 		return FALSE;
 
 	const CStringA& sDefaults = DefaultList();
-	const bool bDefault = DiscoveryCount::IsDefaultG1WebCache( sDefaults, sDefaults.GetLength(),
+	const bool bDefault = DiscoveryCount::IsDefaultG1Service( sDefaults, sDefaults.GetLength(),
 		UTF8Encode( pService->m_sAddress ) );
 	return DiscoveryCount::KeepFailing( bDefault, CountServices( m_pList ).nG1, nG1Required ) ? TRUE : FALSE;
 }
@@ -1913,7 +1916,8 @@ BOOL CDiscoveryServices::RunWebCacheGet(BOOL bCaches)
 						! oParts[ 2 ].CompareNoCase( _T("remove") ) )
 					{
 						// "i|force|remove"
-						m_pWebCache->Remove();
+						if ( ! KeepFailingDefault( m_pWebCache ) )
+							m_pWebCache->Remove();
 						return FALSE;
 					}
 				}
@@ -1925,7 +1929,8 @@ BOOL CDiscoveryServices::RunWebCacheGet(BOOL bCaches)
 						! oParts[ 3 ].CompareNoCase( _T("bad url") ) )
 					{
 						// "i|update|warning|bad url"
-						m_pWebCache->Remove();
+						if ( ! KeepFailingDefault( m_pWebCache ) )
+							m_pWebCache->Remove();
 						return FALSE;
 					}
 				}
@@ -2167,7 +2172,8 @@ BOOL CDiscoveryServices::RunWebCacheUpdate()
 		}
 		else if ( strLine == _T("i|force|remove") )
 		{
-			m_pWebCache->Remove();
+			if ( ! KeepFailingDefault( m_pWebCache ) )
+				m_pWebCache->Remove();
 			return FALSE;
 		}
 	}
@@ -2662,7 +2668,7 @@ void CDiscoveryService::OnFailure()
 	{
 		if ( DiscoveryServices.KeepFailingDefault( this ) )
 		{
-			theApp.Message( MSG_DEBUG, _T("[DiscoveryServices] Default G1 web cache kept while the list needs it: %s"), (LPCTSTR)m_sAddress );
+			theApp.Message( MSG_DEBUG, _T("[DiscoveryServices] Default G1 service kept while the list needs it: %s"), (LPCTSTR)m_sAddress );
 			return;
 		}
 
