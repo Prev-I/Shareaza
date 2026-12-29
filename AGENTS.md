@@ -2,8 +2,9 @@
 
 Shareaza is a peer-to-peer client for Windows that speaks Gnutella2, Gnutella,
 eDonkey2000, BitTorrent, DC++ and HTTP, written in C++ with MFC. This
-repository is a personal, public fork. The project it was forked from is no
-longer active and takes no changes. `README.md` says what the fork is for, how
+repository is an unofficial, public fork, maintained by Prev-I in the
+Gnutella2 Community organization. The project it was forked from is no longer
+active and takes no changes. `README.md` says what the fork is for, how
 to verify its releases and how to build it.
 
 These instructions are for anyone, human or agent, who changes the fork.

@@ -1,15 +1,17 @@
 # Shareaza, Prev-I fork
 
 Shareaza is a peer-to-peer client for Windows that downloads from Gnutella2, Gnutella, eDonkey2000,
-BitTorrent and HTTP sources. This is a personal fork. It builds Shareaza's Windows installers on
-GitHub Actions and carries the fixes from a static security audit of the code added after the
-original project ended ([docs/SECURITY-AUDIT.md](docs/SECURITY-AUDIT.md)). It also serves as a
-reference client for testing GWebCaches ([docs/ORACLE.md](docs/ORACLE.md)).
+BitTorrent and HTTP sources. This is an unofficial fork, maintained by
+[Prev-I](https://github.com/Prev-I) as part of
+[Gnutella2 Community](https://github.com/gnutella2-community). It builds Shareaza's Windows
+installers on GitHub Actions and carries the fixes from a static security audit of the code added
+after the original project ended ([docs/SECURITY-AUDIT.md](docs/SECURITY-AUDIT.md)). It also serves
+as a reference client for testing GWebCaches ([docs/ORACLE.md](docs/ORACLE.md)).
 
 ## Download and verify
 
-This is an unofficial personal fork. It is not the original Shareaza project, and the original
-project's authors are not involved in it and do not endorse it.
+This is an unofficial fork. It is not the original Shareaza project, and the original project's
+authors are not involved in it and do not endorse it.
 
 The [Releases](https://github.com/gnutella2-community/Shareaza/releases) page is the only place this fork
 publishes installers. Do not trust an installer from anywhere else. The installers need Windows 10
@@ -38,6 +40,16 @@ The `gh` checks need GitHub CLI installed and signed in (`gh auth login`), versi
 case does not matter. The release process and the file contract are in
 [docs/RELEASING.md](docs/RELEASING.md). To report a security problem, see
 [SECURITY.md](SECURITY.md).
+
+## Related projects
+
+Gnutella2 Community also hosts:
+
+- [gwc-edge](https://github.com/gnutella2-community/gwc-edge), a Gnutella2 web cache. Its public
+  cache is one of this fork's default discovery services.
+- The [Gnutella2 Protocol Reference](https://github.com/gnutella2-community/gnutella2-spec), a
+  working draft that describes some of the Gnutella2 packets and exchanges, for people who write or
+  maintain a client.
 
 ## History and credits
 
