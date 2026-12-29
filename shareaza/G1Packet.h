@@ -136,10 +136,10 @@ public:
 	// Get a new packet from the global packet pool called POOL, fill it with these values, and return a pointer to it
 	static CG1Packet* New(int nType = 0, DWORD nTTL = 0, const Hashes::Guid& oGUID = Hashes::Guid());
 
-	// Takes a Gnutella packet header structure
+	// Takes a Gnutella packet header structure, and the payload size the caller has checked against the bytes that follow it
 	// Gets a new packet from the pool and fills it with values from the header structure
 	// Returns a pointer to the prepared packet in the pool
-	inline static CG1Packet* New(const GNUTELLAPACKET* pSource)
+	inline static CG1Packet* New(const GNUTELLAPACKET* pSource, DWORD nPayload)
 	{
 		// Get a blank packet from the pool
 		CG1Packet* pPacket = (CG1Packet*)POOL.New();
@@ -156,7 +156,7 @@ public:
 		// Copy the bytes of the payload from beyond the gnutella packet structure into the buffer of the packet object
 		pPacket->Write(                  // Have the packet write these bytes into its buffer for the packet payload
 			&pSource[1],                 // The 1 moves forward 1 structure size, to the bytes beyond the structure
-			(DWORD)pSource->m_nLength ); // The number of bytes there is the payload size according to the header structure
+			nPayload );                  // The number of bytes there, as the caller checked it
 
 		// Return a pointer to the packet, sitting in the pool, filled with the given header values and payload
 		return pPacket;

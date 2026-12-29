@@ -50,6 +50,7 @@ Most tests are one C++ file that compiles client headers with g++ and runs.
 | `external-address` | C++14 | yes | | `external-address-test.yml` |
 | `g1-extension` | C++14 | yes | built with ASan and UBSan | `g1-extension-test.yml` |
 | `g1-guess` | C++14 | yes | | `g1-guess-test.yml` |
+| `g1-header` | C++14 | yes | built with ASan and UBSan | `g1-header-test.yml` |
 | `g1-search` | C++14 | yes | | `g1-search-test.yml` |
 | `g1-trace` | C++14 | no | | `g1-trace-test.yml` |
 | `g1-udp-intake` | C++14 | yes | | `g1-udp-intake-test.yml` |
