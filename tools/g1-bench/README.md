@@ -334,7 +334,8 @@ only hits with no result; a hit message with no result counts in both.
 
 The 2.8 line needs a pass before its first release: its release candidate against the last
 2.7 release. A regression blocks the release. After three inconclusive pairs the owner may
-release without a pass, with the reason written in the release notes.
+release without a pass, with the reason written in the release notes. 2.8.0.0 itself was
+released as an exception: `docs/RELEASING.md` § *Version lines*.
 
 ## 9. GUESS traffic
 

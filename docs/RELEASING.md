@@ -36,7 +36,7 @@ line's name, *2.8 Gnutella* for stage 2.8.0. A later stage's milestone carries i
   reach no 2.9 client, and would hide 2.9.0.0 from the clients below it. So every stage of a line
   is released before the first release of the next line.
 - The tags keep counting `previ.N` across lines. The 2.7.11 maintenance release was
-  `v2.7.11.10-previ.15`; `v2.8.0.0-previ.16` follows as the first Gnutella release.
+  `v2.7.11.10-previ.15`; `v2.8.0.0-previ.16` was the first Gnutella release.
 - A published release is never made again under the same number; a discarded draft does not count.
 - A release's scope is the pull requests merged between the previous tag and this one, not a
   milestone. Work for another stage or line ships in the first release tagged after it merges,
@@ -51,7 +51,8 @@ line's name, *2.8 Gnutella* for stage 2.8.0. A later stage's milestone carries i
 - The 2.8 line's first release, 2.8.0.0, needs a **pass** of the G1 bench's paired comparison:
   its release candidate against the last 2.7 release (`tools/g1-bench/README.md`, section 8). A
   regression blocks the release. After three inconclusive pairs the owner may release without a
-  pass, with the reason written in the release notes.
+  pass, with the reason written in the release notes. 2.8.0.0 was released after one inconclusive
+  pair, as an exception the owner made; its notes give the result and the reason.
 
 ## Hashes for a future client check
 
@@ -99,7 +100,10 @@ the owner switches the ruleset off in Settings first, then switches it on again.
    only, so it waits for step 7. This is the last gate: after publication nothing can be replaced.
 4. Write the release notes. The first paragraph is plain ASCII, about 330 characters. Older clients
    show the notes raw and do not log them safely, so the reviewer checks them against the owner's
-   release-notes checklist, and for any disclosure of the security audit's withheld detail.
+   release-notes checklist, and for any disclosure of the security audit's withheld detail. To
+   replace the draft's notes through the API, send `tag_name` together with `body`: a change that
+   leaves it out resets the draft's tag to `untagged-...`. Check the draft's `tag_name` again
+   before step 5.
 5. The owner publishes the release.
 6. `verify-release.yml` must pass (see below).
 7. Run both oracles against the release (`oracle-windows.yml` and `oracle-wine.yml`, with

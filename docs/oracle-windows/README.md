@@ -202,7 +202,7 @@ Close Shareaza with **File → Exit** before going on.
 
 ## Optional: the fork's build as a leaf
 
-This shows the `RAZI2.7.11.10` client string reaching the cache (`RAZI2.7.11.9` in `previ.14`, `RAZI2.7.11.8` in `previ.13`, `RAZI2.7.11.7` in `previ.12`, `RAZI2.7.11.6` in `previ.11`, `RAZI2.7.11.5` in `previ.10`, `RAZI2.7.11.4` in `previ.9`, `RAZI2.7.11.3` in `previ.8`, `RAZI2.7.11.2` in `previ.7`, `RAZI2.7.11.1` in `previ.6`, `RAZI2.7.11.0` in `previ.5`, `RAZI2.7.10.6` up to `previ.4`). Use a port that is **not**
+This shows the `RAZC2.8.0.0` client string reaching the cache (`RAZI2.7.11.10` in `previ.15`, `RAZI2.7.11.9` in `previ.14`, `RAZI2.7.11.8` in `previ.13`, `RAZI2.7.11.7` in `previ.12`, `RAZI2.7.11.6` in `previ.11`, `RAZI2.7.11.5` in `previ.10`, `RAZI2.7.11.4` in `previ.9`, `RAZI2.7.11.3` in `previ.8`, `RAZI2.7.11.2` in `previ.7`, `RAZI2.7.11.1` in `previ.6`, `RAZI2.7.11.0` in `previ.5`, `RAZI2.7.10.6` up to `previ.4`). Use a port that is **not**
 forwarded, and keep the run short:
 
 ```powershell
@@ -212,9 +212,9 @@ explorer.exe "$env:ProgramFiles\Shareaza\Shareaza.exe"
 .\Watch-Oracle.ps1 -Hours 0.5
 ```
 
-**Passes if** the query line carries `client=RAZI2.7.11.10`, and `/stats` lists `RAZI 2.7.11.10`.
-From 2.8.0.0, and in a build that is not published, the vendor code is `RAZC` instead: for example
-`client=RAZC2.8.0.0`, with `/stats` listing `RAZC 2.8.0.0`.
+**Passes if** the query line carries `client=RAZC2.8.0.0`, and `/stats` lists `RAZC 2.8.0.0`.
+Releases before 2.8.0.0 send the vendor code `RAZI` instead. A build that is not published sends
+`RAZC` with its own version.
 
 To test a build that is not published, give `-InstallerDir` instead of a release: a folder holding
 the build's x64 installer and the `SHA256SUMS.txt` naming it, such as the
