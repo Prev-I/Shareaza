@@ -85,7 +85,7 @@ The sources are in `tests/<name>/`. `tests/common/minmax_trap.h` defines `min`
 and `max` as macros, the way `windows.h` leaves them in the client build, so a
 header that only compiles without them fails here too.
 
-Four tests run as scripts:
+Five tests run as scripts:
 
 | Name | What it runs | Workflow |
 |---|---|---|
@@ -93,6 +93,58 @@ Four tests run as scripts:
 | `lang-po` | `python3 -I -m unittest discover -s tests/lang-po`, then `python3 -I tests/lang-po/check_po.py`, which checks every translated, non-fuzzy entry of `Languages/default-*.po` against its English text: the `%` specifiers in order with their conversion letter and the number of `|` separators (SkinTranslate drops a translation that differs), the backslashes (a string-table text may differ in its `\n` line breaks), and the tab of a menu item. `tests/lang-po/po_coverage.py` is a report, not a check: per catalogue the translated, fuzzy and untranslated counts and the coverage over the `default-en.pot` msgids (`manifest-*` included), and with `--base <rev>` the regressions (translated at `<rev>`, no longer), new source strings, removed ones and removed catalogues; `--json`, `--fail-on-regression` (exit 3; any error exits 2). The workflow writes it to the job summary against the pull request's base (on a push, the commit before it, or `HEAD~1`) and flags a regression as a warning, without failing | `lang-po-test.yml` |
 | `registry` | `python3 -I -m unittest discover -s tests/registry`, then `python3 -I tests/registry/check_registry.py`, which checks that every suite is registered: see *Registering a test* below | `registry-test.yml` |
 | `docs` | `python3 -I -m unittest discover -s tests/docs`, then `python3 -I tests/docs/check_docs.py`, which checks the fork's documents against the tracked files. In each tracked `.md` file it checks every relative link, every path in backticks that starts with a top-level directory and every `.yml` or `.yaml` name. It leaves out a file whose name starts with a date, which describes the repository as it was, and the files in its `NOT_READ`. It also checks the names of the files in `docs/design/`, a design beside each plan and a row in `docs/design/README.md` for each design; that `CLAUDE.md` only imports `AGENTS.md`; and that no raw trace or capture of the G1 bench is tracked. A path that a document names on purpose although it is not in the repository goes in the script's `NOT_IN_REPO`, with the reason | `docs-test.yml` |
+| `wiring` | `python3 -I -m unittest discover -s tests/wiring`, the tests of `tests/wiring/wiring.py`; the workflow then runs the script on the client's code: see *Calls to tested rules* below | `wiring-test.yml` |
+
+### Calls to tested rules
+
+The g++ tests check the rules in the headers, not the `.cpp` files that call
+them. `tests/wiring/wiring.py` compares two versions of the code as text and
+reports where the client uses a tested rule less, or differently. Its help
+(`--help`) says what it reads as a use. Before a branch is pushed, run it
+against the point where the branch left `main`:
+
+```bash
+python3 -I tests/wiring/wiring.py --base "$(git merge-base origin/main HEAD)"
+```
+
+The workflow runs the same comparison on each pull request that touches
+`shareaza/` or `tests/`, against its base, and on `main` after a merge,
+against `main` before it. It writes the report to the job summary. The job
+fails when:
+
+- a name is used fewer times in all than before. If that is intended, the
+  change adds the row that the report prints to `tests/wiring/intended.tsv`, so
+  that it is reviewed with the rest. A row counts only in the change that adds
+  it. It covers the name's total, whichever place lost the use, so read the
+  places in the report;
+- the code is not as `tests/wiring/texts.tsv` says. That table is for a rule in
+  no tested header: a text that a file must hold, or must not hold. A change
+  that rewrites such a line updates its row.
+
+Uses that moved or changed, and lost uses the script is not sure of, are listed
+for the reviewer and do not fail the job. Both tables and the report are public
+texts (`AGENTS.md` § *Public texts*), and a row gives no reason.
+
+A row holds the numbers of the day it was written. When `main` gains or loses a
+use of the same name before the change is merged, the run on `main` fails:
+check the report, and then no fix is needed, since the next change is compared
+with the new `main`.
+
+Limits:
+
+- The script compares text and does not understand the code. It does not tell
+  whether a call that is still there is right, or made in the right order. A
+  call replaced by another call of the same name in the same function shows
+  only as changed.
+- A renamed variable or function shows as lost, although its calls are there.
+- Overloads, macros and aliases can hide a use, or show one that is not there.
+  So can unusual formatting, such as a parenthesis on the line after the name.
+- The callers of a function are listed one level up. They are not for a name
+  that more than three classes define, nor for a function whose definition does
+  not start in the first column, as in a class or an indented namespace. A
+  function outside a class is followed in its own file only.
+- What the tested headers use of each other is not listed.
+- It reads `.cpp`, `.h` and `.inl` files only.
 
 ## Windows tests
 

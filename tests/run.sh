@@ -17,7 +17,7 @@ TESTS=(
 	bzip-bound cobs collection-kind connect-back diagnostics discovery-count external-address g1-extension g1-guess g1-header g1-search g1-trace
 	g1-udp-intake g2-addressed g2-hit-address g2-hit-name g2-query-ack g2-udp-intake ggep-read host-cache-load inflate-bound ip-lists job-queue
 	neighbour-broadcast packet-grow panel-display push-limit push-schedule query-hash query-relay reachability receive-budget release-notes source-network
-	source-time string-search thread-slot version-check xml-char geoip encoding lang-po packaging g1-bench registry docs
+	source-time string-search thread-slot version-check xml-char geoip encoding lang-po packaging g1-bench registry docs wiring
 )
 
 BIN="$(mktemp -d)"
@@ -144,6 +144,9 @@ test_g1-bench()  { python3 -m unittest discover -s tools/g1-bench/tests -t tools
 test_registry()  { python3 -I -m unittest discover -s tests/registry && python3 -I tests/registry/check_registry.py; }
 # Reads the list of tracked files from git.
 test_docs()      { python3 -I -m unittest discover -s tests/docs && python3 -I tests/docs/check_docs.py; }
+
+# Tests the script; its workflow also runs it on the client's code.
+test_wiring()    { python3 -I -m unittest discover -s tests/wiring; }
 
 is_test() {
 	local t

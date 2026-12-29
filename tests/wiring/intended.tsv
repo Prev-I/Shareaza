@@ -1,0 +1,3 @@
+# Lost uses that a change made on purpose. The script prints the row to add.
+# Only the rows that a change adds count for it: older ones do nothing, and can be deleted.
+# name	uses before	uses after

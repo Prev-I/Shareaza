@@ -1,0 +1,8 @@
+# Texts that a file of the client must hold, for rules that are in no tested header.
+# The script's help explains the columns: python3 -I tests/wiring/wiring.py --help
+# number	file under shareaza/	text
+2	Datagrams.cpp	return ! bReportRefused || nSent != SOCKET_ERROR;
+1	QuerySearch.cpp	m_sSearch = pPacket->ReadStringUTF8(
+0	QuerySearch.cpp	m_sSearch = pPacket->ReadStringASCII(
+0	QuerySearch.cpp	Gnutella1.QueryHitUTF8
+1	Shareaza.h	"RAZC"
