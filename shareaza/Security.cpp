@@ -354,7 +354,15 @@ void CSecurity::Clear()
 
 	m_pIPRules.clear();
 
+	for ( CAddressIPv6RuleMap::const_iterator i = m_pIPv6Rules.begin(); i != m_pIPv6Rules.end(); ++i )
+	{
+		delete (*i).second;
+	}
+
+	m_pIPv6Rules.clear();
+
 	m_Cache.clear();
+	m_CacheIPv6.clear();
 }
 
 void CSecurity::ClearMissCache()

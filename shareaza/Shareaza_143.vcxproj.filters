@@ -2445,6 +2445,9 @@
     <ClInclude Include="BZipBound.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="XmlChar.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="XML.inl">

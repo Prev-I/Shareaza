@@ -264,7 +264,7 @@ BOOL CVersionChecker::ExecuteRequest()
 }
 
 // Find URI Asset
-CString FindAssetURI(const CStringIMap& map, const CString platform, const CString buildtype) {
+CString FindAssetURI(const CStringIMap& map, const CString platform, const CString buildtype, CString& assetKey) {
 	POSITION pos = map.GetStartPosition();
 	while (pos != NULL) {
 		CString key, value;
@@ -272,6 +272,7 @@ CString FindAssetURI(const CStringIMap& map, const CString platform, const CStri
 
 		// Only an .exe can be the update: never a symbols zip or any other asset
 		if ( UpgradeAsset::IsInstaller( (LPCTSTR)key, (LPCTSTR)value, (LPCTSTR)platform, (LPCTSTR)buildtype ) ) {
+			assetKey = key;
 			return value;
 		}
 	}
@@ -352,13 +353,20 @@ void CVersionChecker::ProcessResponse()
 #endif 
 
 
-		CString s_UriAsset = FindAssetURI(m_pResponse, s_platform, s_buildType);
+		CString s_AssetKey;
+		CString s_UriAsset = FindAssetURI(m_pResponse, s_platform, s_buildType, s_AssetKey);
 
 		Settings.VersionCheck.UpgradeFile = ExtractFileNameFromURI(s_UriAsset);
 //		m_pResponse.Lookup( _T("UpgradeFile"), Settings.VersionCheck.UpgradeFile );
 		m_pResponse.Lookup( _T("UpgradeSHA1"), Settings.VersionCheck.UpgradeSHA1 );
 		m_pResponse.Lookup( _T("UpgradeTiger"), Settings.VersionCheck.UpgradeTiger );
+		// The size the release lists for the installer, not one an earlier check found
+		Settings.VersionCheck.UpgradeSize.Empty();
 		m_pResponse.Lookup( _T("UpgradeSize"), Settings.VersionCheck.UpgradeSize );
+		if ( ! Settings.VersionCheck.UpgradeSize.GetLength() && s_AssetKey.GetLength() )
+			m_pResponse.Lookup( UpgradeAsset::SizeKey( (LPCTSTR)s_AssetKey ).c_str(), Settings.VersionCheck.UpgradeSize );
+		if ( Settings.VersionCheck.UpgradeSize.SpanIncluding( _T("0123456789") ) != Settings.VersionCheck.UpgradeSize )
+			Settings.VersionCheck.UpgradeSize.Empty();	// Only a whole number of bytes is a size
 		Settings.VersionCheck.UpgradeSources = s_UriAsset;
 //		m_pResponse.Lookup( _T("UpgradeSources"), Settings.VersionCheck.UpgradeSources );
 		//m_pResponse.Lookup( _T("name"), Settings.VersionCheck.UpgradeVersion );

@@ -453,12 +453,15 @@ void CNetwork::Disconnect()
 	m_bAutoConnect			= FALSE;
 	m_tStartedConnecting	= 0;
 
+	const DWORD nThreadID = GetThreadID();
+
 	pLock.Unlock();
 
 	CloseThread();
 
-	// A network thread ended by force never reaches its own reset of this id
-	InterlockedExchange( &m_nRunningThreadId, 0 );
+	// A network thread ended by force never reaches its own reset of this id. A thread that
+	// Connect() started since then keeps its own.
+	InterlockedCompareExchange( &m_nRunningThreadId, 0, (LONG)nThreadID );
 }
 
 //////////////////////////////////////////////////////////////////////
