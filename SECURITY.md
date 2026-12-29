@@ -15,7 +15,7 @@ The report stays private between you and the maintainer.
 Fixes go into the latest `previ.N` release only. Older releases are not patched. Update to the
 newest release on the [Releases](https://github.com/gnutella2-community/Shareaza/releases) page.
 
-This is a personal fork of Shareaza, not the original project. A problem that also exists in the
+This is an unofficial fork of Shareaza, not the original project. A problem that also exists in the
 original code is fixed here, if at all, as time allows.
 
 ## Background
