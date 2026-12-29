@@ -87,22 +87,6 @@ public:
 			return ( m_hSocket[ 0 ] != INVALID_SOCKET );
 	}
 
-	// Avoid using this function directly, use !Network.IsFirewalled(CHECK_UDP) instead
-	inline BOOL IsStable(bool bIPv6 = false) const
-	{
-		return IsValid(bIPv6) && ( bIPv6 ? m_bStableIPv6: m_bStable );
-	}
-
-	inline void SetStable(BOOL bStable = TRUE)
-	{
-		m_bStable = bStable;
-	}
-
-	inline void SetStableIPv6(BOOL bStable = TRUE)
-	{
-		m_bStableIPv6 = bStable;
-	}
-
 	BOOL	Send(const IN_ADDR* pAddress, WORD nPort, CPacket* pPacket, BOOL bRelease = TRUE, LPVOID pToken = NULL, BOOL bAck = TRUE);
 	BOOL	Send(const IN6_ADDR* pAddress, WORD nPort, CPacket* pPacket, BOOL bRelease = TRUE, LPVOID pToken = NULL, BOOL bAck = TRUE);
 	
@@ -120,8 +104,6 @@ protected:
 										// [ 3 ] - G1 LimeWire multi-cast port: 234.21.81.1:6347
 										// [ 4 ] - BitTorrent multi-cast port (http://bittorrent.org/beps/bep_0014.html): 239.192.152.143:6771
 	WORD			m_nSequence;
-	BOOL			m_bStable;
-	BOOL			m_bStableIPv6;
 	DWORD			m_tLastWrite;
 
 	CBuffer*		m_pBufferBuffer;	// Output buffers

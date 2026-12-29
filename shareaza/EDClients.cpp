@@ -514,9 +514,6 @@ BOOL CEDClients::OnServerStatus(const SOCKADDR_IN* pHost, CEDPacket* pPacket)
 		return FALSE;
 	}
 
-	// Assume UDP is stable
-	Datagrams.SetStable();
-
 	// Read in the status packet
 	DWORD nUsers = 0, nFiles = 0, nMaxUsers = 0, nFileLimit = 1000, nUDPFlags = 0;
 	if ( nLen >= 12 )
@@ -601,9 +598,6 @@ BOOL CEDClients::OnServerSearchResult(const SOCKADDR_IN* pHost, CEDPacket* pPack
 	// Decode packet and create hits
 	if ( CQueryHit* pHits = CQueryHit::FromEDPacket( pPacket, &pAddress, nServerFlags ) )
 	{
-		// Assume UDPis stable
-		Datagrams.SetStable();
-
 		// Update the server variables
 		pServer->m_tAck			= 0;
 		pServer->m_nFailures	= 0;

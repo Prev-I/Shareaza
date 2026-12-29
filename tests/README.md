@@ -59,8 +59,10 @@ Most tests are one C++ file that compiles client headers with g++ and runs.
 | `job-queue` | C++14 | yes | | `job-queue-test.yml` |
 | `neighbour-broadcast` | C++14 | yes | | `neighbour-broadcast-test.yml` |
 | `push-limit` | C++14 | yes | | `push-limit-test.yml` |
+| `push-schedule` | C++14 | yes | | `push-schedule-test.yml` |
 | `packet-grow` | C++14 | yes | | `packet-grow-test.yml` |
 | `query-hash` | C++14 | yes | | `query-hash-test.yml` |
+| `reachability` | C++14 | yes | | `reachability-test.yml` |
 | `receive-budget` | C++14 | no | | `receive-budget-test.yml` |
 | `release-notes` | C++17 | no | two test files | `release-notes-test.yml` |
 | `source-network` | C++14 | yes | | `source-network-test.yml` |

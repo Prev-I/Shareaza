@@ -203,6 +203,7 @@ void CHandshakes::Disconnect()
 	// Zero the statistics about how many connections we've received
 	m_nStableCount	= 0; // Reset our count of how many connections we've accepted
 	m_tStableTime	= 0;
+	Network.ClearTcpReachability();
 
 	// Delete all the handshake objects in the list, and the list itself
 	for ( POSITION pos = m_pList.GetHeadPosition() ; pos ; )
@@ -431,6 +432,9 @@ BOOL CHandshakes::AcceptConnection()
 	// We've listened for and accepted one more stable connection
 	InterlockedIncrement( (PLONG)&m_nStableCount ); // Use an interlocked function to do this in a thread-safe way
 
+	// A connection from outside proves the TCP port: Reachability.h
+	Network.OnIncomingConnection( &pHost );
+
 	// Setup the socket so when there is data to read or write, or it closes, the m_pWakeup event happens
 	WSAEventSelect(							// Associate the m_pWakeup event with the FD_READ, FD_WRITE, and FD_CLOSE events
 		hSocket,							// The local socket we just made when accepting a new connection
@@ -461,8 +465,13 @@ BOOL CHandshakes::AcceptConnectionIPv6()
 	setsockopt( hSocket, IPPROTO_TCP, TCP_NODELAY, "\x01", 1 );
 
 	
+	Network.AcquireLocalAddress( hSocket, false, NULL, &pHost.sin6_addr );
+
 	// We've listened for and accepted one more stable connection
 	InterlockedIncrement( (PLONG)&m_nStableCount ); // Use an interlocked function to do this in a thread-safe way
+
+	// A connection from outside proves the TCP port: Reachability.h
+	Network.OnIncomingConnection( &pHost );
 
 	// Setup the socket so when there is data to read or write, or it closes, the m_pWakeup event happens
 	WSAEventSelect(							// Associate the m_pWakeup event with the FD_READ, FD_WRITE, and FD_CLOSE events
@@ -473,15 +482,6 @@ BOOL CHandshakes::AcceptConnectionIPv6()
 	if ( CHandshake* pHandshake = new CHandshake( hSocket, &pHost ) )
 	{
 		Add( pHandshake );
-
-		SOCKADDR_IN6 pAddress;
-		int nSockLen = sizeof( pAddress );
-
-		if ( getsockname( hSocket, (SOCKADDR*)&pAddress, &nSockLen ) != 0 )
-			return TRUE;
-
-		Network.AcquireLocalAddress( hSocket, false, NULL, &pHost.sin6_addr );
-
 		return TRUE;
 	}
 

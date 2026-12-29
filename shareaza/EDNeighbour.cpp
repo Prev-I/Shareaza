@@ -177,7 +177,7 @@ BOOL CEDNeighbour::OnRun()
 				return FALSE;
 			}
 		}
-		else if ( Settings.eDonkey.ForceHighID && CEDPacket::IsLowID( m_nClientID ) && Network.IsStable() && ! Network.IsFirewalled() )
+		else if ( Settings.eDonkey.ForceHighID && CEDPacket::IsLowID( m_nClientID ) && ! Network.IsFirewalled( CHECK_TCP ) )
 		{
 			// We got a low ID when we should have gotten a high ID.
 			// Most likely, the user's router needs to get a few UDP packets before it opens up.

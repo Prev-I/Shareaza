@@ -1392,6 +1392,12 @@
     <ClInclude Include="PushLimit.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Reachability.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PushSchedule.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="G2HitAddress.h">
       <Filter>Header Files</Filter>
     </ClInclude>

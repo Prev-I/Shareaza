@@ -22,6 +22,7 @@
 #pragma once
 
 #include "Neighbour.h"
+#include "Reachability.h"
 
 class CPacket;
 class CG2Packet;
@@ -83,6 +84,7 @@ protected:
 	DWORD				m_tLastRelayPingOut;	// Time when /PI/UDP packet sent
 	DWORD				m_nCountRelayPingIn;	// Number of /PI/UDP packets recievied
 	DWORD				m_nCountRelayPingOut;	// Number of /PI/UDP packets sent
+	Reachability::RelayRound m_oRelayRound;	// The relayed pings of this connection's current round
 	DWORD				m_tLastRelayedPingIn;	// Time when /PI/RELAY/UDP packet recievied
 	DWORD				m_tLastRelayedPingOut;	// Time when /PI/RELAY/UDP packet sent
 	DWORD				m_nCountRelayedPingIn;	// Number of /PI/RELAY/UDP packets recievied

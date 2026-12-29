@@ -32,6 +32,7 @@
 #include "DownloadTransferED2K.h"
 #include "DownloadTransferBT.h"
 #include "Network.h"
+#include "PushSchedule.h"
 #include "Neighbours.h"
 #include "EDClient.h"
 
@@ -272,6 +273,15 @@ BOOL CDownloadWithTransfers::StartNewTransfer(DWORD tNow)
 	BOOL bConnected = Network.IsConnected();
 	CDownloadSource* pConnectHead = NULL;
 
+	// What is known of the TCP port, for push-only sources of each address family
+	PushSchedule::Port oPort4;
+	oPort4.bStable = Network.GetStableTime() >= 15;
+	oPort4.bAuto = Settings.Connection.FirewallState == CONNECTION_AUTO;
+	oPort4.bListening = Network.IsListening();
+	oPort4.bOpen = ! Network.IsFirewalled( CHECK_TCP );
+	PushSchedule::Port oPort6 = oPort4;
+	oPort6.bOpen = ! Network.IsFirewalled( CHECK_TCP6 );
+
 	// If BT preferencing is on, check them first
 	if ( static_cast< CDownloadWithTorrent* >( this )->IsTorrent() &&
 		( Settings.BitTorrent.PreferenceBTSources ) )
@@ -326,19 +336,24 @@ BOOL CDownloadWithTransfers::StartNewTransfer(DWORD tNow)
 				}
 			}
 		}
-		else if ( Network.GetStableTime() >= 15 )
+		else
 		{
-			if ( pSource->m_tAttempt == 0 )
+			const PushSchedule::Scan nScan = PushSchedule::ScanSource(
+				pSource->IsIPv6Source() ? oPort6 : oPort4, pSource->m_nFailures, pSource->m_tAttempt, tNow );
+			if ( nScan == PushSchedule::ScanPush &&
+				 pSource->CanInitiate( bConnected, FALSE, Settings.Downloads.AllowUnlimitedFirstAttempt ) )
 			{
-				if ( pSource->CanInitiate( bConnected, FALSE, Settings.Downloads.AllowUnlimitedFirstAttempt ) )
-				{
-					pConnectHead = pSource;
-					break;
-				}
+				pConnectHead = pSource;
+				break;
 			}
-			else if ( pSource->m_tAttempt <= tNow )
+			else if ( nScan == PushSchedule::ScanRemove )
 			{
 				pSource->Remove( TRUE, FALSE );
+			}
+			else if ( nScan == PushSchedule::ScanKeepForProof )
+			{
+				++pSource->m_nFailures;
+				pSource->m_tAttempt = 0;
 			}
 		}
 	}
@@ -348,20 +363,23 @@ BOOL CDownloadWithTransfers::StartNewTransfer(DWORD tNow)
 		if ( pConnectHead->m_bPushOnly &&
 			pConnectHead->m_nProtocol != PROTOCOL_ED2K )
 		{
-			if ( ( pConnectHead->IsIPv6Source() ? 
-					! Network.IsFirewalled( CHECK_TCP6 ): 
-					! Network.IsFirewalled( CHECK_TCP ) ) 
-				   && pConnectHead->PushRequest() )
-			{
+			const PushSchedule::Port& oPort = pConnectHead->IsIPv6Source() ? oPort6 : oPort4;
+			if ( PushSchedule::MayPush( oPort ) && pConnectHead->PushRequest() )
 				return TRUE;
-			}
-			else if ( ! Settings.Downloads.NeverDrop )
+
+			switch ( PushSchedule::OnUnsent( oPort,
+				pConnectHead->m_nProtocol == PROTOCOL_DC || pConnectHead->m_nProtocol == PROTOCOL_BT,
+				Settings.Downloads.NeverDrop ) )
 			{
+			case PushSchedule::UnsentKeepForProof:
+				++pConnectHead->m_nFailures;
+				break;
+			case PushSchedule::UnsentRemove:
 				pConnectHead->Remove( TRUE, FALSE );
-			}
-			else
-			{
+				break;
+			case PushSchedule::UnsentResort:
 				SortSource( pConnectHead, FALSE );
+				break;
 			}
 		}
 		else

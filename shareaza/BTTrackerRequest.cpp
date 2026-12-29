@@ -743,9 +743,6 @@ void CBTTrackerRequest::ProcessUDP()
 
 BOOL CBTTrackerRequest::OnConnect(CBTTrackerPacket* pPacket)
 {
-	// Assume UDP is stable
-	Datagrams.SetStable();
-
 	m_nConnectionID = pPacket->m_nConnectionID = pPacket->ReadInt64();
 
 	if ( CBTTrackerPacket* pResponse = CBTTrackerPacket::New(
