@@ -29,6 +29,7 @@
 #include "G2Packet.h"
 #include "GProfile.h"
 #include "Handshakes.h"
+#include "PushLimit.h"
 #include "HostCache.h"
 #include "HubHorizon.h"
 #include "Library.h"
@@ -1649,6 +1650,9 @@ bool CG2Neighbour::OnPush(CG2Packet* pPacket)
 	if ( !pPacket->m_bCompound )
 		return true;
 
+	Hashes::Guid oTo;
+	const bool bAddressed = pPacket->GetTo( oTo ) && validAndEqual( oTo, Hashes::Guid( MyProfile.oGUID ) );
+
 	DWORD nLength = pPacket->GetRemaining(); 
 
 	// Check if packet is too small
@@ -1661,7 +1665,7 @@ bool CG2Neighbour::OnPush(CG2Packet* pPacket)
 		++m_nDropCount;
 		return true;
 	}
-	
+
 	// 6 = IPv4Host, 18 = IPv6Host, 6 + 18 = IPv4Host + IPv6Host 
 	
 	BOOL bConnected = FALSE;
@@ -1683,9 +1687,11 @@ bool CG2Neighbour::OnPush(CG2Packet* pPacket)
 
 		// Check that remote client has a port number, isn't firewalled or using a
 		// reserved address
-		if ( !nPort
-			|| Network.IsFirewalledAddress( (IN_ADDR*)&nAddress )
-			|| Network.IsReserved( (IN_ADDR*)&nAddress ) )
+		// Whether the target is acceptable: PushLimit::AcceptG2NeighbourTarget
+		if ( ! PushLimit::AcceptG2NeighbourTarget( nPort != 0,
+				Network.IsReserved( (IN_ADDR*)&nAddress ) != FALSE,
+				Network.IsFirewalledAddress( (IN_ADDR*)&nAddress ) != FALSE,
+				bAddressed ) )
 		{
 			// Can't push open a connection, ignore packet and return that it was
 			// handled
@@ -1718,9 +1724,12 @@ bool CG2Neighbour::OnPush(CG2Packet* pPacket)
 
 		// Check that remote client has a port number, isn't firewalled or using a
 		// reserved address
-		if ( !nPort
-			|| Network.IsFirewalledAddress( &nAddress )
-			|| Network.IsReserved( &nAddress ) )
+		// Whether the target is acceptable: PushLimit::AcceptG2NeighbourTarget
+		if ( ! PushLimit::AcceptG2NeighbourTarget( nPort != 0,
+				Network.IsReserved( &nAddress ) != FALSE,
+				Network.IsFirewalledAddress( &nAddress ) != FALSE,
+				bAddressed ) ||
+			 ! PushLimit::AcceptTargetV6( nAddress.u.Byte, Settings.Connection.IgnoreLocalIP != FALSE ) )
 		{
 			// Can't push open a connection, ignore packet and return that it was
 			// handled

@@ -38,6 +38,7 @@
 #include "Network.h"
 #include "QueryHit.h"
 #include "QueryKeys.h"
+#include "PushLimit.h"
 #include "QuerySearch.h"
 #include "SearchManager.h"
 #include "Security.h"
@@ -1235,6 +1236,9 @@ BOOL CG2Packet::OnQueryKeyAnswer(const SOCKADDR_IN* pHost)
 
 BOOL CG2Packet::OnPush(const SOCKADDR* pHost)
 {
+	Hashes::Guid oTo;
+	const bool bAddressed = GetTo( oTo ) && validAndEqual( oTo, Hashes::Guid( MyProfile.oGUID ) );
+
 	DWORD nLength = GetRemaining();
 
 	if ( ! SkipCompound( nLength, 6 ) )
@@ -1252,15 +1256,19 @@ BOOL CG2Packet::OnPush(const SOCKADDR* pHost)
 		DWORD nAddress	= ReadLongLE();
 		WORD nPort		= ReadShortBE();
 
-		if ( !nPort || Network.IsReserved( (IN_ADDR*) &nAddress ) ||
-			 Security.IsDenied( (IN_ADDR*)&nAddress ) ||
-			 Network.IsFirewalledAddress( (IN_ADDR*)&nAddress ) )
+		// Whether the target is acceptable: PushLimit::AcceptG2DatagramTarget
+		if ( ! PushLimit::AcceptG2DatagramTarget( nPort != 0,
+				Network.IsReserved( (IN_ADDR*)&nAddress ) != FALSE,
+				Network.IsFirewalledAddress( (IN_ADDR*)&nAddress ) != FALSE,
+				pHost->sa_family == AF_INET && nAddress == ( (const SOCKADDR_IN*)pHost )->sin_addr.s_addr,
+				bAddressed ) ||
+			 Security.IsDenied( (IN_ADDR*)&nAddress ) )
 		{
 			Statistics.Current.Gnutella2.Dropped++;
 			return TRUE;
 		}
 
-		bConnected = Handshakes.PushTo( (IN_ADDR*)&nAddress, nPort );
+		bConnected = Handshakes.PushTo( (IN_ADDR*)&nAddress, nPort, 0, TRUE );
 	}
 	
 	if ( nLength == 18 || nLength == 6 + 18 )
@@ -1269,16 +1277,21 @@ BOOL CG2Packet::OnPush(const SOCKADDR* pHost)
 		Read( &nAddress, sizeof( IN6_ADDR ) );
 		WORD nPort		= ReadShortBE();
 
-		if ( !nPort || Network.IsReserved( &nAddress ) || 
-			 Security.IsDenied( &nAddress ) ||
-			 Network.IsFirewalledAddress( &nAddress ) )
+		// Whether the target is acceptable: PushLimit::AcceptG2DatagramTarget
+		if ( ! PushLimit::AcceptG2DatagramTarget( nPort != 0,
+				Network.IsReserved( &nAddress ) != FALSE,
+				Network.IsFirewalledAddress( &nAddress ) != FALSE,
+				pHost->sa_family == AF_INET6 && IN6_ADDR_EQUAL( &nAddress, &( (const SOCKADDR_IN6*)pHost )->sin6_addr ),
+				bAddressed ) ||
+			 ! PushLimit::AcceptTargetV6( nAddress.u.Byte, Settings.Connection.IgnoreLocalIP != FALSE ) ||
+			 Security.IsDenied( &nAddress ) )
 		{
 			Statistics.Current.Gnutella2.Dropped++;
 			return TRUE;
 		}
 
 		if ( !bConnected )
-			Handshakes.PushTo( &nAddress, nPort );
+			Handshakes.PushTo( &nAddress, nPort, 0, TRUE );
 	}
 
 	return TRUE;
