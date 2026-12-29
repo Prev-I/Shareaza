@@ -663,6 +663,9 @@ bool CQueryHashTable::OnReset(CPacket* pPacket)
 	if ( ! QueryHash::TableBits( nHashSize, nBits ) )
 		return false;
 
+	if ( ! m_oBudget.Charge( QueryHash::ResetSlots( m_pHash ? m_nHash : 0, nHashSize ), GetTickCount() / 1000 ) )
+		return false;
+
 	const bool bGrouped = ( m_pGroup != NULL );
 	if ( bGrouped )
 		QueryHashMaster.Remove( this );
@@ -735,6 +738,9 @@ bool CQueryHashTable::OnPatch(CPacket* pPacket)
 
 	if ( nSequence < nMaximum )
 		return true;
+
+	if ( ! m_oBudget.Charge( QueryHash::PatchSlots( m_nHash ), GetTickCount() / 1000 ) )
+		return false;
 
 	if ( nCompression == 1 )
 	{

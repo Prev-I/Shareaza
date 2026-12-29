@@ -126,8 +126,77 @@ static void TestMaxPatchBytes()
 	CheckTrue( QueryHash::MaxPatchBytes( 32 ) >= 45, "a patch of 32 bytes that does not compress" );
 }
 
+static void TestUpdateSlots()
+{
+	CheckTrue( QueryHash::PatchSlots( 1048576 ) == 1048576, "a patch counts its table" );
+	CheckTrue( QueryHash::PatchSlots( 64 ) == 65536, "the smallest count of a patch" );
+	CheckTrue( QueryHash::ResetSlots( 0, 1048576 ) == 1048576, "a first reset counts the new table" );
+	CheckTrue( QueryHash::ResetSlots( 1048576, 65536 ) == 1048576, "a reset to a smaller table counts the old one" );
+	CheckTrue( QueryHash::ResetSlots( 65536, 1048576 ) == 1048576, "a reset to a larger table counts the new one" );
+	CheckTrue( QueryHash::ResetSlots( 0, 64 ) == 65536, "the smallest count of a reset" );
+}
+
+const uint32_t kLargest = 16777216;
+
+// WireShare sends at most one update a minute, and Shareaza's updates can be 30 seconds
+// apart. A new connection starts with a reset and a patch.
+static bool TakesUpdates(uint32_t nSlots, uint32_t nInterval)
+{
+	QueryHash::UpdateBudget oBudget;
+	uint32_t tNow = 1000;
+	bool bAll = oBudget.Charge( QueryHash::ResetSlots( 0, nSlots ), tNow );
+	for ( const uint32_t tEnd = tNow + 24 * 60 * 60 ; tNow < tEnd ; tNow += nInterval )
+		bAll = oBudget.Charge( QueryHash::PatchSlots( nSlots ), tNow ) && bAll;
+	return bAll;
+}
+
+static void TestBudgetOfARegularNeighbour()
+{
+	const uint32_t pSizes[] = { 65536, 1048576, 2097152, 8388608 };
+	for ( uint32_t nSlots : pSizes )
+		CheckTrue( TakesUpdates( nSlots, 30 ), "an update every 30 seconds for a day" );
+	CheckTrue( TakesUpdates( kLargest, 60 ), "an update a minute for a day" );
+}
+
+static void TestBudgetLimits()
+{
+	{
+		QueryHash::UpdateBudget oBudget;
+		bool bAll = true;
+		for ( int i = 0 ; i < 4 ; ++i )
+			bAll = oBudget.Charge( kLargest, 1000 ) && bAll;
+		CheckTrue( bAll, "the budget holds four of the largest table" );
+		CheckTrue( ! oBudget.Charge( kLargest, 1000 ), "the budget is used up" );
+		CheckTrue( ! oBudget.Charge( kLargest, 1031 ), "31 seconds do not fill one more" );
+		CheckTrue( oBudget.Charge( kLargest, 1032 ), "32 seconds fill one more" );
+		CheckTrue( ! oBudget.Charge( 65536, 1032 ), "the budget is used up again" );
+	}
+	{
+		QueryHash::UpdateBudget oBudget;
+		int nTaken = 0;
+		oBudget.Charge( 65536, 1000 );
+		while ( nTaken < 10 && oBudget.Charge( kLargest, 1000000 ) )
+			++nTaken;
+		CheckTrue( nTaken == 4, "a long pause does not raise the budget" );
+	}
+}
+
+static void TestBudgetClock()
+{
+	QueryHash::UpdateBudget oBudget;
+	for ( int i = 0 ; i < 4 ; ++i )
+		oBudget.Charge( kLargest, 0xFFFFFFF0u );
+	CheckTrue( ! oBudget.Charge( kLargest, 0xFFFFFFFFu ), "15 seconds later, before the clock wraps" );
+	CheckTrue( oBudget.Charge( kLargest, 0x00000010u ), "32 seconds later, after the clock wraps" );
+	CheckTrue( oBudget.Charge( kLargest, 5 ), "a clock that goes back fills the budget" );
+}
+
 int main()
 {
+	TestUpdateSlots();
+	TestBudgetOfARegularNeighbour();
+	TestBudgetLimits();
+	TestBudgetClock();
 	TestPatchParts();
 	TestMaxPatchBytes();
 

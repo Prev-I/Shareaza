@@ -52,6 +52,7 @@ public:
 	CQueryHashGroup*	m_pGroup;
 protected:
 	QueryHash::PatchParts	m_oParts;	// The patch that OnPatch is receiving
+	QueryHash::UpdateBudget	m_oBudget;	// For the updates that OnReset and OnPatch apply
 
 public:
 	// Split phrase to keywords

@@ -19,8 +19,8 @@
 // Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
 //
 
-// Rules of query routing tables: the QRP word hash, on UTF-16 units, the table size, and
-// the parts of a table patch.
+// Rules of query routing tables: the QRP word hash, on UTF-16 units, the table size,
+// the parts of a table patch, and the budget for table updates.
 // Header-only and free of MFC, so tests/query-hash/ can build it with any compiler.
 
 #pragma once
@@ -80,7 +80,7 @@ public:
 		if ( nPart > 1 && ( nPart != m_nLast + 1 || nTotal != m_nTotal ) )
 			return false;
 
-		m_nLast = nPart < nTotal ? nPart : 0;
+		m_nLast = static_cast< uint8_t >( nPart < nTotal ? nPart : 0 );
 		m_nTotal = nTotal;
 		return true;
 	}
@@ -103,5 +103,48 @@ inline uint32_t MaxPatchBytes(uint32_t nExpected)
 {
 	return nExpected + nExpected / 8 + 1024;
 }
+
+// The budget counts table slots. An update counts for at least kMinSlots of them.
+const uint32_t kMinSlots = 1u << 16;
+
+inline uint32_t PatchSlots(uint32_t nSlots)
+{
+	return nSlots > kMinSlots ? nSlots : kMinSlots;
+}
+
+// A reset counts for the larger of the old and the new table.
+inline uint32_t ResetSlots(uint32_t nOldSlots, uint32_t nNewSlots)
+{
+	return PatchSlots( nOldSlots > nNewSlots ? nOldSlots : nNewSlots );
+}
+
+const uint64_t kBurst = 4ull << kMaxTableBits;				// Four updates of the largest table
+const uint64_t kPerSecond = 1ull << ( kMaxTableBits - 5 );	// One more every 32 seconds
+
+// The budget for table updates. Times are seconds on a clock that
+// may wrap; a clock that goes back fills the budget again.
+class UpdateBudget
+{
+public:
+	UpdateBudget() : m_nLeft( kBurst ), m_tLast( 0 ) {}
+
+	// Whether the budget covers nSlots at tNow. If it does not, nothing is taken.
+	bool Charge(uint32_t nSlots, uint32_t tNow)
+	{
+		m_nLeft += uint32_t( tNow - m_tLast ) * kPerSecond;
+		if ( m_nLeft > kBurst )
+			m_nLeft = kBurst;
+		m_tLast = tNow;
+
+		if ( nSlots > m_nLeft )
+			return false;
+		m_nLeft -= nSlots;
+		return true;
+	}
+
+private:
+	uint64_t m_nLeft;
+	uint32_t m_tLast;
+};
 
 }
