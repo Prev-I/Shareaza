@@ -43,6 +43,7 @@ Most tests are one C++ file that compiles client headers with g++ and runs.
 |---|---|---|---|---|
 | `bzip-bound` | C++14 | yes | links the bundled bzip2, built with ASan and UBSan | `bzip-bound-test.yml` |
 | `cobs` | C++14 | yes | | `cobs-test.yml` |
+| `collection-kind` | C++14 | yes | | `collection-kind-test.yml` |
 | `diagnostics` | C++14 | no | one binary per `tests/diagnostics/test_*.cpp` | `diagnostics-test.yml` |
 | `discovery-count` | C++14 | yes | reads the shipped `Data/DefaultServices.dat` | `discovery-count-test.yml` |
 | `g1-extension` | C++14 | yes | built with ASan and UBSan | `g1-extension-test.yml` |

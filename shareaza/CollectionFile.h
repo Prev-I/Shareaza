@@ -21,6 +21,7 @@
 
 #pragma once
 
+#include "CollectionKind.h"
 #include "ShareazaFile.h"
 
 class CZIPFile;
@@ -80,7 +81,7 @@ protected:
 	BOOL		LoadEMule(LPCTSTR pszFile);		// Load binary eMule collection
 	BOOL		LoadDC(LPCTSTR pszFile);		// Load DC++ file listing
 	void		LoadDC(CXMLElement* pRoot);		// Load DC++ file listing
-	BOOL		LoadText(LPCTSTR pszFile);		// Load simple text file with links
+	BOOL		LoadText(LPCTSTR pszFile, CollectionKind::Kind nKind);	// Load simple text file with links
 	static CXMLElement* CloneMetadata(CXMLElement* pMetadata);
 
 // Attributes
