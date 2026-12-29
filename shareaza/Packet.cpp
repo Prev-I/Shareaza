@@ -323,21 +323,9 @@ BYTE* CPacket::WriteGetPointer(DWORD nLength, DWORD nOffset)
 	// If the caller didn't specify an nOffset, the method's default is -1, make nOffset the end of the packet
 	if ( nOffset == 0xFFFFFFFF ) nOffset = m_nLength;
 
-	// If adding nLength would go beyond the buffer, we need to make it bigger
-	if ( m_nLength + nLength > m_nBuffer )
-	{
-		// Increase the size of the buffer by the needed length, or 128 bytes, whichever is bigger
-		m_nBuffer += max( nLength, PACKET_GROW );		// Packet grow is 128 bytes
-		LPBYTE pNew = new BYTE[ m_nBuffer ];			// Allocate a new buffer of that size
-		if ( pNew == NULL )
-			return NULL;
-		if ( m_pBuffer )
-		{
-			CopyMemory( pNew, m_pBuffer, m_nLength );	// Copy all the memory of the old buffer into the new bigger one
-			delete [] m_pBuffer;						// Free the old buffer
-		}
-		m_pBuffer = pNew;								// Point this packet object at its new, bigger buffer
-	}
+	// Make the buffer big enough to hold nLength more bytes, growing it if needed
+	if ( ! Ensure( nLength ) )
+		return NULL;
 
 	// If the offset isn't at the very end of the buffer
 	if ( nOffset != m_nLength )

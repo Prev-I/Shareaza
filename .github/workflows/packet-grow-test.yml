@@ -1,0 +1,34 @@
+name: Packet grow test
+
+on:
+    pull_request:
+      paths:
+        - shareaza/PacketGrow.h
+        - tests/packet-grow/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/packet-grow-test.yml
+    push:
+      branches:
+        - main
+      paths:
+        - shareaza/PacketGrow.h
+        - tests/packet-grow/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/packet-grow-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    packet-grow:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Build and run the packet-grow test
+            run: bash tests/run.sh packet-grow

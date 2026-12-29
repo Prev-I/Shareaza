@@ -24,6 +24,8 @@
 
 #pragma once
 
+#include "PacketGrow.h"
+
 // When the allocated block of memory needs to be bigger, make it 128 bytes bigger
 const DWORD PACKET_GROW = 128u;
 
@@ -280,12 +282,16 @@ public:
 	// Ensures the allocated block of memory is big enough for them, making it bigger if necessary
 	inline BOOL Ensure(DWORD nLength)
 	{
+		// Find the size the buffer needs: if it must grow, by the requested amount or the packet grow size of 128 bytes, whichever is bigger
+		uint32_t nBuffer;
+		if ( ! PacketGrow::NewSize( m_nLength, m_nBuffer, nLength, PACKET_GROW, nBuffer ) )
+			return FALSE;
+
 		// If the buffer isn't big enough to hold that many more new bytes
-		if ( m_nLength + nLength > m_nBuffer )
+		if ( nBuffer != m_nBuffer )
 		{
 			// Switch to a new bigger one
-			m_nBuffer += max( nLength, PACKET_GROW );	// Size the buffer larger by the requested amount, or the packet grow size of 128 bytes
-			LPBYTE pNew = new (std::nothrow) BYTE[ m_nBuffer ];		// Allocate a new block of memory of that size
+			LPBYTE pNew = new (std::nothrow) BYTE[ nBuffer ];		// Allocate a new block of memory of that size
 			if ( pNew == NULL )							// Check for out of memory error
 				return FALSE;
 			if ( m_pBuffer )
@@ -294,6 +300,7 @@ public:
 				delete [] m_pBuffer;						// If there is an old buffer, free it
 			}
 			m_pBuffer = pNew;							// Point the packet object's member variable pointer at the new buffer
+			m_nBuffer = nBuffer;						// Record its size now that it exists
 		}
 		return TRUE;
 	}
@@ -302,21 +309,9 @@ public:
 	// Adds them to the end of the buffer
 	inline BOOL Write(LPCVOID pData, DWORD nLength)
 	{
-		// If the allocated block of memory doesn't have enough extra space to hold the new data
-		if ( m_nLength + nLength > m_nBuffer )
-		{
-			// Make it bigger
-			m_nBuffer += max( nLength, PACKET_GROW );	// Calculate the new size to be nLength or 128 bytes bigger
-			LPBYTE pNew = new (std::nothrow) BYTE[ m_nBuffer ];		// Allocate a new buffer of that size
-			if ( pNew == NULL )							// Check for out of memory error
-				return FALSE;
-			if ( m_pBuffer )
-			{
-				CopyMemory( pNew, m_pBuffer, m_nLength );	// Copy the data from the old buffer to the new one
-				delete [] m_pBuffer;						// Delete the old buffer
-			}
-			m_pBuffer = pNew;							// Point m_pBuffer at the new, bigger buffer
-		}
+		// Make the allocated block of memory big enough to hold the new data
+		if ( ! Ensure( nLength ) )
+			return FALSE;
 
 		// Add the given data to the end of the packet
 		if ( nLength && pData )
