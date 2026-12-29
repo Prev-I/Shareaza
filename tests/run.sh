@@ -14,7 +14,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 TESTS=(
-	bzip-bound cobs collection-kind connect-back diagnostics discovery-count external-address g1-extension g1-guess g1-header g1-search g1-trace
+	bzip-bound cobs collection-kind connect-back diagnostics discovery-count discovery-pace external-address g1-extension g1-guess g1-header g1-search g1-trace
 	g1-udp-intake g2-addressed g2-hit-address g2-hit-name g2-hit-urn g2-query-ack g2-udp-intake ggep-read host-cache-load inflate-bound ip-lists job-queue
 	neighbour-broadcast packet-grow panel-display push-limit push-schedule query-hash query-relay reachability receive-budget release-notes source-network
 	source-time string-search thread-slot version-check web-address xml-char geoip encoding lang-po packaging g1-bench registry docs wiring
@@ -41,6 +41,7 @@ test_collection-kind() { cxx c++14 trap tests/collection-kind/test_collection_ki
 test_connect-back()   { cxx c++14 trap tests/connect-back/test_connect_back.cpp; }
 # Reads Data/DefaultServices.dat from the repository root, where this script runs.
 test_discovery-count() { cxx c++14 trap tests/discovery-count/test_discovery_count.cpp; }
+test_discovery-pace() { cxx c++14 trap tests/discovery-pace/test_discovery_pace.cpp; }
 test_external-address() { cxx c++14 trap tests/external-address/test_external_address.cpp; }
 # Built with ASan and UBSan, which report a read past the end of the extension.
 test_g1-extension() {

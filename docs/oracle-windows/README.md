@@ -130,7 +130,12 @@ explorer.exe "$env:ProgramFiles\Shareaza\Shareaza.exe"     # starts it as you, n
 - **It only queries when it runs short of hosts.** A G2 query goes out only while the client knows
   25 hosts or fewer (`HostCache`, `EnoughServers`). A leaf that learns hosts from its hubs may
   never query again.
-- **There is a floor between queries.** By default it never queries the same cache more often
+- **A leaf that keeps a hub queries rarely.** In the fork's releases after 2.8.0.0, once it has had
+  a hub for 5 minutes it makes at most one query every 3 hours, counting all the caches together.
+  With a hub, a query that fails is followed by the next one sooner: 1 minute after it started,
+  and twice as long at each further failure, up to 3 hours. When the client loses its last hub,
+  neither wait applies (`DiscoveryPace.h`). The official 2.7.10.2 does not do this.
+- **There is a limit for each cache.** By default it never queries the same cache more often
   than every 30 minutes (`Discovery\AccessPeriod`). A cache can change that for itself with an
   `I|access|period|<seconds>` line in its reply.
 - **To force one,** right-click `gwc-edge.net` in the Discovery window and choose **Query Now**.

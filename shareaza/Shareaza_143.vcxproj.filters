@@ -1275,6 +1275,9 @@
     <ClInclude Include="DiscoveryCount.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="DiscoveryPace.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="DiscoveryServices.h">
       <Filter>Header Files</Filter>
     </ClInclude>
