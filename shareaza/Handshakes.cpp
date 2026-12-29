@@ -275,6 +275,25 @@ BOOL CHandshakes::PushTo(IN6_ADDR* pAddress, WORD nPort, DWORD nIndex, BOOL bDat
 	return FALSE;
 }
 
+BOOL CHandshakes::ConnectBackTo(IN_ADDR* pAddress, WORD nPort)
+{
+	if ( ! AdmitPush( PushLimit::AddressV4( pAddress ), nPort, FALSE ) )
+		return FALSE;
+
+	if ( CHandshake* pHandshake = new CHandshake() )
+	{
+		if ( pHandshake->AnswerConnectBack( pAddress, nPort ) )
+		{
+			Add( pHandshake );
+			return TRUE;
+		}
+
+		delete pHandshake;
+	}
+
+	return FALSE;
+}
+
 //////////////////////////////////////////////////////////////////////
 // CHandshakes push limits
 

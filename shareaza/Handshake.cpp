@@ -55,6 +55,7 @@ static char THIS_FILE[]=__FILE__;
 CHandshake::CHandshake()
 	: m_bPushing( FALSE )
 	, m_nIndex	( 0 )
+	, m_bAnswerConnectBack( FALSE )
 {
 	// Set pointers so the input and output bandwidth limits are read from the DWORD in settings
 	m_mInput.pLimit = m_mOutput.pLimit = &Settings.Bandwidth.Request;
@@ -66,6 +67,7 @@ CHandshake::CHandshake()
 CHandshake::CHandshake(SOCKET hSocket, SOCKADDR_IN* pHost)
 	: m_bPushing( FALSE )
 	, m_nIndex	( 0 )
+	, m_bAnswerConnectBack( FALSE )
 {
 	// Call CConnection::AcceptFrom to setup this object with the socket and
 	AcceptFrom( hSocket, pHost );
@@ -80,6 +82,7 @@ CHandshake::CHandshake(SOCKET hSocket, SOCKADDR_IN* pHost)
 CHandshake::CHandshake(SOCKET hSocket, SOCKADDR_IN6* pHost)
 	: m_bPushing( FALSE )
 	, m_nIndex	( 0 )
+	, m_bAnswerConnectBack( FALSE )
 {
 	// Call CConnection::AcceptFrom to setup this object with the socket and
 	AcceptFrom( hSocket, pHost );
@@ -101,6 +104,7 @@ CHandshake::CHandshake(CHandshake* pCopy)
 	// Then, copy across the CHandshake member variables, since AttachTo just does the CConnection ones
 	m_bPushing		= pCopy->m_bPushing;	// Copy in whether or not we connected to the remote computer as part of a push
 	m_nIndex		= pCopy->m_nIndex;		// Copy across the handshake index (do)
+	m_bAnswerConnectBack	= pCopy->m_bAnswerConnectBack;
 
 	// Set pointers so the input and output bandwidth limits are read from the DWORD in settings
 	m_mInput.pLimit = m_mOutput.pLimit = &Settings.Bandwidth.Request;
@@ -170,6 +174,19 @@ BOOL CHandshake::Push(IN6_ADDR* pAddress, WORD nPort, DWORD nIndex)
 	return TRUE;
 }
 
+BOOL CHandshake::AnswerConnectBack(IN_ADDR* pAddress, WORD nPort)
+{
+	if ( ! ConnectTo( pAddress, nPort ) )
+		return FALSE;
+
+	WSAEventSelect( m_hSocket, Handshakes.GetWakeupEvent(), FD_CONNECT | FD_READ | FD_WRITE | FD_CLOSE );
+
+	m_bAnswerConnectBack	= TRUE;
+	m_tConnected	= GetTickCount();
+
+	return TRUE;
+}
+
 //////////////////////////////////////////////////////////////////////
 // CHandshake run event
 
@@ -182,7 +199,7 @@ BOOL CHandshake::OnRun()
 	{
 		// Report this, and return false
 		theApp.Message( MSG_ERROR, IDS_HANDSHAKE_TIMEOUT, (LPCTSTR)m_sAddress );
-		if ( m_bPushing )
+		if ( m_bPushing || m_bAnswerConnectBack )
 			OnPushFailed();
 		return FALSE;
 	}
@@ -198,6 +215,16 @@ BOOL CHandshake::OnRun()
 BOOL CHandshake::OnConnected()
 {
 	CConnection::OnConnected();
+
+	if ( m_bAnswerConnectBack )
+	{
+		// A handshake has no bandwidth limit, so the two bytes leave at once unless the socket failed
+		Write( "\n\n", 2 );
+		OnWrite();
+		if ( GetOutputLength() == 0 )
+			theApp.Message( MSG_DEBUG, _T("Answered a Gnutella TCP connect-back request from %s."), (LPCTSTR)m_sAddress );
+		return FALSE;	// Done: CHandshakes closes the connection
+	}
 
 	// copy Profile's GUID
 	Hashes::Guid oID( MyProfile.oGUID );
@@ -226,6 +253,9 @@ BOOL CHandshake::OnConnected()
 // If we connected to the remote computer as part of a push, record that we couldn't connect to do the upload
 void CHandshake::OnDropped()
 {
+	if ( m_bAnswerConnectBack && ! m_bConnected )
+		OnPushFailed();
+
 	// If we connected to the remote computer as part of a push
 	if ( m_bPushing )
 	{
@@ -285,6 +315,14 @@ BOOL CHandshake::OnRead()
 		return DCClients.OnAccept( this );
 	}
 
+	// A TLS handshake on an accepted connection, which this client does not accept: close without
+	// an error
+	if ( ! m_bInitiated && PeekAt( 0 ) == 0x16 && PeekAt( 1 ) == 0x03 )
+	{
+		theApp.Message( MSG_DEBUG, _T("Closed a TLS connection from %s."), (LPCTSTR)m_sAddress );
+		return FALSE;
+	}
+
 	// With eDonkey2000 and BitTorrent out of the way, now we can look for text-based handshakes
 
 	// Read the first header line
@@ -332,6 +370,11 @@ BOOL CHandshake::OnRead()
 	{
 		// Gnutella giv
 		return OnAcceptGive();
+	}
+	else if ( ! m_bInitiated && StartsWith( _P("CONNECT BACK") ) )
+	{
+		// The answer to a Gnutella TCP connect-back request: the connection itself was the test
+		return FALSE;
 	}
 	else
 	{

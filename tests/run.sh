@@ -14,10 +14,10 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 TESTS=(
-	bzip-bound cobs collection-kind diagnostics discovery-count g1-extension g1-guess g1-search g1-trace g1-udp-intake g2-hit-address ggep-read
-	host-cache-load inflate-bound ip-lists job-queue neighbour-broadcast packet-grow push-limit push-schedule query-hash reachability
-	receive-budget release-notes source-network string-search thread-slot version-check xml-char geoip encoding lang-po packaging g1-bench
-	registry docs
+	bzip-bound cobs collection-kind connect-back diagnostics discovery-count g1-extension g1-guess g1-search g1-trace g1-udp-intake
+	g2-hit-address ggep-read host-cache-load inflate-bound ip-lists job-queue neighbour-broadcast packet-grow push-limit push-schedule
+	query-hash reachability receive-budget release-notes source-network string-search thread-slot version-check xml-char geoip encoding lang-po
+	packaging g1-bench registry docs
 )
 
 BIN="$(mktemp -d)"
@@ -38,6 +38,7 @@ cxx() {
 
 test_cobs()           { cxx c++14 trap tests/cobs/test_cobs.cpp; }
 test_collection-kind() { cxx c++14 trap tests/collection-kind/test_collection_kind.cpp; }
+test_connect-back()   { cxx c++14 trap tests/connect-back/test_connect_back.cpp; }
 # Reads Data/DefaultServices.dat from the repository root, where this script runs.
 test_discovery-count() { cxx c++14 trap tests/discovery-count/test_discovery_count.cpp; }
 # Built with ASan and UBSan, which report a read past the end of the extension.

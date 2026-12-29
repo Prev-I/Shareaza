@@ -1398,6 +1398,9 @@
     <ClInclude Include="PushSchedule.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="ConnectBack.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="G2HitAddress.h">
       <Filter>Header Files</Filter>
     </ClInclude>

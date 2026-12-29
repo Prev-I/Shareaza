@@ -24,7 +24,9 @@
 
 #pragma once
 
+#include "ConnectBack.h"
 #include "Neighbour.h"
+#include "Reachability.h"
 
 class CG1Packet;
 class CG1PacketBuffer;
@@ -60,6 +62,16 @@ protected:
 
 	// A hops flow byte specific to BearShare (do)
 	BYTE  m_nHopsFlow;
+
+	// Gnutella connect-back (ConnectBack.h)
+	ConnectBack::Supported		m_oSupported;		// The vendor messages the remote computer lists
+	Reachability::RelayRound	m_oAskRoundTcp;
+	Reachability::RelayRound	m_oAskRoundUdp;
+	ConnectBack::Spacing		m_oAskTcp;
+	ConnectBack::Spacing		m_oAskUdp;
+	ConnectBack::Spacing		m_oAnswerTcp;
+	ConnectBack::Spacing		m_oAnswerUdp;
+	const uint64_t				m_nConnectBackID;	// This connection in Network's pending requests; never reused
 
 protected:
 
@@ -107,6 +119,10 @@ protected:
 
 	// Vendor specific packet
 	BOOL OnVendor(CG1Packet* pPacket);
+
+	// Gnutella connect-back: docs/design/2026-12-19-g1-connect-back-design.md
+	void AskConnectBack();
+	void OnConnectBack(const CG1Packet* pPacket);
 
 	// Push packet
 	BOOL OnPush(CG1Packet* pPacket);

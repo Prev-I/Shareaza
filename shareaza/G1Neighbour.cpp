@@ -30,6 +30,7 @@
 #include "Buffer.h"
 #include "Statistics.h"
 #include "Neighbours.h"
+#include "Datagrams.h"
 #include "Handshakes.h"
 #include "G1Neighbour.h"
 #include "G1Packet.h"
@@ -55,6 +56,8 @@
 #include "WndSearchMonitor.h"
 #include "GGEP.h"
 
+#include <atomic>
+
 // If we are compiling in debug mode, replace the text "THIS_FILE" in the code with the name of this file
 #ifdef _DEBUG
 #undef THIS_FILE
@@ -65,10 +68,18 @@ static char THIS_FILE[]=__FILE__;
 //////////////////////////////////////////////////////////////////////
 // CG1Neighbour construction
 
+static std::atomic< uint64_t > s_nConnectBackIDs( 0 );	// The last CG1Neighbour::m_nConnectBackID given
+
 // Takes a CNeighbour object to base this new CG1Neighbour object on
 // Creates a new CG1Neighbour object
+
 CG1Neighbour::CG1Neighbour(CNeighbour* pBase)
 	: CNeighbour( PROTOCOL_G1, pBase ) // First, call the CNeighbour constructor
+	, m_oAskTcp( ConnectBack::kAskSpacing )
+	, m_oAskUdp( ConnectBack::kAskSpacing )
+	, m_oAnswerTcp( ConnectBack::kAnswerSpacing )
+	, m_oAnswerUdp( ConnectBack::kAnswerSpacing )
+	, m_nConnectBackID( ++s_nConnectBackIDs )
 {
 	CLockedBuffer pOutput( GetOutput() );
 
@@ -97,29 +108,12 @@ CG1Neighbour::CG1Neighbour(CNeighbour* pBase)
 		// Create a new Gnutella packet of type G1_PACKET_VENDOR
 		CG1Packet* pVendor = CG1Packet::New( G1_PACKET_VENDOR, 1 );
 
-		// Write the bytes of the packet, text is backwards here to be sent as a group of 4 ASCII bytes in network order
+		// Vendor 0, selector 0, version 0: Messages Supported; the list is ConnectBack::SupportedList
 		pVendor->WriteLongLE( 0 );
 		pVendor->WriteShortLE( 0 );
 		pVendor->WriteShortLE( 0 );
-		pVendor->WriteShortLE( 6 );
-		pVendor->WriteLongLE( 'RAEB' ); // "BEAR" for BearShare, the bytes are backwards here to be sent in network order
-		pVendor->WriteShortLE( 0x0004 );
-		pVendor->WriteShortLE( 1 );
-		pVendor->WriteLongLE( 'RAEB' ); // "BEAR" for BearShare
-		pVendor->WriteShortLE( 0x000B );
-		pVendor->WriteShortLE( 1 );
-		pVendor->WriteLongLE( 'RAEB' ); // "BEAR" for BearShare
-		pVendor->WriteShortLE( 0x000C );
-		pVendor->WriteShortLE( 1 );
-		pVendor->WriteLongLE( 'AZAR' ); // "RAZA" for Shareaza
-		pVendor->WriteShortLE( 0x0001 );
-		pVendor->WriteShortLE( 1 );
-		pVendor->WriteLongLE( 'AZAR' ); // "RAZA" for Shareaza
-		pVendor->WriteShortLE( 0x0002 );
-		pVendor->WriteShortLE( 1 );
-		pVendor->WriteLongLE( 'AZAR' ); // "RAZA" for Shareaza
-		pVendor->WriteShortLE( 0x0003 );
-		pVendor->WriteShortLE( 1 );
+		const std::vector< uint8_t > oList( ConnectBack::SupportedList( IsIPv6Host() ) );	// Connect-back is for IPv4 only
+		pVendor->Write( oList.data(), (DWORD)oList.size() );
 
 		// Send the vendor-specific packet
 		Send( pVendor );
@@ -194,7 +188,66 @@ BOOL CG1Neighbour::OnRun()
 		SendPing();
 	}
 
+	// Ask the remote computer to test our ports, unless it is a leaf
+	if ( Settings.Gnutella1.VendorMsg && m_bVendorMsg && m_nNodeType != ntLeaf && ! IsIPv6Host() )
+		AskConnectBack();
+
 	return TRUE;
+}
+
+// Sends a TCP or UDP connect-back request when Network needs the proof and the remote computer can
+// give it. Each kind is looked at once in ConnectBack::kAskSpacing, whether it asks or not.
+void CG1Neighbour::AskConnectBack()
+{
+	const uint32_t tNow = static_cast< uint32_t >( GetTickCount64() / 1000 );
+
+	const bool bTcpDue = m_oAskTcp.Due( tNow );
+	const bool bUdpDue = m_oAskUdp.Due( tNow );
+	if ( ! bTcpDue && ! bUdpDue )
+		return;
+
+	const WORD nPort = Network.GetPort();
+	const ConnectBack::Ask oAsk = ConnectBack::AskKinds( bTcpDue, bUdpDue, nPort,
+		Network.IsListening(), Datagrams.IsValid(),
+		m_oSupported.Version( "BEAR", ConnectBack::kSelector ), m_oSupported.Version( "GTKG", ConnectBack::kSelector ) );
+	const bool bTcp = oAsk.bTcp;
+	const bool bUdp = oAsk.bUdp;
+	if ( ! bTcp && ! bUdp )
+		return;
+
+	const bool bOutside = Network.IsOutside( &m_pHost.sin_addr );
+
+	if ( bTcp )
+	{
+		m_oAskTcp.Mark( tNow );
+		if ( ConnectBack::AskNeighbour( ConnectBack::kTcp, bOutside, false ) &&
+			 Network.TakeConnectBack( m_oAskRoundTcp, true ) )
+		{
+			const std::vector< uint8_t > oBody( ConnectBack::RequestBody( ConnectBack::kTcp, nPort, NULL ) );
+			CG1Packet* pPacket = CG1Packet::New( G1_PACKET_VENDOR, 1 );
+			pPacket->Write( oBody.data(), (DWORD)oBody.size() );
+			Send( pPacket );
+		}
+	}
+
+	if ( bUdp )
+	{
+		m_oAskUdp.Mark( tNow );
+		if ( ConnectBack::AskNeighbour( ConnectBack::kUdp, bOutside, Network.IsContacted( &m_pHost.sin_addr ) ) &&
+			 Network.TakeConnectBack( m_oAskRoundUdp, false ) )
+		{
+			// The GUID is both the payload's and the message ID, so either version reads it
+			Hashes::Guid oGUID;
+			Network.CreateID( oGUID );
+			const std::vector< uint8_t > oBody( ConnectBack::RequestBody( ConnectBack::kUdp, nPort, &oGUID[ 0 ] ) );
+			CG1Packet* pPacket = CG1Packet::New( G1_PACKET_VENDOR, 1, oGUID );
+			pPacket->Write( oBody.data(), (DWORD)oBody.size() );
+
+			Network.OnConnectBackAsked( m_nConnectBackID, oGUID );
+			if ( ! Send( pPacket ) )
+				Network.OnConnectBackNotSent( m_nConnectBackID );
+		}
+	}
 }
 
 //////////////////////////////////////////////////////////////////////
@@ -868,10 +921,15 @@ BOOL CG1Neighbour::OnVendor(CG1Packet* pPacket)
 	WORD nFunction = pPacket->ReadShortLE(); // 2 bytes, function (do)
 	WORD nVersion  = pPacket->ReadShortLE(); // 2 bytes, version (do)
 
-	// If the packet has 0 for the vendor and function (do)
+	// If the packet has 0 for the vendor and function, it lists the vendor messages the remote computer supports
 	if ( nVendor == 0 && nFunction == 0 )
 	{
-		// Supported vendor messages array (do)
+		m_oSupported.Read( pPacket->m_pBuffer + 8, pPacket->m_nLength - 8 );
+
+	} // A TCP or UDP connect-back request
+	else if ( nFunction == ConnectBack::kSelector && ( nVendor == 'BEAR' || nVendor == 'GTKG' ) )
+	{
+		OnConnectBack( pPacket );
 
 	} // The packet has vendor or function numbers, and the 2 bytes of function are all 1s
 	else if ( nFunction == 0xFFFF )
@@ -1052,6 +1110,38 @@ BOOL CG1Neighbour::OnVendor(CG1Packet* pPacket)
 
 	// Always return true to stay connected to the remote computer
 	return TRUE;
+}
+
+// Answers a connect-back request from the remote computer, at the address of this connection, once
+// in ConnectBack::kAnswerSpacing per kind
+void CG1Neighbour::OnConnectBack(const CG1Packet* pPacket)
+{
+	if ( IsIPv6Host() )
+		return;
+
+	const ConnectBack::Request oRequest = ConnectBack::ReadRequest(
+		pPacket->m_pBuffer, pPacket->m_nLength, pPacket->m_nHops, &pPacket->m_oGUID[ 0 ] );
+	const uint32_t tNow = static_cast< uint32_t >( GetTickCount64() / 1000 );
+
+	if ( oRequest.nKind == ConnectBack::kTcp )
+	{
+		IN_ADDR pAddress = m_pHost.sin_addr;
+		if ( m_oAnswerTcp.Due( tNow ) && Handshakes.ConnectBackTo( &pAddress, oRequest.nPort ) )
+			m_oAnswerTcp.Mark( tNow );
+	}
+	else if ( oRequest.nKind == ConnectBack::kUdp )
+	{
+		if ( m_oAnswerUdp.Due( tNow ) && Network.AdmitConnectBackAnswer() )
+		{
+			m_oAnswerUdp.Mark( tNow );
+			SOCKADDR_IN pHost = m_pHost;
+			pHost.sin_port = htons( oRequest.nPort );
+			static_assert( sizeof( GNUTELLAPACKET ) == 23, "AnswerPing gives a whole Gnutella message header" );
+			const std::vector< uint8_t > oPing( ConnectBack::AnswerPing( oRequest.pGuid ) );
+			if ( Datagrams.Send( &pHost, CG1Packet::New( reinterpret_cast< const GNUTELLAPACKET* >( oPing.data() ) ) ) )
+				theApp.Message( MSG_DEBUG, _T("Answered a Gnutella UDP connect-back request from %s."), (LPCTSTR)m_sAddress );
+		}
+	}
 }
 
 //////////////////////////////////////////////////////////////////////

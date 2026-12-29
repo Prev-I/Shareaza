@@ -836,6 +836,7 @@
     <ClInclude Include="PushLimit.h" />
     <ClInclude Include="Reachability.h" />
     <ClInclude Include="PushSchedule.h" />
+    <ClInclude Include="ConnectBack.h" />
     <ClInclude Include="G2HitAddress.h" />
     <ClInclude Include="G2Neighbour.h" />
     <ClInclude Include="G2Packet.h" />

@@ -43,6 +43,8 @@ public:
 	BOOL PushTo(IN_ADDR* pAddress, WORD nPort, DWORD nIndex = 0, BOOL bDatagram = FALSE);
 	BOOL PushTo(IN6_ADDR* pAddress, WORD nPort, DWORD nIndex = 0, BOOL bDatagram = FALSE);
 	void OnPushFailed(const PushLimit::Address& oAddress, WORD nPort);	// A push connection failed
+	// Connect to answer a Gnutella TCP connect-back request, within PushLimit's limits
+	BOOL ConnectBackTo(IN_ADDR* pAddress, WORD nPort);
 	BOOL IsConnectedTo(const IN_ADDR* pAddress) const;				// Looks for the IP in the handshake objects list
 	BOOL IsConnectedTo(const IN6_ADDR* pAddress) const;				// Looks for the IP in the handshake objects list
 

@@ -613,6 +613,10 @@ CG1Packet* CG1Packet::NewGuessKeyPing(const Hashes::Guid& oGUID)
 
 BOOL CG1Packet::OnPing(const SOCKADDR_IN* pHost)
 {
+	// The answer to a connect-back request this client sent gets no pong
+	if ( Network.OnConnectBackPing( pHost, m_oGUID ) )
+		return TRUE;
+
 	Statistics.Current.Gnutella1.PingsReceived++;
 
 	bool bSCP = false;

@@ -25,6 +25,7 @@
 #include "Settings.h"
 #include "HangDetector.h"
 #include "G1UdpIntake.h"
+#include "ConnectBack.h"
 #include "Reachability.h"
 #include "JobQueueLimits.h"
 
@@ -109,6 +110,8 @@ protected:
 	Reachability::ContactedTable	m_oContacted;		// Hosts this client sent datagrams to
 	IN_ADDR							m_pIncoming[ 8 ];	// IPv4 hosts that connected, to check on the network thread
 	size_t							m_nIncoming;
+	ConnectBack::Pending			m_oConnectBack;		// Gnutella UDP connect-back requests sent, IPv4
+	ConnectBack::UdpAnswers			m_oConnectBackAnswers;	// Gnutella UDP connect-back answers sent
 	static uint32_t	ReachabilityNow();				// Seconds for Reachability.h, from GetTickCount64
 	void			RefreshOwnAddresses();			// Reads m_pOwnAddresses again when 30 s old; needs m_pSection
 
@@ -289,6 +292,13 @@ public:
 	void		CheckIncomingConnections();				// needs m_pSection
 	void		ClearUdpReachability();
 	void		ClearTcpReachability();
+	// Gnutella connect-back: docs/design/2026-12-19-g1-connect-back-design.md. IPv4 only.
+	bool		TakeConnectBack(Reachability::RelayRound& oRound, bool bTcp);
+	bool		IsContacted(const IN_ADDR* pAddress);
+	void		OnConnectBackAsked(uint64_t nConnection, const Hashes::Guid& oGUID);
+	void		OnConnectBackNotSent(uint64_t nConnection);
+	bool		OnConnectBackPing(const SOCKADDR_IN* pHost, const Hashes::Guid& oGUID);	// needs m_pSection
+	bool		AdmitConnectBackAnswer();
 	int			GetNetworkLevel(const IN_ADDR* pAddress) const;
 	int			GetNetworkLevel(const IN6_ADDR* pAddress) const;
 	IN_ADDR		GetMyAddressFor(const IN_ADDR* pAddress) const;
