@@ -16,7 +16,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 TESTS=(
 	bzip-bound cobs collection-kind connect-back diagnostics discovery-count external-address g1-extension g1-guess g1-header g1-search g1-trace
 	g1-udp-intake g2-addressed g2-hit-address g2-hit-name g2-query-ack g2-udp-intake ggep-read host-cache-load inflate-bound ip-lists job-queue
-	neighbour-broadcast packet-grow push-limit push-schedule query-hash query-relay reachability receive-budget release-notes source-network
+	neighbour-broadcast packet-grow panel-display push-limit push-schedule query-hash query-relay reachability receive-budget release-notes source-network
 	source-time string-search thread-slot version-check xml-char geoip encoding lang-po packaging g1-bench registry docs
 )
 
@@ -71,6 +71,7 @@ test_neighbour-broadcast() { cxx c++14 trap tests/neighbour-broadcast/test_neigh
 test_push-limit()     { cxx c++14 trap tests/push-limit/test_push_limit.cpp; }
 test_push-schedule() { cxx c++14 trap tests/push-schedule/test_push_schedule.cpp; }
 test_packet-grow()    { cxx c++14 trap tests/packet-grow/test_packet_grow.cpp; }
+test_panel-display()  { cxx c++14 trap tests/panel-display/test_panel_display.cpp; }
 test_query-hash()     { cxx c++14 trap tests/query-hash/test_query_hash.cpp; }
 test_reachability()  { cxx c++14 trap tests/reachability/test_reachability.cpp; }
 test_query-relay()    { cxx c++14 trap tests/query-relay/test_query_relay.cpp; }
