@@ -909,6 +909,7 @@
     <ClInclude Include="QueryHashWord.h" />
     <ClInclude Include="QueryHit.h" />
     <ClInclude Include="QueryKeys.h" />
+    <ClInclude Include="QueryRelay.h" />
     <ClInclude Include="QuerySearch.h" />
     <ClInclude Include="Registry.h" />
     <ClInclude Include="RelatedSearch.h" />
