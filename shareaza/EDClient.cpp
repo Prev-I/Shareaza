@@ -2335,7 +2335,7 @@ BOOL CEDClient::OnUdpQueueFull(CEDPacket* /*pPacket*/)
 {
 	if ( m_pDownloadTransfer != NULL )
 	{
-		if ( CDownloadSource* pSource = GetSource() ) pSource->m_tAttempt = GetTickCount() + Settings.eDonkey.ReAskTime * 1000;
+		if ( CDownloadSource* pSource = GetSource() ) pSource->m_tAttempt = SourceTime::After( GetTickCount64(), Settings.eDonkey.ReAskTime * 1000 );
 		m_pDownloadTransfer->Close( TRI_UNKNOWN );
 	}
 

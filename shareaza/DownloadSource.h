@@ -25,6 +25,7 @@
 #include "DownloadTransfer.h"
 #include "Download.h"
 #include "Transfers.h"
+#include "SourceTime.h"
 
 class CQueryHit;
 class CEDClient;
@@ -85,7 +86,7 @@ public:
 	BOOL				m_bClientExtended;		// Does the user support extended (G2) functions? (In practice, this means can we use G2 chat, browse, etc...)
 	DWORD				m_nSortOrder;			// How should this source be sorted in the list?
 	COLORREF			m_crColour;
-	DWORD				m_tAttempt;
+	ULONGLONG			m_tAttempt;				// When to try again, as SourceTime.h has it (not saved)
 	DWORD				m_tDropped;
 	BOOL				m_bKeep;				// Source keeped by NeverDrop == TRUE flag
 	DWORD				m_nFailures;			// failure count.
@@ -111,7 +112,7 @@ public:
 	// Remove source from download, add it to failed sources if bBan == TRUE, and destroy source itself
 	void		Remove(BOOL bCloseTransfer = TRUE, BOOL bBan = FALSE, DWORD nRetryAfter = 0);
 	void		OnFailure(BOOL bNondestructive, DWORD nRetryAfter = 0);
-	DWORD		CalcFailureDelay(DWORD nRetryAfter = 0) const;
+	ULONGLONG	CalcFailureDelay(DWORD nRetryAfter = 0) const;
 	void		OnResume();
 	void		OnResumeClosed();
 	void		SetValid();

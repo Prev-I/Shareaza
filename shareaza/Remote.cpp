@@ -1047,13 +1047,13 @@ void CRemote::PageDownloads()
 						
 						if ( pSource->m_tAttempt > 0 )
 						{
-							DWORD tNow = GetTickCount();
+							const ULONGLONG tNow = GetTickCount64();
 							
 							if ( pSource->m_tAttempt >= tNow )
 							{
-								tNow = ( pSource->m_tAttempt - tNow ) / 1000;
+								const DWORD nWait = static_cast< DWORD >( ( pSource->m_tAttempt - tNow ) / 1000 );
 								CString source_status;
-								source_status.Format( _T("%.2u:%.2u"), tNow / 60, tNow % 60 );
+								source_status.Format( _T("%.2u:%.2u"), nWait / 60, nWait % 60 );
 								Add( _T("source_status"), source_status );
 							}
 						}

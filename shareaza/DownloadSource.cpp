@@ -717,7 +717,7 @@ void CDownloadSource::OnFailure(BOOL bNondestructive, DWORD nRetryAfter)
 	}
 }
 
-DWORD CDownloadSource::CalcFailureDelay(DWORD nRetryAfter) const
+ULONGLONG CDownloadSource::CalcFailureDelay(DWORD nRetryAfter) const
 {
 	DWORD nDelay;
 
@@ -745,7 +745,7 @@ DWORD CDownloadSource::CalcFailureDelay(DWORD nRetryAfter) const
 		}
 	}
 
-	return nDelay + GetTickCount();
+	return SourceTime::After( GetTickCount64(), nDelay );
 }
 
 //////////////////////////////////////////////////////////////////////
@@ -916,11 +916,11 @@ BOOL CDownloadSource::PushRequest()
 			if ( bSuccess )
 			{
 				theApp.Message( MSG_INFO, IDS_DOWNLOAD_PUSH_SENT, (LPCTSTR)m_pDownload->m_sName );
-				m_tAttempt = GetTickCount() + Settings.Downloads.PushTimeout;
+				m_tAttempt = SourceTime::After( GetTickCount64(), Settings.Downloads.PushTimeout );
 			}
 			else
 			{
-				m_tAttempt = GetTickCount() + Settings.Downloads.RetryDelay;
+				m_tAttempt = SourceTime::After( GetTickCount64(), Settings.Downloads.RetryDelay );
 			}
 			return TRUE;
 		}
@@ -943,7 +943,7 @@ BOOL CDownloadSource::PushRequest()
 		if ( Neighbours.PushDonkey( m_pAddress.S_un.S_addr, m_pServerAddress, m_nServerPort ) )
 		{
 			theApp.Message( MSG_INFO, IDS_DOWNLOAD_PUSH_SENT, (LPCTSTR)m_pDownload->m_sName );
-			m_tAttempt = GetTickCount() + Settings.Downloads.PushTimeout;
+			m_tAttempt = SourceTime::After( GetTickCount64(), Settings.Downloads.PushTimeout );
 			return TRUE;
 		}
 		break;
@@ -955,7 +955,7 @@ BOOL CDownloadSource::PushRequest()
 		{
 			theApp.Message( MSG_DEBUG, _T("Sending push request to %s %s..."), (LPCTSTR)CString( inet_ntoa( m_pAddress ) ).MakeUpper(), (LPCTSTR)m_oGUID.toString< Hashes::base16Encoding >().MakeUpper() );
 			theApp.Message( MSG_INFO, IDS_DOWNLOAD_PUSH_SENT, (LPCTSTR)m_pDownload->m_sName );
-			m_tAttempt = GetTickCount() + Settings.Downloads.PushTimeout;
+			m_tAttempt = SourceTime::After( GetTickCount64(), Settings.Downloads.PushTimeout );
 			return TRUE;
 		}
 	}

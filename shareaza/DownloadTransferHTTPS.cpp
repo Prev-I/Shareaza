@@ -1229,7 +1229,7 @@ BOOL CDownloadTransferHTTPS::OnHeadersComplete()
 		}
 		else if ( m_bQueueFlag && m_nRetryDelay >= 600000 )
 		{
-			m_pSource->m_tAttempt = GetTickCount() + m_nRetryDelay;
+			m_pSource->m_tAttempt = SourceTime::After( GetTickCount64(), m_nRetryDelay );
 			m_bQueueFlag = FALSE;
 		}
 		

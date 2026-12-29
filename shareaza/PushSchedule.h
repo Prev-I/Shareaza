@@ -59,7 +59,7 @@ enum Scan
 };
 
 // tAttempt is when the source's push times out, 0 while it has none; tNow is on the same clock.
-inline Scan ScanSource(const Port& oPort, uint32_t nFailures, uint32_t tAttempt, uint32_t tNow)
+inline Scan ScanSource(const Port& oPort, uint32_t nFailures, uint64_t tAttempt, uint64_t tNow)
 {
 	// Push-only sources are scheduled once the port is stable, or on Auto while listening
 	if ( ! oPort.bStable && ! ( oPort.bAuto && oPort.bListening ) )

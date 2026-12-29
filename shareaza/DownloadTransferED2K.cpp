@@ -415,7 +415,7 @@ BOOL CDownloadTransferED2K::OnQueueRank(CEDPacket* pPacket)
 	}
 	else
 	{
-		m_pSource->m_tAttempt = GetTickCount() + Settings.eDonkey.ReAskTime * 1000;
+		m_pSource->m_tAttempt = SourceTime::After( GetTickCount64(), Settings.eDonkey.ReAskTime * 1000 );
 		Close( TRI_UNKNOWN );
 	}
 
@@ -753,7 +753,7 @@ BOOL CDownloadTransferED2K::SendSecondaryRequest()
 	}
 	else
 	{
-		m_pSource->m_tAttempt = GetTickCount() + Settings.eDonkey.ReAskTime * 500;
+		m_pSource->m_tAttempt = SourceTime::After( GetTickCount64(), Settings.eDonkey.ReAskTime * 500 );
 		m_pSource->SetAvailableRanges( NULL );
 		theApp.Message( MSG_INFO, IDS_DOWNLOAD_FRAGMENT_END, (LPCTSTR)m_sAddress );
 		Close( TRI_TRUE );

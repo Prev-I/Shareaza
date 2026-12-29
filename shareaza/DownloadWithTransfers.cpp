@@ -269,6 +269,7 @@ BOOL CDownloadWithTransfers::StartTransfersIfNeeded(DWORD tNow)
 BOOL CDownloadWithTransfers::StartNewTransfer(DWORD tNow)
 {
 	if ( tNow == 0 ) tNow = GetTickCount();
+	const ULONGLONG tSourceNow = GetTickCount64();	// For CDownloadSource::m_tAttempt
 
 	BOOL bConnected = Network.IsConnected();
 	CDownloadSource* pConnectHead = NULL;
@@ -328,7 +329,7 @@ BOOL CDownloadWithTransfers::StartNewTransfer(DWORD tNow)
 					break;
 				}
 			}
-			else if ( pSource->m_tAttempt > 0 && pSource->m_tAttempt <= tNow )
+			else if ( SourceTime::Due( pSource->m_tAttempt, tSourceNow ) )
 			{
 				if ( pConnectHead == NULL && pSource->CanInitiate( bConnected, FALSE ) )
 				{
@@ -339,7 +340,7 @@ BOOL CDownloadWithTransfers::StartNewTransfer(DWORD tNow)
 		else
 		{
 			const PushSchedule::Scan nScan = PushSchedule::ScanSource(
-				pSource->IsIPv6Source() ? oPort6 : oPort4, pSource->m_nFailures, pSource->m_tAttempt, tNow );
+				pSource->IsIPv6Source() ? oPort6 : oPort4, pSource->m_nFailures, pSource->m_tAttempt, tSourceNow );
 			if ( nScan == PushSchedule::ScanPush &&
 				 pSource->CanInitiate( bConnected, FALSE, Settings.Downloads.AllowUnlimitedFirstAttempt ) )
 			{

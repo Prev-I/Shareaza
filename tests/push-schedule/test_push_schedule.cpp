@@ -104,6 +104,11 @@ static void TestScanPushDue()
 		"while TCP is not proven, a push not yet due waits" );
 	Check( ScanSource( kOpen, 0, 5000, 1000 ) == ScanWait,
 		"once TCP is proven, a push not yet due waits" );
+
+	// 10 minutes before 2^32 ms and 9 minutes after it
+	const uint64_t tBefore = 4294367296ull, tAfter = 4295507296ull;
+	Check( ScanSource( kStable, 0, tAfter, tBefore ) == ScanWait, "not yet due, times on both sides of 2^32 ms" );
+	Check( ScanSource( kStable, 0, tBefore, tAfter ) == ScanRemove, "due, times on both sides of 2^32 ms" );
 }
 
 static void TestMayPush()
