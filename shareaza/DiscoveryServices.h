@@ -22,6 +22,7 @@
 #pragma once
 
 #include "HttpRequest.h"
+#include "G2UdpIntake.h"
 
 
 #define DSGnutellaTCP		"gnutella1:host:"
@@ -78,6 +79,8 @@ public:
 	IN_ADDR		m_pAddress;
 	WORD		m_nPort;
 	Hashes::Guid	m_oPingGUID;		// GUID of the last ping sent to this G1 UDP host cache
+	DWORD		m_tRequested;			// When the last hub-list request to this service was sent, 0 if none
+	DWORD		m_tAnswered;			// m_tRequested of the last request a hub list was taken for, 0 if none
 	CString		m_sPong;
 
 	void		Remove(BOOL bCheck = TRUE);
@@ -127,6 +130,12 @@ protected:
 	BOOL				m_bBeyondCap;				// AddDefaults() in progress: Add() skips the CacheCount cap
 	CStringA			m_sDefaults;				// DefaultServices.dat, read once per run
 	BOOL				m_bDefaultsRead;			// m_sDefaults holds the file
+
+public:
+	DWORD				m_tBroadcast;				// Time of the last broadcast discovery, 0 if none; needs Network.m_pSection
+	G2UdpIntake::BroadcastAnswers m_oBroadcastAnswers;	// Hosts whose answer to m_tBroadcast was taken; needs Network.m_pSection
+	G2UdpIntake::AnswerLimit m_oRequestLimit;		// Answers to hub-list requests; needs Network.m_pSection
+	G2UdpIntake::AnswerLimit m_oDiscoveryLimit;		// Answers to discovery requests; needs Network.m_pSection
 
 public:
 	POSITION			GetIterator() const;

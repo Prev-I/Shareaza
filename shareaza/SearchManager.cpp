@@ -25,6 +25,8 @@
 #include "Security.h"
 #include "HostCache.h"
 #include "G2Packet.h"
+#include "G2QueryAck.h"
+#include "G2UdpIntake.h"
 #include "ManagedSearch.h"
 #include "Neighbour.h"
 #include "Neighbours.h"
@@ -189,7 +191,9 @@ void CSearchManager::OnRun()
 //////////////////////////////////////////////////////////////////////
 // CSearchManager query acknowledgment
 
-BOOL CSearchManager::OnQueryAck(CG2Packet* pPacket, const SOCKADDR* pAddress, Hashes::Guid& oGUID)
+// pSender is the G2 neighbour that delivered the acknowledgement on its own connection, or none
+// when CG2Packet::OnQueryAck passes it on.
+BOOL CSearchManager::OnQueryAck(CG2Packet* pPacket, const SOCKADDR* pAddress, CG2Neighbour* pSender, Hashes::Guid& oGUID)
 {
 	if ( ! pPacket->m_bCompound )
 		AfxThrowUserException();
@@ -207,6 +211,10 @@ BOOL CSearchManager::OnQueryAck(CG2Packet* pPacket, const SOCKADDR* pAddress, Ha
 	DWORD nHubs = 0, nLeaves = 0, nSuggestedHubs = 0;
 	DWORD nRetryAfter = 0;
 	CArray< DWORD > pDone;
+
+	// Hosts added to the cache from one acknowledgement stop at G2UdpIntake::TakeHub
+	size_t nHostsRead = 0;
+	auto TakeHost = [&]() { return G2UdpIntake::TakeHub( nHostsRead++ ); };
 
 	G2_PACKET nType;
 	DWORD nLength;
@@ -226,7 +234,7 @@ BOOL CSearchManager::OnQueryAck(CG2Packet* pPacket, const SOCKADDR* pAddress, Ha
 				{
 					WORD nPort = pPacket->ReadShortBE();
 					// Only add hosts of the sender's own family: the other pointer is NULL
-					if ( nAddress && pAddressIPv4 )
+					if ( nAddress && pAddressIPv4 && TakeHost() )
 						HostCache.Gnutella2.Add( (IN_ADDR*)&nAddress, nPort, &pAddressIPv4->sin_addr, tNow );
 				}
 
@@ -246,7 +254,7 @@ BOOL CSearchManager::OnQueryAck(CG2Packet* pPacket, const SOCKADDR* pAddress, Ha
 				{
 					WORD nPort = pPacket->ReadShortBE();
 
-					if ( pAddressIPv6 )
+					if ( pAddressIPv6 && TakeHost() )
 						HostCache.Gnutella2.AddIPv6( &nAddress, nPort, &pAddressIPv6->sin6_addr, tNow );
 				}
 
@@ -265,7 +273,7 @@ BOOL CSearchManager::OnQueryAck(CG2Packet* pPacket, const SOCKADDR* pAddress, Ha
 				WORD nPort		= pPacket->ReadShortBE();
 				DWORD tSeen		= ( nLength == 6 + 4 || nLength == 6 + 4 + 18 || nLength == 6 + 4 + 18 + 4  ) ?
 					(DWORD)( (LONG)pPacket->ReadLongBE() + tAdjust ) : tNow;
-				if ( nAddress && pAddressIPv4 )
+				if ( nAddress && pAddressIPv4 && TakeHost() )
 					HostCache.Gnutella2.Add( (IN_ADDR*)&nAddress, nPort, &pAddressIPv4->sin_addr, min( tNow, tSeen ) );
 			}
 			
@@ -277,7 +285,7 @@ BOOL CSearchManager::OnQueryAck(CG2Packet* pPacket, const SOCKADDR* pAddress, Ha
 				WORD nPort = pPacket->ReadShortBE();
 				DWORD tSeen		= ( nLength == 18 + 4 || nLength == 6 + 4 + 18 + 4 ) ?
 					(DWORD)( (LONG)pPacket->ReadLongBE() + tAdjust ) : tNow;
-				if ( pAddressIPv6 )
+				if ( pAddressIPv6 && TakeHost() )
 					HostCache.Gnutella2.AddIPv6( &nAddressIPv6, nPort, &pAddressIPv6->sin6_addr, min( tNow, tSeen ) );
 			}
 
@@ -320,23 +328,18 @@ BOOL CSearchManager::OnQueryAck(CG2Packet* pPacket, const SOCKADDR* pAddress, Ha
 		(LPCTSTR)HostToString( pAddress ), tAdjust,
 		nHubs, nLeaves, nSuggestedHubs, nRetryAfter );
 
-	// Update host cache
+	// The IPv4 address the acknowledgement came from, 0 for IPv6
+	const DWORD nSenderIP = pAddressIPv4 ? pAddressIPv4->sin_addr.S_un.S_addr : 0;
+
+	// Update the cached host G2QueryAck::RetryNamesHost names, within G2QueryAck::RetryUntil. Only
+	// the host cache takes a retry time from an acknowledgement.
 	if ( nFromIP && nRetryAfter )
 	{
 		CQuickLock oLock( HostCache.Gnutella2.m_pSection );
-		if ( CHostCacheHostPtr pHost = HostCache.Gnutella2.Find( (IN_ADDR*)&nFromIP ) )
+		CHostCacheHostPtr pHost = HostCache.Gnutella2.Find( (IN_ADDR*)&nFromIP );
+		if ( pHost && G2QueryAck::RetryNamesHost( pSender != NULL, pHost->m_tAck != 0, nFromIP, nSenderIP ) )
 		{
-			pHost->m_tRetryAfter = tNow + nRetryAfter;
-		}
-	}
-
-	// Update neighbours
-	if ( nFromIP && nRetryAfter )
-	{
-		CQuickLock oLock( Network.m_pSection );
-		if ( CNeighbour* pNeighbour = Neighbours.Get( *(IN_ADDR*)&nFromIP ) )
-		{
-			pNeighbour->m_tLastQuery = max( pNeighbour->m_tLastQuery, tNow + nRetryAfter );
+			pHost->m_tRetryAfter = G2QueryAck::RetryUntil( tNow, pHost->m_tRetryAfter, nRetryAfter, G2QueryAck::kRetryCap );
 		}
 	}
 	
@@ -404,12 +407,17 @@ BOOL CSearchManager::OnQueryHits(const CQueryHit* pHits)
 	return TRUE;
 }
 
-// True if a search of this client owns the GUID. False when the lock is not free within 100 ms.
-bool CSearchManager::IsLocalSearch(const Hashes::Guid& oGUID)
+// True if a search of this client owns the GUID. False when the lock is not free within 100 ms,
+// and then *pbBusy, when given, is set to true.
+bool CSearchManager::IsLocalSearch(const Hashes::Guid& oGUID, bool* pbBusy)
 {
 	CSingleLock oLock( &m_pSection );
 	if ( ! oLock.Lock( 100 ) )
+	{
+		if ( pbBusy )
+			*pbBusy = true;
 		return false;
+	}
 
 	return ! ! Find( oGUID );
 }

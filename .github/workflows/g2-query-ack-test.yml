@@ -1,0 +1,34 @@
+name: G2 query ack test
+
+on:
+    pull_request:
+      paths:
+        - shareaza/G2QueryAck.h
+        - tests/g2-query-ack/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/g2-query-ack-test.yml
+    push:
+      branches:
+        - main
+      paths:
+        - shareaza/G2QueryAck.h
+        - tests/g2-query-ack/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/g2-query-ack-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    g2-query-ack:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Build and run the G2 query ack test
+            run: bash tests/run.sh g2-query-ack

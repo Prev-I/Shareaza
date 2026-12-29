@@ -29,6 +29,7 @@
 #include "G1Neighbour.h"
 #include "G2Neighbour.h"
 #include "G2Packet.h"
+#include "G2UdpIntake.h"
 #include "G1Packet.h"
 #include "GProfile.h"
 #include "Handshakes.h"
@@ -962,35 +963,89 @@ BOOL CG2Packet::OnQuery(const SOCKADDR* pHost)
 //////////////////////////////////////////////////////////////////////
 // CDatagrams QUERY ACK packet handler
 
+// The leaf a query with oSearch was forwarded for, or none. Needs Network.m_pSection.
+static CNeighbour* LeafFor(const Hashes::Guid& oSearch)
+{
+	CNeighbour* pOrigin = NULL;
+	if ( Network.QueryRoute->Lookup( oSearch, &pOrigin ) && pOrigin != NULL &&
+		pOrigin->m_nNodeType == ntLeaf && pOrigin->m_nProtocol == PROTOCOL_G2 )
+		return pOrigin;
+	return NULL;
+}
+
+// Counts a query hit or acknowledgement, pszWhat, that is not read, with at most one debug line
+// a minute for both.
+static void DropUdp(const SOCKADDR_IN* pHost, LPCTSTR pszWhat)
+{
+	Statistics.Current.Gnutella2.Dropped++;
+
+	if ( theApp.IsLogDisabled( MSG_DEBUG ) )
+		return;
+
+	static Diag::RateLimiter oLimiter;
+	uint32_t nSuppressed = 0;
+	if ( oLimiter.Allow( GetTickCount64(), nSuppressed ) )
+		theApp.Message( MSG_DEBUG, _T("[G2] Ignored a %s from %s (%u more not shown)"),
+			pszWhat, (LPCTSTR)HostToString( pHost ), nSuppressed );
+}
+
+// Reads the search GUID that follows the children of a query acknowledgement, then moves the
+// packet back to its start. False when there is none.
+static bool PeekAckSearch(CG2Packet* pPacket, Hashes::Guid& oGUID)
+{
+	if ( ! pPacket->m_bCompound )
+		return false;
+
+	pPacket->m_nPosition = 0;
+	pPacket->SkipCompound();
+	const bool bFound = pPacket->GetRemaining() >= oGUID.byteCount;
+	if ( bFound )
+		pPacket->Read( oGUID );
+	pPacket->m_nPosition = 0;
+	return bFound;
+}
+
+// A query acknowledgement is read, passed on or dropped as G2UdpIntake::AcceptQueryAck says.
 BOOL CG2Packet::OnQueryAck(const SOCKADDR_IN* pHost)
 {
+	Hashes::Guid oGUID;
+	if ( ! PeekAckSearch( this, oGUID ) )
 	{
-		CQuickLock oLock( HostCache.Gnutella2.m_pSection );
-
-		CHostCacheHostPtr pCache = HostCache.Gnutella2.Add( &pHost->sin_addr, htons( pHost->sin_port ) );
-		if ( pCache ) pCache->m_tAck = pCache->m_nFailures = 0;
+		DropUdp( pHost, _T("query acknowledgement") );
+		return TRUE;
 	}
 
-	Hashes::Guid oGUID;
-
-	if ( SearchManager.OnQueryAck( this, (SOCKADDR*) pHost, oGUID ) )
+	bool bAckPending = false;
 	{
-		CNeighbour* pNeighbour = NULL;
-		SOCKADDR_IN pEndpoint;
+		CQuickLock oLock( HostCache.Gnutella2.m_pSection );
+		CHostCacheHostPtr pCache = HostCache.Gnutella2.Find( &pHost->sin_addr );
+		bAckPending = pCache && pCache->m_tAck != 0;
+	}
 
-		if ( Network.QueryRoute->Lookup( oGUID, &pNeighbour, &pEndpoint ) )
+	// TODO: Add a "FR" from tag
+	CNeighbour* pLeaf = LeafFor( oGUID );
+
+	switch ( G2UdpIntake::AcceptQueryAck( bAckPending, bAckPending && SearchManager.IsLocalSearch( oGUID ), pLeaf != NULL ) )
+	{
+	case G2UdpIntake::AckVerdict::Own:
 		{
-			// TODO: Add a "FR" from tag
-
-			if ( pNeighbour != NULL && pNeighbour->m_nNodeType == ntLeaf )
+			CQuickLock oLock( HostCache.Gnutella2.m_pSection );
+			if ( CHostCacheHostPtr pCache = HostCache.Gnutella2.Find( &pHost->sin_addr ) )
 			{
-				pNeighbour->Send( this, FALSE, FALSE );
-			}
-			else
-			{
-				// Don't route it on via UDP
+				HostCache.Gnutella2.Update( pCache, htons( pHost->sin_port ) );
+				pCache->m_tAck = pCache->m_nFailures = 0;
 			}
 		}
+		SearchManager.OnQueryAck( this, (SOCKADDR*) pHost, NULL, oGUID );
+		break;
+
+	case G2UdpIntake::AckVerdict::Relay:
+		pLeaf->Send( this, FALSE, FALSE );
+		break;
+
+	case G2UdpIntake::AckVerdict::Drop:
+		DropUdp( pHost, _T("query acknowledgement") );
+		break;
 	}
 
 	return TRUE;
@@ -999,8 +1054,65 @@ BOOL CG2Packet::OnQueryAck(const SOCKADDR_IN* pHost)
 //////////////////////////////////////////////////////////////////////
 // CDatagrams HIT packet handler
 
+// How a query hit for oSearch that came by datagram is handled: G2UdpIntake::ClassifyUdpHit.
+// Needs Network.m_pSection.
+static G2UdpIntake::HitVerdict ClassifyHitSearch(const Hashes::Guid& oSearch)
+{
+	bool bBusy = false;
+	const bool bOwnSearch = SearchManager.IsLocalSearch( oSearch, &bBusy );
+	return G2UdpIntake::ClassifyUdpHit( bOwnSearch, bBusy, LeafFor( oSearch ) != NULL );
+}
+
+// Counts and logs a query hit that eVerdict leaves unread, and says whether it does. A Busy hit
+// is counted apart from the G2 dropped statistic, with a debug line of its own at most once a
+// minute. Needs Network.m_pSection.
+static bool DropsHit(const SOCKADDR_IN* pHost, G2UdpIntake::HitVerdict eVerdict)
+{
+	switch ( eVerdict )
+	{
+	case G2UdpIntake::HitVerdict::Own:
+	case G2UdpIntake::HitVerdict::Forwarded:
+		return false;
+
+	case G2UdpIntake::HitVerdict::Busy:
+		{
+			static uint32_t nSkipped = 0;
+			++nSkipped;
+			static Diag::RateLimiter oLimiter;
+			uint32_t nSuppressed = 0;
+			if ( ! theApp.IsLogDisabled( MSG_DEBUG ) && oLimiter.Allow( GetTickCount64(), nSuppressed ) )
+				theApp.Message( MSG_DEBUG, _T("[G2] Skipped a query hit from %s: search list busy (%u so far)"),
+					(LPCTSTR)HostToString( pHost ), nSkipped );
+		}
+		return true;
+
+	case G2UdpIntake::HitVerdict::Drop:
+		break;
+	}
+	DropUdp( pHost, _T("query hit") );
+	return true;
+}
+
 BOOL CG2Packet::OnCommonHit(const SOCKADDR_IN* pHost)
 {
+	// A /QH2 is read only when ClassifyHitSearch takes the search GUID it ends with, and kept
+	// only when its children name the same search. Any other hit is classified by the search
+	// GUID read from it.
+	const bool bWrapped = IsType( G2_PACKET_HIT_WRAP ) != FALSE;
+	G2UdpIntake::HitVerdict eVerdict = G2UdpIntake::HitVerdict::Drop;
+	Hashes::Guid oTrailer;
+	if ( ! bWrapped )
+	{
+		if ( const uint8_t* pTrailer = G2UdpIntake::HitTrailer( m_pBuffer, m_nLength ) )
+		{
+			CopyMemory( &oTrailer[ 0 ], pTrailer, oTrailer.byteCount );
+			oTrailer.validate();
+			eVerdict = ClassifyHitSearch( oTrailer );
+		}
+		if ( DropsHit( pHost, eVerdict ) )
+			return TRUE;
+	}
+
 	int nHops = 0;
 	CQueryHit* pHits = CQueryHit::FromG2Packet( this, &nHops );
 
@@ -1010,6 +1122,16 @@ BOOL CG2Packet::OnCommonHit(const SOCKADDR_IN* pHost)
 		DEBUG_ONLY( Debug( _T("Malformed Hit") ) );
 		Statistics.Current.Gnutella2.Dropped++;
 		return FALSE;
+	}
+
+	if ( bWrapped )
+		eVerdict = ClassifyHitSearch( pHits->m_oSearchID );
+	else if ( ! G2UdpIntake::SameSearch( &oTrailer[ 0 ], &pHits->m_oSearchID[ 0 ] ) )
+		eVerdict = G2UdpIntake::HitVerdict::Drop;
+	if ( DropsHit( pHost, eVerdict ) )
+	{
+		pHits->Delete();
+		return TRUE;
 	}
 
 	// The sender IP of this hit should match the Node Address contained in the packet
@@ -1044,10 +1166,11 @@ BOOL CG2Packet::OnCommonHit(const SOCKADDR_IN* pHost)
 	{
 		Network.NodeRoute->Add( pHits->m_oClientID,(SOCKADDR*) pHost );
 
-		// Don't route exceeded hits
+		// Don't route exceeded hits. Hits for a query forwarded for a leaf are passed on whatever
+		// the search list says when it is read again.
 		if ( nHops <= (int)Settings.Gnutella1.MaximumTTL )
 		{
-			if ( SearchManager.OnQueryHits( pHits ) )
+			if ( eVerdict == G2UdpIntake::HitVerdict::Forwarded || SearchManager.OnQueryHits( pHits ) )
 				Network.RouteHits( pHits, this );
 			else
 				bSolicited = true;	// Hits of a search of this client
@@ -1463,9 +1586,54 @@ BOOL CG2Packet::OnCrawlAnswer(const SOCKADDR_IN* pHost)
 	return TRUE;
 }
 
+// Whether a hub list that came by datagram from pHost is taken: G2UdpIntake::ClassifyHubList,
+// AnswersRequest and BroadcastAnswers. A list taken is recorded against its request or broadcast.
+// Sets *ppService to the hub-list service it answers, or NULL. Needs Network.m_pSection.
+static bool AcceptDatagramHubList(const SOCKADDR_IN* pHost, CDiscoveryService** ppService)
+{
+	*ppService = NULL;
+	const uint32_t tNow = static_cast< uint32_t >( time( NULL ) );
+	CDiscoveryService* pService = DiscoveryServices.GetByAddress(
+		&(pHost->sin_addr), ntohs( pHost->sin_port ), CDiscoveryService::dsGnutella2UDPKHL );
+	const bool bAnswersRequest = pService != NULL && G2UdpIntake::AnswersRequest(
+		tNow, pService->m_tRequested, pService->m_tAnswered, G2UdpIntake::kAnswerWindow );
+	const bool bAnswersBroadcast =
+		G2UdpIntake::Answers( tNow, DiscoveryServices.m_tBroadcast, G2UdpIntake::kAnswerWindow );
+	const bool bFromLan = bAnswersBroadcast && Network.IsOwnSubnet( &pHost->sin_addr );
+	const G2UdpIntake::HubListVerdict nVerdict =
+		G2UdpIntake::ClassifyHubList( bAnswersRequest, bAnswersBroadcast, bFromLan );
+	if ( nVerdict == G2UdpIntake::HubListVerdict::Reject )
+		return false;
+
+	if ( nVerdict == G2UdpIntake::HubListVerdict::Request )
+	{
+		pService->m_tAnswered = pService->m_tRequested;
+		*ppService = pService;
+		return true;
+	}
+
+	return DiscoveryServices.m_oBroadcastAnswers.Take(
+		DiscoveryServices.m_tBroadcast, ntohl( pHost->sin_addr.S_un.S_addr ) );
+}
+
+// Whether to answer a request from pHost within oLimit. Needs Network.m_pSection.
+static bool AdmitAnswer(G2UdpIntake::AnswerLimit& oLimit, const SOCKADDR_IN* pHost)
+{
+	return oLimit.Admit( ntohl( pHost->sin_addr.S_un.S_addr ), static_cast< uint32_t >( time( NULL ) ) );
+}
+
 BOOL CG2Packet::OnDiscovery(const SOCKADDR_IN* pHost)
 {
-	if ( CG2Packet* pKHL = CG2Neighbour::CreateKHLPacket() )
+	// Answers a discovery request from the local network, where CDiscoveryServices::Execute
+	// broadcasts it, within G2UdpIntake::AnswerLimit.
+	if ( ! Network.IsOwnSubnet( &pHost->sin_addr ) ||
+		! AdmitAnswer( DiscoveryServices.m_oDiscoveryLimit, pHost ) )
+	{
+		Statistics.Current.Gnutella2.Dropped++;
+		return TRUE;
+	}
+
+	if ( CG2Packet* pKHL = CG2Neighbour::CreateKHLPacket( NULL, &pHost->sin_addr ) )
 	{
 		// Add myself
 		if ( ! Neighbours.IsG2Leaf() &&
@@ -1493,7 +1661,14 @@ BOOL CG2Packet::OnDiscovery(const SOCKADDR_IN* pHost)
 
 BOOL CG2Packet::OnKHL(const SOCKADDR_IN* pHost)
 {
-	return CG2Neighbour::ParseKHLPacket( this, (SOCKADDR*) pHost, AddressSource::Other );
+	CDiscoveryService* pService = NULL;
+	if ( ! m_bCompound || ! AcceptDatagramHubList( pHost, &pService ) )
+	{
+		Statistics.Current.Gnutella2.Dropped++;
+		return TRUE;
+	}
+
+	return CG2Neighbour::ParseKHLPacket( this, (SOCKADDR*) pHost, TRUE );
 }
 
 // KHLA - KHL(Known Hub List) Answer, go over G2 UDP packet more like Gnutella2 version of UDPHC
@@ -1506,17 +1681,11 @@ BOOL CG2Packet::OnKHLA(const SOCKADDR_IN* pHost)
 		return FALSE; // if it is not Compound packet, it is basically malformed packet
 	}
 
-	CDiscoveryService * pService = DiscoveryServices.GetByAddress(
-		&(pHost->sin_addr) , ntohs(pHost->sin_port), CDiscoveryService::dsGnutella2UDPKHL );
-
-	if (	pService == NULL &&
-		(	Network.IsFirewalledAddress( &pHost->sin_addr, TRUE ) ||
-			Network.IsReserved( &pHost->sin_addr ) ||
-			Security.IsDenied( &pHost->sin_addr ) )
-		)
+	CDiscoveryService* pService = NULL;
+	if ( ! AcceptDatagramHubList( pHost, &pService ) )
 	{
 		Statistics.Current.Gnutella2.Dropped++;
-		return FALSE;
+		return TRUE;
 	}
 
 	G2_PACKET nType, nInner;
@@ -1524,6 +1693,7 @@ BOOL CG2Packet::OnKHLA(const SOCKADDR_IN* pHost)
 	LONG tAdjust = 0;
 	BOOL bCompound;
 	int nCount = 0;
+	size_t nHubs = 0;
 
 	DWORD tNow = static_cast< DWORD >( time( NULL ) );
 
@@ -1534,6 +1704,12 @@ BOOL CG2Packet::OnKHLA(const SOCKADDR_IN* pHost)
 		if ( nType == G2_PACKET_NEIGHBOUR_HUB ||
 			nType == G2_PACKET_CACHED_HUB )
 		{
+			if ( ! G2UdpIntake::TakeHub( nHubs++ ) )
+			{
+				m_nPosition = nNext;
+				continue;
+			}
+
 			DWORD nAddress = 0, tSeen = tNow;
 			WORD nPort = 0;
 			IN6_ADDR nAddressIPv6 = {};
@@ -1631,6 +1807,12 @@ BOOL CG2Packet::OnKHLR(const SOCKADDR_IN* pHost)
 	{
 		Statistics.Current.Gnutella2.Dropped++;
 		return FALSE;
+	}
+
+	if ( ! AdmitAnswer( DiscoveryServices.m_oRequestLimit, pHost ) )
+	{
+		Statistics.Current.Gnutella2.Dropped++;
+		return TRUE;
 	}
 
 	CG2Packet* pKHLA = CG2Packet::New( G2_PACKET_KHL_ANS, TRUE );

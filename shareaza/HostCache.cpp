@@ -25,6 +25,7 @@
 #include "BZipBound.h"
 #include "DiscoveryServices.h"
 #include "EDPacket.h"
+#include "G2QueryAck.h"
 #include "HostCache.h"
 #include "HostCacheLoad.h"
 #include "Neighbours.h"
@@ -1696,6 +1697,10 @@ void CHostCacheHost::Serialize(CArchive& ar, int nVersion)
 			m_tSeen = tNow;
 		}
 		ar >> m_tRetryAfter;
+		if ( m_nProtocol == PROTOCOL_G2 && ! G2QueryAck::RetryHolds( m_tRetryAfter, tNow, G2QueryAck::kRetryCap ) )
+		{
+			m_tRetryAfter = 0;
+		}
 
 		CHAR szaVendor[4] = { 0, 0, 0, 0 };
 		ar >> szaVendor[0];
@@ -2000,7 +2005,7 @@ bool CHostCacheHost::CanQuery(DWORD tNow) const
 		if ( tNow > m_tSeen + Settings.Gnutella2.HostCurrent ) return false;
 
 		// Retry After
-		if ( 0 != m_tRetryAfter && tNow < m_tRetryAfter ) return false;
+		if ( G2QueryAck::RetryHolds( m_tRetryAfter, tNow, G2QueryAck::kRetryCap ) ) return false;
 
 		// Online
 		if ( ! Network.IsConnected() ) return false;
