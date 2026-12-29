@@ -286,7 +286,7 @@ went to the provenance pass instead.
   - A fresh prefix is still needed for a clean comparison between clients.
 - **Revision string:** the fork's builds show ` Release 64-bit (commit <sha> of <date>)` in the About
   box.
-- **Identifying the client:** they identify to caches as `RAZI` and their version: `RAZI2.7.10.6`
+- **Identifying the client:** up to `previ.15` they identify to caches as `RAZI` and their version: `RAZI2.7.10.6`
   up to `previ.4` (as ansani's own builds do), `RAZI2.7.11.0` in `previ.5`, `RAZI2.7.11.1` in
   `v2.7.11.1-previ.6`, `RAZI2.7.11.2` in `v2.7.11.2-previ.7`, `RAZI2.7.11.3` in
   `v2.7.11.3-previ.8`, `RAZI2.7.11.4` in `v2.7.11.4-previ.9`, `RAZI2.7.11.5` in
@@ -297,7 +297,8 @@ went to the provenance pass instead.
   `iShareaza 2.7.11.4`, `iShareaza 2.7.11.5`, `iShareaza 2.7.11.6`, `iShareaza 2.7.11.7`,
   `iShareaza 2.7.11.8`, `iShareaza 2.7.11.9` and `iShareaza 2.7.11.10`.
   The official SourceForge 2.7.10.2 sends `RAZA2.7.10.2`. From 2.8.0.0 the fork sends its own
-  vendor code, `RAZC`, with the user agent still `iShareaza` and its version.
+  vendor code, `RAZC`, with the user agent still `iShareaza` and its version: `RAZC2.8.0.0` and
+  `iShareaza 2.8.0.0` in `v2.8.0.0-previ.16`.
 
 ## Addendum 2026-10-26: fixes for findings 3, 4 and 5
 
