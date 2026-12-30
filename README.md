@@ -13,20 +13,23 @@ as a reference client for testing GWebCaches ([docs/ORACLE.md](docs/ORACLE.md)).
 This is an unofficial fork. It is not the original Shareaza project, and the original project's
 authors are not involved in it and do not endorse it.
 
-The [Releases](https://github.com/gnutella2-community/Shareaza/releases) page is the only place this fork
-publishes installers. Do not trust an installer from anywhere else. The installers need Windows 10
-or later.
+This fork publishes its installers on its
+[Releases](https://github.com/gnutella2-community/Shareaza/releases) page. Download them from there
+when you can. If you get a copy anywhere else, for example from a peer-to-peer network, run it only
+if its SHA-256 matches the one published on that page for the same file. Do not rely on a hash that
+comes with the copy. If the page gives no hash for the file, do not run the copy. The installers
+need Windows 10 or later.
 
 Each release from previ.8 on lists these checks. For older releases only the `Get-FileHash`
 check applies, against their `SHA256SUMS.txt`, where the release has one. Run any of them on a
-download:
+download from the Releases page. For a copy from anywhere else, always run `Get-FileHash`:
 
 - Built by this repository's release workflow:
   `gh attestation verify <file> --repo gnutella2-community/Shareaza --signer-workflow gnutella2-community/Shareaza/.github/workflows/release.yml`
 - Unchanged since publication:
   `gh release verify-asset <tag> <file> --repo gnutella2-community/Shareaza`
-- Without `gh`: `Get-FileHash <file> -Algorithm SHA256`, compared with `SHA256SUMS.txt` or the
-  sha256 GitHub shows beside each file.
+- Without `gh`: `Get-FileHash <file> -Algorithm SHA256`, compared with the `SHA256SUMS.txt` on the
+  Releases page or the sha256 GitHub shows there beside each file.
 
 Releases previ.8 to previ.15 were published when the repository was `Prev-I/Shareaza`, and their
 attestations stay under the former owner, `Prev-I`. The `gh` commands above fail for them, which is
