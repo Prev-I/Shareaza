@@ -22,6 +22,7 @@
 #pragma once
 
 #include "DiscoveryCount.h"
+#include "DiscoveryPace.h"
 #include "HttpRequest.h"
 #include "G2UdpIntake.h"
 
@@ -128,6 +129,8 @@ protected:
 	BOOL				m_bFirstTime;
 	DWORD				m_tExecute;					// Time the Execute() function was last run
 	DWORD				m_tQueried;					// Time a webcache/MET was last queried
+	DiscoveryPace::Pace	m_oPaceG1;					// Web cache queries for G1 hosts; needs Network.m_pSection
+	DiscoveryPace::Pace	m_oPaceG2;					// Web cache queries for G2 hosts; needs Network.m_pSection
 	BOOL				m_bBeyondCap;				// AddDefaults() in progress: Add() skips the CacheCount cap
 	CStringA			m_sDefaults;				// DefaultServices.dat, read once per run
 	BOOL				m_bDefaultsRead;			// m_sDefaults holds the file
@@ -169,6 +172,7 @@ protected:
 	int					ExecuteBootstraps(int nCount, BOOL bUDP = FALSE, PROTOCOLID nProtocol = PROTOCOL_NULL);
 	void				Serialize(CArchive& ar);
 	BOOL				RequestRandomService(PROTOCOLID nProtocol);	
+	DiscoveryPace::Pace*	GetPace(PROTOCOLID nProtocol);
 	CDiscoveryService*  GetRandomService(PROTOCOLID nProtocol);
 	CDiscoveryService*	GetRandomWebCache(PROTOCOLID nProtocol, BOOL bWorkingOnly, CDiscoveryService* pExclude = NULL, BOOL bForUpdate = FALSE, BOOL bToSubmit = FALSE);
 	BOOL				RequestWebCache(BOOL bForced, CDiscoveryService* pService, Mode nMode, PROTOCOLID nProtocol = PROTOCOL_NULL);

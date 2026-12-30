@@ -1179,10 +1179,13 @@ BOOL CDiscoveryServices::Execute(PROTOCOLID nProtocol, USHORT nForceDiscovery)
 		return FALSE;
 	}
 
+	const DWORD tNow = static_cast< DWORD >( time( NULL ) );
+	m_oPaceG1.SetLeaf( ! Neighbours.IsG1Ultrapeer() && Neighbours.GetCount( PROTOCOL_G1, nrsConnected, ntHub ) > 0, tNow );
+	m_oPaceG2.SetLeaf( ! Neighbours.IsG2Hub() && Neighbours.GetCount( PROTOCOL_G2, nrsConnected, ntHub ) > 0, tNow );
+
 	if ( m_pRequest.IsPending() )
 		return FALSE;
 
-	const DWORD tNow = static_cast< DWORD >( time( NULL ) );
 	if ( m_tExecute != 0 && tNow - m_tExecute < 10 && nForceDiscovery < 2 ) return FALSE;
 	if ( m_tQueried != 0 && tNow - m_tQueried < 60 && nForceDiscovery == 0 ) return FALSE;
 	if ( nForceDiscovery > 0 && nProtocol == PROTOCOL_NULL ) return FALSE;
@@ -1215,6 +1218,13 @@ BOOL CDiscoveryServices::Execute(PROTOCOLID nProtocol, USHORT nForceDiscovery)
 		( nProtocol == PROTOCOL_NULL || nProtocol == PROTOCOL_DC ) &&
 		( nForceDiscovery == 1 || ! HostCache.EnoughServers( PROTOCOL_DC ) );
 #endif // LAN_MODE
+
+	// A leaf that keeps a hub asks less often. The wizard's call does not wait.
+	if ( nForceDiscovery < 2 )
+	{
+		bG1Required = bG1Required && m_oPaceG1.MayAsk( tNow );
+		bG2Required = bG2Required && m_oPaceG2.MayAsk( tNow );
+	}
 
 	// Broadcast discovery
 	if ( Settings.Connection.EnableBroadcast )
@@ -1351,6 +1361,12 @@ BOOL CDiscoveryServices::RequestRandomService(PROTOCOLID nProtocol)
 		}
 	}
 	return FALSE;
+}
+
+// The pace of the web cache queries for hosts of a network, or NULL if the network has none
+DiscoveryPace::Pace* CDiscoveryServices::GetPace(PROTOCOLID nProtocol)
+{
+	return nProtocol == PROTOCOL_G1 ? &m_oPaceG1 : nProtocol == PROTOCOL_G2 ? &m_oPaceG2 : NULL;
 }
 
 //////////////////////////////////////////////////////////////////////
@@ -1683,6 +1699,9 @@ BOOL CDiscoveryServices::RunWebCacheGet(BOOL bCaches)
 
 	m_pWebCache->OnAccess();
 	m_pWebCache->OnGivenHosts();
+	DiscoveryPace::Pace* pPace = bCaches ? NULL : GetPace( m_nLastQueryProtocol );
+	if ( pPace )
+		pPace->OnQuery( static_cast< DWORD >( time( NULL ) ) );
 
 	CString strURL;
 	if ( bCaches )
@@ -2077,6 +2096,8 @@ BOOL CDiscoveryServices::RunWebCacheGet(BOOL bCaches)
 	{
 		theApp.Message( MSG_DEBUG, _T( "[DiscoveryServices] Retrived %d hosts, %d caches." ), nHosts, nCaches );
 
+		if ( pPace && nHosts )
+			pPace->OnSuccess();
 		m_pWebCache->OnSuccess();
 		return TRUE;
 	}

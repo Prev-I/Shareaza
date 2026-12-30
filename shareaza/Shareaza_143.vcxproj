@@ -793,6 +793,7 @@
     <ClInclude Include="DDEServer.h" />
     <ClInclude Include="Diagnostics.h" />
     <ClInclude Include="DiscoveryCount.h" />
+    <ClInclude Include="DiscoveryPace.h" />
     <ClInclude Include="DiscoveryServices.h" />
     <ClInclude Include="WebAddress.h" />
     <ClInclude Include="DlgHex.h" />

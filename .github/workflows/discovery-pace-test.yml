@@ -1,0 +1,34 @@
+name: Discovery pace test
+
+on:
+    pull_request:
+      paths:
+        - shareaza/DiscoveryPace.h
+        - tests/discovery-pace/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/discovery-pace-test.yml
+    push:
+      branches:
+        - main
+      paths:
+        - shareaza/DiscoveryPace.h
+        - tests/discovery-pace/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/discovery-pace-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    discovery-pace:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Build and run the discovery-pace test
+            run: bash tests/run.sh discovery-pace
