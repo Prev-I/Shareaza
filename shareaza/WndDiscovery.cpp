@@ -28,6 +28,7 @@
 #include "LiveList.h"
 #include "Network.h"
 #include "Skin.h"
+#include "WebAddress.h"
 #include "WndDiscovery.h"
 
 #ifdef _DEBUG
@@ -340,8 +341,10 @@ void CDiscoveryWnd::OnUpdateDiscoveryAdvertise(CCmdUI* pCmdUI)
 
 	if ( pLock.Lock( 100 ) )
 	{
+		// An https:// address is not passed on to other caches
 		CDiscoveryService* pService = GetItem( m_wndList.GetNextItem( -1, LVIS_SELECTED ) );
-		pCmdUI->Enable( pService && pService->m_nType == CDiscoveryService::dsWebCache );
+		pCmdUI->Enable( pService && pService->m_nType == CDiscoveryService::dsWebCache &&
+			! WebAddress::IsSecure( (LPCTSTR)pService->m_sAddress ) );
 	}
 	else
 	{
@@ -364,7 +367,17 @@ void CDiscoveryWnd::OnDiscoveryAdvertise()
 
 void CDiscoveryWnd::OnUpdateDiscoveryBrowse(CCmdUI* pCmdUI) 
 {
-	OnUpdateDiscoveryAdvertise( pCmdUI );
+	CSingleLock pLock( &Network.m_pSection );
+
+	if ( pLock.Lock( 100 ) )
+	{
+		CDiscoveryService* pService = GetItem( m_wndList.GetNextItem( -1, LVIS_SELECTED ) );
+		pCmdUI->Enable( pService && pService->m_nType == CDiscoveryService::dsWebCache );
+	}
+	else
+	{
+		pCmdUI->Enable( FALSE );
+	}
 }
 
 void CDiscoveryWnd::OnDiscoveryBrowse() 

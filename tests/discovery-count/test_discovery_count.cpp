@@ -29,6 +29,8 @@
 //  11. While a kept service fails, the default G1 services are added again when the list holds
 //      fewer G1 services than it needs, and not again while that same shortage lasts.
 //  12. The services added are those of rule 4, with their codes, and no others.
+//  13. A web cache with an http:// and an https:// line for the same network is one service, and a
+//      blocked web address blocks both, as CDiscoveryServices::Add() has it.
 // Run from the repository root, as tests/run.sh does, so the shipped list is found.
 
 #include "DiscoveryCount.h"
@@ -219,6 +221,18 @@ static void TestBlockedDefaults()
 	CheckInt( CountBlocked( pszHostCaches, { "example.com" } ), 0, "one block for both UDP host caches" );
 }
 
+// Rule 13: one web cache at http:// and https://
+static void TestBothSchemes()
+{
+	CheckInt( CountBlocked( "1 http://a.example.com/gwc.php\n1 https://a.example.com/gwc.php\n", {} ), 1, "one web cache at http and https" );
+	CheckInt( CountBlocked( "1 http://a.example.com/gwc.php\n1 https://b.example.com/gwc.php\n", {} ), 2, "two web caches, one at https" );
+	CheckInt( CountBlocked( "1 https://a.example.com/gwc.php\n", { "http://a.example.com/gwc.php" } ), 0, "an https web cache blocked at http" );
+	CheckInt( CountBlocked( "1 http://a.example.com/gwc.php\n", { "https://a.example.com/" } ), 0, "an http web cache blocked at https" );
+	CheckInt( CountBlocked( "1 https://a.example.com/gwc.php\n", { "http://example.com/" } ), 1, "a blocked host of another name" );
+	CheckInt( CountBlocked( "2 https://a.example.com/gwc.php\n1 http://a.example.com/gwc.php\n", {} ), 1, "a G1 web cache after its https form for G2" );
+	CheckInt( CountBlocked( "1 http://a.example.com/gwc.php\n2 https://a.example.com/gwc.php\n", {} ), 1, "a G1 web cache before its https form for G2" );
+}
+
 // Rule 7: whether an address is a G1 service of the default list.
 static void TestIsDefaultG1Service()
 {
@@ -380,6 +394,7 @@ int main()
 	TestCountDefaultG1();
 	TestShippedList();
 	TestBlockedDefaults();
+	TestBothSchemes();
 	TestIsDefaultG1Service();
 	TestCountedAreDefaults();
 	TestKeepFailing();
