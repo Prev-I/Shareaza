@@ -726,14 +726,18 @@ BOOL CG1Packet::OnPong(const SOCKADDR_IN* pHost)
 	DWORD nFiles   = ReadLongLE();  // 4 bytes, the number of files the source computer is sharing
 	DWORD nVolume  = ReadLongLE();  // 4 bytes, the total size of all those files
 
-	if ( Settings.Gnutella1.EnableGuess && Settings.Gnutella1.EnableGGEP )
-		OnGuessPong( pHost, nAddress, nPort );
-
 	if ( Security.IsDenied( (IN_ADDR*)&nAddress ) )
 	{
 		Statistics.Current.Gnutella1.Dropped++;
 		return TRUE;
 	}
+
+	CGGEPBlock pGGEP;
+	const bool bExtended = m_nLength > 14;
+	const bool bDecoded = bExtended && Settings.Gnutella1.EnableGGEP && pGGEP.ReadFromPacket( this );
+
+	if ( Settings.Gnutella1.EnableGuess && Settings.Gnutella1.EnableGGEP && ( bDecoded || ! bExtended ) )
+		OnGuessPong( pHost, nAddress, nPort, pGGEP );
 
 	UNUSED_ALWAYS(nFiles);
 	UNUSED_ALWAYS(nVolume);
@@ -746,10 +750,9 @@ BOOL CG1Packet::OnPong(const SOCKADDR_IN* pHost)
 	bool bHarvest = false;
 	int nCachedHostsCount = -1;
 
-	if ( m_nLength > 14 && Settings.Gnutella1.EnableGGEP )
+	if ( bExtended )
 	{
-		CGGEPBlock pGGEP;
-		if ( pGGEP.ReadFromPacket( this ) )
+		if ( bDecoded )
 		{
 			// Whether the hosts this pong lists are taken: G1UdpIntake::HarvestUdpPong.
 			const bool bFromLan = Network.IsOwnSubnet( &pHost->sin_addr );
@@ -819,19 +822,8 @@ BOOL CG1Packet::OnPong(const SOCKADDR_IN* pHost)
 }
 
 // A pong answers a GUESS key ping or query only when SearchManager finds the RPC it belongs to.
-// Leaves the packet position where it found it.
-void CG1Packet::OnGuessPong(const SOCKADDR_IN* pHost, DWORD nAddress, WORD nPort)
+void CG1Packet::OnGuessPong(const SOCKADDR_IN* pHost, DWORD nAddress, WORD nPort, const CGGEPBlock& pGGEP)
 {
-	CGGEPBlock pGGEP;
-	if ( GetRemaining() )
-	{
-		const DWORD nPosition = m_nPosition;
-		const BOOL bDecoded = pGGEP.ReadFromPacket( this );
-		m_nPosition = nPosition;
-		if ( ! bDecoded )
-			return;
-	}
-
 	G1Guess::PongItems oItems;
 	oItems.oNamed = G1Guess::Endpoint{ nAddress, nPort };
 	oItems.oQK = GuessPongItem( pGGEP, GGEP_HEADER_QUERY_KEY_SUPPORT );
