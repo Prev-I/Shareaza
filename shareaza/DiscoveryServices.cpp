@@ -1979,7 +1979,7 @@ BOOL CDiscoveryServices::RunWebCacheGet(BOOL bCaches)
 						DWORD nAccessPeriod;
 						if ( _stscanf( oParts[ 3 ], _T("%lu"), &nAccessPeriod ) == 1 )
 						{
-							m_pWebCache->m_nAccessPeriod = nAccessPeriod;
+							m_pWebCache->m_nAccessPeriod = DiscoveryPace::Period( nAccessPeriod, Settings.Discovery.AccessPeriod );
 						}
 					}
 				}
@@ -2235,7 +2235,7 @@ BOOL CDiscoveryServices::RunWebCacheUpdate()
 			DWORD nAccessPeriod;
 			if ( _stscanf( (LPCTSTR)strLine + 16, _T("%lu"), &nAccessPeriod ) == 1 )
 			{
-				m_pWebCache->m_nAccessPeriod = nAccessPeriod;
+				m_pWebCache->m_nAccessPeriod = DiscoveryPace::Period( nAccessPeriod, Settings.Discovery.AccessPeriod );
 			}
 		}
 		else if ( _tcsnicmp( strLine, _T("i|update|period|"), 16 ) == 0 )
@@ -2243,7 +2243,7 @@ BOOL CDiscoveryServices::RunWebCacheUpdate()
 			DWORD nUpdatePeriod;
 			if ( _stscanf( (LPCTSTR)strLine + 16, _T("%lu"), &nUpdatePeriod ) == 1 )
 			{
-				m_pWebCache->m_nUpdatePeriod = nUpdatePeriod;
+				m_pWebCache->m_nUpdatePeriod = DiscoveryPace::Period( nUpdatePeriod, Settings.Discovery.DefaultUpdate );
 			}
 		}
 		else if ( strLine == _T("i|force|remove") )
@@ -2536,6 +2536,8 @@ void CDiscoveryService::Serialize(CArchive& ar, int nVersion)
 		}
 		ar >> m_nAccessPeriod;
 		ar >> m_nUpdatePeriod;
+		m_nAccessPeriod = DiscoveryPace::Period( m_nAccessPeriod, Settings.Discovery.AccessPeriod );
+		m_nUpdatePeriod = DiscoveryPace::Period( m_nUpdatePeriod, Settings.Discovery.DefaultUpdate );
 		if ( nVersion > 6 )
 		{
 			ar >> m_sPong;
