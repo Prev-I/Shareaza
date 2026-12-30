@@ -5,6 +5,7 @@ query's XQ, which parse_query inflates.
 """
 
 import base64
+import re
 import struct
 import zlib
 from collections import namedtuple
@@ -208,10 +209,18 @@ def _inflate(data):
     return out if d.eof else None
 
 
+# The SHA-1 and the Tiger tree root in base32.
+_BITPRINT = re.compile("([A-Za-z2-7]{32})[.][A-Za-z2-7]{39}")
+
+
 def _sha1(ext):
     for urn in _urns(ext):
         if urn.lower().startswith("urn:sha1:"):
             return urn[9:]
+        if urn.lower().startswith("urn:bitprint:"):
+            bitprint = _BITPRINT.fullmatch(urn[13:])
+            if bitprint:
+                return bitprint.group(1)
     # GGEP "H": type byte 1 (SHA1) or 2 (bitprint, SHA1 first). COBS is decoded, deflate
     # is not.
     for ident, flags, value in _walk_ext(ext)[1]:
