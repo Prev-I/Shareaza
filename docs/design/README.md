@@ -24,6 +24,7 @@ a later document changed something, the table names it. The release rules are in
 | 2026-12-18 | [G1 bench: paired comparison and acceptance criteria](2026-12-18-g1-bench-acceptance-design.md) | Merged in #212. The procedure is [`tools/g1-bench/README.md`](../../tools/g1-bench/README.md), section 8 |
 | 2026-12-19 | [Reachability from outside: what counts as proof](2026-12-19-reachability-proof-design.md) | Shipped in `v2.8.0.0-previ.16` (#196) |
 | 2026-12-19 | [Gnutella connect-back: asking for and answering a reachability test](2026-12-19-g1-connect-back-design.md) | Shipped in `v2.8.0.0-previ.16` (#216) |
+| 2026-12-30 | [Out-of-band query hits on Gnutella](2026-12-30-g1-oob-design.md) | Proposed (#238). Measured with gtk-gnutella before anything is built |
 
 ## Gnutella (G1) documents outside this directory
 
