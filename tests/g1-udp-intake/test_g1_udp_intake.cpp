@@ -51,6 +51,12 @@ static void TestHits()
 	Check( ! AcceptUdpHit( false, false, false ), "a hit with nothing in its favour is dropped" );
 }
 
+static void TestQueries()
+{
+	Check( AcceptUdpQuery( true ), "a query from the local network is answered" );
+	Check( ! AcceptUdpQuery( false ), "a query from outside the local network is dropped" );
+}
+
 static void TestPongs()
 {
 	const uint32_t t = 1000000;
@@ -137,6 +143,7 @@ static void TestOwnSubnet()
 int main()
 {
 	TestHits();
+	TestQueries();
 	TestPongs();
 	TestCap();
 	TestOwnSubnet();

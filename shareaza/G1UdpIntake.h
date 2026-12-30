@@ -19,8 +19,8 @@
 // Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
 //
 
-// Which G1 UDP datagrams the client takes in: the query hits it delivers and the pongs whose
-// host lists it adds to the G1 host cache. Header-only and free of MFC, so tests/g1-udp-intake/
+// Which G1 UDP datagrams the client takes in: the query hits it delivers, the queries it
+// answers and the pongs whose host lists it adds to the G1 host cache. Header-only and free of MFC, so tests/g1-udp-intake/
 // can build it with any compiler. The caller passes in what it knows about the datagram.
 
 #pragma once
@@ -41,6 +41,12 @@ const uint32_t	kCacheWindow	= 60;	// seconds after a UDP host cache was contacte
 inline bool AcceptUdpHit(bool bGuessAccepted, bool bFromLan, bool bOwnSearch)
 {
 	return bGuessAccepted || ( bFromLan && bOwnSearch );
+}
+
+// A UDP query is answered when it comes from the local network.
+inline bool AcceptUdpQuery(bool bFromLan)
+{
+	return bFromLan;
 }
 
 // The hosts a UDP pong lists are taken when it comes from the local network, or when it answers

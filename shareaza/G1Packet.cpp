@@ -878,6 +878,13 @@ BOOL CG1Packet::OnQuery(const SOCKADDR_IN* pHost)
 {
 	Statistics.Current.Gnutella1.Queries++;
 
+	if ( ! G1UdpIntake::AcceptUdpQuery( Network.IsOwnSubnet( &pHost->sin_addr ) ) )
+	{
+		theApp.Message( MSG_DEBUG, _T("Ignored a G1 UDP query from %s."), (LPCTSTR)HostToString( pHost ) );
+		Statistics.Current.Gnutella1.Dropped++;
+		return TRUE;
+	}
+
 	// if the packet payload is too long
 	if ( m_nLength > Settings.Gnutella1.MaximumQuery )
 	{
