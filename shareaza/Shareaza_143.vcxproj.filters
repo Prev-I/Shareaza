@@ -1410,6 +1410,9 @@
     <ClInclude Include="ExternalAddress.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="PanelDisplay.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="PushSchedule.h">
       <Filter>Header Files</Filter>
     </ClInclude>

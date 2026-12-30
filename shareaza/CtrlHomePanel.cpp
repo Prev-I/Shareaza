@@ -42,6 +42,7 @@
 #include "RichElement.h"
 #include "FragmentBar.h"
 #include "FileExecutor.h"
+#include "PanelDisplay.h"
 #include "Skin.h"
 #include "XML.h"
 
@@ -1202,7 +1203,7 @@ void CHomeConnectionBox::Update()
 		&Settings.DC.EnableToday			// PROTOCOL_DC
 	};
 
-	BOOL bDetail = Settings.General.GUIMode != GUI_BASIC;
+	const bool bDetail = Settings.General.GUIMode != GUI_BASIC;
 
 	for ( int nProtocol = PROTOCOL_NULL ; nProtocol < PROTOCOL_LAST ; ++nProtocol )
 	{
@@ -1211,85 +1212,34 @@ void CHomeConnectionBox::Update()
 		if ( ! pEnable[ nProtocol ] )
 			continue;
 
-		if ( bConnected && *pEnable[ nProtocol ] )
+		PanelDisplay::Network oNetwork = {};
+		oNetwork.bConnected		= bConnected != FALSE;
+		oNetwork.bEnabled		= *pEnable[ nProtocol ];
+		oNetwork.bDetail		= bDetail;
+		oNetwork.bHubText		= m_pdCount[ nProtocol ][ ntHub ] != NULL;
+		oNetwork.bLeafText		= m_pdCount[ nProtocol ][ ntLeaf ] != NULL;
+		oNetwork.nConnecting	= nCount[ nProtocol ][ ntNode ];
+		oNetwork.nNodes			= nCount[ nProtocol ][ ntNode+1 ];
+		oNetwork.nHubs			= nCount[ nProtocol ][ ntHub+1 ];
+		oNetwork.nLeaves		= nCount[ nProtocol ][ ntLeaf+1 ];
+		const PanelDisplay::Rows oRows = PanelDisplay::ConnectionRows( oNetwork );
+
+		if ( oRows.aGroup[ PanelDisplay::GroupHubs ] == PanelDisplay::Show )
 		{
-			m_pDocument->ShowGroup( nBase, TRUE );
-			m_pDocument->ShowGroup( nBase + 6, FALSE );
-
-			if ( nCount[ nProtocol ][ ntLeaf + 1 ] )
-			{
-				if ( m_pdCount[ nProtocol ][ ntLeaf ] && bDetail )
-				{
-					str.Format( m_sCount[ nProtocol ][ ntLeaf ], nCount[ nProtocol ][ ntLeaf+1 ] );
-					m_pdCount[ nProtocol ][ ntLeaf ]->SetText( str );
-
-					m_pDocument->ShowGroup( nBase + 3, FALSE );
-					m_pDocument->ShowGroup( nBase + 4, FALSE );
-					m_pDocument->ShowGroup( nBase + 5, TRUE );
-				}
-				else
-				{
-					m_pDocument->ShowGroup( nBase + 3, TRUE );
-					m_pDocument->ShowGroup( nBase + 4, FALSE );
-					m_pDocument->ShowGroup( nBase + 5, FALSE );
-				}
-			}
-			else if ( nCount[ nProtocol ][ ntHub+1 ] )
-			{
-				if ( m_pdCount[ nProtocol ][ ntHub ] && bDetail )
-				{
-					str.Format( m_sCount[ nProtocol ][ ntHub ], nCount[ nProtocol ][ ntHub+1 ] );
-					m_pdCount[ nProtocol ][ ntHub ]->SetText( str );
-
-					m_pDocument->ShowGroup( nBase + 3, FALSE );
-					m_pDocument->ShowGroup( nBase + 4, TRUE );
-					m_pDocument->ShowGroup( nBase + 5, FALSE );
-				}
-				else
-				{
-					m_pDocument->ShowGroup( nBase + 3, TRUE );
-					m_pDocument->ShowGroup( nBase + 4, FALSE );
-					m_pDocument->ShowGroup( nBase + 5, FALSE );
-				}
-			}
-			else if ( nCount[ nProtocol ][ ntNode+1 ] )
-			{
-				m_pDocument->ShowGroup( nBase + 3, TRUE );
-				m_pDocument->ShowGroup( nBase + 4, FALSE );
-				m_pDocument->ShowGroup( nBase + 5, FALSE );
-			}
-			else
-			{
-				m_pDocument->ShowGroup( nBase + 3, FALSE );
-				m_pDocument->ShowGroup( nBase + 4, FALSE );
-				m_pDocument->ShowGroup( nBase + 5, FALSE );
-			}
-
-			if ( nCount[ nProtocol ][ ntNode+1 ] ||
-				 nCount[ nProtocol ][ ntHub+1 ] ||
-				 nCount[ nProtocol ][ ntLeaf+1 ] )
-			{
-				m_pDocument->ShowGroup( nBase + 1, FALSE );
-				m_pDocument->ShowGroup( nBase + 2, FALSE );
-			}
-			else
-			{
-				m_pDocument->ShowGroup( nBase + 1, nCount[ nProtocol ][ ntNode ] == 0 );
-				m_pDocument->ShowGroup( nBase + 2, nCount[ nProtocol ][ ntNode ] != 0 );
-			}
+			str.Format( m_sCount[ nProtocol ][ ntHub ], nCount[ nProtocol ][ ntHub+1 ] );
+			m_pdCount[ nProtocol ][ ntHub ]->SetText( str );
 		}
-		else if ( bConnected )
+		if ( oRows.aGroup[ PanelDisplay::GroupLeaves ] == PanelDisplay::Show )
 		{
-			// A disabled network keeps its row and says so. Each group is set
-			// once, since every change of visibility lays the box out again.
-			m_pDocument->ShowGroup( nBase, TRUE );
-			m_pDocument->ShowGroupRange( nBase + 1, nBase + 5, FALSE );
-			m_pDocument->ShowGroup( nBase + 6, TRUE );
-			m_pDocument->ShowGroupRange( nBase + 7, nBase + 9, FALSE );
+			str.Format( m_sCount[ nProtocol ][ ntLeaf ], nCount[ nProtocol ][ ntLeaf+1 ] );
+			m_pdCount[ nProtocol ][ ntLeaf ]->SetText( str );
 		}
-		else
+
+		// Each group is set once at most, since a change of visibility has the box laid out again.
+		for ( int nGroup = 0 ; nGroup < PanelDisplay::GroupCount ; ++nGroup )
 		{
-			m_pDocument->ShowGroupRange( nBase, nBase + 9, FALSE );
+			if ( oRows.aGroup[ nGroup ] != PanelDisplay::Keep )
+				m_pDocument->ShowGroup( nBase + nGroup, oRows.aGroup[ nGroup ] == PanelDisplay::Show );
 		}
 	}
 

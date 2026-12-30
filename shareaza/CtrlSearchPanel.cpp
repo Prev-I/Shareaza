@@ -28,6 +28,7 @@
 #include "QuerySearch.h"
 #include "CtrlSearchPanel.h"
 #include "CoolInterface.h"
+#include "PanelDisplay.h"
 #include "ShellIcons.h"
 #include "XML.h"
 #include "Skin.h"
@@ -270,7 +271,8 @@ void CSearchPanel::ShowStatus(BOOL bStarted, BOOL bSearching, DWORD nFiles, DWOR
 	m_boxSearch.m_wndStop.SetText( strCaption );
 
 	// The box's "searching" means started; the G1 line also needs queries to go out
-	m_boxResults.Update( bStarted, nFiles, nHits, nHubs, nLeaves, bG1 && bSearching, nG1Ultrapeers );
+	m_boxResults.Update( bStarted, nFiles, nHits, nHubs, nLeaves,
+		PanelDisplay::SearchG1Line( bStarted != FALSE, bSearching != FALSE, bG1 != FALSE ), nG1Ultrapeers );
 }
 
 void CSearchPanel::OnSchemaChange()
@@ -1020,7 +1022,7 @@ CSearchResultsBox::CSearchResultsBox()
 	m_nHits		= 0;
 	m_nHubs		= 0;
 	m_nLeaves	= 0;
-	m_bG1		= FALSE;
+	m_bG1Line	= FALSE;
 	m_nG1Ultrapeers	= 0;
 }
 
@@ -1031,14 +1033,14 @@ CSearchResultsBox::~CSearchResultsBox()
 /////////////////////////////////////////////////////////////////////////////
 // CSearchResultsBox message handlers
 
-void CSearchResultsBox::Update(BOOL bSearching, DWORD nFiles, DWORD nHits, DWORD nHubs, DWORD nLeaves, BOOL bG1, DWORD nG1Ultrapeers)
+void CSearchResultsBox::Update(BOOL bSearching, DWORD nFiles, DWORD nHits, DWORD nHubs, DWORD nLeaves, BOOL bG1Line, DWORD nG1Ultrapeers)
 {
 	m_bActive	= bSearching;
 	m_nFiles	= nFiles;
 	m_nHits		= nHits;
 	m_nHubs		= nHubs;
 	m_nLeaves	= nLeaves;
-	m_bG1		= bG1;
+	m_bG1Line	= bG1Line;
 	m_nG1Ultrapeers	= nG1Ultrapeers;
 
 	Invalidate();
@@ -1088,7 +1090,7 @@ void CSearchResultsBox::OnPaint()
 	DrawText( pDC, BOX_MARGIN + 8, BOX_MARGIN + 14, ETO_CLIPPED, strText );
 
 	// Only while G1 queries may go out, so that 0 means nobody was reached yet
-	if ( m_bActive && m_bG1 )
+	if ( m_bG1Line )
 	{
 		LoadString( strFormat, IDS_SEARCH_PANEL_RESULTS_G1 );
 		strText.Format( strFormat, m_nG1Ultrapeers );
