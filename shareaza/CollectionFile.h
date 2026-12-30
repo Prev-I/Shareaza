@@ -59,6 +59,7 @@ public:
 		BOOL	Parse(LPCTSTR szText);		// Load from text line
 		BOOL	IsComplete() const;
 		BOOL	IsDownloading() const;
+		BOOL	IsMissing() const;	// Neither complete nor downloading
 		BOOL	Download();
 		BOOL	ApplyMetadata(CLibraryFile* pShared);
 

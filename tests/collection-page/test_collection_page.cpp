@@ -103,6 +103,14 @@ int main()
 	Check( strFull.Count( L"<div class=\"note\">1 &#60; 2 live</div>" ) == 2, "a file's description shows as typed, on one line" );
 	Check( strFull.Count( L"... + 12<" ) == 1, "the number of files left out" );
 
+	const CollectionPage::Row oHave = { L"urn:sha1:ABC", L"Album/", L"song.mp3", L"3 MB", L"", true };
+	static Page strHave;
+	CollectionPage::Add( strHave, L"1", false, oHave );
+	CollectionPage::Add( strHave, L"2", false, oPlain );
+	Check( strHave.Count( L"<a class=\"have\" href=\"#\" urn=\"urn:sha1:ABC\">&#10003; Album/song.mp3</a>" ) == 1, "a file that is already there has a mark" );
+	Check( strHave.Count( L"&#10003;" ) == 1, "another file has none" );
+	Check( strPlain.Count( L"a.have { color: #000000; }" ) == 1, "a file that is already there has the colour of the text" );
+
 	// The longest text, with two more characters behind it
 	const int nMax = CollectionPage::kMaxText;
 	static wchar_t szLong[ CollectionPage::kMaxText + 3 ];

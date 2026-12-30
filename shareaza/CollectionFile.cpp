@@ -176,7 +176,7 @@ int CCollectionFile::GetMissingCount() const
 	for ( POSITION pos = GetFileIterator() ; pos ; )
 	{
 		const File* pFile = GetNextFile( pos );
-		if ( ! pFile->IsComplete() && ! pFile->IsDownloading() ) nCount++;
+		if ( pFile->IsMissing() ) nCount++;
 	}
 
 	return nCount;
@@ -568,7 +568,9 @@ void CCollectionFile::Render(CBuffer& strBuffer) const
 		if ( pFile->m_nSize != SIZE_UNKNOWN )
 			strSize = Settings.SmartVolume( pFile->m_nSize );
 		const CString strDescription = GetDescription( pFile->m_pMetadata );
-		const CollectionPage::Row oRow = { strURN, pFile->m_sPath, pFile->m_sName, strSize, strDescription };
+		// The same lookup as a click on the row, so a marked file opens
+		const bool bHave = LibraryMaps.LookupFileByURN( strURN, FALSE, TRUE ) != NULL;
+		const CollectionPage::Row oRow = { strURN, pFile->m_sPath, pFile->m_sName, strSize, strDescription, bHave };
 
 		strNumber.Format( _T("%d"), ++nRow );
 		CollectionPage::Add( strHTML, strNumber, ( nRow & 1 ) == 0, oRow );
@@ -747,6 +749,11 @@ BOOL CCollectionFile::File::IsDownloading() const
 
 /////////////////////////////////////////////////////////////////////////////
 // CCollectionFile::File download
+
+BOOL CCollectionFile::File::IsMissing() const
+{
+	return ! IsComplete() && ! IsDownloading();
+}
 
 BOOL CCollectionFile::File::Download()
 {

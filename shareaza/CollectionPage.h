@@ -56,6 +56,7 @@ struct Row
 	const wchar_t*	pszName;
 	const wchar_t*	pszSize;
 	const wchar_t*	pszDescription;
+	bool			bHave = false;		// The file is already there
 };
 
 // S is a string that has operator+= for a character and for a string.
@@ -92,6 +93,7 @@ inline void Begin(S& strHTML, const Look& oLook, const wchar_t* pszTitle, const 
 	strHTML += L"body { background-color: ";	strHTML += oLook.pszWindow;
 	strHTML += L"; color: ";					strHTML += oLook.pszText;
 	strHTML += L"; } a { color: ";				strHTML += oLook.pszLink;
+	strHTML += L"; } a.have { color: ";			strHTML += oLook.pszText;
 	strHTML += L"; } h1 { background-color: ";	strHTML += oLook.pszBanner;
 	strHTML += L"; color: ";					strHTML += oLook.pszBannerText;
 	strHTML += L"; } .odd { background-color: ";	strHTML += oLook.pszRow;
@@ -116,9 +118,9 @@ inline void Add(S& strHTML, const wchar_t* pszNumber, bool bOdd, const Row& oRow
 {
 	strHTML += bOdd ? L"<tr class=\"odd\"><td class=\"num\">" : L"<tr><td class=\"num\">";
 	strHTML += pszNumber;
-	strHTML += L"</td><td><a href=\"#\" urn=\"";
+	strHTML += oRow.bHave ? L"</td><td><a class=\"have\" href=\"#\" urn=\"" : L"</td><td><a href=\"#\" urn=\"";
 	Text( strHTML, oRow.pszURN );
-	strHTML += L"\">";
+	strHTML += oRow.bHave ? L"\">&#10003; " : L"\">";
 	Text( strHTML, oRow.pszPath );
 	Text( strHTML, oRow.pszName );
 	strHTML += L"</a>";
