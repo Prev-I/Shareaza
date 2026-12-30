@@ -107,6 +107,17 @@ class GnutellaTest(unittest.TestCase):
         self.assertIsNone(sha_of(comp))
         self.assertEqual(sha_of(b"urn:sha1:TEXTFORM\x1c" + ggep(b"\x01" + sha)), "TEXTFORM")
 
+    def test_hit_bitprint(self):
+        # The bitprint URN is the SHA-1, a dot and the Tiger tree root, both in base32.
+        def sha_of(ext):
+            return g.parse_hit(hit_payload([(b"a", 1, ext)])).results[0].sha1
+
+        sha, tiger = b"PLSTHIPQGSSZTS5FJUPAKUZWUGYQYPFB", b"LWPNACQDBZRYXW3VHJVCJ64QBZNGHOHHHZWCLNQ"
+        self.assertEqual(sha_of(b"urn:bitprint:" + sha + b"." + tiger + b"\x1curn:ed2k:" + b"0" * 32), sha.decode())
+        for bad in (sha[:31] + b"." + tiger, sha, sha + b"." + tiger[:38], sha[:31] + b"1." + tiger):
+            self.assertEqual(sha_of(b"urn:bitprint:" + bad + b"\x1curn:sha1:" + sha), sha.decode())
+            self.assertIsNone(sha_of(b"urn:bitprint:" + bad))
+
     def test_hit_bad_utf8_name(self):
         h = g.parse_hit(hit_payload([(b"bad\xff.bin", 1, b"")]))
         self.assertIn("bad", h.results[0].name)

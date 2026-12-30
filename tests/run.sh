@@ -14,7 +14,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 TESTS=(
-	bzip-bound cobs collection-kind connect-back diagnostics discovery-count discovery-pace external-address g1-extension g1-guess g1-header g1-search g1-trace
+	bzip-bound client-scenarios cobs collection-kind connect-back diagnostics discovery-count discovery-pace external-address g1-extension g1-guess g1-header g1-search g1-trace
 	g1-udp-intake g2-addressed g2-hit-address g2-hit-name g2-hit-urn g2-query-ack g2-udp-intake ggep-read host-cache-load inflate-bound ip-lists job-queue
 	neighbour-broadcast packet-grow panel-display push-limit push-schedule query-hash query-relay reachability receive-budget release-notes source-network
 	source-time string-search thread-slot version-check web-address xml-char geoip encoding lang-po packaging g1-bench registry docs wiring
@@ -148,6 +148,7 @@ test_encoding()  { python3 -I tests/encoding/check-cp1252.py shareaza/Shareaza.r
 test_lang-po()   { python3 -I -m unittest discover -s tests/lang-po && python3 -I tests/lang-po/check_po.py; }
 test_packaging() { python3 -I -m unittest discover -v -s packaging; }
 test_g1-bench()  { python3 -m unittest discover -s tools/g1-bench/tests -t tools/g1-bench; }
+test_client-scenarios() { python3 -m unittest discover -s tools/client-scenarios/tests -t tools/client-scenarios; }
 test_registry()  { python3 -I -m unittest discover -s tests/registry && python3 -I tests/registry/check_registry.py; }
 # Reads the list of tracked files from git.
 test_docs()      { python3 -I -m unittest discover -s tests/docs && python3 -I tests/docs/check_docs.py; }
