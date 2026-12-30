@@ -358,6 +358,14 @@ the whole trace. GGEP values are compared after COBS decoding; deflated items st
 
 The whole-trace row counts everything the slot rows leave out.
 
+A second whole-trace row counts results: `GUESS results in the whole trace (all / from firewalled
+hosts found only through GUESS)`. A firewalled host can be downloaded from only through a push,
+which Shareaza sends back along a connection the host's hits came through. The second figure is the
+results of firewalled hosts with no hit through a connected ultrapeer anywhere in the trace:
+Shareaza cannot download them. A host is firewalled here when its hit says so, as in the slot rows.
+It is a lower bound: a connection that closed before the download counts as a way. gtk-gnutella
+also uses push proxies, so its figure does not mean that for it.
+
 `guess.py` checks a packet against the design's packet rules and returns the list of violated
 rules, empty for a valid packet. `raw` is a whole message, header included, and a GGEP item whose
 COBS does not decode makes the packet malformed.
