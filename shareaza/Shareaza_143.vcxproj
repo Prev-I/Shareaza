@@ -866,6 +866,7 @@
     <ClInclude Include="HostCacheLoad.h" />
     <ClInclude Include="HttpRequest.h" />
     <ClInclude Include="HtmlText.h" />
+    <ClInclude Include="CollectionPage.h" />
     <ClInclude Include="HubHorizon.h" />
     <ClInclude Include="ID3.H" />
     <ClInclude Include="IEProtocol.h" />
@@ -1451,10 +1452,6 @@
     <ProjectReference Include="..\zlibwapi\zlibwapi_143.vcxproj">
       <Project>{39f34f2c-d42a-41d2-a0bc-54d7972e2bc5}</Project>
     </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <Xml Include="Res\DCFileListStyle.xsl" />
-    <Xml Include="Res\ShareazaFileListStyle.xsl" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

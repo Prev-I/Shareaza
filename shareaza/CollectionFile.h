@@ -37,8 +37,6 @@ public:
 	virtual ~CCollectionFile();
 	DECLARE_DYNAMIC(CCollectionFile)
 
-	enum CollectionType { ShareazaCollection, SimpleCollection, DCCollection };
-
 // Member File Class
 public:
 	class File : public CShareazaFile
@@ -83,9 +81,10 @@ protected:
 	BOOL		LoadShareaza(LPCTSTR pszFile);	// Load zipped Shareaza collection
 	BOOL		LoadEMule(LPCTSTR pszFile);		// Load binary eMule collection
 	BOOL		LoadDC(LPCTSTR pszFile);		// Load DC++ file listing
-	void		LoadDC(CXMLElement* pRoot);		// Load DC++ file listing
+	void		LoadDC(CXMLElement* pRoot, const CString& strPath = CString());		// Load DC++ file listing
 	BOOL		LoadText(LPCTSTR pszFile, CollectionKind::Kind nKind);	// Load simple text file with links
 	static CXMLElement* CloneMetadata(CXMLElement* pMetadata);
+	static CString GetDescription(const CXMLElement* pMetadata);
 
 // Attributes
 protected:
@@ -94,7 +93,6 @@ protected:
 	CString			m_sThisURI;
 	CString			m_sParentURI;
 	CXMLElement*	m_pMetadata;
-	CollectionType	m_nType;
 
 // Inlines
 public:
@@ -136,10 +134,5 @@ public:
 	inline CXMLElement* GetMetadata() const
 	{
 		return m_pMetadata;
-	}
-
-	inline bool IsType(CollectionType nType) const
-	{
-		return m_nType == nType;
 	}
 };

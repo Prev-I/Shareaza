@@ -46,7 +46,6 @@ protected:
 	CComPtr<IWebBrowser2>	m_pBrowser;
 	CComPtr<IDispatch>		m_pExternal;
 	BOOL					m_bSandbox;
-	DWORD					m_tFrame;
 
 // Message Map
 protected:
@@ -72,6 +71,7 @@ protected:
 	DECLARE_EVENTSINK_MAP()
 	virtual void BeforeNavigate2(LPDISPATCH pDispatch, VARIANT* pvURL, VARIANT* pvFlags, VARIANT* pvTargetFrameName, VARIANT* pvPostData, VARIANT* pvHeaders, VARIANT_BOOL* pvCancel);
 	virtual void OnNewWindow2(LPDISPATCH* ppDisp, VARIANT_BOOL* bCancel);
+	virtual BOOL OnAmbientProperty(COleControlSite* pSite, DISPID dispid, VARIANT* pvar);
 
 // Control Site
 protected:

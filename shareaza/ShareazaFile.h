@@ -50,6 +50,7 @@ public:
 									 CBTFile      : Relative path inside .torrent
 									 CDownload    : Path of .sd-file
 									 CUploadFile  : Path of requested file
+									 CCollectionFile::File : Folders inside a DC++ list, for display only
 									*/
 	CString				m_sURL;		// Host if any
 

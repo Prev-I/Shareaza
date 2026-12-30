@@ -77,7 +77,6 @@ protected:
     Hashes::Sha1Hash    m_oSHA1;
 	CHtmlCollection		m_xExternal;
 	BOOL				m_bLockdown;
-	TRISTATE			m_bTrusted;
 
 	virtual BOOL Create(CWnd* pParentWnd);
 	virtual DWORD_PTR HitTestIndex(const CPoint& /*point*/) const { return 0; };

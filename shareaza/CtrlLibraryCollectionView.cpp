@@ -73,7 +73,6 @@ CLibraryCollectionView::CLibraryCollectionView()
 	: m_pWebCtrl	( NULL )
 	, m_nWebIndex	( 0 )
 	, m_pCollection	( new CCollectionFile() )
-	, m_bTrusted	( TRI_UNKNOWN )
 	, m_bLockdown	( FALSE )
 {
 	m_nCommandID = ID_LIBRARY_VIEW_COLLECTION;
@@ -158,8 +157,6 @@ BOOL CLibraryCollectionView::ShowCollection(CLibraryFile* pFile)
 			// Already opened
 			return TRUE;
 
-		m_bTrusted = TRI_UNKNOWN;
-
 		if ( m_pCollection->Open( pFile->GetPath() ) )
 		{
 			if ( m_pWebCtrl && SUCCEEDED( m_pWebCtrl->Navigate( _T("p2p-col://") + pFile->m_oSHA1.toString() + _T("/") ) ) )
@@ -169,8 +166,6 @@ BOOL CLibraryCollectionView::ShowCollection(CLibraryFile* pFile)
 			}
 		}
 	}
-
-	m_bTrusted = TRI_UNKNOWN;
 
 	if ( m_pCollection->IsOpen() )
 	{
@@ -221,8 +216,6 @@ void CLibraryCollectionView::OnDestroy()
 	}
 
 	m_pCollection->Close();
-
-	m_bTrusted = TRI_UNKNOWN;
 
 	CLibraryFileView::OnDestroy();
 }
@@ -305,17 +298,9 @@ CHtmlCollection::~CHtmlCollection()
 
 IMPLEMENT_DISPATCH(CHtmlCollection, View)
 
-STDMETHODIMP CHtmlCollection::XView::get_Application(IApplication **ppApplication)
+STDMETHODIMP CHtmlCollection::XView::get_Application(IApplication** /*ppApplication*/)
 {
-	METHOD_PROLOGUE(CHtmlCollection, View)
-	CLibraryCollectionView* pView = pThis->m_pView;
-
-	if ( pView->m_bTrusted == TRI_UNKNOWN )
-	{
-		pView->m_bTrusted = ( AfxMessageBox( _T("The collection has requested access to the application. Allow access?"), MB_ICONEXCLAMATION | MB_YESNO ) == IDYES ) ? TRI_TRUE : TRI_FALSE;
-	}
-
-	return ( pView->m_bTrusted == TRI_TRUE ) ? CApplication::GetApp( ppApplication ) : E_ACCESSDENIED;
+	return E_ACCESSDENIED;
 }
 
 STDMETHODIMP CHtmlCollection::XView::Detect(BSTR sURN, BSTR *psState)

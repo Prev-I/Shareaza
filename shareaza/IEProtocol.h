@@ -24,8 +24,6 @@
 class CBuffer;
 class CIEProtocolRequest;
 
-class CZIPFile;
-
 // {18D11ED9-1264-48A1-9E14-20F2C633242B}
 class CIEProtocol : public CComObject
 {
@@ -44,8 +42,8 @@ protected:
 	CCriticalSection				m_pSection;
 	CComQIPtr< IInternetSession >	m_pSession;
 
-	// Loads file from zip-collection or simple collection itself
-	// p2p-col:[//]{URN|SHA1}/{relative path inside zip}
+	// Shows a collection as a list of its files
+	// p2p-col:[//]{SHA1}[/]
 	HRESULT		OnRequestCollection(LPCTSTR pszURL, CBuffer& oBuffer, CString& sMimeType, BOOL bParseOnly);
 
 	// Loads preview (JPG), file metadata (XML) or icon
@@ -112,3 +110,6 @@ protected:
 };
 
 extern CIEProtocol IEProtocol;
+
+// The colour as #rrggbb
+CString ToCSSColor(COLORREF rgb);
