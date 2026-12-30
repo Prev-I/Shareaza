@@ -152,6 +152,8 @@ public:
 //	DWORD				MetQueried() const;
 	DWORD				LastExecute() const;
 	static bool			HasQueryOrFragment(LPCTSTR pszAddress);
+	static bool			IsCacheAddress(LPCTSTR pszAddress);	// Checks the form of a web cache address
+	static bool			CanSubmit(LPCTSTR pszAddress);		// An address to pass on to another web cache
 	CDiscoveryService*	GetByAddress(LPCTSTR pszAddress) const;
 	CDiscoveryService*	GetTwin(LPCTSTR pszAddress, CDiscoveryService::Type nType, BOOL bGnutella1 = FALSE, BOOL bGnutella2 = FALSE) const;	// A service of this type that serves these networks, listed at the same address under the other scheme
 	CDiscoveryService*	GetByAddress(const IN_ADDR* pAddress, WORD nPort, CDiscoveryService::SubType nSubType );

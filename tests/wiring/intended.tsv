@@ -3,3 +3,4 @@
 # name	uses before	uses after
 CHECK_UDP	12	11
 call:IsFirewalled	21	20
+WebAddress::IsSecure	3	1
