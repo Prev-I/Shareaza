@@ -59,6 +59,7 @@ Most tests are one C++ file that compiles client headers with g++ and runs.
 | `g2-addressed` | C++14 | yes | | `g2-addressed-test.yml` |
 | `g2-hit-address` | C++14 | yes | | `g2-hit-address-test.yml` |
 | `g2-hit-name` | C++14 | yes | built with ASan and UBSan | `g2-hit-name-test.yml` |
+| `g2-hit-urn` | C++14 | yes | built with ASan and UBSan | `g2-hit-urn-test.yml` |
 | `ggep-read` | C++14 | yes | | `ggep-read-test.yml` |
 | `host-cache-load` | C++14 | yes | | `host-cache-load-test.yml` |
 | `inflate-bound` | C++14 | yes | one binary per `tests/inflate-bound/test_*.cpp`, each linked to the bundled zlib, built with ASan and UBSan | `inflate-bound-test.yml` |

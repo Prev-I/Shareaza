@@ -28,6 +28,7 @@
 #include "G1Packet.h"
 #include "G2HitAddress.h"
 #include "G2HitName.h"
+#include "G2HitUrn.h"
 #include "G2Packet.h"
 #include "EDPacket.h"
 #include "DCPacket.h"
@@ -1361,49 +1362,49 @@ void CQueryHit::ReadG2Packet(CG2Packet* pPacket, DWORD nLength)
 		{
 		case G2_PACKET_URN:
 			{
-				CString strURN = pPacket->ReadString( nPacket ); // Null terminated
-				if ( strURN.GetLength() == (int)nPacket )
+				const G2HitUrn::Kind nKind = G2HitUrn::Read( pPacket->m_pBuffer + pPacket->m_nPosition, nPacket );
+				CString strURN = pPacket->ReadString( nPacket ); // Null terminated, the hash is next
+				switch ( nKind )
 				{
-					theApp.Message( MSG_DEBUG, _T("[G2] Hit Error: Got malformed URN (%s)"), (LPCTSTR)strURN );
-					AfxThrowUserException();
-				}
-				nPacket -= strURN.GetLength() + 1;
-				if ( nPacket >= 20 && strURN == _T("sha1") )
-				{
+				case G2HitUrn::Kind::SHA1:
 					pPacket->Read( m_oSHA1 );
 					m_oSHA1.validate();
-				}
-				else if ( nPacket >= 44 && ( strURN == _T("bp") || strURN == _T("bitprint") ) )
-				{
+					break;
+
+				case G2HitUrn::Kind::Bitprint:
 					pPacket->Read( m_oSHA1 );
 					m_oSHA1.validate();
 
 					pPacket->Read( m_oTiger );
 					m_oTiger.validate();
-				}
-				else if ( nPacket >= 24 && ( strURN == _T("ttr") || strURN == _T("tree:tiger/") ) )
-				{
+					break;
+
+				case G2HitUrn::Kind::Tiger:
 					pPacket->Read( m_oTiger );
 					m_oTiger.validate();
-				}
-				else if ( nPacket >= 16 && strURN == _T("ed2k") )
-				{
+					break;
+
+				case G2HitUrn::Kind::ED2K:
 					pPacket->Read( m_oED2K );
 					m_oED2K.validate();
-				}
-				else if ( nPacket >= 20 && strURN == _T("btih") )
-				{
+					break;
+
+				case G2HitUrn::Kind::BTH:
 					pPacket->Read( m_oBTH );
 					m_oBTH.validate();
-				}
-				else if ( nPacket >= 16 && strURN == _T("md5") )
-				{
+					break;
+
+				case G2HitUrn::Kind::MD5:
 					pPacket->Read( m_oMD5 );
 					m_oMD5.validate();
-				}
-				else
-				{
-					theApp.Message( MSG_DEBUG, _T("[G2] Hit Error: Got unknown URN (%s)"), (LPCTSTR)strURN );
+					break;
+
+				case G2HitUrn::Kind::Unknown:
+					theApp.Message( MSG_DEBUG, _T("[G2] Hit: Ignored unknown URN (%s)"), (LPCTSTR)strURN );
+					break;
+
+				case G2HitUrn::Kind::Invalid:
+					theApp.Message( MSG_DEBUG, _T("[G2] Hit Error: Got malformed URN (%s)"), (LPCTSTR)strURN );
 					AfxThrowUserException();
 				}
 			}

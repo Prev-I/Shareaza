@@ -1425,6 +1425,9 @@
     <ClInclude Include="G2HitName.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="G2HitUrn.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="G2Neighbour.h">
       <Filter>Header Files</Filter>
     </ClInclude>
