@@ -78,6 +78,7 @@ public:
 	BOOL			MetaFromFile(CLibraryFile* pFile);
 	BOOL			MetaToFiles(BOOL bAggressive = FALSE);
 	BOOL			OrganiseFile(CLibraryFile* pFile);
+	BOOL			OrganiseFile(CLibraryFile* pFile, LPCTSTR pszAlbum);	// To the albums of this name, and out of the others
 	BOOL			MountCollection(const Hashes::Sha1Hash& oSHA1, CCollectionFile* pCollection, BOOL bForce = FALSE);
 	CCollectionFile*GetCollection();
 	CString			GetBestView() const;
