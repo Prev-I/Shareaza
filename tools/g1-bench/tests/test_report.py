@@ -483,6 +483,48 @@ class GuessRowTest(unittest.TestCase):
         self.assertEqual(cell_row(text, TOTAL_LABEL), ["0 / 0 / 0", "1 / 1 / 1"])
 
 
+PUSH_LABEL = "GUESS results in the whole trace (all / from firewalled hosts found only through GUESS)"
+
+
+def host_hit(t, n, results, servent, udp=True, push=True, address=None):
+    """A hit with this many results from the host with this servent GUID byte, at 192.0.2.<address>."""
+    payload = hit_payload([("f%d" % i, i, None) for i in range(results)],
+                          (192, 0, 2, address or servent), push=push)
+    return hit(t, n, None, udp=udp, payload=payload[:-16] + muid(servent))
+
+
+class GuessOnlyFirewalledTest(unittest.TestCase):
+    def counts(self, *hits):
+        gt = trace(guess_query(T0 + 1_000, "linux iso", 30), query(T0 + 1_500, "linux iso", 40), *hits)
+        return cell_row(report.build_report(trace(), gt, SLOT, []), PUSH_LABEL)
+
+    def test_counts_the_results_of_a_firewalled_host_found_only_through_guess(self):
+        self.assertEqual(self.counts(host_hit(T0 + 2_000, 30, 3, 1), host_hit(T0 + 2_100, 30, 2, 2, push=False)),
+                         ["0 / 0", "5 / 3"])
+
+    def test_a_hit_that_does_not_say_whether_its_host_is_firewalled_does_not_count(self):
+        payload = hit_payload([("f", 1, None)], (192, 0, 2, 1))
+        no_flags = payload[:-19] + bytes([2, 0, 0]) + payload[-16:]
+        self.assertEqual(self.counts(hit(T0 + 2_000, 30, None, udp=True, payload=no_flags)), ["0 / 0", "1 / 0"])
+
+    def test_a_host_that_also_answered_through_an_ultrapeer_does_not_count(self):
+        self.assertEqual(self.counts(host_hit(T0 + 2_000, 30, 3, 1), host_hit(T0 + 9_000, 40, 1, 1, udp=False)),
+                         ["0 / 0", "3 / 0"])
+
+    def test_another_host_through_an_ultrapeer_makes_no_difference(self):
+        self.assertEqual(self.counts(host_hit(T0 + 2_000, 30, 3, 1), host_hit(T0 + 9_000, 40, 1, 2, udp=False)),
+                         ["0 / 0", "3 / 3"])
+
+    def test_a_host_is_known_by_its_servent_guid_and_not_by_its_address(self):
+        guess = host_hit(T0 + 2_000, 30, 3, 1, address=7)
+        self.assertEqual(self.counts(guess, host_hit(T0 + 9_000, 40, 1, 2, udp=False, address=7)), ["0 / 0", "3 / 3"])
+        self.assertEqual(self.counts(guess, host_hit(T0 + 9_000, 40, 1, 1, udp=False, address=8)), ["0 / 0", "3 / 0"])
+
+    def test_only_a_hit_through_an_ultrapeer_is_a_way_to_the_host(self):
+        self.assertEqual(self.counts(host_hit(T0 + 2_000, 30, 3, 1), host_hit(T0 + 9_000, 40, 1, 1)),
+                         ["0 / 0", "3 / 3"])
+
+
 class LoadSlotsTest(unittest.TestCase):
     def load(self, slots):
         with tempfile.TemporaryDirectory() as d:

@@ -124,6 +124,18 @@ def guess_counts(key_pings, queries, hits):
     return (len(key_pings), len(keyed), sum(1 for h in hits if h[2] and h[1] in guids))
 
 
+def guess_only_firewalled(queries, hits):
+    """(GUESS results, those of them from firewalled hosts found only through GUESS). A download
+    from a firewalled host needs a push, which goes back along a connection the host's hits came
+    through. A host is known by its servent GUID."""
+    guids = {q[1] for q in queries if q[3]}
+    found = [h[3] for h in hits if h[2] and h[1] in guids]
+    routed = {h[3].servent_guid for h in hits if not h[2]}
+    return (sum(len(hit.results) for hit in found),
+            sum(len(hit.results) for hit in found
+                if hit.push is True and hit.servent_guid not in routed))
+
+
 def pacing(session, slot, sends, next_start):
     """How long after the slot's start each of the slot's ultrapeers got the slot's TCP query, in
     milliseconds, None for one that never got it, sorted with None last. The slot runs from its
@@ -322,6 +334,9 @@ def render_session(traces, sessions, facts):
         ("GUESS in the whole trace (key pings / keyed queries / GUESS hits)",
          *per(lambda i: guess_cell(guess_counts(
              sessions[i]["key_pings"], sessions[i]["queries"], sessions[i]["hits"])))),
+        ("GUESS results in the whole trace (all / from firewalled hosts found only through GUESS)",
+         *per(lambda i: "%d / %d" % guess_only_firewalled(
+             sessions[i]["queries"], sessions[i]["hits"]))),
         ("dump disabled", *per(lambda i: ", ".join(facts[i]["disabled"]) or "none")),
     ]
     out += _table(("", *CLIENTS), rows) + [""]
