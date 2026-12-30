@@ -126,6 +126,32 @@ static void TestMaxPatchBytes()
 	CheckTrue( QueryHash::MaxPatchBytes( 32 ) >= 45, "a patch of 32 bytes that does not compress" );
 }
 
+static void CheckParts(uint32_t nPatch, uint32_t nBytes, uint32_t nCount)
+{
+	const uint32_t nGotBytes = QueryHash::PartBytes( nPatch );
+	const uint32_t nGotCount = QueryHash::PartCount( nPatch );
+	++g_nChecks;
+	if ( nGotBytes == nBytes && nGotCount == nCount )
+		return;
+	++g_nFailed;
+	std::printf( "FAIL: a patch of %u bytes: got %u parts of %u bytes, expected %u of %u\n",
+		(unsigned)nPatch, (unsigned)nGotCount, (unsigned)nGotBytes, (unsigned)nCount, (unsigned)nBytes );
+}
+
+// Shareaza's parts hold 1024 bytes. 131125 bytes is a table of 1048576 slots at one bit
+// each that does not compress.
+static void TestPartsToSend()
+{
+	CheckParts( 0, 1024, 0 );
+	CheckParts( 1, 1024, 1 );
+	CheckParts( 1023, 1024, 1 );
+	CheckParts( 1024, 1024, 1 );
+	CheckParts( 1025, 1024, 2 );
+	CheckParts( 2048, 1024, 2 );
+	CheckParts( 131072, 1024, 128 );
+	CheckParts( 131125, 1024, 129 );
+}
+
 static void TestUpdateSlots()
 {
 	CheckTrue( QueryHash::PatchSlots( 1048576 ) == 1048576, "a patch counts its table" );
@@ -199,6 +225,7 @@ int main()
 	TestBudgetClock();
 	TestPatchParts();
 	TestMaxPatchBytes();
+	TestPartsToSend();
 
 	// Expected values: the QRP test vectors published with LimeWire, as kept in
 	// gtk-gnutella's src/core/qrp.c, test_hash(). Its non-ASCII cases are listed there

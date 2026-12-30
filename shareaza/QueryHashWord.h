@@ -104,6 +104,24 @@ inline uint32_t MaxPatchBytes(uint32_t nExpected)
 	return nExpected + nExpected / 8 + 1024;
 }
 
+const uint32_t kPartBytes = 1024;
+const uint32_t kMaxParts = 255;
+
+// The bytes of each part but the last, when this client sends a patch of nPatch bytes:
+// a multiple of kPartBytes.
+inline uint32_t PartBytes(uint32_t nPatch)
+{
+	const uint32_t nMost = kPartBytes * kMaxParts;
+	return kPartBytes * ( nPatch / nMost + ( nPatch % nMost || ! nPatch ? 1 : 0 ) );
+}
+
+// The number of those parts.
+inline uint32_t PartCount(uint32_t nPatch)
+{
+	const uint32_t nPart = PartBytes( nPatch );
+	return nPatch / nPart + ( nPatch % nPart ? 1 : 0 );
+}
+
 // The budget counts table slots. An update counts for at least kMinSlots of them.
 const uint32_t kMinSlots = 1u << 16;
 

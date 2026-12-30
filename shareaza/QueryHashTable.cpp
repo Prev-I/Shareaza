@@ -507,15 +507,12 @@ bool CQueryHashTable::PatchTo(const CQueryHashTable* pTarget,
 	if ( !pCompress.get() )
 		return false;
 
-	DWORD nPacketSize	= 1024;
-	BYTE nSequenceMax	= (BYTE)( nCompress / nPacketSize );
-
-	if ( nCompress % nPacketSize )
-		++nSequenceMax;
+	const DWORD nPacketSize		= QueryHash::PartBytes( nCompress );
+	const DWORD nSequenceMax	= QueryHash::PartCount( nCompress );
 
 	pBuffer = pCompress.get();
 
-	for ( BYTE nSequence = 1 ; nSequence <= nSequenceMax ; ++nSequence )
+	for ( DWORD nSequence = 1 ; nSequence <= nSequenceMax ; ++nSequence )
 	{
 		CPacket* pPatch = NULL;
 
@@ -525,8 +522,8 @@ bool CQueryHashTable::PatchTo(const CQueryHashTable* pTarget,
 			pPatch = CG2Packet::New( G2_PACKET_QHT );
 
 		pPatch->WriteByte( 1 );
-		pPatch->WriteByte( nSequence );
-		pPatch->WriteByte( nSequenceMax );
+		pPatch->WriteByte( (BYTE)nSequence );
+		pPatch->WriteByte( (BYTE)nSequenceMax );
 		pPatch->WriteByte( 1 );
 		pPatch->WriteByte( nBits );
 
