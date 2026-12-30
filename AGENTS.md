@@ -165,12 +165,12 @@ including: Gnutella (G1) and Gnutella2 (G2) packets, eDonkey2000 (eD2k),
 BitTorrent and DC++ packets, GGEP, COBS, handshakes, HTTP requests and
 transfers, bencode and torrent metadata, query hash tables, protocol
 compression, datagram reassembly, discovery and GWebCache requests, the
-BitTorrent DHT and eD2k Kademlia, and the tools in `tools/g1-bench/`. Vendored
-code such as `shareaza/dht/` is tested where the fork calls it.
+BitTorrent DHT and eD2k Kademlia, and the tools in `tools/g1-bench/` and
+`tools/client-scenarios/`. Vendored code such as `shareaza/dht/` is tested
+where the fork calls it.
 
 - Put the logic in an MFC-free header with its own g++ test (see *Tests*), or
-  for `tools/g1-bench/` in Python with `unittest`. The MFC code calls the
-  header.
+  for the tools in Python with `unittest`. The MFC code calls the header.
 - Before the first test, write down what is tested: the header's public
   interface and the protocol rules it must hold. Tests go through that
   interface, never into internals.

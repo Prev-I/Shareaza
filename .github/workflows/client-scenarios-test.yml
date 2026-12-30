@@ -1,0 +1,32 @@
+name: Client scenarios test
+
+on:
+    pull_request:
+      paths:
+        - tools/client-scenarios/**
+        - tools/g1-bench/gnutella.py
+        - tests/run.sh
+        - .github/workflows/client-scenarios-test.yml
+    push:
+      branches:
+        - main
+      paths:
+        - tools/client-scenarios/**
+        - tools/g1-bench/gnutella.py
+        - tests/run.sh
+        - .github/workflows/client-scenarios-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    client_scenarios:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Run the client-scenarios tests
+            run: bash tests/run.sh client-scenarios
