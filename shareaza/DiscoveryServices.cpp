@@ -2257,8 +2257,9 @@ BOOL CDiscoveryServices::RunWebCacheUpdate()
 //////////////////////////////////////////////////////////////////////
 // CDiscoveryServices HTTP request
 
-BOOL CDiscoveryServices::SendWebCacheRequest(const CString& strURL)
+BOOL CDiscoveryServices::SendWebCacheRequest(const CString& strURL, bool bRedirect)
 {
+	m_pRequest.EnableRedirect( bRedirect );
 	if ( ! m_pRequest.SetURL( strURL ) )
 		return FALSE;
 
@@ -2309,7 +2310,7 @@ BOOL CDiscoveryServices::RunWebCacheFile()
 
 	pLock.Unlock();
 
-	if ( ! SendWebCacheRequest( strURL ) )
+	if ( ! SendWebCacheRequest( strURL, true ) )
 		return FALSE;
 
 	const CBuffer* pBuffer = m_pRequest.GetResponseBuffer();

@@ -56,6 +56,7 @@ public:
 	BOOL		IsFinished() const;
 	void		Cancel();
 	void		EnableCookie(bool bEnable);
+	void		EnableRedirect(bool bEnable);	// Clear() leaves it as it is
 
 // Data
 protected:
@@ -73,6 +74,7 @@ protected:
 	UINT		m_nNotifyMsg;
 	WPARAM		m_nNotifyParam;
 	bool		m_bUseCookie;
+	bool		m_bRedirect;
 	bool		m_bReadError;
 
 	void		OnRun();

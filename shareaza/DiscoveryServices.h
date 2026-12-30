@@ -180,7 +180,7 @@ protected:
 	BOOL				RunWebCacheGet(BOOL bCache);
 	BOOL				RunWebCacheUpdate();
 	BOOL				RunWebCacheFile();
-	BOOL				SendWebCacheRequest(const CString& strURL);
+	BOOL				SendWebCacheRequest(const CString& strURL, bool bRedirect = false);
 	BOOL				EnoughServices();
 	const CStringA&		DefaultList();
 	int					G1Required();
