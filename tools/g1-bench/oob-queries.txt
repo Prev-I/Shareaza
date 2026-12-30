@@ -1,0 +1,74 @@
+# Candidates for the OOB measurement (README, section 10), one query per line. The pilot keeps the
+# first 24 that find at least 3 hosts.
+full album
+live concert
+cartoon
+documentary
+audiobook
+live music
+acoustic guitar
+piano
+symphony
+orchestra
+soundtrack
+instrumental
+karaoke
+remix
+radio show
+interview
+podcast
+tutorial
+lecture
+guitar lesson
+drum solo
+jazz
+blues
+folk song
+christmas
+opera
+comedy
+trailer
+animation
+history
+travel guide
+cookbook
+language course
+wallpaper
+photography
+ebook
+manual pdf
+demo version
+debian netinst
+ubuntu desktop iso
+movie
+music video
+greatest hits
+rock ballad
+country music
+reggae
+salsa
+tango
+flamenco
+hip hop
+techno
+trance
+house mix
+lullaby
+nursery rhymes
+violin concerto
+string quartet
+choir
+organ music
+gregorian chant
+marching band
+harmonica
+saxophone
+sound effects
+workout
+yoga
+meditation
+cooking
+gardening
+football
+chess
+astronomy
