@@ -240,3 +240,11 @@ jobs:
       with:
         name: Shareaza Windows ${{ matrix.platform }} ${{ matrix.type }}${{ matrix.g1trace && ' G1Trace' || '' }}
         path: setup/builds/*.exe
+
+  # The scenarios of tools/client-scenarios/ on the x64 Release build.
+  client-scenarios:
+    needs: workflow_matrix
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/client-scenarios.yml

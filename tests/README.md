@@ -178,6 +178,10 @@ One script check runs on the Windows build runner, as a step of `msbuild.yml`.
 |---|---|---|
 | `encoding` | `tests/encoding/` | `python tests/encoding/check-cp1252.py shareaza/Shareaza.rc setup/scripts/main.iss` |
 
+`client-scenarios.yml` runs the built client. `msbuild.yml` calls it after its builds, for the x64
+Release installer: the client loads a prepared host cache and answers queries from a local peer.
+`tools/client-scenarios/README.md` lists the scenarios and says how to add one.
+
 ## Tests kept beside their tool
 
 Python `unittest` suites. `tests/run.sh` runs them by the names `packaging`,

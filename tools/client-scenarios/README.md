@@ -14,3 +14,19 @@ The settings each scenario needs are in the design. Never run them on a profile 
 one replaces the host cache.
 
 The tools' own tests run on Linux: `tests/run.sh client-scenarios`.
+
+## On a runner
+
+`Run-Scenarios.ps1` prepares a profile for each scenario, starts and closes the installed client and
+runs both checks. `msbuild.yml` runs it on each x64 Release build through `client-scenarios.yml`,
+which can also be started by hand with the ID of a build run. The script replaces the user's
+Shareaza settings, empties two of the installed files and changes the firewall, and puts nothing
+back. So it refuses to run anywhere but on a GitHub-hosted runner, unless
+`SHAREAZA_DISPOSABLE_PROFILE` is 1: set that only in a virtual machine you throw away.
+
+To add a scenario:
+
+1. Write a script with the commands `prepare` and `check`, and its tests in `tests/`, test-first.
+2. Add a section to `Run-Scenarios.ps1` with its own folder and settings.
+3. Break the fix it checks in a local build, and quote the run that fails in the pull request. Not
+   for a security fix: see `AGENTS.md` § *Public texts*.
