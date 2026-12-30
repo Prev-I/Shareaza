@@ -2426,7 +2426,8 @@ void CDiscoveryServices::OnResolve(PROTOCOLID nProtocol, LPCTSTR szAddress, cons
 						pItem->WriteByte( Neighbours.IsG1Ultrapeer() ? GGEP_SCP_ULTRAPEER : GGEP_SCP_LEAF );
 					}
 					pBlock.Write( pPing );
-					Datagrams.Send( pAddress, nPort, pPing, TRUE, NULL, FALSE );
+					if ( Datagrams.Send( pAddress, nPort, pPing, TRUE, NULL, FALSE ) && pService != NULL )
+						pService->m_bPingSent = true;
 				}
 			}
 			else
@@ -2472,6 +2473,7 @@ CDiscoveryService::CDiscoveryService(Type nType, LPCTSTR pszAddress) :
 	m_nSubType		( dsOldBootStrap ),
 	m_pAddress		(),
 	m_nPort			( 0 ),
+	m_bPingSent		( false ),
 	m_tRequested	( 0 ),
 	m_tAnswered		( 0 )
 {
@@ -2582,6 +2584,14 @@ BOOL CDiscoveryService::ResolveGnutella(BOOL bForced)
 	const DWORD tNow = static_cast< DWORD >( time( NULL ) );
 	if ( ! bForced && tNow < 300 + m_tAccessed )
 		return FALSE;
+
+	// Counts as a failure
+	if ( ! bForced && m_bPingSent && tNow >= 300 + m_tAccessed )
+	{
+		m_bPingSent = false;
+		OnFailure();	// May delete this service
+		return FALSE;
+	}
 
 	CString strHost	= m_sAddress;
 	int nSkip = 0;
@@ -2732,6 +2742,7 @@ void CDiscoveryService::OnURLAdd(int nCount)
 void CDiscoveryService::OnSuccess()
 {
 	m_nFailures = 0;
+	m_bPingSent = false;
 
 	if ( m_nType == CDiscoveryService::dsWebCache ||
 		 m_nType == CDiscoveryService::dsServerMet ||

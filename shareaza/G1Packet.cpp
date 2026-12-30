@@ -753,9 +753,11 @@ BOOL CG1Packet::OnPong(const SOCKADDR_IN* pHost)
 		{
 			// Whether the hosts this pong lists are taken: G1UdpIntake::HarvestUdpPong.
 			const bool bFromLan = Network.IsOwnSubnet( &pHost->sin_addr );
-			const CDiscoveryService* pCache = bFromLan ? NULL : DiscoveryServices.GetByAddress(
+			CDiscoveryService* pCache = bFromLan ? NULL : DiscoveryServices.GetByAddress(
 				&(pHost->sin_addr), ntohs( pHost->sin_port ), CDiscoveryService::dsGnutellaUDPHC );
 			const bool bAnswersPing = pCache != NULL && validAndEqual( pCache->m_oPingGUID, m_oGUID );
+			if ( bAnswersPing )
+				pCache->m_bPingSent = false;
 			bHarvest = G1UdpIntake::HarvestUdpPong( bFromLan, bAnswersPing,
 				static_cast< uint32_t >( time( NULL ) ), pCache ? pCache->m_tAccessed : 0, G1UdpIntake::kCacheWindow );
 

@@ -81,6 +81,7 @@ public:
 	IN_ADDR		m_pAddress;
 	WORD		m_nPort;
 	Hashes::Guid	m_oPingGUID;		// GUID of the last ping sent to this G1 UDP host cache
+	bool		m_bPingSent;			// m_oPingGUID is still awaited
 	DWORD		m_tRequested;			// When the last hub-list request to this service was sent, 0 if none
 	DWORD		m_tAnswered;			// m_tRequested of the last request a hub list was taken for, 0 if none
 	CString		m_sPong;
