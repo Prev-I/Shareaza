@@ -319,6 +319,8 @@ void CDiscoveryServices::Remove(CDiscoveryService* pService, BOOL bCheck)
 	ASSUME_LOCK( Network.m_pSection );
 
 	if ( POSITION pos = m_pList.Find( pService ) ) m_pList.RemoveAt( pos );
+	if ( m_pWebCache == pService ) m_pWebCache = NULL;
+	if ( m_pSubmit == pService ) m_pSubmit = NULL;
 	delete pService;
 
 	if ( bCheck )
@@ -472,6 +474,7 @@ void CDiscoveryServices::Clear()
 	}
 
 	m_pList.RemoveAll();
+	m_pWebCache = m_pSubmit = NULL;
 }
 
 void CDiscoveryServices::Stop()
