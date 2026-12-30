@@ -119,15 +119,12 @@ CG1Packet* CQuerySearch::BuildG1Packet(DWORD nTTL, const Hashes::Guid& oGUID, co
 		oGUID );
 
 	BOOL bWhatsNew = FALSE;
-	BOOL bOOB = ( ! pKey && Settings.Gnutella1.EnableOOB && ! Network.IsFirewalled( CHECK_UDP ) );
 	BOOL bFirewall = Network.IsFirewalled( CHECK_TCP );
 
 	WORD nFlags = G1_QF_TAG | G1_QF_BIN_HASH | G1_QF_DYNAMIC;
 	if ( bFirewall )
 		nFlags |= G1_QF_FIREWALLED;
 	// TODO: nFlags |= G1_QF_FWTRANS;
-	if ( bOOB )
-		nFlags |= G1_QF_OOB;
 	if ( m_bWantXML )
 		nFlags |= G1_QF_XML;
 	pPacket->WriteShortLE( nFlags );
@@ -256,11 +253,6 @@ CG1Packet* CQuerySearch::BuildG1Packet(DWORD nTTL, const Hashes::Guid& oGUID, co
 					pItem->WriteByte( nMeta );
 				}
 			}
-		}
-
-		if ( bOOB )
-		{
-			pBlock.Add( GGEP_HEADER_SECURE_OOB );
 		}
 
 		if ( m_bWantPFS )
