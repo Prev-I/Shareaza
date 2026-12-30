@@ -15,7 +15,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 TESTS=(
 	bzip-bound cobs collection-kind connect-back diagnostics discovery-count external-address g1-extension g1-guess g1-header g1-search g1-trace
-	g1-udp-intake g2-addressed g2-hit-address g2-hit-name g2-query-ack g2-udp-intake ggep-read host-cache-load inflate-bound ip-lists job-queue
+	g1-udp-intake g2-addressed g2-hit-address g2-hit-name g2-hit-urn g2-query-ack g2-udp-intake ggep-read host-cache-load inflate-bound ip-lists job-queue
 	neighbour-broadcast packet-grow panel-display push-limit push-schedule query-hash query-relay reachability receive-budget release-notes source-network
 	source-time string-search thread-slot version-check xml-char geoip encoding lang-po packaging g1-bench registry docs wiring
 )
@@ -62,6 +62,11 @@ test_g2-hit-address() { cxx c++14 trap tests/g2-hit-address/test_g2_hit_address.
 # Built with ASan and UBSan.
 test_g2-hit-name() {
 	cxx c++14 trap tests/g2-hit-name/test_g2_hit_name.cpp \
+		-fsanitize=address,undefined -fno-sanitize-recover=all -g
+}
+# Built with ASan and UBSan.
+test_g2-hit-urn() {
+	cxx c++14 trap tests/g2-hit-urn/test_g2_hit_urn.cpp \
 		-fsanitize=address,undefined -fno-sanitize-recover=all -g
 }
 test_ggep-read()      { cxx c++14 trap tests/ggep-read/test_ggep_read.cpp; }

@@ -845,6 +845,7 @@
     <ClInclude Include="G2Addressed.h" />
     <ClInclude Include="G2HitAddress.h" />
     <ClInclude Include="G2HitName.h" />
+    <ClInclude Include="G2HitUrn.h" />
     <ClInclude Include="G2Neighbour.h" />
     <ClInclude Include="G2Packet.h" />
     <ClInclude Include="GGEP.h" />
