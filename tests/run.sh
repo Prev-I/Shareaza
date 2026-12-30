@@ -17,7 +17,7 @@ TESTS=(
 	bzip-bound cobs collection-kind connect-back diagnostics discovery-count external-address g1-extension g1-guess g1-header g1-search g1-trace
 	g1-udp-intake g2-addressed g2-hit-address g2-hit-name g2-hit-urn g2-query-ack g2-udp-intake ggep-read host-cache-load inflate-bound ip-lists job-queue
 	neighbour-broadcast packet-grow panel-display push-limit push-schedule query-hash query-relay reachability receive-budget release-notes source-network
-	source-time string-search thread-slot version-check xml-char geoip encoding lang-po packaging g1-bench registry docs wiring
+	source-time string-search thread-slot version-check web-address xml-char geoip encoding lang-po packaging g1-bench registry docs wiring
 )
 
 BIN="$(mktemp -d)"
@@ -85,6 +85,7 @@ test_source-network() { cxx c++14 trap tests/source-network/test_source_network.
 test_source-time()    { cxx c++14 trap tests/source-time/test_source_time.cpp; }
 test_string-search()  { cxx c++14 trap tests/string-search/test_string_search.cpp; }
 test_thread-slot()    { cxx c++14 trap tests/thread-slot/test_thread_slot.cpp; }
+test_web-address()    { cxx c++14 trap tests/web-address/test_web_address.cpp; }
 test_xml-char()       { cxx c++14 trap tests/xml-char/test_xml_char.cpp; }
 # check_version_lines.py reads the four version lines of shareaza/Shareaza.rc.
 test_version-check() {

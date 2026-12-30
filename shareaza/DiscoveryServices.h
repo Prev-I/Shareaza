@@ -150,6 +150,7 @@ public:
 	DWORD				LastExecute() const;
 	static bool			HasQueryOrFragment(LPCTSTR pszAddress);
 	CDiscoveryService*	GetByAddress(LPCTSTR pszAddress) const;
+	CDiscoveryService*	GetTwin(LPCTSTR pszAddress, CDiscoveryService::Type nType, BOOL bGnutella1 = FALSE, BOOL bGnutella2 = FALSE) const;	// A service of this type that serves these networks, listed at the same address under the other scheme
 	CDiscoveryService*	GetByAddress(const IN_ADDR* pAddress, WORD nPort, CDiscoveryService::SubType nSubType );
 	BOOL				Load();
 	BOOL				Save();
@@ -169,7 +170,7 @@ protected:
 	void				Serialize(CArchive& ar);
 	BOOL				RequestRandomService(PROTOCOLID nProtocol);	
 	CDiscoveryService*  GetRandomService(PROTOCOLID nProtocol);
-	CDiscoveryService*	GetRandomWebCache(PROTOCOLID nProtocol, BOOL bWorkingOnly, CDiscoveryService* pExclude = NULL, BOOL bForUpdate = FALSE);
+	CDiscoveryService*	GetRandomWebCache(PROTOCOLID nProtocol, BOOL bWorkingOnly, CDiscoveryService* pExclude = NULL, BOOL bForUpdate = FALSE, BOOL bToSubmit = FALSE);
 	BOOL				RequestWebCache(BOOL bForced, CDiscoveryService* pService, Mode nMode, PROTOCOLID nProtocol = PROTOCOL_NULL);
 	void				OnRun();
 	BOOL				RunWebCacheGet(BOOL bCache);

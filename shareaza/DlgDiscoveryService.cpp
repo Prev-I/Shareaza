@@ -25,6 +25,7 @@
 #include "Network.h"
 #include "DiscoveryServices.h"
 #include "DlgDiscoveryService.h"
+#include "WebAddress.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -118,7 +119,7 @@ void CDiscoveryServiceDlg::OnChangeAddress()
 	UpdateData();
 
 	m_wndOK.EnableWindow( m_nType ?
-		( _tcsncmp( m_sAddress, _T("http://"), 7 ) == 0 &&
+		( ( _tcsncmp( m_sAddress, _T("http://"), 7 ) == 0 || _tcsncmp( m_sAddress, _T("https://"), 8 ) == 0 ) &&
 		  ! ( m_nType <= 3 && CDiscoveryServices::HasQueryOrFragment( m_sAddress ) ) ) :
 		_tcschr( m_sAddress, '.' ) != NULL );
 }
@@ -139,8 +140,23 @@ void CDiscoveryServiceDlg::OnOK()
 
 	CSingleLock pLock( &Network.m_pSection, TRUE );
 
-	// Refuse an address another service already has. The lock is released before the modal box.
+	// Refuse an address another service already has. The same goes for an address already
+	// blocked, or a web cache already listed, under the other scheme, and for a block of a listed one.
+	// The lock is released before the modal box.
 	const CDiscoveryService* pOther = DiscoveryServices.GetByAddress( m_sAddress );
+	const bool bWebCache = m_nType >= 1 && m_nType <= 3;
+	const bool bGnutella1 = m_nType == 1 || m_nType == 3, bGnutella2 = m_nType == 2 || m_nType == 3;
+	if ( pOther == NULL || ( pOther == m_pService && bWebCache &&
+		 // An old list may hold both: leave it be, unless the edited one is to serve more
+		 ! ( pOther->m_nType == CDiscoveryService::dsWebCache && WebAddress::Covers(
+			pOther->m_bGnutella1 != FALSE, pOther->m_bGnutella2 != FALSE, bGnutella1, bGnutella2 ) ) ) )
+	{
+		pOther = NULL;
+		if ( bWebCache || m_nType == 6 )
+			pOther = DiscoveryServices.GetTwin( m_sAddress, CDiscoveryService::dsWebCache, bGnutella1, bGnutella2 );
+		if ( ( pOther == NULL || pOther == m_pService ) && m_nType >= 1 && m_nType <= 5 )
+			pOther = DiscoveryServices.GetTwin( m_sAddress, CDiscoveryService::dsBlocked );
+	}
 	if ( pOther != NULL && pOther != m_pService )
 	{
 		pLock.Unlock();

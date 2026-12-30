@@ -4,6 +4,7 @@ on:
     pull_request:
       paths:
         - shareaza/DiscoveryCount.h
+        - shareaza/WebAddress.h
         - Data/DefaultServices.dat
         - tests/discovery-count/**
         - tests/common/minmax_trap.h
@@ -14,6 +15,7 @@ on:
         - main
       paths:
         - shareaza/DiscoveryCount.h
+        - shareaza/WebAddress.h
         - Data/DefaultServices.dat
         - tests/discovery-count/**
         - tests/common/minmax_trap.h

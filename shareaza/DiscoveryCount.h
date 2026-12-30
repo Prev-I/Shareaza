@@ -25,6 +25,8 @@
 
 #pragma once
 
+#include "WebAddress.h"
+
 #include <cstddef>
 #include <vector>
 
@@ -125,14 +127,16 @@ inline void ForEachLine(const char* pText, size_t nLength, Visit oVisit)
 	}
 }
 
-// Whether a blocked address, ignoring case, is part of the address, as
-// CDiscoveryServices::CheckWebCacheValid() tests it
+// Whether a blocked address, ignoring case, is part of the address, or blocks it under the other
+// scheme, as CDiscoveryServices::CheckWebCacheValid() tests it
 inline bool IsBlocked(const Range& oAddress, const std::vector< const char* >& oBlocked)
 {
 	for ( const char* pszBlocked : oBlocked )
 	{
 		size_t nBlocked = 0;
 		while ( pszBlocked[ nBlocked ] ) ++nBlocked;
+		if ( WebAddress::IsTwinBlocked( oAddress.pText, oAddress.nLength, pszBlocked, nBlocked ) )
+			return true;
 		for ( size_t nAt = 0 ; nAt + nBlocked <= oAddress.nLength ; ++nAt )
 		{
 			if ( EqualNoCase( oAddress.pText + nAt, pszBlocked, nBlocked ) )
@@ -154,7 +158,8 @@ inline bool IsG1ServiceLine(char cCode, const Range& oAddress)
 } // namespace Detail
 
 // G1 services that CDiscoveryServices::AddDefaults() adds from the default list: "1" and "M"
-// web caches, and "U" lines that name a uhc: host cache. An address is counted once. A service
+// web caches, and "U" lines that name a uhc: host cache. An address is counted once, and so is a
+// web cache at both http:// and https://. A service
 // that a blocked address is part of is not counted, since Add() refuses it.
 inline int CountDefaultG1(const char* pText, size_t nLength, const std::vector< const char* >& oBlocked)
 {
@@ -167,8 +172,9 @@ inline int CountDefaultG1(const char* pText, size_t nLength, const std::vector< 
 
 		bool bListed = false;
 		for ( size_t i = 0 ; i < oSeen.size() && ! bListed ; ++i )
-			bListed = oSeen[ i ].nLength == oAddress.nLength &&
-				Detail::EqualNoCase( oSeen[ i ].pText, oAddress.pText, oAddress.nLength );
+			bListed = ( oSeen[ i ].nLength == oAddress.nLength &&
+				Detail::EqualNoCase( oSeen[ i ].pText, oAddress.pText, oAddress.nLength ) ) ||
+				WebAddress::IsTwin( oSeen[ i ].pText, oSeen[ i ].nLength, oAddress.pText, oAddress.nLength );
 		if ( ! bListed )
 			oSeen.push_back( oAddress );
 	} );

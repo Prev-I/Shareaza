@@ -37,6 +37,7 @@
 #include "Packet.h"
 #include "Security.h"
 #include "VendorCache.h"
+#include "WebAddress.h"
 
 #ifdef _DEBUG
 #undef THIS_FILE
@@ -156,6 +157,10 @@ BOOL CDiscoveryServices::Add(LPCTSTR pszAddress, CDiscoveryService::Type nType, 
 		// Already in list
 		return TRUE;
 
+	if ( nType == CDiscoveryService::dsWebCache && GetTwin( strAddress, nType, nProtocol != PROTOCOL_G2, nProtocol != PROTOCOL_G1 ) != NULL )
+		// Already in list for these networks, under the other scheme: the first one stays
+		return TRUE;
+
 	CDiscoveryService* pService = NULL;
 
 	switch ( nType )
@@ -209,7 +214,8 @@ BOOL CDiscoveryServices::Add(LPCTSTR pszAddress, CDiscoveryService::Type nType, 
 		{
 			CDiscoveryService* pItem = m_pList.GetNext( pos );
 
-			if ( _tcsistr( pItem->m_sAddress, pService->m_sAddress ) != NULL )
+			if ( _tcsistr( pItem->m_sAddress, pService->m_sAddress ) != NULL ||
+				 WebAddress::IsTwinBlocked( (LPCTSTR)pItem->m_sAddress, (LPCTSTR)pService->m_sAddress ) )
 			{
 				if ( pItem->m_nType != CDiscoveryService::dsBlocked )
 				{
@@ -340,7 +346,8 @@ BOOL CDiscoveryServices::CheckWebCacheValid(LPCTSTR pszAddress)
 
 		if ( pService->m_nType == CDiscoveryService::dsBlocked )
 		{
-			if ( _tcsistr( pszAddress, pService->m_sAddress ) != NULL )
+			if ( _tcsistr( pszAddress, pService->m_sAddress ) != NULL ||
+				 WebAddress::IsTwinBlocked( pszAddress, (LPCTSTR)pService->m_sAddress ) )
 				return FALSE;
 		}
 	}
@@ -415,6 +422,23 @@ CDiscoveryService* CDiscoveryServices::GetByAddress(LPCTSTR pszAddress) const
 			if ( pService->m_sAddress.CompareNoCase( pszAddress ) == 0 )
 				return pService;
 		}
+	}
+
+	return NULL;
+}
+
+CDiscoveryService* CDiscoveryServices::GetTwin(LPCTSTR pszAddress, CDiscoveryService::Type nType, BOOL bGnutella1, BOOL bGnutella2) const
+{
+	ASSUME_LOCK( Network.m_pSection );
+
+	for ( POSITION pos = m_pList.GetHeadPosition() ; pos ; )
+	{
+		CDiscoveryService* pService = m_pList.GetNext( pos );
+
+		if ( pService->m_nType == nType &&
+			 WebAddress::IsTwin( (LPCTSTR)pService->m_sAddress, pszAddress ) &&
+			 WebAddress::Covers( pService->m_bGnutella1 != FALSE, pService->m_bGnutella2 != FALSE, bGnutella1 != FALSE, bGnutella2 != FALSE ) )
+			return pService;
 	}
 
 	return NULL;
@@ -1400,7 +1424,7 @@ CDiscoveryService* CDiscoveryServices::GetRandomService(PROTOCOLID nProtocol)
 //////////////////////////////////////////////////////////////////////
 // CDiscoveryServices select a random webcache (For updates, etc)
 
-CDiscoveryService* CDiscoveryServices::GetRandomWebCache(PROTOCOLID nProtocol, BOOL bWorkingOnly, CDiscoveryService* pExclude, BOOL bForUpdate)
+CDiscoveryService* CDiscoveryServices::GetRandomWebCache(PROTOCOLID nProtocol, BOOL bWorkingOnly, CDiscoveryService* pExclude, BOOL bForUpdate, BOOL bToSubmit)
 {
 	ASSUME_LOCK( Network.m_pSection );
 
@@ -1412,7 +1436,11 @@ CDiscoveryService* CDiscoveryServices::GetRandomWebCache(PROTOCOLID nProtocol, B
 	{
 		CDiscoveryService* pService = m_pList.GetNext( pos );
 
-		if ( pService->m_nType == CDiscoveryService::dsWebCache && pService != pExclude )
+		if ( pService->m_nType == CDiscoveryService::dsWebCache && pService != pExclude &&
+			 // Some caches refuse an https:// address, and older clients ignore it
+			 ! ( bToSubmit && WebAddress::IsSecure( (LPCTSTR)pService->m_sAddress ) ) &&
+			 // Nor is a cache told about itself
+			 ! ( pExclude && WebAddress::IsTwin( (LPCTSTR)pService->m_sAddress, (LPCTSTR)pExclude->m_sAddress ) ) )
 		{
 			if ( ! bWorkingOnly || ( pService->m_nAccesses > 0 && pService->m_nFailures == 0 ) )
 			{
@@ -1524,7 +1552,7 @@ BOOL CDiscoveryServices::RequestWebCache(BOOL bForced, CDiscoveryService* pServi
 		break;
 
 	case wcmUpdate:
-		m_pSubmit = GetRandomWebCache( nProtocol, TRUE, pService, FALSE );
+		m_pSubmit = GetRandomWebCache( nProtocol, TRUE, pService, FALSE, TRUE );
 		m_pWebCache	= pService;
 		theApp.Message( MSG_NOTICE, IDS_DISCOVERY_UPDATING, (LPCTSTR)pService->m_sAddress );
 		// Update the 'last updated' settings
@@ -1533,6 +1561,8 @@ BOOL CDiscoveryServices::RequestWebCache(BOOL bForced, CDiscoveryService* pServi
 		break;
 
 	case wcmSubmit:
+		if ( WebAddress::IsSecure( (LPCTSTR)pService->m_sAddress ) )
+			return FALSE;	// As in GetRandomWebCache
 		m_pSubmit = pService;
 		m_pWebCache = GetRandomWebCache( nProtocol, FALSE, pService, TRUE );
 		if ( m_pWebCache == NULL )
@@ -1820,7 +1850,7 @@ BOOL CDiscoveryServices::RunWebCacheGet(BOOL bCaches)
 			// URLs: "u|URL|Age"
 			if ( oParts.GetCount() >= 2 )
 			{
-				if ( _tcsnicmp( oParts[ 1 ], _T("http://"), 7 ) == 0 )
+				if ( WebAddress::IsWeb( (LPCTSTR)oParts[ 1 ] ) )
 				{
 					if ( Add( oParts[ 1 ], CDiscoveryService::dsWebCache, m_nLastQueryProtocol ) )
 					{
