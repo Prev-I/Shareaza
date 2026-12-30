@@ -53,6 +53,7 @@
 #include "VersionChecker.h"
 #include "DlgFolderScan.h"
 #include "Transfers.h"
+#include "HtmlText.h"
 
 #ifdef _DEBUG
 #undef THIS_FILE
@@ -1417,6 +1418,9 @@ BOOL CLibraryFile::PrepareDoc(LPCTSTR pszTemplate, CArray< CString >& oDocs) con
 {
 	ASSUME_LOCK( Library.m_pSection );
 
+	static const LPCTSTR pszOwn[] = { _T("number"), _T("size"), _T("sizebytes"), _T("sha1"), _T("tiger"), _T("bitprint"),
+		_T("ed2khash"), _T("md5"), _T("btih"), _T("magnet"), _T("gnutella"), _T("ed2k") };
+
 	CString strDoc( pszTemplate );
 
 	if ( m_pMetadata && m_pSchema )
@@ -1460,9 +1464,15 @@ BOOL CLibraryFile::PrepareDoc(LPCTSTR pszTemplate, CArray< CString >& oDocs) con
 			}
 			else
 			{
+				bool bOwn = false;
+				for ( size_t i = 0 ; i < _countof( pszOwn ) && ! bOwn ; ++i )
+					bOwn = str.CompareNoCase( pszOwn[ i ] ) == 0;
+				if ( bOwn )
+					continue;
+
 				CString strOld;
 				strOld.Format( _T("$meta:%s$"), (LPCTSTR)str );
-				ReplaceNoCase( strDoc, strOld, strReplace );
+				ReplaceNoCase( strDoc, strOld, HtmlText::Encode< CString >( strReplace ) );
 			}
 		}
 	}
@@ -1473,6 +1483,7 @@ BOOL CLibraryFile::PrepareDoc(LPCTSTR pszTemplate, CArray< CString >& oDocs) con
 	{
 		strFileName = m_sName;
 		strNameURI = URLEncode( m_sName );
+		strNameURI.Replace( _T("'"), _T("%27") );
 	}
 
 	if ( m_nSize != SIZE_UNKNOWN )
@@ -1542,9 +1553,9 @@ BOOL CLibraryFile::PrepareDoc(LPCTSTR pszTemplate, CArray< CString >& oDocs) con
 	strMagnet = _T("magnet:?") + strMagnet + _T("&amp;dn=") + strNameURI;
 	ReplaceNoCase( strDoc, _T("$meta:magnet$"), strMagnet );
 
-	ReplaceNoCase( strDoc, _T("$meta:name$"), strFileName );
+	ReplaceNoCase( strDoc, _T("$meta:name$"), HtmlText::Encode< CString >( strFileName ) );
 	if ( ! m_sComments.IsEmpty() )
-		ReplaceNoCase( strDoc, _T("$meta:comments$"), m_sComments );
+		ReplaceNoCase( strDoc, _T("$meta:comments$"), HtmlText::Encode< CString >( m_sComments ) );
 
 	CString strNumber;
 	strNumber.Format( _T("%d"), (int)oDocs.GetCount() + 1 );
