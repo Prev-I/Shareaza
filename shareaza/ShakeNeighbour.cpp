@@ -105,6 +105,7 @@ BOOL CShakeNeighbour::ConnectTo(const IN_ADDR* pAddress, WORD nPort, BOOL bAutom
 
 	// Initialize more member variables
 	m_nState		= nrsConnecting;                        // We've connected the socket, and are waiting for the connection to be made
+	m_nDialedPort	= ntohs( m_pHost.sin_port );            // The port given to CConnection::ConnectTo
 	m_bAutomatic	= bAutomatic;                           // Copy the given automatic setting into the member variable (do)
 	m_bUltraPeerSet	= bNoUltraPeer ? TRI_FALSE : TRI_UNKNOWN; // Set m_bUltraPeerSet to false or unknown (do)
 
@@ -1608,8 +1609,8 @@ void CShakeNeighbour::OnHandshakeComplete()
 		pNeighbour = new CG1Neighbour( this );
 
 		// Only a connection that we opened has the ultrapeer's listening port as its remote port
-		if ( m_nGuessVersion && m_bInitiated && ! IsIPv6Host() && ( m_nNodeType == ntHub || m_nNodeType == ntNode ) )
-			SearchManager.OnGuessHost( m_pHost.sin_addr, ntohs( m_pHost.sin_port ), m_nGuessVersion );
+		if ( m_nGuessVersion && m_nDialedPort && ! IsIPv6Host() && ( m_nNodeType == ntHub || m_nNodeType == ntNode ) )
+			SearchManager.OnGuessHost( m_pHost.sin_addr, m_nDialedPort, m_nGuessVersion );
 	}
 
 	if ( pNeighbour == NULL )

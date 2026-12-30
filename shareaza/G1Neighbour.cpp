@@ -815,7 +815,7 @@ BOOL CG1Neighbour::OnPong(CG1Packet* pPacket)
 			// An ultrapeer that names itself proves its own GUESS endpoint. On a connection we
 			// opened, the endpoint we dialed is the one proven.
 			if ( bGuess && bUltrapeer )
-				SearchManager.OnGuessHost( m_pHost.sin_addr, m_bInitiated ? ntohs( m_pHost.sin_port ) : nPort, nGuessVersion );
+				SearchManager.OnGuessHost( m_pHost.sin_addr, m_nDialedPort ? m_nDialedPort : nPort, nGuessVersion );
 
 		} // This pong packet wasn't made by the remote computer, just sent to us by it
 		else if ( bUltrapeer )

@@ -98,6 +98,7 @@ public:
 	BOOL	m_bRequeries;				// "X-Requeries: false" (default: true)
 	BOOL	m_bExtProbes;				// "X-Ext-Probes: 0.1" (default: false)
 	BYTE	m_nGuessVersion;			// "X-Guess: <major>.<minor>" as major << 4 | minor (0 if not set)
+	WORD	m_nDialedPort;				// The IPv4 port we connected to (0 if the remote computer connected to us)
 
 // Attributes: Statistics
 public:
