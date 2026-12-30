@@ -102,7 +102,7 @@ void CLiveList::Apply(CListCtrl* pCtrl, BOOL bSort)
 
 	for ( int nItem = 0 ; nItem < pCtrl->GetItemCount() ; nItem++ )
 	{
-		DWORD nParam		= (DWORD)pCtrl->GetItemData( nItem );
+		DWORD_PTR nParam	= pCtrl->GetItemData( nItem );
 		CLiveItem* pItem;
 
 		if ( m_pItems.Lookup( nParam, pItem ) )
