@@ -1,0 +1,34 @@
+name: HTML text test
+
+on:
+    pull_request:
+      paths:
+        - shareaza/HtmlText.h
+        - tests/html-text/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/html-text-test.yml
+    push:
+      branches:
+        - main
+      paths:
+        - shareaza/HtmlText.h
+        - tests/html-text/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/html-text-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    html-text:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Build and run the HTML text test
+            run: bash tests/run.sh html-text

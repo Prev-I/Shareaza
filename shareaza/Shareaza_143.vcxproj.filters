@@ -1482,6 +1482,9 @@
     <ClInclude Include="HttpRequest.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="HtmlText.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="HubHorizon.h">
       <Filter>Header Files</Filter>
     </ClInclude>
