@@ -1,6 +1,6 @@
 # Scenarios on the built client
 
-Date: 2026-12-30. Issue: #265. Status: tools written, workflow open.
+Date: 2026-12-30. Issue: #265. Status: tools and workflow written.
 
 The g++ tests check the rules in the headers. This work checks, on a running client, that the MFC
 code applies them. The first two scenarios cover the saved host cache (#230, #234) and the text of
@@ -14,7 +14,7 @@ incoming Gnutella queries (#229, #233).
 | Scenario 1, host cache | `tools/client-scenarios/hostcache_scenario.py` | the same |
 | Local Gnutella peer | `tools/client-scenarios/peer.py` | the same |
 | Scenario 2, query text | `tools/client-scenarios/query_scenario.py` | the same |
-| Profile, start, stop and checks on Windows | a script and a workflow, not written yet | the workflow itself |
+| Profile, start, stop and checks on Windows | `tools/client-scenarios/Run-Scenarios.ps1`, `.github/workflows/client-scenarios.yml` | the workflow itself |
 
 Each scenario has two commands, `prepare` and `check`. `check` exits with 1 and says what is wrong,
 or what it was waiting for when its time ran out. The Python code uses the standard library only
@@ -75,6 +75,8 @@ Each start has a new profile folder and its settings are written to the registry
 run is needed. A client that has run has saved a host cache and a discovery list. For a start
 without dialogs: `Settings.FirstRun` 0, `Windows.RunWizard`, `Windows.RunWarnings` and `Windows.RunPromote` 1, and
 `Settings.Upgrade` 0, or the client copies its installer into the shared folder.
+`Settings.CloseMode` 1 makes the client exit when its window is closed, and `Connection.RandomPort` 0
+keeps its port away from the peer's.
 
 In a trial on a Windows PC on 2026-12-30 both scenarios passed with these settings, on the released
 2.8.0.0 (x64) with emptied default lists.
@@ -87,18 +89,23 @@ Three measures work together:
    `Connection.EnableMulticast`.
 2. The client's default lists, `DefaultServices.dat` and `DefaultServers.dat`, are emptied, so it
    knows no web cache and no server.
-3. A Windows Firewall rule will block every outgoing connection of `Shareaza.exe` to another machine.
-   This one is the backstop: what the first two leave open, it closes.
+3. Windows Firewall rules block the traffic of `Shareaza.exe` with other machines, both ways. They
+   are the backstop for the first two. The script first shows on a copy of curl that the outgoing
+   rule works on the runner.
 
-The workflow will also list the client's connections while a scenario runs and fail when one leaves
-the machine. A connection that opens and closes between two looks is not seen, so this is only an
-additional check.
+Windows services look up names and search for UPnP devices on behalf of a program, and the rules do
+not cover those. Only the first two measures prevent them: the profile and the empty lists leave the
+client no name to look up but the runner's own.
+
+The script also lists the client's TCP connections while a scenario runs and fails when one leaves
+the machine. It does not see UDP, nor a connection that opens and closes between two looks, so this
+is only an additional check.
 
 ## The build under review
 
 `msbuild.yml` already builds each pull request that changes code, and uploads the x64 Release
-installer. The scenarios will be a reusable workflow, `client-scenarios.yml`, that a second job of
-`msbuild.yml` calls once the builds have passed. It will install that artifact, and can also be started by
+installer. The scenarios are a reusable workflow, `client-scenarios.yml`, that a second job of
+`msbuild.yml` calls once the builds have passed. It installs that artifact, and can also be started by
 hand with the ID of a run whose installer it takes.
 
 Rejected:
@@ -110,7 +117,7 @@ Rejected:
 ## Starts and time limits
 
 Each scenario has its own start and its own profile: the first needs every network off, and the
-second needs Gnutella on. Every wait has a limit: 180 s for the client to start, connect and share the
+second needs Gnutella on. The first closes the client after 15 s. Every wait has a limit: 180 s for the client to start, connect and share the
 file, 20 s for one answer, and the oracle's repeated `taskkill` without `/F` to close it. In the
 trial the second scenario passed 26 s after the start, and the client closed at the first request.
 
