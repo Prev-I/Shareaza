@@ -33,35 +33,53 @@ only allows building behind the setting.
 
 gtk-gnutella runs as a leaf, with its TCP and UDP ports reachable from outside and GUESS off,
 because GUESS finds hosts of its own and hides the difference. A session has 24 queries, each run
-three times against the same ultrapeers:
+three times:
 
 - **on:** `send_oob_queries` on;
 - **off:** the same setting off, the run that "on" is compared with;
 - **control:** off again, to show how much two equal runs differ.
 
 A gtk-gnutella ultrapeer drops a query that the same leaf repeats within 1,700 seconds. So the
-session goes three times through all 24 queries, with at least 30 minutes between two runs of the
-same query and a new GUID for each run. Each time a third of the queries is in each of the three
-states, and the states rotate. Every run is observed for the same time, and its search is closed
-when the run ends, because gtk-gnutella sends an open search again after an hour. A second session
-follows on another day with other ultrapeers.
+session goes three times through all 24 queries, one every 75 seconds, with at least 30 minutes
+between two runs of the same query and a new GUID for each run. Each time a third of the queries is
+in each of the three states, and the states rotate. Every run is observed for 120 seconds from its
+first query. A second session starts at least 12 hours after the first, with at most one of its
+ultrapeers.
+
+The searches stay open, because gtk-gnutella's shell cannot close one. It does not send them again
+by itself (`search_reissue_timeout` 0), but an ultrapeer that connects later still gets them, and
+then drops the next run of the same query. Such a run is not valid.
+
+The queries come from a pilot that runs a longer list once with OOB off, and keeps the first 24 that
+find at least 3 hosts. In six recorded sessions of the bench only 6 or 7 of its 20 queries did, too
+few for the rule below.
 
 The capture of `tools/g1-bench/` gives for each run:
 
 - the distinct responding hosts. A firewalled host counts only if it also answered through a
-  connected ultrapeer in the same run, as in #223. A host whose hits came only after a reply number
-  of version 1 or 2 does not count. Both kinds are counted apart and do not decide;
+  connected ultrapeer in the same run, as in #223. A host that answered only over UDP counts when
+  its hits came after a reply number of version 3 that gtk-gnutella claimed. The other hosts are
+  counted apart and do not decide;
 - the reply numbers (`LIME/12`) received, by version;
 - the time from a claim (`LIME/11`) to its first hit, and between its hits.
 
-The bench report does not yet read the contents of the two messages or tie hits to claims. That is
-added first.
+`tools/g1-bench/oob.py` drives the sessions and applies the rules of this section.
 
 The change of a query is its hosts in "on" over its hosts in "off", less one. The control change is
-the same with "control" in place of "on". A query with fewer than 3 hosts in "off" does not count. A
-session in which fewer than 16 queries count, the ultrapeers changed or gtk-gnutella held back
-claims is inconclusive and is run again, at most twice. After that the owner decides. **Asking is
-built only when, in both sessions:**
+the same with "control" in place of "on". A query counts when:
+
+- it has at least 3 hosts in "off";
+- its three runs went to the same number of ultrapeers;
+- all the queries of a run asked for OOB as its state says, and none of them said that gtk-gnutella
+  is firewalled;
+- none of those ultrapeers had received the same words from another search in the 1,700 seconds
+  before a run.
+
+So an ultrapeer that is replaced late in a session spoils few queries, and one that is replaced
+earlier can spoil the session. A session is inconclusive when fewer than 16 queries count, when
+gtk-gnutella held back claims to save bandwidth or used GUESS, or when the session or its capture is
+incomplete. It is run again, at most twice. After that the owner decides. **Asking is built only
+when, in both sessions:**
 
 - the median change is +15% or more;
 - it is larger than the median of the control changes, taken without their sign;

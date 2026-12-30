@@ -12,6 +12,7 @@ standard library only. Run the tests from `tools/g1-bench`:
 | `report.py` | compares a Shareaza trace with a capture and writes a Markdown report |
 | `compare.py` | compares a baseline session with a candidate session and gives the verdict |
 | `dump.py` | prints a trace, one line per record |
+| `oob.py` | measures with gtk-gnutella what asking for out-of-band hits brings (section 10) |
 
 Shareaza writes its own trace (`Data\G1Trace.bin` in its user profile, rotated to
 `G1Trace.old.bin`) when it is built with `/p:G1Trace=true` and `Gnutella1.Trace` is on.
@@ -373,3 +374,61 @@ COBS does not decode makes the packet malformed.
 - `check_key_ping(raw)`: TTL 1, hops 0, exactly one `QK` and it is empty, no `SCP`.
 - `check_keyed_query(raw)`: TTL 1, exactly one `QK` of 4 to 16 bytes, exactly one `SCP` equal to
   the single byte `0x00`, no OOB flag, no `SO` item, no `Z` item.
+
+## 10. Out-of-band hits
+
+`oob.py` makes the measurement of `docs/design/2026-12-30-g1-oob-design.md`, which says what counts
+and what the result decides. Only gtk-gnutella runs. Prepare it as in section 2, as a leaf with its
+TCP and UDP ports reachable. Note the values of these three settings, then change them in its shell:
+
+```
+set enable_guess FALSE
+set search_reissue_timeout 0
+set search_max_results 100000
+```
+
+- With `search_reissue_timeout` 0 it does not send an open search again. Its shell cannot close one.
+- With the largest `search_max_results` it does not stop a search that finds a lot.
+
+Then shut it down (`shutdown`) and start it again. Do the same before each session: after a
+plain `shutdown` the searches of the session before come back stopped, and only new ones run. Wait until it has all its ultrapeers
+and finds itself reachable. `oob.py` refuses to start when a setting is wrong. It sets
+`send_oob_queries` itself and puts it back. Put the three settings back after the last session.
+
+gtk-gnutella takes itself for firewalled after 30 minutes without an incoming TCP connection from
+outside. It says so in its queries, and those runs do not count. This happens with an open port too,
+when nobody connects. A TCP connection to its port from another network starts the 30 minutes again.
+Make one before a run of `oob.py`, and one at least every 25 minutes during it. `print is_firewalled`
+shows the state, but just after a start it can be the value of the session before. The report and
+`pick` say how many runs were lost this way.
+
+First a pilot, once. It runs each candidate with OOB off, which takes about 90 minutes, and `pick`
+keeps the first 24 that find at least 3 hosts. The capture runs in a terminal of its own. Start it
+before `oob.py`, and stop it with Ctrl-C when `oob.py` has ended, before gtk-gnutella is shut down:
+
+```bash
+python3 gtk_capture.py --gtkg <gtkg> --config-dir <config-dir> --out <runs>/pilot.g1b
+```
+
+```bash
+python3 oob.py pilot --queries oob-queries.txt --gtkg <gtkg> --config-dir <config-dir> \
+    --out <runs>/pilot.json
+python3 oob.py pick --capture <runs>/pilot.g1b --slots <runs>/pilot.json --out <runs>/picked.txt
+```
+
+If `pick` finds fewer than 24, add candidates to the list and run the pilot again.
+
+Then the two sessions, at least 12 hours apart, each with its own capture (`oob-1.g1b`, `oob-2.g1b`). Wait
+at least 30 minutes after the pilot, because an ultrapeer drops a query that comes back sooner. A
+session lasts a little over 90 minutes:
+
+```bash
+python3 oob.py run --queries <runs>/picked.txt --gtkg <gtkg> --config-dir <config-dir> \
+    --out <runs>/oob-1.json
+python3 oob.py report --session <runs>/oob-1.g1b <runs>/oob-1.json \
+    --session <runs>/oob-2.g1b <runs>/oob-2.json --out <runs>/oob.md
+```
+
+The title of the report has the result: `build`, `close` or `inconclusive`. With one session it is
+always inconclusive, but the table of that session is complete. An inconclusive session is run
+again, at most twice.
