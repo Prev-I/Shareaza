@@ -1,0 +1,44 @@
+name: Calls to tested rules check
+
+on:
+    pull_request:
+      paths:
+        - shareaza/**
+        - tests/**
+        - tests/run.sh
+        - .github/workflows/wiring-test.yml
+    push:
+      branches:
+        - main
+      paths:
+        - shareaza/**
+        - tests/**
+        - tests/run.sh
+        - .github/workflows/wiring-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    wiring:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+                fetch-depth: 0
+
+        -   name: Test the script
+            run: bash tests/run.sh wiring
+
+        # On a pull request HEAD is its merge into the base, and HEAD^1 the base. On main the
+        # base is main before the push.
+        -   name: Compare the calls to tested rules with the base
+            env:
+                BASE: ${{ github.event_name == 'push' && github.event.before || 'HEAD^1' }}
+            run: |
+                rc=0
+                python3 -I tests/wiring/wiring.py --base "$BASE" > "$RUNNER_TEMP/wiring.md" || rc=$?
+                tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/wiring.md"
+                exit "$rc"
