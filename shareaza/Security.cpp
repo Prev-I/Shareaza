@@ -738,6 +738,7 @@ BOOL CSecurity::IsDenied(const IN_ADDR* pAddress)
 		if ( pIPRule->IsExpired( nNow ) )
 		{
 			m_pIPRules.erase( i );
+			delete pIPRule;
 		}
 		else
 		{
@@ -814,6 +815,7 @@ BOOL CSecurity::IsDenied(const IN6_ADDR* pAddress)
 		if ( pIPRule->IsExpired( nNow ) )
 		{
 			m_pIPv6Rules.erase( i );
+			delete pIPRule;
 		}
 		else
 		{
@@ -1026,7 +1028,21 @@ void CSecurity::Expire()
 	{
 		if ( (*i).second->IsExpired( nNow ) )
 		{
+			delete (*i).second;
 			i = m_pIPRules.erase( i );
+		}
+		else
+		{
+			++i;
+		}
+	}
+
+	for ( CAddressIPv6RuleMap::const_iterator i = m_pIPv6Rules.begin(); i != m_pIPv6Rules.end(); )
+	{
+		if ( (*i).second->IsExpired( nNow ) )
+		{
+			delete (*i).second;
+			i = m_pIPv6Rules.erase( i );
 		}
 		else
 		{
@@ -1214,6 +1230,11 @@ CXMLElement* CSecurity::ToXML(BOOL bRules)
 		}
 
 		for ( CAddressRuleMap::const_iterator i = m_pIPRules.begin(); i != m_pIPRules.end(); ++i )
+		{
+			pXML->AddElement( (*i).second->ToXML() );
+		}
+
+		for ( CAddressIPv6RuleMap::const_iterator i = m_pIPv6Rules.begin(); i != m_pIPv6Rules.end(); ++i )
 		{
 			pXML->AddElement( (*i).second->ToXML() );
 		}
