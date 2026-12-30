@@ -1361,12 +1361,7 @@ CXMLElement* CAlbumFolder::CreateXML() const
 
 			if ( m_pXML && m_sSchemaURI.GetLength() )
 			{
-				if ( CXMLElement* pMeta = pProperties->AddElement( _T("metadata") ) )
-				{
-					CXMLElement* pMetaContent = m_pXML->Clone();
-					pMetaContent->AddAttribute( _T("xmlns"), m_sSchemaURI );
-					pMeta->AddElement( pMetaContent );
-				}
+				CCollectionFile::AddMetadata( pProperties, m_pXML, m_sSchemaURI );
 			}
 			else
 			{
@@ -1391,7 +1386,7 @@ CXMLElement* CAlbumFolder::CreateXML() const
 			{
 				if ( const CLibraryFile* pFile = GetNextFile( pos ) )
 				{
-					pFile->CreateXML( pContents, FALSE, xmlDefault );
+					pFile->CreateXML( pContents, FALSE, xmlCollection );
 				}
 			}
 		}

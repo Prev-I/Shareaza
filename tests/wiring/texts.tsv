@@ -6,3 +6,10 @@
 0	QuerySearch.cpp	m_sSearch = pPacket->ReadStringASCII(
 0	QuerySearch.cpp	Gnutella1.QueryHitUTF8
 1	Shareaza.h	"RAZC"
+1	CollectionFile.cpp	pMetadata->GetAttributeValue( _T("xmlns:s") )
+1	CollectionFile.cpp	pCore->GetAttributeValue( _T("xmlns") )
+1	CollectionFile.cpp	pMetadata->AddAttribute( _T("xmlns:s"), strURI )
+1	AlbumFolder.cpp	CCollectionFile::AddMetadata(
+1	AlbumFolder.cpp	pFile->CreateXML( pContents, FALSE, xmlCollection )
+1	SharedFile.cpp	CCollectionFile::AddMetadata(
+1	UploadTransferHTTP.cpp	LibraryFolders.CreateXML( _T("/"), TRUE, xmlDefault )

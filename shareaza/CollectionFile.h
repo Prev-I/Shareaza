@@ -76,6 +76,9 @@ public:
 	File*		FindFile(CLibraryFile* pShared, BOOL bApply = FALSE);
 	int			GetMissingCount() const;
 
+	// Writes a "metadata" element that CloneMetadata reads, with a copy of pContent
+	static CXMLElement* AddMetadata(CXMLElement* pParent, const CXMLElement* pContent, const CString& strURI);
+
 protected:
 	BOOL		LoadShareaza(LPCTSTR pszFile);	// Load zipped Shareaza collection
 	BOOL		LoadEMule(LPCTSTR pszFile);		// Load binary eMule collection

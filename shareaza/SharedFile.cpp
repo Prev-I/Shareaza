@@ -25,6 +25,7 @@
 #include "SharedFile.h"
 #include "SharedFolder.h"
 #include "AlbumFolder.h"
+#include "CollectionFile.h"
 #include "Library.h"
 #include "LibraryBuilder.h"
 #include "LibraryDictionary.h"
@@ -250,7 +251,11 @@ CXMLElement* CLibraryFile::CreateXML(CXMLElement* pRoot, BOOL bSharedOnly, XmlTy
 
 			if ( m_pMetadata && m_pSchema )
 			{
-				if ( CXMLElement* pMetadata = pFile->AddElement( _T("metadata") ) )
+				if ( nType == xmlCollection )
+				{
+					CCollectionFile::AddMetadata( pFile, m_pMetadata, m_pSchema->GetURI() );
+				}
+				else if ( CXMLElement* pMetadata = pFile->AddElement( _T("metadata") ) )
 				{
 					CXMLElement* pMetadataContent = m_pMetadata->Clone();
 					pMetadataContent->AddAttribute( _T("xmlns"), m_pSchema->GetURI() );
