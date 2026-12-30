@@ -130,7 +130,7 @@ DWORD CDownloadWithSources::GetSourceCount(BOOL bNoPush, BOOL bSane) const
 	if ( ! bNoPush && ! bSane )
 		return (DWORD)GetCount();
 
-	DWORD tNow = GetTickCount();
+	const ULONGLONG tNow = GetTickCount64();
 	DWORD nCount = 0;
 
 	for ( POSITION posSource = GetIterator() ; posSource ; )
@@ -139,10 +139,7 @@ DWORD CDownloadWithSources::GetSourceCount(BOOL bNoPush, BOOL bSane) const
 
 		if ( ! bNoPush || ! pSource->m_bPushOnly )
 		{
-			if ( ! bSane || (
-			   ( pSource->m_tAttempt < tNow ||
-				 pSource->m_tAttempt - tNow <= 900000 ) &&
-				 ! pSource->m_bKeep ) )
+			if ( ! bSane || ( SourceTime::Active( pSource->m_tAttempt, tNow ) && ! pSource->m_bKeep ) )
 			{
 				nCount++;
 			}
@@ -187,7 +184,7 @@ DWORD CDownloadWithSources::GetBTSourceCount(BOOL bNoPush) const
 {
 	CQuickLock pLock( Transfers.m_pSection );
 
-	DWORD tNow = GetTickCount();
+	const ULONGLONG tNow = GetTickCount64();
 	DWORD nCount = 0;
 
 	for ( POSITION posSource = GetIterator() ; posSource ; )
@@ -195,7 +192,7 @@ DWORD CDownloadWithSources::GetBTSourceCount(BOOL bNoPush) const
 		CDownloadSource* pSource = GetNext( posSource );
 
 		if ( ( pSource->m_nProtocol == PROTOCOL_BT ) &&									// Only counting BT sources
-			 ( pSource->m_tAttempt < tNow || pSource->m_tAttempt - tNow <= 900000 ) &&	// Don't count dead sources
+			 SourceTime::Active( pSource->m_tAttempt, tNow ) &&							// Don't count dead sources
 			 ( ! pSource->m_bPushOnly || ! bNoPush ) )									// Push sources might not be counted
 		{
 			nCount++;
@@ -209,7 +206,7 @@ DWORD CDownloadWithSources::GetED2KCompleteSourceCount() const
 {
 	CQuickLock pLock( Transfers.m_pSection );
 
-	DWORD tNow = GetTickCount();
+	const ULONGLONG tNow = GetTickCount64();
 	DWORD nCount = 0;
 
 	for ( POSITION posSource = GetIterator() ; posSource ; )
@@ -217,7 +214,7 @@ DWORD CDownloadWithSources::GetED2KCompleteSourceCount() const
 		CDownloadSource* pSource = GetNext( posSource );
 
 		if ( ( ! pSource->m_bPushOnly ) &&						// Push sources shouldn't be counted since you often cannot reach them
-			 ( pSource->m_tAttempt < tNow || pSource->m_tAttempt - tNow <= 900000 ) &&	// Only count sources that are probably active
+			 SourceTime::Active( pSource->m_tAttempt, tNow ) &&	// Only count sources that are probably active
 			 ( pSource->m_nProtocol == PROTOCOL_ED2K ) &&		// Only count ed2k sources
              ( pSource->m_oAvailable.empty() && pSource->IsOnline() ) )	// Only count complete sources
 

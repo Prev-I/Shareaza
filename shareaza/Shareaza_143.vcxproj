@@ -950,6 +950,7 @@
     <ClInclude Include="Skin.h" />
     <ClInclude Include="SkinWindow.h" />
     <ClInclude Include="SourceNetwork.h" />
+    <ClInclude Include="SourceTime.h" />
     <ClInclude Include="SQLite.h" />
     <ClInclude Include="Statistics.h" />
     <ClInclude Include="StdAfx.h" />

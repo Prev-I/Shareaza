@@ -1448,11 +1448,11 @@ void CDownloadsCtrl::PaintSource(CDC& dc, const CRect& rcRow, CDownload* pDownlo
 				strText = pSource->GetState( FALSE );
 			else if ( pSource->m_tAttempt && pDownload->IsTrying() )
 			{
-				DWORD nTime = GetTickCount();
+				const ULONGLONG tNow = GetTickCount64();
 				
-				if ( pSource->m_tAttempt >= nTime )
+				if ( pSource->m_tAttempt >= tNow )
 				{
-					nTime = ( pSource->m_tAttempt - nTime ) / 1000;
+					const DWORD nTime = static_cast< DWORD >( ( pSource->m_tAttempt - tNow ) / 1000 );
 					strText.Format( _T("%.2u:%.2u"), nTime / 60, nTime % 60 );
 				}
 			}
