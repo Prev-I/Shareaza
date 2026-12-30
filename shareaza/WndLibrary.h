@@ -26,6 +26,7 @@
 
 class CLibraryFile;
 class CAlbumFolder;
+class CCollectionFile;
 
 
 class CLibraryWnd : public CPanelWnd
@@ -38,6 +39,9 @@ public:
 
 	CLibraryFrame		m_wndFrame;
 	DWORD				m_tLast;
+	CString				m_sCollection;		// Opened collection that is not mounted yet
+	DWORD				m_tCollection;		// When it was opened (ticks)
+	DWORD				m_tPriority;		// When its hash was last requested (ticks)
 
 	// Open Library window
 	static CLibraryWnd*	GetLibraryWindow(BOOL bToggle = FALSE, BOOL bFocus = TRUE);
@@ -47,6 +51,11 @@ public:
 	BOOL	OnCollection(const CString& sPath);
 
 protected:
+	// Mount a collection file of the library, or wait for its hash
+	CAlbumFolder*	MountCollection(const CLibraryFile* pFile, CCollectionFile* pCollection);
+	// Mount and select the waiting collection when its hash is known
+	void			CheckCollection();
+
 	virtual void OnSkinChange();
 	virtual HRESULT	GetGenericView(IGenericView** ppView);
 	virtual BOOL OnCmdMsg(UINT nID, int nCode, void* pExtra, AFX_CMDHANDLERINFO* pHandlerInfo);
