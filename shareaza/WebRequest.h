@@ -20,7 +20,7 @@
 //
 
 
-// The web requests of the client, on WinINet.
+// The web requests of the client, on WinINet, all opened with the same options.
 //
 // Header-only and free of MFC. Include it after windows.h and wininet.h.
 
@@ -111,10 +111,20 @@ inline bool Split(LPCWSTR pszURL, Address& oAddress)
 	return true;
 }
 
-// Opens a GET request, not sent yet
+// Opens a GET request with those options, not sent yet
 inline HINTERNET Create(HINTERNET hConnect, LPCWSTR pszObject, DWORD nFlags)
 {
-	return HttpOpenRequestW( hConnect, L"GET", pszObject, NULL, NULL, NULL, nFlags, 0 );
+	HINTERNET hRequest = HttpOpenRequestW( hConnect, L"GET", pszObject, NULL, NULL, NULL, nFlags, 0 );
+	if ( ! hRequest )
+		return NULL;
+
+	DWORD nSuppress = TRUE;
+	if ( InternetSetOptionW( hRequest, INTERNET_OPTION_SUPPRESS_SERVER_AUTH, &nSuppress, sizeof( nSuppress ) ) )
+		return hRequest;
+
+	// The option is not known here: use the flag
+	InternetCloseHandle( hRequest );
+	return HttpOpenRequestW( hConnect, L"GET", pszObject, NULL, NULL, NULL, nFlags | INTERNET_FLAG_NO_AUTH, 0 );
 }
 
 // Creates and sends a GET request
