@@ -1135,6 +1135,7 @@
     <ClInclude Include="DlgURLCopy.h" />
     <ClInclude Include="DlgURLExport.h" />
     <ClInclude Include="DlgWarnings.h" />
+    <ClInclude Include="WebRequest.h" />
     <ClInclude Include="WizardConnectionPage.h" />
     <ClInclude Include="WizardFinishedPage.h" />
     <ClInclude Include="WizardInterfacePage.h" />

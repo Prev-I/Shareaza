@@ -48,6 +48,7 @@
 #include "SearchManager.h"
 #include "Statistics.h"
 #include "Transfers.h"
+#include "WebRequest.h"
 #include "WndHitMonitor.h"
 #include "WndMain.h"
 #include "WndSearch.h"
@@ -2610,11 +2611,11 @@ int CNetwork::RecvFrom(SOCKET s, char* buf, int len, SOCKADDR_IN6* pFrom)
 	}
 }
 
-HINTERNET CNetwork::InternetOpenUrl(HINTERNET hInternet, LPCWSTR lpszUrl, LPCWSTR lpszHeaders, DWORD dwHeadersLength, DWORD dwFlags)
+HINTERNET CNetwork::InternetOpenUrl(HINTERNET hInternet, LPCWSTR lpszUrl, LPCWSTR lpszHeaders, DWORD dwHeadersLength, DWORD dwFlags, HINTERNET& hConnect)
 {
 	__try	// Fix against stupid firewalls like (iS3 Anti-Spyware or Norman Virus Control)
 	{
-		return ::InternetOpenUrl( hInternet, lpszUrl, lpszHeaders, dwHeadersLength, dwFlags, NULL );
+		return WebRequest::Open( hInternet, lpszUrl, lpszHeaders, dwHeadersLength, dwFlags, hConnect );
 	}
 	__except( EXCEPTION_EXECUTE_HANDLER )
 	{
