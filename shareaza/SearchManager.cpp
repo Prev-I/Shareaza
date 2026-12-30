@@ -239,7 +239,10 @@ BOOL CSearchManager::OnQueryAck(CG2Packet* pPacket, const SOCKADDR* pAddress, CG
 				}
 
 				if ( nLength == 4 + 2 + 2 )
+				{
+					pPacket->ReadShortBE();	// Port
 					nLeaves += pPacket->ReadShortBE();
+				}
 
 				nHubs ++;
 			}
@@ -259,7 +262,10 @@ BOOL CSearchManager::OnQueryAck(CG2Packet* pPacket, const SOCKADDR* pAddress, CG
 				}
 
 				if ( nLength == 16 + 2 + 2 )
+				{
+					pPacket->ReadShortBE();	// Port
 					nLeaves += pPacket->ReadShortBE();
+				}
 
 				nHubs ++;
 			}
