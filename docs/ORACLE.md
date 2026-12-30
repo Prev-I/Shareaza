@@ -310,10 +310,11 @@ client that isn't isolated:
    - The dialog starts on *G1 GWebCache*, which a G2-only cache won't serve.
    - The other choices are Gnutella Bootstrap, G1/G2 GWebCache, Server.met URL, DC++ Hub List URL
      and Blocked.
-3. Enter the URL. **Use `http://`.**
-   - The client's own check (`CheckWebCacheValid`) also accepts `https://`. HTTPS against a cache
-     has not been tested, so use `http://`. (Cache requests go through WinINet, not through the
-     setting described under [HTTPS in the fork](#https-in-the-fork).)
+3. Enter the URL, at `http://` or, from 2.8.1 on, at `https://`. Before 2.8.1 the dialog refuses
+   `https://`.
+   - Caches at `https://` were tried on 2026-12-30: hosts came for G1 and for G2. (Cache requests go
+     through WinINet, not through the setting described under
+     [HTTPS in the fork](#https-in-the-fork).)
    - The URL must be at least 12 characters, with a `.` after the scheme and a `/` somewhere after
      that dot.
    - **`http://localhost:8787/` is rejected** for having no dot. Use `http://127.0.0.1:8787/` for a
