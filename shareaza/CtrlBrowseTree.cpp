@@ -866,7 +866,7 @@ void CBrowseTreeCtrl::OnTreePacket(CG2Packet* pPacket, DWORD nFinish, CBrowseTre
 			CBrowseTreeItem* pChild = new CBrowseTreeItem( pItem );
 			OnTreePacket( pPacket, nNext, pChild, nDepth + 1 );
 			pChild->m_bExpanded = ( pItem == m_pRoot );
-			pItem->Add( pChild );
+			pItem->Append( pChild );
 		}
 		else if ( nType == G2_PACKET_DESCRIPTIVE_NAME && bCompound == FALSE )
 		{
@@ -892,6 +892,8 @@ void CBrowseTreeCtrl::OnTreePacket(CG2Packet* pPacket, DWORD nFinish, CBrowseTre
 
 		pPacket->m_nPosition = nNext;
 	}
+
+	pItem->Sort();
 }
 
 LRESULT CBrowseTreeCtrl::OnUpdate(WPARAM, LPARAM)
@@ -987,11 +989,11 @@ CBrowseTreeItem* CBrowseTreeItem::Add(LPCTSTR pszName)
 	return m_pList[ nFirst ] = new CBrowseTreeItem( this );
 }
 
-CBrowseTreeItem* CBrowseTreeItem::Add(CBrowseTreeItem* pNewItem)
+void CBrowseTreeItem::Append(CBrowseTreeItem* pNewItem)
 {
 	if ( m_nCount == m_nBuffer )
 	{
-		if ( m_nBuffer ) m_nBuffer += min( m_nBuffer, 16 ); else m_nBuffer = 4;
+		m_nBuffer = m_nBuffer ? m_nBuffer * 2 : 4;
 
 		CBrowseTreeItem** pList = new CBrowseTreeItem*[ m_nBuffer ];
 
@@ -1004,29 +1006,15 @@ CBrowseTreeItem* CBrowseTreeItem::Add(CBrowseTreeItem* pNewItem)
 		m_pList = pList;
 	}
 
-	if ( m_nCount == 0 ) return m_pList[ m_nCount++ ] = pNewItem;
+	m_pList[ m_nCount++ ] = pNewItem;
+}
 
-	int nFirst = 0;
-	for ( int nLast = m_nCount - 1 ; nLast >= nFirst ; )
+void CBrowseTreeItem::Sort()
+{
+	std::stable_sort( m_pList, m_pList + m_nCount, [](const CBrowseTreeItem* pA, const CBrowseTreeItem* pB)
 	{
-		int nMiddle = ( nFirst + nLast ) >> 1;
-
-		CBrowseTreeItem* pItem = m_pList[ nMiddle ];
-
-		if ( _tcsicoll( pNewItem->m_sText, pItem->m_sText ) >= 0 )
-		{
-			nFirst = nMiddle + 1;
-		}
-		else
-		{
-			nLast = nMiddle - 1;
-		}
-	}
-
-	MoveMemory( m_pList + nFirst + 1, m_pList + nFirst, ( m_nCount - nFirst ) * sizeof( CBrowseTreeItem* ) );
-	m_nCount++;
-
-	return m_pList[ nFirst ] = pNewItem;
+		return _tcsicoll( pA->m_sText, pB->m_sText ) < 0;
+	} );
 }
 
 /////////////////////////////////////////////////////////////////////////////

@@ -140,7 +140,8 @@ public:
 // Operations
 public:
 	CBrowseTreeItem*	Add(LPCTSTR pszName);
-	CBrowseTreeItem*	Add(CBrowseTreeItem* pNewItem);
+	void				Append(CBrowseTreeItem* pNewItem);	// Leaves the list to be sorted with Sort()
+	__declspec(noinline) void	Sort();						// By name; equal names keep their order
 	void				Delete();
 	void				Delete(CBrowseTreeItem* pItem);
 	void				Delete(int nItem);
