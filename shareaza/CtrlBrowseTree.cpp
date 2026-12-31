@@ -859,6 +859,7 @@ void CBrowseTreeCtrl::OnTreePacket(CG2Packet* pPacket, DWORD nFinish, CBrowseTre
 			pPacket->ReadPacket( nType, nLength, &bCompound ) )
 	{
 		DWORD nNext = pPacket->m_nPosition + nLength;
+		if ( nNext > nFinish ) break;
 
 		if ( ( nType == G2_PACKET_PHYSICAL_FOLDER || nType == G2_PACKET_VIRTUAL_FOLDER ) && bCompound == TRUE && nDepth < MaxDepth )
 		{
