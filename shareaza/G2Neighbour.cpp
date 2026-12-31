@@ -904,18 +904,18 @@ CG2Packet* CG2Neighbour::CreateKHLPacket(CG2Neighbour* pOwner, const IN_ADDR* pT
 			
 		bool bIPv6Host = pHost->IsIPv6Host();
 
-		if (	bIPv6Host == bForIPv6Neighbour &&
-				pHost->CanQuote( tNow ) &&
-				bIPv6Host ?
-					( pOwner &&
-					Neighbours.Get( pHost->m_pAddressIPv6 ) == NULL &&
-					! Network.IsSelfIP( pHost->m_pAddressIPv6 ) &&
-					Network.IsValidAddressFor( &pOwner->m_pHostIPv6.sin6_addr , &pHost->m_pAddressIPv6 ) )
-				:
-					( Neighbours.Get( pHost->m_pAddress ) == NULL &&
-					! Network.IsSelfIP( pHost->m_pAddress ) &&
-					pForIPv4 &&
-					Network.IsValidAddressFor( pForIPv4 , &pHost->m_pAddress ) ) )
+		const bool bSuitsReceiver = bIPv6Host ?
+			( pOwner &&
+			Neighbours.Get( pHost->m_pAddressIPv6 ) == NULL &&
+			! Network.IsSelfIP( pHost->m_pAddressIPv6 ) &&
+			Network.IsValidAddressFor( &pOwner->m_pHostIPv6.sin6_addr , &pHost->m_pAddressIPv6 ) )
+			:
+			( Neighbours.Get( pHost->m_pAddress ) == NULL &&
+			! Network.IsSelfIP( pHost->m_pAddress ) &&
+			pForIPv4 &&
+			Network.IsValidAddressFor( pForIPv4 , &pHost->m_pAddress ) );
+
+		if ( G2UdpIntake::NameCachedHub( bIPv6Host == bForIPv6Neighbour, pHost->CanQuote( tNow ), bSuitsReceiver ) )
 		{
 			int nAddressInfoLength = 4 + 2 + 4;
 

@@ -55,6 +55,14 @@ static void TestAnswers()
 	Check( ! Answers( 50, 0xFFFFFFC0u, 60 ), "past the window across the wrap" );
 }
 
+static void TestNameCachedHub()
+{
+	Check( NameCachedHub( true, true, true ), "a quotable hub of the receiver's family that suits it is named" );
+	Check( ! NameCachedHub( false, true, true ), "a hub of the other address family is not" );
+	Check( ! NameCachedHub( true, false, true ), "a hub the client may not quote is not" );
+	Check( ! NameCachedHub( true, true, false ), "a hub whose address does not suit the receiver is not" );
+}
+
 static void TestAnswersRequest()
 {
 	Check( AnswersRequest( 1000, 950, 0, 60 ), "the first list for a request is taken" );
@@ -221,6 +229,7 @@ int main()
 {
 	TestAnswers();
 	TestAnswersRequest();
+	TestNameCachedHub();
 	TestBroadcastAnswers();
 	TestClassifyHubList();
 	TestTakeHub();

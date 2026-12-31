@@ -19,10 +19,10 @@
 // Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
 //
 
-// Which G2 hub lists, query hits and query acknowledgements the client takes in by datagram, and
-// how often it answers hub-list and discovery requests. Header-only and free of MFC, so
-// tests/g2-udp-intake/ can build it with any compiler. The caller passes in what it knows about
-// the datagram.
+// Which G2 hub lists, query hits and query acknowledgements the client takes in by datagram, how
+// often it answers hub-list and discovery requests, and which cached hubs a hub list it sends
+// names. Header-only and free of MFC, so tests/g2-udp-intake/ can build it with any compiler. The
+// caller passes in what it knows about the datagram or the hub.
 
 #pragma once
 
@@ -77,6 +77,14 @@ inline HubListVerdict ClassifyHubList(bool bAnswersRequest, bool bAnswersBroadca
 inline bool TakeHub(size_t nRead)
 {
 	return nRead < kHubsMax;
+}
+
+// Whether a hub list this client sends names a hub of its host cache: only one of the receiver's
+// address family (bSameFamily), that the client may tell others about (bQuotable,
+// CHostCacheHost::CanQuote) and whose address suits the receiver (bSuitsReceiver).
+inline bool NameCachedHub(bool bSameFamily, bool bQuotable, bool bSuitsReceiver)
+{
+	return bSameFamily && bQuotable && bSuitsReceiver;
 }
 
 // Which query hits that came by datagram the client reads.
