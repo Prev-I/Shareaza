@@ -249,6 +249,7 @@ int CNeighboursWithRouting::RouteQuery(const CQuerySearch* pSearch, CPacket* pPa
 
 			if ( pPtr == NULL )
 			{
+				pG2->Release();
 				return 0;
 			}
 

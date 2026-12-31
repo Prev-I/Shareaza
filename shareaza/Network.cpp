@@ -2054,6 +2054,9 @@ BOOL CNetwork::RouteHits(CQueryHit* pHits, CPacket* pPacket)
 		}
 	}
 
+	// Protocol of the packet that is sent, for the statistics below
+	PROTOCOLID nSent = pPacket->m_nProtocol;
+
 	if ( pOrigin != NULL )
 	{
 		if ( pOrigin->m_nProtocol == pPacket->m_nProtocol )
@@ -2064,11 +2067,13 @@ BOOL CNetwork::RouteHits(CQueryHit* pHits, CPacket* pPacket)
 		{
 			if ( ! bWrapped ) return FALSE;
 			pPacket = CG1Packet::New( (GNUTELLAPACKET*)( pPacket->m_pBuffer + pPacket->m_nPosition ), nWrappedPayload );
+			nSent = PROTOCOL_G1;
 			pOrigin->Send( pPacket, TRUE, TRUE );
 		}
 		else if ( pOrigin->m_nProtocol == PROTOCOL_G2 && pPacket->m_nProtocol == PROTOCOL_G1 )
 		{
 			pPacket = CG2Packet::New( G2_PACKET_HIT_WRAP, (CG1Packet*)pPacket );
+			nSent = PROTOCOL_G2;
 			pOrigin->Send( pPacket, TRUE, FALSE );	// Dont buffer
 		}
 		else
@@ -2086,12 +2091,13 @@ BOOL CNetwork::RouteHits(CQueryHit* pHits, CPacket* pPacket)
 	{
 		if ( IsSelfIP( pEndpoint.sin_addr ) ) return FALSE;
 		pPacket = CG2Packet::New( G2_PACKET_HIT_WRAP, (CG1Packet*)pPacket );
+		nSent = PROTOCOL_G2;
 		Datagrams.Send( &pEndpoint, pPacket, TRUE );
 	}
 
-	if ( pPacket->m_nProtocol == PROTOCOL_G1 )
+	if ( nSent == PROTOCOL_G1 )
 		Statistics.Current.Gnutella1.Routed++;
-	else if ( pPacket->m_nProtocol == PROTOCOL_G2 )
+	else if ( nSent == PROTOCOL_G2 )
 		Statistics.Current.Gnutella2.Routed++;
 
 	return TRUE;
