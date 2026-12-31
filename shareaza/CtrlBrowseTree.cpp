@@ -849,7 +849,7 @@ void CBrowseTreeCtrl::OnTreePacket(CG2Packet* pPacket)
 	PostMessage( WM_UPDATE );
 }
 
-void CBrowseTreeCtrl::OnTreePacket(CG2Packet* pPacket, DWORD nFinish, CBrowseTreeItem* pItem)
+void CBrowseTreeCtrl::OnTreePacket(CG2Packet* pPacket, DWORD nFinish, CBrowseTreeItem* pItem, int nDepth)
 {
 	BOOL bCompound;
 	G2_PACKET nType;
@@ -860,10 +860,10 @@ void CBrowseTreeCtrl::OnTreePacket(CG2Packet* pPacket, DWORD nFinish, CBrowseTre
 	{
 		DWORD nNext = pPacket->m_nPosition + nLength;
 
-		if ( ( nType == G2_PACKET_PHYSICAL_FOLDER || nType == G2_PACKET_VIRTUAL_FOLDER ) && bCompound == TRUE )
+		if ( ( nType == G2_PACKET_PHYSICAL_FOLDER || nType == G2_PACKET_VIRTUAL_FOLDER ) && bCompound == TRUE && nDepth < MaxDepth )
 		{
 			CBrowseTreeItem* pChild = new CBrowseTreeItem( pItem );
-			OnTreePacket( pPacket, nNext, pChild );
+			OnTreePacket( pPacket, nNext, pChild, nDepth + 1 );
 			pChild->m_bExpanded = ( pItem == m_pRoot );
 			pItem->Add( pChild );
 		}
