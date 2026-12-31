@@ -1378,8 +1378,14 @@ LRESULT CMainWnd::OnHandleTorrent(WPARAM wParam, LPARAM /*lParam*/)
 	return 0;
 }
 
-LRESULT CMainWnd::OnVersionCheck(WPARAM wParam, LPARAM /*lParam*/)
+LRESULT CMainWnd::OnVersionCheck(WPARAM wParam, LPARAM lParam)
 {
+	if ( wParam == VC_RESPONSE )
+	{
+		VersionChecker.OnResponse( (CStringIMap*)lParam );
+		wParam = VC_MESSAGE_AND_CONFIRM;
+	}
+
 	if ( wParam == VC_MESSAGE_AND_CONFIRM && VersionChecker.m_sMessage.GetLength() )
 	{
 		AfxMessageBox( VersionChecker.m_sMessage, MB_ICONINFORMATION | MB_OK );
@@ -1407,14 +1413,15 @@ LRESULT CMainWnd::OnVersionCheck(WPARAM wParam, LPARAM /*lParam*/)
 		}
 	}
 
-	if ( wParam == VC_UPGRADE && VersionChecker.m_sUpgradePath.GetLength() )
+	const CString strUpgradePath = VersionChecker.GetUpgradePath();
+	if ( wParam == VC_UPGRADE && strUpgradePath.GetLength() )
 	{
 		CString strFormat, strMessage;
 		LoadString( strFormat, IDS_UPGRADE_LAUNCH );
 		strMessage.Format( strFormat, (LPCTSTR)Settings.VersionCheck.UpgradeFile );
 		if ( AfxMessageBox( strMessage, MB_ICONQUESTION|MB_YESNO ) == IDYES )
 		{
-			ShellExecute( GetSafeHwnd(), _T("open"), VersionChecker.m_sUpgradePath,
+			ShellExecute( GetSafeHwnd(), _T("open"), strUpgradePath,
 				_T("/launch"), NULL, SW_SHOWNORMAL );
 			PostMessage( WM_CLOSE );
 		}
