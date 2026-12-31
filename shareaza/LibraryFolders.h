@@ -30,7 +30,8 @@ class CXMLElement;
 enum XmlType
 {
 	xmlDefault,		// Default
-	xmlDC			// DC++ file listing
+	xmlDC,			// DC++ file listing
+	xmlCollection	// Collection.xml of a collection
 };
 
 

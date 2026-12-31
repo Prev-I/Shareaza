@@ -449,11 +449,16 @@ BOOL CCollectionFile::LoadText(LPCTSTR pszFile, CollectionKind::Kind nKind)
 
 CXMLElement* CCollectionFile::CloneMetadata(CXMLElement* pMetadata)
 {
-	CString strURI = pMetadata->GetAttributeValue( _T("xmlns:s") );
-	if ( strURI.IsEmpty() ) return NULL;
-
 	CXMLElement* pCore = pMetadata->GetFirstElement();
 	if ( pCore == NULL ) return NULL;
+
+	CString strURI = pMetadata->GetAttributeValue( _T("xmlns:s") );
+	if ( strURI.IsEmpty() )
+	{
+		// Versions from 2019 to 2.8.0 exported it on the inner element
+		strURI = pCore->GetAttributeValue( _T("xmlns") );
+		if ( strURI.IsEmpty() ) return NULL;
+	}
 
 	if ( CSchemaPtr pSchema = SchemaCache.Get( strURI ) )
 	{
@@ -466,6 +471,7 @@ CXMLElement* CCollectionFile::CloneMetadata(CXMLElement* pMetadata)
 	}
 
 	pCore = pCore->Clone();
+	pCore->DeleteAttribute( _T("xmlns") );
 	pMetadata->AddElement( pCore );
 
 	CString strName = pMetadata->GetName();
@@ -491,6 +497,24 @@ CXMLElement* CCollectionFile::CloneMetadata(CXMLElement* pMetadata)
 		if ( _tcsnicmp( strNodeName, _T("s:"), 2 ) == 0 )
 			pNode->SetName( strNodeName.Mid( 2 ) );
 	}
+
+	return pMetadata;
+}
+
+CXMLElement* CCollectionFile::AddMetadata(CXMLElement* pParent, const CXMLElement* pContent, const CString& strURI)
+{
+	CXMLElement* pMetadata = pParent->AddElement( _T("metadata") );
+	pMetadata->AddAttribute( _T("xmlns:s"), strURI );
+
+	// The attributes belong to their element and need no prefix
+	CXMLElement* pCore = pContent->Clone();
+	pCore->SetName( _T("s:") + pCore->GetName() );
+	for ( POSITION pos = pCore->GetElementIterator() ; pos ; )
+	{
+		CXMLElement* pElement = pCore->GetNextElement( pos );
+		pElement->SetName( _T("s:") + pElement->GetName() );
+	}
+	pMetadata->AddElement( pCore );
 
 	return pMetadata;
 }
