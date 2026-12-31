@@ -3,10 +3,11 @@
 Date: 2026-12-06, refreshed 2026-12-18. Base: `main` at 44c1ce2ec, which holds GUESS (#201, #202).
 Paths are under `shareaza/` unless noted.
 
-**Status, 2026-12-19.** Ranks 1, 2, 5 and 6 are done: rank 1 in #204 (the `G1Search::NextQuery`
-core) and #208 (`ExecuteG1Neighbour`), rank 2 in #205, rank 5 in #207 and rank 6 in #206. Ranks 3
-and 4 are deferred. The rest of this map still describes 44c1ce2ec, before those pull requests:
-its line references and counts are at that commit.
+**Status, 2026-12-31.** Ranks 1, 2, 3, 5 and 6 are done: rank 1 in #204 (the `G1Search::NextQuery`
+core) and #208 (`ExecuteG1Neighbour`), rank 2 in #205, rank 3 for #263, rank 5 in #207 and rank 6 in
+#206. Rank 4 is dropped: the design for out-of-band query hits (#308) does not need it. The rest of
+this map still describes 44c1ce2ec, before those pull requests: its line references and counts are
+at that commit.
 
 ## Why
 
