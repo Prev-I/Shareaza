@@ -562,14 +562,14 @@ bool CQueryHashTable::PatchToOldShareaza(const CQueryHashTable* pTarget,
 
 		pPatch->WriteByte( 1 );
 		pPatch->WriteByte( nSequence );
-		pPatch->WriteByte( (BYTE)( m_nHash / nPacketSize ) );
+		pPatch->WriteByte( (BYTE)( ( m_nHash + nPacketSize - 1 ) / nPacketSize ) );
 		pPatch->WriteByte( 1 );
 		pPatch->WriteByte( 4 );
 
 		BYTE nMask = 1;
 
 		DWORD nCount = 0;
-		for ( ; nCount < nPacketSize ; ++nCount, ++nPosition )
+		for ( ; nCount < nPacketSize && nPosition < m_nHash ; ++nCount, ++nPosition )
 		{
 			BYTE nPatch = ( *pHashT & nMask ) != ( *pHashS & nMask ) ? 7 : 0;
 
