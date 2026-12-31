@@ -1052,15 +1052,16 @@ BOOL CChatSession::OnProfileDelivery(CG2Packet* pPacket)
 
 			if ( pXML != NULL )
 			{
+				delete m_pProfile;
+				m_pProfile = NULL;
 				m_pProfile = new CGProfile();
 
-				if ( m_pProfile == NULL )
+				// The profile owns the element when FromXML returns TRUE
+				const BOOL bLoaded = m_pProfile && m_pProfile->FromXML( pXML );
+				if ( ! bLoaded ) delete pXML;
+
+				if ( ! bLoaded || ! m_pProfile->IsValid() )
 				{
-					delete pXML;
-				}
-				else if ( ! m_pProfile->FromXML( pXML ) || ! m_pProfile->IsValid() )
-				{
-					delete pXML;
 					delete m_pProfile;
 					m_pProfile = NULL;
 				}
