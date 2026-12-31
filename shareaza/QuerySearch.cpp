@@ -1150,7 +1150,11 @@ BOOL CQuerySearch::ReadG2Packet(CG2Packet* pPacket, const SOCKADDR * pEndpoint)
 		{
 			CString strXML = pPacket->ReadString( nLength );
 
-			m_pXML->Delete();
+			if ( m_pXML != NULL )
+			{
+				m_pXML->Delete();
+				m_pXML = NULL;
+			}
 			m_pXML = CXMLElement::FromString( strXML );
 			m_pSchema = NULL;
 
