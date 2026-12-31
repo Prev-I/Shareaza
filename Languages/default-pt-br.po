@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shareaza 2.5.3.0\n"
 "Report-Msgid-Bugs-To: shareaza <shareaza@cherubicsoft.com>\n"
-"POT-Creation-Date: 2026-12-18 20:28+0000\n"
+"POT-Creation-Date: 2027-01-01 21:44+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: ryo-oh-ki <ryo-oh-ki@narod.ru>\n"
 "Language-Team: Felipe\n"
@@ -4772,6 +4772,14 @@ msgstr "Propriedades do Download"
 msgid "Release notes"
 msgstr "Notas de versão"
 
+#: string;8016
+msgid "Do you want Shareaza to check for new versions?\\n\\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\\n\\nYou can change this in the settings, on the General page."
+msgstr ""
+
+#: string;8017
+msgid "%s\\n\\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\\n\\nscoop update shareaza-previ"
+msgstr ""
+
 #: string;8060
 msgid "Hub/Ultrapeer mode with %lu neighbour(s). %s in local library."
 msgstr "Modo Hub/Ultrapeer com %lu vizinho(s). %s na sua biblioteca local."
@@ -7840,75 +7848,79 @@ msgstr "Iniciar o Shareaza ao iniciar o Windows"
 msgid "Show a prompt before opening URIs"
 msgstr "Mostrar um alerta antes de abrir URIs"
 
-#: cgeneralsettingspage;control;5
+#: cgeneralsettingspage;control;5 cwizardfinishedpage;control;7
+msgid "Check GitHub for new versions at startup, at most once every 7 days"
+msgstr ""
+
+#: cgeneralsettingspage;control;6
 msgid "Show rates in:"
 msgstr "Mostrar taxa em:"
 
-#: cgeneralsettingspage;control;6
+#: cgeneralsettingspage;control;7
 msgid "bits/second|bytes/second|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"
 msgstr "bits/segundo|bytes/segundo|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"
 
-#: cgeneralsettingspage;control;7
+#: cgeneralsettingspage;control;8
 msgid "_Downloads:"
 msgstr "_Downloads:"
 
-#: cgeneralsettingspage;control;8
+#: cgeneralsettingspage;control;9
 msgid "Expand new downloads by default"
 msgstr "Expandir novos downloads por padrão"
 
-#: cgeneralsettingspage;control;9 curlactiondlg;control;13
+#: cgeneralsettingspage;control;10 curlactiondlg;control;13
 msgid "Open a download _monitor window"
 msgstr "Abrir uma janela do _monitor de downloads"
 
-#: cgeneralsettingspage;control;10
+#: cgeneralsettingspage;control;11
 msgid "_Search:"
 msgstr "_Busca:"
 
-#: cgeneralsettingspage;control;11
+#: cgeneralsettingspage;control;12
 msgid "Expand multi-source files by default"
 msgstr "Expandir arquivos multi-fonte por padrão"
 
-#: cgeneralsettingspage;control;12
+#: cgeneralsettingspage;control;13
 msgid "Switch to Transfers view on download"
 msgstr "Trocar para Tranferências ao baixar"
 
-#: cgeneralsettingspage;control;13
+#: cgeneralsettingspage;control;14
 msgid "Hide side bar when starting search"
 msgstr "Esconder a barra qdo começar a busca"
 
-#: cgeneralsettingspage;control;14
+#: cgeneralsettingspage;control;15
 msgid "Filter adult content from searches"
 msgstr "Filtrar o conteúdo adulto das buscas"
 
-#: cgeneralsettingspage;control;15
+#: cgeneralsettingspage;control;16
 msgid "_Tooltips:"
 msgstr "D_icas:"
 
-#: cgeneralsettingspage;control;17
+#: cgeneralsettingspage;control;18
 msgid "Delay (ms):"
 msgstr "Atraso (ms):"
 
-#: cgeneralsettingspage;control;20
+#: cgeneralsettingspage;control;21
 msgid "Opacity:"
 msgstr "Opacidade:"
 
-#: cgeneralsettingspage;control;22
+#: cgeneralsettingspage;control;23
 msgid "T_ray:"
 msgstr "_Tray:"
 
-#: cgeneralsettingspage;control;23
+#: cgeneralsettingspage;control;24
 msgid "When I click close:"
 msgstr "Quando clicar em fechar:"
 
-#: cgeneralsettingspage;control;24
+#: cgeneralsettingspage;control;25
 msgid "Ask Me|Close Immediately|Minimise to Tray|Close After Transfers"
 msgstr "Me Perguntar|Fechar de Imediato|Minimizar pro Tray|Fechar Após Transferências"
 
-#: cgeneralsettingspage;control;25
+#: cgeneralsettingspage;control;26
 msgid "When I click minimise:"
 msgstr "Quando clicar em minimizar:"
 
-#: cgeneralsettingspage;control;26
+#: cgeneralsettingspage;control;27
 msgid "Normal|Minimise to Tray"
 msgstr "Normal|Minimizar pro Tray"
 
@@ -8988,7 +9000,7 @@ msgstr "Conectar a rede toda vez que eu iniciar o Shareaza"
 msgid "Start Shareaza every time Windows starts"
 msgstr "Iniciar o Shareaza toda vez que o Windows iniciar"
 
-#: cwizardfinishedpage;control;7
+#: cwizardfinishedpage;control;8
 msgid "Enjoy using Shareaza!"
 msgstr "Divirta-se usando o Shareaza!"
 

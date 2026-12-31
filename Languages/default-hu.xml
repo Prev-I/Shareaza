@@ -2765,6 +2765,8 @@
 		<string id="8013" value="Nem találtam frissebb Shareaza verziót."/>
 		<string id="8014" value="Letöltés tulajdonságai"/>
 		<string id="8015" value="Kiadási megjegyzések"/>
+		<string id="8016" value="Do you want Shareaza to check for new versions?\n\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\n\nYou can change this in the settings, on the General page."/>
+		<string id="8017" value="%s\n\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\n\nscoop update shareaza-previ"/>
 		<string id="8060" value="Hub/Ultrapeer mód %lu szomszéddal.  %s a helyi könyvtárban."/>
 		<string id="8061" value="Ultrapeer mód %lu szomszéddal.  %s a helyi könyvtárban."/>
 		<string id="8062" value="Hub mód %lu szomszéddal.  %s a helyi könyvtárban."/>
@@ -3559,11 +3561,12 @@
 			<control caption="Alkalmaz"/>
 			<control/>
 		</dialog>
-		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Általános">
+		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Általános">
 			<control caption="Ál_talános"/>
 			<control caption="Automatikus kapcsolódás indításkor"/>
 			<control caption="Együtt töltődik be a Windows-al"/>
 			<control caption="Ablak megjelenítése URL megyitása előtt"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Sebességérték:"/>
 			<control caption="bit/másodperc|bájt/másodperc|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"/>
 			<control caption="_Letöltések"/>
@@ -4059,13 +4062,14 @@
 			<control/>
 			<control caption="Bezárás"/>
 		</dialog>
-		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuSt" caption="Köszöntöm a Shareazában (6/6)">
+		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuBuSt" caption="Köszöntöm a Shareazában (6/6)">
 			<control caption="Ennyi volt! A Shareaza kész a használatra."/>
 			<control caption="Ha valamit meg kell változtatnia, csak futtassa le újra a varázslót."/>
 			<control caption="A beállítások után azonnal keresgélhet és letölthet."/>
 			<control caption="A varázsló végén kapcsolódjon a hálózat(ok)hoz"/>
 			<control caption="Minden Shareaza indításkor kapcsolódik"/>
 			<control caption="A Windows indításával együtt indítja a Shareazát"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Használja a Shareazát! :D"/>
 		</dialog>
 		<dialog name="CProfileManagerDlg" cookie="SyBuBuBu" caption="Saját adatlap szerkesztése">

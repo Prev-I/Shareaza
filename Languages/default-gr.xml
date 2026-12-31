@@ -2772,6 +2772,8 @@
 		<string id="8013" value="Δεν βρέθηκε νεότερη έκδοση Shareaza."/>
 		<string id="8014" value="Προχωρημένη Διόρθωση Λήψης"/>
 		<string id="8015" value="Σημειώσεις έκδοσης"/>
+		<string id="8016" value="Do you want Shareaza to check for new versions?\n\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\n\nYou can change this in the settings, on the General page."/>
+		<string id="8017" value="%s\n\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\n\nscoop update shareaza-previ"/>
 		<string id="8060" value="Λειτουργία Κόμβου/Ultrapeer με %lu γείτονες. %s στην τοπική Βιβλιοθήκη."/>
 		<string id="8061" value="Λειτουργία Ultrapeer με %lu γείτονες. %s στην τοπική Βιβλιοθήκη."/>
 		<string id="8062" value="Λειτουργία Κόμβου με %lu γείτονες. %s στην τοπική Βιβλιοθήκη."/>
@@ -3566,11 +3568,12 @@
 			<control caption="Εφαρμογή"/>
 			<control/>
 		</dialog>
-		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Γενικά">
+		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Γενικά">
 			<control caption="_Γενικά:"/>
 			<control caption="Αυτόματη σύνδεση κατά την έναρξη"/>
 			<control caption="Εκκίνηση κατά την έναρξη των Windows"/>
 			<control caption="Προβολή προτροπής πριν το άνοιγμα URIs"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Μονάδα μέτρησ.:"/>
 			<control caption="bits/δευτερόλεπτο|Bytes/δευτερόλεπτο|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"/>
 			<control caption="_Λήψεις:"/>
@@ -4066,13 +4069,14 @@
 			<control/>
 			<control caption="Κλείσιμο"/>
 		</dialog>
-		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuSt" caption="Ολοκλήρωση Οδηγού Σύντομης Εκκίνησης [6 από 6]">
+		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuBuSt" caption="Ολοκλήρωση Οδηγού Σύντομης Εκκίνησης [6 από 6]">
 			<control caption="Αυτό ήταν! Το Shareaza έχει ρυθμιστεί να δουλεύει με τον υπολογιστή σας."/>
 			<control caption="Αν ποτέ χρειαστεί να αλλάξετε τις ρυθμίσεις σας, μπορείτε να ξανατρέξετε αυτόν τον οδηγό επιλέγοντάς τον από το μενού Εργαλεία."/>
 			<control caption="Μετά το κλείσιμο του οδηγού με κλικ στο Τέλος, μπορείτε να συνδεθείτε στα δίκτυα που επιλέξατε και να αρχίσετε αναζητήσεις και λήψεις."/>
 			<control caption="Σύνδεση στο δίκτυο μετά το κλείσιμο του οδηγού."/>
 			<control caption="Σύνδεση στο δίκτυο σε κάθε εκκίνηση του Shareaza."/>
 			<control caption="Εκκίνηση του Shareaza σε κάθε έναρξη των Windows"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Απολαύστε το Shareaza!"/>
 		</dialog>
 		<dialog name="CProfileManagerDlg" cookie="SyBuBuBu" caption="Επεξεργασία Προφίλ">

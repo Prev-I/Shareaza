@@ -2772,6 +2772,8 @@
 		<string id="8013" value="Žádné nové Shareaza verze zjištěna."/>
 		<string id="8014" value="Stáhnout Vlastnosti"/>
 		<string id="8015" value="Poznámky k vydání"/>
+		<string id="8016" value="Do you want Shareaza to check for new versions?\n\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\n\nYou can change this in the settings, on the General page."/>
+		<string id="8017" value="%s\n\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\n\nscoop update shareaza-previ"/>
 		<string id="8060" value="Režim Hub/Ultrapeer s uživatelem %lu. %s v místní knihovně."/>
 		<string id="8061" value="Režim Ultrapeer s uživatelem %lu. %s v místní knihovně."/>
 		<string id="8062" value="Režim uzle se sousedem(y) %lu. %s v místní knihovně."/>
@@ -3566,11 +3568,12 @@
 			<control caption="Použít"/>
 			<control/>
 		</dialog>
-		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Hlavní">
+		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Hlavní">
 			<control caption="_Hlavní:"/>
 			<control caption="Automat. se připojit při startu Shareazy"/>
 			<control caption="Spustit Shareazu při startu Windows"/>
 			<control caption="Upozornit před otevřením URL"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Ukaž rychlost v:"/>
 			<control caption="bits/second|bytes/second|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"/>
 			<control caption="_Stahování:"/>
@@ -4066,13 +4069,14 @@
 			<control/>
 			<control caption="Zavřít"/>
 		</dialog>
-		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuSt" caption="Vítejte v Shareaze (6/6)">
+		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuBuSt" caption="Vítejte v Shareaze (6/6)">
 			<control caption="To je vše! Shareaza byla nastavena pro práci s vaším počítačem."/>
 			<control caption="Jestliže budete někdy potřebovat změnit vaše nastavení, můžete to zopakovat v Průvodci rychlým startem, výběrem z nabídky Nástroje."/>
 			<control caption="Pro zavření tohoto Průvodce klikněte na Dokončit, můžete se připojit ke zvolené síti a začít vyhledávat a stahovat soubory."/>
 			<control caption="Po zavření tohoto Průvodce se připojit k síti"/>
 			<control caption="Při spuštění Shareazy se připojit k síti"/>
 			<control caption="Při startu Windows vždy spustit Shareazu"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Užijte si Shareazu!"/>
 		</dialog>
 		<dialog name="CProfileManagerDlg" cookie="SyBuBuBu" caption="Upravit vlastní profil">

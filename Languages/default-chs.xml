@@ -2753,6 +2753,8 @@
 		<string id="8013" value="没有检测到 Shareaza 的新版本"/>
 		<string id="8014" value="下载属性"/>
 		<string id="8015" value="发行说明"/>
+		<string id="8016" value="Do you want Shareaza to check for new versions?\n\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\n\nYou can change this in the settings, on the General page."/>
+		<string id="8017" value="%s\n\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\n\nscoop update shareaza-previ"/>
 		<string id="8060" value="集端/超对等模式有 %lu 个邻居。%s 处于本地收藏中。"/>
 		<string id="8061" value="超对等模式有 %lu 个邻居。%s 处于本地收藏中。"/>
 		<string id="8062" value="集端模式有 %lu 个邻居。%s 处于本地收藏中。"/>
@@ -3547,11 +3549,12 @@
 			<control caption="应用"/>
 			<control/>
 		</dialog>
-		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="常规">
+		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="常规">
 			<control caption="用户界面(_U):"/>
 			<control caption="Shareaza 启动后自动连接"/>
 			<control caption="系统启动后运行 Shareaza"/>
 			<control caption="打开 URI 前弹出提示窗口"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="速率显示单位:"/>
 			<control caption="bits/s|bytes/s|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"/>
 			<control caption="下载(_D):"/>
@@ -4047,13 +4050,14 @@
 			<control/>
 			<control caption="关闭"/>
 		</dialog>
-		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuSt" caption="欢迎使用 Shareaza [7 之 7]">
+		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuBuSt" caption="欢迎使用 Shareaza [7 之 7]">
 			<control caption="非常好！Shareaza 已经在您的电脑上被配置准备工作。"/>
 			<control caption="如果需要变更设置，您可以从工具菜单再次运行快速启动向导。"/>
 			<control caption="点击结束关闭向导后，您可以连接到选定的网络开始搜索和下载内容。"/>
 			<control caption="当我关闭向导后连接到网络"/>
 			<control caption="每次启动 Shareaza 后连接到网络"/>
 			<control caption="每次系统启动后运行 Shareaza"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="尽情使用 Shareaza 吧！"/>
 		</dialog>
 		<dialog name="CProfileManagerDlg" cookie="SyBuBuBu" caption="编辑个人资料">

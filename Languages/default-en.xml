@@ -3589,7 +3589,7 @@
 			<control caption="Auto-connect on Shareaza startup"/>
 			<control caption="Start Shareaza at Windows startup"/>
 			<control caption="Show a prompt before opening URIs"/>
-			<control caption="Check GitHub for new versions at startup, at most once every 7 days (GitHub sees your IP address)"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Show rates in:"/>
 			<control caption="bits/second|bytes/second|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"/>
 			<control caption="_Downloads:"/>
@@ -4092,7 +4092,7 @@
 			<control caption="Connect to the network when I close this wizard"/>
 			<control caption="Connect to the network every time I start Shareaza"/>
 			<control caption="Start Shareaza every time Windows starts"/>
-			<control caption="Check GitHub for new versions when Shareaza starts, at most once every 7 days. GitHub sees your IP address, as any website does."/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Enjoy using Shareaza!"/>
 		</dialog>
 		<dialog name="CProfileManagerDlg" cookie="SyBuBuBu" caption="Edit My Profile">

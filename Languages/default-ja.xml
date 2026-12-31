@@ -2767,6 +2767,8 @@
 		<string id="8013" value="Shareazaも新しいバージョンを検出しました。"/>
 		<string id="8014" value="プロフィールを編集"/>
 		<string id="8015" value="リリースノート"/>
+		<string id="8016" value="Do you want Shareaza to check for new versions?\n\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\n\nYou can change this in the settings, on the General page."/>
+		<string id="8017" value="%s\n\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\n\nscoop update shareaza-previ"/>
 		<string id="8060" value="ハブ/ウルトラピアモード 近隣接続 %lu, 共有 %s"/>
 		<string id="8061" value="ウルトラピアモード 近隣接続 %lu, 共有 %s"/>
 		<string id="8062" value="ハブモード 近隣接続 %lu, 共有 %s"/>
@@ -3561,11 +3563,12 @@
 			<control caption="適用"/>
 			<control/>
 		</dialog>
-		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="一般">
+		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="一般">
 			<control caption="一般(_G):"/>
 			<control caption="Shareaza起動時に自動接続する"/>
 			<control caption="Windows起動時にShareazaを開始"/>
 			<control caption="URIを開く前に確認する"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="レート表示:"/>
 			<control caption="ビット/秒|バイト/秒|b/秒|B/秒|Kb/秒|KB/秒|Mb/秒|MB/秒"/>
 			<control caption="ダウンロード(_D):"/>
@@ -4061,13 +4064,14 @@
 			<control/>
 			<control caption="閉じる"/>
 		</dialog>
-		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuSt" caption="Shareazaへようこそ (6/6)">
+		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuBuSt" caption="Shareazaへようこそ (6/6)">
 			<control caption="完了しました！ あなたのコンピュータ内でShareazaが正常に動作するように構成されました。"/>
 			<control caption="後で設定を変更する必要がある場合には、ツールメニューからクイックスタートウィザードを選択することでこのウィザードをやり直すことができます"/>
 			<control caption="完了をクリックしてこのウィザードを終了させた後は、選択したネットワークに接続してファイルを検索し、そのダウンロードを開始することができます"/>
 			<control caption="このウィザードを終了後すぐにネットワークへ接続する"/>
 			<control caption="Shareaza起動時に常時ネットワークへ接続する"/>
 			<control caption="Windows起動時に常時Shareazaを開始する"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="それでは素敵なShareazaライフを楽しんで下さい!"/>
 		</dialog>
 		<dialog name="CProfileManagerDlg" cookie="SyBuBuBu" caption="プロフィールを編集">

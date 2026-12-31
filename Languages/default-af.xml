@@ -2777,6 +2777,8 @@
 		<string id="8013" value="Geen nuwe Shareaza uitgawe ontdek."/>
 		<string id="8014" value="Download Properties"/>
 		<string id="8015" value="Vrystellingsnotas"/>
+		<string id="8016" value="Do you want Shareaza to check for new versions?\n\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\n\nYou can change this in the settings, on the General page."/>
+		<string id="8017" value="%s\n\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\n\nscoop update shareaza-previ"/>
 		<string id="8060" value="Hub/Ultrapeer modus met %lu kliënt(e).  %s in lokale biblioteek."/>
 		<string id="8061" value="Ultrapeer modus met %lu kliënt(e).  %s in lokale biblioteek."/>
 		<string id="8062" value="Hub modus met %lu kliënt(e).  %s in lokale biblioteek."/>
@@ -3571,11 +3573,12 @@
 			<control caption="Pas Toe"/>
 			<control/>
 		</dialog>
-		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Algemeen">
+		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Algemeen">
 			<control caption="_Algemeen:"/>
 			<control caption="Konnekteer outomaties as begin"/>
 			<control caption="Begin Shareaza as Windows begin"/>
 			<control caption="Vra voor URIs oopgemaak word"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Wys Spoed in:"/>
 			<control caption="bits/sekonde|bytes/sekonde|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"/>
 			<control caption="A_flaaie:"/>
@@ -4071,13 +4074,14 @@
 			<control/>
 			<control caption="Close"/>
 		</dialog>
-		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuSt" caption="Welkom by Shareaza (6/6)">
+		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuBuSt" caption="Welkom by Shareaza (6/6)">
 			<control caption="Dis dit!  Shareaza is ingestel om met jou rekenaar te werk."/>
 			<control caption="As jy ooit nodig het om jou verstellings te verander, kan jy hierdie SnelBegin Assistent weer hardloop deur dit te selekteer vanaf die Opsies kieslys."/>
 			<control caption="Nadat jy hierdie assistent toegemaak het deur Finish te kliek, kan jy aan die netwerke konnekteer wat jy selekteer het en begin soek en inhoud aflaai."/>
 			<control caption="Konnekteer aan die netwerk as ek hierdie assistent toemaak"/>
 			<control caption="Konnekteer aan die netwerk elke keer as ek Shareaza begin"/>
 			<control caption="Begin Shareaza elke keer as Windows begin"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Geniet Shareaza!"/>
 		</dialog>
 		<dialog name="CProfileManagerDlg" cookie="SyBuBuBu" caption="Verander My Profiel">

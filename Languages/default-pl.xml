@@ -2773,6 +2773,8 @@
 		<string id="8013" value="Brak nowszej wersji Shareazy."/>
 		<string id="8014" value="Właściwości pobierania"/>
 		<string id="8015" value="Informacje o wydaniu"/>
+		<string id="8016" value="Do you want Shareaza to check for new versions?\n\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\n\nYou can change this in the settings, on the General page."/>
+		<string id="8017" value="%s\n\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\n\nscoop update shareaza-previ"/>
 		<string id="8060" value="Tryb Hub/Ultrapeer z %lu sąsiadem(ami). %s w lokalnej bibliotece."/>
 		<string id="8061" value="Tryb Ultrapeer z %lu sąsiadem(ami). %s w lokalnej bibliotece."/>
 		<string id="8062" value="Tryb Hub z %lu Sąsiadem(ami). %s w lokalnej bibliotece."/>
@@ -3567,11 +3569,12 @@
 			<control caption="Zastosuj"/>
 			<control/>
 		</dialog>
-		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Ogólne">
+		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Ogólne">
 			<control caption="Ogólne:"/>
 			<control caption="Połącz przy starcie"/>
 			<control caption="Uruchom przy starcie Windowsa"/>
 			<control caption="Potwierdź przed otwarciem linku"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Prędkości w:"/>
 			<control caption="bity/sekundę|bajty/sekundę|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"/>
 			<control caption="Pobierania:"/>
@@ -4067,13 +4070,14 @@
 			<control/>
 			<control caption="Zamknij"/>
 		</dialog>
-		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuSt" caption="Witaj w Shareazie (6/6)">
+		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuBuSt" caption="Witaj w Shareazie (6/6)">
 			<control caption="To wszystko! Shareaza została skonfigurowana do pracy na twoim komputerze."/>
 			<control caption="Jeśli kiedykolwiek będziesz chciał zmienić Twoje ustawienia, możesz ponownie uruchomić niniejszego kreatora wybierając go z menu Narzędzia."/>
 			<control caption="Po zamknięciu tego kreatora poprzez kliknięcie na Zakończ, możesz się połączyć do sieci, które wybrałeś i zacząć szukać i pobierać pliki."/>
 			<control caption="Połącz do sieci kiedy zamknę kreatora"/>
 			<control caption="Połącz do sieci za każdym razem, gdy uruchomię Shareazę"/>
 			<control caption="Uruchom Shareazę razem z Windowsem"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Miłej zabawy z Shareazą!"/>
 		</dialog>
 		<dialog name="CProfileManagerDlg" cookie="SyBuBuBu" caption="Edytuj mój profil">

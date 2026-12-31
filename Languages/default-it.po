@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shareaza\n"
 "Report-Msgid-Bugs-To: shareaza <shareaza@cherubicsoft.com>\n"
-"POT-Creation-Date: 2026-12-18 20:28+0000\n"
+"POT-Creation-Date: 2027-01-01 21:44+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: ryo-oh-ki <ryo-oh-ki@narod.ru>\n"
 "Language-Team: Shareaza Development Team\n"
@@ -4769,6 +4769,14 @@ msgstr "Proprietà del download"
 msgid "Release notes"
 msgstr "Note di rilascio"
 
+#: string;8016
+msgid "Do you want Shareaza to check for new versions?\\n\\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\\n\\nYou can change this in the settings, on the General page."
+msgstr "Vuoi che Shareaza controlli se ci sono nuove versioni?\\n\\nAll'avvio, al massimo una volta ogni 7 giorni, Shareaza chiede a GitHub la sua ultima versione. GitHub vede il tuo indirizzo IP, come qualsiasi sito web. Shareaza scarica una nuova versione solo se accetti.\\n\\nPuoi cambiare questa scelta nelle impostazioni, alla pagina Generale."
+
+#: string;8017
+msgid "%s\\n\\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\\n\\nscoop update shareaza-previ"
+msgstr "%s\\n\\nQuesta copia di Shareaza è stata installata con Scoop. Per aggiornarla, chiudi Shareaza ed esegui:\\n\\nscoop update shareaza-previ"
+
 #: string;8060
 msgid "Hub/Ultrapeer mode with %lu neighbour(s). %s in local library."
 msgstr "Modalità Hub/Ultrapeer con %lu vicino(i). %s nella libreria locale."
@@ -7832,75 +7840,79 @@ msgstr "Esegui Shareaza all'avvio di Windows"
 msgid "Show a prompt before opening URIs"
 msgstr "Chiedi prima di aprire gli URI"
 
-#: cgeneralsettingspage;control;5
+#: cgeneralsettingspage;control;5 cwizardfinishedpage;control;7
+msgid "Check GitHub for new versions at startup, at most once every 7 days"
+msgstr "Controlla nuove versioni su GitHub all'avvio, al massimo ogni 7 giorni"
+
+#: cgeneralsettingspage;control;6
 msgid "Show rates in:"
 msgstr "Mostra valori in:"
 
-#: cgeneralsettingspage;control;6
+#: cgeneralsettingspage;control;7
 msgid "bits/second|bytes/second|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"
 msgstr "bit/secondo|byte/secondo|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"
 
-#: cgeneralsettingspage;control;7
+#: cgeneralsettingspage;control;8
 msgid "_Downloads:"
 msgstr "_Download:"
 
-#: cgeneralsettingspage;control;8
+#: cgeneralsettingspage;control;9
 msgid "Expand new downloads by default"
 msgstr "Espandi nuovi download"
 
-#: cgeneralsettingspage;control;9 curlactiondlg;control;13
+#: cgeneralsettingspage;control;10 curlactiondlg;control;13
 msgid "Open a download _monitor window"
 msgstr "Apri finestra _monitor del download"
 
-#: cgeneralsettingspage;control;10
+#: cgeneralsettingspage;control;11
 msgid "_Search:"
 msgstr "_Ricerca:"
 
-#: cgeneralsettingspage;control;11
+#: cgeneralsettingspage;control;12
 msgid "Expand multi-source files by default"
 msgstr "Espandi file con più fonti"
 
-#: cgeneralsettingspage;control;12
+#: cgeneralsettingspage;control;13
 msgid "Switch to Transfers view on download"
 msgstr "Passa a Trasferimenti al download"
 
-#: cgeneralsettingspage;control;13
+#: cgeneralsettingspage;control;14
 msgid "Hide side bar when starting search"
 msgstr "Nascondi barra a lato durante la ricerca"
 
-#: cgeneralsettingspage;control;14
+#: cgeneralsettingspage;control;15
 msgid "Filter adult content from searches"
 msgstr "Filtra contenuto per adulti dalle ricerche"
 
-#: cgeneralsettingspage;control;15
+#: cgeneralsettingspage;control;16
 msgid "_Tooltips:"
 msgstr "T_ooltip:"
 
-#: cgeneralsettingspage;control;17
+#: cgeneralsettingspage;control;18
 msgid "Delay (ms):"
 msgstr "Ritardo (ms):"
 
-#: cgeneralsettingspage;control;20
+#: cgeneralsettingspage;control;21
 msgid "Opacity:"
 msgstr "Opacità:"
 
-#: cgeneralsettingspage;control;22
+#: cgeneralsettingspage;control;23
 msgid "T_ray:"
 msgstr "_Barra:"
 
-#: cgeneralsettingspage;control;23
+#: cgeneralsettingspage;control;24
 msgid "When I click close:"
 msgstr "Quando clicco chiudi:"
 
-#: cgeneralsettingspage;control;24
+#: cgeneralsettingspage;control;25
 msgid "Ask Me|Close Immediately|Minimise to Tray|Close After Transfers"
 msgstr "Chiedi|Esci immediatamente|Minimizza nell'area di notifica|Esci al termine dei trasferimenti"
 
-#: cgeneralsettingspage;control;25
+#: cgeneralsettingspage;control;26
 msgid "When I click minimise:"
 msgstr "Quando clicco minimizza:"
 
-#: cgeneralsettingspage;control;26
+#: cgeneralsettingspage;control;27
 msgid "Normal|Minimise to Tray"
 msgstr "Normale|Minimizza nell'area di notifica"
 
@@ -8980,7 +8992,7 @@ msgstr "Connetti alla rete tutte le volte che avvio Shareaza"
 msgid "Start Shareaza every time Windows starts"
 msgstr "Esegui Shareaza all'avvio di Windows"
 
-#: cwizardfinishedpage;control;7
+#: cwizardfinishedpage;control;8
 msgid "Enjoy using Shareaza!"
 msgstr "Buon divertimento con Shareaza!"
 

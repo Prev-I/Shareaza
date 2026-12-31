@@ -2761,6 +2761,8 @@
 		<string id="8013" value="Yeni bir Shareaza sürümü henüz yoktur."/>
 		<string id="8014" value="İndirme Özellikleri"/>
 		<string id="8015" value="Sürüm notları"/>
+		<string id="8016" value="Do you want Shareaza to check for new versions?\n\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\n\nYou can change this in the settings, on the General page."/>
+		<string id="8017" value="%s\n\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\n\nscoop update shareaza-previ"/>
 		<string id="8060" value="%lu komşusu ile Hub/Ultrapeer mod.  %s yerel kütüphanede."/>
 		<string id="8061" value="%lu komşusu ile Ultrapeer mod.  %s yerel kütüphanede."/>
 		<string id="8062" value="%lu komşu(lar)la Hub modu.  %s yerel kütüphane."/>
@@ -3555,11 +3557,12 @@
 			<control caption="Uygula"/>
 			<control/>
 		</dialog>
-		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Genel">
+		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Genel">
 			<control caption="_Genel:"/>
 			<control caption="Başlangıçta Shareaza otomatik bağlansın"/>
 			<control caption="Shareaza'yı Windows çalıştırıldığında başlat"/>
 			<control caption="URIler açılmadan önce uyarı göster"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Oranları Göster:"/>
 			<control caption="bit/saniye|bayt/saniye|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"/>
 			<control caption="_İndirmeler:"/>
@@ -4055,13 +4058,14 @@
 			<control/>
 			<control caption="Kapat"/>
 		</dialog>
-		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuSt" caption="Shareaza'ya Hoş Geldiniz (6/6)">
+		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuBuSt" caption="Shareaza'ya Hoş Geldiniz (6/6)">
 			<control caption="İşte bu! Shareaza bilgisayarınızla çalışacak şekilde yapılandırıldı."/>
 			<control caption="Eğer ayarlamalarınızı değiştirmeye ihtiyacınız olursa, Araçlar menüsünden Hızlı Başlat Sihirbazını çalıştırarak bunu yapabilirsiniz."/>
 			<control caption="Bitir tıklanarak sihirbaz kapatıldıktan sonra, seçtiğiniz ağa bağlanabilir ve içerik arama - indirme yapabilirsiniz."/>
 			<control caption="Sihirbazı kapattığımda ağa bağlan"/>
 			<control caption="Shareaza'yı her açtığımda ağa bağlan"/>
 			<control caption="Windows her açıldığında Shareaza'yı başlat"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Shareaza'yı kullanmak zevklidir!"/>
 		</dialog>
 		<dialog name="CProfileManagerDlg" cookie="SyBuBuBu" caption="Profilimi Düzenle">
