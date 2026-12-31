@@ -26,6 +26,7 @@
 #include "DlgHelp.h"
 #include "Schema.h"
 #include "SchemaCache.h"
+#include "VersionChecker.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -56,6 +57,7 @@ CGeneralSettingsPage::CGeneralSettingsPage()
 	, m_bNewWindow			( FALSE )
 	, m_bStartup			( FALSE )
 	, m_bPromptURLs			( FALSE )
+	, m_bUpdateCheck		( FALSE )
 	, m_bHideSearch			( FALSE )
 	, m_bAdultFilter		( FALSE )
 	, m_nTipDelay			( 0 )
@@ -80,6 +82,7 @@ void CGeneralSettingsPage::DoDataExchange(CDataExchange* pDX)
 	DDX_Check(pDX, IDC_NEW_WINDOW, m_bNewWindow);
 	DDX_Check(pDX, IDC_AUTO_START, m_bStartup);
 	DDX_Check(pDX, IDC_PROMPT_URLS, m_bPromptURLs);
+	DDX_Check(pDX, IDC_UPDATE_CHECK, m_bUpdateCheck);
 	DDX_Check(pDX, IDC_HIDE_SEARCH, m_bHideSearch);
 	DDX_Check(pDX, IDC_ADULT_FILTER, m_bAdultFilter);
 	DDX_Control(pDX, IDC_TIP_DELAY_SPIN, m_wndTipSpin);
@@ -106,6 +109,8 @@ BOOL CGeneralSettingsPage::OnInitDialog()
 	m_bExpandDownloads		= Settings.Downloads.AutoExpand;
 	m_bNewWindow			= Settings.Downloads.ShowMonitorURLs;
 	m_bPromptURLs			= ! Settings.General.AlwaysOpenURLs;
+	m_bUpdateCheck			= Settings.VersionCheck.UpdateCheck && ! CVersionChecker::IsScoop();
+	GetDlgItem( IDC_UPDATE_CHECK )->EnableWindow( ! CVersionChecker::IsScoop() );
 	m_bHideSearch			= Settings.Search.HideSearchPanel;
 	m_bAdultFilter			= Settings.Search.AdultFilter;
 	
@@ -182,6 +187,11 @@ void CGeneralSettingsPage::OnOK()
 	Settings.Search.SwitchToTransfers	= m_bSwitchToTransfers != FALSE;
 	Settings.Downloads.AutoExpand		= m_bExpandDownloads != FALSE;
 	Settings.Downloads.ShowMonitorURLs	= m_bNewWindow != FALSE;
+	if ( ! CVersionChecker::IsScoop() )
+	{
+		Settings.VersionCheck.UpdateCheck	= m_bUpdateCheck != FALSE;
+		Settings.VersionCheck.UpdateCheckAnswered = true;
+	}
 	Settings.General.AlwaysOpenURLs		= ! m_bPromptURLs;
 	if ( m_bPromptURLs )
 		Settings.General.AlwaysOpenURLsSearch = false;

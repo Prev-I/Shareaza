@@ -117,6 +117,7 @@ Set-Setting ''             'UserPath'       $script:UserData
 foreach ($f in $folders.GetEnumerator()) { Set-Setting 'Downloads' $f.Key $f.Value }
 Set-Setting 'Settings'     'Upgrade'        0   # else it copies its installer into the shared folder
 Set-Setting 'VersionCheck' 'UpdateCheck'    0
+Set-Setting 'VersionCheck' 'UpdateCheckAnswered' 1   # else 2.8.1 and later ask about it
 Set-Setting 'BitTorrent'   'EnableAlways'   0
 Set-Setting 'BitTorrent'   'EnableDHT'      0
 Set-Setting 'Connection'   'EnableUPnP'     0

@@ -233,6 +233,8 @@ went to the provenance pass instead.
   by default. A malformed JSON response is not caught and crashes the client.
   - **Fixed** on 2026-11-07: `CVersionChecker::ExecuteRequest` parses with the non-throwing API and
     treats a malformed or unexpected response as no update information.
+  - **Changed** in 2.8.1 (#316): the check is on for new users. An existing user with the check off
+    is asked once.
 - **The fork renames itself:** ivan386's `64541b5d5`, "Soft name change", 2017-10-03.
   - Vendor code `RAZI` (`Shareaza.h:444`), so a GWebCache sees `client=RAZI2.7.10.6` on G2
     (`DiscoveryServices.cpp:1423-1424`), not `RAZA`.

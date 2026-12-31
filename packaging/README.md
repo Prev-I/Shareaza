@@ -139,6 +139,10 @@ when that exists, and keeps settings and data under the user's profile and
 `HKCU\Software\Shareaza`. Do not install the Scoop package beside another
 Shareaza. The manifest says so in `notes`.
 
+From 2.8.1 on, a client that finds Scoop's `scoop-install.json` beside its program, or the
+`manifest.json` and `install.json` of older Scoop versions, makes no automatic update check and does not ask about it. After *Help > Check for
+new version* it names `scoop update` instead of offering the installer.
+
 Because the client registers itself, a Scoop user gets registrations that Scoop
 knows nothing about: per user (HKCU) when not elevated, for the machine (HKLM)
 when elevated. The manifest therefore has an `uninstaller.script`. COM and URL

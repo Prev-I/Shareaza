@@ -4,6 +4,7 @@ on:
     pull_request:
       paths:
         - shareaza/VersionCompare.h
+        - shareaza/UpdateCheckRule.h
         - shareaza/Shareaza.rc
         - tests/version-check/**
         - tests/common/minmax_trap.h
@@ -14,6 +15,7 @@ on:
         - main
       paths:
         - shareaza/VersionCompare.h
+        - shareaza/UpdateCheckRule.h
         - shareaza/Shareaza.rc
         - tests/version-check/**
         - tests/common/minmax_trap.h

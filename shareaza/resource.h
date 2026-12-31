@@ -845,6 +845,7 @@
 #define IDC_IPLIST_NOTE_4               1643
 #define IDC_IPLIST_NAME                 1644
 #define IDC_IPLIST_URL                  1645
+#define IDC_UPDATE_CHECK                1646
 #define IDS_FILTER_DELETE_CONFIRM       7000
 #define IDS_SCHEMAS                     7001
 #define IDS_MULTIPLE_VALUES             7002
@@ -868,6 +869,8 @@
 #define IDS_UPGRADE_NO_NEW              8013
 #define IDS_DOWNLOAD_PROPERTIES         8014
 #define IDS_HOME_RELEASE_NOTES          8015
+#define IDS_UPGRADE_ASK                 8016
+#define IDS_UPGRADE_SCOOP               8017
 #define IDS_STATUS_BAR_CONNECTED_HUB_UP 8060
 #define IDS_STATUS_BAR_CONNECTED_UP     8061
 #define IDS_STATUS_BAR_CONNECTED_HUB    8062
@@ -2058,7 +2061,7 @@
 #define _APS_3D_CONTROLS                     1
 #define _APS_NEXT_RESOURCE_VALUE        356
 #define _APS_NEXT_COMMAND_VALUE         33333
-#define _APS_NEXT_CONTROL_VALUE         1646
+#define _APS_NEXT_CONTROL_VALUE         1647
 #define _APS_NEXT_SYMED_VALUE           104
 #endif
 #endif

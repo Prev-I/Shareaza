@@ -25,6 +25,7 @@
 #include "InflateBound.h"
 #include "Schema.h"
 #include "Skin.h"
+#include "UpdateCheckRule.h"
 #include "Registry.h"
 
 #ifdef _DEBUG
@@ -126,7 +127,8 @@ void CSettings::Load()
 
 	Add( _T("VersionCheck"), _T("NextCheck"), &VersionCheck.NextCheck, 0 );
 	Add( _T("VersionCheck"), _T("Quote"), &VersionCheck.Quote );
-	Add( _T("VersionCheck"), _T("UpdateCheck"), &VersionCheck.UpdateCheck, false );
+	Add( _T("VersionCheck"), _T("UpdateCheck"), &VersionCheck.UpdateCheck, true );
+	Add( _T("VersionCheck"), _T("UpdateCheckAnswered"), &VersionCheck.UpdateCheckAnswered, false, true );
 	Add( _T("VersionCheck"), _T("UpdateCheckURL"), &VersionCheck.UpdateCheckURL, URI_UPDATE );
 	Add( _T("VersionCheck"), _T("UpgradeFile"), &VersionCheck.UpgradeFile );
 	Add( _T("VersionCheck"), _T("UpgradePrompt"), &VersionCheck.UpgradePrompt );
@@ -714,6 +716,9 @@ void CSettings::Load()
 
 	Live.FirstRun = General.FirstRun;
 	General.FirstRun = false;
+
+	VersionCheck.UpdateCheckAnswered = UpdateCheckRule::IsAnswered(
+		Live.FirstRun, VersionCheck.UpdateCheck, VersionCheck.UpdateCheckAnswered );
 
 	SmartUpgrade();
 

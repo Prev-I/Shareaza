@@ -43,6 +43,7 @@ public:
 	BOOL	m_bAutoConnect;
 	BOOL	m_bConnect;
 	BOOL	m_bStartup;
+	BOOL	m_bUpdateCheck;
 	//}}AFX_DATA
 
 // Overrides

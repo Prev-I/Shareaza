@@ -63,6 +63,8 @@ Reports contain no addresses and may be committed.
     set while it runs is lost:
     `reg.exe add "HKCU\Software\Shareaza\Shareaza\Settings" /v AlwaysOpenURLs /t REG_DWORD /d 1 /f`.
     It applies to every link Shareaza opens, downloads included.
+  - To keep Shareaza from checking for new versions or asking about it (2.8.1 and later), set
+    `UpdateCheck` to 0 and `UpdateCheckAnswered` to 1 under `VersionCheck`, in the same way.
   - After the session, with Shareaza closed again (it writes all its settings back at exit),
     put the old values back; this one backup also restores section 1's `EnableUPnP`:
     ```bash

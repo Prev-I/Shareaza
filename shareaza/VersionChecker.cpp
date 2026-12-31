@@ -30,6 +30,7 @@
 #include "Transfer.h"
 #include "VersionChecker.h"
 #include "ReleaseNotes.h"
+#include "UpdateCheckRule.h"
 #include "UpgradeAsset.h"
 #include "VersionCompare.h"
 // Boost.JSON is compiled here, from the headers, in this one translation unit:
@@ -52,7 +53,8 @@ CVersionChecker VersionChecker;
 // CVersionChecker construction
 
 CVersionChecker::CVersionChecker() :
-	m_bVerbose( false )
+	m_bVerbose( false ),
+	m_bPending( false )
 {
 }
 
@@ -63,10 +65,35 @@ CVersionChecker::~CVersionChecker()
 
 void CVersionChecker::ForceCheck()
 {
-	m_bVerbose = true;
-	Settings.VersionCheck.UpdateCheck = true;
-	Settings.VersionCheck.NextCheck = 0;
-	Start();
+	Start( true );
+}
+
+bool CVersionChecker::IsScoop()
+{
+	static const bool bScoop = []
+	{
+		const CString strFolder = theApp.m_strBinaryPath.Left( theApp.m_strBinaryPath.ReverseFind( _T('\\') ) + 1 );
+		return UpdateCheckRule::IsScoop( PathFileExists( strFolder + _T("scoop-install.json") ) != FALSE,
+			PathFileExists( strFolder + _T("manifest.json") ) != FALSE,
+			PathFileExists( strFolder + _T("install.json") ) != FALSE );
+	}();
+	return bScoop;
+}
+
+bool CVersionChecker::ShouldAsk()
+{
+	return UpdateCheckRule::ShouldAsk( Settings.VersionCheck.UpdateCheck,
+		Settings.VersionCheck.UpdateCheckAnswered, IsScoop() );
+}
+
+void CVersionChecker::Answer(bool bCheck)
+{
+	Settings.VersionCheck.UpdateCheck = bCheck;
+	Settings.VersionCheck.UpdateCheckAnswered = true;
+	Settings.Save();
+
+	if ( bCheck )
+		Start();
 }
 
 void CVersionChecker::ClearVersionCheck()
@@ -100,20 +127,24 @@ BOOL CVersionChecker::NeedToCheck()
 		ClearVersionCheck();
 	}
 
-	if ( ! Settings.VersionCheck.UpdateCheck ) return FALSE;
-	if ( ! Settings.VersionCheck.NextCheck ) return TRUE;
-	if ( Settings.VersionCheck.NextCheck == 0xFFFFFFFF ) return FALSE;
-
-	return (DWORD)CTime::GetCurrentTime().GetTime() >= Settings.VersionCheck.NextCheck;
+	return UpdateCheckRule::IsDue( Settings.VersionCheck.UpdateCheck, m_bVerbose, IsScoop(),
+		Settings.VersionCheck.NextCheck, (DWORD)CTime::GetCurrentTime().GetTime() );
 }
 
 //////////////////////////////////////////////////////////////////////
 // CVersionChecker start
 
-BOOL CVersionChecker::Start()
+BOOL CVersionChecker::Start(bool bUser)
 {
-	if ( IsThreadAlive() )
+	if ( m_bPending || IsThreadAlive() )
+	{
+		// The user sees the result of the check that is running
+		if ( bUser )
+			m_bVerbose = true;
 		return TRUE;
+	}
+
+	m_bVerbose = bUser;
 
 	if ( ! NeedToCheck() )
 		return FALSE;
@@ -121,7 +152,8 @@ BOOL CVersionChecker::Start()
 	m_pRequest.Clear();
 	m_sURL = Settings.VersionCheck.UpdateCheckURL;
 
-	return BeginThread( "VersionChecker" );
+	m_bPending = BeginThread( "VersionChecker" );
+	return m_bPending;
 }
 
 //////////////////////////////////////////////////////////////////////
@@ -153,6 +185,9 @@ void CVersionChecker::OnRun()
 void CVersionChecker::OnResponse(CStringIMap* pResponse)
 {
 	CAutoPtr< CStringIMap > pOwned( pResponse );
+	m_bPending = false;
+	if ( theApp.m_bClosing )
+		return;
 	if ( pOwned )
 		ProcessResponse( *pOwned );
 	else

@@ -92,6 +92,7 @@ test_xml-char()       { cxx c++14 trap tests/xml-char/test_xml_char.cpp; }
 test_version-check() {
 	cxx c++14 trap tests/version-check/test_version_compare.cpp &&
 	cxx c++14 trap tests/version-check/test_version_name.cpp &&
+	cxx c++14 trap tests/version-check/test_update_check_rule.cpp &&
 	python3 -I -m unittest discover -s tests/version-check &&
 	python3 -I tests/version-check/check_version_lines.py
 }

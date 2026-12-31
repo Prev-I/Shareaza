@@ -43,6 +43,7 @@ public:
 	BOOL	m_bNewWindow;
 	BOOL	m_bStartup;
 	BOOL	m_bPromptURLs;
+	BOOL	m_bUpdateCheck;
 	BOOL	m_bHideSearch;
 	BOOL	m_bAdultFilter;
 	CSpinButtonCtrl	m_wndTipSpin;

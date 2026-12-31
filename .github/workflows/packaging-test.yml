@@ -195,6 +195,11 @@ jobs:
           foreach ($f in 'Shareaza.exe', 'ImageViewer.dll', 'Schemas', 'Skins') {
               if (-not (Test-Path (Join-Path $app $f))) { throw "$f is missing from $app" }
           }
+          # The client recognizes a Scoop copy by these files (UpdateCheckRule::IsScoop)
+          $has = { param($f) Test-Path (Join-Path $app $f) }
+          if (-not ((& $has 'scoop-install.json') -or ((& $has 'manifest.json') -and (& $has 'install.json')))) {
+              throw "no file in $app says that Scoop installed it"
+          }
           if (-not (Get-Command shareaza-previ -ErrorAction SilentlyContinue)) { throw 'the shareaza-previ shim is missing' }
           $lnk = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Scoop Apps\Shareaza (Prev-I fork).lnk'
           if (-not (Test-Path $lnk)) { throw "$lnk is missing" }

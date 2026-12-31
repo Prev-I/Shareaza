@@ -2788,6 +2788,8 @@
 		<string id="8013" value="No new Shareaza version detected."/>
 		<string id="8014" value="Download Properties"/>
 		<string id="8015" value="Release notes"/>
+		<string id="8016" value="Do you want Shareaza to check for new versions?\n\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\n\nYou can change this in the settings, on the General page."/>
+		<string id="8017" value="%s\n\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\n\nscoop update shareaza-previ"/>
 		<string id="8060" value="Hub/Ultrapeer mode with %lu neighbour(s). %s in local library."/>
 		<string id="8061" value="Ultrapeer mode with %lu neighbour(s). %s in local library."/>
 		<string id="8062" value="Hub mode with %lu neighbour(s). %s in local library."/>
@@ -3582,11 +3584,12 @@
 			<control caption="Apply"/>
 			<control/>
 		</dialog>
-		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="General">
+		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="General">
 			<control caption="_General:"/>
 			<control caption="Auto-connect on Shareaza startup"/>
 			<control caption="Start Shareaza at Windows startup"/>
 			<control caption="Show a prompt before opening URIs"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days (GitHub sees your IP address)"/>
 			<control caption="Show rates in:"/>
 			<control caption="bits/second|bytes/second|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"/>
 			<control caption="_Downloads:"/>
@@ -4082,13 +4085,14 @@
 			<control/>
 			<control caption="Close"/>
 		</dialog>
-		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuSt" caption="Welcome to Shareaza (6/6)">
+		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuBuSt" caption="Welcome to Shareaza (6/6)">
 		<control caption="That&apos;s it!  Shareaza has been configured to work with your computer."/>
 			<control caption="If you ever need to change your settings, you can re-run this QuickStart wizard by selecting it from the Tools menu."/>
 			<control caption="After closing this wizard by clicking Finish, you can connect to the networks you selected and start searching and downloading content."/>
 			<control caption="Connect to the network when I close this wizard"/>
 			<control caption="Connect to the network every time I start Shareaza"/>
 			<control caption="Start Shareaza every time Windows starts"/>
+			<control caption="Check GitHub for new versions when Shareaza starts, at most once every 7 days. GitHub sees your IP address, as any website does."/>
 			<control caption="Enjoy using Shareaza!"/>
 		</dialog>
 		<dialog name="CProfileManagerDlg" cookie="SyBuBuBu" caption="Edit My Profile">

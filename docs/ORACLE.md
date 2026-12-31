@@ -160,7 +160,7 @@ done
    folder. Under Wine that copy can't happen anyway, because it needs a string setting, but the
    setting costs nothing.
 2. Sets `VersionCheck\UpdateCheck`, `BitTorrent\EnableAlways`, `BitTorrent\EnableDHT` and
-   `Connection\EnableUPnP` to 0.
+   `Connection\EnableUPnP` to 0, and `VersionCheck\UpdateCheckAnswered` to 1.
 3. Sets `Settings\FirstRun` to 0 and `Windows\RunWizard`, `RunWarnings` and `RunPromote` to 1, plus
    `Settings\CloseMode` to 1.
 4. Turns on `DebugLog` with `LogLevel` 4.
@@ -186,7 +186,9 @@ closes it cleanly, so it saves `Discovery.dat` and `HostCache.dat`.
      `http://shareaza.sourceforge.net/version/?Version=2.7.10.2&…`
      ([run 40132278270](https://github.com/gnutella2-community/Shareaza/actions/runs/40132278270)). A reply can
      also add discovery services (`VersionChecker.cpp`).
-   - **The fork's update check is off by default.** When enabled, it queries
+   - **The fork's update check is on by default from 2.8.1 on**, and off before. From 2.8.1 on,
+     a client that finds it off asks the user once, unless `UpdateCheckAnswered` is 1: an
+     unattended start needs both values. When enabled, it queries
      `api.github.com/repos/gnutella2-community/Shareaza`, this fork's latest release (up to `previ.15` at
      its former address, `Prev-I/Shareaza`, which redirects; ansani's up to `previ.4`).
    - **Each install undoes part of this.** It rewrites `EnableUPnP` from its *UPnP* task. 2.7.10.2

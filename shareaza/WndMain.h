@@ -73,6 +73,7 @@ public:
 
 	// Hide application to tray
 	void		CloseToTray();
+	bool		CanAskUpdateCheck();
 
 	// Test if window foreground or not
 	inline BOOL	IsForegroundWindow() const
@@ -112,6 +113,7 @@ protected:
 	CBrush				m_brshDockbar;
 	CList< CTlsPromptRequest* > m_pTlsPrompts;	// Certificate prompts not shown yet (owned)
 	bool				m_bTlsPromptShowing;	// A certificate prompt is open
+	bool				m_bUpdateAsking;		// The question about the update check is open
 	BOOL				m_bMonitorAtEnd;		// Keep the monitor bar at the right end of the main bar's row
 	CRect				m_rcMonitor;			// Where the last resize left the monitor bar, to tell a move
 	CControlBar*		m_pMonitorBeside;		// The bar whose row end the monitor bar was last at, or NULL

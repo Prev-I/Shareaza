@@ -28,7 +28,9 @@
 #               folder does not exist (main.iss), and the client resets it at start
 #               when the folder cannot be created (Settings.cpp). The test keeps the
 #               folder present, so neither rule applies.
-#   UpdateCheck No installer rule and no SmartUpgrade block touches it.
+#   UpdateCheck No installer rule and no SmartUpgrade block touches it. It is on by
+#               default since 2.8.1 and off before, so the test turns it off: a reset
+#               shows once the upgraded client is 2.8.1 or later.
 # SmartUpgrade has no block for any of the four settings as of SmartVersion 64.
 
 $script:ProfileKey = 'HKCU:\Software\Shareaza\Shareaza'
@@ -40,7 +42,7 @@ function Get-UserPreferences([string]$DownloadDir) {
     @(
         [pscustomobject]@{ Name = 'Language';     Section = 'Settings';     Value = 'it';         Type = 'String' }
         [pscustomobject]@{ Name = 'CompletePath'; Section = 'Downloads';    Value = $DownloadDir; Type = 'String' }
-        [pscustomobject]@{ Name = 'UpdateCheck';  Section = 'VersionCheck'; Value = 1;            Type = 'DWord' }
+        [pscustomobject]@{ Name = 'UpdateCheck';  Section = 'VersionCheck'; Value = 0;            Type = 'DWord' }
         [pscustomobject]@{ Name = 'EnableUPnP';   Section = 'Connection';   Value = 0;            Type = 'DWord' }
     )
 }
@@ -74,7 +76,8 @@ function Set-HarnessSettings {
     Set-RegistryValue 'Windows' 'RunWizard' 1 DWord
     Set-RegistryValue 'Windows' 'RunWarnings' 1 DWord
     Set-RegistryValue 'Windows' 'RunPromote' 1 DWord
-    Set-RegistryValue 'VersionCheck' 'NextCheck' ([int]-1) DWord   # 0xFFFFFFFF: never check, so UpdateCheck=1 sends nothing
+    Set-RegistryValue 'VersionCheck' 'NextCheck' ([int]-1) DWord   # 0xFFFFFFFF: never check, even if UpdateCheck is reset
+    Set-RegistryValue 'VersionCheck' 'UpdateCheckAnswered' 1 DWord # else 2.8.1 and later ask about UpdateCheck=0
     foreach ($n in 'BitTorrent', 'Gnutella1', 'Gnutella2', 'eDonkey', 'DC') { Set-RegistryValue $n 'EnableAlways' 0 DWord }
     Set-RegistryValue 'BitTorrent' 'EnableDHT' 0 DWord
     Set-RegistryValue 'Connection' 'AutoConnect' 0 DWord
