@@ -230,7 +230,7 @@ BOOL CG2Neighbour::Send(CPacket* pPacket, BOOL bRelease, BOOL bBuffered)
 
 		if ( bBuffered )
 		{
-			if ( m_nOutbound >= Settings.Gnutella1.PacketBufferSize )
+			if ( m_nOutbound >= Settings.Gnutella2.PacketBufferSize )
 			{
 				CG2Packet* pRemove = m_pOutbound.RemoveTail();
 				pRemove->Release();
@@ -507,7 +507,7 @@ BOOL CG2Neighbour::OnPing(CG2Packet* pPacket, BOOL bTCP)
 		if ( ! bRelay )
 		{
 			// This is a direct ping packet
-			if ( tNow - m_tLastPingIn < Settings.Gnutella1.PingFlood )
+			if ( tNow - m_tLastPingIn < Settings.Gnutella2.PingFlood )
 				// We are flooded
 				return TRUE;
 			m_tLastPingIn = tNow;
@@ -549,7 +549,7 @@ BOOL CG2Neighbour::OnPing(CG2Packet* pPacket, BOOL bTCP)
 	else if ( bRelay && bTCP )
 	{
 		// This is a TCP relayed ping packet
-		if ( tNow - m_tLastRelayedPingIn < Settings.Gnutella1.PingFlood )
+		if ( tNow - m_tLastRelayedPingIn < Settings.Gnutella2.PingFlood )
 			// We are flooded
 			return TRUE;
 		m_tLastRelayedPingIn = tNow;
@@ -569,7 +569,7 @@ BOOL CG2Neighbour::OnPing(CG2Packet* pPacket, BOOL bTCP)
 	else if ( ! bRelay && bTCP )
 	{
 		// This is a TCP relayed ping request packet
-		if ( tNow - m_tLastRelayPingIn < Settings.Gnutella1.PingFlood )
+		if ( tNow - m_tLastRelayPingIn < Settings.Gnutella2.PingFlood )
 			// We are flooded
 			return TRUE;
 		m_tLastRelayPingIn = tNow;

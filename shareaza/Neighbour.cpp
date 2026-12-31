@@ -562,8 +562,10 @@ BOOL CNeighbour::OnCommonHit(CPacket* pPacket)
 	Network.NodeRoute->Add( pHits->m_oClientID, this );
 
 	// Don't route exceeded hits
+	const DWORD nMaximumTTL = ( pPacket->m_nProtocol == PROTOCOL_G2 ) ?
+		Settings.Gnutella2.MaximumTTL : Settings.Gnutella1.MaximumTTL;
 	bool bSolicited = false;
-	if ( nHops <= (int)Settings.Gnutella1.MaximumTTL )
+	if ( nHops <= (int)nMaximumTTL )
 	{
 		if ( SearchManager.OnQueryHits( pHits ) )
 			Network.RouteHits( pHits, pPacket );

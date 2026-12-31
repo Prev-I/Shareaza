@@ -2040,7 +2040,7 @@ BOOL CNetwork::RouteHits(CQueryHit* pHits, CPacket* pPacket)
 		if ( pG2->IsType( G2_PACKET_HIT ) && pG2->m_nLength > 17 )
 		{
 			BYTE* pHops = pG2->m_pBuffer + pG2->m_nLength - 17;
-			if ( *pHops > Settings.Gnutella1.MaximumTTL ) return FALSE;
+			if ( *pHops > Settings.Gnutella2.MaximumTTL ) return FALSE;
 			(*pHops) ++;
 		}
 		else if ( pG2->IsType( G2_PACKET_HIT_WRAP ) )
