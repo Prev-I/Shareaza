@@ -359,7 +359,7 @@ BOOL CDownloadWithTiger::SetHashset(BYTE* pSource, DWORD nSource)
 	if ( m_nSize == SIZE_UNKNOWN ) return FALSE;
 	if ( m_pHashset.IsAvailable() ) return TRUE;
 
-	if ( nSource == 0 && m_oED2K )
+	if ( nSource == 0 && m_oED2K && m_nSize < ED2K_PART_SIZE )
 	{
 		m_pHashset.FromRoot( &m_oED2K[ 0 ] );
 	}
@@ -690,7 +690,7 @@ BOOL CDownloadWithTiger::FindNewValidationBlock(int nHash)
 				nPrevious = nBlockSize * nBlock + nBlockSize;
 
 				QWORD nFragmentBegin = pItr->begin();
-				for ( ; nPrevious <= nFragmentBegin ; nBlock ++, nPrevious += nBlockSize )
+				for ( ; nPrevious <= nFragmentBegin && nBlock < nBlockCount ; nBlock ++, nPrevious += nBlockSize )
 				{
 					if ( static_cast< TRISTATE >( pBlockPtr[ nBlock ] ) == TRI_UNKNOWN )
 					{
@@ -716,7 +716,7 @@ BOOL CDownloadWithTiger::FindNewValidationBlock(int nHash)
 			QWORD nBlock = ( nPrevious + nBlockSize - 1 ) / nBlockSize;
 			nPrevious = nBlockSize * nBlock;
 
-			for ( ; nPrevious < m_nSize ; nBlock ++, nPrevious += nBlockSize )
+			for ( ; nPrevious < m_nSize && nBlock < nBlockCount ; nBlock ++, nPrevious += nBlockSize )
 			{
 				if ( static_cast< TRISTATE >( pBlockPtr[ nBlock ] ) == TRI_UNKNOWN )
 				{
@@ -1451,6 +1451,16 @@ void CDownloadWithTiger::Serialize(CArchive& ar, int nVersion)
 
 				m_pHashsetBlock = new BYTE[ m_nHashsetBlock ];
 				ReadArchive( ar, m_pHashsetBlock, sizeof(BYTE) * m_nHashsetBlock );
+
+				if ( m_nHashsetBlock != m_nSize / ED2K_PART_SIZE + 1 )
+				{
+					// Start again without it
+					delete [] m_pHashsetBlock;
+					m_pHashsetBlock		= NULL;
+					m_nHashsetBlock		= 0;
+					m_nHashsetSuccess	= 0;
+					m_pHashset.Clear();
+				}
 			}
 		}
 	}
