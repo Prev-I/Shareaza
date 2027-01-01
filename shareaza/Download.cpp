@@ -636,11 +636,11 @@ void CDownload::OnRun()
 			if ( Settings.BitTorrent.EnablePromote && m_oBTH && ! IsTorrent() )
 			{
 				m_pTorrent.Clear();
-				m_pTorrent.m_oMD5	= m_oMD5;
+				if ( m_bMD5Trusted ) m_pTorrent.m_oMD5 = m_oMD5;
 				m_pTorrent.m_oBTH	= m_oBTH;
-				m_pTorrent.m_oSHA1	= m_oSHA1;
-				m_pTorrent.m_oED2K	= m_oED2K;
-				m_pTorrent.m_oTiger	= m_oTiger;
+				if ( m_bSHA1Trusted ) m_pTorrent.m_oSHA1 = m_oSHA1;
+				if ( m_bED2KTrusted ) m_pTorrent.m_oED2K = m_oED2K;
+				if ( m_bTigerTrusted ) m_pTorrent.m_oTiger = m_oTiger;
 				m_pTorrent.m_sName	= m_sName;
 				m_pTorrent.m_nSize	= m_nSize;
 				SetTorrent();

@@ -453,10 +453,12 @@ BOOL CDownloadWithSources::AddSourceHit(const CShareazaURL& oURL, BOOL bForce, i
 {
 	CQuickLock oLock( Transfers.m_pSection );
 
+	const bool bHadHash = HasHash();
+
 	if ( ! AddSource( &oURL, bForce ) )
 		return FALSE;
 
-	if ( oURL.m_pTorrent )
+	if ( oURL.m_pTorrent && ( nRedirectionCount == 0 || ! bHadHash ) )
 	{
 		((CDownload*)this)->SetTorrent( oURL.m_pTorrent );
 	}

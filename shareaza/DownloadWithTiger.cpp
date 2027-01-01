@@ -199,14 +199,24 @@ BOOL CDownloadWithTiger::GetNextVerifyRange(QWORD& nOffset, QWORD& nLength, BOOL
 	return FALSE;
 }
 
+bool CDownloadWithTiger::IsTigerUsed() const
+{
+	return IsTigerSet() && ( m_bTigerTrusted || ! m_bBTHTrusted || ! IsTorrentSet() || ! Settings.Downloads.VerifyTorrent );
+}
+
+bool CDownloadWithTiger::IsHashsetUsed() const
+{
+	return IsHashsetSet() && ( m_bED2KTrusted || ! m_bBTHTrusted || ! IsTorrentSet() || ! Settings.Downloads.VerifyTorrent );
+}
+
 bool CDownloadWithTiger::IsFullyVerified() const
 {
 	CQuickLock oLock( m_pTigerSection );
 
 	// Quick check
 	if ( ( m_nTorrentBlock && m_nTorrentSuccess >= m_nTorrentBlock ) ||
-		 ( m_nTigerBlock   && m_nTigerSuccess   >= m_nTigerBlock   ) ||
-		 ( m_nHashsetBlock && m_nHashsetSuccess >= m_nHashsetBlock ) )
+		 ( IsTigerUsed()   && m_nTigerSuccess   >= m_nTigerBlock   ) ||
+		 ( IsHashsetUsed() && m_nHashsetSuccess >= m_nHashsetBlock ) )
 		 return true;
 
 	if ( ! IsComplete() )
@@ -235,7 +245,7 @@ bool CDownloadWithTiger::IsFullyVerified() const
 		bAvailable = true;
 	}
 
-	if ( IsTigerSet() && Settings.Downloads.VerifyTiger )
+	if ( IsTigerUsed() && Settings.Downloads.VerifyTiger )
 	{
 		for ( DWORD i = 0 ; i < m_nTigerBlock; i++ )
 		{
@@ -253,7 +263,7 @@ bool CDownloadWithTiger::IsFullyVerified() const
 		bAvailable = true;
 	}
 
-	if ( IsHashsetSet() && Settings.Downloads.VerifyED2K )
+	if ( IsHashsetUsed() && Settings.Downloads.VerifyED2K )
 	{
 		for ( DWORD i = 0 ; i < m_nHashsetBlock; i++ )
 		{
@@ -620,7 +630,7 @@ BOOL CDownloadWithTiger::FindNewValidationBlock(int nHash)
 	switch ( nHash )
 	{
 	case HASH_TIGERTREE:
-		if ( ! Settings.Downloads.VerifyTiger )
+		if ( ! Settings.Downloads.VerifyTiger || ! IsTigerUsed() )
 			return FALSE;
 		pBlockPtr	= m_pTigerBlock;
 		nBlockCount	= m_nTigerBlock;
@@ -628,7 +638,7 @@ BOOL CDownloadWithTiger::FindNewValidationBlock(int nHash)
 		break;
 
 	case HASH_ED2K:
-		if ( ! Settings.Downloads.VerifyED2K )
+		if ( ! Settings.Downloads.VerifyED2K || ! IsHashsetUsed() )
 			return FALSE;
 		pBlockPtr	= m_pHashsetBlock;
 		nBlockCount	= m_nHashsetBlock;
@@ -791,7 +801,7 @@ void CDownloadWithTiger::ContinueValidation()
 void CDownloadWithTiger::FindZerosRangesHashset()
 {
 
-	if ( IsHashsetSet() )
+	if ( IsHashsetUsed() )
 	{
 		QWORD nOffset = 0;
 		QWORD nLength = 0;
@@ -824,7 +834,7 @@ void CDownloadWithTiger::FindZerosRangesHashset()
 void CDownloadWithTiger::FindZerosRangesTreeTiger()
 {
 
-	if ( IsTigerSet() )
+	if ( IsTigerUsed() )
 	{
 		uint32 nBlockLength = m_pTigerTree.GetBlockLength();
 		uint32 nBlockCount = m_pTigerTree.GetBlockCount();
@@ -861,7 +871,7 @@ void CDownloadWithTiger::FinishValidation()
 {
 	Fragments::List oCorrupted( m_nSize );
 
-	if ( m_nVerifyHash == HASH_TIGERTREE && IsTigerSet() )
+	if ( m_nVerifyHash == HASH_TIGERTREE && IsTigerUsed() )
 	{
 		if ( m_pTigerTree.FinishBlockTest( m_nVerifyBlock ) )
 		{
@@ -877,7 +887,7 @@ void CDownloadWithTiger::FinishValidation()
 				min( nOffset + m_nTigerSize, m_nSize ) ) );
 		}
 	}
-	else if ( m_nVerifyHash == HASH_ED2K && IsHashsetSet() )
+	else if ( m_nVerifyHash == HASH_ED2K && IsHashsetUsed() )
 	{
 		if ( m_pHashset.FinishBlockTest( m_nVerifyBlock ) )
 		{
@@ -914,9 +924,9 @@ void CDownloadWithTiger::FinishValidation()
 
 	if ( !oCorrupted.empty() && IsFileOpen() )
 	{
-		if ( IsTigerSet() )
+		if ( IsTigerUsed() )
 			SubtractHelper( oCorrupted, m_pTigerBlock, m_nTigerBlock, m_nTigerSize );
-		if ( IsHashsetSet() )
+		if ( IsHashsetUsed() )
 			SubtractHelper( oCorrupted, m_pHashsetBlock, m_nHashsetBlock, ED2K_PART_SIZE );
 		if ( IsTorrentSet() )
 			SubtractHelper( oCorrupted, m_pTorrentBlock, m_nTorrentBlock, m_nTorrentSize );
@@ -967,13 +977,13 @@ Fragments::List CDownloadWithTiger::GetHashableFragmentList() const
 		nHash = HASH_TORRENT;
 		nSmallest = m_nTorrentSize;
 	}
-	if ( IsTigerSet() && Settings.Downloads.VerifyTiger &&
+	if ( IsTigerUsed() && Settings.Downloads.VerifyTiger &&
 		 nSmallest > m_nTigerSize )
 	{
 		nHash = HASH_TIGERTREE;
 		nSmallest = m_nTigerSize;
 	}
-	if ( IsHashsetSet() && Settings.Downloads.VerifyED2K &&
+	if ( IsHashsetUsed() && Settings.Downloads.VerifyED2K &&
 		 nSmallest > ED2K_PART_SIZE )
 	{
 		nHash = HASH_ED2K;
