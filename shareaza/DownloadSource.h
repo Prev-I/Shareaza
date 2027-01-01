@@ -38,7 +38,7 @@ public:
 	CDownloadSource(const CDownload* pDownload, DWORD nClientID, WORD nClientPort, DWORD nServerIP, WORD nServerPort, const Hashes::Guid& oGUID);
     CDownloadSource(const CDownload* pDownload, const Hashes::BtGuid& oGUID, const IN_ADDR* pAddress, WORD nPort);
 	CDownloadSource(const CDownload* pDownload, const Hashes::BtGuid& oGUID, const IN6_ADDR* pAddress, WORD nPort);
-	CDownloadSource(const CDownload* pDownload, LPCTSTR pszURL, BOOL bHashAuth = FALSE, FILETIME* pLastSeen = NULL, int nRedirectionCount = 0, BOOL bPartialSame = FALSE);
+	CDownloadSource(const CDownload* pDownload, LPCTSTR pszURL, FILETIME* pLastSeen = NULL, int nRedirectionCount = 0, BOOL bPartialSame = FALSE);
 	~CDownloadSource();
 
 private:
@@ -62,7 +62,7 @@ public:
 	CString				m_sCountryName;
 	CString				m_sName;
 	DWORD				m_nIndex;
-	BOOL				m_bHashAuth;
+	BOOL				m_bHashAuth;			// Not used, kept for the format of the saved downloads
 	BOOL				m_bSHA1;
 	BOOL				m_bTiger;
 	BOOL				m_bED2K;
