@@ -1173,7 +1173,7 @@ BOOL CG2Packet::OnCommonHit(const SOCKADDR_IN* pHost)
 
 		// Don't route exceeded hits. Hits for a query forwarded for a leaf are passed on whatever
 		// the search list says when it is read again.
-		if ( nHops <= (int)Settings.Gnutella1.MaximumTTL )
+		if ( nHops <= (int)Settings.Gnutella2.MaximumTTL )
 		{
 			if ( eVerdict == G2UdpIntake::HitVerdict::Forwarded || SearchManager.OnQueryHits( pHits ) )
 				Network.RouteHits( pHits, this );

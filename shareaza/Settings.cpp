@@ -33,7 +33,7 @@ static char THIS_FILE[]=__FILE__;
 #define new DEBUG_NEW
 #endif
 
-#define SMART_VERSION	63
+#define SMART_VERSION	64
 
 #define Kilo	( 1024 )
 #define Mega	( Kilo * 1024 )
@@ -415,6 +415,7 @@ void CSettings::Load()
 	Add( _T("Gnutella2"), _T("KHLHubCount"), &Gnutella2.KHLHubCount, 50, 1, 1, 256 );
 	Add( _T("Gnutella2"), _T("KHLPeriod"), &Gnutella2.KHLPeriod, 60*1000, 1000, 1, 60*60, _T(" s") );
 	Add( _T("Gnutella2"), _T("LNIPeriod"), &Gnutella2.LNIPeriod, 60*1000, 1000, 1, 60*60, _T(" s") );
+	Add( _T("Gnutella2"), _T("MaximumTTL"), &Gnutella2.MaximumTTL, 10, 1, 1, 10 );
 #ifdef LAN_MODE
 	Add( _T("Gnutella2"), _T("NumHubs"), &Gnutella2.NumHubs, 1, 1, 1, 3 );
 	Add( _T("Gnutella2"), _T("NumLeafs"), &Gnutella2.NumLeafs, 1024, 1, 50, 1024 );
@@ -424,6 +425,8 @@ void CSettings::Load()
 	Add( _T("Gnutella2"), _T("NumLeafs"), &Gnutella2.NumLeafs, 300, 1, 50, 0x7FFFFFFF );
 	Add( _T("Gnutella2"), _T("NumPeers"), &Gnutella2.NumPeers, 6, 1, 4, 64 );
 #endif // LAN_MODE
+	Add( _T("Gnutella2"), _T("PacketBufferSize"), &Gnutella2.PacketBufferSize, 64, 1, 1, 1024, _T(" packets") );
+	Add( _T("Gnutella2"), _T("PingFlood"), &Gnutella2.PingFlood, 3000, 1000, 0, 30, _T(" s") );
 	Add( _T("Gnutella2"), _T("PingRate"), &Gnutella2.PingRate, 15000, 1000, 5, 180, _T(" s") );
 	Add( _T("Gnutella2"), _T("PingRelayLimit"), &Gnutella2.PingRelayLimit, 10, 1, 10, 30 );
 	Add( _T("Gnutella2"), _T("QueryGlobalThrottle"), &Gnutella2.QueryGlobalThrottle, 125, 1, 1, 60*1000, _T(" ms") );
@@ -1248,6 +1251,15 @@ void CSettings::SmartUpgrade()
 			// Only the former default is replaced: any other stored URL is the user's choice.
 			if ( VersionCheck.UpdateCheckURL.CompareNoCase( _T("https://api.github.com/repos/Prev-I/Shareaza/releases/latest") ) == 0 )
 				SetDefault( &VersionCheck.UpdateCheckURL );
+		}
+
+		if ( General.SmartVersion < 64 )
+		{
+			// 2.8.1.0: Gnutella2 used to read these three Gnutella1 settings, so its own ones start
+			// from the user's values.
+			Gnutella2.MaximumTTL			= Gnutella1.MaximumTTL;
+			Gnutella2.PacketBufferSize		= Gnutella1.PacketBufferSize;
+			Gnutella2.PingFlood				= Gnutella1.PingFlood;
 		}
 	}
 

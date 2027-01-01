@@ -409,6 +409,9 @@ public:
 		DWORD		NumHubs;					// Number of hubs a leaf has
 		DWORD		NumLeafs;					// Number of leafs a hub has
 		DWORD		NumPeers;					// Number of peers a hub has
+		DWORD		PacketBufferSize;			// Largest number of packets in the TCP output queue of a neighbor
+		DWORD		MaximumTTL;					// Largest hop count of a hit that is passed on
+		DWORD		PingFlood;					// Shortest time between two pings of the same kind from a neighbor (milliseconds)
 		DWORD		PingRelayLimit;				// Number of other leafs to forward a /PI/UDP to: 10 - 30
 		DWORD		UdpMTU;
 		DWORD		UdpBuffers;
