@@ -36,7 +36,7 @@ public:
 
 	void		Add(const CShareazaFile* pFile);
 
-	static void	MakeURL(CShareazaFile pFile, CString& strLine);
+	static void	MakeURL(CShareazaFile pFile, CString& strLine, bool bHTML);
 
 protected:
 	CButton			m_wndSave;
