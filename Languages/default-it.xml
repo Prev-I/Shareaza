@@ -23,7 +23,7 @@
 			<button id="ID_TAB_SEARCH" text="Cerca"/>
 			<button id="ID_TAB_TRANSFERS" text="Download"/>
 			<button id="ID_TAB_NETWORK" text="Rete"/>
-			<button id="ID_TAB_IRC" text="IRC"/>
+			<button id="ID_TAB_IRC" text="Chat"/>
 		</toolbar>
 		<toolbar name="CMainWnd.Windowed">
 			<button id="ID_NETWORK_CONNECT" text="Connetti"/>
@@ -2739,7 +2739,7 @@
 		<string id="WINDOW_LIBRARY" value="Libreria"/>
 		<string id="WINDOW_UPLOADS" value="Upload"/>
 		<string id="WINDOW_TRAFFIC" value="Grafico"/>
-		<string id="WINDOW_CHAT" value="IRC"/>
+		<string id="WINDOW_CHAT" value="Chat"/>
 		<string id="WINDOW_SECURITY" value="Sicurezza"/>
 		<string id="WINDOW_DISCOVERY" value="Servizi di connessione"/>
 		<string id="WINDOW_BROWSEHOST" value="Scansione di"/>
@@ -3570,7 +3570,7 @@
 			<control caption="_Generale:"/>
 			<control caption="Connetti all'avvio di Shareaza"/>
 			<control caption="Esegui Shareaza all'avvio di Windows"/>
-			<control caption="Mostra messaggio prima di aprire gli URI"/>
+			<control caption="Chiedi prima di aprire gli URI"/>
 			<control caption="Mostra valori in:"/>
 			<control caption="bit/secondo|byte/secondo|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"/>
 			<control caption="_Download:"/>
@@ -3649,7 +3649,7 @@
 			<control caption="Filtra i messaggi chat dallo spam"/>
 			<control caption="Censura contenuti profani in chat"/>
 		</dialog>
-		<dialog name="CIRCSettingsPage" cookie="BuBuBuEdStBuStCoBuBuStBuStBuStBuStBuStBuStBuStEdStEdStEdStEdStEdStEd" caption="IRC">
+		<dialog name="CIRCSettingsPage" cookie="BuBuBuEdStBuStCoBuBuStBuStBuStBuStBuStBuStBuStEdStEdStEdStEdStEdStEd" caption="Chat">
 			<control caption="_Opzioni client:"/>
 			<control caption="Mostra integrazione chat"/>
 			<control caption="Protezione flood:"/>
@@ -3986,7 +3986,7 @@
 		</dialog>
 		<dialog name="CWizardWelcomePage" cookie="StStStStStStStStStStStSt" caption="Benvenuto su Shareaza">
 			<control caption="Benvenuto su Shareaza!"/>
-			<control caption="Se non hai usato Shareaza o un altro client P2P prima d'ora, questa configurazione guidata ti aiuterà a configurare la tua copia in pochi semplici passi."/>
+			<control caption="Se non hai mai usato Shareaza o un altro client P2P, questa configurazione guidata ti aiuta in pochi semplici passi."/>
 			<control caption="Se sei un utente molto esperto, puoi accedere a tutte le opzioni di Shareaza tramite il menu Strumenti. Clicca su Esci per chiudere la configurazione guidata in qualsiasi momento."/>
 			<control caption="Questa configurazione guidata ti aiuterà a:"/>
 			<control/>
@@ -4041,12 +4041,12 @@
 			<control/>
 		</dialog>
 		<dialog name="CWizardInterfacePage" cookie="StBuBuBuStStBuBu" caption="Benvenuto su Shareaza (4/6)">
-			<control caption="Shareaza supporta un'interfaccia utente flessibile, così puoi scegliere quella più confortevole per te. Puoi cambiare queste opzioni in qualunque momento."/>
+			<control caption="Puoi scegliere l'interfaccia più comoda per te e cambiare queste opzioni in qualunque momento."/>
 			<control caption="Seleziona l'interfaccia utente:"/>
 			<control caption="Modalità normale"/>
 			<control caption="Modalità avanzata"/>
 			<control caption="Semplice con menu e pulsanti facili da usare.{n}Familiare agli utenti di altri programmi di condivisione file."/>
-			<control caption="La modalità avanzata offre agli utenti esperti comandi extra, finestre, ecc.{n}Può confondere i nuovi utenti!"/>
+			<control caption="Offre agli utenti esperti molti comandi e finestre in più.{n}Può confondere i nuovi utenti!"/>
 			<control caption="Visualizza le barre dei progressi semplificate. (Riduce l'uso della CPU)"/>
 			<control caption="Gestisci collegamenti ai torrent."/>
 		</dialog>
