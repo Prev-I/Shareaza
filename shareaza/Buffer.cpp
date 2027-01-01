@@ -851,7 +851,7 @@ BOOL CBuffer::ReadDIME(
 
 	// Skip forward a distance determined by the lengths we just read
 	DWORD nSkip = 12 + ( ( nID + 3 ) & ~3 ) + ( ( nType + 3 ) & ~3 );
-	if ( m_nLength < nSkip + ( ( *pnBody + 3 ) & ~3 ) ) return FALSE; // Make sure the buffer is big enough to skip this far forward
+	if ( m_nLength < nSkip + ( ( QWORD( *pnBody ) + 3 ) & ~QWORD( 3 ) ) ) return FALSE; // Make sure the buffer is big enough to skip this far forward
 
 	// Read psID, a GUID in hexadecimal encoding
 	*psID = CString( reinterpret_cast< char* >( pIn ), nID );
