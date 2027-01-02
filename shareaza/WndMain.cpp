@@ -306,6 +306,7 @@ CMainWnd::CMainWnd()
 	, m_pSkin			( NULL )
 	, m_nAlpha			( 255 )
 	, m_bTlsPromptShowing	( false )
+	, m_bUpdateAsking		( false )
 	, m_bMonitorAtEnd	( FALSE )
 	, m_pMonitorBeside	( NULL )
 {
@@ -916,6 +917,10 @@ void CMainWnd::OnTimer(UINT_PTR nIDEvent)
 	if ( ! ShowTlsPrompts() )
 		return;	// Closing: this window may be gone
 
+	// The question about the update check
+	if ( ! m_bUpdateAsking && CanAskUpdateCheck() )
+		m_bUpdateAsking = PostMessage( WM_VERSIONCHECK, VC_ASK ) != FALSE;
+
 	// Propagate to children
 
 	if ( m_bTimer )
@@ -1378,8 +1383,45 @@ LRESULT CMainWnd::OnHandleTorrent(WPARAM wParam, LPARAM /*lParam*/)
 	return 0;
 }
 
-LRESULT CMainWnd::OnVersionCheck(WPARAM wParam, LPARAM /*lParam*/)
+// Whether to ask now: this window is the active one, and no dialog is open
+bool CMainWnd::CanAskUpdateCheck()
 {
+	return CVersionChecker::ShouldAsk() && Settings.Windows.RunWizard &&
+		! theApp.m_bBusy && ! theApp.m_bClosing && IsForegroundWindow() &&
+		IsWindowEnabled() && ::GetForegroundWindow() == GetSafeHwnd();
+}
+
+LRESULT CMainWnd::OnVersionCheck(WPARAM wParam, LPARAM lParam)
+{
+	if ( wParam == VC_RESPONSE )
+	{
+		VersionChecker.OnResponse( (CStringIMap*)lParam );
+		wParam = VC_MESSAGE_AND_CONFIRM;
+	}
+
+	if ( theApp.m_bClosing )
+		return 0;
+
+	if ( wParam == VC_ASK )
+	{
+		if ( ! CanAskUpdateCheck() )
+		{
+			m_bUpdateAsking = false;	// The timer tries again
+			return 0;
+		}
+
+		CString strQuestion;
+		LoadString( strQuestion, IDS_UPGRADE_ASK );
+		// Not on Yes, so that a key meant for this window does not agree
+		const INT_PTR nAnswer = AfxMessageBox( strQuestion, MB_ICONQUESTION | MB_YESNO | MB_DEFBUTTON2 );
+		if ( theApp.m_bClosing )
+			return 0;
+		// Without an answer, the next start asks again
+		if ( nAnswer == IDYES || nAnswer == IDNO )
+			VersionChecker.Answer( nAnswer == IDYES );
+		return 0;
+	}
+
 	if ( wParam == VC_MESSAGE_AND_CONFIRM && VersionChecker.m_sMessage.GetLength() )
 	{
 		AfxMessageBox( VersionChecker.m_sMessage, MB_ICONINFORMATION | MB_OK );
@@ -1392,29 +1434,40 @@ LRESULT CMainWnd::OnVersionCheck(WPARAM wParam, LPARAM /*lParam*/)
 			;
 		else if ( VersionChecker.IsUpgradeAvailable() )
 		{
-			CUpgradeDlg dlg;
-			dlg.DoModal();
+			if ( CVersionChecker::IsScoop() )
+			{
+				// The installer would add a second copy beside the one that Scoop manages
+				CString strFormat, strMessage;
+				LoadString( strFormat, IDS_UPGRADE_SCOOP );
+				strMessage.Format( strFormat, (LPCTSTR)Settings.VersionCheck.UpgradePrompt );
+				AfxMessageBox( strMessage, MB_ICONINFORMATION | MB_OK );
+			}
+			else
+			{
+				CUpgradeDlg dlg;
+				dlg.DoModal();
+			}
 		}
-		else
+		else if ( VersionChecker.IsVerbose() )
 		{
 			CString strMessage;
 			LoadString( strMessage, IDS_UPGRADE_NO_NEW );
 
 			ShowTrayPopup( strMessage );
 
-			if ( VersionChecker.IsVerbose() )
-				AfxMessageBox( strMessage, MB_ICONINFORMATION | MB_OK );
+			AfxMessageBox( strMessage, MB_ICONINFORMATION | MB_OK );
 		}
 	}
 
-	if ( wParam == VC_UPGRADE && VersionChecker.m_sUpgradePath.GetLength() )
+	const CString strUpgradePath = VersionChecker.GetUpgradePath();
+	if ( wParam == VC_UPGRADE && strUpgradePath.GetLength() )
 	{
 		CString strFormat, strMessage;
 		LoadString( strFormat, IDS_UPGRADE_LAUNCH );
 		strMessage.Format( strFormat, (LPCTSTR)Settings.VersionCheck.UpgradeFile );
 		if ( AfxMessageBox( strMessage, MB_ICONQUESTION|MB_YESNO ) == IDYES )
 		{
-			ShellExecute( GetSafeHwnd(), _T("open"), VersionChecker.m_sUpgradePath,
+			ShellExecute( GetSafeHwnd(), _T("open"), strUpgradePath,
 				_T("/launch"), NULL, SW_SHOWNORMAL );
 			PostMessage( WM_CLOSE );
 		}

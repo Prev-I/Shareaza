@@ -574,13 +574,15 @@ FONT 8, "MS Shell Dlg", 0, 0, 0x1
 BEGIN
     GROUPBOX        "&General:",IDC_STATIC,7,5,160,85,WS_GROUP
     CONTROL         "Auto-connect on Shareaza startup",IDC_AUTO_CONNECT,
-                    "Button",BS_AUTOCHECKBOX | WS_GROUP | WS_TABSTOP,15,20,148,10
+                    "Button",BS_AUTOCHECKBOX | WS_GROUP | WS_TABSTOP,15,16,148,10
     CONTROL         "Start Shareaza at Windows startup",IDC_AUTO_START,
-                    "Button",BS_AUTOCHECKBOX | WS_GROUP | WS_TABSTOP,15,35,148,10
+                    "Button",BS_AUTOCHECKBOX | WS_GROUP | WS_TABSTOP,15,28,148,10
     CONTROL         "Show a prompt before opening URIs",IDC_PROMPT_URLS,
-                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,15,50,148,10
-    LTEXT           "Show rates in:",IDC_STATIC,15,70,56,12,SS_CENTERIMAGE
-    COMBOBOX        IDC_RATES_IN_BYTES,74,70,80,80,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,15,40,148,10
+    CONTROL         "Check GitHub for new versions at startup, at most once every 7 days",IDC_UPDATE_CHECK,
+                    "Button",BS_AUTOCHECKBOX | BS_MULTILINE | WS_TABSTOP,15,52,148,18
+    LTEXT           "Show rates in:",IDC_STATIC,15,73,56,12,SS_CENTERIMAGE
+    COMBOBOX        IDC_RATES_IN_BYTES,74,73,80,80,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
     GROUPBOX        "&Downloads:",IDC_STATIC,7,93,160,38
     CONTROL         "Expand new downloads by default",IDC_EXPAND_DOWNLOAD,
                     "Button",BS_AUTOCHECKBOX | WS_TABSTOP,14,104,148,10
@@ -780,7 +782,9 @@ BEGIN
                     "Button",BS_AUTOCHECKBOX | WS_TABSTOP,20,95,225,10
     CONTROL         "Start Shareaza every time Windows starts",IDC_WIZARD_STARTUP,
                     "Button",BS_AUTOCHECKBOX | WS_TABSTOP,20,110,225,10
-    LTEXT           "Enjoy using Shareaza!",IDC_STATIC,10,130,265,10
+    CONTROL         "Check GitHub for new versions at startup, at most once every 7 days",IDC_UPDATE_CHECK,
+                    "Button",BS_AUTOCHECKBOX | BS_MULTILINE | WS_TABSTOP,20,121,245,18
+    LTEXT           "Enjoy using Shareaza!",IDC_STATIC,10,144,265,10
 END
 
 IDD_FOLDER_SCAN DIALOGEX 0, 0, 237, 49
@@ -3579,6 +3583,8 @@ BEGIN
     IDS_UPGRADE_NO_NEW      "No new Shareaza version detected."
     IDS_DOWNLOAD_PROPERTIES "Download Properties"
     IDS_HOME_RELEASE_NOTES  "Release notes"
+    IDS_UPGRADE_ASK         "Do you want Shareaza to check for new versions?\n\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\n\nYou can change this in the settings, on the General page."
+    IDS_UPGRADE_SCOOP       "%s\n\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\n\nscoop update shareaza-previ"
 END
 
 STRINGTABLE 

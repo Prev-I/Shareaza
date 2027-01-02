@@ -36,20 +36,26 @@ public:
 // Attributes
 public:
 	CString		m_sMessage;
-	CString		m_sUpgradePath;
 
 protected:
-	bool			m_bVerbose;
+	bool			m_bVerbose;			// The user asked for the check, and sees any result
+	bool			m_bPending;			// Started, and OnResponse() not called yet
+	CString			m_sURL;
 	CHttpRequest	m_pRequest;
-	CStringIMap		m_pResponse;
+	CCriticalSection	m_pSection;		// Taken after Library.m_pSection, never before it
+	CString			m_sUpgradePath;		// Guarded by m_pSection
 
 // Operations
 public:
-	BOOL		Start();
+	BOOL		Start(bool bUser = false);
 	void		Stop();
-	static void ClearVersionCheck();
-	void		ForceCheck();
+	void		ForceCheck();			// A check that the user asked for
+	static bool	IsScoop();				// Scoop installed this copy, and updates it
+	static bool	ShouldAsk();			// Ask the user whether to check for new versions?
+	void		Answer(bool bCheck);
 	void		SetNextCheck(int nDays);
+	void		OnResponse(CStringIMap* pResponse);	// Takes the response; NULL if the request failed
+	CString		GetUpgradePath();
     BOOL		CheckUpgradeHash(const CLibraryFile* pFile = NULL);
 
 	// Test if available version is newer than current
@@ -68,8 +74,9 @@ public:
 protected:
 	BOOL		NeedToCheck();
 	void		OnRun();
-	BOOL		ExecuteRequest();
-	void		ProcessResponse();
+	BOOL		ExecuteRequest(CStringIMap& oResponse);
+	void		ProcessResponse(const CStringIMap& oResponse);
+	void		ClearVersionCheck();
 };
 
 extern CVersionChecker VersionChecker;
@@ -78,5 +85,7 @@ enum VERSION_CHECK	// WM_VERSIONCHECK message wParam argument
 {
 	VC_MESSAGE_AND_CONFIRM = 0, // Show message and then ask to download new version
 	VC_CONFIRM = 1,				// Ask to download new version
-	VC_UPGRADE = 2				// Ask then start upgrading of already downloaded installer
+	VC_UPGRADE = 2,				// Ask then start upgrading of already downloaded installer
+	VC_RESPONSE = 3,			// A check ended: lParam is its CStringIMap*, or NULL
+	VC_ASK = 4					// Ask whether to check for new versions
 };

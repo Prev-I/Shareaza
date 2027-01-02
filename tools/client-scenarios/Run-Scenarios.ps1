@@ -50,7 +50,7 @@ function Get-Settings([string] $Folder, [int] $Gnutella) {
         ''           = @{ Path = $App; UserPath = "$Folder\profile" }
         Settings     = @{ FirstRun = 0; Upgrade = 0; CloseMode = 1; AlwaysOpenURLs = 1 }
         Windows      = @{ RunWizard = 1; RunWarnings = 1; RunPromote = 1 }
-        VersionCheck = @{ UpdateCheck = 0 }
+        VersionCheck = @{ UpdateCheck = 0; UpdateCheckAnswered = 1 }
         Connection   = @{ AutoConnect = 0; IgnoreOwnIP = 0; InPort = $clientPort; RandomPort = 0; EnableUPnP = 0
                           DeleteUPnPPorts = 0; EnableFirewallException = 0; EnableMulticast = 0 }
         Gnutella     = @{ SpecifyProtocol = 0 }

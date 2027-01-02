@@ -2726,6 +2726,8 @@ Shareaza 在搜尋時忽略標點符號與萬用字元，只使用您鍵入的�
 		<string id="8013" value="沒有新的發現Shareaza版本。"/>
 		<string id="8014" value="Download Properties"/>
 		<string id="8015" value="發行說明"/>
+		<string id="8016" value="Do you want Shareaza to check for new versions?\n\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\n\nYou can change this in the settings, on the General page."/>
+		<string id="8017" value="%s\n\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\n\nscoop update shareaza-previ"/>
 		<string id="8060" value="與結點或是超節點模式有 %lu 個鄰居，%s 個在本地的收藏。"/>
 		<string id="8061" value="超節點模式 with %lu 鄰居。  %s 在本地的收藏。"/>
 		<string id="8062" value="結點模式 with %lu 鄰居。  %s 在本地的收藏。"/>
@@ -3520,11 +3522,12 @@ Shareaza 在搜尋時忽略標點符號與萬用字元，只使用您鍵入的�
 			<control caption="套用"/>
 			<control/>
 		</dialog>
-		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="一般">
+		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="一般">
 			<control caption="一般："/>
 			<control caption="Shareaza 啟動時自動連接"/>
 			<control caption="系統啟動時，自動啟動 Shareaza"/>
 			<control caption="開啟 URIs 前提示我"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="使用速度單位："/>
 			<control caption="bits/每秒|bytes/每秒|b/每秒|B/每秒|Kb/每秒|KB/每秒|Mb/每秒|MB/每秒"/>
 			<control caption="下載："/>
@@ -4020,13 +4023,14 @@ Shareaza 在搜尋時忽略標點符號與萬用字元，只使用您鍵入的�
 			<control/>
 			<control caption="關閉"/>
 		</dialog>
-		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuSt" caption="歡迎使用 Shareaza (6/6)]">
+		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuBuSt" caption="歡迎使用 Shareaza (6/6)]">
 			<control caption="這樣就可以了！Shareaza 已經設定好在您的電腦上運作了。"/>
 			<control caption="如果您需要更改設定， 您可以從選單的工具箱下重新執行快速啟動精靈。"/>
 			<control caption="按下完成，關閉精靈後，您可以連線至你選取的網路並且開始搜尋，下載檔案。"/>
 			<control caption="在我關閉快速啟動精靈後，連線至網路"/>
 			<control caption="每次我啟動 Shareaza 時連線至網路"/>
 			<control caption="視窗系統啟動時，啟動 Shareaza"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="好好享受使用 Shareaza 的樂趣吧！"/>
 		</dialog>
 		<dialog name="CProfileManagerDlg" cookie="SyBuBuBu" caption="編輯我的個人檔案">

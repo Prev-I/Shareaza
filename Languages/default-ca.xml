@@ -2769,6 +2769,8 @@
 		<string id="8013" value="No hi ha nova versió de Shareaza detecta."/>
 		<string id="8014" value="Download Properties"/>
 		<string id="8015" value="Notes de la versió"/>
+		<string id="8016" value="Do you want Shareaza to check for new versions?\n\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\n\nYou can change this in the settings, on the General page."/>
+		<string id="8017" value="%s\n\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\n\nscoop update shareaza-previ"/>
 		<string id="8060" value="Mode Hub/Ultrapeer amb %lu veí(ïns. %s a la meva col·lecció local."/>
 		<string id="8061" value="Mode Ultrapeer amb %lu veí(ïns).  %s a la col·lecció local."/>
 		<string id="8062" value="Mode Hub amb %lu veí(ïns). %s a la meva col·lecció."/>
@@ -3563,11 +3565,12 @@
 			<control caption="Aplica"/>
 			<control/>
 		</dialog>
-		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="General">
+		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="General">
 			<control caption="_General:"/>
 			<control caption="Connexió automàtica a l'iniciar Shareaza"/>
 			<control caption="Inicia el Shareaza amb Windows"/>
 			<control caption="Mostra confirmació abans d'obrir URIs"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Mostra tassa de transferència en:"/>
 			<control caption="bits/segon|bytes/segon|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"/>
 			<control caption="_Descàrregues:"/>
@@ -4063,13 +4066,14 @@
 			<control/>
 			<control caption="Close"/>
 		</dialog>
-		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuSt" caption="Benvingut/uda a Shareaza (6/6)">
+		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuBuSt" caption="Benvingut/uda a Shareaza (6/6)">
 			<control caption="¡Ja està tot! Shareaza ha estat configurat per a funcionar al teu sistema."/>
 			<control caption="Si vols canviar alguna configuració, aquest assistent es pot trobar al menú d'eines."/>
 			<control caption="Després de fer clic en &quot;Finalitza&quot;, pots usar la Xarxa i cercar contingut."/>
 			<control caption="Connecta a la xarxa quan finalitzi l'assistent"/>
 			<control caption="Connecta a la xarxa cada vegada que s'inici Shareaza"/>
 			<control caption="Inicia Shareaza junt amb Windows"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Shareaza usa la tecnologia més avançada d'intercanvi d'arxius. ¡Gaudeix!."/>
 		</dialog>
 		<dialog name="CProfileManagerDlg" cookie="SyBuBuBu" caption="Edita el meu perfil">

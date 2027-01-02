@@ -30,6 +30,7 @@
 #include "Transfer.h"
 #include "VersionChecker.h"
 #include "ReleaseNotes.h"
+#include "UpdateCheckRule.h"
 #include "UpgradeAsset.h"
 #include "VersionCompare.h"
 // Boost.JSON is compiled here, from the headers, in this one translation unit:
@@ -52,7 +53,8 @@ CVersionChecker VersionChecker;
 // CVersionChecker construction
 
 CVersionChecker::CVersionChecker() :
-	m_bVerbose( false )
+	m_bVerbose( false ),
+	m_bPending( false )
 {
 }
 
@@ -63,14 +65,41 @@ CVersionChecker::~CVersionChecker()
 
 void CVersionChecker::ForceCheck()
 {
-	m_bVerbose = true;
-	Settings.VersionCheck.UpdateCheck = true;
-	Settings.VersionCheck.NextCheck = 0;
-	Start();
+	Start( true );
+}
+
+bool CVersionChecker::IsScoop()
+{
+	static const bool bScoop = []
+	{
+		const CString strFolder = theApp.m_strBinaryPath.Left( theApp.m_strBinaryPath.ReverseFind( _T('\\') ) + 1 );
+		return UpdateCheckRule::IsScoop( PathFileExists( strFolder + _T("scoop-install.json") ) != FALSE,
+			PathFileExists( strFolder + _T("manifest.json") ) != FALSE,
+			PathFileExists( strFolder + _T("install.json") ) != FALSE );
+	}();
+	return bScoop;
+}
+
+bool CVersionChecker::ShouldAsk()
+{
+	return UpdateCheckRule::ShouldAsk( Settings.VersionCheck.UpdateCheck,
+		Settings.VersionCheck.UpdateCheckAnswered, IsScoop() );
+}
+
+void CVersionChecker::Answer(bool bCheck)
+{
+	Settings.VersionCheck.UpdateCheck = bCheck;
+	Settings.VersionCheck.UpdateCheckAnswered = true;
+	Settings.Save();
+
+	if ( bCheck )
+		Start();
 }
 
 void CVersionChecker::ClearVersionCheck()
 {
+	CQuickLock oLock( m_pSection );
+
 	Settings.VersionCheck.UpgradePrompt.Empty();
 	Settings.VersionCheck.UpgradeFile.Empty();
 	Settings.VersionCheck.UpgradeSHA1.Empty();
@@ -98,24 +127,33 @@ BOOL CVersionChecker::NeedToCheck()
 		ClearVersionCheck();
 	}
 
-	if ( ! Settings.VersionCheck.UpdateCheck ) return FALSE;
-	if ( ! Settings.VersionCheck.NextCheck ) return TRUE;
-	if ( Settings.VersionCheck.NextCheck == 0xFFFFFFFF ) return FALSE;
-
-	return (DWORD)CTime::GetCurrentTime().GetTime() >= Settings.VersionCheck.NextCheck;
+	return UpdateCheckRule::IsDue( Settings.VersionCheck.UpdateCheck, m_bVerbose, IsScoop(),
+		Settings.VersionCheck.NextCheck, (DWORD)CTime::GetCurrentTime().GetTime() );
 }
 
 //////////////////////////////////////////////////////////////////////
 // CVersionChecker start
 
-BOOL CVersionChecker::Start()
+BOOL CVersionChecker::Start(bool bUser)
 {
-	if ( IsThreadAlive() )
+	if ( m_bPending || IsThreadAlive() )
+	{
+		// The user sees the result of the check that is running
+		if ( bUser )
+			m_bVerbose = true;
 		return TRUE;
+	}
+
+	m_bVerbose = bUser;
+
+	if ( ! NeedToCheck() )
+		return FALSE;
 
 	m_pRequest.Clear();
+	m_sURL = Settings.VersionCheck.UpdateCheckURL;
 
-	return BeginThread( "VersionChecker" );
+	m_bPending = BeginThread( "VersionChecker" );
+	return m_bPending;
 }
 
 //////////////////////////////////////////////////////////////////////
@@ -135,20 +173,25 @@ void CVersionChecker::Stop()
 
 void CVersionChecker::OnRun()
 {
-	if ( NeedToCheck() )
-	{
-		if ( ExecuteRequest() )
-		{
-			ProcessResponse();
-		}
-		else
-		{
-			SetNextCheck( VERSIONCHECKER_FREQUENCY );
-		}
+	CAutoPtr< CStringIMap > pResponse( new CStringIMap );
+	if ( ! ExecuteRequest( *pResponse ) )
+		pResponse.Free();
 
-		if ( IsThreadEnabled() )
-			PostMainWndMessage( WM_VERSIONCHECK, VC_MESSAGE_AND_CONFIRM );
-	}
+	// The main window takes the response, and calls OnResponse()
+	if ( IsThreadEnabled() && PostMainWndMessage( WM_VERSIONCHECK, VC_RESPONSE, (LPARAM)pResponse.m_p ) )
+		pResponse.Detach();
+}
+
+void CVersionChecker::OnResponse(CStringIMap* pResponse)
+{
+	CAutoPtr< CStringIMap > pOwned( pResponse );
+	m_bPending = false;
+	if ( theApp.m_bClosing )
+		return;
+	if ( pOwned )
+		ProcessResponse( *pOwned );
+	else
+		SetNextCheck( VERSIONCHECKER_FREQUENCY );
 }
 
 // boost::json keeps UTF-8; decode it as UTF-8, not with the ANSI code page
@@ -204,14 +247,12 @@ void JsonToCStringIMap(const boost::json::value& jVal, CStringIMap& map, const C
 //////////////////////////////////////////////////////////////////////
 // CVersionChecker undertake request
 
-BOOL CVersionChecker::ExecuteRequest()
+BOOL CVersionChecker::ExecuteRequest(CStringIMap& oResponse)
 {
-	CString strURL = Settings.VersionCheck.UpdateCheckURL;
-
-	if ( ! m_pRequest.SetURL( strURL ) )
+	if ( ! m_pRequest.SetURL( m_sURL ) )
 		return FALSE;
 	
-	theApp.Message( MSG_DEBUG | MSG_FACILITY_OUTGOING, _T("[VersionChecker] Request: %s"), (LPCTSTR)strURL );
+	theApp.Message( MSG_DEBUG | MSG_FACILITY_OUTGOING, _T("[VersionChecker] Request: %s"), (LPCTSTR)m_sURL );
 
 	if ( ! m_pRequest.Execute( false ) )
 		return FALSE;
@@ -244,18 +285,16 @@ BOOL CVersionChecker::ExecuteRequest()
 			theApp.Message( MSG_DEBUG | MSG_FACILITY_INCOMING, _T("[VersionChecker] Unexpected response: not a JSON object") );
 			return FALSE;
 		}
-		JsonToCStringIMap( jv, m_pResponse );
+		JsonToCStringIMap( jv, oResponse );
 	}
 	catch ( const std::exception& e )
 	{
-		m_pResponse.RemoveAll();
 		theApp.Message( MSG_DEBUG | MSG_FACILITY_INCOMING, _T("[VersionChecker] Response not processed: %hs"), e.what() );
 		return FALSE;
 	}
 	catch ( CException* pEx )
 	{
 		pEx->Delete();
-		m_pResponse.RemoveAll();
 		theApp.Message( MSG_DEBUG | MSG_FACILITY_INCOMING, _T("[VersionChecker] Response not processed") );
 		return FALSE;
 	}
@@ -292,18 +331,18 @@ CString ExtractFileNameFromURI(const CString& URI) {
 //////////////////////////////////////////////////////////////////////
 // CVersionChecker process response
 
-void CVersionChecker::ProcessResponse()
+void CVersionChecker::ProcessResponse(const CStringIMap& oResponse)
 {
 	int nDays = VERSIONCHECKER_FREQUENCY;
 	CString strValue;
 	
-	if ( m_pResponse.Lookup( _T("Message"), strValue ) ||
-		 m_pResponse.Lookup( _T("MessageBox"), strValue ) )
+	if ( oResponse.Lookup( _T("Message"), strValue ) ||
+		 oResponse.Lookup( _T("MessageBox"), strValue ) )
 	{
 		m_sMessage = strValue;
 	}
 	
-	if ( m_pResponse.Lookup( _T("Quote"), strValue ) )
+	if ( oResponse.Lookup( _T("Quote"), strValue ) )
 	{
 		Settings.VersionCheck.Quote = strValue;
 	}
@@ -311,14 +350,16 @@ void CVersionChecker::ProcessResponse()
 	// The release notes are Markdown: keep a plain summary of their first paragraph, and log it.
 	// The text is the release's, never a format string.
 	CString strSummary;
-	if ( m_pResponse.Lookup( _T("body"), strValue ) )
+	if ( oResponse.Lookup( _T("body"), strValue ) )
 	{
 		strSummary = ReleaseNotes::Summary( (LPCTSTR)strValue ).c_str();
 		if ( strSummary.GetLength() ) theApp.Message( MSG_NOTICE, _T("%s"), (LPCTSTR)strSummary );
 	}
 	
+	CSingleLock oLock( &m_pSection, TRUE );
+
 	//UpgradePrompt
-	if ( m_pResponse.Lookup( _T("name"), strValue ) )
+	if ( oResponse.Lookup( _T("name"), strValue ) )
 	{
 		const TCHAR* pszVersion = VersionCompare::FromFirstDigit( (LPCTSTR)strValue );
 		CString versionString = pszVersion ? pszVersion : _T("");
@@ -327,14 +368,14 @@ void CVersionChecker::ProcessResponse()
 		// One paragraph, no line breaks, at most 400 characters:
 		// "Version 2.7.11.2-previ.7, released 2026-11-10. <summary>"
 		CString strPublished, strBody;
-		m_pResponse.Lookup( _T("published_at"), strPublished );
-		m_pResponse.Lookup( _T("body"), strBody );
+		oResponse.Lookup( _T("published_at"), strPublished );
+		oResponse.Lookup( _T("body"), strBody );
 		Settings.VersionCheck.UpgradePrompt = ReleaseNotes::UpgradePrompt(
 			(LPCTSTR)versionString, (LPCTSTR)strPublished, (LPCTSTR)strBody ).c_str();
 
 		// The release's page, for the Home page's link: https only, as GitHub serves it
 		Settings.VersionCheck.UpgradeNotesURL.Empty();
-		if ( m_pResponse.Lookup( _T("html_url"), strValue ) && _tcsnicmp( strValue, _T("https://"), 8 ) == 0 )
+		if ( oResponse.Lookup( _T("html_url"), strValue ) && _tcsnicmp( strValue, _T("https://"), 8 ) == 0 )
 			Settings.VersionCheck.UpgradeNotesURL = strValue;
 
 
@@ -354,27 +395,27 @@ void CVersionChecker::ProcessResponse()
 
 
 		CString s_AssetKey;
-		CString s_UriAsset = FindAssetURI(m_pResponse, s_platform, s_buildType, s_AssetKey);
+		CString s_UriAsset = FindAssetURI(oResponse, s_platform, s_buildType, s_AssetKey);
 
 		Settings.VersionCheck.UpgradeFile = ExtractFileNameFromURI(s_UriAsset);
-//		m_pResponse.Lookup( _T("UpgradeFile"), Settings.VersionCheck.UpgradeFile );
-		m_pResponse.Lookup( _T("UpgradeSHA1"), Settings.VersionCheck.UpgradeSHA1 );
-		m_pResponse.Lookup( _T("UpgradeTiger"), Settings.VersionCheck.UpgradeTiger );
+//		oResponse.Lookup( _T("UpgradeFile"), Settings.VersionCheck.UpgradeFile );
+		oResponse.Lookup( _T("UpgradeSHA1"), Settings.VersionCheck.UpgradeSHA1 );
+		oResponse.Lookup( _T("UpgradeTiger"), Settings.VersionCheck.UpgradeTiger );
 		// The size the release lists for the installer, not one an earlier check found
 		Settings.VersionCheck.UpgradeSize.Empty();
-		m_pResponse.Lookup( _T("UpgradeSize"), Settings.VersionCheck.UpgradeSize );
+		oResponse.Lookup( _T("UpgradeSize"), Settings.VersionCheck.UpgradeSize );
 		if ( ! Settings.VersionCheck.UpgradeSize.GetLength() && s_AssetKey.GetLength() )
-			m_pResponse.Lookup( UpgradeAsset::SizeKey( (LPCTSTR)s_AssetKey ).c_str(), Settings.VersionCheck.UpgradeSize );
+			oResponse.Lookup( UpgradeAsset::SizeKey( (LPCTSTR)s_AssetKey ).c_str(), Settings.VersionCheck.UpgradeSize );
 		if ( Settings.VersionCheck.UpgradeSize.SpanIncluding( _T("0123456789") ) != Settings.VersionCheck.UpgradeSize )
 			Settings.VersionCheck.UpgradeSize.Empty();	// Only a whole number of bytes is a size
 		Settings.VersionCheck.UpgradeSources = s_UriAsset;
-//		m_pResponse.Lookup( _T("UpgradeSources"), Settings.VersionCheck.UpgradeSources );
-		//m_pResponse.Lookup( _T("name"), Settings.VersionCheck.UpgradeVersion );
+//		oResponse.Lookup( _T("UpgradeSources"), Settings.VersionCheck.UpgradeSources );
+		//oResponse.Lookup( _T("name"), Settings.VersionCheck.UpgradeVersion );
 		Settings.VersionCheck.UpgradeVersion = versionString;
 
 		// Old name
 		if ( ! Settings.VersionCheck.UpgradeSHA1.GetLength() )
-			m_pResponse.Lookup( _T("UpgradeHash"), Settings.VersionCheck.UpgradeSHA1 );
+			oResponse.Lookup( _T("UpgradeHash"), Settings.VersionCheck.UpgradeSHA1 );
 	}
 	else
 	{
@@ -386,29 +427,31 @@ void CVersionChecker::ProcessResponse()
 	{
 		ClearVersionCheck();
 	}
-	
-	if ( m_pResponse.Lookup( _T("AddDiscovery"), strValue ) )
+
+	oLock.Unlock();
+
+	if ( oResponse.Lookup( _T("AddDiscovery"), strValue ) )
 	{
 		strValue.Trim();
 		theApp.Message( MSG_DEBUG, _T("[VersionChecker] %s = %s"), _T("AddDiscovery"), (LPCTSTR)strValue );
 		DiscoveryServices.Add( strValue, CDiscoveryService::dsWebCache );
 	}
 
-	if ( m_pResponse.Lookup( _T("AddDiscoveryUHC"), strValue ) )
+	if ( oResponse.Lookup( _T("AddDiscoveryUHC"), strValue ) )
 	{
 		strValue.Trim();
 		theApp.Message( MSG_DEBUG, _T("[VersionChecker] %s = %s"), _T("AddDiscoveryUHC"), (LPCTSTR)strValue );
 		DiscoveryServices.Add( strValue, CDiscoveryService::dsGnutella, PROTOCOL_G1 );
 	}
 
-	if ( m_pResponse.Lookup( _T("AddDiscoveryKHL"), strValue ) )
+	if ( oResponse.Lookup( _T("AddDiscoveryKHL"), strValue ) )
 	{
 		strValue.Trim();
 		theApp.Message( MSG_DEBUG, _T("[VersionChecker] %s = %s"), _T("AddDiscoveryKHL"), (LPCTSTR)strValue );
 		DiscoveryServices.Add( strValue, CDiscoveryService::dsGnutella, PROTOCOL_G2 );
 	}
 
-	if ( m_pResponse.Lookup( _T("NextCheck"), strValue ) )
+	if ( oResponse.Lookup( _T("NextCheck"), strValue ) )
 	{
 		strValue.Trim();
 		theApp.Message( MSG_DEBUG, _T("[VersionChecker] %s = %s"), _T("NextCheck"), (LPCTSTR)strValue );
@@ -416,8 +459,6 @@ void CVersionChecker::ProcessResponse()
 	}
 	
 	SetNextCheck( nDays );
-
-	m_pResponse.RemoveAll();
 }
 
 //////////////////////////////////////////////////////////////////////
@@ -433,14 +474,26 @@ void CVersionChecker::SetNextCheck(int nDays)
 //////////////////////////////////////////////////////////////////////
 // CVersionChecker check if a download is an upgrade
 
+CString CVersionChecker::GetUpgradePath()
+{
+	CQuickLock oLock( m_pSection );
+	return m_sUpgradePath;
+}
+
 BOOL CVersionChecker::CheckUpgradeHash(const CLibraryFile* pFile)
 {
-	if ( IsUpgradeAvailable() )
+	CSingleLock oUpgradeLock( &m_pSection, TRUE );
+	const bool bAvailable = IsUpgradeAvailable();
+	const CString strSHA1 = Settings.VersionCheck.UpgradeSHA1;
+	const CString strSize = Settings.VersionCheck.UpgradeSize;
+	oUpgradeLock.Unlock();
+
+	if ( bAvailable )
 	{
 		CShareazaFile oFilter;
-		if ( oFilter.m_oSHA1.fromString( Settings.VersionCheck.UpgradeSHA1 ) )
+		if ( oFilter.m_oSHA1.fromString( strSHA1 ) )
 		{
-			oFilter.m_nSize = _tstoi64( Settings.VersionCheck.UpgradeSize );
+			oFilter.m_nSize = _tstoi64( strSize );
 
 			CQuickLock oLock( Library.m_pSection );
 			if ( ! pFile )
@@ -451,7 +504,9 @@ BOOL CVersionChecker::CheckUpgradeHash(const CLibraryFile* pFile)
 				 pFile->m_nSize == oFilter.m_nSize &&
 				_tcsicmp( PathFindExtension( pFile->GetPath() ), _T(".exe") ) == 0 )
 			{
+				oUpgradeLock.Lock();
 				m_sUpgradePath = pFile->GetPath();
+				oUpgradeLock.Unlock();
 				PostMainWndMessage( WM_VERSIONCHECK, VC_UPGRADE );
 				return TRUE;
 			}

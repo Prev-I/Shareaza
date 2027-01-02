@@ -991,6 +991,7 @@
     <ClInclude Include="ReleaseNotes.h" />
     <ClInclude Include="UpgradeAsset.h" />
     <ClInclude Include="VersionChecker.h" />
+    <ClInclude Include="UpdateCheckRule.h" />
     <ClInclude Include="VersionCompare.h" />
     <ClInclude Include="WindowManager.h" />
     <ClInclude Include="WndPrivateChat.h" />

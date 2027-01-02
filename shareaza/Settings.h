@@ -86,6 +86,7 @@ public:
 		DWORD		NextCheck;
 		CString		Quote;
 		bool		UpdateCheck;				// Does Shareaza check for new versions?
+		bool		UpdateCheckAnswered;		// Does the user need no question about it?
 		CString		UpdateCheckURL;
 		CString		UpgradePrompt;
 		CString		UpgradeFile;

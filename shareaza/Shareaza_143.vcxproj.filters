@@ -1842,6 +1842,9 @@
     <ClInclude Include="VersionChecker.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="UpdateCheckRule.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="VersionCompare.h">
       <Filter>Header Files</Filter>
     </ClInclude>

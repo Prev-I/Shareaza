@@ -2773,6 +2773,8 @@ t		Alternativamente, você pode manualmente iniciar este download com o comando 
 		<string id="8013" value="Nenhuma versão nova do shareaza detectada."/>
 		<string id="8014" value="Propriedades do Download"/>
 		<string id="8015" value="Notas de versão"/>
+		<string id="8016" value="Do you want Shareaza to check for new versions?\n\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\n\nYou can change this in the settings, on the General page."/>
+		<string id="8017" value="%s\n\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\n\nscoop update shareaza-previ"/>
 		<string id="8060" value="Modo Hub/Ultrapeer com %lu vizinho(s). %s na sua biblioteca local."/>
 		<string id="8061" value="Modo Ultrapeer com %lu vizinho(s). %s na sua biblioteca Local."/>
 		<string id="8062" value="Modo Hub com %lu vizinho(s). %s na biblioteca local."/>
@@ -3571,11 +3573,12 @@ pasta dos arquivos baixados a sua biblioteca agora?"/>
 			<control caption="Aplicar"/>
 			<control/>
 		</dialog>
-		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Geral">
+		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Geral">
 			<control caption="_Geral:"/>
 			<control caption="Auto-conectar ao iniciar o Shareaza"/>
 			<control caption="Iniciar o Shareaza ao iniciar o Windows"/>
 			<control caption="Mostrar um alerta antes de abrir URIs"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Mostrar taxa em:"/>
 			<control caption="bits/segundo|bytes/segundo|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"/>
 			<control caption="_Downloads:"/>
@@ -4071,13 +4074,14 @@ pasta dos arquivos baixados a sua biblioteca agora?"/>
 			<control/>
 			<control caption="Fechar"/>
 		</dialog>
-		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuSt" caption="Bem Vindo ao Shareaza (6/6)">
+		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuBuSt" caption="Bem Vindo ao Shareaza (6/6)">
 			<control caption="Pronto! O Shareaza foi configurado para trabalhar com o seu computador."/>
 			<control caption="Se você precisar mudar as suas configurações, você pode re-executar este assistente de configuração selecionando-o no menu Ferramentas."/>
 			<control caption="Após fechar este assistente clicando em Concluir, você pode conectar as redes que você selecionou e iniciar a busca e download de conteúdo."/>
 			<control caption="Conectar a rede quando eu fechar este assistente"/>
 			<control caption="Conectar a rede toda vez que eu iniciar o Shareaza"/>
 			<control caption="Iniciar o Shareaza toda vez que o Windows iniciar"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Divirta-se usando o Shareaza!"/>
 		</dialog>
 		<dialog name="CProfileManagerDlg" cookie="SyBuBuBu" caption="Editar o Meu Perfil">

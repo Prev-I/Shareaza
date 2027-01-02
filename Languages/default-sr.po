@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shareaza\n"
 "Report-Msgid-Bugs-To: shareaza <shareaza@cherubicsoft.com>\n"
-"POT-Creation-Date: 2026-12-18 20:28+0000\n"
+"POT-Creation-Date: 2027-01-01 21:44+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: ryo-oh-ki <ryo-oh-ki@narod.ru>\n"
 "Language-Team: Shareaza Development Team\n"
@@ -4690,6 +4690,14 @@ msgstr "Podešavanja Skidam"
 msgid "Release notes"
 msgstr "Napomene o izdanju"
 
+#: string;8016
+msgid "Do you want Shareaza to check for new versions?\\n\\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\\n\\nYou can change this in the settings, on the General page."
+msgstr ""
+
+#: string;8017
+msgid "%s\\n\\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\\n\\nscoop update shareaza-previ"
+msgstr ""
+
 #: string;8060
 msgid "Hub/Ultrapeer mode with %lu neighbour(s). %s in local library."
 msgstr "Hub/Ultrapeer način sa %lu suseda.%s u vašoj kolekciji."
@@ -7753,75 +7761,79 @@ msgstr "Pokreni Shareazu sa Windowsom"
 msgid "Show a prompt before opening URIs"
 msgstr "Pitaj potvrdu pre otvaranja URI-ja"
 
-#: cgeneralsettingspage;control;5
+#: cgeneralsettingspage;control;5 cwizardfinishedpage;control;7
+msgid "Check GitHub for new versions at startup, at most once every 7 days"
+msgstr ""
+
+#: cgeneralsettingspage;control;6
 msgid "Show rates in:"
 msgstr "Pokaži brzinu u:"
 
-#: cgeneralsettingspage;control;6
+#: cgeneralsettingspage;control;7
 msgid "bits/second|bytes/second|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"
 msgstr "bitova na sekundu|bajtova na sekundu|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"
 
-#: cgeneralsettingspage;control;7
+#: cgeneralsettingspage;control;8
 msgid "_Downloads:"
 msgstr "Ski_danje:"
 
-#: cgeneralsettingspage;control;8
+#: cgeneralsettingspage;control;9
 msgid "Expand new downloads by default"
 msgstr "Uvek raširi nova skidanja"
 
-#: cgeneralsettingspage;control;9 curlactiondlg;control;13
+#: cgeneralsettingspage;control;10 curlactiondlg;control;13
 msgid "Open a download _monitor window"
 msgstr "Otvori prozor skidanja"
 
-#: cgeneralsettingspage;control;10
+#: cgeneralsettingspage;control;11
 msgid "_Search:"
 msgstr "Traži:"
 
-#: cgeneralsettingspage;control;11
+#: cgeneralsettingspage;control;12
 msgid "Expand multi-source files by default"
 msgstr "Uvek pokaži sve izvore"
 
-#: cgeneralsettingspage;control;12
+#: cgeneralsettingspage;control;13
 msgid "Switch to Transfers view on download"
 msgstr "Prebaci na Razmenu kad krenem da skidam"
 
-#: cgeneralsettingspage;control;13
+#: cgeneralsettingspage;control;14
 msgid "Hide side bar when starting search"
 msgstr "Sakrij bočni panel kod nove potrage"
 
-#: cgeneralsettingspage;control;14
+#: cgeneralsettingspage;control;15
 msgid "Filter adult content from searches"
 msgstr "Filtriraj nedoličan sadržaj u potrazi"
 
-#: cgeneralsettingspage;control;15
+#: cgeneralsettingspage;control;16
 msgid "_Tooltips:"
 msgstr "BrzaP_omoć:"
 
-#: cgeneralsettingspage;control;17
+#: cgeneralsettingspage;control;18
 msgid "Delay (ms):"
 msgstr "Kašnjenje(ms):"
 
-#: cgeneralsettingspage;control;20
+#: cgeneralsettingspage;control;21
 msgid "Opacity:"
 msgstr "Prozirnost:"
 
-#: cgeneralsettingspage;control;22
+#: cgeneralsettingspage;control;23
 msgid "T_ray:"
 msgstr "_Tray:"
 
-#: cgeneralsettingspage;control;23
+#: cgeneralsettingspage;control;24
 msgid "When I click close:"
 msgstr "Kada pritisnem zatvori:"
 
-#: cgeneralsettingspage;control;24
+#: cgeneralsettingspage;control;25
 msgid "Ask Me|Close Immediately|Minimise to Tray|Close After Transfers"
 msgstr "Pitaj|Odmah Zatvori|Spusti u Tray|Zatvori tek kada završiš"
 
-#: cgeneralsettingspage;control;25
+#: cgeneralsettingspage;control;26
 msgid "When I click minimise:"
 msgstr "Kada pritisnem spusti:"
 
-#: cgeneralsettingspage;control;26
+#: cgeneralsettingspage;control;27
 msgid "Normal|Minimise to Tray"
 msgstr "Normalno|Spusti u Tray"
 
@@ -8901,7 +8913,7 @@ msgstr "Spoji se na mrežu svaki puta kada pokrenem Shareazu"
 msgid "Start Shareaza every time Windows starts"
 msgstr "Upali Shareazu sa Windowsom"
 
-#: cwizardfinishedpage;control;7
+#: cwizardfinishedpage;control;8
 msgid "Enjoy using Shareaza!"
 msgstr "Uživajte koristeći Shareazu!"
 

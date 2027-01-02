@@ -564,7 +564,9 @@ BOOL CShareazaApp::InitInstance()
 	SplashStep( L"Library" );
 		Library.Load();
 	SplashStep( L"Upgrade Manager" );
-		VersionChecker.Start();
+		// A new user first sees the option, in the QuickStart wizard
+		if ( ! Settings.Live.FirstRun )
+			VersionChecker.Start();
 
 	SplashStep();
 

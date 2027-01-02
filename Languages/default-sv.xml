@@ -2770,6 +2770,8 @@ Du kan undersöka varje källa för att se hur högt upp i kön du befinner dig.
 		<string id="8013" value="Inga nya Shareaza version upptäcks."/>
 		<string id="8014" value="Egenskaper"/>
 		<string id="8015" value="Versionsinformation"/>
+		<string id="8016" value="Do you want Shareaza to check for new versions?\n\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\n\nYou can change this in the settings, on the General page."/>
+		<string id="8017" value="%s\n\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\n\nscoop update shareaza-previ"/>
 		<string id="8060" value="Nav/Ultralikeläge med %lu grannar. %s i ditt lokala bibliotek."/>
 		<string id="8061" value="Ultralikeläge med %lu grannar. %s i ditt lokala bibliotek."/>
 		<string id="8062" value="Navläge med %lu grannar. %s i ditt lokala bibliotek."/>
@@ -3564,11 +3566,12 @@ Du kan undersöka varje källa för att se hur högt upp i kön du befinner dig.
 			<control caption="Verkställ"/>
 			<control/>
 		</dialog>
-		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Generellt">
+		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Generellt">
 			<control caption="_Generellt:"/>
 			<control caption="Anslut automatiskt vid Shareazas start"/>
 			<control caption="Starta Shareaza när Windows startas"/>
 			<control caption="Visa en dialogruta innan en URL öppnas"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Visa hastighet i:"/>
 			<control caption="bitar/sekund|bytes/sekund|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"/>
 			<control caption="_Nedladdningar:"/>
@@ -4064,13 +4067,14 @@ Du kan undersöka varje källa för att se hur högt upp i kön du befinner dig.
 			<control/>
 			<control caption="Stäng"/>
 		</dialog>
-		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuSt" caption="Välkommen till Shareaza (6/6)">
+		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuBuSt" caption="Välkommen till Shareaza (6/6)">
 			<control caption="Det var det! Shareza har blivit anpassat för att fungera med din dator."/>
 			<control caption="Om du någon gång vill ändra setta inställningar, kan du köra denna snabbstartsguide igen från verktygsmenyn."/>
 			<control caption="Efter att du stängt guiden genom att välja Slutföra, kan du ansluta till nätverken du valt, starta sökningar och ladda ned innehåll."/>
 			<control caption="Anslut till dessa nätverk när jag stänger guiden"/>
 			<control caption="Anslut till dessa nätverk varje gång jag startar Shareaza"/>
 			<control caption="Starta Shareaza när Windows startas"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Ha kul med Shareaza!"/>
 		</dialog>
 		<dialog name="CProfileManagerDlg" cookie="SyBuBuBu" caption="Redigera min profil">

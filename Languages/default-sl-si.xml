@@ -2771,6 +2771,8 @@
 		<string id="8013" value="Ni novih Shareaza različica odkriti."/>
 		<string id="8014" value="Lastnosti prenesi "/>
 		<string id="8015" value="Opombe ob izdaji"/>
+		<string id="8016" value="Do you want Shareaza to check for new versions?\n\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\n\nYou can change this in the settings, on the General page."/>
+		<string id="8017" value="%s\n\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\n\nscoop update shareaza-previ"/>
 		<string id="8060" value="Način Hub/Ultrapeer s številom sosedov: %lu.  V lokalni knjižnici: %s."/>
 		<string id="8061" value="Način Ultrapeer s številom sosedov: %lu. V lokalni knjižnici: %s."/>
 		<string id="8062" value="Način vozlišča s številom sosedov: %lu. V lokalni knjižnici: %s."/>
@@ -3565,11 +3567,12 @@
 			<control caption="Uporabi"/>
 			<control/>
 		</dialog>
-		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="General">
+		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="General">
 			<control caption="_Splošno:"/>
 			<control caption="Samodejno poveži ob zagonu programa"/>
 			<control caption="Zaženi program, ko se postavi oper. sistem."/>
 			<control caption="Opozori pred odpiranjem URI-jev"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Pokaži ocene v :"/>
 			<control caption="bitih/sekundah|bajtih-ih/sekundah|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"/>
 			<control caption="_Prenosi:"/>
@@ -4065,13 +4068,14 @@
 			<control/>
 			<control caption="Zapri"/>
 		</dialog>
-		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuSt" caption="Dobrodošli v Shareazi (6/6)">
+		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuBuSt" caption="Dobrodošli v Shareazi (6/6)">
 			<control caption="To je to! Shareaza je sedaj nastavljena za delo na vašem računalniku."/>
 			<control caption="Če želite kadarkoli kasneje spremeniti nastavitve, lahko ponovno zaženete tega čarovnika preko menija Orodja."/>
 			<control caption="Potem, ko boste zaprli čarovnika, se lahko povežete v omrežja, ki ste jih izbrali in nato tudi iščete datoteke po njih in jih tudi prenesete k sebi."/>
 			<control caption="Poveži se v omrežje, ko zaprem čarovnika"/>
 			<control caption="Povežite se v omrežje vsakič kot se zažene program Shareaza"/>
 			<control caption="Zaženi Shareazo po zagonu operacijskega sistema"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Obilo užitkov ob uporabi Shareaze!"/>
 		</dialog>
 		<dialog name="CProfileManagerDlg" cookie="SyBuBuBu" caption="Uredi moj profil">

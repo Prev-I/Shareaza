@@ -2769,6 +2769,8 @@
 		<string id="8013" value="Nema novih Shareaza verziji otkrivena."/>
 		<string id="8014" value="Preuzmite Nekretnine"/>
 		<string id="8015" value="Napomene o izdanju"/>
+		<string id="8016" value="Do you want Shareaza to check for new versions?\n\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\n\nYou can change this in the settings, on the General page."/>
+		<string id="8017" value="%s\n\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\n\nscoop update shareaza-previ"/>
 		<string id="8060" value="Hub/Ultrapeer način sa %lu susjeda.%s u vašoj kolekciji."/>
 		<string id="8061" value="Ultrapeer način sa %lu susjeda.%s u vašoj kolekciji."/>
 		<string id="8062" value="Hub način sa %lu susjeda.%s u vašoj kolekciji."/>
@@ -3563,11 +3565,12 @@
 			<control caption="Potvrdi"/>
 			<control/>
 		</dialog>
-		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Općenito">
+		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Općenito">
 			<control caption="Općenito:"/>
 			<control caption="Spoji se kad pokrenem Shareazu"/>
 			<control caption="Pokreni Shareazu sa Windowsima"/>
 			<control caption="Pitaj potvrdu prije otvaranja URI-ja"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Pokaži brzinu u:"/>
 			<control caption="bitova na sekundu|bajtova na sekundu|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"/>
 			<control caption="Ski_danje:"/>
@@ -4063,13 +4066,14 @@
 			<control/>
 			<control caption="Zatvori"/>
 		</dialog>
-		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuSt" caption="Dobrodošli u Shareazu (6/6)">
+		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuBuSt" caption="Dobrodošli u Shareazu (6/6)">
 			<control caption="To je to!Shareaza je prilagođena za rad na Vašem računalu."/>
 			<control caption="Ukoliko kasnije poželite promjeniti postavke, možete odabrati Brzo i Lagano pomoćnika iz izbornika Alati."/>
 			<control caption="Nakon zatvaranja ovog pomoćnika klikom na Gotovo, možete se spojiti na odabrane mreže i započeti sa traženjem i skidanjem sadržaja."/>
 			<control caption="Spoji se na mrežu kada zatvorim pomoćnika"/>
 			<control caption="Spoji se na mrežu svaki puta kada pokrenem Shareazu"/>
 			<control caption="Upali Shareazu sa Windowsima"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Uživajte koristeći Shareazu!"/>
 		</dialog>
 		<dialog name="CProfileManagerDlg" cookie="SyBuBuBu" caption="Promjeni Moj Profil">

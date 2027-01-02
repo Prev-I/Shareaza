@@ -28,6 +28,7 @@
 #include "Skin.h"
 #include "HostCache.h"
 #include "DlgDonkeyServers.h"
+#include "VersionChecker.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -50,6 +51,7 @@ CWizardFinishedPage::CWizardFinishedPage() : CWizardPage(CWizardFinishedPage::ID
 , m_bAutoConnect( FALSE )
 , m_bConnect( FALSE )
 , m_bStartup( FALSE )
+, m_bUpdateCheck( FALSE )
 {
 	//{{AFX_DATA_INIT(CWizardFinishedPage)
 	//}}AFX_DATA_INIT
@@ -66,6 +68,7 @@ void CWizardFinishedPage::DoDataExchange(CDataExchange* pDX)
 	DDX_Check(pDX, IDC_WIZARD_AUTO, m_bAutoConnect);
 	DDX_Check(pDX, IDC_WIZARD_CONNECT, m_bConnect);
 	DDX_Check(pDX, IDC_WIZARD_STARTUP, m_bStartup);
+	DDX_Check(pDX, IDC_UPDATE_CHECK, m_bUpdateCheck);
 	//}}AFX_DATA_MAP
 }
 
@@ -84,6 +87,8 @@ BOOL CWizardFinishedPage::OnInitDialog()
 		m_bStartup = TRUE;
 	else
 		m_bStartup = Settings.CheckStartup();
+	m_bUpdateCheck	= Settings.VersionCheck.UpdateCheck && ! CVersionChecker::IsScoop();
+	GetDlgItem( IDC_UPDATE_CHECK )->EnableWindow( ! CVersionChecker::IsScoop() );
 
 	UpdateData( FALSE );
 
@@ -106,6 +111,11 @@ BOOL CWizardFinishedPage::OnWizardFinish()
 	UpdateData();
 
 	Settings.Connection.AutoConnect = m_bAutoConnect != FALSE;
+	if ( ! CVersionChecker::IsScoop() )
+	{
+		Settings.VersionCheck.UpdateCheck = m_bUpdateCheck != FALSE;
+		Settings.VersionCheck.UpdateCheckAnswered = true;
+	}
 
 	if ( Settings.eDonkey.EnableToday )
 	{

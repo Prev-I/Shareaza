@@ -67,6 +67,7 @@ reg '\Settings' /v Upgrade /t REG_DWORD /d 0
 
 # 2. Nothing else that goes online by itself.
 reg '\VersionCheck' /v UpdateCheck  /t REG_DWORD /d 0
+reg '\VersionCheck' /v UpdateCheckAnswered /t REG_DWORD /d 1   # else 2.8.1 and later ask about it
 reg '\BitTorrent'   /v EnableAlways /t REG_DWORD /d 0
 reg '\BitTorrent'   /v EnableDHT    /t REG_DWORD /d 0
 reg '\Connection'   /v EnableUPnP   /t REG_DWORD /d 0

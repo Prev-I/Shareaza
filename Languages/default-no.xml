@@ -2770,6 +2770,8 @@
 		<string id="8013" value="Ingen nye Shareaza versjon oppdaget."/>
 		<string id="8014" value="Egenskaper"/>
 		<string id="8015" value="Utgivelsesnotater"/>
+		<string id="8016" value="Do you want Shareaza to check for new versions?\n\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\n\nYou can change this in the settings, on the General page."/>
+		<string id="8017" value="%s\n\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\n\nscoop update shareaza-previ"/>
 		<string id="8060" value="Hub/Ultrapeer-modus med %lu nabo(er).  %s in local library."/>
 		<string id="8061" value="Ultrapeer-modus med %lu nabo(er).  %s in local library."/>
 		<string id="8062" value="Hub-modus med %lu nabo(er). %s i lokalt bibliotek."/>
@@ -3564,11 +3566,12 @@
 			<control caption="Bruk"/>
 			<control/>
 		</dialog>
-		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Generelt">
+		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Generelt">
 			<control caption="_Generelt:"/>
 			<control caption="Koble til automatisk når Shareaza startes"/>
 			<control caption="Start Shareaza når Windows starter"/>
 			<control caption="Vis opplysninger før åpning av URI'er"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Vis hastighet i:"/>
 			<control caption="bits/sekund|bytes/sekund|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"/>
 			<control caption="Nedlastinger:"/>
@@ -4064,13 +4067,14 @@
 			<control/>
 			<control caption="Lukk"/>
 		</dialog>
-		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuSt" caption="Velkommen til Shareaza (6/6)">
+		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuBuSt" caption="Velkommen til Shareaza (6/6)">
 			<control caption="Ferdig!  Shareaza er nå satt opp til å virke på din pc."/>
 			<control caption="Hvis du trenger å endre på innstillingene, kan du kjøre veiviseren på nytt fra Verktøy menyen."/>
 			<control caption="Etter at du har lukket veiviseren ved å trykke på Fullfør, kan du koble til nettverkene du valgte og starte søk etter det du vil laste ned"/>
 			<control caption="Koble til nettverket når jeg lukker veiviseren"/>
 			<control caption="Koble til nettverket hver gang jeg starter Shareaza"/>
 			<control caption="Start Shareaza når Windows starter"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Kos deg med Shareaza!"/>
 		</dialog>
 		<dialog name="CProfileManagerDlg" cookie="SyBuBuBu" caption="Endre min profil">

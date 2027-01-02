@@ -2770,6 +2770,8 @@
 		<string id="8013" value="ا Shareaza النسخة الجديدة المكتشفة"/>
 		<string id="8014" value="خصائص التحميل"/>
 		<string id="8015" value="ملاحظات الإصدار"/>
+		<string id="8016" value="Do you want Shareaza to check for new versions?\n\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\n\nYou can change this in the settings, on the General page."/>
+		<string id="8017" value="%s\n\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\n\nscoop update shareaza-previ"/>
 		<string id="8060" value="نمط Hub/Ultrapeer مع جوار  %lu . %s في المكتبة المحلية"/>
 		<string id="8061" value="نمط Ultrapeer مع جوار  %lu . %s في المكتبة المحلية"/>
 		<string id="8062" value="نمط Hub مع جوار  %lu . %s في المكتبة المحلية"/>
@@ -3564,11 +3566,12 @@
 			<control caption="تطبيق"/>
 			<control/>
 		</dialog>
-		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="إعدادات عامة">
+		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="إعدادات عامة">
 			<control caption=":_عام"/>
 			<control caption="Shareaza إتصال تلقائي عند بدء تشغيل"/>
 			<control caption="Windows مع بدء الـ Shareaza تشغيل"/>
 			<control caption="إظهار مطالبة قبل فتح الروابط"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="إظهار التصنيفات بـ"/>
 			<control caption="بت/ثانية|بايت/ثانية|بت/ث|ب/ث|كبت/ث|كب/ث|مبت/ث|مب/ث"/>
 			<control caption=":ال_تحميلات"/>
@@ -4064,13 +4067,14 @@
 			<control/>
 			<control caption="إغلاق"/>
 		</dialog>
-		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuSt" caption="(6/6) _ Shareaza مرحبا بكم في">
+		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuBuSt" caption="(6/6) _ Shareaza مرحبا بكم في">
 			<control caption="ليعمل على كمبيوترك Shareaza هذا كل شيء . تم تكوين"/>
 			<control caption="عندما تحتاج إلى تغيير إعداداتك ، يمكنك تشغيل معالج البدء السريع هذا مرة أخرى من قائمة أدوات"/>
 			<control caption="بعد إغلاق هذا المعالج بواسطة النقر على زر إنهاء ، يمكنك الإتصال بالشبكات التي قمت بتحديدها و تبدأ البحث عن الملفات و تحميلها"/>
 			<control caption="اتصل بالشبكة عن الإنتهاء من المعالج"/>
 			<control caption="عند تشغيل البرنامج Shareaza اتصل  بالشبكة "/>
 			<control caption="عند تشغيل نظام تشغيل الويندوز Shareaza بداء تشغيل"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption=" Shareaza تمتع بإستعمال"/>
 		</dialog>
 		<dialog name="CProfileManagerDlg" cookie="SyBuBuBu" caption="تحرير وضعيتي">

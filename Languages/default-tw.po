@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shareaza\n"
 "Report-Msgid-Bugs-To: shareaza <shareaza@cherubicsoft.com>\n"
-"POT-Creation-Date: 2026-12-18 20:28+0000\n"
+"POT-Creation-Date: 2027-01-01 21:44+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: ryo-oh-ki <ryo-oh-ki@narod.ru>\n"
 "Language-Team: Shareaza Development Team\n"
@@ -4703,6 +4703,14 @@ msgstr "Download Properties"
 msgid "Release notes"
 msgstr "發行說明"
 
+#: string;8016
+msgid "Do you want Shareaza to check for new versions?\\n\\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\\n\\nYou can change this in the settings, on the General page."
+msgstr ""
+
+#: string;8017
+msgid "%s\\n\\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\\n\\nscoop update shareaza-previ"
+msgstr ""
+
 #: string;8060
 msgid "Hub/Ultrapeer mode with %lu neighbour(s). %s in local library."
 msgstr "與結點或是超節點模式有 %lu 個鄰居，%s 個在本地的收藏。"
@@ -7767,75 +7775,79 @@ msgstr "系統啟動時，自動啟動 Shareaza"
 msgid "Show a prompt before opening URIs"
 msgstr "開啟 URIs 前提示我"
 
-#: cgeneralsettingspage;control;5
+#: cgeneralsettingspage;control;5 cwizardfinishedpage;control;7
+msgid "Check GitHub for new versions at startup, at most once every 7 days"
+msgstr ""
+
+#: cgeneralsettingspage;control;6
 msgid "Show rates in:"
 msgstr "使用速度單位："
 
-#: cgeneralsettingspage;control;6
+#: cgeneralsettingspage;control;7
 msgid "bits/second|bytes/second|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"
 msgstr "bits/每秒|bytes/每秒|b/每秒|B/每秒|Kb/每秒|KB/每秒|Mb/每秒|MB/每秒"
 
-#: cgeneralsettingspage;control;7
+#: cgeneralsettingspage;control;8
 msgid "_Downloads:"
 msgstr "下載："
 
-#: cgeneralsettingspage;control;8
+#: cgeneralsettingspage;control;9
 msgid "Expand new downloads by default"
 msgstr "自動展開新增的下載"
 
-#: cgeneralsettingspage;control;9 curlactiondlg;control;13
+#: cgeneralsettingspage;control;10 curlactiondlg;control;13
 msgid "Open a download _monitor window"
 msgstr "開啟一個下載監控視窗"
 
-#: cgeneralsettingspage;control;10
+#: cgeneralsettingspage;control;11
 msgid "_Search:"
 msgstr "搜尋："
 
-#: cgeneralsettingspage;control;11
+#: cgeneralsettingspage;control;12
 msgid "Expand multi-source files by default"
 msgstr "自動展開具有多重來源的檔案"
 
-#: cgeneralsettingspage;control;12
+#: cgeneralsettingspage;control;13
 msgid "Switch to Transfers view on download"
 msgstr "下載時切換至傳輸視窗"
 
-#: cgeneralsettingspage;control;13
+#: cgeneralsettingspage;control;14
 msgid "Hide side bar when starting search"
 msgstr "開始搜尋時隱藏side 列"
 
-#: cgeneralsettingspage;control;14
+#: cgeneralsettingspage;control;15
 msgid "Filter adult content from searches"
 msgstr "搜尋時過濾成人內容"
 
-#: cgeneralsettingspage;control;15
+#: cgeneralsettingspage;control;16
 msgid "_Tooltips:"
 msgstr "工具提示："
 
-#: cgeneralsettingspage;control;17
+#: cgeneralsettingspage;control;18
 msgid "Delay (ms):"
 msgstr "延遲時間（毫秒）："
 
-#: cgeneralsettingspage;control;20
+#: cgeneralsettingspage;control;21
 msgid "Opacity:"
 msgstr "不透明度："
 
-#: cgeneralsettingspage;control;22
+#: cgeneralsettingspage;control;23
 msgid "T_ray:"
 msgstr "系統列："
 
-#: cgeneralsettingspage;control;23
+#: cgeneralsettingspage;control;24
 msgid "When I click close:"
 msgstr "當我點選關閉鈕時："
 
-#: cgeneralsettingspage;control;24
+#: cgeneralsettingspage;control;25
 msgid "Ask Me|Close Immediately|Minimise to Tray|Close After Transfers"
 msgstr "詢問我|立刻關閉程式|最小化至系統列|傳輸後關閉"
 
-#: cgeneralsettingspage;control;25
+#: cgeneralsettingspage;control;26
 msgid "When I click minimise:"
 msgstr "當我點選最小化時："
 
-#: cgeneralsettingspage;control;26
+#: cgeneralsettingspage;control;27
 msgid "Normal|Minimise to Tray"
 msgstr "標準|最小化至系統列"
 
@@ -8915,7 +8927,7 @@ msgstr "每次我啟動 Shareaza 時連線至網路"
 msgid "Start Shareaza every time Windows starts"
 msgstr "視窗系統啟動時，啟動 Shareaza"
 
-#: cwizardfinishedpage;control;7
+#: cwizardfinishedpage;control;8
 msgid "Enjoy using Shareaza!"
 msgstr "好好享受使用 Shareaza 的樂趣吧！"
 

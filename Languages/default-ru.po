@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shareaza\n"
 "Report-Msgid-Bugs-To: shareaza <shareaza@cherubicsoft.com>\n"
-"POT-Creation-Date: 2026-12-18 20:28+0000\n"
+"POT-Creation-Date: 2027-01-01 21:44+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Nikolay Raspopov <raspopov@cherubicsoft.com>\n"
 "Language-Team: Shareaza Development Team\n"
@@ -4768,6 +4768,14 @@ msgstr "Свойства загрузки"
 msgid "Release notes"
 msgstr "Примечания к выпуску"
 
+#: string;8016
+msgid "Do you want Shareaza to check for new versions?\\n\\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\\n\\nYou can change this in the settings, on the General page."
+msgstr ""
+
+#: string;8017
+msgid "%s\\n\\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\\n\\nscoop update shareaza-previ"
+msgstr ""
+
 #: string;8060
 msgid "Hub/Ultrapeer mode with %lu neighbour(s). %s in local library."
 msgstr "G1/G2 Хаб соединён с %lu хостами.  %s в хранилище."
@@ -7831,75 +7839,79 @@ msgstr "Запуск Shareaza вместе с Windows"
 msgid "Show a prompt before opening URIs"
 msgstr "Спрашивать о перехвате ссылок"
 
-#: cgeneralsettingspage;control;5
+#: cgeneralsettingspage;control;5 cwizardfinishedpage;control;7
+msgid "Check GitHub for new versions at startup, at most once every 7 days"
+msgstr ""
+
+#: cgeneralsettingspage;control;6
 msgid "Show rates in:"
 msgstr "Скорость в:"
 
-#: cgeneralsettingspage;control;6
+#: cgeneralsettingspage;control;7
 msgid "bits/second|bytes/second|b/s|B/s|Kb/s|KB/s|Mb/s|MB/s"
 msgstr "бит/с|байт/с|б/с|Б/с|Кб/с|КБ/с|Мб/с|МБ/с"
 
-#: cgeneralsettingspage;control;7
+#: cgeneralsettingspage;control;8
 msgid "_Downloads:"
 msgstr "_Загрузки:"
 
-#: cgeneralsettingspage;control;8
+#: cgeneralsettingspage;control;9
 msgid "Expand new downloads by default"
 msgstr "Раскрывать дерево новых эагрузок"
 
-#: cgeneralsettingspage;control;9 curlactiondlg;control;13
+#: cgeneralsettingspage;control;10 curlactiondlg;control;13
 msgid "Open a download _monitor window"
 msgstr "Открыть окно _Монитора"
 
-#: cgeneralsettingspage;control;10
+#: cgeneralsettingspage;control;11
 msgid "_Search:"
 msgstr "_Поиск:"
 
-#: cgeneralsettingspage;control;11
+#: cgeneralsettingspage;control;12
 msgid "Expand multi-source files by default"
 msgstr "Раскрывать дерево источн. поиска"
 
-#: cgeneralsettingspage;control;12
+#: cgeneralsettingspage;control;13
 msgid "Switch to Transfers view on download"
 msgstr "При загрузке перейти к пересылкам"
 
-#: cgeneralsettingspage;control;13
+#: cgeneralsettingspage;control;14
 msgid "Hide side bar when starting search"
 msgstr "Скрыть панель поиска начав поиск"
 
-#: cgeneralsettingspage;control;14
+#: cgeneralsettingspage;control;15
 msgid "Filter adult content from searches"
 msgstr "Фильтровать поиск для взрослых"
 
-#: cgeneralsettingspage;control;15
+#: cgeneralsettingspage;control;16
 msgid "_Tooltips:"
 msgstr "По_казывать подсказки для:"
 
-#: cgeneralsettingspage;control;17
+#: cgeneralsettingspage;control;18
 msgid "Delay (ms):"
 msgstr "Задерж.(мс):"
 
-#: cgeneralsettingspage;control;20
+#: cgeneralsettingspage;control;21
 msgid "Opacity:"
 msgstr "Проз.:"
 
-#: cgeneralsettingspage;control;22
+#: cgeneralsettingspage;control;23
 msgid "T_ray:"
 msgstr "_Трей:"
 
-#: cgeneralsettingspage;control;23
+#: cgeneralsettingspage;control;24
 msgid "When I click close:"
 msgstr "Когда щелкаю закрыть:"
 
-#: cgeneralsettingspage;control;24
+#: cgeneralsettingspage;control;25
 msgid "Ask Me|Close Immediately|Minimise to Tray|Close After Transfers"
 msgstr "Спрашивать|Сразу закрыть|Отправить в трей|Закрыть после пересылок"
 
-#: cgeneralsettingspage;control;25
+#: cgeneralsettingspage;control;26
 msgid "When I click minimise:"
 msgstr "Когда щелкаю свернуть:"
 
-#: cgeneralsettingspage;control;26
+#: cgeneralsettingspage;control;27
 msgid "Normal|Minimise to Tray"
 msgstr "Обычное действие|Отправить в трей"
 
@@ -8979,7 +8991,7 @@ msgstr "Соединяться с сетью при каждом запуске 
 msgid "Start Shareaza every time Windows starts"
 msgstr "Запускать Shareaza при каждом запуске Windows"
 
-#: cwizardfinishedpage;control;7
+#: cwizardfinishedpage;control;8
 msgid "Enjoy using Shareaza!"
 msgstr "Наслаждайтесь использованием Shareaza!"
 

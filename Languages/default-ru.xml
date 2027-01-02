@@ -2770,6 +2770,8 @@
 		<string id="8013" value="Новых версий Shareazы не обнаружено."/>
 		<string id="8014" value="Свойства загрузки"/>
 		<string id="8015" value="Примечания к выпуску"/>
+		<string id="8016" value="Do you want Shareaza to check for new versions?\n\nWhen it starts, at most once every 7 days, Shareaza asks GitHub for its latest release. GitHub sees your IP address, as any website does. Shareaza downloads a new version only if you agree.\n\nYou can change this in the settings, on the General page."/>
+		<string id="8017" value="%s\n\nScoop installed this copy of Shareaza. To update it, close Shareaza and run:\n\nscoop update shareaza-previ"/>
 		<string id="8060" value="G1/G2 Хаб соединён с %lu хостами.  %s в хранилище."/>
 		<string id="8061" value="G1 Хаб соединён с %lu хостами.  %s в хранилище."/>
 		<string id="8062" value="G2 Хаб соединён с %lu хостами.  %s в хранилище."/>
@@ -3564,11 +3566,12 @@
 			<control caption="Применить"/>
 			<control/>
 		</dialog>
-		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Главное">
+		<dialog name="CGeneralSettingsPage" cookie="BuBuBuBuBuStCoBuBuBuBuBuBuBuBuBuSyStEdmsStmsBuStCoStCo" caption="Главное">
 			<control caption="_Основное:"/>
 			<control caption="Соединяться с сетями при старте"/>
 			<control caption="Запуск Shareaza вместе с Windows"/>
 			<control caption="Спрашивать о перехвате ссылок"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Скорость в:"/>
 			<control caption="бит/с|байт/с|б/с|Б/с|Кб/с|КБ/с|Мб/с|МБ/с"/>
 			<control caption="_Загрузки:"/>
@@ -4064,13 +4067,14 @@
 			<control/>
 			<control caption="Закрыть"/>
 		</dialog>
-		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuSt" caption="Добро пожаловать в Shareaza (6/6)">
+		<dialog name="CWizardFinishedPage" cookie="StStStBuBuBuBuSt" caption="Добро пожаловать в Shareaza (6/6)">
 			<control caption="Вот и всё!  Вы настроили Shareaza для работы на Вашем компьютере."/>
 			<control caption="Если Вам понадобится изменить установки, можно перезапустить мастер, выбрав соответствующий пункт из меню Инструменты."/>
 			<control caption="После закрытия мастера, можно своединиться с выбранными сетями и начать поиск и загрузку файлов."/>
 			<control caption="Соединиться с сетью, когда я закрою этот мастер"/>
 			<control caption="Соединяться с сетью при каждом запуске Shareaza"/>
 			<control caption="Запускать Shareaza при каждом запуске Windows"/>
+			<control caption="Check GitHub for new versions at startup, at most once every 7 days"/>
 			<control caption="Наслаждайтесь использованием Shareaza!"/>
 		</dialog>
 		<dialog name="CProfileManagerDlg" cookie="SyBuBuBu" caption="Профиль">
