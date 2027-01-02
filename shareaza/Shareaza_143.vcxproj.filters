@@ -1281,6 +1281,9 @@
     <ClInclude Include="DiscoveryServices.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="CacheAddress.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="WebAddress.h">
       <Filter>Header Files</Filter>
     </ClInclude>

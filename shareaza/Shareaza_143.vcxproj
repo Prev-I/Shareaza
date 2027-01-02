@@ -795,6 +795,7 @@
     <ClInclude Include="DiscoveryCount.h" />
     <ClInclude Include="DiscoveryPace.h" />
     <ClInclude Include="DiscoveryServices.h" />
+    <ClInclude Include="CacheAddress.h" />
     <ClInclude Include="WebAddress.h" />
     <ClInclude Include="DlgHex.h" />
     <ClInclude Include="Download.h" />

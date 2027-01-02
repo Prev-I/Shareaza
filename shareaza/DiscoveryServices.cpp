@@ -23,6 +23,7 @@
 #include "Shareaza.h"
 #include "Settings.h"
 #include "Buffer.h"
+#include "CacheAddress.h"
 #include "Datagrams.h"
 #include "DiscoveryServices.h"
 #include "G1Packet.h"
@@ -323,6 +324,17 @@ void CDiscoveryServices::Remove(CDiscoveryService* pService, BOOL bCheck)
 
 	if ( bCheck )
 		CheckMinimumServices();
+}
+
+bool CDiscoveryServices::IsCacheAddress(LPCTSTR pszAddress)
+{
+	return CacheAddress::IsValid( pszAddress );
+}
+
+bool CDiscoveryServices::CanSubmit(LPCTSTR pszAddress)
+{
+	// Some caches refuse an https:// address, and older clients ignore it
+	return ! WebAddress::IsSecure( pszAddress ) && IsCacheAddress( pszAddress );
 }
 
 BOOL CDiscoveryServices::CheckWebCacheValid(LPCTSTR pszAddress)
@@ -1453,9 +1465,8 @@ CDiscoveryService* CDiscoveryServices::GetRandomWebCache(PROTOCOLID nProtocol, B
 		CDiscoveryService* pService = m_pList.GetNext( pos );
 
 		if ( pService->m_nType == CDiscoveryService::dsWebCache && pService != pExclude &&
-			 // Some caches refuse an https:// address, and older clients ignore it
-			 ! ( bToSubmit && WebAddress::IsSecure( (LPCTSTR)pService->m_sAddress ) ) &&
-			 // Nor is a cache told about itself
+			 ( ! bToSubmit || CanSubmit( pService->m_sAddress ) ) &&
+			 // A cache is not told about itself
 			 ! ( pExclude && WebAddress::IsTwin( (LPCTSTR)pService->m_sAddress, (LPCTSTR)pExclude->m_sAddress ) ) )
 		{
 			if ( ! bWorkingOnly || ( pService->m_nAccesses > 0 && pService->m_nFailures == 0 ) )
@@ -1577,8 +1588,8 @@ BOOL CDiscoveryServices::RequestWebCache(BOOL bForced, CDiscoveryService* pServi
 		break;
 
 	case wcmSubmit:
-		if ( WebAddress::IsSecure( (LPCTSTR)pService->m_sAddress ) )
-			return FALSE;	// As in GetRandomWebCache
+		if ( ! CanSubmit( pService->m_sAddress ) )
+			return FALSE;
 		m_pSubmit = pService;
 		m_pWebCache = GetRandomWebCache( nProtocol, FALSE, pService, TRUE );
 		if ( m_pWebCache == NULL )
@@ -1871,7 +1882,7 @@ BOOL CDiscoveryServices::RunWebCacheGet(BOOL bCaches)
 			{
 				if ( WebAddress::IsWeb( (LPCTSTR)oParts[ 1 ] ) )
 				{
-					if ( Add( oParts[ 1 ], CDiscoveryService::dsWebCache, m_nLastQueryProtocol ) )
+					if ( IsCacheAddress( oParts[ 1 ] ) && Add( oParts[ 1 ], CDiscoveryService::dsWebCache, m_nLastQueryProtocol ) )
 					{
 						m_pWebCache->OnURLAdd();
 						nCaches++;
@@ -2076,6 +2087,10 @@ BOOL CDiscoveryServices::RunWebCacheGet(BOOL bCaches)
 			nHosts++;
 			m_pWebCache->m_bGnutella2 = FALSE;
 			m_pWebCache->m_bGnutella1 = TRUE;
+		}
+		else if ( WebAddress::IsWeb( (LPCTSTR)strLine ) && ! IsCacheAddress( strLine.SpanExcluding( _T(" ") ) ) )
+		{
+			// Not a valid web cache address: leave it out
 		}
 		else if ( Add( strLine.SpanExcluding( _T(" ") ), CDiscoveryService::dsWebCache, PROTOCOL_G1 ) )
 		{
