@@ -1,0 +1,34 @@
+name: Busy wait test
+
+on:
+    pull_request:
+      paths:
+        - shareaza/BusyWait.h
+        - tests/busy-wait/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/busy-wait-test.yml
+    push:
+      branches:
+        - main
+      paths:
+        - shareaza/BusyWait.h
+        - tests/busy-wait/**
+        - tests/common/minmax_trap.h
+        - tests/run.sh
+        - .github/workflows/busy-wait-test.yml
+
+permissions:
+    contents: read
+
+jobs:
+    busy-wait:
+        runs-on: ubuntu-latest
+        steps:
+        -   name: Checkout GIT sources
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            with:
+                persist-credentials: false
+
+        -   name: Build and run the busy wait test
+            run: bash tests/run.sh busy-wait

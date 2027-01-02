@@ -769,6 +769,7 @@
     <ClInclude Include="BTPacket.h" />
     <ClInclude Include="BTTrackerRequest.h" />
     <ClInclude Include="Buffer.h" />
+    <ClInclude Include="BusyWait.h" />
     <ClInclude Include="ChatCore.h" />
     <ClInclude Include="ChatSession.h" />
     <ClInclude Include="ChatWindows.h" />

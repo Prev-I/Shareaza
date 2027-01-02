@@ -41,6 +41,7 @@ Most tests are one C++ file that compiles client headers with g++ and runs.
 
 | Name | Standard | Trap header | Extra | Workflow |
 |---|---|---|---|---|
+| `busy-wait` | C++14 | yes | | `busy-wait-test.yml` |
 | `bzip-bound` | C++14 | yes | links the bundled bzip2, built with ASan and UBSan | `bzip-bound-test.yml` |
 | `cobs` | C++14 | yes | | `cobs-test.yml` |
 | `collection-kind` | C++14 | yes | | `collection-kind-test.yml` |

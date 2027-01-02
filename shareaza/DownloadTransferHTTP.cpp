@@ -31,6 +31,7 @@
 #include "FragmentedFile.h"
 #include "Network.h"
 #include "Buffer.h"
+#include "BusyWait.h"
 #include "ShareazaURL.h"
 #include "GProfile.h"
 #include "XML.h"
@@ -540,6 +541,7 @@ BOOL CDownloadTransferHTTP::SendRequest()
 	m_bGotRange			= FALSE;
 	m_bGotRanges		= FALSE;
 	m_bQueueFlag		= FALSE;
+	m_nRetryAfter		= 0;
 	m_nContentLength	= SIZE_UNKNOWN;
 	m_sContentType.Empty();
 	m_bGzip				= FALSE;
@@ -606,8 +608,7 @@ BOOL CDownloadTransferHTTP::OnRun()
 	case dtsBusy:
 		if ( tNow - m_tRequest > 1000 )
 		{
-			theApp.Message( MSG_ERROR, IDS_DOWNLOAD_BUSY, (LPCTSTR)m_sAddress, Settings.Downloads.RetryDelay / 1000 );
-			Close( TRI_TRUE );
+			CloseBusy( BusyWait::Seconds( m_nRetryAfter, m_pSource->m_nBusyCount - 1 ) );
 			return FALSE;
 		}
 		break;
@@ -1683,8 +1684,7 @@ void CDownloadTransferHTTP::OnDropped()
 	}
 	else if ( m_nState == dtsBusy )
 	{
-		theApp.Message( MSG_ERROR, IDS_DOWNLOAD_BUSY, (LPCTSTR)m_sAddress, Settings.Downloads.RetryDelay / 1000 );
-		Close( TRI_TRUE, m_nRetryAfter );
+		CloseBusy( BusyWait::Seconds( m_nRetryAfter, m_pSource->m_nBusyCount - 1 ) );
 	}
 	else if ( m_nState == dtsTiger )
     {
@@ -1702,8 +1702,7 @@ void CDownloadTransferHTTP::OnDropped()
     }
 	else if ( m_bBusyFault || m_bQueueFlag )
 	{
-		theApp.Message( MSG_ERROR, IDS_DOWNLOAD_BUSY, (LPCTSTR)m_sAddress, Settings.Downloads.RetryDelay / 1000 );
-		Close( TRI_TRUE, m_nRetryAfter );
+		CloseBusy( m_nRetryAfter );
 	}
 	else if ( m_nState == dtsDownloading && m_nContentLength == SIZE_UNKNOWN &&
 		m_pDownload->m_nSize == SIZE_UNKNOWN )

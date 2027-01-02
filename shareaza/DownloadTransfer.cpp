@@ -155,6 +155,22 @@ void CDownloadTransfer::Close(TRISTATE bKeepSource, DWORD nRetryAfter)
 }
 
 //////////////////////////////////////////////////////////////////////
+// CDownloadTransfer close after a busy answer
+
+void CDownloadTransfer::CloseBusy(DWORD nRetryAfter)
+{
+	ASSUME_LOCK( Transfers.m_pSection );
+
+	// The time that Close() sets: a later one already set for the source stays
+	const ULONGLONG tNow = GetTickCount64();
+	const ULONGLONG tRetry = m_pSource->CalcFailureDelay( nRetryAfter );
+	const ULONGLONG tAttempt = max( m_pSource->m_tAttempt, tRetry );
+	theApp.Message( MSG_ERROR, IDS_DOWNLOAD_BUSY, (LPCTSTR)m_sAddress, DWORD( ( tAttempt - tNow ) / 1000 ) );
+
+	Close( TRI_TRUE, nRetryAfter );
+}
+
+//////////////////////////////////////////////////////////////////////
 // CDownloadTransfer speed controls
 
 void CDownloadTransfer::Boost()
