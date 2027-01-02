@@ -831,11 +831,14 @@ BOOL CManagedSearch::ExecuteG2Mesh(const DWORD /*tTicks*/, const DWORD tSecs)
 						pHost->m_tKeyTime = tSecs;
 						pHost->m_nKeyValue = 0;
 
+						const CString strHub = pReceiver ? CString( inet_ntoa( pReceiver->sin_addr ) )
+							: IPv6ToString( &pReceiverIPv6->sin6_addr );
+
 						theApp.Message( MSG_DEBUG | MSG_FACILITY_SEARCH,
 							_T("Requesting query key from %s through %s"),
 							pHost->IsIPv6Host() ? IPv6ToString( &pHost->m_pAddressIPv6 )
 								: (LPCTSTR)CString( inet_ntoa( pHost->m_pAddress ) ),
-							(LPCTSTR)CString( inet_ntoa( pReceiver->sin_addr ) ) );
+							(LPCTSTR)strHub );
 						return TRUE;
 					}
 				}
