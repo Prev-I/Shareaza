@@ -1,6 +1,9 @@
 # Lost uses that a change made on purpose. The script prints the row to add.
 # Only the rows that a change adds count for it: older ones do nothing, and can be deleted.
 # name	uses before	uses after
+BZipBound::kDCFileList	6	4
+IsType	5	4
+call:UnBZip	4	3
 CHECK_UDP	12	11
 call:IsFirewalled	21	20
 WebAddress::IsSecure	3	1

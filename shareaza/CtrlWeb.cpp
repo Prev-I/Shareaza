@@ -26,6 +26,8 @@
 #include "CoolMenu.h"
 #include "Skin.h"
 
+#include <mshtmdid.h>	// DLCTL flags
+
 #ifdef _DEBUG
 #undef THIS_FILE
 static char THIS_FILE[]=__FILE__;
@@ -60,7 +62,6 @@ END_MESSAGE_MAP()
 CWebCtrl::CWebCtrl()
 {
 	m_bSandbox	= FALSE;
-	m_tFrame	= 0;
 	m_pMenu		= NULL;
 }
 
@@ -103,7 +104,13 @@ void CWebCtrl::EnableCoolMenu(BOOL bEnable)
 void CWebCtrl::EnableSandbox(BOOL bSandbox)
 {
 	m_bSandbox = bSandbox;
-	if ( m_pBrowser ) m_pBrowser->put_Offline( m_bSandbox ? VARIANT_TRUE : VARIANT_FALSE );
+	if ( ! m_pBrowser ) return;
+
+	m_pBrowser->put_Offline( m_bSandbox ? VARIANT_TRUE : VARIANT_FALSE );
+
+	// Make the control read the flags of OnAmbientProperty again
+	CComQIPtr< IOleControl > pControl( m_pBrowser );
+	if ( pControl ) pControl->OnAmbientPropertyChange( DISPID_AMBIENT_DLCONTROL );
 }
 
 void CWebCtrl::SetExternal(IDispatch* pDispatch)
@@ -281,35 +288,33 @@ LRESULT PASCAL CWebCtrl::WebWndProc(HWND hWnd, UINT nMsg, WPARAM wParam, LPARAM 
 /////////////////////////////////////////////////////////////////////////////
 // CWebCtrl browser event handlers
 
-void CWebCtrl::BeforeNavigate2(LPDISPATCH /*pDispatch*/, VARIANT* pvURL, VARIANT* pvFlags, VARIANT* pvTargetFrameName, VARIANT* pvPostData, VARIANT* pvHeaders, VARIANT_BOOL* pvCancel)
+void CWebCtrl::BeforeNavigate2(LPDISPATCH /*pDispatch*/, VARIANT* pvURL, VARIANT* /*pvFlags*/, VARIANT* /*pvTargetFrameName*/, VARIANT* /*pvPostData*/, VARIANT* /*pvHeaders*/, VARIANT_BOOL* pvCancel)
 {
 	ASSERT(V_VT(pvURL) == VT_BSTR);
-	ASSERT(V_VT(pvTargetFrameName) == VT_BSTR);
 	ASSERT(pvCancel != NULL);
-	*pvCancel = VARIANT_FALSE;
+	const CString strURL( V_BSTR(pvURL) );
 
-	if ( SysStringLen( V_BSTR(pvTargetFrameName) ) == 0 )
-	{
-		CString strURL( V_BSTR(pvURL) );
-
-		if ( _tcsncmp( strURL, _T("http"), 4 ) == 0 )
-		{
-			*pvCancel = VARIANT_TRUE;
-			m_tFrame = GetTickCount();
-			COleVariant vFrame(	 _T("_blank"), VT_BSTR );
-			m_pBrowser->Navigate2( pvURL, pvFlags, &vFrame, pvPostData, pvHeaders );
-		}
-	}
+	const bool bAllow = ! m_bSandbox || strURL.CompareNoCase( _T("about:blank") ) == 0 ||
+		_tcsnicmp( strURL, _PT("p2p-col:") ) == 0;
+	*pvCancel = bAllow ? VARIANT_FALSE : VARIANT_TRUE;
 }
 
 void CWebCtrl::OnNewWindow2(LPDISPATCH* /*ppDisp*/, VARIANT_BOOL* pbCancel)
 {
-	*pbCancel = VARIANT_FALSE;
+	*pbCancel = m_bSandbox ? VARIANT_TRUE : VARIANT_FALSE;
+}
 
-	if ( m_bSandbox )
+BOOL CWebCtrl::OnAmbientProperty(COleControlSite* pSite, DISPID dispid, VARIANT* pvar)
+{
+	if ( m_bSandbox && dispid == DISPID_AMBIENT_DLCONTROL )
 	{
-		if ( GetTickCount() - m_tFrame > 1500 ) *pbCancel = VARIANT_TRUE;
+		V_VT( pvar ) = VT_I4;
+		V_I4( pvar ) = DLCTL_NO_BEHAVIORS | DLCTL_NO_JAVA | DLCTL_NO_DLACTIVEXCTLS |
+			DLCTL_NO_RUNACTIVEXCTLS | DLCTL_NO_CLIENTPULL;
+		return TRUE;
 	}
+
+	return CWnd::OnAmbientProperty( pSite, dispid, pvar );
 }
 
 /////////////////////////////////////////////////////////////////////////////
@@ -524,9 +529,16 @@ STDMETHODIMP CWebCtrl::DocSite::XInternetSecurityManager::GetZoneMappings(DWORD 
 	return INET_E_DEFAULT_ACTION;
 }
 
-STDMETHODIMP CWebCtrl::DocSite::XInternetSecurityManager::MapUrlToZone(LPCWSTR /*pwszUrl*/, DWORD* /*pdwZone*/, DWORD /*dwFlags*/)
+STDMETHODIMP CWebCtrl::DocSite::XInternetSecurityManager::MapUrlToZone(LPCWSTR pwszUrl, DWORD* pdwZone, DWORD /*dwFlags*/)
 {
-	return INET_E_DEFAULT_ACTION;
+	METHOD_PROLOGUE(CWebCtrl::DocSite, InternetSecurityManager)
+
+	if ( ! pThis->GetCtrl()->m_bSandbox || pwszUrl == NULL || pdwZone == NULL ||
+		 _tcsnicmp( pwszUrl, _PT("p2p-col:") ) == 0 || _tcsicmp( pwszUrl, _T("about:blank") ) == 0 )
+		return INET_E_DEFAULT_ACTION;
+
+	*pdwZone = URLZONE_UNTRUSTED;
+	return S_OK;
 }
 
 STDMETHODIMP CWebCtrl::DocSite::XInternetSecurityManager::ProcessUrlAction(LPCWSTR pwszUrl, DWORD dwAction, BYTE *pPolicy, DWORD cbPolicy, BYTE* /*pContext*/, DWORD /*cbContext*/, DWORD /*dwFlags*/, DWORD /*dwReserved*/)

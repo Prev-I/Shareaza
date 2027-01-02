@@ -202,8 +202,6 @@
 #define IDI_USER                        347
 #define IDI_USER_ME                     348
 #define IDD_DEBUG_HEX                   350
-#define IDR_XSL_DCFileListStyle         351
-#define IDR_XSL_ShareazaFileListStyle   352
 #define IDD_SETTINGS_TLS                353
 #define IDD_IPLIST_ADD                  354
 #define IDI_GITHUB                      355

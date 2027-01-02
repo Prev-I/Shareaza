@@ -1491,6 +1491,9 @@
     <ClInclude Include="HtmlText.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="CollectionPage.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="HubHorizon.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -2975,9 +2978,5 @@
     <CustomBuild Include="Res\style.css">
       <Filter>Resource Files</Filter>
     </CustomBuild>
-  </ItemGroup>
-  <ItemGroup>
-    <Xml Include="Res\ShareazaFileListStyle.xsl" />
-    <Xml Include="Res\DCFileListStyle.xsl" />
   </ItemGroup>
 </Project>

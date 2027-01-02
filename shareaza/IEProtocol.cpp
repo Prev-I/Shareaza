@@ -23,7 +23,6 @@
 #include "Shareaza.h"
 #include "Settings.h"
 #include "Buffer.h"
-#include "BZipBound.h"
 #include "CoolInterface.h"
 #include "IEProtocol.h"
 #include "Library.h"
@@ -34,7 +33,6 @@
 #include "LibraryHistory.h"
 #include "CollectionFile.h"
 #include "XML.h"
-#include "ZIPFile.h"
 #include "ShellIcons.h"
 #include "Connection.h"
 #include "ImageFile.h"
@@ -393,150 +391,29 @@ HRESULT CIEProtocol::OnRequest(LPCTSTR pszURL, CBuffer& oBuffer, CString& sMimeT
 
 HRESULT CIEProtocol::OnRequestCollection(LPCTSTR pszURL, CBuffer& oBuffer, CString& sMimeType, BOOL bParseOnly)
 {
-	CString strURL = pszURL;
-
-	CString strURN = strURL.SpanExcluding( _T("/") );
-	if ( strURN.IsEmpty() )
-		return INET_E_INVALID_URL;
+	// Hash of the collection, and an optional slash
+	const CString strURL = CString( pszURL ).SpanExcluding( _T("#?") );
+	const CString strHash = strURL.SpanExcluding( _T("/") );
+	if ( strURL.GetLength() > strHash.GetLength() + 1 )
+		return INET_E_OBJECT_NOT_FOUND;
 
 	Hashes::Sha1Hash oSHA1;
-	oSHA1.fromString( strURN );
+	if ( ! oSHA1.fromString( strHash ) )
+		return INET_E_INVALID_URL;
 
 	CSingleLock oLock( &Library.m_pSection, FALSE );
 	if ( ! oLock.Lock( 500 ) )
 		return INET_E_OBJECT_NOT_FOUND;
 
-	if ( oSHA1 )
-	{
-		// Render simple collection as HTML
-		CAlbumFolder* pCollAlbum = LibraryFolders.GetCollection( oSHA1 );
-		if ( pCollAlbum )
-		{
-			CCollectionFile* pCollFile = pCollAlbum->GetCollection();
-			if ( pCollFile && pCollFile->IsType( CCollectionFile::SimpleCollection ) )
-			{
-				if ( ! bParseOnly )
-				{
-					if (strURL.Find(_T("/shareaza_filelist_style.xsl")) > 0){
-						oBuffer.Print( LoadHTML( GetModuleHandle( NULL ), IDR_XSL_ShareazaFileListStyle ) );
-						sMimeType = _T("text/xsl");
-						return S_OK;
-					}
-
-					pCollFile->Render( oBuffer );
-					sMimeType = _T("text/xml");
-				}
-				return S_OK;
-			}
-			else if ( pCollFile && pCollFile->IsType( CCollectionFile::DCCollection ) )
-			{
-				if ( ! bParseOnly ){
-					if (strURL.Find(_T("/dc_filelist_style.xsl")) > 0){
-						oBuffer.Print( LoadHTML( GetModuleHandle( NULL ), IDR_XSL_DCFileListStyle ) );
-						sMimeType = _T("text/xsl");
-						return S_OK;
-					}
-
-					// Try to load as urn first
-					CLibraryFile* pDCCollFile = LibraryMaps.LookupFileByURN( strURN, FALSE, TRUE );
-					if ( ! pDCCollFile )
-					{
-						// else load as sha1
-						if ( ! oSHA1 )
-							return INET_E_INVALID_URL;
-						pDCCollFile = LibraryMaps.LookupFileBySHA1( oSHA1, FALSE, TRUE );
-						if ( ! pDCCollFile )
-							return INET_E_INVALID_URL;
-					}
-
-					CString strDCCollPath = pDCCollFile->GetPath();
-					CFile pDCFile(strDCCollPath, CFile::modeRead);
-					const ULONGLONG nFileSize = pDCFile.GetLength();
-					if ( nFileSize > BZipBound::kDCFileList )
-					{
-						theApp.Message( MSG_DEBUG, _T("DC file list is too large: %s"), (LPCTSTR)strDCCollPath );
-						return INET_E_CANNOT_LOAD_DATA;
-					}
-					const UINT nInSize = (UINT)nFileSize;
-
-					CBuffer pDCBuffer;
-
-					if ( ! pDCBuffer.EnsureBuffer( nInSize ) )
-						// Out of memory
-						return INET_E_CANNOT_LOAD_DATA;
-
-					if ( pDCFile.Read( pDCBuffer.GetData(), nInSize ) != nInSize )
-						// File read error
-						return INET_E_CANNOT_LOAD_DATA;
-					pDCBuffer.m_nLength = nInSize;
-
-					pDCFile.Close();
-
-					if ( ! pDCBuffer.UnBZip( BZipBound::kDCFileList ) )
-					{
-						theApp.Message( MSG_DEBUG, _T("DC file list could not be uncompressed: %s"), (LPCTSTR)strDCCollPath );
-						return INET_E_CANNOT_LOAD_DATA;
-					}
-
-					CString strTemp;
-					strTemp.Format(	_T("<?xml-stylesheet type=\"text/xsl\" href=\"dc_filelist_style.xsl\"?>") );
-					oBuffer.Print( strTemp , CP_UTF8 );
-					oBuffer.AddBuffer( &pDCBuffer );
-					sMimeType = _T("text/xml");
-					return S_OK;
-				}
-			}
-		}
-	}
-
-	// Load file directly from ZIP
-
-	// Try to load as urn first
-	CLibraryFile* pCollFile = LibraryMaps.LookupFileByURN( strURN, FALSE, TRUE );
-	if ( ! pCollFile )
-	{
-		// else load as sha1
-		if ( ! oSHA1 )
-			return INET_E_INVALID_URL;
-		pCollFile = LibraryMaps.LookupFileBySHA1( oSHA1, FALSE, TRUE );
-		if ( ! pCollFile )
-			return INET_E_INVALID_URL;
-	}
-
-	CString strCollPath = pCollFile->GetPath();
-
-	oLock.Unlock();
-
-	CZIPFile oCollZIP;
-	if ( ! oCollZIP.Open( strCollPath ) )
-		return INET_E_OBJECT_NOT_FOUND;
-
-	CString strPath = URLDecode( strURL.Mid( strURN.GetLength() + 1 ) );
-	bool bDir = strPath.IsEmpty() || ( strPath.GetAt( strPath.GetLength() - 1 ) == _T('/') );
-
-	CString strFile = ( bDir ? ( strPath + _T("index.htm") ) : strPath );
-	CZIPFile::File* pFile = oCollZIP.GetFile( strFile, TRUE );
-	if ( ! pFile )
-	{
-		if ( bDir )
-		{
-			strFile = strPath + _T("collection.xml");
-			pFile = oCollZIP.GetFile( strFile, TRUE );
-			if ( ! pFile )
-				return INET_E_OBJECT_NOT_FOUND;
-		}
-		else
-			return INET_E_OBJECT_NOT_FOUND;
-	}
-
-	CAutoPtr< CBuffer > pSource ( pFile->Decompress() );
-	if ( ! pSource )
+	CAlbumFolder* pFolder = LibraryFolders.GetCollection( oSHA1 );
+	const CCollectionFile* pCollection = pFolder ? pFolder->GetCollection() : NULL;
+	if ( pCollection == NULL )
 		return INET_E_OBJECT_NOT_FOUND;
 
 	if ( ! bParseOnly )
 	{
-		oBuffer.AddBuffer( pSource );
-		sMimeType = ShellIcons.GetMIME( PathFindExtension( strFile ) );
+		pCollection->Render( oBuffer );
+		sMimeType = _T("text/html");
 	}
 	return S_OK;
 }

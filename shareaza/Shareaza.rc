@@ -27,14 +27,6 @@ LANGUAGE LANG_ENGLISH, SUBLANG_NEUTRAL
 #pragma code_page(1252)
 #endif //_WIN32
 
-/////////////////////////////////////////////////////////////////////////////
-//
-// XSL
-//
-
-IDR_XSL_ShareazaFileListStyle XSL                     "Res\\ShareazaFileListStyle.xsl"
-IDR_XSL_DCFileListStyle XSL                     "Res\\DCFileListStyle.xsl"
-
 #ifdef APSTUDIO_INVOKED
 /////////////////////////////////////////////////////////////////////////////
 //

@@ -23,9 +23,13 @@
 #include "Shareaza.h"
 #include "Settings.h"
 #include "CollectionFile.h"
+#include "CollectionPage.h"
+#include "CoolInterface.h"
+#include "Skin.h"
 #include "ZIPFile.h"
 #include "Buffer.h"
 #include "BZipBound.h"
+#include "IEProtocol.h"
 #include "XML.h"
 #include "Schema.h"
 #include "SchemaCache.h"
@@ -49,8 +53,7 @@ IMPLEMENT_DYNAMIC(CCollectionFile, CComObject)
 // CCollectionFile construction
 
 CCollectionFile::CCollectionFile() :
-	m_pMetadata ( NULL ),
-	m_nType( ShareazaCollection )
+	m_pMetadata ( NULL )
 {
 }
 
@@ -181,8 +184,6 @@ int CCollectionFile::GetMissingCount() const
 
 BOOL CCollectionFile::LoadShareaza(LPCTSTR pszFile)
 {
-	m_nType = ShareazaCollection;
-
 	CZIPFile pZIP;
 	if ( ! pZIP.Open( pszFile ) )
 		return FALSE;
@@ -190,9 +191,6 @@ BOOL CCollectionFile::LoadShareaza(LPCTSTR pszFile)
 	CZIPFile::File* pFile = pZIP.GetFile( _T("Collection.xml"), TRUE );
 	if ( pFile == NULL )
 		return FALSE;
-
-	if ( pZIP.GetCount() == 1 )
-		m_nType = SimpleCollection;
 
 	auto_ptr< CBuffer > pBuffer ( pFile->Decompress() );
 	if ( ! pBuffer.get() )
@@ -257,8 +255,6 @@ BOOL CCollectionFile::LoadShareaza(LPCTSTR pszFile)
 
 BOOL CCollectionFile::LoadEMule(LPCTSTR pszFile)
 {
-	m_nType = SimpleCollection;
-
 	// TODO: Add schema detection
 	m_sThisURI = CSchema::uriFolder;
 	m_sParentURI = CSchema::uriCollectionsFolder;
@@ -327,8 +323,6 @@ BOOL CCollectionFile::LoadEMule(LPCTSTR pszFile)
 
 BOOL CCollectionFile::LoadDC(LPCTSTR pszFile)
 {
-	m_nType = DCCollection;
-
 	// TODO: Add schema detection
 	m_sThisURI = CSchema::uriFolder;
 	m_sParentURI = CSchema::uriCollectionsFolder;
@@ -383,7 +377,7 @@ BOOL CCollectionFile::LoadDC(LPCTSTR pszFile)
 	return ( m_pFiles.GetCount() != 0 );
 }
 
-void CCollectionFile::LoadDC(CXMLElement* pRoot)
+void CCollectionFile::LoadDC(CXMLElement* pRoot, const CString& strPath)
 {
 	for ( POSITION pos = pRoot->GetElementIterator() ; pos ; )
 	{
@@ -392,7 +386,9 @@ void CCollectionFile::LoadDC(CXMLElement* pRoot)
 		{
 			// <Directory Name="Downloads">
 
-			LoadDC( pElement );
+			// A path at its limit does not grow further
+			LoadDC( pElement, ( strPath.GetLength() > CollectionPage::kMaxPath ) ? strPath :
+				strPath + pElement->GetAttributeValue( _T("Name") ) + _T("/") );
 		}
 		else if ( pElement->IsNamed( _T("File") ) )
 		{
@@ -401,6 +397,7 @@ void CCollectionFile::LoadDC(CXMLElement* pRoot)
 			auto_ptr< File > pNewFile( new File( this ) );
 			if ( pNewFile.get() && pNewFile->Parse( pElement ) )
 			{
+				pNewFile->m_sPath = strPath;
 				m_pFiles.AddTail( pNewFile.release() );
 			}
 		}
@@ -409,8 +406,6 @@ void CCollectionFile::LoadDC(CXMLElement* pRoot)
 
 BOOL CCollectionFile::LoadText(LPCTSTR pszFile, CollectionKind::Kind nKind)
 {
-	m_nType = SimpleCollection;
-
 	// TODO: Add schema detection
 	m_sThisURI = CSchema::uriFolder;
 	m_sParentURI = CSchema::uriCollectionsFolder;
@@ -519,59 +514,73 @@ CXMLElement* CCollectionFile::AddMetadata(CXMLElement* pParent, const CXMLElemen
 	return pMetadata;
 }
 
+CString CCollectionFile::GetDescription(const CXMLElement* pMetadata)
+{
+	const CXMLElement* pBody = pMetadata ? pMetadata->GetFirstElement() : NULL;
+	if ( pBody == NULL ) return CString();
+
+	// The schemas have different names for it
+	static LPCTSTR const pszNames[] = { _T("description"), _T("fileDescription"), _T("realdescription"),
+		_T("abstract"), _T("comments") };
+	for ( LPCTSTR pszName : pszNames )
+	{
+		const CString strValue = pBody->GetAttributeValue( pszName );
+		if ( ! strValue.IsEmpty() ) return strValue;
+	}
+	return CString();
+}
+
 void CCollectionFile::Render(CBuffer& strBuffer) const
 {
-	strBuffer.EnsureBuffer( GetFileCount() * 128 + 256 );
+	CString strFontSize, strNumber;
+	strFontSize.Format( _T("%u"), Settings.Fonts.FontSize );
+	const CString strWindow = ToCSSColor( CoolInterface.m_crWindow );
+	const CString strText = ToCSSColor( CoolInterface.m_crText );
+	const CString strLink = ToCSSColor( CoolInterface.m_crTextLink );
+	const CString strBanner = ToCSSColor( Skin.m_crBannerBack );
+	const CString strBannerText = ToCSSColor( Skin.m_crBannerText );
+	const CString strRow = ToCSSColor( Skin.m_crSchemaRow[ 1 ] );
+	const CollectionPage::Look oLook = { Settings.Fonts.DefaultFont, strFontSize,
+		strWindow, strText, strLink, strBanner, strBannerText, strRow };
 
-	// Every value is escaped: the collection's own text must stay text in the XML
-	CString sHead;
+	CString strHTML;
+	CollectionPage::Begin( strHTML, oLook, GetTitle(), GetDescription( m_pMetadata ) );
 
-	sHead.Format(	_T("<?xml-stylesheet type=\"text/xsl\" href=\"shareaza_filelist_style.xsl\"?>\n")
-					_T("<FileList title=\"%s\" font=\"%s\" fontSize=\"%u\">\n"),
-		(LPCTSTR)Escape( GetTitle() ),
-		(LPCTSTR)Escape( Settings.Fonts.DefaultFont ), Settings.Fonts.FontSize);
-	strBuffer.Print(sHead, CP_UTF8);
-
-	DWORD i = 1;
-	for ( POSITION pos = GetFileIterator(); pos; ++i )
+	int nRow = 0;
+	for ( POSITION pos = GetFileIterator() ; pos && nRow < CollectionPage::kMaxRows &&
+		strHTML.GetLength() < CollectionPage::kMaxPage ; )
 	{
-		CCollectionFile::File* pFile = GetNextFile( pos );
+		const File* pFile = GetNextFile( pos );
 
 		CString strURN;
 		if ( pFile->m_oSHA1 )
-		{
 			strURN = pFile->m_oSHA1.toUrn();
-		}
 		else if ( pFile->m_oTiger )
-		{
 			strURN = pFile->m_oTiger.toUrn();
-		}
 		else if ( pFile->m_oED2K )
-		{
 			strURN = pFile->m_oED2K.toUrn();
-		}
 		else if ( pFile->m_oMD5 )
-		{
 			strURN = pFile->m_oMD5.toUrn();
-		}
 		else if ( pFile->m_oBTH )
-		{
 			strURN = pFile->m_oBTH.toUrn();
-		}
 
-		CString strTemp;
-		strTemp.Format( _T("<File index=\"%u\" urn=\"%s\" path=\"%s\" name=\"%s\" size=\"%s\" />\n"),
-			i, (LPCTSTR)Escape( strURN ), (LPCTSTR)Escape( pFile->m_sPath ), (LPCTSTR)Escape( pFile->m_sName ),
-			(LPCTSTR)Escape( Settings.SmartVolume( pFile->m_nSize ) ) );
+		CString strSize;
+		if ( pFile->m_nSize != SIZE_UNKNOWN )
+			strSize = Settings.SmartVolume( pFile->m_nSize );
+		const CString strDescription = GetDescription( pFile->m_pMetadata );
+		const CollectionPage::Row oRow = { strURN, pFile->m_sPath, pFile->m_sName, strSize, strDescription };
 
-		strBuffer.Print(strTemp, CP_UTF8);
+		strNumber.Format( _T("%d"), ++nRow );
+		CollectionPage::Add( strHTML, strNumber, ( nRow & 1 ) == 0, oRow );
 	}
 
+	CString strLeftOut;
+	if ( GetFileCount() > nRow )
+		strLeftOut.Format( _T("%Id"), GetFileCount() - nRow );
+	CollectionPage::End( strHTML, strLeftOut );
 
-	CString strFoot = _T("</FileList>");
-
-	strBuffer.Print(strFoot, CP_UTF8); 
- }
+	strBuffer.Print( strHTML, CP_UTF8 );
+}
 
 /////////////////////////////////////////////////////////////////////////////
 // CCollectionFile::File construction
