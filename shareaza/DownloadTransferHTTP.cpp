@@ -1002,13 +1002,14 @@ BOOL CDownloadTransferHTTP::OnHeaderLine(CString& strHeader, CString& strValue)
 		nPos = strValue.Find( _T("pollmin=") );
 		if ( nPos >= 0 && _stscanf( strValue.Mid( nPos + 8 ), _T("%lu"), &nLimit ) == 1 )
 		{
-			m_nRetryDelay = max( m_nRetryDelay, nLimit * 1000 + 3000  );
+			m_nRetryDelay = max( m_nRetryDelay, SourceTime::Delay( nLimit, 3000 ) );
 		}
 		
 		nPos = strValue.Find( _T("pollmax=") );
 		if ( nPos >= 0 && _stscanf( strValue.Mid( nPos + 8 ), _T("%lu"), &nLimit ) == 1 )
 		{
-			m_nRetryDelay = min( m_nRetryDelay, nLimit * 1000 - 8000 );
+			if ( nLimit >= 8 )
+				m_nRetryDelay = min( m_nRetryDelay, SourceTime::Delay( nLimit - 8 ) );
 		}
 
 		nPos = strValue.Find( _T("id=") );

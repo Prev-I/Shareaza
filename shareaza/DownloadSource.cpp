@@ -723,7 +723,7 @@ ULONGLONG CDownloadSource::CalcFailureDelay(DWORD nRetryAfter) const
 
 	if ( nRetryAfter )
 	{
-		nDelay = nRetryAfter * 1000;
+		nDelay = SourceTime::Delay( nRetryAfter );
 	}
 	else if ( m_pDownload->IsPaused() )
 	{
@@ -732,17 +732,7 @@ ULONGLONG CDownloadSource::CalcFailureDelay(DWORD nRetryAfter) const
 	else
 	{
 		DWORD nDelayFactor = max( ( m_nBusyCount ? m_nBusyCount - 1 : 0 ), m_nFailures );
-		nDelay = Settings.Downloads.RetryDelay * ( 1u << nDelayFactor );
-		if ( nDelayFactor < 20 )
-		{
-			if ( nDelay > 3600000 )
-				nDelay = 3600000;
-		}
-		else  // I think it is nasty to set 1 Day delay
-		{
-			if ( nDelay > 86400000 )
-				nDelay = 86400000; 
-		}
+		nDelay = SourceTime::Backoff( Settings.Downloads.RetryDelay, nDelayFactor );
 	}
 
 	return SourceTime::After( GetTickCount64(), nDelay );
