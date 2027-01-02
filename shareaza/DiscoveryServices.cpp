@@ -320,6 +320,8 @@ void CDiscoveryServices::Remove(CDiscoveryService* pService, BOOL bCheck)
 	ASSUME_LOCK( Network.m_pSection );
 
 	if ( POSITION pos = m_pList.Find( pService ) ) m_pList.RemoveAt( pos );
+	if ( m_pWebCache == pService ) m_pWebCache = NULL;
+	if ( m_pSubmit == pService ) m_pSubmit = NULL;
 	delete pService;
 
 	if ( bCheck )
@@ -484,6 +486,7 @@ void CDiscoveryServices::Clear()
 	}
 
 	m_pList.RemoveAll();
+	m_pWebCache = m_pSubmit = NULL;
 }
 
 void CDiscoveryServices::Stop()
@@ -1987,7 +1990,7 @@ BOOL CDiscoveryServices::RunWebCacheGet(BOOL bCaches)
 						DWORD nAccessPeriod;
 						if ( _stscanf( oParts[ 3 ], _T("%lu"), &nAccessPeriod ) == 1 )
 						{
-							m_pWebCache->m_nAccessPeriod = nAccessPeriod;
+							m_pWebCache->m_nAccessPeriod = DiscoveryPace::Period( nAccessPeriod, Settings.Discovery.AccessPeriod );
 						}
 					}
 				}
@@ -2247,7 +2250,7 @@ BOOL CDiscoveryServices::RunWebCacheUpdate()
 			DWORD nAccessPeriod;
 			if ( _stscanf( (LPCTSTR)strLine + 16, _T("%lu"), &nAccessPeriod ) == 1 )
 			{
-				m_pWebCache->m_nAccessPeriod = nAccessPeriod;
+				m_pWebCache->m_nAccessPeriod = DiscoveryPace::Period( nAccessPeriod, Settings.Discovery.AccessPeriod );
 			}
 		}
 		else if ( _tcsnicmp( strLine, _T("i|update|period|"), 16 ) == 0 )
@@ -2255,7 +2258,7 @@ BOOL CDiscoveryServices::RunWebCacheUpdate()
 			DWORD nUpdatePeriod;
 			if ( _stscanf( (LPCTSTR)strLine + 16, _T("%lu"), &nUpdatePeriod ) == 1 )
 			{
-				m_pWebCache->m_nUpdatePeriod = nUpdatePeriod;
+				m_pWebCache->m_nUpdatePeriod = DiscoveryPace::Period( nUpdatePeriod, Settings.Discovery.DefaultUpdate );
 			}
 		}
 		else if ( strLine == _T("i|force|remove") )
@@ -2439,7 +2442,8 @@ void CDiscoveryServices::OnResolve(PROTOCOLID nProtocol, LPCTSTR szAddress, cons
 						pItem->WriteByte( Neighbours.IsG1Ultrapeer() ? GGEP_SCP_ULTRAPEER : GGEP_SCP_LEAF );
 					}
 					pBlock.Write( pPing );
-					Datagrams.Send( pAddress, nPort, pPing, TRUE, NULL, FALSE );
+					if ( Datagrams.Send( pAddress, nPort, pPing, TRUE, NULL, FALSE ) && pService != NULL )
+						pService->m_bPingSent = true;
 				}
 			}
 			else
@@ -2485,6 +2489,7 @@ CDiscoveryService::CDiscoveryService(Type nType, LPCTSTR pszAddress) :
 	m_nSubType		( dsOldBootStrap ),
 	m_pAddress		(),
 	m_nPort			( 0 ),
+	m_bPingSent		( false ),
 	m_tRequested	( 0 ),
 	m_tAnswered		( 0 )
 {
@@ -2549,6 +2554,8 @@ void CDiscoveryService::Serialize(CArchive& ar, int nVersion)
 		}
 		ar >> m_nAccessPeriod;
 		ar >> m_nUpdatePeriod;
+		m_nAccessPeriod = DiscoveryPace::Period( m_nAccessPeriod, Settings.Discovery.AccessPeriod );
+		m_nUpdatePeriod = DiscoveryPace::Period( m_nUpdatePeriod, Settings.Discovery.DefaultUpdate );
 		if ( nVersion > 6 )
 		{
 			ar >> m_sPong;
@@ -2593,6 +2600,14 @@ BOOL CDiscoveryService::ResolveGnutella(BOOL bForced)
 	const DWORD tNow = static_cast< DWORD >( time( NULL ) );
 	if ( ! bForced && tNow < 300 + m_tAccessed )
 		return FALSE;
+
+	// Counts as a failure
+	if ( ! bForced && m_bPingSent && tNow >= 300 + m_tAccessed )
+	{
+		m_bPingSent = false;
+		OnFailure();	// May delete this service
+		return FALSE;
+	}
 
 	CString strHost	= m_sAddress;
 	int nSkip = 0;
@@ -2743,6 +2758,7 @@ void CDiscoveryService::OnURLAdd(int nCount)
 void CDiscoveryService::OnSuccess()
 {
 	m_nFailures = 0;
+	m_bPingSent = false;
 
 	if ( m_nType == CDiscoveryService::dsWebCache ||
 		 m_nType == CDiscoveryService::dsServerMet ||

@@ -32,6 +32,13 @@ namespace DiscoveryPace
 const uint32_t kSettled = 5 * 60;			// A leaf with a hub for this long is settled
 const uint32_t kInterval = 3 * 60 * 60;		// Between the queries of a settled leaf, all caches together
 const uint32_t kFailureWait = 60;			// After a failed query with a hub; doubles at each failure in a row
+const uint32_t kPeriodMax = 30 * 24 * 60 * 60;	// Seconds
+
+// The period of a service in seconds, from nAsked and our own nOwn.
+inline uint32_t Period(uint32_t nAsked, uint32_t nOwn)
+{
+	return nAsked < nOwn ? nOwn : nAsked < kPeriodMax ? nAsked : kPeriodMax;
+}
 
 // The web cache queries for hosts of one network. A client without a hub, or one that is a hub itself,
 // never waits here. Times are seconds on a clock that may wrap.
