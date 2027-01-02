@@ -865,6 +865,7 @@
     <ClInclude Include="HostCache.h" />
     <ClInclude Include="HostCacheLoad.h" />
     <ClInclude Include="HttpRequest.h" />
+    <ClInclude Include="HtmlText.h" />
     <ClInclude Include="HubHorizon.h" />
     <ClInclude Include="ID3.H" />
     <ClInclude Include="IEProtocol.h" />

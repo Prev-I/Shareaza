@@ -15,7 +15,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 TESTS=(
 	bzip-bound client-scenarios cobs collection-kind connect-back diagnostics discovery-count discovery-pace external-address g1-extension g1-guess g1-header g1-search g1-trace
-	g1-udp-intake g2-addressed g2-hit-address g2-hit-name g2-hit-urn g2-query-ack g2-udp-intake ggep-read host-cache-load inflate-bound ip-lists job-queue
+	g1-udp-intake g2-addressed g2-hit-address g2-hit-name g2-hit-urn g2-query-ack g2-udp-intake ggep-read host-cache-load html-text inflate-bound ip-lists job-queue
 	neighbour-broadcast packet-grow panel-display push-limit push-schedule query-hash query-relay reachability receive-budget release-notes source-network
 	source-time string-search thread-slot version-check web-address xml-char geoip encoding lang-po packaging g1-bench registry docs wiring
 )
@@ -72,6 +72,7 @@ test_g2-hit-urn() {
 }
 test_ggep-read()      { cxx c++14 trap tests/ggep-read/test_ggep_read.cpp; }
 test_host-cache-load() { cxx c++14 trap tests/host-cache-load/test_host_cache_load.cpp; }
+test_html-text()      { cxx c++14 trap tests/html-text/test_html_text.cpp; }
 test_job-queue()      { cxx c++14 trap tests/job-queue/test_job_queue.cpp; }
 test_neighbour-broadcast() { cxx c++14 trap tests/neighbour-broadcast/test_neighbour_broadcast.cpp; }
 test_push-limit()     { cxx c++14 trap tests/push-limit/test_push_limit.cpp; }

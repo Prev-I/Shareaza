@@ -24,6 +24,7 @@
 #include "AlbumFolder.h"
 #include "CoolInterface.h"
 #include "DlgCollectionExport.h"
+#include "HtmlText.h"
 #include "ImageFile.h"
 #include "Library.h"
 #include "LibraryFolders.h"
@@ -489,12 +490,12 @@ BOOL CCollectionExportDlg::Step2()
 					// e.g. various bullets may be identical
 					if ( strMap.IsEmpty() || strMap == "s" )
 					{
-						ReplaceNoCase( m_wndWizard.m_pFileDocs.GetAt( nPosDocs++ ), strReplaceID, strNewReplace );
+						ReplaceNoCase( m_wndWizard.m_pFileDocs.GetAt( nPosDocs++ ), strReplaceID, HtmlText::Encode< CString >( strNewReplace ) );
 					}
 					else if ( strMap == "m" ) // individual file doc replacement; multi-file picker
 					{
 						strNewReplace.Replace( _T('\\'), _T('/') );
-						ReplaceNoCase( m_wndWizard.m_pFileDocs.GetAt( nFileID ), strReplaceID, strNewReplace );
+						ReplaceNoCase( m_wndWizard.m_pFileDocs.GetAt( nFileID ), strReplaceID, HtmlText::Encode< CString >( strNewReplace ) );
 					}
 
 					// copy selected images
@@ -540,7 +541,7 @@ BOOL CCollectionExportDlg::Step2()
 			// ordinary template ignores individual file replacements
 			if ( ! strSource.IsEmpty() && strMap.IsEmpty() || strMap == "s" ) 
 			{
-				ReplaceNoCase( strSource, strReplaceID, strReplace );
+				ReplaceNoCase( strSource, strReplaceID, HtmlText::Encode< CString >( strReplace ) );
 			}
 		} // while each wizard row
 				
@@ -575,7 +576,7 @@ BOOL CCollectionExportDlg::Step2()
 				strResult += m_wndWizard.m_pFileDocs.GetAt( nPosDocs2 );
 			}
 			ReplaceNoCase( strSource, _T("$data$"), strResult );
-			ReplaceNoCase( strSource, _T("$title$"), strTitle );
+			ReplaceNoCase( strSource, _T("$title$"), HtmlText::Encode< CString >( strTitle ) );
 		}
 
 		const CStringA strSourceUTF8 = UTF8Encode( strSource );

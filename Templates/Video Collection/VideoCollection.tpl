@@ -54,6 +54,8 @@
 	function doMagnetDownload(sBitprint, sEd2kHash, sMD5, nSize, sName) { document.location.href = "magnet:?xt=" + sBitprint + "&xt=" + sEd2kHash + "&xt=" + sMD5 + "&xl=" + nSize + "&dn=" + sName; }
 	function writeFile(id, sBitprint, sEd2kHash, sMD5, nSize, sName)
 	{
+		// The name as plain text, for the link
+		var sLinkName = escape(sName.replace(/&#(\d+);/g, function(sReference, nCode) { return String.fromCharCode(nCode); }));
 		sName = escape(sName);
 
 		if ( IsShareaza() )
@@ -86,7 +88,7 @@
 		}
 		else
 		{
-			document.writeln( "<a class='DLLink' href=\"magnet:?xt=" + sBitprint + "&xt=" + sEd2kHash + "&xt=" + sMD5 + "&xl=" + nSize + "&dn=" + sName + "\" title='$3$'>$3$</a>" );
+			document.writeln( "<a class='DLLink' href=\"magnet:?xt=" + sBitprint + "&xt=" + sEd2kHash + "&xt=" + sMD5 + "&xl=" + nSize + "&dn=" + sLinkName + "\" title='$3$'>$3$</a>" );
 		}
 	}
 -->
