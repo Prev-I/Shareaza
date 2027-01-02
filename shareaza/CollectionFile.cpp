@@ -780,6 +780,19 @@ BOOL CCollectionFile::File::ApplyMetadata(CLibraryFile* pShared)
 
 	ASSERT( m_pMetadata->GetFirstElement() != NULL );
 
+	if ( pShared->m_pMetadata && ! pShared->m_pMetadata->IsNamed( m_pMetadata->GetFirstElement()->GetName() ) )
+		return FALSE;
+
+	// Guarded by the library lock
+	static bool bBusy = false;
+	if ( bBusy )
+		return FALSE;
+	struct CBusy
+	{
+		CBusy()		{ bBusy = true; }
+		~CBusy()	{ bBusy = false; }
+	} oBusy;
+
 	// Merge metadata
 	BOOL bMetadataAuto = pShared->m_bMetadataAuto;
 	if ( pShared->MergeMetadata( m_pMetadata ) )

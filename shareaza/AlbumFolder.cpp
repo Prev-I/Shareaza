@@ -610,6 +610,9 @@ BOOL CAlbumFolder::MountCollection(const Hashes::Sha1Hash& oSHA1, CCollectionFil
 	// If folder doesn't contain any schema defined then don't go deeper
 	if ( m_pSchema == NULL ) return FALSE;
 
+	CList< CAlbumFolder* > oFolders;
+	oFolders.AddTail( &m_pFolders );
+
 	// Must we mount the collection here?
 	// The parent may be absent thus we will try to mount it somewhere.
 	// Otherwise, if the validation succeeds we will mount it at the exact parent.
@@ -637,9 +640,11 @@ BOOL CAlbumFolder::MountCollection(const Hashes::Sha1Hash& oSHA1, CCollectionFil
 		{
 			bGoingDeeper = true;
 
-			for ( POSITION pos = GetFolderIterator() ; pos ; )
+			for ( POSITION pos = oFolders.GetHeadPosition() ; pos ; )
 			{
-				CAlbumFolder* pSubFolder = GetNextFolder( pos );
+				CAlbumFolder* pSubFolder = oFolders.GetNext( pos );
+				if ( ! m_pFolders.Find( pSubFolder ) ) continue;
+
 				// Mount it deeper if we can
 				bResult |= pSubFolder->MountCollection( oSHA1, pCollection, bForce );
 
@@ -669,9 +674,12 @@ BOOL CAlbumFolder::MountCollection(const Hashes::Sha1Hash& oSHA1, CCollectionFil
 	// If the criteria for the mounting didn't match and we haven't iterated subfolders
 	if ( !bGoingDeeper )
 	{
-		for ( POSITION pos = GetFolderIterator() ; pos ; )
+		for ( POSITION pos = oFolders.GetHeadPosition() ; pos ; )
 		{
-			bResult |= GetNextFolder( pos )->MountCollection( oSHA1, pCollection, bForce );
+			CAlbumFolder* pSubFolder = oFolders.GetNext( pos );
+			if ( ! m_pFolders.Find( pSubFolder ) ) continue;
+
+			bResult |= pSubFolder->MountCollection( oSHA1, pCollection, bForce );
 		}
 	}
 	return bResult;
@@ -743,6 +751,30 @@ CCollectionFile* CAlbumFolder::GetCollection()
 //////////////////////////////////////////////////////////////////////
 // CAlbumFolder organizing
 
+BOOL CAlbumFolder::OrganiseFile(CLibraryFile* pFile, LPCTSTR pszAlbum)
+{
+	BOOL bResult = FALSE;
+
+	// Remove the file from the other albums
+	for ( POSITION pos = GetFolderIterator() ; pos ; )
+	{
+		CAlbumFolder* pAlbum = GetNextFolder( pos );
+
+		if ( pAlbum->m_bAutoDelete && pAlbum->m_sName.CompareNoCase( pszAlbum ) )
+			pAlbum->RemoveFile( pFile );
+	}
+
+	for ( POSITION pos = GetFolderIterator() ; pos ; )
+	{
+		CAlbumFolder* pAlbum = GetNextFolder( pos );
+
+		if ( pAlbum->m_sName.CompareNoCase( pszAlbum ) == 0 )
+			bResult = pAlbum->OrganiseFile( pFile );
+	}
+
+	return bResult;
+}
+
 BOOL CAlbumFolder::OrganiseFile(CLibraryFile* pFile)
 {
 	BOOL bResult = FALSE;
@@ -810,21 +842,7 @@ BOOL CAlbumFolder::OrganiseFile(CLibraryFile* pFile)
 		if ( _tcsistr( strAlbum, _T("www.mp3sfinder.com") ) ) return FALSE;
 		if ( _tcsistr( strAlbum, _T("single") ) ) strAlbum = _T("Singles");
 
-		for ( POSITION pos = GetFolderIterator() ; pos ; )
-		{
-			CAlbumFolder* pAlbum = GetNextFolder( pos );
-
-			if ( pAlbum->m_sName.CompareNoCase( strAlbum ) == 0 )
-			{
-				bResult = pAlbum->OrganiseFile( pFile );
-			}
-			else if ( pAlbum->m_bAutoDelete )
-			{
-				pAlbum->RemoveFile( pFile );
-			}
-		}
-
-		if ( bResult ) return TRUE;
+		if ( OrganiseFile( pFile, strAlbum ) ) return TRUE;
 
 		CAlbumFolder* pAlbum = AddFolder( CSchema::uriMusicAlbum, strAlbum, TRUE );
 
@@ -864,21 +882,7 @@ BOOL CAlbumFolder::OrganiseFile(CLibraryFile* pFile)
 		strArtist.Replace( _T(" (www.mp3sfinder.com)"), _T("") );
 		if ( strArtist.IsEmpty() ) return FALSE;
 
-		for ( POSITION pos = GetFolderIterator() ; pos ; )
-		{
-			CAlbumFolder* pAlbum = GetNextFolder( pos );
-
-			if ( pAlbum->m_sName.CompareNoCase( strArtist ) == 0 )
-			{
-				bResult = pAlbum->OrganiseFile( pFile );
-			}
-			else if ( pAlbum->m_bAutoDelete )
-			{
-				pAlbum->RemoveFile( pFile );
-			}
-		}
-
-		if ( bResult ) return TRUE;
+		if ( OrganiseFile( pFile, strArtist ) ) return TRUE;
 
 		CAlbumFolder* pAlbum = AddFolder( CSchema::uriMusicArtist, strArtist, TRUE );
 
@@ -904,21 +908,7 @@ BOOL CAlbumFolder::OrganiseFile(CLibraryFile* pFile)
 		CString strGenre = pFile->m_pMetadata->GetAttributeValue( _T("genre") );
 		if ( strGenre.IsEmpty() ) return FALSE;
 
-		for ( POSITION pos = GetFolderIterator() ; pos ; )
-		{
-			CAlbumFolder* pAlbum = GetNextFolder( pos );
-
-			if ( pAlbum->m_sName.CompareNoCase( strGenre ) == 0 )
-			{
-				bResult = pAlbum->OrganiseFile( pFile );
-			}
-			else if ( pAlbum->m_bAutoDelete )
-			{
-				pAlbum->RemoveFile( pFile );
-			}
-		}
-
-		if ( bResult ) return TRUE;
+		if ( OrganiseFile( pFile, strGenre ) ) return TRUE;
 
 		CAlbumFolder* pAlbum = AddFolder( CSchema::uriMusicGenre, strGenre, TRUE );
 
@@ -1047,21 +1037,7 @@ BOOL CAlbumFolder::OrganiseFile(CLibraryFile* pFile)
 			}
 		}
 
-		for ( POSITION pos = GetFolderIterator() ; pos ; )
-		{
-			CAlbumFolder* pAlbum = GetNextFolder( pos );
-
-			if ( pAlbum->m_sName.CompareNoCase( strSeries ) == 0 )
-			{
-				bResult = pAlbum->OrganiseFile( pFile );
-			}
-			else if ( pAlbum->m_bAutoDelete )
-			{
-				pAlbum->RemoveFile( pFile );
-			}
-		}
-
-		if ( bResult ) return TRUE;
+		if ( OrganiseFile( pFile, strSeries ) ) return TRUE;
 
 		CAlbumFolder* pAlbum = AddFolder( CSchema::uriVideoSeries, strSeries, TRUE );
 
@@ -1091,21 +1067,7 @@ BOOL CAlbumFolder::OrganiseFile(CLibraryFile* pFile)
 		CXMLNode::UniformString( strTitle );
 		if ( strTitle.IsEmpty() ) return FALSE;
 
-		for ( POSITION pos = GetFolderIterator() ; pos ; )
-		{
-			CAlbumFolder* pAlbum = GetNextFolder( pos );
-
-			if ( pAlbum->m_sName.CompareNoCase( strTitle ) == 0 )
-			{
-				bResult = pAlbum->OrganiseFile( pFile );
-			}
-			else if ( pAlbum->m_bAutoDelete )
-			{
-				pAlbum->RemoveFile( pFile );
-			}
-		}
-
-		if ( bResult ) return TRUE;
+		if ( OrganiseFile( pFile, strTitle ) ) return TRUE;
 
 		CAlbumFolder* pAlbum = AddFolder( CSchema::uriVideoFilm, strTitle, TRUE );
 
