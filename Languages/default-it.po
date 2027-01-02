@@ -86,7 +86,7 @@ msgstr "Rete"
 
 #: button;id_tab_irc string;window_chat dialog;circsettingspage
 msgid "Chat"
-msgstr "IRC"
+msgstr "Chat"
 
 #: button;id_network_search string;17517
 msgid "New Search"
@@ -7830,7 +7830,7 @@ msgstr "Esegui Shareaza all'avvio di Windows"
 
 #: cgeneralsettingspage;control;4
 msgid "Show a prompt before opening URIs"
-msgstr "Mostra messaggio prima di aprire gli URI"
+msgstr "Chiedi prima di aprire gli URI"
 
 #: cgeneralsettingspage;control;5
 msgid "Show rates in:"
@@ -8765,7 +8765,7 @@ msgstr "Ricompensa gli uploader"
 
 #: cwizardwelcomepage;control;2
 msgid "If you haven't used Shareaza or another P2P client before, this QuickStart wizard can help you configure your copy in a few simple steps."
-msgstr "Se non hai usato Shareaza o un altro client P2P prima d'ora, questa configurazione guidata ti aiuterà a configurare la tua copia in pochi semplici passi."
+msgstr "Se non hai mai usato Shareaza o un altro client P2P, questa configurazione guidata ti aiuta in pochi semplici passi."
 
 #: cwizardwelcomepage;control;3
 msgid "If you're a more advanced user, you can access the full range of Shareaza's options via the Tools menu.  Click Exit to close the wizard at any time."
@@ -8894,7 +8894,7 @@ msgstr "Benvenuto su Shareaza (4/6)"
 
 #: cwizardinterfacepage;control;1
 msgid "Shareaza supports a flexible user interface, so you can choose what is most comfortable for you. You can change these options at any time."
-msgstr "Shareaza supporta un'interfaccia utente flessibile, così puoi scegliere quella più confortevole per te. Puoi cambiare queste opzioni in qualunque momento."
+msgstr "Puoi scegliere l'interfaccia più comoda per te e cambiare queste opzioni in qualunque momento."
 
 #: cwizardinterfacepage;control;2
 msgid "Please select user interface:"
@@ -8914,7 +8914,7 @@ msgstr "Semplice con menu e pulsanti facili da usare.{n}Familiare agli utenti di
 
 #: cwizardinterfacepage;control;6
 msgid "Power mode offers expert users lots of extra commands, windows, etc.{n}It may be a little confusing for new users!"
-msgstr "La modalità avanzata offre agli utenti esperti comandi extra, finestre, ecc.{n}Può confondere i nuovi utenti!"
+msgstr "Offre agli utenti esperti molti comandi e finestre in più.{n}Può confondere i nuovi utenti!"
 
 #: cwizardinterfacepage;control;7
 msgid "Display simplified download progress bars. (Reduces CPU use)"
