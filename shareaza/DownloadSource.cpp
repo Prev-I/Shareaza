@@ -994,7 +994,7 @@ void CDownloadSource::SetAvailableRanges(LPCTSTR pszRanges)
     m_oAvailable.clear();
 	
 	if ( ! pszRanges || ! *pszRanges ) return;
-	if ( _tcsnicmp( pszRanges, _T("bytes"), 5 ) ) return;
+	if ( _tcsnicmp( pszRanges, _T("bytes"), 5 ) || ! pszRanges[ 5 ] ) return;
 	
 	CString strRanges( pszRanges + 6 );
 	
