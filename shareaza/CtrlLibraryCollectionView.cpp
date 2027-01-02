@@ -271,7 +271,8 @@ void CLibraryCollectionView::OnLibraryFolderDownload()
 	for ( POSITION pos = m_pCollection->GetFileIterator() ; pos ; )
 	{
 		CCollectionFile::File* pFile = m_pCollection->GetNextFile( pos );
-		pFile->Download();
+		if ( pFile->IsMissing() )
+			pFile->Download();
 	}
 
 	if ( ! Network.IsWellConnected() ) Network.Connect( TRUE );
