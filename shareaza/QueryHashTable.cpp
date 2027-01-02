@@ -25,7 +25,6 @@
 #include "QueryHashTable.h"
 #include "QueryHashGroup.h"
 #include "QueryHashMaster.h"
-#include "QueryHashWord.h"
 
 #include "QuerySearch.h"
 #include "Neighbour.h"
@@ -508,15 +507,12 @@ bool CQueryHashTable::PatchTo(const CQueryHashTable* pTarget,
 	if ( !pCompress.get() )
 		return false;
 
-	DWORD nPacketSize	= 1024;
-	BYTE nSequenceMax	= (BYTE)( nCompress / nPacketSize );
-
-	if ( nCompress % nPacketSize )
-		++nSequenceMax;
+	const DWORD nPacketSize		= QueryHash::PartBytes( nCompress );
+	const DWORD nSequenceMax	= QueryHash::PartCount( nCompress );
 
 	pBuffer = pCompress.get();
 
-	for ( BYTE nSequence = 1 ; nSequence <= nSequenceMax ; ++nSequence )
+	for ( DWORD nSequence = 1 ; nSequence <= nSequenceMax ; ++nSequence )
 	{
 		CPacket* pPatch = NULL;
 
@@ -526,8 +522,8 @@ bool CQueryHashTable::PatchTo(const CQueryHashTable* pTarget,
 			pPatch = CG2Packet::New( G2_PACKET_QHT );
 
 		pPatch->WriteByte( 1 );
-		pPatch->WriteByte( nSequence );
-		pPatch->WriteByte( nSequenceMax );
+		pPatch->WriteByte( (BYTE)nSequence );
+		pPatch->WriteByte( (BYTE)nSequenceMax );
 		pPatch->WriteByte( 1 );
 		pPatch->WriteByte( nBits );
 
@@ -656,41 +652,30 @@ bool CQueryHashTable::OnReset(CPacket* pPacket)
 	if ( pPacket->m_nLength != 6 )
 		return false;
 
-	DWORD nHashSize	= 0;
+	const DWORD nHashSize = ( pPacket->m_nProtocol == PROTOCOL_G1 )
+		? pPacket->ReadLongLE() : pPacket->ReadLongBE();
+	const BYTE nInfinity = pPacket->ReadByte();
+
+	uint32_t nBits = 0;
+	if ( ! QueryHash::TableBits( nHashSize, nBits ) )
+		return false;
+
+	if ( ! m_oBudget.Charge( QueryHash::ResetSlots( m_pHash ? m_nHash : 0, nHashSize ), GetTickCount() / 1000 ) )
+		return false;
 
 	const bool bGrouped = ( m_pGroup != NULL );
 	if ( bGrouped )
 		QueryHashMaster.Remove( this );
 
-	if ( pPacket->m_nProtocol == PROTOCOL_G1 )
-	{
-		nHashSize	= pPacket->ReadLongLE();
-		m_nInfinity	= pPacket->ReadByte();
-	}
-	else
-	{
-		nHashSize	= pPacket->ReadLongBE();
-		m_nInfinity	= pPacket->ReadByte();
-	}
-
-	// Minimum size
-	if ( nHashSize < 64 )
-		return false;
+	m_nInfinity = nInfinity;
 
 	if ( !m_pHash || nHashSize != m_nHash )
 	{
 		delete [] m_pHash;
 		m_pHash = NULL;
 
-		for ( m_nHash = 1, m_nBits = 0 ; m_nHash < nHashSize ; ++m_nBits )
-			m_nHash *= 2;
-
-		if ( m_nHash != nHashSize )
-			return false;
-
-		if ( m_nBits > 24 )
-			return false;
-
+		m_nHash	= nHashSize;
+		m_nBits	= nBits;
 		m_pHash	= new BYTE[ ( m_nHash + 31 ) / 8 ];
 	}
 
@@ -704,6 +689,7 @@ bool CQueryHashTable::OnReset(CPacket* pPacket)
 	m_nCount	= 0;
 
 	m_pBuffer->Clear();
+	m_oParts.Clear();
 
 	return true;
 }
@@ -730,22 +716,28 @@ bool CQueryHashTable::OnPatch(CPacket* pPacket)
 	if ( nBits != 1 && nBits != 4 && nBits != 8 )
 		return false;
 
-	if ( nSequence < 1 || nSequence > nMaximum )
+	if ( nCompression > 1 )
 		return false;
 
-	if ( nCompression > 1 )
+	if ( ! m_oParts.Take( nSequence, nMaximum ) )
 		return false;
 
 	if ( nSequence == 1 )
 		m_pBuffer->Clear();
 
-	m_pBuffer->Add(	pPacket->m_pBuffer + pPacket->m_nPosition,
-					pPacket->m_nLength - pPacket->m_nPosition );
+	const DWORD nExpected = m_nHash / ( 8 / nBits );
+	const DWORD nPart = pPacket->m_nLength - pPacket->m_nPosition;
+
+	if ( m_pBuffer->m_nLength + nPart > QueryHash::MaxPatchBytes( nExpected ) )
+		return false;
+
+	m_pBuffer->Add( pPacket->m_pBuffer + pPacket->m_nPosition, nPart );
 
 	if ( nSequence < nMaximum )
 		return true;
 
-	const DWORD nExpected = m_nHash / ( 8 / nBits );
+	if ( ! m_oBudget.Charge( QueryHash::PatchSlots( m_nHash ), GetTickCount() / 1000 ) )
+		return false;
 
 	if ( nCompression == 1 )
 	{
