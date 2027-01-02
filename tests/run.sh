@@ -14,7 +14,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 TESTS=(
-	bzip-bound client-scenarios cobs collection-kind collection-page connect-back diagnostics discovery-count discovery-pace export-format external-address g1-extension g1-guess g1-header g1-search g1-trace
+	busy-wait bzip-bound client-scenarios cobs collection-kind collection-page connect-back diagnostics discovery-count discovery-pace export-format external-address g1-extension g1-guess g1-header g1-search g1-trace
 	g1-udp-intake g2-addressed g2-hit-address g2-hit-name g2-hit-urn g2-query-ack g2-udp-intake ggep-read host-cache-load html-text inflate-bound ip-lists job-queue
 	neighbour-broadcast packet-grow panel-display push-limit push-schedule query-hash query-relay reachability receive-budget release-notes source-network
 	source-time string-search thread-slot version-check web-address xml-char geoip encoding lang-po packaging g1-bench registry docs wiring
@@ -36,6 +36,7 @@ cxx() {
 	g++ "${flags[@]}" -I shareaza "$@" -o "$out" "$src" && "$out"
 }
 
+test_busy-wait()      { cxx c++14 trap tests/busy-wait/test_busy_wait.cpp; }
 test_cobs()           { cxx c++14 trap tests/cobs/test_cobs.cpp; }
 test_collection-kind() { cxx c++14 trap tests/collection-kind/test_collection_kind.cpp; }
 test_collection-page() { cxx c++14 trap tests/collection-page/test_collection_page.cpp; }

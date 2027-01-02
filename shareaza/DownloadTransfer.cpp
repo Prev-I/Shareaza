@@ -116,6 +116,8 @@ void CDownloadTransfer::Close(TRISTATE bKeepSource, DWORD nRetryAfter)
 {
 	ASSUME_LOCK( Transfers.m_pSection );
 
+	const bool bResume = IsResumeClose();
+
 	if ( bKeepSource == TRI_TRUE )
 		SetState( dtsKeepSource );
 	else
@@ -130,7 +132,7 @@ void CDownloadTransfer::Close(TRISTATE bKeepSource, DWORD nRetryAfter)
 		switch ( bKeepSource )
 		{
 		case TRI_TRUE:
-			if ( pSource->m_bCloseConn && pSource->m_nGnutella )
+			if ( bResume )
 			{
 				pSource->OnResumeClosed();
 			}
@@ -152,6 +154,27 @@ void CDownloadTransfer::Close(TRISTATE bKeepSource, DWORD nRetryAfter)
 
 	if ( m_pDownload )
 		m_pDownload->RemoveTransfer( this );
+}
+
+bool CDownloadTransfer::IsResumeClose() const
+{
+	return m_pSource && m_pSource->m_bCloseConn && m_pSource->m_nGnutella && m_nState != dtsBusy;
+}
+
+//////////////////////////////////////////////////////////////////////
+// CDownloadTransfer close after a busy answer
+
+void CDownloadTransfer::CloseBusy(DWORD nRetryAfter)
+{
+	ASSUME_LOCK( Transfers.m_pSection );
+
+	// The time that Close() sets: a later one already set for the source stays
+	const ULONGLONG tNow = GetTickCount64();
+	const ULONGLONG tRetry = m_pSource->CalcFailureDelay( nRetryAfter );
+	const ULONGLONG tAttempt = IsResumeClose() ? tNow : max( m_pSource->m_tAttempt, tRetry );
+	theApp.Message( MSG_ERROR, IDS_DOWNLOAD_BUSY, (LPCTSTR)m_sAddress, DWORD( ( tAttempt - tNow ) / 1000 ) );
+
+	Close( TRI_TRUE, nRetryAfter );
 }
 
 //////////////////////////////////////////////////////////////////////

@@ -67,7 +67,9 @@ public:
 	void				DrawStateBar(CDC* pDC, CRect* prcBar, COLORREF crFill, bool bTop = false) const;
 
 protected:
+	bool				IsResumeClose() const;	// The condition used by Close( TRI_TRUE )
 	bool				ChunkifyRequest(QWORD* pnOffset, QWORD* pnLength, DWORD nChunk, BOOL bVerifyLock) const;
+	void				CloseBusy(DWORD nRetryAfter);	// Close after a busy answer; nRetryAfter in seconds, 0 for this client's own retry time
 	bool				SelectFragment(const Fragments::List& oPossible, QWORD& nOffset, QWORD& nLength, bool bEndGame = false) const;
 private:
 	blockPair			SelectBlock(const Fragments::List& oPossible, const std::vector< bool >& pAvailable, bool bEndGame) const;
