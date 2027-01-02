@@ -76,7 +76,9 @@ protected:
 	BOOL				CleanItems(CBrowseTreeItem* pItem, DWORD nCookie, BOOL bVisible);
 	BOOL				CollapseRecursive(CBrowseTreeItem* pItem);
 	void				NotifySelection();
-	void				OnTreePacket(CG2Packet* pPacket, DWORD nFinish, CBrowseTreeItem* pItem);
+	// Reads the folders of one level; nDepth is how deeply they nest, and folders below MaxDepth levels are skipped
+	void				OnTreePacket(CG2Packet* pPacket, DWORD nFinish, CBrowseTreeItem* pItem, int nDepth = 0);
+	static const int	MaxDepth = 256;
 
 // Inlines
 public:
@@ -138,7 +140,8 @@ public:
 // Operations
 public:
 	CBrowseTreeItem*	Add(LPCTSTR pszName);
-	CBrowseTreeItem*	Add(CBrowseTreeItem* pNewItem);
+	void				Append(CBrowseTreeItem* pNewItem);	// Leaves the list to be sorted with Sort()
+	__declspec(noinline) void	Sort();						// By name; equal names keep their order
 	void				Delete();
 	void				Delete(CBrowseTreeItem* pItem);
 	void				Delete(int nItem);
