@@ -453,10 +453,12 @@ BOOL CDownloadWithSources::AddSourceHit(const CShareazaURL& oURL, BOOL bForce, i
 {
 	CQuickLock oLock( Transfers.m_pSection );
 
+	const bool bHadHash = HasHash();
+
 	if ( ! AddSource( &oURL, bForce ) )
 		return FALSE;
 
-	if ( oURL.m_pTorrent )
+	if ( oURL.m_pTorrent && ( nRedirectionCount == 0 || ! bHadHash ) )
 	{
 		((CDownload*)this)->SetTorrent( oURL.m_pTorrent );
 	}
@@ -515,14 +517,7 @@ BOOL CDownloadWithSources::AddSourceURL(LPCTSTR pszURL, FILETIME* pLastSeen, int
 	if ( nRedirectionCount > 5 )
 		return FALSE; // No more than 5 redirections
 
-	BOOL bHashAuth = FALSE;
 	CShareazaURL pURL;
-
-	if ( *pszURL == '@' )
-	{
-		bHashAuth = TRUE;
-		pszURL++;
-	}
 
 	if ( ! pURL.Parse( pszURL ) )
 		return FALSE;	// Wrong URL
@@ -577,7 +572,7 @@ BOOL CDownloadWithSources::AddSourceURL(LPCTSTR pszURL, FILETIME* pLastSeen, int
 		// Not match
 		return FALSE;
 
-	CDownloadSource* pSource = new CDownloadSource( static_cast< const CDownload* >( this ), pszURL, bHashAuth, pLastSeen, nRedirectionCount );
+	CDownloadSource* pSource = new CDownloadSource( static_cast< const CDownload* >( this ), pszURL, pLastSeen, nRedirectionCount );
 
 	// The only place a source is marked as the update's own: its address was just resolved
 	// from this URL, in this process, never read from a saved download

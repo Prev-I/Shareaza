@@ -100,6 +100,9 @@ public:
 	}
 
 protected:
+	// Whether the tiger tree and the eD2k hashset count in the checks of this download
+	bool		IsTigerUsed() const;
+	bool		IsHashsetUsed() const;
 	bool		IsFullyVerified() const;
 
 	virtual void	Serialize(CArchive& ar, int nVersion);

@@ -322,6 +322,8 @@ BOOL CDownloadWithTorrent::SetTorrent(const CBTInfo* pTorrent)
 	if ( IsMoving() || IsCompleted() )
 		return FALSE;
 
+	const bool bWasTorrent = IsTorrent();
+
 	if ( pTorrent )
 	{
 		if ( ! pTorrent->IsAvailable() )
@@ -335,7 +337,7 @@ BOOL CDownloadWithTorrent::SetTorrent(const CBTInfo* pTorrent)
 		 m_pTorrent.IsAvailableInfo() && ( m_pTorrent.m_nSize == SIZE_UNKNOWN || m_pTorrent.m_nSize != m_nSize ) )
 		return FALSE;
 
-	if ( m_bBTHTrusted && validAndUnequal( m_oBTH, m_pTorrent.m_oBTH ) )
+	if ( ( m_bBTHTrusted || bWasTorrent ) && validAndUnequal( m_oBTH, m_pTorrent.m_oBTH ) )
 		return FALSE;
 
 	if ( m_bTigerTrusted && validAndUnequal( m_oTiger, m_pTorrent.m_oTiger ) )
@@ -349,6 +351,12 @@ BOOL CDownloadWithTorrent::SetTorrent(const CBTInfo* pTorrent)
 
 	if ( m_bMD5Trusted && validAndUnequal( m_oMD5, m_pTorrent.m_oMD5 ) )
 		return FALSE;
+
+	if ( validAndUnequal( m_oTiger, m_pTorrent.m_oTiger ) || validAndUnequal( m_oED2K, m_pTorrent.m_oED2K ) )
+	{
+		// Start the checks again
+		static_cast< CDownload* >( this )->ClearVerification();
+	}
 
 	if ( m_pTorrent.m_nSize != SIZE_UNKNOWN )
 	{
@@ -387,7 +395,7 @@ BOOL CDownloadWithTorrent::SetTorrent(const CBTInfo* pTorrent)
 	if ( m_pTorrent.m_oBTH )
 	{
 		m_oBTH = m_pTorrent.m_oBTH;
-		m_bBTHTrusted = true;
+		if ( pTorrent ) m_bBTHTrusted = true;
 	}
 
 	if ( m_pTorrent.m_sName.GetLength() )

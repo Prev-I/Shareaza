@@ -223,7 +223,7 @@ CDownloadSource::CDownloadSource(const CDownload* pDownload,
 // CDownloadSource construction from URL
 
 CDownloadSource::CDownloadSource(const CDownload* pDownload, LPCTSTR pszURL,
-	BOOL bHashAuth, FILETIME* pLastSeen, int nRedirectionCount, BOOL bPartialSame)
+	FILETIME* pLastSeen, int nRedirectionCount, BOOL bPartialSame)
 	: m_oAvailable		( pDownload->m_nSize )
 	, m_oPastFragments	( pDownload->m_nSize )
 {
@@ -232,7 +232,6 @@ CDownloadSource::CDownloadSource(const CDownload* pDownload, LPCTSTR pszURL,
 	ASSERT( pszURL != NULL );
 
 	m_sURL			= pszURL;
-	m_bHashAuth		= bHashAuth;
 	m_bPartialSame	= bPartialSame;
 
 	if ( pLastSeen )
@@ -795,7 +794,7 @@ void CDownloadSource::SetGnutella(int nGnutella)
 
 BOOL CDownloadSource::CheckHash(const Hashes::Sha1Hash& oSHA1)
 {
-	if ( m_pDownload->m_oSHA1 && ! m_bHashAuth )
+	if ( m_pDownload->m_oSHA1 )
 	{
 		if ( validAndUnequal( m_pDownload->m_oSHA1, oSHA1 ) ) return FALSE;
 	}
@@ -814,7 +813,7 @@ BOOL CDownloadSource::CheckHash(const Hashes::Sha1Hash& oSHA1)
 
 BOOL CDownloadSource::CheckHash(const Hashes::TigerHash& oTiger)
 {
-    if ( m_pDownload->m_oTiger && ! m_bHashAuth )
+    if ( m_pDownload->m_oTiger )
 	{
 		if ( validAndUnequal( m_pDownload->m_oTiger, oTiger ) ) return FALSE;
 	}
@@ -833,7 +832,7 @@ BOOL CDownloadSource::CheckHash(const Hashes::TigerHash& oTiger)
 
 BOOL CDownloadSource::CheckHash(const Hashes::Ed2kHash& oED2K)
 {
-    if ( m_pDownload->m_oED2K && ! m_bHashAuth )
+    if ( m_pDownload->m_oED2K )
 	{
 		if ( validAndUnequal( m_pDownload->m_oED2K, oED2K ) ) return FALSE;
 	}
@@ -852,7 +851,7 @@ BOOL CDownloadSource::CheckHash(const Hashes::Ed2kHash& oED2K)
 
 BOOL CDownloadSource::CheckHash(const Hashes::BtHash& oBTH)
 {
-	if ( m_pDownload->m_oBTH && ! m_bHashAuth )
+	if ( m_pDownload->m_oBTH )
 	{
 		if ( validAndUnequal( m_pDownload->m_oBTH, oBTH ) ) return FALSE;
 	}
@@ -871,7 +870,7 @@ BOOL CDownloadSource::CheckHash(const Hashes::BtHash& oBTH)
 
 BOOL CDownloadSource::CheckHash(const Hashes::Md5Hash& oMD5)
 {
-	if ( m_pDownload->m_oMD5 && ! m_bHashAuth )
+	if ( m_pDownload->m_oMD5 )
 	{
 		if ( validAndUnequal( m_pDownload->m_oMD5, oMD5 ) ) return FALSE;
 	}
