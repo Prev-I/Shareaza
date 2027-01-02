@@ -1112,6 +1112,8 @@ BOOL CHostBrowser::StreamHTML()
 
 void CHostBrowser::Serialize(CArchive& ar, int nVersion /* BROWSER_SER_VERSION */)
 {
+	CQuickLock oTransfersLock( Transfers.m_pSection );
+
 	BOOL bProfilePresent = FALSE;
 
 	if ( ar.IsStoring() )

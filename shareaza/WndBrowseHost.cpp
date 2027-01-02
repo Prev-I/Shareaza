@@ -184,6 +184,9 @@ void CBrowseHostWnd::OnBrowseProfile()
 {
 	m_wndProfile.SetWindowPos( &wndTop, 0, 0, 0, 0, SWP_NOMOVE|SWP_NOSIZE|SWP_SHOWWINDOW );
 	m_wndFrame.ShowWindow( SW_HIDE );
+
+	CQuickLock oTransfersLock( Transfers.m_pSection );
+
 	m_wndProfile.Update( m_pBrowser );
 }
 
