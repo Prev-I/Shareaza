@@ -46,6 +46,7 @@ CHttpRequest::CHttpRequest() :
 	m_nNotifyMsg( NULL ),
 	m_nNotifyParam( NULL ),
 	m_bUseCookie( true ),
+	m_bRedirect( true ),
 	m_bReadError( false )
 {
 }
@@ -272,7 +273,8 @@ void CHttpRequest::OnRun()
 			m_sRequestHeaders, m_sRequestHeaders.GetLength(),
 			INTERNET_FLAG_KEEP_CONNECTION | INTERNET_FLAG_RELOAD |
 			INTERNET_FLAG_PRAGMA_NOCACHE | INTERNET_FLAG_NO_CACHE_WRITE |
-			( m_bUseCookie ? 0 : INTERNET_FLAG_NO_COOKIES ), hConnect );
+			( m_bUseCookie ? 0 : INTERNET_FLAG_NO_COOKIES ) |
+			( m_bRedirect ? 0 : INTERNET_FLAG_NO_AUTO_REDIRECT ), hConnect );
 		if ( hURL )
 		{
 			// The address the response comes from, after any redirects
@@ -370,4 +372,10 @@ void CHttpRequest::OnRun()
 void CHttpRequest::EnableCookie(bool bEnable)
 {
 	m_bUseCookie = bEnable;
+}
+
+void CHttpRequest::EnableRedirect(bool bEnable)
+{
+	if ( IsPending() ) return;
+	m_bRedirect = bEnable;
 }
