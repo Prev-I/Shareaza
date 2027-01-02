@@ -51,6 +51,9 @@ END_MESSAGE_MAP()
 // CLibraryWnd construction
 
 CLibraryWnd::CLibraryWnd() : CPanelWnd( TRUE, FALSE )
+	, m_tLast( 0 )
+	, m_tCollection( 0 )
+	, m_tPriority( 0 )
 {
 	Create( IDR_LIBRARYFRAME );
 }
@@ -151,6 +154,8 @@ void CLibraryWnd::OnTimer(UINT_PTR nIDEvent)
 {
 	DWORD tNow = GetTickCount();
 
+	CheckCollection();
+
 	if ( nIDEvent == 1 )
 	{
 		if ( IsPartiallyVisible() )
@@ -190,6 +195,11 @@ BOOL CLibraryWnd::OnCollection(const CString& sPath)
 	CString strMessage;
 	CCollectionFile pCollection;
 
+	//This window may be destroyed while a message box is open
+	const HWND hWnd = m_hWnd;
+
+	m_sCollection.Empty();
+
 	if ( pCollection.Open( sPath ) )
 	{	//The specified collection is valid
 
@@ -210,8 +220,7 @@ BOOL CLibraryWnd::OnCollection(const CString& sPath)
 		{	//Collection IS already in the library
 
 			//Re-mount the collection
-			LibraryFolders.MountCollection( pFile->m_oSHA1, &pCollection );
-			pFolder = LibraryFolders.GetCollection( pFile->m_oSHA1 );
+			pFolder = MountCollection( pFile, &pCollection );
 		}
 		else
 		{	//Collection is not already in the main library
@@ -231,8 +240,7 @@ BOOL CLibraryWnd::OnCollection(const CString& sPath)
 			{	//Collection is already in the collection folder
 
 				//Re-mount the collection
-				LibraryFolders.MountCollection( pTargetFile->m_oSHA1, &pCollection );
-				pFolder = LibraryFolders.GetCollection( pTargetFile->m_oSHA1 );
+				pFolder = MountCollection( pTargetFile, &pCollection );
 			}
 			else
 			{	//Collection is not already in collection folder
@@ -242,6 +250,8 @@ BOOL CLibraryWnd::OnCollection(const CString& sPath)
 				{	//Collection was copied into the collection folder
 					strMessage.Format( LoadString( IDS_LIBRARY_COLLECTION_INSTALLED ), (LPCTSTR)pCollection.GetTitle() );
 					AfxMessageBox( strMessage, MB_ICONINFORMATION );
+					if ( ! ::IsWindow( hWnd ) )
+						return FALSE;
 
 					//Force a scan of collection folder (in case watch library folders is disabled)
 					oLock.Lock();
@@ -253,8 +263,11 @@ BOOL CLibraryWnd::OnCollection(const CString& sPath)
 					if ( CLibraryFile* pTargetFile1 = LibraryMaps.LookupFileByPath( strTarget, FALSE, TRUE ) )
 					{
 						//Re-mount the collection
-						LibraryFolders.MountCollection( pTargetFile1->m_oSHA1, &pCollection );
-						pFolder = LibraryFolders.GetCollection( pTargetFile1->m_oSHA1 );
+						pFolder = MountCollection( pTargetFile1, &pCollection );
+					}
+					else
+					{	//The scan has not found it yet
+						m_sCollection = strTarget;
 					}
 				}
 				else
@@ -270,13 +283,14 @@ BOOL CLibraryWnd::OnCollection(const CString& sPath)
 						//Because the delay it takes the user to respond will fix everything.
 						strMessage.Format( LoadString( IDS_LIBRARY_COLLECTION_INSTALLED ), (LPCTSTR)pCollection.GetTitle() );
 						AfxMessageBox( strMessage, MB_ICONINFORMATION );
+						if ( ! ::IsWindow( hWnd ) )
+							return FALSE;
 
 						oLock.Lock();
 						if ( CLibraryFile* pTargetFile1 = LibraryMaps.LookupFileByPath( strTarget, FALSE, TRUE ) )
 						{	//Collection was already there.
 							//Re-mount the collection
-							LibraryFolders.MountCollection( pTargetFile1->m_oSHA1, &pCollection );
-							pFolder = LibraryFolders.GetCollection( pTargetFile1->m_oSHA1 );
+							pFolder = MountCollection( pTargetFile1, &pCollection );
 						}
 						else
 						{	//File of this name exists in the folder, but does not appear in the
@@ -301,10 +315,73 @@ BOOL CLibraryWnd::OnCollection(const CString& sPath)
 		AfxMessageBox( strMessage, MB_ICONEXCLAMATION );
 	}
 
+	if ( ! ::IsWindow( hWnd ) )
+		return FALSE;
+
 	if ( pFolder != NULL )
 		Display( pFolder ); //Display the collection
+	else if ( ! m_sCollection.IsEmpty() )
+	{	//The collection is not scanned or hashed yet, CheckCollection() will display it
+		m_tCollection = m_tPriority = GetTickCount();
+		LibraryBuilder.RequestPriority( m_sCollection );
+	}
 
 	return ( pFolder != NULL );
+}
+
+CAlbumFolder* CLibraryWnd::MountCollection(const CLibraryFile* pFile, CCollectionFile* pCollection)
+{
+	ASSUME_LOCK( Library.m_pSection );
+
+	if ( ! pFile->m_oSHA1 )
+	{
+		// A folder is recognized as this collection by its hash
+		m_sCollection = pFile->GetPath();
+		return NULL;
+	}
+
+	LibraryFolders.MountCollection( pFile->m_oSHA1, pCollection );
+	return LibraryFolders.GetCollection( pFile->m_oSHA1 );
+}
+
+void CLibraryWnd::CheckCollection()
+{
+	if ( m_sCollection.IsEmpty() )
+		return;
+
+	const DWORD tNow = GetTickCount();
+
+	// The builder puts a file that was just copied back at the end of its queue
+	if ( tNow - m_tPriority > 5000 )
+	{
+		m_tPriority = tNow;
+		LibraryBuilder.RequestPriority( m_sCollection );
+	}
+
+	CAlbumFolder* pFolder = NULL;
+	{
+		CSingleLock oLock( &Library.m_pSection );
+		if ( ! oLock.Lock( 50 ) )
+			return;
+
+		const CLibraryFile* pFile = LibraryMaps.LookupFileByPath( m_sCollection, FALSE, TRUE );
+		if ( ! pFile || ! pFile->m_oSHA1 )
+			return;
+
+		CCollectionFile pCollection;
+		if ( pCollection.Open( m_sCollection ) )
+			pFolder = MountCollection( pFile, &pCollection );
+	}
+
+	// After a while do not change the selection
+	if ( pFolder != NULL && tNow - m_tCollection <= 30000 )
+	{
+		m_wndFrame.Update( TRUE );
+		if ( ! m_wndFrame.Display( pFolder ) )
+			return;	// Library is busy, try again
+	}
+
+	m_sCollection.Empty();
 }
 
 /*
