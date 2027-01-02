@@ -29,6 +29,8 @@
 #include "Network.h"
 #include "DlgURLExport.h"
 #include "DlgURLCopy.h"
+#include "ExportFormat.h"
+#include "HtmlText.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -142,8 +144,10 @@ void CURLExportDlg::OnSave()
 
 	Settings.Library.URLExportFormat = m_sFormat;
 
-	LPCTSTR pszExt = ( m_sFormat.Find( '<' ) >= 0 ) ? _T("htm") : _T("txt");
-	LPCTSTR pszFilter = ( m_sFormat.Find( '<' ) >= 0 ) ?
+	const bool bPage = ExportFormat::IsHTML( m_sFormat );
+
+	LPCTSTR pszExt = bPage ? _T("htm") : _T("txt");
+	LPCTSTR pszFilter = bPage ?
 		_T("HTML Files|*.htm;*.html|Text Files|*.txt|All Files|*.*||") :
 		_T("Text Files|*.txt|HTML Files|*.htm;*.html|All Files|*.*||");
 
@@ -152,9 +156,13 @@ void CURLExportDlg::OnSave()
 
 	if ( dlg.DoModal() != IDOK ) return;
 
+	const CString strPath = dlg.GetPathName();
+	const LPCTSTR pszType = PathFindExtension( strPath );
+	const bool bHTML = bPage || _tcsicmp( pszType, _T(".htm") ) == 0 || _tcsicmp( pszType, _T(".html") ) == 0;
+
 	CFile pOutput;
 
-	if ( ! pOutput.Open( dlg.GetPathName(), CFile::modeWrite|CFile::modeCreate ) )
+	if ( ! pOutput.Open( strPath, CFile::modeWrite|CFile::modeCreate ) )
 		return;
 
 	CWaitCursor pCursor;
@@ -169,7 +177,7 @@ void CURLExportDlg::OnSave()
 
 		CString strLine = m_sFormat;
 
-		MakeURL( m_pFiles.GetNext( pos ), strLine );
+		MakeURL( m_pFiles.GetNext( pos ), strLine, bHTML );
 
 		int nBytes = WideCharToMultiByte( CP_ACP, 0, strLine, strLine.GetLength(), NULL, 0, NULL, NULL );
 		LPSTR pBytes = new CHAR[nBytes];
@@ -191,6 +199,8 @@ void CURLExportDlg::OnCopy()
 
 	Settings.Library.URLExportFormat = m_sFormat;
 
+	const bool bHTML = ExportFormat::IsHTML( m_sFormat );
+
 	CWaitCursor pCursor;
 	CString strOutput;
 
@@ -204,7 +214,7 @@ void CURLExportDlg::OnCopy()
 
 		CString strLine = m_sFormat;
 
-		MakeURL( m_pFiles.GetNext( pos ), strLine );
+		MakeURL( m_pFiles.GetNext( pos ), strLine, bHTML );
 
 		strOutput += strLine;
 	}
@@ -214,73 +224,81 @@ void CURLExportDlg::OnCopy()
 	EndDialog( IDOK );
 }
 
-void CURLExportDlg::MakeURL(CShareazaFile pFile, CString& strLine)
+void CURLExportDlg::MakeURL(CShareazaFile pFile, CString& strLine, bool bHTML)
 {
-	CString sMagnet = CURLCopyDlg::CreateMagnet( pFile );
-	strLine.Replace( pszTokens[ 16 ], sMagnet );
+	// In the order of pszTokens
+	CString strValues[ _countof( pszTokens ) ];
 
-	CString sMagnetURI = sMagnet;
-	sMagnetURI.Replace( _T("&"), _T("&amp;") );
-	strLine.Replace( pszTokens[ 17 ], sMagnetURI );
+	// First: CreateMagnet can change pFile
+	const CString sMagnet = CURLCopyDlg::CreateMagnet( pFile );
+	strValues[ 16 ] = sMagnet;
+	strValues[ 17 ] = sMagnet;
+	if ( ! bHTML )
+		strValues[ 17 ].Replace( _T("&"), _T("&amp;") );
 
-	CString sED2K;
 	if ( pFile.m_oED2K &&
 		pFile.m_nSize != 0 && pFile.m_nSize != SIZE_UNKNOWN &&
 		pFile.m_sName.GetLength() )
 	{
-		sED2K.Format( _T("ed2k://|file|%s|%I64u|%s|/"),
+		strValues[ 18 ].Format( _T("ed2k://|file|%s|%I64u|%s|/"),
 			(LPCTSTR)URLEncode( pFile.m_sName ),
 			pFile.m_nSize,
 			(LPCTSTR)pFile.m_oED2K.toString() );
 	}
-	strLine.Replace( pszTokens[ 18 ], sED2K );
 
-	strLine.Replace( pszTokens[ 5 ], pFile.m_sName );
-	strLine.Replace( pszTokens[ 6 ], URLEncode( pFile.m_sName ) );
-	
-	strLine.Replace( pszTokens[ 14 ], pFile.m_sURL );
-	strLine.Replace( pszTokens[ 15 ], URLEncode( pFile.m_sURL ) );
+	strValues[ 5 ] = pFile.m_sName;
+	strValues[ 6 ] = URLEncode( pFile.m_sName );
 
-	strLine.Replace( pszTokens[ 11 ], pFile.m_sPath );
+	if ( ! bHTML || ExportFormat::IsSource( pFile.m_sURL ) )
+	{
+		strValues[ 14 ] = pFile.m_sURL;
+		strValues[ 15 ] = URLEncode( pFile.m_sURL );
+	}
+
+	strValues[ 11 ] = pFile.m_sPath;
 
 	if ( pFile.m_nSize != 0 && pFile.m_nSize != SIZE_UNKNOWN )
 	{
-		CString strItem;
-		strLine.Replace( pszTokens[ 9 ], Settings.SmartVolume( pFile.m_nSize ) );
-		strItem.Format( _T("%I64u"), pFile.m_nSize );
-		strLine.Replace( pszTokens[ 10 ], strItem );
-	}
-	else
-	{
-		strLine.Replace( pszTokens[ 9 ], _T("") );
-		strLine.Replace( pszTokens[ 10 ], _T("") );
+		strValues[ 9 ] = Settings.SmartVolume( pFile.m_nSize );
+		strValues[ 10 ].Format( _T("%I64u"), pFile.m_nSize );
 	}
 
-	strLine.Replace( pszTokens[ 0 ], pFile.m_oTiger.toString() );
-	strLine.Replace( pszTokens[ 1 ], pFile.m_oSHA1.toString() );
-	strLine.Replace( pszTokens[ 2 ], pFile.m_oMD5.toString() );
-	strLine.Replace( pszTokens[ 3 ], pFile.m_oED2K.toString() );
-	strLine.Replace( pszTokens[ 4 ], pFile.m_oBTH.toString() );
+	strValues[ 0 ] = pFile.m_oTiger.toString();
+	strValues[ 1 ] = pFile.m_oSHA1.toString();
+	strValues[ 2 ] = pFile.m_oMD5.toString();
+	strValues[ 3 ] = pFile.m_oED2K.toString();
+	strValues[ 4 ] = pFile.m_oBTH.toString();
 
 	int nDot = pFile.m_sName.ReverseFind( _T('.') );
 	if ( nDot > 0 )
 	{
-		strLine.Replace( pszTokens[ 7 ], pFile.m_sName.Left( nDot ) );
-		strLine.Replace( pszTokens[ 8 ], pFile.m_sName.Mid( nDot + 1 ) );
+		strValues[ 7 ] = pFile.m_sName.Left( nDot );
+		strValues[ 8 ] = pFile.m_sName.Mid( nDot + 1 );
 	}
 	else
 	{
-		strLine.Replace( pszTokens[ 7 ], pFile.m_sName );
-		strLine.Replace( pszTokens[ 8 ], _T("") );
+		strValues[ 7 ] = pFile.m_sName;
 	}
 
 	if ( Network.IsListening() )
 	{
-		CString strItem = CString( inet_ntoa( Network.m_pHost.sin_addr ) );
-		strLine.Replace( pszTokens[ 12 ], strItem );
-		strItem.Format( _T("%lu"), htons( Network.m_pHost.sin_port ) );
-		strLine.Replace( pszTokens[ 13 ], strItem );
+		strValues[ 12 ] = CString( inet_ntoa( Network.m_pHost.sin_addr ) );
+		strValues[ 13 ].Format( _T("%lu"), htons( Network.m_pHost.sin_port ) );
 	}
+	else
+	{
+		// Not known: the tokens stay in the text
+		strValues[ 12 ] = pszTokens[ 12 ];
+		strValues[ 13 ] = pszTokens[ 13 ];
+	}
+
+	if ( bHTML )
+	{
+		for ( CString& strValue : strValues )
+			strValue = HtmlText::EncodeASCII< CString >( strValue );
+	}
+
+	strLine = ExportFormat::Expand( strLine, pszTokens, strValues, _countof( pszTokens ) );
 
 	strLine += _T("\r\n");
 }

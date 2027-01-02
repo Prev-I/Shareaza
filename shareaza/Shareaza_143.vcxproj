@@ -824,6 +824,7 @@
     <ClInclude Include="EDPacket.h" />
     <ClInclude Include="EDPartImporter.h" />
     <ClInclude Include="Emoticons.h" />
+    <ClInclude Include="ExportFormat.h" />
     <ClInclude Include="ExternalAddress.h" />
     <ClInclude Include="FileExecutor.h" />
     <ClInclude Include="Firewall.h" />

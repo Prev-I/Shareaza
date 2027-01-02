@@ -51,6 +51,16 @@ struct Text
 	}
 };
 
+static void CheckASCII(const wchar_t* pszText, const wchar_t* pszWant, const char* pszWhat)
+{
+	const Text strHTML = HtmlText::EncodeASCII< Text >( pszText );
+	++g_nChecks;
+	if ( std::wcscmp( strHTML.szText, pszWant ) == 0 )
+		return;
+	++g_nFailed;
+	std::printf( "FAIL: %s: got %ls\n", pszWhat, strHTML.szText );
+}
+
 static void Check(const wchar_t* pszText, const wchar_t* pszWant, const char* pszWhat)
 {
 	const Text strHTML = HtmlText::Encode< Text >( pszText );
@@ -73,6 +83,15 @@ int main()
 	Check( L"images\\a.png", L"images&#92;a.png", "backslash" );
 	Check( L"5$", L"5&#36;", "dollar sign" );
 	Check( L"&lt;", L"&#38;lt;", "a reference that was typed shows as typed" );
+
+	// The code points are those of the Unicode tables, in decimal
+	CheckASCII( L"", L"", "ASCII: no text" );
+	CheckASCII( L"Rock & Roll", L"Rock&#32;&#38;&#32;Roll", "ASCII: ampersand and spaces" );
+	CheckASCII( L"caf\x00E9", L"caf&#233;", "ASCII: a letter of Latin-1" );
+	CheckASCII( L"\x65E5", L"&#26085;", "ASCII: a letter above Latin-1" );
+	CheckASCII( L"\xD83D\xDE00.", L"&#128512;.", "ASCII: a character of two UTF-16 units" );
+	CheckASCII( L"\xD83D.", L"&#65533;.", "ASCII: half a character" );
+	CheckASCII( L"a\tb", L"a&#9;b", "ASCII: a tab" );
 
 	std::printf( "%d checks, %d failed\n", g_nChecks, g_nFailed );
 	return g_nFailed == 0 ? 0 : 1;
