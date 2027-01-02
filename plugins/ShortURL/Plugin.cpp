@@ -22,6 +22,7 @@
 #include "stdafx.h"
 #include "Plugin.h"
 #include "OptionsDlg.h"
+#include "WebRequest.h"
 
 void CPlugin::InsertCommand(LPCTSTR szTitle, const LPCWSTR* szMenu, UINT nID)
 {
@@ -132,7 +133,8 @@ CStringA CPlugin::RequestURL(LPCWSTR szURL)
 
 	if ( HINTERNET hInternet = InternetOpen( CString( bstrSmartAgent ), INTERNET_OPEN_TYPE_PRECONFIG, NULL, NULL, 0 ) )
 	{
-		if ( HINTERNET hURL = InternetOpenUrl( hInternet, szURL, _T(""), 0, INTERNET_FLAG_RELOAD | INTERNET_FLAG_PRAGMA_NOCACHE | INTERNET_FLAG_DONT_CACHE, NULL ) )
+		HINTERNET hConnect = NULL;
+		if ( HINTERNET hURL = WebRequest::Open( hInternet, szURL, NULL, 0, INTERNET_FLAG_RELOAD | INTERNET_FLAG_PRAGMA_NOCACHE | INTERNET_FLAG_DONT_CACHE, hConnect ) )
 		{
 			DWORD nLength = 4;
 			DWORD nStatusCode;
@@ -154,6 +156,8 @@ CStringA CPlugin::RequestURL(LPCWSTR szURL)
 			}
 			InternetCloseHandle( hURL );
 		}
+		if ( hConnect )
+			InternetCloseHandle( hConnect );
 		InternetCloseHandle( hInternet );
 	}
 

@@ -2253,6 +2253,9 @@
     <ClInclude Include="DlgWarnings.h">
       <Filter>Header Files\Dialogs</Filter>
     </ClInclude>
+    <ClInclude Include="WebRequest.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="WizardConnectionPage.h">
       <Filter>Header Files\Wizard</Filter>
     </ClInclude>

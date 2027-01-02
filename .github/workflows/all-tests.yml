@@ -34,6 +34,9 @@ jobs:
     diag:
         uses: ./.github/workflows/diag-test.yml
 
+    web-request:
+        uses: ./.github/workflows/web-request-test.yml
+
     hashlib:
         uses: ./.github/workflows/hashlib-test.yml
 

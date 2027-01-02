@@ -267,11 +267,12 @@ void CHttpRequest::OnRun()
 	m_hInternet = CNetwork::InternetOpen();
 	if ( m_hInternet )
 	{
+		HINTERNET hConnect = NULL;
 		HINTERNET hURL = CNetwork::InternetOpenUrl( m_hInternet, m_sURL,
 			m_sRequestHeaders, m_sRequestHeaders.GetLength(),
 			INTERNET_FLAG_KEEP_CONNECTION | INTERNET_FLAG_RELOAD |
 			INTERNET_FLAG_PRAGMA_NOCACHE | INTERNET_FLAG_NO_CACHE_WRITE |
-			( m_bUseCookie ? 0 : INTERNET_FLAG_NO_COOKIES ) );
+			( m_bUseCookie ? 0 : INTERNET_FLAG_NO_COOKIES ), hConnect );
 		if ( hURL )
 		{
 			// The address the response comes from, after any redirects
@@ -351,6 +352,8 @@ void CHttpRequest::OnRun()
 			}
 			InternetCloseHandle( hURL );
 		}
+		if ( hConnect )
+			InternetCloseHandle( hConnect );
 		if ( m_hInternet )
 		{
 			InternetCloseHandle( m_hInternet );

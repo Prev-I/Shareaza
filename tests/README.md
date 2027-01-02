@@ -166,6 +166,7 @@ or a file without rows ends the program with exit code 2.
 |---|---|
 | `tests/tls/TlsTest_143.vcxproj` | `tls-test.yml`; it also starts local TLS servers (`tests/tls/tls_server.py`, `tests/tls/openssl_driver.py`) and needs network access |
 | `tests/diagnostics/DiagTest_143.vcxproj` | `diag-test.yml` |
+| `tests/web-request/WebRequestTest_143.vcxproj` | `web-request-test.yml`; it sends nothing: it checks how `shareaza/WebRequest.h` splits an address |
 | `tests/hashlib/HashLibTest_143.vcxproj` | `hashlib-test.yml`; it builds HashLib.dll and checks its SHA1, MD4, MD5, Tiger tree and ED2K digests on Win32 and x64; the workflow also runs `python -I tests/hashlib/gen_vectors.py --check`, which confirms the generated rows against independent implementations; `HashLibTest.exe --bench [MiB]` times each algorithm (CI runs it once as a smoke test) |
 | `tests/regexp/RegExpTest_143.vcxproj` | `regexp-test.yml`; it builds RegExp.dll and runs `RegExp::Match` and `RegExp::Split` over the rows of `tests/regexp/cases.tsv` on Win32 and x64; the workflow first runs `node tests/regexp/check_cases.mjs tests/regexp/cases.tsv`, which confirms the `ecma` rows against Node's RegExp (`pinned` rows record RegExp.dll's own result and are skipped) |
 | `tests/keywords/KeywordTest_143.vcxproj` | `keyword-test.yml`; it compiles `shareaza/Keywords.h` without MFC and runs `MakeKeywords` and `BuildWordTable` over the rows of `tests/keywords/cases.tsv` on Win32 and x64; `intent` rows were written from the documented purpose, `pinned` rows record what the code gives |
